@@ -12597,7 +12597,7 @@ const catalog = {
       "country": "United States",
       "checked": "2026-12-25",
       "model": "GPT-6.3 Astra",
-      "controls": "Use the arrow keys to move and Space to lock the crane. Touch mode offers shorter jobs.",
+      "controls": "Use the arrow keys to move the trolley or hoist. Space locks or releases the container. Touch mode offers shorter jobs.",
       "modes": [
         "Operate"
       ],
@@ -12731,7 +12731,7 @@ const catalog = {
       "country": "United States",
       "checked": "2026-12-25",
       "model": "GPT-6.3 Astra",
-      "controls": "Steer with the arrow keys. On phones, slide the grip to the marker in five shorter missions.",
+      "controls": "Steer with Left and Right. Change engine speed with Up and Down. On phones, slide the grip to the marker in five shorter missions.",
       "modes": [
         "Sail"
       ],
