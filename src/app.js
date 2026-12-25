@@ -105,6 +105,9 @@ const sourceName = (url) => {
 };
 function showNote(msg) {
   clearTimeout(timer);
+  // A modal makes everything outside it inert, including live regions.
+  const parent = $("dialog").open ? $("dialog") : document.body;
+  parent.append($("notice"));
   $("notice").textContent = msg;
   $("notice").classList.add("show");
   timer = setTimeout(() => $("notice").classList.remove("show"), 2250);
@@ -507,7 +510,10 @@ $("q").addEventListener("input", (e) => {
   state.q = e.target.value;
   render();
 });
+// Enter and Escape belong to the input method while the user chooses a character.
+const composing = (event) => event.isComposing || event.keyCode === 229;
 $("q").addEventListener("keydown", (e) => {
+  if (composing(e)) return;
   if (e.key === "Enter" && current.rows.length) {
     e.preventDefault();
     detail(current.rows[0]);
@@ -560,8 +566,14 @@ $("dialog").addEventListener("click", (e) => {
 $("featured").addEventListener(
   "scroll",
   () => {
-    const span = $("featured").scrollWidth - $("featured").clientWidth;
-    const j = span ? Math.round(($("featured").scrollLeft * 2) / span) : 0;
+    const strip = $("featured");
+    const span = strip.scrollWidth - strip.clientWidth;
+    // On a wide phone the final card stops short of a full card's travel.
+    const starts = [...strip.children].map((card) =>
+      Math.min(span, card.offsetLeft - strip.firstElementChild.offsetLeft),
+    );
+    const distances = starts.map((x) => Math.abs(x - strip.scrollLeft));
+    const j = distances.indexOf(Math.min(...distances));
     [...$("pips").children].forEach((el, i) => el.classList.toggle("active", i === j));
   },
   { passive: true },
@@ -594,6 +606,7 @@ document.addEventListener("click", (e) => {
   if (row && !window.getSelection()?.toString()) detail(byId.get(row.dataset.row));
 });
 document.addEventListener("keydown", (e) => {
+  if (composing(e)) return;
   if ($("dialog").open || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "Escape") {
     if (state.q) {
@@ -616,7 +629,7 @@ document.addEventListener("keydown", (e) => {
 function writeSearchLink() {
   if (location.protocol === "file:") return;
   const hash = location.hash;
-  if (hash && !hash.startsWith("#q=")) return;
+  if (hash && !hash.startsWith("#q=") && !(hash === "#index" && state.q)) return;
   const next = state.q && !state.saved ? "#" + new URLSearchParams({ q: state.q }) : "";
   if (hash === next) return;
   // Some browsers throttle history updates while typing. Search still works.

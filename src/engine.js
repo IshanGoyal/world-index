@@ -61,12 +61,31 @@ const IndexEngine = (() => {
   function prepare(worlds) {
     for (const w of worlds) {
       w.words = norm(
-        [w.name, w.place, w.country, w.maker, w.model, ...w.modes, ...(w.terms || []), w.summary]
+        [
+          w.name,
+          w.place,
+          w.country,
+          w.maker,
+          w.model,
+          ...w.modes,
+          ...(w.terms || []),
+          w.summary,
+          w.multi ? "multiplayer" : "",
+        ]
           .filter(Boolean)
           .join(" "),
       );
       w.anchors = norm(
-        [w.place, w.country, w.name, w.maker, w.model, ...w.modes, ...(w.terms || [])]
+        [
+          w.place,
+          w.country,
+          w.name,
+          w.maker,
+          w.model,
+          ...w.modes,
+          ...(w.terms || []),
+          w.multi ? "multiplayer" : "",
+        ]
           .filter(Boolean)
           .join(" "),
       );
@@ -133,14 +152,15 @@ const IndexEngine = (() => {
         if (s.sort === "rating" && neon(a).votes !== neon(b).votes)
           return neon(b).votes - neon(a).votes;
       }
+      // Use the same visit ordering within device groups with or without a query.
+      if (s.sort === "phone" && x != null && (neon(a).visits ?? -1) !== (neon(b).visits ?? -1))
+        return (neon(b).visits ?? -1) - (neon(a).visits ?? -1);
       if (q) {
         const exact = (w) =>
           w.titleKey === q ? 3 : w.placeKey === q ? 2 : w.anchors.includes(q) ? 1 : 0;
         const delta = exact(b) - exact(a);
         if (delta) return delta;
       }
-      if (s.sort === "phone" && x != null && (neon(a).visits ?? -1) !== (neon(b).visits ?? -1))
-        return (neon(b).visits ?? -1) - (neon(a).visits ?? -1);
       return (
         collator.compare(a.name, b.name) ||
         collator.compare(a.maker || "", b.maker || "") ||

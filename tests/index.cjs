@@ -168,6 +168,9 @@ console.log(
 // Exercise the pure HTML renderers in a unit harness with detached element stubs.
 const el = (id) => ({
   id,
+  append(child) {
+    child.parentElement = this;
+  },
   dataset: {},
   style: {},
   value: "",
@@ -201,6 +204,7 @@ for (const k of ["measured", "multiple"]) elements[k].type = "checkbox";
 let mem = new Map();
 const ctx = vm.createContext({
   document: {
+    body: el("body"),
     getElementById: (id) => {
       assert(elements[id], id);
       return elements[id];
@@ -211,7 +215,9 @@ const ctx = vm.createContext({
     querySelector() {
       return null;
     },
-    addEventListener() {},
+    addEventListener(name, fn) {
+      this[name] = fn;
+    },
   },
   localStorage: { getItem: (k) => mem.get(k), setItem: (k, v) => mem.set(k, v) },
   window: { scrollTo() {}, addEventListener() {} },
@@ -319,6 +325,21 @@ elements.device.onchange({ target: { value: "touch" } });
 assert(results().includes("Road Zipper") && !results().includes("Bay Pilot"));
 elements.home.onclick();
 assert.equal(ctx.location.hash, "");
+// Keyboard navigation to the results must not prevent sharing the next search.
+ctx.location.hash = "#index";
+elements.q.input({ target: { value: "東京" } });
+assert.equal(new URLSearchParams(ctx.location.hash.slice(1)).get("q"), "東京");
+// The first Enter accepts a Japanese conversion. Only the second opens the world.
+elements.dismiss.onclick();
+for (const event of [{ isComposing: true }, { keyCode: 229 }]) {
+  elements.q.keydown({ key: "Enter", ...event });
+  ctx.document.keydown({ key: "Escape", ...event });
+  assert(!elements.dialog.open);
+  assert.equal(evaluate("state.q"), "東京");
+}
+elements.q.keydown({ key: "Enter", preventDefault() {} });
+assert(elements.dialog.open);
+elements.dismiss.onclick();
 elements.q.input({ target: { value: "Kōenji & 多摩" } });
 assert.equal(new URLSearchParams(ctx.location.hash.slice(1)).get("q"), "Kōenji & 多摩");
 elements.saved.onclick();
@@ -332,3 +353,9 @@ evaluate("persistSave(featured[1])");
 assert.match(elements.notice.textContent, /unavailable/);
 assert(evaluate("saved.has(featured[1])"));
 console.log("Shared links, limited touch and in-memory bookmarks passed.");
+evaluate("detail(worlds[0]);persistSave(worlds[0].id)");
+assert.equal(elements.notice.parentElement, elements.dialog);
+assert.deepEqual(run({ q: "multiplayer" }).rows, run({ multiple: true }).rows);
+const touchTokyo = run({ q: "Tokyo", sort: "phone", device: "touch" }).rows;
+assert.equal(touchTokyo[0].name, "Earth (Modded)");
+console.log("Modal storage warning, multiplayer search and device ordering passed.");
