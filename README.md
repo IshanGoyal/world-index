@@ -8,9 +8,15 @@ You remember a game where you drove a truck across the Golden Gate Bridge. You d
 
 ## What the numbers mean
 
-The December 25, 2026 snapshot lists **577 worlds**. We found device information for 196. Neon Gamewall reports clicks for 55. VibeGameBox reports plays for 22. Only five have both. Combining them would count different things and leave 505 worlds with no data.
+The December 25, 2026 snapshot lists **577 worlds**. We found device information for 197. Neon Gamewall reports clicks for 55. VibeGameBox reports plays for 22. Only five have both. Combining them would count different things and leave 505 worlds with no data.
 
 Pick a measure to sort by. A dash means the source supplied no measurement. Zero means it reported zero. Open any title to check the sources. The three featured worlds are editorial picks.
+
+## Who built these worlds?
+
+574 listings name a creator, team or handle. Open a title for its sources. Search for [Jared Friedman](https://world-index-seven.vercel.app/#q=Jared+Friedman) to see six examples.
+
+[How we check credits](SOURCES.md) covers the three missing names, uncertain links and a reproducible count.
 
 ## Run it
 
