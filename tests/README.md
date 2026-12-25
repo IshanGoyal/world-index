@@ -6,10 +6,10 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 
 | Task | Expected result |
 | --- | --- |
-| Start on the home page | Three featured worlds, 30 rows and a count of 577. No horizontal page scroll. |
+| Start on the home page | Three featured worlds, 30 rows and a count of 257. No horizontal page scroll. |
 | Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | Cards stay separate in the three-column layout. At 900 pixels the third Play button sits entirely inside the page. |
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
-| Choose Touch supported | Road Zipper stays and Bay Pilot drops out. Open Road Zipper. Check controls, sources and the launch destination. |
+| Choose Touch supported | Road Zipper stays and Bay Pilot drops out. Open Road Zipper’s info panel. Check controls, sources and the launch destination. |
 | Save a world | Reload, visit Saved, remove it and return to the index. The count reflects each change. |
 | Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
 | Combine Japan, Walk and Touch supported | Each result matches all three filters. Ranked only removes worlds with no observation for this sort. |
@@ -17,6 +17,8 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Compare metrics | Try every sort. Check the active metric, source, date and missing values. Reverse a visible column. |
 | Load more | Show 60 rows. Back to top returns to the results header. |
 | Use the keyboard | Slash focuses search. Enter opens the first match. Escape dismisses the panel before clearing search. |
-| Check an uncertain launch | The detail panel warns about the destination before opening the link. |
+| Select Open source | 102 results. Reload and confirm the switch stays on. Check the repository and code license in the info panel. |
+| Type `london biek` | Best match shows Boris Bikes first. Accepting the correction preserves the filter. |
+| Follow a world from the list, gallery or featured strip | A separate tab opens. The original tab keeps the results. The bookmark and info buttons do not launch a world. |
 
 Record a site failure separately from a blocked external host or a browser permission prompt. Include steps and the observed result. Never report a blocked check as a pass.

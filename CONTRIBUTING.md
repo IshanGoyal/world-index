@@ -2,6 +2,12 @@
 
 You can [open an issue](https://github.com/IshanGoyal/world-index/issues/new) with a launch URL, the place you explored and a source. If the game broke, include the device, browser and last step that worked.
 
+## Check the public record
+
+Follow the project link and confirm the credited maker and launch destination. A social profile, a repost and a directory page are insufficient. Skip uncertain launches. See [the review criteria](SOURCES.md).
+
+Add `evidence` with `kind` set to `repo`, `post` or `showcase` and the exact public `url`. Also include that URL in `sources`. Set `repo` and `post` for reviewed project and social links. For an open-source project, link the author's actual code license with `license.spdx` and `license.url`. Omit the license field when unsure. New license types or showcase hosts need a reviewed example and a test in the same change.
+
 ## Edit the catalog
 
 1. Search [the catalog](data/catalog.js) for the launch URL. Keep the existing `id` when a site moves. Bookmarks use it.

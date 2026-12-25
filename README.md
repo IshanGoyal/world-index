@@ -1,34 +1,33 @@
 # World Index
 
-[Open World Index](https://world-index-seven.vercel.app/) · [Search the Golden Gate Bridge](https://world-index-seven.vercel.app/#q=Golden+Gate+Bridge)
+[Browse 257 worlds](https://world-index-seven.vercel.app/) · [Open source](https://world-index-seven.vercel.app/#open=1) · [How we check sources](SOURCES.md)
 
-Find a browser world by place, check the controls and play it.
+Find a browser world from the part you remember.
 
-You remember a game where you drove a truck across the Golden Gate Bridge. You don't remember its name. Search for the bridge. **Road Zipper** lets you steer with a finger or the arrow keys. **Bay Pilot** takes you under the same bridge in a cargo ship. On a phone, you get five shorter missions.
+Try [Golden Gate Bridge](https://world-index-seven.vercel.app/#q=Golden+Gate+Bridge). Road Zipper puts you in a truck on the bridge. Bay Pilot puts you in a cargo ship underneath it. Ride Around SF gives you a scooter and the rest of the city.
 
-## What the numbers mean
+## What gets listed
 
-The December 25, 2026 snapshot lists **577 worlds**. We found device information for 197. Neon Gamewall reports clicks for 55. VibeGameBox reports plays for 22. Only five have both. Combining them would count different things and leave 505 worlds with no data.
+Each world has a creator credit and a public link to the project. The December 25, 2026 index includes 163 worlds with project repositories, 65 more with creator posts and 29 more with project showcases. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
 
-Pick a measure to sort by. A dash means the source supplied no measurement. Zero means it reported zero. Open any title to check the sources. The three featured worlds are editorial picks.
+Click a title to open the world in another tab. Click the info button to inspect the source, controls and measurements. The **Open source** filter shows 102 worlds with a documented code license. The license may cover only the code.
 
-## Who built these worlds?
+## Find a world
 
-574 listings name a creator, team or handle. Open a title for its sources. Search for [Jared Friedman](https://world-index-seven.vercel.app/#q=Jared+Friedman) to see six examples.
+- Type [london biek](https://world-index-seven.vercel.app/#q=london+biek). Best match finds Boris Bikes and shows the spelling correction.
+- Try [Koenji](https://world-index-seven.vercel.app/#q=Koenji), [東京](https://world-index-seven.vercel.app/#q=%E6%9D%B1%E4%BA%AC) or [Jared Friedman](https://world-index-seven.vercel.app/#q=Jared+Friedman). Paste a launch URL if you have it.
+- Press `/` to focus search. Press Enter to open the first result. Copy the address to share a query and its Open source setting. Saved items stay in your browser.
 
-[How we check credits](SOURCES.md) covers the three missing names, uncertain links and a reproducible count.
+[Search](src/search.js) builds a small inverted index in the browser. It gives more weight to names and places than descriptions, expands the last word as you type and tries bounded spelling corrections when nothing matches. The design draws on [Boil the Ocean’s search](https://github.com/IshanGoyal/bto/blob/7bdbbcca9ced75926cba8143cda0891497e124b0/server/search.ts) and [turbopuffer’s full-text search](https://turbopuffer.com/docs/fts). It needs no search server or model.
+
+## Compare like with like
+
+Neon Gamewall reports arcade clicks for 24 entries. VibeGameBox reports plays for seven. Only two have both. Choose a measure to sort by. A dash means the source supplied no measurement. Zero means it reported zero. The three featured worlds are editorial picks.
 
 ## Run it
 
-Open [index.html](index.html) in a browser. No install, account or server required. Search works offline. Playing a world opens the creator's site.
+Open [index.html](index.html) in a browser. Search works offline. Launches go to external sites.
 
-Run `node tests/index.cjs` with Node 22 or later. For the live checks, follow the [browser walkthrough](tests/README.md).
-
-| File | What to change |
-| --- | --- |
-| [data/catalog.js](data/catalog.js) | Listings, aliases, dates and sources |
-| [src/engine.js](src/engine.js) | Search, filters and ranking rules |
-| [src/app.js](src/app.js) | Views, shareable searches and local bookmarks |
-| [src/style.css](src/style.css) | Layout and responsive breakpoints |
+Run `node tests/index.cjs` with Node 22 or later for the catalog, search and interface tests. Use the [browser walkthrough](tests/README.md) to check the live site.
 
 [Add a world or correct a listing](CONTRIBUTING.md). Creators and publishers retain rights to their worlds and screenshots.

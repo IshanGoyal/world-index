@@ -1,5 +1,14 @@
 # Release history
 
+## 0.2.0 · December 25, 2026
+
+- Show the public record for every world. The current index keeps 257 of the original 577 listings. [Review the criteria](SOURCES.md).
+- [Browse 102 open-source worlds](https://world-index-seven.vercel.app/#open=1). Each links to the project and its code license.
+- Search by name, activity, place, creator or URL. Try [london biek](https://world-index-seven.vercel.app/#q=london+biek). Best match finds Boris Bikes.
+- Open worlds in a new tab. Use the info button for sources, controls and measurements.
+
+The offline suite checks 1,028 lookups, 200 combinations of filters and sorts, every detail panel and the 32 remaining preview images. Separate search fixtures test spelling, stable ordering and filters.
+
 ## 0.1.0 · December 25, 2026
 
 [Find a game on the Golden Gate Bridge](https://world-index-seven.vercel.app/#q=Golden+Gate+Bridge). Three worlds match. Filtering for touch support keeps Ride Around SF and Road Zipper. Bay Pilot has shorter phone missions and appears under Limited touch.
