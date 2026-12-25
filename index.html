@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d0e" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Find playable browser worlds by city, landmark or creator. Compare arcade visits, load times and touch support."
+    />
+    <title>World Index</title>
+    <link rel="stylesheet" href="src/style.css" />
+    <link rel="icon" href="world.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#index">Skip to worlds</a>
+    <header>
+      <div class="wrap nav">
+        <button class="brand" id="home" aria-label="World Index home">
+          <svg
+            viewBox="0 0 40 40"
+            width="37"
+            height="37"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            aria-hidden="true"
+          >
+            <g transform="rotate(-24 20 20)">
+              <circle cx="20" cy="20" r="17.7" />
+              <ellipse cx="20" cy="20" rx="9.5" ry="17.7" />
+              <path
+                d="M20 2.3v35.4M2.3 20h35.4M5.1 10.5c8 3.6 21.8 3.6 29.8 0M5.1 29.5c8-3.6 21.8-3.6 29.8 0"
+              />
+            </g>
+          </svg>
+          <span>World Index</span>
+        </button>
+        <div class="search" role="search">
+          <span data-icon="search"></span>
+          <input
+            type="search"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-label="Search by city, place, world or creator"
+            placeholder="Search cities, worlds, creators…"
+            id="q"
+            maxlength="110"
+          />
+          <button
+            id="clear"
+            title="Clear search"
+            aria-label="Clear search"
+            hidden
+            data-icon="close"
+          ></button>
+          <kbd id="shortcut">/</kbd>
+        </div>
+        <div class="navtools">
+          <button class="navbtn" id="saved" aria-pressed="false">
+            <span data-icon="bookmark"></span>
+            <span>Saved</span>
+            <span id="nSaved"></span>
+          </button>
+          <span class="vr"></span>
+          <button
+            id="random"
+            class="navbtn"
+            title="Pick a random world from these results"
+            aria-label="Pick a random world"
+          >
+            <span data-icon="shuffle"></span>
+            <span class="wide">Random</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="featured" aria-label="Featured worlds"></section>
+      <div id="pips" aria-hidden="true"></div>
+      <section id="index" aria-labelledby="heading">
+        <div class="bar">
+          <div class="heading">
+            <h1 id="heading">All worlds</h1>
+            <span class="count" id="count" aria-live="polite"></span>
+          </div>
+          <div class="options">
+            <button class="ctrl" id="filters" aria-expanded="false" aria-controls="filterArea">
+              <span data-icon="sliders"></span>
+              Filters
+              <span id="filterNum"></span>
+            </button>
+            <div class="ctrl sel" id="sortWrap">
+              <span data-icon="sort"></span>
+              <span id="sortLabel">Most visited</span>
+              <span data-icon="chevron"></span>
+              <select id="sort" aria-label="Rank worlds by"></select>
+            </div>
+            <div class="views" role="group" aria-label="Layout">
+              <button
+                id="list"
+                aria-label="List view"
+                title="List view"
+                data-icon="list"
+                aria-pressed="true"
+              ></button>
+              <button
+                id="grid"
+                aria-label="Gallery view"
+                title="Gallery view"
+                data-icon="grid"
+                aria-pressed="false"
+              ></button>
+            </div>
+          </div>
+        </div>
+        <div id="filterArea" hidden>
+          <label>
+            Activity
+            <div class="filter-select">
+              <select id="activity" aria-label="Activity"></select>
+              <span data-icon="chevron"></span>
+            </div>
+          </label>
+          <label>
+            Device
+            <div class="filter-select">
+              <select id="device" aria-label="Device">
+                <option value="">All devices</option>
+                <option value="touch">Touch supported</option>
+                <option value="limited">Limited touch</option>
+                <option value="desktop">Desktop only</option>
+                <option value="unknown">No device data</option>
+              </select>
+              <span data-icon="chevron"></span>
+            </div>
+          </label>
+          <label>
+            Country or region
+            <div class="filter-select">
+              <select id="country" aria-label="Country or region"></select>
+              <span data-icon="chevron"></span>
+            </div>
+          </label>
+          <div class="checks">
+            <label>
+              <input id="measured" type="checkbox" />
+              Ranked only
+            </label>
+            <label>
+              <input id="multiple" type="checkbox" />
+              Multiplayer
+            </label>
+          </div>
+          <button class="text-btn" id="resetFilters">Reset filters</button>
+        </div>
+        <div id="applied" hidden></div>
+        <div class="meta">
+          <button id="about">
+            <span data-icon="info"></span>
+            <span id="coverage"></span>
+          </button>
+          <time id="asOf"></time>
+        </div>
+        <div id="results"></div>
+        <div class="more">
+          <button id="more" class="ctrl" hidden>Show more</button>
+          <button class="text-btn" id="top" hidden>Back to top</button>
+        </div>
+      </section>
+      <footer>
+        <button id="method">Sources &amp; methodology</button>
+        <a
+          href="https://github.com/IshanGoyal/world-index"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="panelTitle">
+      <div id="panel"></div>
+      <button class="round close" id="dismiss" aria-label="Close dialog" data-icon="close"></button>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <noscript>Enable JavaScript to search this catalog.</noscript>
+    <script src="data/catalog.js"></script>
+    <script src="src/engine.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
