@@ -1,0 +1,21 @@
+# Browser walkthrough
+
+Run `node tests/index.cjs` first. It checks the catalog, ranking rules and generated markup. A passing run cannot confirm that a page fits on a phone or that a creator's site still works.
+
+Use a clean browser profile on a laptop and a phone. For responsive checks, start at 1440 × 900 and 390 × 844, then check 320, 768 and 1024 pixels wide. Record the viewport and browser. Report physical device tests separately.
+
+| Task | Expected result |
+| --- | --- |
+| Start on the home page | Three featured worlds, 30 rows and a count of 577. No horizontal page scroll. |
+| Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
+| Choose Touch supported | Road Zipper stays and Bay Pilot drops out. Open Road Zipper. Check controls, sources and the launch destination. |
+| Save a world | Reload, visit Saved, remove it and return to the index. The count reflects each change. |
+| Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
+| Combine Japan, Walk and Touch supported | Each result matches all three filters. Ranked only removes worlds with no observation for this sort. |
+| Switch between list and gallery | Keep the same query, order, filters and loaded rows. Random draws from current results. |
+| Compare metrics | Try every sort. Check the active metric, source, date and missing values. Reverse a visible column. |
+| Load more | Show 60 rows. Back to top returns to the results header. |
+| Use the keyboard | Slash focuses search. Enter opens the first match. Escape dismisses the panel before clearing search. |
+| Check an uncertain launch | The detail panel warns about the destination before opening the link. |
+
+Record a site failure separately from a blocked external host or a browser permission prompt. Include steps and the observed result. Never report a blocked check as a pass.
