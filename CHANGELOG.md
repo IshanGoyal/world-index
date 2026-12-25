@@ -7,7 +7,7 @@
 - Search by name, activity, place, creator or URL. Try [london biek](https://world-index-seven.vercel.app/#q=london+biek). Best match finds Boris Bikes.
 - Open worlds in a new tab. Use the info button for sources, controls and measurements.
 
-The offline suite checks 1,028 lookups, 200 combinations of filters and sorts, every detail panel and the 32 remaining preview images. Separate search fixtures test spelling, stable ordering and filters.
+The offline suite checks 1,028 title, place, creator and game URL lookups, 274 public source links, 200 combinations of filters and sorts, every detail panel and the 32 remaining preview images. Separate search fixtures test spelling, stable ordering and filters.
 
 ## 0.1.0 · December 25, 2026
 

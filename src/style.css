@@ -956,6 +956,7 @@ footer button {
     background: #ffffff12;
   }
   .heroSave:hover {
+    color: white;
     background: #101316d9;
   }
   tbody tr:hover td {

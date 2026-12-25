@@ -30,7 +30,7 @@ const WorldSearch = (() => {
     ["skiing", "ski"],
     ["scooter", "scooters", "escooter"],
     ["simulator", "simulation", "sim"],
-    ["touch", "mobile", "phone", "iphone", "android", "touchscreen"],
+    ["touch", "mobile", "phone", "phones", "iphone", "android", "touchscreen"],
     ["open source", "opensource"],
     ["san francisco", "sf", "san fran"],
     ["new york", "nyc", "new york city"],
@@ -63,7 +63,7 @@ const WorldSearch = (() => {
     ft: ["fort"],
   };
   const filler = new Set(
-    "a an the i in at by on of to and with for around from through across near where my me that like game games world worlds find play can want is how show".split(
+    "a an the i in at by on of to and with for around from through across near under over along into down where my me that like game games world worlds find play can want is how show".split(
       " ",
     ),
   );
@@ -112,9 +112,11 @@ const WorldSearch = (() => {
       for (const group of phrases)
         if (group.some((a) => aliases.has(a))) for (const t of group) aliases.add(t);
       const full = new URL(w.url || "https://example.invalid");
-      if (w.url) {
-        add(addresses, full.href, w, 1);
-        add(addresses, address(full), w, 1);
+      // A copied post or repository link should find the same entry as the game.
+      for (const href of new Set([w.url, w.repo, w.post, w.evidence?.url].filter(Boolean))) {
+        const url = new URL(href);
+        add(addresses, url.href, w, 1);
+        add(addresses, address(url), w, 1);
       }
       const host = full.hostname.replace(/^www\./, "");
       const fields = [
@@ -280,9 +282,19 @@ const WorldSearch = (() => {
         }
       }
       run(false);
-      if (!scores.size && parts.length > 2 && parts.includes("simulator")) {
-        parts = parts.filter((p) => p !== "simulator");
-        run(false);
+      // People often add a genre or a verb to a specific description.
+      // Try the full request first. Preserve every place, object and proper name.
+      if (!scores.size && parts.length > 2) {
+        const focused = parts.filter(
+          (p) =>
+            !["simulator", "simulation", "sim", "explore", "exploring", "playable", "3d"].includes(
+              p,
+            ),
+        );
+        if (focused.length >= 2 && focused.length < parts.length) {
+          parts = focused;
+          run(false);
+        }
       }
       // Apply filters first. A precise match elsewhere must not suppress typo
       // recovery inside the selected country, license, or saved list.

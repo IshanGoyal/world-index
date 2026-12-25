@@ -79,6 +79,15 @@ for (const w of worlds) {
   if (w.center) assert(Math.abs(w.center[0]) <= 90 && Math.abs(w.center[1]) <= 180, w.name);
   assert.equal(!!w.imageSource, !!pics[w.id], w.name);
 }
+// Check every public evidence link, including those shared with tracking parameters.
+let references = 0;
+for (const w of worlds) {
+  for (const q of new Set([w.evidence.url, w.repo, w.post].filter(Boolean))) {
+    assert(run({ q, sort: "relevance" }).rows.includes(w), q);
+    references++;
+  }
+}
+console.log(`${references} public evidence lookups passed.`);
 let probes = 0;
 for (const key of ["name", "place", "maker", "url"]) {
   for (const item of worlds)
@@ -134,6 +143,10 @@ for (const [q, first] of [
   ["koenj", "Kōenji Station"],
   ["sf scooter", "Ride Around SF"],
   ["cargo ship simulator", "Bay Pilot"],
+  ["steer a cargo ship under the Golden Gate Bridge", "Bay Pilot"],
+  ["explore London by bicycle", "Boris Bikes"],
+  ["https://github.com/norio/tokyo-platform", "Kōenji Station"],
+  ["https://x.com/altantutar/status/2135851152570749261?s=20", "Boris Bikes"],
   ["Golden gate brdge", "Road Zipper: Golden Gate Bridge"],
   ["nyc bik", "Bike Around NYC"],
   ["Asadbek", "Ride Around SF"],

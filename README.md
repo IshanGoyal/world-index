@@ -15,7 +15,7 @@ Click a title to open the world in another tab. Click the info button to inspect
 ## Find a world
 
 - Type [london biek](https://world-index-seven.vercel.app/#q=london+biek). Best match finds Boris Bikes and shows the spelling correction.
-- Try [Koenji](https://world-index-seven.vercel.app/#q=Koenji), [東京](https://world-index-seven.vercel.app/#q=%E6%9D%B1%E4%BA%AC) or [Jared Friedman](https://world-index-seven.vercel.app/#q=Jared+Friedman). Paste a launch URL if you have it.
+- Try [Koenji](https://world-index-seven.vercel.app/#q=Koenji), [東京](https://world-index-seven.vercel.app/#q=%E6%9D%B1%E4%BA%AC) or [Jared Friedman](https://world-index-seven.vercel.app/#q=Jared+Friedman). Paste the URL of a game, a project repository or a creator post to find the listing.
 - Press `/` to focus search. Press Enter to open the first result. Copy the address to share a query and its Open source setting. Saved items stay in your browser.
 
 [Search](src/search.js) builds a small inverted index in the browser. It gives more weight to names and places than descriptions, expands the last word as you type and tries bounded spelling corrections when nothing matches. The design draws on [Boil the Ocean’s search](https://github.com/IshanGoyal/bto/blob/7bdbbcca9ced75926cba8143cda0891497e124b0/server/search.ts) and [turbopuffer’s full-text search](https://turbopuffer.com/docs/fts). It needs no search server or model.
