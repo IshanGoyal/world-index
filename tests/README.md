@@ -7,6 +7,7 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Task | Expected result |
 | --- | --- |
 | Start on the home page | Three featured worlds, 30 rows and a count of 577. No horizontal page scroll. |
+| Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | Cards stay separate in the three-column layout. At 900 pixels the third Play button sits entirely inside the page. |
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
 | Choose Touch supported | Road Zipper stays and Bay Pilot drops out. Open Road Zipper. Check controls, sources and the launch destination. |
 | Save a world | Reload, visit Saved, remove it and return to the index. The count reflects each change. |

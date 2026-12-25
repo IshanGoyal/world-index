@@ -270,6 +270,9 @@ header {
   isolation: isolate;
 }
 .feature {
+  /* Keep each card in its grid track when the minimum height wins over its ratio. */
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 1.97;
   min-height: 174px;
   display: flex;
