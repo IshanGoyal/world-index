@@ -7,10 +7,10 @@ process.chdir(path.resolve(__dirname, ".."));
 const read = (file) => fs.readFileSync(file, "utf8");
 const html = read("index.html");
 const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-assert.deepEqual(scripts, ["data/catalog.js", "src/engine.js", "src/app.js"]);
+assert.deepEqual(scripts, ["data/catalog.js", "src/search.js", "src/engine.js", "src/app.js"]);
 
 // Validate the data as JSON before evaluating any of the browser scripts.
-const [source, engine, app] = scripts.map(read);
+const [source, search, engine, app] = scripts.map(read);
 const data = JSON.parse(source.split("const catalog = ")[1].trim().replace(/;$/, ""));
 const pics = Object.fromEntries(
   fs
@@ -19,13 +19,30 @@ const pics = Object.fromEntries(
     .map((f) => [f.slice(0, -5), fs.readFileSync("assets/" + f)]),
 );
 const { worlds: orig } = data;
-const { audit } = require("../scripts/credits.cjs");
+const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.equal(summary.credited, 574);
-assert.equal(summary.labels, 500);
-assert.equal(summary.creditedWithLink, 366);
-assert.equal(summary.unconfirmed, 14);
-assert.equal(summary.intermediate, 12);
+assert.deepEqual(summary.byEvidence, { repo: 163, post: 65, showcase: 29 });
+assert.equal(summary.total, 257);
+assert.equal(summary.openSource, 102);
+const licensed = orig.find((w) => w.license);
+for (const override of [
+  { maker: "" },
+  { unconfirmed: true },
+  { interstitial: true },
+  { evidence: null },
+  { repo: "https://github.com/zz85/slop-cities" },
+  { repo: undefined },
+  { license: { spdx: "MIT", url: licensed.repo } },
+  { license: { ...licensed.license, spdx: "Personal use" } },
+  { license: { ...licensed.license, url: "https://github.com/other/project/blob/main/LICENSE" } },
+  { post: "https://x.com/account" },
+  {
+    evidence: { kind: "showcase", url: "https://roamhere.org/" },
+    sources: ["https://roamhere.org/"],
+  },
+])
+  assert.throws(() => evidence({ ...licensed, ...override }));
+require("./search.cjs");
 const E = require("../src/engine.js");
 const worlds = E.prepare(orig),
   N = worlds.length;
@@ -43,6 +60,9 @@ for (const w of worlds) {
   if (w.phone) assert(["limited", "desktop", "touch"].includes(w.phone), w.name);
   for (const u of [
     w.url,
+    w.evidence.url,
+    w.repo,
+    w.license?.url,
     w.report?.source,
     w.imageSource,
     ...w.sources,
@@ -60,10 +80,11 @@ for (const w of worlds) {
   assert.equal(!!w.imageSource, !!pics[w.id], w.name);
 }
 let probes = 0;
-for (const key of ["name", "place", "maker"]) {
+for (const key of ["name", "place", "maker", "url"]) {
   for (const item of worlds)
     if (item[key]) {
       assert(run({ q: item[key] }).rows.includes(item), item[key]);
+      if (key === "url") assert.equal(run({ q: item.url, sort: "relevance" }).rows[0], item);
       probes++;
     }
 }
@@ -74,18 +95,18 @@ for (const [query, hit] of [
   ["Kōenji", "Kōenji Station"],
   ["Koenji", "Kōenji Station"],
   ["lombard st", "Ride Around SF"],
-  ["Shibuya", "Shibuya Afterglow"],
+  ["Shibuya", "Shibuya Three.js"],
   ["西瓜xyz009988", ""],
   ["Singapore", "Fly Around SG"],
-  ["Bay Area", "Downhill SF"],
+  ["Bay Area", "Ride Around SF"],
   ["Westminster", "Boris Bikes"],
   ["Anmol Tukrel", "Bike Around NYC"],
   ["Golden Gate Bridge", "Road Zipper: Golden Gate Bridge"],
-  ["La Jolla", "UCSD Simulator"],
-  ["Sao Paulo", "Hyperhoods"],
-  ["München", "Servus Munich"],
+  ["koenij", "Kōenji Station"],
+  ["sna francisco", "Ride Around SF"],
+  ["München", "Trudering open world"],
   ["Juneau no such world", ""],
-  ["서울", "Seoul Rush"],
+  ["서울", "Sweet Roam"],
   ["東京", "Kōenji Station"],
   ["Сan’t find this", ""],
 ]) {
@@ -101,23 +122,41 @@ assert(
   ),
 );
 assert(run({ device: "touch", q: "bikearoundnyc" }).rows.length === 0);
-assert(run({ device: "touch", q: "Bike Around NYC" }).rows.length === 0);
+assert(run({ device: "touch", q: "Bike Around NYC" }).rows.every((w) => w.phone === "touch"));
+assert.deepEqual(
+  run({ openSource: true }).rows,
+  run({}).rows.filter((w) => w.license),
+);
+assert.deepEqual(run({ q: "open source" }).rows, run({ openSource: true }).rows);
+assert(run({ q: "LA walk" }).rows.every((w) => w.place === "Los Angeles"));
+for (const [q, first] of [
+  ["london biek", "Boris Bikes"],
+  ["koenj", "Kōenji Station"],
+  ["sf scooter", "Ride Around SF"],
+  ["cargo ship simulator", "Bay Pilot"],
+  ["Golden gate brdge", "Road Zipper: Golden Gate Bridge"],
+  ["nyc bik", "Bike Around NYC"],
+  ["Asadbek", "Ride Around SF"],
+])
+  assert.equal(run({ q, sort: "relevance" }).rows[0]?.name, first, q);
 assert.deepEqual(
   run({})
     .rows.slice(0, 3)
-    .map((x) => x.name),
-  ["Earth (Modded)", "Swingverse", "Sete Colinas"],
+    .map((w) => w.name),
+  ["Swingverse", "Sete Colinas", "Teleoperator"],
 );
-assert.equal(run({ sort: "visits", dir: 1 }).rows[0].name, "Last Chair");
-assert.equal(run({ sort: "load", dir: 1 }).rows[0].name, "Tidetown");
-assert.equal(run({ sort: "daily" }).rows[1].name, "Yatra: Kathmandu");
-assert.equal(run({ sort: "visits" }).ranked, 55);
-assert.equal(run({ sort: "plays" }).ranked, 22);
-assert.equal(run({ sort: "players" }).ranked, 19);
-assert.equal(run({ sort: "load" }).ranked, 41);
-assert.equal(run({ sort: "weight" }).ranked, 35);
-assert.equal(run({ sort: "rating" }).ranked, 20);
-assert.equal(run({ sort: "phone" }).ranked, 197);
+assert.equal(run({ sort: "load", dir: 1 }).rows[0].name, "Ruhrside");
+assert.equal(run({ sort: "daily" }).rows[1].name, "Bike Around NYC");
+for (const [sort, count] of Object.entries({
+  visits: 24,
+  plays: 7,
+  players: 7,
+  load: 20,
+  weight: 18,
+  rating: 11,
+  phone: 77,
+}))
+  assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
 assert.equal(run({ saved: true }).rows.length, 0);
 // A source may have recorded no visits. That's more information than a blank.
@@ -138,7 +177,7 @@ const bridge = run({ q: "Golden Gate Bridge" }).rows;
 assert.equal(bridge.find((w) => w.url === "https://sfroadzipper.com/").phone, "touch");
 assert.equal(bridge.find((w) => w.url === "https://cargoshipcaptain.com/").phone, "limited");
 let sorts = 0;
-for (const key of Object.keys(E.sortTypes))
+for (const key of Object.keys(E.sortTypes).filter((k) => k !== "relevance"))
   for (const dir of [1, -1])
     for (const filter of [
       {},
@@ -146,6 +185,7 @@ for (const key of Object.keys(E.sortTypes))
       { q: "New York" },
       { device: "touch" },
       { multiple: true },
+      { openSource: true },
       { activity: "Drive" },
       { country: "United States" },
       { measured: true },
@@ -208,7 +248,8 @@ const elements = Object.fromEntries(
 );
 elements.filterArea.hidden = true;
 for (const k of ["measured", "multiple"]) elements[k].type = "checkbox";
-let mem = new Map();
+let mem = new Map(),
+  launches = 0;
 const ctx = vm.createContext({
   document: {
     body: el("body"),
@@ -219,7 +260,13 @@ const ctx = vm.createContext({
     querySelectorAll() {
       return [];
     },
-    querySelector() {
+    querySelector(key) {
+      if (key === "#results .worldLink")
+        return {
+          click() {
+            launches++;
+          },
+        };
       return null;
     },
     addEventListener(name, fn) {
@@ -242,19 +289,29 @@ const ctx = vm.createContext({
 });
 const evaluate = (code) => vm.runInContext(code, ctx);
 evaluate(source);
+evaluate(search);
 evaluate(engine);
 evaluate(app);
 const results = () => elements.results.innerHTML;
 const itemCount = () => results().match(/data-row="/g)?.length || 0;
 assert.equal(itemCount(), 30);
-assert.equal(elements.count.textContent, "577");
+assert.equal(elements.count.textContent, String(N));
 assert.equal(elements.featured.innerHTML.match(/<article/g).length, 3);
-assert(results().includes("35,488"));
-assert(results().includes("Earth (Modded)"));
+assert(results().includes("7,850"));
+assert(results().includes("Swingverse"));
+function checkLinks(markup, count) {
+  const links = markup.match(/<a [^>]+class="worldLink"[^>]*>/g) || [];
+  assert.equal(links.length, count);
+  for (const link of links) assert.match(link, /target="_blank" rel="noopener noreferrer"/);
+  assert.equal((markup.match(/data-open="/g) || []).length, count);
+}
+checkLinks(elements.featured.innerHTML, 3);
+checkLinks(results(), 30);
 assert(!results().includes("undefined"));
 elements.more.onclick();
 assert.equal(itemCount(), 60);
 elements.grid.onclick();
+checkLinks(results(), 60);
 assert(results().includes('class="gallery"'));
 assert.equal(itemCount(), 60);
 elements.list.onclick();
@@ -273,7 +330,7 @@ assert(results().includes("Fly Around SG"));
 elements.resetFilters.onclick();
 assert.equal(itemCount(), 30);
 elements.home.onclick();
-for (const key of Object.keys(E.sortTypes)) {
+for (const key of Object.keys(E.sortTypes).filter((k) => k !== "relevance")) {
   elements.sort.onchange({ target: { value: key } });
   assert(!results().includes("undefined"));
   assert.equal((results().match(/aria-sort=/g) || []).length, 1, key);
@@ -304,6 +361,9 @@ for (let i = 0; i < worlds.length; i++) {
   assert(page.includes('id="panelTitle"'));
   assert.equal(page.includes("Creator unconfirmed"), !w.maker);
   assert(page.includes(w.url.replaceAll("&", "&amp;")), w.name);
+  assert(page.includes(w.evidence.url), w.name);
+  if (w.license) assert(page.includes(w.license.url) && page.includes(w.license.spdx + " license"));
+  assert.equal(page.includes("<h3>Open source</h3>"), !!w.license);
   assert.equal(page.includes("could not be verified"), !!w.unconfirmed);
   if (w.signals?.["Neon Gamewall"]) assert(page.includes("Arcade visits"));
   if (w.signals?.VibeGameBox) assert(page.includes("VibeGameBox"));
@@ -346,7 +406,8 @@ for (const event of [{ isComposing: true }, { keyCode: 229 }]) {
   assert.equal(evaluate("state.q"), "東京");
 }
 elements.q.keydown({ key: "Enter", preventDefault() {} });
-assert(elements.dialog.open);
+assert.equal(launches, 1);
+assert(!elements.dialog.open);
 elements.dismiss.onclick();
 elements.q.input({ target: { value: "Kōenji & 多摩" } });
 assert.equal(new URLSearchParams(ctx.location.hash.slice(1)).get("q"), "Kōenji & 多摩");
@@ -365,5 +426,25 @@ evaluate("detail(worlds[0]);persistSave(worlds[0].id)");
 assert.equal(elements.notice.parentElement, elements.dialog);
 assert.deepEqual(run({ q: "multiplayer" }).rows, run({ multiple: true }).rows);
 const touchTokyo = run({ q: "Tokyo", sort: "phone", device: "touch" }).rows;
-assert.equal(touchTokyo[0].name, "Earth (Modded)");
+assert(touchTokyo.length && touchTokyo.every((w) => w.phone === "touch"));
+elements.home.onclick();
+elements.openSource.onclick();
+assert.equal(ctx.location.hash, "#open=1");
+assert.equal(elements.count.textContent, String(summary.openSource));
+elements.q.input({ target: { value: "london biek" } });
+assert.equal(ctx.location.hash, "#q=london+biek&open=1");
+assert.equal(elements.sort.value, "relevance");
+assert.match(elements.correction.textContent, /london bike/);
+elements.correction.onclick();
+assert.equal(elements.q.value, "london bike");
+assert(elements.correction.hidden);
+evaluate("readSearchLink()");
+assert.equal(elements.openSource.attrs["aria-pressed"], "true");
+assert(results().includes("Boris Bikes"));
+elements.sort.onchange({ target: { value: "rating" } });
+elements.q.input({ target: { value: "london" } });
+assert.equal(elements.sort.value, "rating");
+elements.resetFilters.onclick();
+assert.equal(elements.openSource.attrs["aria-pressed"], "false");
+assert.equal(ctx.location.hash, "#q=london");
 console.log("Modal storage warning, multiplayer search and device ordering passed.");

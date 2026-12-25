@@ -1,41 +1,62 @@
 "use strict";
 
-// A link is a lead. The person sharing a world can be different from its author.
-// Count the evidence people can inspect without inferring ownership from handles.
-function evidence(world) {
-  const links = [...world.sources, world.post].filter(Boolean).map((s) => new URL(s));
-  const post = links.some(
-    (u) => /^(x|twitter)\.com$/.test(u.hostname) && /^\/[^/]+\/status\/\d+/.test(u.pathname),
-  );
-  // Slop Cities is an index that lists multiple projects.
-  const repo = links.some(
-    (u) =>
-      u.hostname === "github.com" &&
-      /^\/[^/]+\/[^/]+\/?$/.test(u.pathname) &&
-      !/^\/zz85\/slop-cities\/?$/.test(u.pathname),
-  );
-  return { post, repo };
+// The review is manual. CI checks that the reviewed links travel with each entry.
+const project = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/i;
+const status = /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/\d+$/;
+const linkedIn = /^https:\/\/www\.linkedin\.com\/posts\/[\w-]+-activity-\d+-[\w-]+$/;
+const showcase =
+  /^https:\/\/(?:developers\.openai\.com\/showcase\/|astra-games\.ycombinator\.com\/g\/)[\w-]+\/?$/;
+const acceptedLicenses = new Set(["MIT", "Apache-2.0", "GPL-3.0", "AGPL-3.0"]);
+
+function evidence(w) {
+  const fail = (why) => {
+    throw Error((w.name || w.id) + " — " + why);
+  };
+  if (!w.maker?.trim() || w.unconfirmed || w.interstitial)
+    fail("missing credit or uncertain launch");
+  const { kind, url } = w.evidence || {};
+  if (!url || !w.sources?.includes(url) || url === w.url) fail("missing public evidence");
+  if (
+    w.repo &&
+    (!project.test(w.repo) || /\/zz85\/slop-cities$/i.test(w.repo) || !w.sources.includes(w.repo))
+  )
+    fail("expected project repository");
+  if (w.post && ((!status.test(w.post) && !linkedIn.test(w.post)) || !w.sources.includes(w.post)))
+    fail("expected specific post");
+  if (!(
+    (kind === "repo" && url === w.repo) ||
+    (kind === "post" && url === w.post) ||
+    (kind === "showcase" && showcase.test(url))
+  ))
+    fail("source does not match evidence");
+  if (w.license) {
+    const { spdx, url: file } = w.license;
+    if (
+      !w.repo ||
+      !acceptedLicenses.has(spdx) ||
+      !file?.startsWith(w.repo + "/blob/") ||
+      !/\/(?:LICENSE(?:\.[\w]+)?|README\.md#L\d+)$/.test(file) ||
+      new URL(file).pathname !== file.slice("https://github.com".length).split("#")[0]
+    )
+      fail("missing project code license");
+  }
+  return kind;
 }
 
 function audit(worlds) {
-  const rows = worlds.map((w) => ({ ...evidence(w), maker: w.maker }));
-  const credited = rows.filter((w) => w.maker);
-  const withLinks = credited.filter((w) => w.post || w.repo);
+  const types = worlds.map(evidence);
   return {
     total: worlds.length,
-    credited: credited.length,
-    labels: new Set(credited.map((w) => w.maker)).size,
-    creditedWithLink: withLinks.length,
-    withRepo: withLinks.filter((w) => w.repo).length,
-    withPost: withLinks.filter((w) => w.post).length,
-    withBoth: withLinks.filter((w) => w.post && w.repo).length,
-    creditedFromOtherSources: credited.length - withLinks.length,
-    missing: worlds.filter((w) => !w.maker).map((w) => w.name),
-    unconfirmed: worlds.filter((w) => w.unconfirmed).length,
-    intermediate: worlds.filter((w) => w.interstitial).length,
+    labels: new Set(worlds.map((w) => w.maker)).size,
+    byEvidence: Object.fromEntries(
+      ["repo", "post", "showcase"].map((kind) => [kind, types.filter((t) => t === kind).length]),
+    ),
+    withRepo: worlds.filter((w) => w.repo).length,
+    withPost: worlds.filter((w) => w.post).length,
+    withBoth: worlds.filter((w) => w.post && w.repo).length,
+    openSource: worlds.filter((w) => w.license).length,
   };
 }
-
 module.exports = { audit, evidence };
 
 if (require.main === module) {

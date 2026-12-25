@@ -48,7 +48,7 @@
             aria-label="Search by city, place, world or creator"
             placeholder="Search cities, worlds, creators…"
             id="q"
-            maxlength="110"
+            maxlength="512"
           />
           <button
             id="clear"
@@ -87,6 +87,15 @@
             <h1 id="heading">All worlds</h1>
             <span class="count" id="count" aria-live="polite"></span>
           </div>
+          <button
+            id="openSource"
+            class="ctrl"
+            aria-pressed="false"
+            title="Only worlds with an open-source code license"
+          >
+            <span data-icon="code"></span>
+            Open source
+          </button>
           <div class="options">
             <button class="ctrl" id="filters" aria-expanded="false" aria-controls="filterArea">
               <span data-icon="sliders"></span>
@@ -158,6 +167,7 @@
           <button class="text-btn" id="resetFilters">Reset filters</button>
         </div>
         <div id="applied" hidden></div>
+        <button id="correction" class="text-btn" hidden></button>
         <div class="meta">
           <button id="about">
             <span data-icon="info"></span>
@@ -189,6 +199,7 @@
     <div id="notice" role="status" aria-live="polite"></div>
     <noscript>Enable JavaScript to search this catalog.</noscript>
     <script src="data/catalog.js"></script>
+    <script src="src/search.js"></script>
     <script src="src/engine.js"></script>
     <script src="src/app.js"></script>
   </body>

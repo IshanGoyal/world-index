@@ -1,32 +1,7 @@
-// Each entry links to the people or directories that supplied its facts.
+// Each entry links to a reviewed project repository, public post or showcase.
 const catalog = {
   "date": "2026-12-25",
   "worlds": [
-    {
-      "id": "4344bf21468e",
-      "url": "https://aachen.3dcity.live/",
-      "terms": [
-        "DE",
-        "walk",
-        "Aix-la-Chapelle"
-      ],
-      "name": "Aachen in 3D",
-      "place": "Aachen",
-      "maker": "3dcity.live",
-      "country": "Germany",
-      "checked": "2026-12-22",
-      "summary": "Walkable city from official building data, with live weather and timetables",
-      "center": [
-        50.7764,
-        6.0839
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
     {
       "id": "5f46f029cd8a",
       "url": "https://babitour.baravtc.ci/",
@@ -47,48 +22,18 @@ const catalog = {
         -4.02
       ],
       "sources": [
+        "https://x.com/hadjidoro/status/2135838134084755660",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/hadjidoro/status/2135838134084755660",
       "modes": [
         "Drive",
         "Fly"
-      ]
-    },
-    {
-      "id": "2570e4f7ccd5",
-      "url": "https://bike-addis-ababa.pages.dev/",
-      "terms": [
-        "ET",
-        "drive",
-        "bike",
-        "motorbike",
-        "Bole Road",
-        "Meskel Square"
       ],
-      "name": "Bike Addis Ababa",
-      "place": "Addis Ababa",
-      "maker": "Melan Shifa",
-      "country": "Ethiopia",
-      "checked": "2026-12-25",
-      "summary": "Ride a motorbike or a bicycle along Bole Road, from Meskel Square to the airport",
-      "model": "Claude",
-      "center": [
-        9.0107,
-        38.7629
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/melanshifa/status/2135667746222555338",
-      "added": "2026-12-23",
-      "controls": "Steer with Left and Right. Use Pedal or Brake.",
-      "phone": "touch",
-      "modes": [
-        "Drive",
-        "Cycle",
-        "Ride"
-      ]
+      "post": "https://x.com/hadjidoro/status/2135838134084755660",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hadjidoro/status/2135838134084755660"
+      }
     },
     {
       "id": "de995caae043",
@@ -111,103 +56,23 @@ const catalog = {
         38.75
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/nguseyxc92/merkato_minibus"
+        "https://github.com/nguseyxc92/merkato_minibus",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Transit"
-      ]
-    },
-    {
-      "id": "65d7a462f082",
-      "url": "https://adliswil.rogatty.ch/",
-      "terms": [
-        "CH",
-        "walk",
-        "multiplayer",
-        "missions",
-        "Zuerich",
-        "Zurich"
       ],
-      "name": "Adliswil",
-      "place": "Adliswil",
-      "country": "Switzerland",
-      "checked": "2026-12-22",
-      "summary": "A quiet walk through the town and the Sihl valley",
-      "center": [
-        47.3119,
-        8.5246
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "718aa07a5ced",
-      "url": "https://gta-ahmedabad.thehardik.in/",
-      "terms": [
-        "IN",
-        "walk",
-        "bike",
-        "drive",
-        "transit",
-        "missions",
-        "Gujarat"
-      ],
-      "name": "GTA Ahmedabad",
-      "place": "Ahmedabad",
-      "maker": "Hardik, Nisarg",
-      "country": "India",
-      "checked": "2026-12-24",
-      "summary": "Explore the city on foot, by bicycle, scooter or rickshaw, or take the Metro and the BRTS",
-      "center": [
-        23.0225,
-        72.573
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Drive",
-        "Transit"
-      ]
-    },
-    {
-      "id": "644ff39aa747",
-      "url": "https://www.gta-alcorcon.com/",
-      "terms": [
-        "ES",
-        "walk",
-        "drive",
-        "bike",
-        "multiplayer"
-      ],
-      "name": "GTA Alcorcón",
-      "place": "Alcorcón",
-      "country": "Spain",
-      "checked": "2026-12-22",
-      "summary": "The town by car, bicycle or on foot, with traffic, trains and the metro",
-      "center": [
-        40.3458,
-        -3.8249
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Drive",
-        "Cycle"
-      ]
+      "repo": "https://github.com/nguseyxc92/merkato_minibus",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/nguseyxc92/merkato_minibus/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/nguseyxc92/merkato_minibus"
+      }
     },
     {
       "id": "3d7082b92f62",
@@ -228,69 +93,22 @@ const catalog = {
         76.9457
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/bess1lie/bus_almaty_212"
+        "https://github.com/bess1lie/bus_almaty_212",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive",
         "Transit"
-      ]
-    },
-    {
-      "id": "88268e9c9c56",
-      "url": "https://www.altenburg.world/",
-      "terms": [
-        "DE",
-        "walk",
-        "history"
       ],
-      "name": "Altenburg.world",
-      "place": "Altenburg",
-      "maker": "Michael Herrmann",
-      "country": "Germany",
-      "checked": "2026-12-22",
-      "summary": "The Christmas market, the castle and the island zoo, now and in past centuries",
-      "center": [
-        50.985,
-        12.434
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "d340aacb96ea",
-      "url": "https://experienceamaravati.app/",
-      "terms": [
-        "IN",
-        "walk",
-        "bike",
-        "transit",
-        "boat"
-      ],
-      "name": "Experience Amaravati",
-      "place": "Amaravati",
-      "maker": "Vinay Pinnaka",
-      "country": "India",
-      "checked": "2026-12-25",
-      "summary": "Cycle and walk through the planned capital of Andhra Pradesh, take the metro or cross the Krishna by water taxi",
-      "center": [
-        16.52,
-        80.514
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/vinay4B7/status/2136376561406484677",
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Transit",
-        "Sail"
-      ]
+      "repo": "https://github.com/bess1lie/bus_almaty_212",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/bess1lie/bus_almaty_212/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/bess1lie/bus_almaty_212"
+      }
     },
     {
       "id": "437cab632505",
@@ -319,115 +137,19 @@ const catalog = {
         -72.5301
       ],
       "sources": [
+        "https://x.com/shreyanshmisra6/status/2128260645573521883",
         "https://roamhere.org/"
+      ],
+      "multi": true,
+      "modes": [
+        "Walk",
+        "Cycle"
       ],
       "post": "https://x.com/shreyanshmisra6/status/2128260645573521883",
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "6b5ba14a343e",
-      "url": "https://amsterdamschaatsen.com/",
-      "terms": [
-        "NL",
-        "missions"
-      ],
-      "name": "Amsterdam Schaatsen",
-      "place": "Amsterdam",
-      "maker": "Gijs",
-      "country": "Netherlands",
-      "checked": "2026-12-24",
-      "summary": "Skate the frozen canals past the Damrak houses, the Westertoren and the Magere Brug, or try for a fast lap",
-      "center": [
-        52.3752,
-        4.896
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/GijsCO_/status/2136127197064921222",
-      "modes": [
-        "Explore"
-      ]
-    },
-    {
-      "id": "d02a396e2ee9",
-      "url": "https://umichsimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "Big House",
-        "Campus",
-        "College",
-        "Michigan",
-        "UMich",
-        "University",
-        "University of Michigan",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Michigan Simulator",
-      "place": "Ann Arbor",
-      "maker": "Levi Kaplan",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Ann Arbor in the snow, from North Campus to the Big House, with a golf course",
-      "center": [
-        42.278,
-        -83.7382
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/l3vikaplan/status/2127779603360231726",
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "2641fd082cd8",
-      "url": "https://www.tarifas.cab/",
-      "terms": [
-        "GR",
-        "drive",
-        "multiplayer",
-        "missions",
-        "taxi",
-        "Athina",
-        "Αθήνα"
-      ],
-      "name": "TARIFAS.cab",
-      "place": "Athens",
-      "maker": "Christos Porios",
-      "country": "Greece",
-      "checked": "2026-12-25",
-      "summary": "Drive a taxi through Athens among other players. In Greek. Talks with passengers cost extra",
-      "center": [
-        37.9755,
-        23.7348
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/ChristosPorios/status/2135843354692796558",
-      "added": "2026-12-23",
-      "controls": "Drive a taxi in Athens. Greek interface.",
-      "report": {
-        "amount": 308,
-        "unit": "players",
-        "window": "Before free credits ended",
-        "date": "2026-12-24",
-        "source": "https://roamhere.org/"
-      },
-      "multi": true,
-      "modes": [
-        "Drive"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/shreyanshmisra6/status/2128260645573521883"
+      }
     },
     {
       "id": "4abc585884e2",
@@ -459,15 +181,20 @@ const catalog = {
         -84.3963
       ],
       "sources": [
+        "https://x.com/saahilshah178/status/2128331600253620289",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/saahilshah178/status/2128331600253620289",
       "modes": [
         "Walk",
         "Cycle",
         "Drive",
         "Fly"
-      ]
+      ],
+      "post": "https://x.com/saahilshah178/status/2128331600253620289",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/saahilshah178/status/2128331600253620289"
+      }
     },
     {
       "id": "de12f8bdba01",
@@ -498,14 +225,19 @@ const catalog = {
         -84.3963
       ],
       "sources": [
+        "https://x.com/anikethcheluva/status/2128217030713377017",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/anikethcheluva/status/2128197603221283129",
       "multi": true,
       "modes": [
         "Walk",
         "Drive"
-      ]
+      ],
+      "post": "https://x.com/anikethcheluva/status/2128217030713377017",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/anikethcheluva/status/2128217030713377017"
+      }
     },
     {
       "id": "c12987599139",
@@ -531,46 +263,22 @@ const catalog = {
         -84.3898
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/scootsmagoo/hood-sandbox"
+        "https://github.com/scootsmagoo/hood-sandbox",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "8ba15166c4fe",
-      "url": "https://ut-austin-simulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "Campus",
-        "College",
-        "Texas",
-        "UT Austin",
-        "University",
-        "University of Texas at Austin",
-        "USA",
-        "United States of America"
       ],
-      "name": "Forty Acres",
-      "place": "Austin",
-      "maker": "Palash Pawar",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of UT Austin on foot or by scooter, with twelve white squirrels to find",
-      "center": [
-        30.2849,
-        -97.7341
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/palashpawar7/status/2128201025538699319",
-      "modes": [
-        "Walk"
-      ]
+      "repo": "https://github.com/scootsmagoo/hood-sandbox",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/scootsmagoo/hood-sandbox/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/scootsmagoo/hood-sandbox"
+      }
     },
     {
       "id": "77241e1e3221",
@@ -595,68 +303,22 @@ const catalog = {
         -97.7474
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/rayha-m/lone-star-run"
-      ],
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
-    },
-    {
-      "id": "ca0ee9e43772",
-      "url": "https://run.httpd.app/bin/gtv7/",
-      "terms": [
-        "AT",
-        "walk",
-        "drive"
-      ],
-      "name": "GTV 7",
-      "place": "Austria (whole country)",
-      "maker": "protomikron",
-      "country": "Austria",
-      "checked": "2026-12-22",
-      "summary": "Explore and drive through Austria. Needs a strong computer",
-      "model": "AI agent, model not stated",
-      "center": [
-        47.594,
-        14.1246
-      ],
-      "sources": [
+        "https://github.com/rayha-m/lone-star-run",
         "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "13a8d05b6bb9",
-      "url": "https://verlagkawerau.de/historical-city-tour/",
-      "terms": [
-        "DE",
-        "walk",
-        "fly",
-        "missions",
-        "history"
       ],
-      "name": "Historical City Tour",
-      "place": "Baden-Baden",
-      "maker": "Lukas Kawerau",
-      "country": "Germany",
-      "checked": "2026-12-22",
-      "summary": "The spa town in 1821, 1848, 1869 and 1879, on foot or in flight",
-      "center": [
-        48.7606,
-        8.2398
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
+      "repo": "https://github.com/rayha-m/lone-star-run",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/rayha-m/lone-star-run/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/rayha-m/lone-star-run"
+      }
     },
     {
       "id": "eeba643d96b8",
@@ -678,13 +340,18 @@ const catalog = {
         49.85
       ],
       "sources": [
+        "https://x.com/baktiyargasanov/status/2136441570278920395",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/baktiyargasanov/status/2136441570278920395",
       "modes": [
         "Fly",
         "Drive"
-      ]
+      ],
+      "post": "https://x.com/baktiyargasanov/status/2136441570278920395",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/baktiyargasanov/status/2136441570278920395"
+      }
     },
     {
       "id": "4bf515be2750",
@@ -707,96 +374,19 @@ const catalog = {
         7.5473
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/junkibunki/Bamla.ch"
+        "https://github.com/junkibunki/Bamla.ch",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "8552f8d6d5ff",
-      "url": "https://flyaroundbkk.vercel.app/",
-      "terms": [
-        "TH",
-        "fly",
-        "Krung Thep",
-        "กรุงเทพ"
       ],
-      "name": "Bangkok in 3D",
-      "place": "Bangkok",
-      "maker": "praneel",
-      "country": "Thailand",
-      "checked": "2026-12-25",
-      "summary": "Fly a jet-powered tuk-tuk over the whole city, from Wat Arun to the Skytrain at Siam, in sun, rain or storm",
-      "center": [
-        13.7457,
-        100.5341
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/praneelmkdir/status/2136225666412499097",
-      "modes": [
-        "Fly"
-      ]
-    },
-    {
-      "id": "9ed0f4b2f552",
-      "url": "https://barceloneta.vercel.app/",
-      "terms": [
-        "ES",
-        "walk",
-        "Catalonia",
-        "Catalunya",
-        "barna"
-      ],
-      "name": "Passeig Marítim de la Barceloneta",
-      "place": "Barcelona",
-      "maker": "taras, Agent Swarm",
-      "country": "Spain",
-      "checked": "2026-12-24",
-      "summary": "Walk the seafront at sunrise, from the Peix to the Hotel W",
-      "center": [
-        41.3795,
-        2.1925
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/voidisomorphism/status/2136018038088753234",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "be64073c1170",
-      "url": "https://bike-through-barcelona.algernon.workers.dev/",
-      "terms": [
-        "ES",
-        "drive",
-        "Catalonia",
-        "Catalunya",
-        "barna"
-      ],
-      "name": "Scooter through Barcelona",
-      "place": "Barcelona",
-      "maker": "theletterf",
-      "country": "Spain",
-      "checked": "2026-12-23",
-      "summary": "Ride an electric scooter anywhere in Barcelona between the Ronda de Dalt and the sea",
-      "center": [
-        41.3822,
-        2.16
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Drive"
-      ]
+      "repo": "https://github.com/junkibunki/Bamla.ch",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/junkibunki/Bamla.ch"
+      }
     },
     {
       "id": "c986afa40a3a",
@@ -825,49 +415,18 @@ const catalog = {
         -91.18
       ],
       "sources": [
+        "https://x.com/franzescuzar/status/2128346414451441822",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/franzescuzar/status/2128347344651583675",
       "modes": [
         "Walk",
         "Cycle"
-      ]
-    },
-    {
-      "id": "c0f325069383",
-      "url": "https://pkusimulator.com/",
-      "terms": [
-        "CN",
-        "walk",
-        "bike",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Peking",
-        "Peking University",
-        "University",
-        "Weiming Lake",
-        "北京",
-        "北京大学"
       ],
-      "name": "PKU Simulator 燕园情",
-      "place": "Beijing",
-      "maker": "Pin Chen",
-      "country": "China",
-      "checked": "2026-12-22",
-      "summary": "The campus of Peking University around Weiming Lake, made by students and former students",
-      "center": [
-        39.9928,
-        116.3055
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "post": "https://x.com/franzescuzar/status/2128346414451441822",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/franzescuzar/status/2128346414451441822"
+      }
     },
     {
       "id": "d2b37c56b3f0",
@@ -894,136 +453,19 @@ const catalog = {
         77.6389
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/subho004/atlas"
+        "https://github.com/subho004/atlas",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Fly"
-      ]
-    },
-    {
-      "id": "6c54ac584e53",
-      "url": "https://pracosm.itch.io/cubbon-park",
-      "terms": [
-        "IN",
-        "walk",
-        "BLR",
-        "Bangalore",
-        "Karnataka",
-        "ಬೆಂಗಳೂರು"
       ],
-      "name": "Cubbon Park",
-      "place": "Bengaluru",
-      "maker": "Shardul",
-      "country": "India",
-      "checked": "2026-12-25",
-      "summary": "Be a palm squirrel in the real park. Climb the trees, look for food and stay in the shade when a kite is circling",
-      "model": "Claude Opus 5.6",
-      "center": [
-        12.9763,
-        77.5929
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/pracosm/status/2136452843100143628",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "2848e1b08bd5",
-      "url": "https://map.blrstartup.club/",
-      "terms": [
-        "IN",
-        "walk",
-        "BLR",
-        "Bangalore",
-        "Karnataka",
-        "ಬೆಂಗಳೂರು"
-      ],
-      "name": "Indiranagar in 3D",
-      "place": "Bengaluru",
-      "maker": "axit",
-      "country": "India",
-      "checked": "2026-12-22",
-      "summary": "The Indiranagar district on foot, with company offices and places to eat",
-      "center": [
-        12.9719,
-        77.6412
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/0xaxit/status/2106375041269342691",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "dcd1545dd1b7",
-      "url": "https://enthusiastic-gentleness-production-315b8b8f.up.railway.app/",
-      "terms": [
-        "IN",
-        "walk",
-        "BLR",
-        "Bangalore",
-        "Campus",
-        "College",
-        "Karnataka",
-        "University",
-        "ಬೆಂಗಳೂರು"
-      ],
-      "name": "MAHE Bengaluru",
-      "place": "Bengaluru",
-      "maker": "Nishant",
-      "country": "India",
-      "checked": "2026-12-22",
-      "summary": "The campus from the hostel to the cricket terraces, free or against the clock",
-      "center": [
-        13.148,
-        77.614
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "ccb5d6216c62",
-      "url": "https://claude.ai/artifact/FXiHkP8YHNai5YCGENAKXa",
-      "terms": [
-        "IN",
-        "bike",
-        "drive",
-        "BLR",
-        "Bangalore",
-        "Karnataka",
-        "ಬೆಂಗಳೂರು"
-      ],
-      "name": "Ride Bangalore",
-      "place": "Bengaluru",
-      "maker": "Saksham Keshri",
-      "country": "India",
-      "checked": "2026-12-23",
-      "summary": "Cycle beneath the metro on Mahatma Gandhi Road or pick a tree-lined street in Cubbon Park",
-      "model": "Claude Opus 5.6",
-      "center": [
-        12.9754,
-        77.6065
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/sakshamkeshri/status/2135563939375394827",
-      "modes": [
-        "Cycle",
-        "Drive"
-      ]
+      "repo": "https://github.com/subho004/atlas",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/subho004/atlas"
+      }
     },
     {
       "id": "57ba90a091bd",
@@ -1056,12 +498,17 @@ const catalog = {
         -122.2585
       ],
       "sources": [
+        "https://x.com/rikh1l/status/2127312116453687791",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/rikh1l/status/2127312116453687791",
       "modes": [
         "Walk"
-      ]
+      ],
+      "post": "https://x.com/rikh1l/status/2127312116453687791",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rikh1l/status/2127312116453687791"
+      }
     },
     {
       "id": "7e90bf79e382",
@@ -1084,83 +531,19 @@ const catalog = {
         13.3951
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/contactnasriimen-ctrl/berlin-life-3d"
+        "https://github.com/contactnasriimen-ctrl/berlin-life-3d",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Transit"
-      ]
-    },
-    {
-      "id": "b471606485d6",
-      "url": "https://hokiesimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "multiplayer",
-        "Campus",
-        "College",
-        "University",
-        "Virginia",
-        "Virginia Tech",
-        "USA",
-        "United States of America"
       ],
-      "name": "Hokie Simulator",
-      "place": "Blacksburg",
-      "maker": "nikhil Jivan",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Virginia Tech and Blacksburg on foot, by bike or on a scooter, with other players",
-      "center": [
-        37.2284,
-        -80.4234
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/nikhiljivan_/status/2128201726503072101",
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "62769ec6028f",
-      "url": "https://iusimiulator.netlify.app/",
-      "terms": [
-        "US",
-        "walk",
-        "fly",
-        "Campus",
-        "College",
-        "Indiana",
-        "Indiana University",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Limestone & Leaves",
-      "place": "Bloomington",
-      "maker": "Grant Seitz",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "An autumn afternoon at Indiana University, on foot or in the air",
-      "center": [
-        39.1682,
-        -86.523
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
+      "repo": "https://github.com/contactnasriimen-ctrl/berlin-life-3d",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/contactnasriimen-ctrl/berlin-life-3d"
+      }
     },
     {
       "id": "a16ee7a62ec1",
@@ -1190,12 +573,12 @@ const catalog = {
         -74.076
       ],
       "sources": [
-        "https://roamhere.org/",
         "https://github.com/juliannunezbarrero/bogotown",
+        "https://x.com/JulianNunezB/status/2136161482333175950",
+        "https://roamhere.org/",
         "https://neongamewall.com/game/bogotown",
         "https://vibegamebox.com/games/bogotown/"
       ],
-      "post": "https://x.com/JulianNunezB/status/2136161482333175950",
       "added": "2026-12-24",
       "controls": "WASD · E to interact · touch",
       "phone": "touch",
@@ -1230,49 +613,16 @@ const catalog = {
       },
       "model": "Opus 5.6",
       "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/bogotown-1200.webp"
-    },
-    {
-      "id": "2a9d74341576",
-      "url": "https://game.bonndrive.de/",
-      "terms": [
-        "DE",
-        "drive",
-        "missions",
-        "Rhine, 1986"
-      ],
-      "name": "Bonn Drive",
-      "place": "Bonn",
-      "maker": "Johannes Leimbach",
-      "country": "Germany",
-      "checked": "2026-12-25",
-      "summary": "Jobs, races and police chases in the real Bonn, in the look of 1986",
-      "center": [
-        50.7353,
-        7.1025
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://vibegamebox.com/games/bonn-drive/"
-      ],
-      "added": "2026-12-20",
-      "controls": "WASD · Enter to change vehicle",
-      "phone": "touch",
-      "modes": [
-        "Drive"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/bonn-drive/",
-          "plays": 48,
-          "players": 46,
-          "plays7d": 48,
-          "players7d": 46,
-          "avgSeconds": 135,
-          "retained60": 52
-        }
+      "imageSource": "https://neongamewall.com/thumbs/bogotown-1200.webp",
+      "post": "https://x.com/JulianNunezB/status/2136161482333175950",
+      "repo": "https://github.com/juliannunezbarrero/bogotown",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/juliannunezbarrero/bogotown/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/juliannunezbarrero/bogotown"
       }
     },
     {
@@ -1299,138 +649,17 @@ const catalog = {
         -71.1054
       ],
       "sources": [
+        "https://x.com/alle_gr_a/status/2129685135369105560",
         "https://roamhere.org/"
+      ],
+      "modes": [
+        "Walk"
       ],
       "post": "https://x.com/alle_gr_a/status/2129685135369105560",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "09e3f0e4a28c",
-      "url": "https://gta7.sebland.com/",
-      "terms": [
-        "US",
-        "walk",
-        "drive",
-        "fly",
-        "boat",
-        "multiplayer",
-        "Massachusetts",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Grand Theft Allston",
-      "place": "Boston",
-      "maker": "Sam McGrail",
-      "country": "United States",
-      "checked": "2026-12-23",
-      "summary": "Walk along Tremont Street, take a boat across Boston Harbor or fly over the Common in Peaceful Mode",
-      "center": [
-        42.3563,
-        -71.0623
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/boston25/status/2125966832561504682",
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Drive",
-        "Fly",
-        "Sail"
-      ]
-    },
-    {
-      "id": "0b31c63042cb",
-      "url": "https://nusimulator.keivalya.com/",
-      "terms": [
-        "US",
-        "walk",
-        "Campus",
-        "College",
-        "Massachusetts",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Northeastern Simulator",
-      "place": "Boston",
-      "maker": "Keivalya Pandya",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Boston campus of Northeastern University with the weather of today",
-      "center": [
-        42.3398,
-        -71.0892
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/KeivalyaP/status/2127889958627368993",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "2fcbf2ef92e9",
-      "url": "https://konpfi.github.io/gangstar-braunschweig/",
-      "terms": [
-        "DE",
-        "walk",
-        "drive",
-        "missions"
-      ],
-      "name": "Gangstar Braunschweig",
-      "place": "Braunschweig",
-      "maker": "konpfi",
-      "country": "Germany",
-      "checked": "2026-12-22",
-      "summary": "The Oker island by car and on foot, with lions to find",
-      "center": [
-        52.2647,
-        10.5237
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
-    },
-    {
-      "id": "d11d6bff3025",
-      "url": "https://sdsu-simulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "drive",
-        "Campus",
-        "College",
-        "South Dakota",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Rabbitville",
-      "place": "Brookings",
-      "maker": "Jacob York",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "South Dakota State University and the centre of Brookings, on foot, by car or on a grappling hook",
-      "center": [
-        44.3191,
-        -96.784
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/alle_gr_a/status/2129685135369105560"
+      }
     },
     {
       "id": "20a3c262bc3d",
@@ -1453,13 +682,22 @@ const catalog = {
         -97.7398
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/orzelig/brushy-creek-adventures"
+        "https://github.com/orzelig/brushy-creek-adventures",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/orzelig/brushy-creek-adventures",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/orzelig/brushy-creek-adventures/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/orzelig/brushy-creek-adventures"
+      }
     },
     {
       "id": "929f38fa476a",
@@ -1483,43 +721,22 @@ const catalog = {
         -58.3625
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/tomcerdeira/trapitos"
+        "https://github.com/tomcerdeira/trapitos",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/t0m_c/status/2136119201555259649",
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "4de0aac6d7ca",
-      "url": "https://cairo-rebuilt.pages.dev/",
-      "terms": [
-        "EG",
-        "bike",
-        "fly",
-        "القاهرة"
       ],
-      "name": "Cairo, rebuilt",
-      "place": "Cairo",
-      "maker": "Hamza Shoukry",
-      "country": "Egypt",
-      "checked": "2026-12-24",
-      "summary": "Ride a motorcycle through the streets or fly over the city, from Khan el-Khalili to the pyramids",
-      "model": "Claude Opus 5.6",
-      "center": [
-        30.0478,
-        31.239
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/hamza_shoukry/status/2136159102112055586",
-      "modes": [
-        "Cycle",
-        "Fly"
-      ]
+      "repo": "https://github.com/tomcerdeira/trapitos",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/tomcerdeira/trapitos/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/tomcerdeira/trapitos"
+      }
     },
     {
       "id": "c33678000d11",
@@ -1550,12 +767,18 @@ const catalog = {
         -71.1167
       ],
       "sources": [
+        "https://github.com/dev1niscool/harvard-simulator",
         "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/dev1niscool/harvard-simulator",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/dev1niscool/harvard-simulator"
+      }
     },
     {
       "id": "86f7bc25fd5c",
@@ -1583,12 +806,17 @@ const catalog = {
         -71.0942
       ],
       "sources": [
+        "https://x.com/rivkalipko/status/2127878870502129772",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/rivkalipko/status/2127878870502129772",
       "modes": [
         "Walk"
-      ]
+      ],
+      "post": "https://x.com/rivkalipko/status/2127878870502129772",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rivkalipko/status/2127878870502129772"
+      }
     },
     {
       "id": "d5c6380281f6",
@@ -1616,12 +844,17 @@ const catalog = {
         -71.0942
       ],
       "sources": [
+        "https://x.com/AydenSoderblom/status/2127856396805021737",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/AydenSoderblom/status/2127856396805021737",
       "modes": [
         "Walk"
-      ]
+      ],
+      "post": "https://x.com/AydenSoderblom/status/2127856396805021737",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/AydenSoderblom/status/2127856396805021737"
+      }
     },
     {
       "id": "19db5f93604c",
@@ -1642,141 +875,17 @@ const catalog = {
         -7.6187
       ],
       "sources": [
+        "https://x.com/mastafafoufa/status/2135864336061276302",
         "https://roamhere.org/"
+      ],
+      "modes": [
+        "Cycle"
       ],
       "post": "https://x.com/mastafafoufa/status/2135864336061276302",
-      "modes": [
-        "Cycle"
-      ]
-    },
-    {
-      "id": "1b361b477bb1",
-      "url": "https://claude.ai/artifact/F83rhFHoZC4Ley8QqRsowg",
-      "terms": [
-        "IN",
-        "bike",
-        "Delhi NCR",
-        "Dilli",
-        "National Capital Region",
-        "दिल्ली"
-      ],
-      "name": "Cycling through Chandni Chowk",
-      "place": "Chandni Chowk, Delhi",
-      "maker": "Build Fast with AI",
-      "country": "India",
-      "checked": "2026-12-23",
-      "summary": "Ride through Old Delhi as day turns to night and ring your bell to get past a cow",
-      "center": [
-        28.65124,
-        77.22912
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/BuildFastWithAI/status/2135337837365219406",
-      "modes": [
-        "Cycle"
-      ]
-    },
-    {
-      "id": "5c2bdca1f825",
-      "url": "https://yusufkusibati.com/uncsimulator/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "drive",
-        "multiplayer",
-        "Campus",
-        "College",
-        "North Carolina",
-        "UNC",
-        "University",
-        "University of North Carolina",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Chapel Hill",
-      "place": "Chapel Hill",
-      "maker": "Yusuf Kusibati",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "From Franklin Street to South Campus on foot, by bike or by car, with a campus hunt",
-      "center": [
-        35.9049,
-        -79.0469
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Drive"
-      ]
-    },
-    {
-      "id": "6d9155c9c5e0",
-      "url": "https://eiu-campus-walk.thejasonhowell.chatgpt.site/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "Campus",
-        "College",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "EIU Campus Walk",
-      "place": "Charleston, Illinois",
-      "maker": "Jason Howell",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Eastern Illinois University on foot, by bike or on a skateboard, with the history of its buildings",
-      "center": [
-        39.4818,
-        -88.1756
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/thejasonhowell/status/2133054163760132183",
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "96f3d91fef03",
-      "url": "https://uva-pi.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "Campus",
-        "College",
-        "University",
-        "Virginia",
-        "USA",
-        "United States of America"
-      ],
-      "name": "UVA Simulator",
-      "place": "Charlottesville",
-      "maker": "mythiiXD",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Grounds of the University of Virginia on foot",
-      "center": [
-        38.0336,
-        -78.508
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mastafafoufa/status/2135864336061276302"
+      }
     },
     {
       "id": "fb658e6dbfd9",
@@ -1798,42 +907,17 @@ const catalog = {
         75.4552
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/akashrajeev/messenger-hometown"
+        "https://github.com/akashrajeev/messenger-hometown",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "89c11a454de1",
-      "url": "https://chennai-drive.vercel.app/",
-      "terms": [
-        "IN",
-        "drive",
-        "bike",
-        "Madras",
-        "Tamil Nadu",
-        "சென்னை"
       ],
-      "name": "Chennai Drive",
-      "place": "Chennai",
-      "maker": "Dinesh H",
-      "country": "India",
-      "checked": "2026-12-23",
-      "summary": "Drive or cycle through the streets of Chennai, from Marina Beach to Chennai Central",
-      "center": [
-        13.05,
-        80.282
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/DineshH_22/status/2135643158532981113",
-      "modes": [
-        "Drive",
-        "Cycle"
-      ]
+      "repo": "https://github.com/akashrajeev/messenger-hometown",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/akashrajeev/messenger-hometown"
+      }
     },
     {
       "id": "5c6072b4d952",
@@ -1856,45 +940,17 @@ const catalog = {
         -87.6244
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/nickjturner/ChicagoStreets"
+        "https://github.com/nickjturner/ChicagoStreets",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
-      ]
-    },
-    {
-      "id": "58743775c28a",
-      "url": "https://uchicagosimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "Campus",
-        "College",
-        "Illinois",
-        "University",
-        "USA",
-        "United States of America"
       ],
-      "name": "UChicago Simulator",
-      "place": "Chicago",
-      "maker": "tech dude",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The University of Chicago and Hyde Park, on foot or by bike, with 142 places to find",
-      "center": [
-        41.7886,
-        -87.5987
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/techdude42/status/2127960734705582235",
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "repo": "https://github.com/nickjturner/ChicagoStreets",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/nickjturner/ChicagoStreets"
+      }
     },
     {
       "id": "3c42880e6873",
@@ -1923,156 +979,22 @@ const catalog = {
         -76.9447
       ],
       "sources": [
+        "https://github.com/esemati05/terp-days",
         "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "ee859950d731",
-      "url": "https://umdsimulator.pages.dev/",
-      "terms": [
-        "US",
-        "walk",
-        "fly",
-        "missions",
-        "Campus",
-        "College",
-        "Maryland",
-        "UMD",
-        "University",
-        "University of Maryland",
-        "USA",
-        "United States of America"
       ],
-      "name": "UMD Simulator",
-      "place": "College Park",
-      "maker": "Kerry Luo",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The University of Maryland at full scale. Finish your quests and graduate on time",
-      "center": [
-        38.986,
-        -76.9447
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
-    },
-    {
-      "id": "6f9d7c6f782f",
-      "url": "https://am-simulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "fly",
-        "Aggies",
-        "Campus",
-        "College",
-        "Kyle Field",
-        "Texas",
-        "Texas A&M",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Aggieland",
-      "place": "College Station",
-      "maker": "Joe Z",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of Texas A&M University with Kyle Field, on foot, on a scooter or in the air",
-      "center": [
-        30.6187,
-        -96.3365
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/zhushngshn65450/status/2128022037524533640",
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
-    },
-    {
-      "id": "eab5baf4b112",
-      "url": "https://maroonmap.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "multiplayer",
-        "Aggies",
-        "Campus",
-        "College",
-        "Texas",
-        "Texas A&M",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "MaroonMap",
-      "place": "College Station",
-      "maker": "Joseph M",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of Texas A&M University and 13 of its traditions",
-      "center": [
-        30.6187,
-        -96.3365
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "0a96a35201e6",
-      "url": "https://mizzousimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "drive",
-        "fly",
-        "multiplayer",
-        "Campus",
-        "College",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Mizzou Simulator",
-      "place": "Columbia, Missouri",
-      "maker": "Pierce T.",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The University of Missouri and the centre of Columbia, in the ink style of a comic",
-      "center": [
-        38.9404,
-        -92.3277
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Drive",
-        "Fly"
-      ]
+      "repo": "https://github.com/esemati05/terp-days",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/esemati05/terp-days/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/esemati05/terp-days"
+      }
     },
     {
       "id": "8937f5d24ac7",
@@ -2097,111 +1019,17 @@ const catalog = {
         -81.0274
       ],
       "sources": [
+        "https://github.com/11thandRagde/forever-to-thee",
         "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "d5b4e0e9388e",
-      "url": "https://ohiostatesimulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "multiplayer",
-        "Ohio",
-        "USA",
-        "United States of America"
       ],
-      "name": "Ohio State Simulator",
-      "place": "Columbus",
-      "maker": "Alex",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Oval, the Long Walk and the stadium, on foot, by bike or with a jetpack",
-      "center": [
-        40.0067,
-        -83.0305
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/casx718/status/2128278965437534646",
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
-    },
-    {
-      "id": "09ba8a9fe2dd",
-      "url": "https://oregonstatesimulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Oregon",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Oregon State Simulator",
-      "place": "Corvallis",
-      "maker": "Lester Yu",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of Oregon State University, on foot, by bike or in the air",
-      "center": [
-        44.5638,
-        -123.2794
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
-    },
-    {
-      "id": "898cc561c74e",
-      "url": "https://claude.ai/artifact/4WbBqh5cY4drnr5BALjG63",
-      "terms": [
-        "GB",
-        "walk",
-        "missions",
-        "England",
-        "UK",
-        "Britain"
-      ],
-      "name": "Sent to Coventry",
-      "place": "Coventry",
-      "maker": "Alp",
-      "country": "United Kingdom",
-      "checked": "2026-12-24",
-      "summary": "Walk the city centre and find 62 places, or play the comic shooter against a street gang",
-      "model": "Opus 5.6",
-      "center": [
-        52.4081,
-        -1.5106
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/AlpTheMountain/status/2136017083804656059",
-      "modes": [
-        "Walk"
-      ]
+      "repo": "https://github.com/11thandRagde/forever-to-thee",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/11thandRagde/forever-to-thee"
+      }
     },
     {
       "id": "768d66bd38d8",
@@ -2221,12 +1049,17 @@ const catalog = {
         -44.5238
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil"
+        "https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/dmoliveira/curvelo-3d-minas-gerais-brasil"
+      }
     },
     {
       "id": "095f1af652e5",
@@ -2248,14 +1081,19 @@ const catalog = {
         -64.1838
       ],
       "sources": [
+        "https://x.com/maxijabase/status/2136202038652604573",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/maxijabase/status/2136202038652604573",
       "modes": [
         "Walk",
         "Drive",
         "Fly"
-      ]
+      ],
+      "post": "https://x.com/maxijabase/status/2136202038652604573",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/maxijabase/status/2136202038652604573"
+      }
     },
     {
       "id": "d6199010485a",
@@ -2276,44 +1114,17 @@ const catalog = {
         74.2556
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/Dhruv2430/driveMyCity"
+        "https://github.com/Dhruv2430/driveMyCity",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
-      ]
-    },
-    {
-      "id": "d9504b65bcec",
-      "url": "https://dehradun.pages.dev/",
-      "terms": [
-        "IN",
-        "walk",
-        "drive",
-        "bike",
-        "fly",
-        "missions"
       ],
-      "name": "Doon Valley",
-      "place": "Dehradun",
-      "maker": "Mehul Agrawal",
-      "country": "India",
-      "checked": "2026-12-25",
-      "summary": "Walk, ride, drive or fly from the Ghanta Ghar in Dehradun up to Mussoorie and Landour, or work a shift with a Vikram",
-      "center": [
-        30.3244,
-        78.0418
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/agrawal_mehul/status/2136445114117750865",
-      "modes": [
-        "Walk",
-        "Drive",
-        "Cycle",
-        "Fly"
-      ]
+      "repo": "https://github.com/Dhruv2430/driveMyCity",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Dhruv2430/driveMyCity"
+      }
     },
     {
       "id": "b00e98af8217",
@@ -2341,12 +1152,17 @@ const catalog = {
         77.1968
       ],
       "sources": [
+        "https://x.com/vedantsomw4nshi/status/2136095789600702825",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/vedantsomw4nshi/status/2136095789600702825",
       "modes": [
         "Walk"
-      ]
+      ],
+      "post": "https://x.com/vedantsomw4nshi/status/2136095789600702825",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/vedantsomw4nshi/status/2136095789600702825"
+      }
     },
     {
       "id": "90ba31eba854",
@@ -2369,150 +1185,19 @@ const catalog = {
         90.389
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/djhfnzv/dhaka_escape"
+        "https://github.com/djhfnzv/dhaka_escape",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "fcf3cfcb3fcd",
-      "url": "https://dubai.aiandashish.com/",
-      "terms": [
-        "AE",
-        "bike",
-        "UAE",
-        "دبي"
       ],
-      "name": "Dubai in 3D",
-      "place": "Dubai",
-      "maker": "Ash",
-      "country": "United Arab Emirates",
-      "checked": "2026-12-25",
-      "summary": "Ride a motorbike through the city, step inside a tower for the view and switch to the skyline planned for 2030",
-      "model": "Claude Opus 5.6",
-      "center": [
-        25.1972,
-        55.2744
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/aiandashish/status/2136477080388829344",
-      "modes": [
-        "Ride"
-      ]
-    },
-    {
-      "id": "2dc84002f147",
-      "url": "https://uo-campus-sim.pages.dev/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "Campus",
-        "College",
-        "Oregon",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "UO Campus",
-      "place": "Eugene",
-      "maker": "Justin Hatch",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The University of Oregon and its street trees, on foot, by bike, by scooter or in the air",
-      "center": [
-        44.0448,
-        -123.0726
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/jjhatch11/status/2130369490731028530",
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
-    },
-    {
-      "id": "5239470530bc",
-      "url": "https://northwesternsimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Illinois",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Northwestern Simulator",
-      "place": "Evanston",
-      "maker": "Ferdy Salmons",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus on Lake Michigan with the weather of today, on foot, by bike or with a jetpack",
-      "center": [
-        42.0565,
-        -87.6753
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/FerdySalmons/status/2127821363356557372",
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
-    },
-    {
-      "id": "dc815c4de58c",
-      "url": "https://ram-walk.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "CSU",
-        "Campus",
-        "College",
-        "Colorado",
-        "Colorado State University",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Ram Walk",
-      "place": "Fort Collins",
-      "maker": "Dylan Haman",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "An autumn walk across Colorado State University. The ram is loose",
-      "center": [
-        40.5734,
-        -105.0865
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
+      "repo": "https://github.com/djhfnzv/dhaka_escape",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/djhfnzv/dhaka_escape"
+      }
     },
     {
       "id": "72120d1ebec6",
@@ -2539,13 +1224,22 @@ const catalog = {
         -84.8566
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/nischalspk/ksu-3d-campus-map"
+        "https://github.com/nischalspk/ksu-3d-campus-map",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/nischalspk/ksu-3d-campus-map",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/nischalspk/ksu-3d-campus-map/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/nischalspk/ksu-3d-campus-map"
+      }
     },
     {
       "id": "84387cc20dfc",
@@ -2567,47 +1261,18 @@ const catalog = {
         8.6821
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/nixblick/web.bornheim"
+        "https://github.com/nixblick/web.bornheim",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "e981c4e1590b",
-      "url": "https://ufsimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Florida",
-        "Gators",
-        "University",
-        "University of Florida",
-        "USA",
-        "United States of America"
       ],
-      "name": "The Swamp",
-      "place": "Gainesville",
-      "maker": "Omer Aviram",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "A day at the University of Florida, on foot or on a moped, with a ball to throw on the plaza",
-      "center": [
-        29.6436,
-        -82.3549
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
+      "repo": "https://github.com/nixblick/web.bornheim",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/nixblick/web.bornheim"
+      }
     },
     {
       "id": "8e43176f7fb3",
@@ -2631,15 +1296,20 @@ const catalog = {
         153.4146
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/sw573bfk-beep/gold-coast-streets"
+        "https://github.com/sw573bfk-beep/gold-coast-streets",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk",
         "Drive",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/sw573bfk-beep/gold-coast-streets",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/sw573bfk-beep/gold-coast-streets"
+      }
     },
     {
       "id": "a3171f949037",
@@ -2661,96 +1331,22 @@ const catalog = {
         11.967
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/mattias800/minigta"
+        "https://github.com/mattias800/minigta",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "1123ca127ef0",
-      "url": "https://alhambra.lazaroes.com/en/",
-      "terms": [
-        "ES",
-        "fly",
-        "walk"
       ],
-      "name": "Alhambra",
-      "place": "Granada",
-      "maker": "David Lázaro Esparcia",
-      "country": "Spain",
-      "checked": "2026-12-25",
-      "summary": "Fly over the hill as an eagle, or walk through the palaces as a cat",
-      "center": [
-        37.1761,
-        -3.5881
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/_dlazaro/status/2136116146621362510",
-      "modes": [
-        "Fly",
-        "Walk"
-      ]
-    },
-    {
-      "id": "c788abdc536d",
-      "url": "https://danimarin.dev/",
-      "terms": [
-        "ES",
-        "walk",
-        "Catalonia",
-        "Catalunya"
-      ],
-      "name": "Granollers in 3D",
-      "place": "Granollers",
-      "maker": "Dani Marín",
-      "country": "Spain",
-      "checked": "2026-12-22",
-      "summary": "The portfolio of a developer as a town. Visit the office first, then walk through the streets and find 8 secrets",
-      "center": [
-        41.6081,
-        2.2876
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/danimarin_04/status/2135137282172530904",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "575d344d491c",
-      "url": "https://ecusimulator.live/",
-      "terms": [
-        "US",
-        "walk",
-        "Campus",
-        "College",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "ECU Simulator",
-      "place": "Greenville, North Carolina",
-      "maker": "Micah Seetoo",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "East Carolina University, the Grid and game day, at full scale",
-      "center": [
-        35.6066,
-        -77.3664
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
+      "repo": "https://github.com/mattias800/minigta",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mattias800/minigta/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/mattias800/minigta"
+      }
     },
     {
       "id": "f95c9821338f",
@@ -2774,15 +1370,24 @@ const catalog = {
         5.7358
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/Skitourer/bus-17-simulator"
+        "https://github.com/Skitourer/bus-17-simulator",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk",
         "Drive",
         "Transit"
-      ]
+      ],
+      "repo": "https://github.com/Skitourer/bus-17-simulator",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Skitourer/bus-17-simulator/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Skitourer/bus-17-simulator"
+      }
     },
     {
       "id": "eb5a3b6e9e49",
@@ -2805,14 +1410,23 @@ const catalog = {
         6.568
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/NatusPella/GDE-Groningen"
+        "https://github.com/NatusPella/GDE-Groningen",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk",
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/NatusPella/GDE-Groningen",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/NatusPella/GDE-Groningen/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/NatusPella/GDE-Groningen"
+      }
     },
     {
       "id": "aa8e6450e63a",
@@ -2836,76 +1450,19 @@ const catalog = {
         16.315
       ],
       "sources": [
+        "https://x.com/apptor_at/status/2136447138049491305",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/apptor_at/status/2136447138049491305",
       "modes": [
         "Walk",
         "Drive",
         "Fly"
-      ]
-    },
-    {
-      "id": "d01176d4f145",
-      "url": "https://elbfahrt.online/",
-      "terms": [
-        "DE",
-        "walk",
-        "drive",
-        "boat",
-        "multiplayer",
-        "missions"
       ],
-      "name": "Elbfahrt",
-      "place": "Hamburg",
-      "maker": "Achim Krüger",
-      "country": "Germany",
-      "checked": "2026-12-22",
-      "summary": "The city on foot, by car and on the water, with jobs and multiplayer for up to six",
-      "center": [
-        53.5502,
-        10.0013
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/AchKrueger/status/2135315688504082826",
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Drive",
-        "Sail"
-      ]
-    },
-    {
-      "id": "9df9b215849c",
-      "url": "https://colgate.anthonybolivar.com/",
-      "terms": [
-        "US",
-        "walk",
-        "Campus",
-        "College",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Up the Hill",
-      "place": "Hamilton, New York",
-      "maker": "Anthony Bolivar",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "A walk through Colgate University in autumn, with 13 flames to light",
-      "center": [
-        42.8178,
-        -75.5378
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/DeathCow_01/status/2128456808662806781",
-      "modes": [
-        "Walk"
-      ]
+      "post": "https://x.com/apptor_at/status/2136447138049491305",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/apptor_at/status/2136447138049491305"
+      }
     },
     {
       "id": "d732d04c8f02",
@@ -2929,45 +1486,21 @@ const catalog = {
         126.6331
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/mwth666/nefu-campus-explorer"
+        "https://github.com/mwth666/nefu-campus-explorer",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "076cb9f8f370",
-      "url": "https://jmuscoot.com/",
-      "terms": [
-        "US",
-        "drive",
-        "missions",
-        "Campus",
-        "College",
-        "University",
-        "Virginia",
-        "USA",
-        "United States of America"
       ],
-      "name": "JMU Scoot",
-      "place": "Harrisonburg",
-      "maker": "Will Cassell",
-      "country": "United States",
-      "checked": "2026-12-24",
-      "summary": "Ride a scooter across the James Madison University campus and find 28 landmarks",
-      "model": "Claude Opus 5.6",
-      "center": [
-        38.4375,
-        -78.8735
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/Mad_Dog97/status/2135795207031722088",
-      "modes": [
-        "Drive"
-      ]
+      "repo": "https://github.com/mwth666/nefu-campus-explorer",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mwth666/nefu-campus-explorer/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/mwth666/nefu-campus-explorer"
+      }
     },
     {
       "id": "b1c0830cd862",
@@ -2989,14 +1522,23 @@ const catalog = {
         24.9435
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/MattiTynka/Helsinki-rides"
+        "https://github.com/MattiTynka/Helsinki-rides",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/MattiTynka/Helsinki-rides",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/MattiTynka/Helsinki-rides/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/MattiTynka/Helsinki-rides"
+      }
     },
     {
       "id": "6a7c2d98bdb2",
@@ -3017,13 +1559,18 @@ const catalog = {
         24.9435
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/emiliarepo/ratikka"
+        "https://github.com/emiliarepo/ratikka",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Transit"
-      ]
+      ],
+      "repo": "https://github.com/emiliarepo/ratikka",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/emiliarepo/ratikka"
+      }
     },
     {
       "id": "46f4415395a7",
@@ -3045,14 +1592,23 @@ const catalog = {
         24.952
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/worldhood/worldhood"
+        "https://github.com/worldhood/worldhood",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Cycle"
-      ]
+      ],
+      "repo": "https://github.com/worldhood/worldhood",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/worldhood/worldhood/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/worldhood/worldhood"
+      }
     },
     {
       "id": "66562a41c218",
@@ -3078,13 +1634,18 @@ const catalog = {
         106.711
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/vinhwin1810/ba-son-world"
+        "https://github.com/vinhwin1810/ba-son-world",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/vinhwin1810/ba-son-world",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/vinhwin1810/ba-son-world"
+      }
     },
     {
       "id": "8db998063647",
@@ -3111,13 +1672,18 @@ const catalog = {
         106.699
       ],
       "sources": [
+        "https://x.com/chungquantin/status/2135980464217399757",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/chungquantin/status/2135980464217399757",
       "modes": [
         "Walk",
         "Drive"
-      ]
+      ],
+      "post": "https://x.com/chungquantin/status/2135980464217399757",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/chungquantin/status/2135980464217399757"
+      }
     },
     {
       "id": "ec6f0794fe58",
@@ -3144,8 +1710,8 @@ const catalog = {
         7.9489
       ],
       "sources": [
-        "https://roamhere.org/",
         "https://github.com/freaxnx01/game-rhyflitzer",
+        "https://roamhere.org/",
         "https://vibegamebox.com/games/rhyflitzer/"
       ],
       "added": "2026-12-21",
@@ -3168,7 +1734,16 @@ const catalog = {
           "retained60": 0
         }
       },
-      "multi": true
+      "multi": true,
+      "repo": "https://github.com/freaxnx01/game-rhyflitzer",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/freaxnx01/game-rhyflitzer/blob/main/LICENSE.md"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/freaxnx01/game-rhyflitzer"
+      }
     },
     {
       "id": "30d3baf2251b",
@@ -3194,73 +1769,19 @@ const catalog = {
         114.169
       ],
       "sources": [
+        "https://x.com/lengs4189/status/2135743531885211712",
         "https://roamhere.org/"
+      ],
+      "multi": true,
+      "modes": [
+        "Walk",
+        "Drive"
       ],
       "post": "https://x.com/lengs4189/status/2135743531885211712",
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
-    },
-    {
-      "id": "ad93e473acb6",
-      "url": "https://ricesimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "fly",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Texas",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Rice Simulator",
-      "place": "Houston",
-      "maker": "Michael McNeil",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Rice University on foot, by scooter or in the air, with the weather of today",
-      "center": [
-        29.7174,
-        -95.4018
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
-    },
-    {
-      "id": "fed3b769e436",
-      "url": "https://icelandsimulator.com/",
-      "terms": [
-        "IS",
-        "drive"
-      ],
-      "name": "Iceland, safely",
-      "place": "Iceland (whole country)",
-      "maker": "Sir Tificate",
-      "country": "Iceland",
-      "checked": "2026-12-23",
-      "summary": "Take a hire car anywhere in Iceland at true scale. You’ll need a computer with a keyboard",
-      "center": [
-        64.9631,
-        -19.0208
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/SirTificate/status/2135712454751723940",
-      "modes": [
-        "Drive"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/lengs4189/status/2135743531885211712"
+      }
     },
     {
       "id": "89a604c802f4",
@@ -3281,47 +1802,22 @@ const catalog = {
         73.0652
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/AnoushahWasif/islamabad-open-world"
+        "https://github.com/AnoushahWasif/islamabad-open-world",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
       ],
-      "phone": "touch"
-    },
-    {
-      "id": "6658d2341dea",
-      "url": "https://bogazicisimulator.netlify.app/",
-      "terms": [
-        "TR",
-        "walk",
-        "bike",
-        "history",
-        "Campus",
-        "College",
-        "Turkey",
-        "University",
-        "İstanbul",
-        "istanbul",
-        "istanbul turkey"
-      ],
-      "name": "Boğaziçi Simulator",
-      "place": "Istanbul",
-      "maker": "Boğaziçi Memories",
-      "country": "Türkiye",
-      "checked": "2026-12-22",
-      "summary": "The South Campus above the Bosphorus from 1891 to today. You can also be a cat",
-      "center": [
-        41.0836,
-        29.0503
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "phone": "touch",
+      "repo": "https://github.com/AnoushahWasif/islamabad-open-world",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/AnoushahWasif/islamabad-open-world/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/AnoushahWasif/islamabad-open-world"
+      }
     },
     {
       "id": "ef0cb26f7dcc",
@@ -3347,79 +1843,18 @@ const catalog = {
         29.0665
       ],
       "sources": [
+        "https://x.com/MelihKarakelle/status/2135816504331399218",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/MelihKarakelle/status/2135811523352424831",
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "91e54486b38d",
-      "url": "https://istanbulmetrobus3d.com/",
-      "terms": [
-        "TR",
-        "drive",
-        "walk",
-        "transit",
-        "multiplayer",
-        "Turkey",
-        "İstanbul",
-        "istanbul",
-        "istanbul turkey"
       ],
-      "name": "İstanbul Metrobüs 3D",
-      "place": "Istanbul",
-      "maker": "Adem Furkan Özcan",
-      "country": "Türkiye",
-      "checked": "2026-12-24",
-      "summary": "Drive the Metrobüs across the Bosphorus Bridge, or walk through the stations and ride along",
-      "center": [
-        41.0455,
-        29.0341
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/AdemOzcanTR/status/2136037919840420194",
-      "multi": true,
-      "modes": [
-        "Drive",
-        "Walk",
-        "Transit"
-      ]
-    },
-    {
-      "id": "3d972ae9a4c5",
-      "url": "https://kaptan.im/",
-      "terms": [
-        "TR",
-        "boat",
-        "missions",
-        "Turkey",
-        "İstanbul",
-        "istanbul",
-        "istanbul turkey"
-      ],
-      "name": "İstanbul Vapur Kaptanı",
-      "place": "Istanbul",
-      "maker": "Oğuzhan Koçaklı",
-      "country": "Türkiye",
-      "checked": "2026-12-24",
-      "summary": "Steer a ferry on the Bosphorus, on real routes or freely. In Turkish",
-      "model": "Opus 5.6",
-      "center": [
-        41.0335,
-        29.0095
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/oguzhankocakli/status/2135735543317381296",
-      "modes": [
-        "Sail"
-      ]
+      "post": "https://x.com/MelihKarakelle/status/2135816504331399218",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/MelihKarakelle/status/2135816504331399218"
+      }
     },
     {
       "id": "03bc21bafb21",
@@ -3441,111 +1876,23 @@ const catalog = {
         87.274
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/Aayush0966/Streetahari"
+        "https://github.com/Aayush0966/Streetahari",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/aayush098763/status/2136141701148516378",
       "modes": [
         "Walk",
         "Cycle",
         "Fly"
-      ]
-    },
-    {
-      "id": "3ce3c6ec4f90",
-      "url": "https://cornellsimulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "Campus",
-        "College",
-        "Cornell University",
-        "New York State",
-        "University",
-        "USA",
-        "United States of America"
       ],
-      "name": "Cornell Simulator",
-      "place": "Ithaca",
-      "maker": "Jason Pitchford",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Cornell campus with McGraw Tower, the gorges and a tray for the snowy slope",
-      "center": [
-        42.4534,
-        -76.4735
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/DevoidSloth/status/2128280494156751298",
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "6421fd2f6bdd",
-      "url": "https://gorgetown.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "multiplayer",
-        "missions",
-        "Campus",
-        "College",
-        "Cornell University",
-        "New York State",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Gorge Town",
-      "place": "Ithaca",
-      "maker": "Noah Farb",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Cornell campus building by building, with objectives and other players",
-      "center": [
-        42.4534,
-        -76.4735
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/nfarb1/status/2127769378599076114",
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "f5667d5a8af0",
-      "url": "https://claude.ai/artifact/5GmGXdybW1iSVKCqJTaRUY",
-      "terms": [
-        "IN",
-        "drive",
-        "Rajasthan"
-      ],
-      "name": "Ride around Jaipur",
-      "place": "Jaipur",
-      "maker": "Avinash Singh Dotasra",
-      "country": "India",
-      "checked": "2026-12-23",
-      "summary": "Ride a scooter from Johari Bazaar past the Hawa Mahal and up to the forts of Nahargarh and Amber",
-      "model": "Claude",
-      "center": [
-        26.9223,
-        75.8266
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/AvinashDotasra/status/2135762096822603830",
-      "modes": [
-        "Drive"
-      ]
+      "repo": "https://github.com/Aayush0966/Streetahari",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Aayush0966/Streetahari/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Aayush0966/Streetahari"
+      }
     },
     {
       "id": "a8ce7e162abf",
@@ -3570,10 +1917,10 @@ const catalog = {
         106.8235
       ],
       "sources": [
+        "https://x.com/rsngprad/status/2135526312873980234",
         "https://roamhere.org/",
         "https://neongamewall.com/game/jakarta-pusat-drive"
       ],
-      "post": "https://x.com/rsngprad/status/2135526312873980234",
       "added": "2026-12-22",
       "controls": "WASD · Space for handbrake · touch",
       "phone": "touch",
@@ -3593,81 +1940,12 @@ const catalog = {
       },
       "model": "Opus 5.6",
       "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/muterin-jakarta-1200.webp"
-    },
-    {
-      "id": "7e2e61e52f34",
-      "url": "https://jerusalem3d.com/",
-      "terms": [
-        "IL",
-        "PS",
-        "bike",
-        "fly"
-      ],
-      "name": "Jerusalem 3D",
-      "place": "Jerusalem",
-      "maker": "Hod",
-      "country": "Israel / Palestinian Territories",
-      "checked": "2026-12-25",
-      "summary": "Cycle through the lanes of the Old City and out to Mahane Yehuda, or cross the city as an eagle",
-      "model": "Claude Opus 5.6",
-      "center": [
-        31.7767,
-        35.2276
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://neongamewall.com/game/jerusalem-3d"
-      ],
-      "post": "https://x.com/HodTzdaka/status/2136441059643146269",
-      "signals": {
-        "Neon Gamewall": {
-          "source": "https://neongamewall.com/game/jerusalem-3d",
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "visits": 1,
-          "visitsToday": 1,
-          "loadSeconds": 18,
-          "loadMB": 33,
-          "loadNote": "Ready to ride, street detail keeps loading"
-        }
-      },
-      "phone": "limited",
-      "controls": "WASD to ride, Space to hop, B for bell",
-      "modes": [
-        "Cycle",
-        "Fly"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/jerusalem-3d-1200.webp"
-    },
-    {
-      "id": "7285604cc33b",
-      "url": "https://bhaukal.vercel.app/",
-      "terms": [
-        "IN",
-        "walk",
-        "drive",
-        "missions",
-        "Uttar Pradesh"
-      ],
-      "name": "Bhaukal",
-      "place": "Kanpur",
-      "maker": "Lakshya Tiwari",
-      "country": "India",
-      "checked": "2026-12-25",
-      "summary": "Walk through Govind Nagar, borrow an auto, play the story or just roam as far as the Ganga Barrage",
-      "center": [
-        26.447,
-        80.308
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/Lakshya_tiwari_/status/2136342309457608964",
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
+      "imageSource": "https://neongamewall.com/thumbs/muterin-jakarta-1200.webp",
+      "post": "https://x.com/rsngprad/status/2135526312873980234",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rsngprad/status/2135526312873980234"
+      }
     },
     {
       "id": "20dba7c3101d",
@@ -3690,66 +1968,20 @@ const catalog = {
         80.3319
       ],
       "sources": [
+        "https://github.com/SiddhanthKapoor/kanpur-game",
+        "https://x.com/heySiddhanth/status/2136113091360571779",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/heySiddhanth/status/2136113091360571779",
       "modes": [
         "Walk",
         "Cycle"
-      ]
-    },
-    {
-      "id": "a64a07409b02",
-      "url": "https://yatra.teachroster.com/",
-      "terms": [
-        "Yatra",
-        "NP",
-        "bike",
-        "walk",
-        "Thamel, Boudhanath, motorbike",
-        "motorbike",
-        "ride",
-        "Boudhanath",
-        "Kathmandu Valley",
-        "काठमाडौँ"
       ],
-      "name": "Yatra: Kathmandu",
-      "place": "Kathmandu",
-      "maker": "laxman",
-      "country": "Nepal",
-      "checked": "2026-12-25",
-      "summary": "Ride a motorcycle through Kathmandu and Patan, and get off to walk among temples and markets",
-      "center": [
-        27.7042,
-        85.3067
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://neongamewall.com/game/yatra-kathmandu"
-      ],
-      "post": "https://x.com/laxmanshah45/status/2135907983121149968",
-      "added": "2026-12-24",
-      "controls": "WASD · Shift to boost · H for horn",
-      "modes": [
-        "Ride",
-        "Walk"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/yatra-kathmandu",
-          "visits": 1314,
-          "visitsToday": 1293,
-          "rating": 5,
-          "votes": 4,
-          "loadMB": 100,
-          "loadSeconds": 60,
-          "loadNote": "Before intro film"
-        }
-      },
-      "model": "Opus 5.6",
-      "imageSource": "https://neongamewall.com/thumbs/yatra-kathmandu-1200.webp"
+      "post": "https://x.com/heySiddhanth/status/2136113091360571779",
+      "repo": "https://github.com/SiddhanthKapoor/kanpur-game",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/SiddhanthKapoor/kanpur-game"
+      }
     },
     {
       "id": "e4b6f8ba5cf7",
@@ -3769,12 +2001,17 @@ const catalog = {
         85.2981
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/Prensu/Khokana-3d-Atlas"
+        "https://github.com/Prensu/Khokana-3d-Atlas",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/Prensu/Khokana-3d-Atlas",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Prensu/Khokana-3d-Atlas"
+      }
     },
     {
       "id": "f86fc14b4fee",
@@ -3797,10 +2034,10 @@ const catalog = {
         30.0932
       ],
       "sources": [
+        "https://x.com/troywrlds/status/2135414379407442252",
         "https://roamhere.org/",
         "https://neongamewall.com/game/kigali-drive"
       ],
-      "post": "https://x.com/troywrlds/status/2135414379407442252",
       "added": "2026-12-22",
       "controls": "WASD · Space for handbrake",
       "modes": [
@@ -3821,71 +2058,12 @@ const catalog = {
         }
       },
       "model": "AI agents",
-      "imageSource": "https://neongamewall.com/thumbs/kigali-drive-1200.webp"
-    },
-    {
-      "id": "6bfc181bd2a0",
-      "url": "https://queens-simulator.vercel.app/",
-      "terms": [
-        "CA",
-        "walk",
-        "bike",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Ontario",
-        "University"
-      ],
-      "name": "Queen’s Simulator",
-      "place": "Kingston",
-      "maker": "Henrique Sponchiado",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "Queen’s University on foot or by bike, with a tour of nine places",
-      "center": [
-        44.2253,
-        -76.4951
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "303d22191db0",
-      "url": "https://grandriver.dineshkv.com/",
-      "terms": [
-        "CA",
-        "walk",
-        "drive",
-        "transit",
-        "missions",
-        "Ontario"
-      ],
-      "name": "Grand River",
-      "place": "Kitchener-Waterloo",
-      "maker": "Dinesh K Visvanathan",
-      "country": "Canada",
-      "checked": "2026-12-25",
-      "summary": "Walk through Kitchener and Waterloo, skate on the public square, ride the ION and help your neighbours in a story of more than 40 missions",
-      "model": "Claude Opus 5.6",
-      "center": [
-        43.4643,
-        -80.5227
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/dini_kv/status/2136170208654143504",
-      "modes": [
-        "Walk",
-        "Drive",
-        "Transit"
-      ]
+      "imageSource": "https://neongamewall.com/thumbs/kigali-drive-1200.webp",
+      "post": "https://x.com/troywrlds/status/2135414379407442252",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/troywrlds/status/2135414379407442252"
+      }
     },
     {
       "id": "c24c0c2aa014",
@@ -3914,12 +2092,18 @@ const catalog = {
         -83.9295
       ],
       "sources": [
+        "https://github.com/cameronhauverreeves/rocky-top-walkabout-play",
         "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/cameronhauverreeves/rocky-top-walkabout-play",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/cameronhauverreeves/rocky-top-walkabout-play"
+      }
     },
     {
       "id": "96e9e538f201",
@@ -3943,45 +2127,17 @@ const catalog = {
         76.2421
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/vvidyanand/street-stories"
+        "https://github.com/vvidyanand/street-stories",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "c7e1362d5991",
-      "url": "https://campus-sim-ju.pages.dev/",
-      "terms": [
-        "IN",
-        "walk",
-        "bike",
-        "Calcutta",
-        "Campus",
-        "College",
-        "University",
-        "West Bengal",
-        "কলকাতা"
       ],
-      "name": "Jadavpur University",
-      "place": "Kolkata",
-      "maker": "Uttaran Bera",
-      "country": "India",
-      "checked": "2026-12-22",
-      "summary": "The campus on foot or by bike, with table tennis in the union room",
-      "center": [
-        22.4989,
-        88.3714
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/Ubmanutd7/status/2128595221751665122",
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "repo": "https://github.com/vvidyanand/street-stories",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/vvidyanand/street-stories"
+      }
     },
     {
       "id": "94b7cd72e87e",
@@ -4008,102 +2164,24 @@ const catalog = {
         88.3639
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/anikchand461/vibe-city"
+        "https://github.com/anikchand461/vibe-city",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/anikchand461/status/2123483943047770135",
       "modes": [
         "Walk",
         "Drive",
         "Sail",
         "Transit"
-      ]
-    },
-    {
-      "id": "62e6b7416204",
-      "url": "https://cracow.gg/",
-      "terms": [
-        "PL",
-        "bike",
-        "Cracow"
       ],
-      "name": "Cracow Ride",
-      "place": "Kraków",
-      "maker": "dader",
-      "country": "Poland",
-      "checked": "2026-12-24",
-      "summary": "Ride a bike, scooter or skateboard from the Main Square to Wawel, on twelve different days of the year",
-      "model": "Opus, Astra, Neon",
-      "center": [
-        50.0625,
-        19.9372
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/DaDer/status/2135517953022202015",
-      "modes": [
-        "Cycle"
-      ]
-    },
-    {
-      "id": "1a469f1d80d0",
-      "url": "https://experiments.createdinformed.com/krssim/",
-      "terms": [
-        "FI",
-        "walk",
-        "drive",
-        "missions"
-      ],
-      "name": "Kristiinankaupunki",
-      "place": "Kristiinankaupunki",
-      "maker": "Lauri Auronen",
-      "country": "Finland",
-      "checked": "2026-12-25",
-      "summary": "Arrive in a small Finnish coastal town in an old estate car and follow the story or drive around",
-      "center": [
-        62.2742,
-        21.3772
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/leanlauri/status/2136467155923214843",
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
-    },
-    {
-      "id": "4e3d084cc996",
-      "url": "https://kudowa-zdroj.kotrys.dev/?lang=en",
-      "terms": [
-        "PL",
-        "walk",
-        "drive",
-        "bike",
-        "fly"
-      ],
-      "name": "Kudowa-Zdrój",
-      "place": "Kudowa-Zdrój",
-      "maker": "Bartosz Kotrys",
-      "country": "Poland",
-      "checked": "2026-12-22",
-      "summary": "144 km² around a spa town. The maker built it by voice, through an old Echo Dot",
-      "model": "GPT-6.2 Astra and Sol, Codex",
-      "center": [
-        50.442,
-        16.2416
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Drive",
-        "Cycle",
-        "Fly"
-      ]
+      "repo": "https://github.com/anikchand461/vibe-city",
+      "license": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/anikchand461/vibe-city/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/anikchand461/vibe-city"
+      }
     },
     {
       "id": "5a022f475ab1",
@@ -4124,13 +2202,22 @@ const catalog = {
         29.8744
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/skulitom/Kuznechnoe"
+        "https://github.com/skulitom/Kuznechnoe",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/skulitom/Kuznechnoe",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/skulitom/Kuznechnoe/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/skulitom/Kuznechnoe"
+      }
     },
     {
       "id": "10cac96d6514",
@@ -4155,12 +2242,17 @@ const catalog = {
         135.7681
       ],
       "sources": [
+        "https://github.com/alive-einstein/higashiyama-blue-hour",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/alive_einstein/status/2133567918260863244",
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/alive-einstein/higashiyama-blue-hour",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/alive-einstein/higashiyama-blue-hour"
+      }
     },
     {
       "id": "b27eaba52730",
@@ -4180,12 +2272,17 @@ const catalog = {
         0.4073
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/xLillium/cdlm-driver"
+        "https://github.com/xLillium/cdlm-driver",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/xLillium/cdlm-driver",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/xLillium/cdlm-driver"
+      }
     },
     {
       "id": "a74723e5911d",
@@ -4211,13 +2308,18 @@ const catalog = {
         -115.174
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/raxdev-apps/neonstrip"
+        "https://github.com/raxdev-apps/neonstrip",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/raxdev-apps/neonstrip",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/raxdev-apps/neonstrip"
+      }
     },
     {
       "id": "19068000e4eb",
@@ -4239,88 +2341,17 @@ const catalog = {
         76.7549
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/abhishinde24/gta-latur"
-      ],
-      "modes": [
-        "Drive"
-      ]
-    },
-    {
-      "id": "d3313e58019e",
-      "url": "https://wingsuit-simulator.vercel.app/",
-      "terms": [
-        "Lauterbrunnen",
-        "CH",
-        "fly",
-        "Swiss Alps, Lauterbrunnen",
-        "wingsuit",
-        "Alps"
-      ],
-      "name": "Jungfrau Wingsuit",
-      "place": "Jungfrau",
-      "maker": "Robin Ebers",
-      "country": "Switzerland",
-      "checked": "2026-12-25",
-      "summary": "Fly a wingsuit past the cliffs of Lauterbrunnen. You’ll need a powerful computer and a keyboard",
-      "model": "Opus 5.6",
-      "center": [
-        46.5368,
-        7.9626
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://neongamewall.com/game/jungfrau-wingsuit"
-      ],
-      "post": "https://x.com/robinebers/status/2135442264885272906",
-      "added": "2026-12-22",
-      "controls": "Space to jump · arrows to select",
-      "phone": "desktop",
-      "modes": [
-        "Fly"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/jungfrau-wingsuit",
-          "visits": 358,
-          "visitsToday": 46,
-          "loadMB": 10,
-          "loadSeconds": 180,
-          "loadNote": "To ledge"
-        }
-      },
-      "imageSource": "https://neongamewall.com/thumbs/jungfrau-wingsuit-1200.webp"
-    },
-    {
-      "id": "2c6be7f8b415",
-      "url": "https://dubyuhnell.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "Campus",
-        "College",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Dubyuhnell",
-      "place": "Lexington, Virginia",
-      "maker": "helen",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "A late spring afternoon at Washington and Lee University, free or as a tour",
-      "center": [
-        37.7896,
-        -79.4413
-      ],
-      "sources": [
+        "https://github.com/abhishinde24/gta-latur",
         "https://roamhere.org/"
       ],
       "modes": [
-        "Walk"
-      ]
+        "Drive"
+      ],
+      "repo": "https://github.com/abhishinde24/gta-latur",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/abhishinde24/gta-latur"
+      }
     },
     {
       "id": "fbd49154a2b5",
@@ -4343,13 +2374,23 @@ const catalog = {
         -9.1366
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/drcollect/bike-lisbon"
+        "https://github.com/drcollect/bike-lisbon",
+        "https://x.com/drcollect/status/2135425241677533456",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/drcollect/status/2135425241677533456",
       "modes": [
         "Cycle"
-      ]
+      ],
+      "post": "https://x.com/drcollect/status/2135425241677533456",
+      "repo": "https://github.com/drcollect/bike-lisbon",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/drcollect/bike-lisbon/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/drcollect/bike-lisbon"
+      }
     },
     {
       "id": "b65d54684119",
@@ -4375,17 +2416,25 @@ const catalog = {
         -9.1394
       ],
       "sources": [
-        "https://roamhere.org/",
         "https://github.com/ricardosilva1998/lisboa-walk",
+        "https://roamhere.org/",
         "https://www.promptshipped.com/app/lisboa-3d-city-explorer-vibe-coded"
       ],
-      "post": "https://x.com/R1C4RD098/status/2136041317666808226",
       "added": "2026-12-24",
       "controls": "Mouse and keyboard recommended",
       "phone": "desktop",
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/ricardosilva1998/lisboa-walk",
+      "license": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/ricardosilva1998/lisboa-walk/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ricardosilva1998/lisboa-walk"
+      }
     },
     {
       "id": "3d58373608c6",
@@ -4411,10 +2460,10 @@ const catalog = {
         -9.1366
       ],
       "sources": [
+        "https://x.com/goncalo_canhoto/status/2127895970377601367",
         "https://roamhere.org/",
         "https://neongamewall.com/game/sete-colinas"
       ],
-      "post": "https://x.com/goncalo_canhoto/status/2127895970377601367",
       "added": "2026-12-02",
       "controls": "WASD · F for vehicles · Space to jump",
       "phone": "desktop",
@@ -4442,7 +2491,12 @@ const catalog = {
           "loadNote": "First visit"
         }
       },
-      "imageSource": "https://neongamewall.com/thumbs/sete-colinas-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/sete-colinas-1200.webp",
+      "post": "https://x.com/goncalo_canhoto/status/2127895970377601367",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/goncalo_canhoto/status/2127895970377601367"
+      }
     },
     {
       "id": "fa16372d1046",
@@ -4478,11 +2532,11 @@ const catalog = {
         -0.1206
       ],
       "sources": [
-        "https://roamhere.org/",
         "https://github.com/terminum-labs/boris-bikes",
+        "https://x.com/altantutar/status/2135851152570749261",
+        "https://roamhere.org/",
         "https://neongamewall.com/game/boris-bikes"
       ],
-      "post": "https://x.com/altantutar/status/2135851152570749261",
       "added": "2026-12-23",
       "controls": "WASD ride, Shift sprint, M map.",
       "phone": "limited",
@@ -4507,101 +2561,17 @@ const catalog = {
           "loadNote": "First load"
         }
       },
-      "imageSource": "https://neongamewall.com/thumbs/boris-bikes-1200.webp"
-    },
-    {
-      "id": "eced86df06ee",
-      "url": "https://imperial-sim-shubhxho.vercel.app/",
-      "terms": [
-        "GB",
-        "walk",
-        "England",
-        "UK",
-        "Britain",
-        "london uk"
-      ],
-      "name": "Imperial College Walk",
-      "place": "London",
-      "maker": "shubh gupta",
-      "country": "United Kingdom",
-      "checked": "2026-12-22",
-      "summary": "Imperial College and the museums of South Kensington, by day and by night",
-      "center": [
-        51.4988,
-        -0.1749
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "aa2fb6431aaa",
-      "url": "https://imperial-simulator.pages.dev/",
-      "terms": [
-        "GB",
-        "walk",
-        "bike",
-        "Campus",
-        "College",
-        "England",
-        "UK",
-        "University",
-        "Britain",
-        "london uk"
-      ],
-      "name": "Imperial Simulator",
-      "place": "London",
-      "maker": "Kailun Li",
-      "country": "United Kingdom",
-      "checked": "2026-12-22",
-      "summary": "The South Kensington campus of Imperial College at full scale, with a lift up Queen’s Tower",
-      "center": [
-        51.4988,
-        -0.1749
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/Realkai7/status/2127552750544142577",
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "8163ab9d2faf",
-      "url": "https://fwestern.ca/",
-      "terms": [
-        "CA",
-        "drive",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Ontario",
-        "University",
-        "University of Western Ontario",
-        "Western University"
-      ],
-      "name": "Formula Western",
-      "place": "London, Ontario",
-      "maker": "Rohanth Marem",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "Western University from the driver’s seat, in free drive or in a race with friends",
-      "center": [
-        43.0096,
-        -81.2737
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Drive"
-      ]
+      "imageSource": "https://neongamewall.com/thumbs/boris-bikes-1200.webp",
+      "post": "https://x.com/altantutar/status/2135851152570749261",
+      "repo": "https://github.com/terminum-labs/boris-bikes",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/terminum-labs/boris-bikes/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/terminum-labs/boris-bikes"
+      }
     },
     {
       "id": "a823bd2c501a",
@@ -4630,14 +2600,20 @@ const catalog = {
         -118.2521
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/maxmbay/la2point5"
+        "https://github.com/maxmbay/la2point5",
+        "https://x.com/choice_fielder/status/2129040317349609963",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/choice_fielder/status/2129040317349609963",
       "modes": [
         "Walk",
         "Fly"
-      ]
+      ],
+      "post": "https://x.com/choice_fielder/status/2129040317349609963",
+      "repo": "https://github.com/maxmbay/la2point5",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/maxmbay/la2point5"
+      }
     },
     {
       "id": "0edb36d819f1",
@@ -4672,52 +2648,18 @@ const catalog = {
         -118.4438
       ],
       "sources": [
+        "https://x.com/tylerxdev/status/2128176617893802439",
         "https://roamhere.org/"
+      ],
+      "multi": true,
+      "modes": [
+        "Walk"
       ],
       "post": "https://x.com/tylerxdev/status/2128176617893802439",
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "855fcc78f483",
-      "url": "https://usc-simulator.fly.dev/",
-      "terms": [
-        "US",
-        "walk",
-        "multiplayer",
-        "California",
-        "Campus",
-        "College",
-        "LA",
-        "Los Angeles County",
-        "SoCal",
-        "Southern California",
-        "Trojans",
-        "University",
-        "University of Southern California",
-        "USA",
-        "United States of America"
-      ],
-      "name": "USC Simulator",
-      "place": "Los Angeles",
-      "maker": "Brady K",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of the University of Southern California, on foot or on an electric scooter",
-      "center": [
-        34.0224,
-        -118.2851
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/BradyK541/status/2128920648642973843",
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tylerxdev/status/2128176617893802439"
+      }
     },
     {
       "id": "eab63025112e",
@@ -4739,12 +2681,17 @@ const catalog = {
         22.5701
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/kamil2143/lublin-drive-game"
+        "https://github.com/kamil2143/lublin-drive-game",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/kamil2143/lublin-drive-game",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/kamil2143/lublin-drive-game"
+      }
     },
     {
       "id": "978b23c25878",
@@ -4765,13 +2712,22 @@ const catalog = {
         112.4477
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/davidshang93/luoyang-city"
+        "https://github.com/davidshang93/luoyang-city",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/davidshang93/luoyang-city",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/davidshang93/luoyang-city/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/davidshang93/luoyang-city"
+      }
     },
     {
       "id": "6c1d322b8a2e",
@@ -4793,47 +2749,17 @@ const catalog = {
         6.1352
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/donmutti/city"
+        "https://github.com/donmutti/city",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
-      ]
-    },
-    {
-      "id": "8bb21f8ea661",
-      "url": "https://uwmadisonsimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "Campus",
-        "College",
-        "University",
-        "Wisconsin",
-        "USA",
-        "United States of America"
       ],
-      "name": "UW–Madison Simulator",
-      "place": "Madison",
-      "maker": "Caden",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The University of Wisconsin in the snow, on foot, by bike or with a jetpack",
-      "center": [
-        43.0766,
-        -89.4125
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/caden_mcmann/status/2127500234121183513",
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
+      "repo": "https://github.com/donmutti/city",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/donmutti/city"
+      }
     },
     {
       "id": "578a079f09ec",
@@ -4855,76 +2781,22 @@ const catalog = {
         -3.7035
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/josemingorance/roadster-thrust"
+        "https://github.com/josemingorance/roadster-thrust",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive",
         "Fly"
-      ]
-    },
-    {
-      "id": "077542c348f8",
-      "url": "https://claude.ai/artifact/7oqt7kpFXbzUNrziLSJQ9C",
-      "terms": [
-        "US",
-        "fly",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "USA",
-        "United States of America"
       ],
-      "name": "Thirty Floors Up",
-      "place": "Manhattan, New York",
-      "maker": "Daniel",
-      "country": "United States",
-      "checked": "2026-12-24",
-      "summary": "Throw a paper plane from a window on Washington Square and let rising air carry it over Manhattan",
-      "model": "Opus 5.6",
-      "center": [
-        40.7308,
-        -73.9973
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/danielmagill_/status/2135930038226669589",
-      "modes": [
-        "Fly"
-      ]
-    },
-    {
-      "id": "91a8a946df5d",
-      "url": "https://manipal-walk.vercel.app/",
-      "terms": [
-        "IN",
-        "walk",
-        "Campus",
-        "College",
-        "Karnataka",
-        "University"
-      ],
-      "name": "Manipal Walk",
-      "place": "Manipal",
-      "maker": "Syed Suhaan",
-      "country": "India",
-      "checked": "2026-12-22",
-      "summary": "The campus town in the monsoon. Leave the hostel at 8:50 and reach the lecture before the rain",
-      "center": [
-        13.3525,
-        74.7928
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
+      "repo": "https://github.com/josemingorance/roadster-thrust",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/josemingorance/roadster-thrust/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/josemingorance/roadster-thrust"
+      }
     },
     {
       "id": "72339da2d2cf",
@@ -4949,39 +2821,18 @@ const catalog = {
         151.2634
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/PeterKneale/insular-peninsula"
+        "https://github.com/PeterKneale/insular-peninsula",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Drive"
-      ]
-    },
-    {
-      "id": "9513983111aa",
-      "url": "https://alandsim.vercel.app/",
-      "terms": [
-        "FI",
-        "walk",
-        "drive"
       ],
-      "name": "Åland Sandbox",
-      "place": "Mariehamn",
-      "maker": "robiot",
-      "country": "Finland",
-      "checked": "2026-12-22",
-      "summary": "Mariehamn, Sviby and the archipelago by car, by scooter and on foot",
-      "center": [
-        60.0973,
-        19.9348
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
+      "repo": "https://github.com/PeterKneale/insular-peninsula",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/PeterKneale/insular-peninsula"
+      }
     },
     {
       "id": "949c4bf69c9a",
@@ -5004,11 +2855,11 @@ const catalog = {
         144.9631
       ],
       "sources": [
+        "https://x.com/bryceadams/status/2134554577047618034",
         "https://roamhere.org/",
         "https://second.melbourne/credits.html",
         "https://tympanus.net/codrops/discover/second-melbourne/"
       ],
-      "post": "https://x.com/bryceadams/status/2134554577047618034",
       "modes": [
         "Walk",
         "Drive",
@@ -5018,32 +2869,12 @@ const catalog = {
       "maker": "Bryce Adams and Oomba",
       "phone": "touch",
       "controls": "E enters a vehicle. F activates the jetpack. Touch controls are available. Desktop is recommended.",
-      "multi": true
-    },
-    {
-      "id": "5a61275ab6c9",
-      "url": "https://menorca-3d.pages.dev/",
-      "terms": [
-        "ES",
-        "bike"
-      ],
-      "name": "Camí de Cavalls",
-      "place": "Menorca",
-      "maker": "David Garcia",
-      "country": "Spain",
-      "checked": "2026-12-24",
-      "summary": "Cycle around the whole island on its old coast path, or leave the path. In Spanish",
-      "center": [
-        39.9496,
-        4.1104
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/DavidGarciaOP/status/2136047978511053250",
-      "modes": [
-        "Cycle"
-      ]
+      "multi": true,
+      "post": "https://x.com/bryceadams/status/2134554577047618034",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/bryceadams/status/2134554577047618034"
+      }
     },
     {
       "id": "a97cbe8759e2",
@@ -5065,12 +2896,21 @@ const catalog = {
         120.9804
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/ajs0905/drive-thru-mnl"
+        "https://github.com/ajs0905/drive-thru-mnl",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/ajs0905/drive-thru-mnl",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/ajs0905/drive-thru-mnl/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ajs0905/drive-thru-mnl"
+      }
     },
     {
       "id": "913413445405",
@@ -5098,16 +2938,21 @@ const catalog = {
         -99.160154
       ],
       "sources": [
+        "https://x.com/QuetzalRG/status/2133645758973043177",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/QuetzalRG/status/2135401945276022933",
       "added": "2026-12-22",
       "controls": "Fly over all 16 boroughs.",
       "modes": [
         "Walk",
         "Cycle",
         "Fly"
-      ]
+      ],
+      "post": "https://x.com/QuetzalRG/status/2133645758973043177",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/QuetzalRG/status/2133645758973043177"
+      }
     },
     {
       "id": "bc91752b9ee5",
@@ -5133,74 +2978,18 @@ const catalog = {
         -80.1936
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/silasedel/gta"
+        "https://github.com/silasedel/gta",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "423d6f10bc5a",
-      "url": "https://montecarlo.st/",
-      "terms": [
-        "MC",
-        "walk",
-        "drive",
-        "boat",
-        "multiplayer",
-        "missions"
       ],
-      "name": "Monte Carlo Online",
-      "place": "Monaco",
-      "country": "Monaco",
-      "checked": "2026-12-22",
-      "summary": "Cars, boats, taxi jobs and police chases, alone or with other players",
-      "center": [
-        43.7323,
-        7.4277
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Drive",
-        "Sail"
-      ]
-    },
-    {
-      "id": "eeba72500a5a",
-      "url": "https://mont-saint-michel-ar.baba025.workers.dev/drone/",
-      "terms": [
-        "FR",
-        "fly",
-        "bike",
-        "walk",
-        "missions"
-      ],
-      "name": "Mont-Saint-Michel",
-      "place": "Mont-Saint-Michel, Normandy",
-      "maker": "Baptiste Dubois",
-      "country": "France",
-      "checked": "2026-12-24",
-      "summary": "Fly a drone around the abbey, ride a mountain bike down the rock or walk the lanes and halls",
-      "model": "Claude Opus 5.6, GPT-6.3 Astra",
-      "center": [
-        48.636,
-        -1.5115
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/duboisbaptiste_/status/2136046808870621365",
-      "modes": [
-        "Fly",
-        "Cycle",
-        "Walk"
-      ]
+      "repo": "https://github.com/silasedel/gta",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/silasedel/gta"
+      }
     },
     {
       "id": "53ac7d8265f4",
@@ -5228,180 +3017,20 @@ const catalog = {
         -73.5772
       ],
       "sources": [
+        "https://x.com/autobrik/status/2128946147792130161",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/autobrik/status/2128946147792130161",
       "multi": true,
       "modes": [
         "Walk",
         "Cycle",
         "Fly"
-      ]
-    },
-    {
-      "id": "a8fc2bd9f4be",
-      "url": "https://yashasvi0427.github.io/afterglow-mumbai/",
-      "terms": [
-        "IN",
-        "drive",
-        "bike",
-        "Bombay",
-        "Maharashtra",
-        "Mumbai City",
-        "मुंबई"
       ],
-      "name": "Afterglow",
-      "place": "Mumbai",
-      "maker": "Yashasvi Singh",
-      "country": "India",
-      "checked": "2026-12-22",
-      "summary": "Drive along the waterfront at sunset",
-      "model": "GPT-6.3 Astra",
-      "center": [
-        19.055,
-        72.8692
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/yaashasviii/status/2132765665249603808",
-      "modes": [
-        "Drive",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "0e985223c878",
-      "url": "https://pocketmumbai.online/",
-      "terms": [
-        "IN",
-        "walk",
-        "drive",
-        "transit",
-        "train",
-        "taxi",
-        "rickshaw",
-        "Bombay",
-        "Marine Drive",
-        "Maharashtra",
-        "Mumbai City",
-        "मुंबई"
-      ],
-      "name": "Pocket Mumbai",
-      "place": "Mumbai",
-      "maker": "Third Man",
-      "country": "India",
-      "checked": "2026-12-25",
-      "summary": "Miniature city with local trains and buses",
-      "model": "Astra 6.3",
-      "center": [
-        19.055,
-        72.8692
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/thirdmanx/status/2135640184268190171",
-      "added": "2026-12-23",
-      "controls": "Take a train, hail a taxi or board a bus.",
-      "phone": "touch",
-      "modes": [
-        "Walk",
-        "Drive",
-        "Transit",
-        "Train"
-      ]
-    },
-    {
-      "id": "9ab39c14aba2",
-      "url": "https://claude.ai/artifact/7TpzG6sjQ96hK4vDnHem9k",
-      "terms": [
-        "IN",
-        "walk",
-        "missions",
-        "Bombay",
-        "Maharashtra",
-        "Mumbai City",
-        "मुंबई"
-      ],
-      "name": "Sheru: Mumbai Street Dog",
-      "place": "Mumbai",
-      "maker": "Vishal",
-      "country": "India",
-      "checked": "2026-12-23",
-      "summary": "Explore 29 streets as a stray dog, starting at the Gateway of India in Mumbai",
-      "center": [
-        18.922,
-        72.8347
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/vishalbuildsit/status/2135645156028375163",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "8b820f3f9792",
-      "url": "https://servusmunich.com/",
-      "terms": [
-        "DE",
-        "walk",
-        "fly",
-        "Bavaria",
-        "Bayern",
-        "Muenchen",
-        "München"
-      ],
-      "name": "Servus Munich",
-      "place": "Munich",
-      "maker": "sdabbo",
-      "country": "Germany",
-      "checked": "2026-12-24",
-      "summary": "Walk around Marienplatz and watch the surfers at the Eisbach wave, or fly over the roofs",
-      "model": "Claude Opus 5.6",
-      "center": [
-        48.1372,
-        11.5748
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
-    },
-    {
-      "id": "d8387c0eb171",
-      "url": "https://servustherese.de/",
-      "terms": [
-        "DE",
-        "walk",
-        "Bavaria",
-        "Bayern",
-        "Muenchen",
-        "München"
-      ],
-      "name": "Servus, Therese",
-      "place": "Munich",
-      "maker": "Jo",
-      "country": "Germany",
-      "checked": "2026-12-23",
-      "summary": "Walk across the Oktoberfest on the Theresienwiese, by day or at night",
-      "model": "Claude Opus 5.6",
-      "center": [
-        48.1314,
-        11.5497
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/suesswiesauer/status/2135383953112490028",
-      "modes": [
-        "Walk"
-      ]
+      "post": "https://x.com/autobrik/status/2128946147792130161",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/autobrik/status/2128946147792130161"
+      }
     },
     {
       "id": "b025500c294d",
@@ -5427,14 +3056,23 @@ const catalog = {
         11.6641
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/marcelpetrick/trudering-open-world"
+        "https://github.com/marcelpetrick/trudering-open-world",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/marcelpetrick/trudering-open-world",
+      "license": {
+        "spdx": "GPL-3.0",
+        "url": "https://github.com/marcelpetrick/trudering-open-world/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/marcelpetrick/trudering-open-world"
+      }
     },
     {
       "id": "b6366e7abcc4",
@@ -5458,15 +3096,19 @@ const catalog = {
         -1.1283
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/mazarzycki/murcia3d"
+        "https://github.com/mazarzycki/murcia3d",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/MarrecoPL/status/2136194773136646470",
       "modes": [
         "Walk",
         "Drive",
         "Transit"
-      ]
+      ],
+      "repo": "https://github.com/mazarzycki/murcia3d",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/mazarzycki/murcia3d"
+      }
     },
     {
       "id": "ddf56e6d0717",
@@ -5493,10 +3135,10 @@ const catalog = {
         6.8829
       ],
       "sources": [
+        "https://x.com/felixrieseberg/status/2135104418165211159",
         "https://roamhere.org/",
         "https://neongamewall.com/game/ruhrside"
       ],
-      "post": "https://x.com/felixrieseberg/status/2135104418165211159",
       "added": "2026-12-21",
       "controls": "WASD · F for vehicles · Shift to sprint",
       "phone": "limited",
@@ -5518,7 +3160,12 @@ const catalog = {
           "loadNote": "Menu only. First activity used about 37 MB."
         }
       },
-      "imageSource": "https://neongamewall.com/thumbs/ruhrside-stand-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/ruhrside-stand-1200.webp",
+      "post": "https://x.com/felixrieseberg/status/2135104418165211159",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/felixrieseberg/status/2135104418165211159"
+      }
     },
     {
       "id": "0477278b746a",
@@ -5545,47 +3192,17 @@ const catalog = {
         -86.8027
       ],
       "sources": [
+        "https://x.com/sefika_ozturk_/status/2127309992768508332",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/sefika_ozturk_/status/2127309992768508332",
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "996ef86fc36e",
-      "url": "https://skimcp.aaveg.dev/",
-      "terms": [
-        "IN",
-        "walk",
-        "fly",
-        "missions",
-        "Central Park",
-        "Connaught Place",
-        "Delhi NCR",
-        "Dilli",
-        "National Capital Region",
-        "दिल्ली"
       ],
-      "name": "Skim CP",
-      "place": "New Delhi",
-      "maker": "Aaveg Gupta",
-      "country": "India",
-      "checked": "2026-12-22",
-      "summary": "Wingsuit flights and walks at Connaught Place",
-      "model": "Astra 6.3",
-      "center": [
-        28.6139,
-        77.209
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/its_Aaveg/status/2134227241085313166",
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
+      "post": "https://x.com/sefika_ozturk_/status/2127309992768508332",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sefika_ozturk_/status/2127309992768508332"
+      }
     },
     {
       "id": "26c19174177f",
@@ -5613,89 +3230,19 @@ const catalog = {
         -72.9223
       ],
       "sources": [
+        "https://x.com/alanwu379/status/2127454752644456461",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/alanwu379/status/2127454752644456461",
       "modes": [
         "Walk",
         "Cycle",
         "Fly"
-      ]
-    },
-    {
-      "id": "1c2365d5a549",
-      "url": "https://green-wave-walk.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "Campus",
-        "College",
-        "Louisiana",
-        "Mardi Gras",
-        "NOLA",
-        "Tulane University",
-        "University",
-        "USA",
-        "United States of America"
       ],
-      "name": "Green Wave Walk",
-      "place": "New Orleans",
-      "maker": "Khaled Bader",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The uptown campus of Tulane University, with a Mardi Gras parade on St. Charles Avenue",
-      "center": [
-        29.9407,
-        -90.1203
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "75e867ff352a",
-      "url": "https://ccnysimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "multiplayer",
-        "Big Apple",
-        "CCNY",
-        "CUNY",
-        "Campus",
-        "City College of New York",
-        "College",
-        "NY",
-        "NYC",
-        "New York City",
-        "University",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "USA",
-        "United States of America",
-        "manhattan"
-      ],
-      "name": "Campus Rush",
-      "place": "New York",
-      "maker": "Rafwan Sarker",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "City College on foot or on a swing line, with a shuttle bus and snowball fights",
-      "center": [
-        40.82,
-        -73.9493
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
+      "post": "https://x.com/alanwu379/status/2127454752644456461",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/alanwu379/status/2127454752644456461"
+      }
     },
     {
       "id": "d4a6739151fb",
@@ -5734,10 +3281,10 @@ const catalog = {
         -73.9855
       ],
       "sources": [
+        "https://x.com/mattshumer_/status/2122447199288414369",
         "https://roamhere.org/",
         "https://neongamewall.com/game/crosstown"
       ],
-      "post": "https://x.com/mattshumer_/status/2095187868746383758",
       "added": "2026-11-20",
       "controls": "WASD · Shift to run · Space to jump",
       "phone": "desktop",
@@ -5762,124 +3309,12 @@ const catalog = {
           "loadNote": "Two tests"
         }
       },
-      "imageSource": "https://neongamewall.com/thumbs/crosstown-1200.webp"
-    },
-    {
-      "id": "f5def81b15bf",
-      "url": "https://ktc.rfne.org/",
-      "terms": [
-        "US",
-        "bike",
-        "multiplayer",
-        "missions",
-        "Big Apple",
-        "Broadway",
-        "Brooklyn",
-        "Manhattan",
-        "NY",
-        "NYC",
-        "New York City",
-        "Queens",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Manifest",
-      "place": "New York",
-      "maker": "scannerbro",
-      "country": "United States",
-      "checked": "2026-12-23",
-      "summary": "Ride a fixed-gear bike through Manhattan, Brooklyn and Queens. Pick your own route, deliver parcels or race down Broadway",
-      "center": [
-        40.77344,
-        -73.98221
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/scannerbro/status/2135258723794944444",
-      "multi": true,
-      "modes": [
-        "Cycle"
-      ]
-    },
-    {
-      "id": "3f601ec4530a",
-      "url": "https://findtheowl.dev/",
-      "terms": [
-        "US",
-        "walk",
-        "Big Apple",
-        "Campus",
-        "College",
-        "Columbia University",
-        "Manhattan",
-        "Morningside Heights",
-        "NY",
-        "NYC",
-        "New York City",
-        "University",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Morningside Campus Walking Tour",
-      "place": "New York",
-      "maker": "@haileyhmt",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of Columbia University, in autumn or winter, by day or by night. An owl hides there",
-      "center": [
-        40.8075,
-        -73.9626
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "2e87ca3888ab",
-      "url": "https://nyc-subway-sim.app/",
-      "terms": [
-        "US",
-        "walk",
-        "transit",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "USA",
-        "United States of America",
-        "manhattan"
-      ],
-      "name": "NYC Subway Simulator",
-      "place": "New York",
-      "maker": "Yicheng Feng",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "summary": "Walk along the platform, board a train and ride along or drive it yourself. Choose any line and station on the map",
-      "center": [
-        40.7347,
-        -73.9903
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/feng_yicheng/status/2136321986393690354",
-      "modes": [
-        "Walk",
-        "Transit"
-      ]
+      "imageSource": "https://neongamewall.com/thumbs/crosstown-1200.webp",
+      "post": "https://x.com/mattshumer_/status/2122447199288414369",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mattshumer_/status/2122447199288414369"
+      }
     },
     {
       "id": "da564541986e",
@@ -5916,14 +3351,19 @@ const catalog = {
         -73.9855
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/emaxsaun/real-world-new-york-city"
+        "https://github.com/emaxsaun/real-world-new-york-city",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Transit"
-      ]
+      ],
+      "repo": "https://github.com/emaxsaun/real-world-new-york-city",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/emaxsaun/real-world-new-york-city"
+      }
     },
     {
       "id": "332eaaee488d",
@@ -5959,11 +3399,11 @@ const catalog = {
         -73.9855
       ],
       "sources": [
+        "https://x.com/anmoltukrel/status/2135147978532737435",
         "https://roamhere.org/",
         "https://neongamewall.com/game/bike-around-nyc",
         "https://gggames.cc/game/ride-a-bike-through-new-york"
       ],
-      "post": "https://x.com/anmoltukrel/status/2135147978532737435",
       "added": "2026-12-21",
       "controls": "WASD ride, M map, V view. On touch, hold and slide.",
       "phone": "limited",
@@ -5989,7 +3429,12 @@ const catalog = {
           "plays": 304
         }
       },
-      "imageSource": "https://neongamewall.com/thumbs/bike-around-nyc-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/bike-around-nyc-1200.webp",
+      "post": "https://x.com/anmoltukrel/status/2135147978532737435",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/anmoltukrel/status/2135147978532737435"
+      }
     },
     {
       "id": "747b97c5450e",
@@ -6023,11 +3468,11 @@ const catalog = {
         -73.9855
       ],
       "sources": [
-        "https://roamhere.org/",
         "https://github.com/mrdoob/slop-newyork",
+        "https://x.com/mrdoob/status/2113177383658561721",
+        "https://roamhere.org/",
         "https://github.com/zz85/slop-cities"
       ],
-      "post": "https://x.com/mrdoob/status/2113177383658561721",
       "added": "2026-10-22",
       "controls": "1–4 to walk, drive, cycle or fly",
       "phone": "touch",
@@ -6037,48 +3482,17 @@ const catalog = {
         "Cycle",
         "Fly"
       ],
-      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/newyork.jpg"
-    },
-    {
-      "id": "7c39017f4606",
-      "url": "https://stjohnsnysimulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "Big Apple",
-        "Campus",
-        "College",
-        "NY",
-        "NYC",
-        "New York City",
-        "Queens",
-        "Saint John's University",
-        "University",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "USA",
-        "United States of America",
-        "manhattan"
-      ],
-      "name": "St. John’s University Simulator",
-      "place": "New York",
-      "maker": "Juan Cabrera",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus in Queens with eight sights",
-      "center": [
-        40.7214,
-        -73.7946
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/newyork.jpg",
+      "post": "https://x.com/mrdoob/status/2113177383658561721",
+      "repo": "https://github.com/mrdoob/slop-newyork",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mrdoob/slop-newyork/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/mrdoob/slop-newyork"
+      }
     },
     {
       "id": "037814c6df21",
@@ -6100,162 +3514,17 @@ const catalog = {
         153.0905
       ],
       "sources": [
+        "https://x.com/Tongesy/status/2135864456773292532",
         "https://roamhere.org/"
+      ],
+      "modes": [
+        "Walk"
       ],
       "post": "https://x.com/Tongesy/status/2135864456773292532",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "7965377558b6",
-      "url": "https://merrimack-college-campuswalk.netlify.app/",
-      "terms": [
-        "US",
-        "walk",
-        "Massachusetts",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Warrior Walk",
-      "place": "North Andover",
-      "maker": "Boosh",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Merrimack College at full scale on an October afternoon, with ten helmets to find",
-      "center": [
-        42.668,
-        -71.1225
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "2337d3c25aff",
-      "url": "https://cherwellvalleymotorclub.app",
-      "terms": [
-        "GB",
-        "drive",
-        "multiplayer",
-        "England",
-        "UK",
-        "Britain"
-      ],
-      "name": "Cherwell Valley Motor Club",
-      "place": "North Oxfordshire",
-      "maker": "johnwards",
-      "country": "United Kingdom",
-      "checked": "2026-12-22",
-      "summary": "Classic cars on village roads, with multiplayer races",
-      "model": "Claude",
-      "center": [
-        52.0602,
-        -1.3403
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Drive"
-      ]
-    },
-    {
-      "id": "2f577b4f6592",
-      "url": "https://oosterbeek.town/",
-      "terms": [
-        "NL",
-        "drive",
-        "fly",
-        "transit",
-        "multiplayer"
-      ],
-      "name": "Oosterbeek.town",
-      "place": "Oosterbeek",
-      "maker": "Lucas Huizinga",
-      "country": "Netherlands",
-      "checked": "2026-12-25",
-      "summary": "Race a rally car through the village with whoever is online, set a time or play tag. A drone and a trolleybus are there too",
-      "model": "Claude Opus",
-      "center": [
-        51.9862,
-        5.842
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/lucashuizinga/status/2136408657432621524",
-      "multi": true,
-      "modes": [
-        "Drive",
-        "Fly",
-        "Transit"
-      ]
-    },
-    {
-      "id": "486f4dd5be7d",
-      "url": "https://carleton-campus-simulator.vercel.app/",
-      "terms": [
-        "CA",
-        "walk",
-        "Campus",
-        "College",
-        "Ontario",
-        "University"
-      ],
-      "name": "Carleton Campus Simulator",
-      "place": "Ottawa",
-      "maker": "Riyan Ahmed",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "The campus of Carleton University, with buildings that you can enter",
-      "center": [
-        45.3876,
-        -75.696
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/riyanahhmed/status/2132614852774404569",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "67c4afd31f51",
-      "url": "https://uosimulator.beninobel.com/",
-      "terms": [
-        "CA",
-        "walk",
-        "bike",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Ontario",
-        "University"
-      ],
-      "name": "uOttawa Simulator",
-      "place": "Ottawa",
-      "maker": "Beni Inganji",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "The campus of the University of Ottawa on foot or by bike, with a game of tag",
-      "center": [
-        45.4231,
-        -75.6831
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Tongesy/status/2135864456773292532"
+      }
     },
     {
       "id": "a244b037aa6e",
@@ -6286,10 +3555,10 @@ const catalog = {
         -84.7421
       ],
       "sources": [
+        "https://x.com/AidanZarski/status/2132937836735115528",
         "https://roamhere.org/",
         "https://neongamewall.com/game/miami-oh-simulator"
       ],
-      "post": "https://x.com/AidanZarski/status/2132937836735115528",
       "maker": "Aidan Zarski",
       "added": "2026-12-15",
       "controls": "WASD walk, E enter car, M map, F swing.",
@@ -6319,34 +3588,12 @@ const catalog = {
         "source": "https://neongamewall.com/game/miami-oh-simulator"
       },
       "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/miami-oh-simulator-1200.webp"
-    },
-    {
-      "id": "c93d086f5da3",
-      "url": "https://chossguill.itch.io/palermo",
-      "terms": [
-        "IT",
-        "walk",
-        "drive",
-        "missions"
-      ],
-      "name": "Palermo",
-      "place": "Palermo",
-      "maker": "Chossguill",
-      "country": "Italy",
-      "checked": "2026-12-22",
-      "summary": "Jobs on a scooter in the old town and at the port, or just ride around",
-      "center": [
-        38.1157,
-        13.3615
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
+      "imageSource": "https://neongamewall.com/thumbs/miami-oh-simulator-1200.webp",
+      "post": "https://x.com/AidanZarski/status/2132937836735115528",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/AidanZarski/status/2132937836735115528"
+      }
     },
     {
       "id": "36f09e08a4dd",
@@ -6380,16 +3627,20 @@ const catalog = {
         -118.1253
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/Robertboy18/caltech-explorer"
+        "https://github.com/Robertboy18/caltech-explorer",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/AriStrakovsky/status/2134411687650619722",
       "modes": [
         "Walk",
         "Drive",
         "Cycle",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/Robertboy18/caltech-explorer",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Robertboy18/caltech-explorer"
+      }
     },
     {
       "id": "8b6ee0adc725",
@@ -6410,43 +3661,17 @@ const catalog = {
         45.019
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/mikky-a/penza-taxi"
-      ],
-      "modes": [
-        "Drive"
-      ]
-    },
-    {
-      "id": "626b881c10f3",
-      "url": "https://lpusimulator.vercel.app/",
-      "terms": [
-        "IN",
-        "walk",
-        "bike",
-        "drive",
-        "Campus",
-        "College",
-        "University"
-      ],
-      "name": "LPU Simulator",
-      "place": "Phagwara",
-      "maker": "Arhaan Khan",
-      "country": "India",
-      "checked": "2026-12-22",
-      "summary": "Lovely Professional University on foot, by bike or in a cart",
-      "center": [
-        31.2554,
-        75.7058
-      ],
-      "sources": [
+        "https://github.com/mikky-a/penza-taxi",
         "https://roamhere.org/"
       ],
       "modes": [
-        "Walk",
-        "Cycle",
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/mikky-a/penza-taxi",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/mikky-a/penza-taxi"
+      }
     },
     {
       "id": "a89d3d475979",
@@ -6475,12 +3700,17 @@ const catalog = {
         -75.1932
       ],
       "sources": [
+        "https://x.com/vedhramesh/status/2127902238064464120",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/vedhramesh/status/2127902238064464120",
       "modes": [
         "Walk"
-      ]
+      ],
+      "post": "https://x.com/vedhramesh/status/2127902238064464120",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/vedhramesh/status/2127902238064464120"
+      }
     },
     {
       "id": "a9f2abbd1eaa",
@@ -6505,13 +3735,18 @@ const catalog = {
         75.587
       ],
       "sources": [
+        "https://x.com/_sarthak4/status/2128009139934867679",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/_sarthak4/status/2128009139934867679",
       "modes": [
         "Walk",
         "Cycle"
-      ]
+      ],
+      "post": "https://x.com/_sarthak4/status/2128009139934867679",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/_sarthak4/status/2128009139934867679"
+      }
     },
     {
       "id": "521b762c406f",
@@ -6539,65 +3774,17 @@ const catalog = {
         -79.9436
       ],
       "sources": [
+        "https://x.com/randomuserforj/status/2127802987892404545",
         "https://roamhere.org/"
+      ],
+      "modes": [
+        "Walk"
       ],
       "post": "https://x.com/randomuserforj/status/2127802987892404545",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "e7250bab8e38",
-      "url": "https://www.naon.city/",
-      "terms": [
-        "IT",
-        "walk",
-        "drive",
-        "missions"
-      ],
-      "name": "Naon City",
-      "place": "Pordenone",
-      "maker": "Luigi Donadel",
-      "country": "Italy",
-      "checked": "2026-12-22",
-      "summary": "The whole town, street by street, on foot, by car or by Vespa",
-      "center": [
-        45.956,
-        12.6608
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
-    },
-    {
-      "id": "bdf7f6ce7cfb",
-      "url": "https://porvoo.app/",
-      "terms": [
-        "FI",
-        "walk",
-        "missions"
-      ],
-      "name": "The Lost Elves of Porvoo",
-      "place": "Porvoo",
-      "maker": "Niklas Wahrman",
-      "country": "Finland",
-      "checked": "2026-12-24",
-      "summary": "Walk through snowy Old Porvoo on Christmas Eve and find 24 lost elves by following riddles",
-      "center": [
-        60.3957,
-        25.658
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/nixarn/status/2136060176700485694",
-      "modes": [
-        "Walk"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/randomuserforj/status/2127802987892404545"
+      }
     },
     {
       "id": "194ba9335935",
@@ -6623,15 +3810,23 @@ const catalog = {
         14.421
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/jonasjancarik/streets-of-prague"
+        "https://github.com/jonasjancarik/streets-of-prague",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/JonasJancarik/status/2120969881273487402",
       "modes": [
         "Walk",
         "Drive",
         "Transit"
-      ]
+      ],
+      "repo": "https://github.com/jonasjancarik/streets-of-prague",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "url": "https://github.com/jonasjancarik/streets-of-prague/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/jonasjancarik/streets-of-prague"
+      }
     },
     {
       "id": "b4dc44b59f68",
@@ -6654,85 +3849,19 @@ const catalog = {
         14.4213
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/pavelvedral1994-crypto/praha-hra-web"
+        "https://github.com/pavelvedral1994-crypto/praha-hra-web",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Explore"
       ],
-      "phone": "touch"
-    },
-    {
-      "id": "ce14f5363209",
-      "url": "https://princetonsimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "multiplayer",
-        "Campus",
-        "College",
-        "New Jersey",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Princeton Simulator",
-      "place": "Princeton",
-      "maker": "Lester Yu",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Princeton campus on foot, by bike or in the air, alone or with others",
-      "center": [
-        40.3431,
-        -74.6551
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
-    },
-    {
-      "id": "ac406c505e4e",
-      "url": "https://noahfinkelstein.github.io/brunonia/",
-      "terms": [
-        "US",
-        "walk",
-        "fly",
-        "Brown University",
-        "Campus",
-        "College",
-        "College Hill",
-        "Rhode Island",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Brunonia Simulator",
-      "place": "Providence",
-      "maker": "Noah Finkelstein",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Brown University and College Hill, on foot or in the air",
-      "center": [
-        41.8268,
-        -71.4025
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/n0ahfinkelstein/status/2131776111591743925",
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
+      "phone": "touch",
+      "repo": "https://github.com/pavelvedral1994-crypto/praha-hra-web",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/pavelvedral1994-crypto/praha-hra-web"
+      }
     },
     {
       "id": "d9fd9a6f0682",
@@ -6755,70 +3884,18 @@ const catalog = {
         73.8545
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/prajwal080501/pune-open-city"
+        "https://github.com/prajwal080501/pune-open-city",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "9083e5d0352e",
-      "url": "https://raipur-bike-3d.vercel.app/",
-      "terms": [
-        "IN",
-        "bike",
-        "drive",
-        "missions"
       ],
-      "name": "Raipur Rush",
-      "place": "Raipur",
-      "maker": "Ayush, Aditya Vishwakarma",
-      "country": "India",
-      "checked": "2026-12-25",
-      "summary": "Cycle past the stalls at Telibandha Talab, deliver tiffins, race, catch kites and look for ten landmarks across the city",
-      "center": [
-        21.2395,
-        81.661
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/ayushualthinker/status/2136362996515721282",
-      "modes": [
-        "Cycle",
-        "Drive"
-      ]
-    },
-    {
-      "id": "8b97ef42ec72",
-      "url": "https://walk-nalanda.vercel.app/",
-      "terms": [
-        "IN",
-        "walk",
-        "history",
-        "Campus",
-        "College",
-        "University"
-      ],
-      "name": "Walk Nālandā",
-      "place": "Rajgir",
-      "maker": "@the_tallerpoppy",
-      "country": "India",
-      "checked": "2026-12-22",
-      "summary": "The old monastery university in the year 680, with sources for each building",
-      "center": [
-        25.1357,
-        85.4438
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/the_tallerpoppy/status/2132923071384162747",
-      "modes": [
-        "Walk"
-      ]
+      "repo": "https://github.com/prajwal080501/pune-open-city",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/prajwal080501/pune-open-city"
+      }
     },
     {
       "id": "a0e8b648f33a",
@@ -6840,43 +3917,18 @@ const catalog = {
         -34.8711
       ],
       "sources": [
+        "https://x.com/eduardocruz/status/2135859712587632910",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/eduardocruz/status/2135859712587632910",
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "4849900dd2ad",
-      "url": "https://www.uofrsimulator.com/",
-      "terms": [
-        "CA",
-        "walk",
-        "fly",
-        "Campus",
-        "College",
-        "Saskatchewan",
-        "University"
       ],
-      "name": "U of R Campus Simulator",
-      "place": "Regina",
-      "maker": "Nisarg Dolasiya",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "The main campus of the University of Regina through all seasons",
-      "center": [
-        50.4157,
-        -104.5877
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
+      "post": "https://x.com/eduardocruz/status/2135859712587632910",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/eduardocruz/status/2135859712587632910"
+      }
     },
     {
       "id": "7f1b146695ce",
@@ -6900,102 +3952,18 @@ const catalog = {
         -71.012
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/ErgiIsmahili/revere-street-drive"
+        "https://github.com/ErgiIsmahili/revere-street-drive",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "c7b249e4e972",
-      "url": "https://syndarvik.is/index.html?lang=en",
-      "terms": [
-        "IS",
-        "walk",
-        "drive",
-        "fly",
-        "boat",
-        "multiplayer",
-        "Hafnarfjörður, Mosfellsbær"
       ],
-      "name": "Sýndarvík",
-      "place": "Reykjavík",
-      "maker": "Haukur Rósinkranz",
-      "country": "Iceland",
-      "checked": "2026-12-25",
-      "summary": "The capital area by car, boat, plane and helicopter, and on foot",
-      "center": [
-        64.1466,
-        -21.9426
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://vibegamebox.com/games/syndarvik/"
-      ],
-      "added": "2026-12-19",
-      "controls": "WASD · F for vehicles · gamepad",
-      "phone": "desktop",
-      "unconfirmed": true,
-      "modes": [
-        "Walk",
-        "Drive",
-        "Fly",
-        "Sail"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/syndarvik/",
-          "plays": 15,
-          "players": 11,
-          "plays7d": 15,
-          "players7d": 11,
-          "avgSeconds": 74,
-          "retained60": 55
-        }
-      },
-      "multi": true
-    },
-    {
-      "id": "7993c395173a",
-      "url": "https://utdsimulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "Campus",
-        "College",
-        "Dallas",
-        "Texas",
-        "UTD",
-        "University",
-        "University of Texas at Dallas",
-        "USA",
-        "United States of America"
-      ],
-      "name": "UT Dallas Simulator",
-      "place": "Richardson",
-      "maker": "@abd4laTX",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus and the area around it, on foot, by bike, on a skateboard or in the air",
-      "center": [
-        32.9858,
-        -96.7501
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/abd4laTX/status/2127362514740764715",
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
+      "repo": "https://github.com/ErgiIsmahili/revere-street-drive",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ErgiIsmahili/revere-street-drive"
+      }
     },
     {
       "id": "488369d3010c",
@@ -7017,94 +3985,19 @@ const catalog = {
         -3.5311
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/im-raphou/GT-Rivas-City"
+        "https://github.com/im-raphou/GT-Rivas-City",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "c9cc398ea57d",
-      "url": "https://www.ucsdsimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "fly",
-        "missions",
-        "California",
-        "Campus",
-        "College",
-        "La Jolla",
-        "SoCal",
-        "Southern California",
-        "Tritons",
-        "UC San Diego",
-        "University",
-        "University of California San Diego",
-        "USA",
-        "United States of America"
       ],
-      "name": "UCSD Simulator",
-      "place": "San Diego",
-      "maker": "Brian Liu",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of UC San Diego in the style of an old GTA, with errands and a jetpack",
-      "center": [
-        32.8801,
-        -117.234
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/brianzliu/status/2128619259022684395",
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
-    },
-    {
-      "id": "2c5402b9f9b4",
-      "url": "https://bay-run-sf-066949-8872ed2b7c4e.herokuapp.com/",
-      "terms": [
-        "US",
-        "walk",
-        "drive",
-        "Bay Area",
-        "California",
-        "Northern California",
-        "SF",
-        "SF Bay",
-        "SFO",
-        "San Fran",
-        "San Francisco Bay",
-        "サンフランシスコ",
-        "三藩市",
-        "旧金山",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Bay Run",
-      "place": "San Francisco",
-      "maker": "Anush Dsouza",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Explore on foot or by car",
-      "model": "Astra",
-      "center": [
-        37.7879,
-        -122.4075
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
+      "repo": "https://github.com/im-raphou/GT-Rivas-City",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/im-raphou/GT-Rivas-City"
+      }
     },
     {
       "id": "5a7bf1eb690e",
@@ -7151,11 +4044,11 @@ const catalog = {
         -122.4195
       ],
       "sources": [
+        "https://github.com/asadbekdev/ride-around-sf",
+        "https://x.com/asadbek/status/2135543819357819005",
         "https://roamhere.org/",
-        "https://neongamewall.com/game/ride-around-sf",
-        "https://github.com/asadbekdev/ride-around-sf"
+        "https://neongamewall.com/game/ride-around-sf"
       ],
-      "post": "https://x.com/asadbek/status/2135543819357819005",
       "added": "2026-12-23",
       "controls": "WASD ride, M map, T phone, G hold a cable car.",
       "phone": "touch",
@@ -7175,7 +4068,17 @@ const catalog = {
           "loadSeconds": 40
         }
       },
-      "imageSource": "https://browsergaming.com/_astro/ride-around-sf.BpTY5Ynn_ZrVICu.webp"
+      "imageSource": "https://browsergaming.com/_astro/ride-around-sf.BpTY5Ynn_ZrVICu.webp",
+      "post": "https://x.com/asadbek/status/2135543819357819005",
+      "repo": "https://github.com/asadbekdev/ride-around-sf",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/asadbekdev/ride-around-sf/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/asadbekdev/ride-around-sf"
+      }
     },
     {
       "id": "55d410e92aac",
@@ -7212,11 +4115,10 @@ const catalog = {
         -122.4075
       ],
       "sources": [
+        "https://www.linkedin.com/posts/thijsdev_i-turned-the-entire-actual-city-of-san-francisco-activity-7508320448024285184-qJML",
         "https://roamhere.org/",
-        "https://missumai.com/p/san-francisco-the-game",
-        "https://x.com/thijs/status/2092122930796970381"
+        "https://missumai.com/p/san-francisco-the-game"
       ],
-      "post": "https://x.com/thijs/status/2091909073038082139",
       "added": "2026-08-24",
       "controls": "WASD walk, Shift run, H glider, V car, C camera.",
       "report": {
@@ -7224,14 +4126,19 @@ const catalog = {
         "unit": "hours played",
         "window": "Total at report",
         "date": "2026-08-25",
-        "source": "https://x.com/thijs/status/2092122930796970381"
+        "source": "https://www.linkedin.com/posts/thijsdev_i-turned-the-entire-actual-city-of-san-francisco-activity-7508320448024285184-qJML"
       },
       "multi": true,
       "modes": [
         "Walk",
         "Drive",
         "Fly"
-      ]
+      ],
+      "post": "https://www.linkedin.com/posts/thijsdev_i-turned-the-entire-actual-city-of-san-francisco-activity-7508320448024285184-qJML",
+      "evidence": {
+        "kind": "post",
+        "url": "https://www.linkedin.com/posts/thijsdev_i-turned-the-entire-actual-city-of-san-francisco-activity-7508320448024285184-qJML"
+      }
     },
     {
       "id": "a043cc9692f4",
@@ -7254,15 +4161,20 @@ const catalog = {
         -66.0534
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/webgpu-demos/procedural-sanjuan"
+        "https://github.com/webgpu-demos/procedural-sanjuan",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Cycle",
         "Fly"
-      ]
+      ],
+      "repo": "https://github.com/webgpu-demos/procedural-sanjuan",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/webgpu-demos/procedural-sanjuan"
+      }
     },
     {
       "id": "0a4a02d0e30d",
@@ -7285,12 +4197,17 @@ const catalog = {
         -1.9812
       ],
       "sources": [
+        "https://x.com/arregui_sergio/status/2135835221882724429",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/arregui_sergio/status/2135835221882724429",
       "modes": [
         "Fly"
-      ]
+      ],
+      "post": "https://x.com/arregui_sergio/status/2135835221882724429",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/arregui_sergio/status/2135835221882724429"
+      }
     },
     {
       "id": "93467250f0aa",
@@ -7324,14 +4241,19 @@ const catalog = {
         -119.8489
       ],
       "sources": [
+        "https://x.com/JoeSabado/status/2132695562223001688",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/JoeSabado/status/2127930136255475729",
       "modes": [
         "Walk",
         "Cycle",
         "Fly"
-      ]
+      ],
+      "post": "https://x.com/JoeSabado/status/2132695562223001688",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/JoeSabado/status/2132695562223001688"
+      }
     },
     {
       "id": "1475643dfd6a",
@@ -7352,12 +4274,21 @@ const catalog = {
         -70.617
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/pibahamondesw/paseo-providencia"
+        "https://github.com/pibahamondesw/paseo-providencia",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/pibahamondesw/paseo-providencia",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/pibahamondesw/paseo-providencia/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/pibahamondesw/paseo-providencia"
+      }
     },
     {
       "id": "302c9c35d3fc",
@@ -7388,82 +4319,19 @@ const catalog = {
         -122.3035
       ],
       "sources": [
+        "https://github.com/Phytonking/dawg-daze",
+        "https://x.com/AviAgola/status/2128397188334243966",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/AviAgola/status/2128397188334243966",
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "a2e2adfd5034",
-      "url": "https://huskysim.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "fly",
-        "Campus",
-        "College",
-        "Pacific Northwest",
-        "UW Seattle",
-        "University",
-        "University District",
-        "University of Washington",
-        "Washington State",
-        "USA",
-        "United States of America"
       ],
-      "name": "Husky Sim",
-      "place": "Seattle",
-      "maker": "JC",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The University of Washington and the U District, on foot, by bike or in the air",
-      "center": [
-        47.6553,
-        -122.3035
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Fly"
-      ]
-    },
-    {
-      "id": "add70432773c",
-      "url": "https://k-hangang.com/world/",
-      "terms": [
-        "KR",
-        "walk",
-        "fly",
-        "boat",
-        "multiplayer",
-        "Korea",
-        "서울"
-      ],
-      "name": "K-Hangang",
-      "place": "Seoul",
-      "maker": "K-Hangang",
-      "country": "South Korea",
-      "checked": "2026-12-22",
-      "summary": "Shared walk in Yeouido Hangang Park",
-      "center": [
-        37.5667,
-        126.9783
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Fly",
-        "Sail"
-      ]
+      "post": "https://x.com/AviAgola/status/2128397188334243966",
+      "repo": "https://github.com/Phytonking/dawg-daze",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Phytonking/dawg-daze"
+      }
     },
     {
       "id": "1f2f511c6a02",
@@ -7486,12 +4354,17 @@ const catalog = {
         126.9834
       ],
       "sources": [
+        "https://x.com/heyproject7/status/2135835551534137500",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/heyproject7/status/2135835551534137500",
       "modes": [
         "Walk"
-      ]
+      ],
+      "post": "https://x.com/heyproject7/status/2135835551534137500",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/heyproject7/status/2135835551534137500"
+      }
     },
     {
       "id": "0039301e0023",
@@ -7511,12 +4384,17 @@ const catalog = {
         114.3246
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/ajeemofbrunei-glitch/bejaurr"
+        "https://github.com/ajeemofbrunei-glitch/bejaurr",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/ajeemofbrunei-glitch/bejaurr",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ajeemofbrunei-glitch/bejaurr"
+      }
     },
     {
       "id": "af91987f18bc",
@@ -7540,14 +4418,23 @@ const catalog = {
         121.47
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/renyijiu/block-shanghai"
+        "https://github.com/renyijiu/block-shanghai",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Cycle",
         "Transit"
-      ]
+      ],
+      "repo": "https://github.com/renyijiu/block-shanghai",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/renyijiu/block-shanghai/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/renyijiu/block-shanghai"
+      }
     },
     {
       "id": "48b6991ae2f2",
@@ -7571,102 +4458,22 @@ const catalog = {
         114.0545
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/linranff/GTA_SZ"
-      ],
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
-    },
-    {
-      "id": "95c1b4ed1ef9",
-      "url": "https://shenzhen.seanyxie.com/",
-      "terms": [
-        "CN",
-        "walk",
-        "drive",
-        "multiplayer",
-        "missions",
-        "Guangdong",
-        "深圳"
-      ],
-      "name": "Shenzhen Simulator Online",
-      "place": "Shenzhen",
-      "maker": "Joey (江清风一兮)",
-      "country": "China",
-      "checked": "2026-12-22",
-      "summary": "City life with other players in Nanshan and Futian. Press “Quick sign-in”, then “Skip”",
-      "center": [
-        22.5446,
-        114.0545
-      ],
-      "sources": [
+        "https://github.com/linranff/GTA_SZ",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/walkera08483884/status/2134282034633941440",
-      "multi": true,
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "50556d4f7115",
-      "url": "https://ash-in-shibuya.vercel.app/",
-      "terms": [
-        "Shibuya, Tokyo",
-        "JP",
-        "walk",
-        "drive",
-        "transit",
-        "Shibuya, Yamanote, Ginza",
-        "Shibuya Crossing",
-        "Shibuya Scramble",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "渋谷",
-        "Tokyo Japan"
       ],
-      "name": "Ash in Shibuya",
-      "place": "Tokyo",
-      "maker": "@Ash700461187134",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "summary": "Cross the street with the crowds at Shibuya Scramble, explore on foot, race through the streets or take the train to Shinsen",
-      "center": [
-        35.6595,
-        139.70056
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://vibegamebox.com/games/ash-in-shibuya/"
-      ],
-      "post": "https://x.com/Ash700461187134/status/2134375004347539722",
-      "added": "2026-12-25",
-      "controls": "WASD · E to board · M for map",
-      "phone": "desktop",
-      "modes": [
-        "Walk",
-        "Drive",
-        "Transit"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/ash-in-shibuya/",
-          "plays": 15,
-          "players": 15,
-          "plays7d": 15,
-          "players7d": 15,
-          "avgSeconds": 69,
-          "retained60": 20
-        }
+      "repo": "https://github.com/linranff/GTA_SZ",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/linranff/GTA_SZ/blob/main/LICENSE"
       },
-      "imageSource": "https://vibegamebox.com/images/games/ash-in-shibuya-960.webp"
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/linranff/GTA_SZ"
+      }
     },
     {
       "id": "9054c99c0fcb",
@@ -7695,10 +4502,10 @@ const catalog = {
         103.8565
       ],
       "sources": [
+        "https://x.com/garfield_007_/status/2135825422466355670",
         "https://roamhere.org/",
         "https://neongamewall.com/game/fly-around-sg"
       ],
-      "post": "https://x.com/garfield_007_/status/2135825422466355670",
       "added": "2026-12-25",
       "controls": "WASD · F to fly",
       "phone": "limited",
@@ -7718,7 +4525,12 @@ const catalog = {
           "loadNote": "First load on PC"
         }
       },
-      "imageSource": "https://neongamewall.com/thumbs/fly-around-sg-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/fly-around-sg-1200.webp",
+      "post": "https://x.com/garfield_007_/status/2135825422466355670",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/garfield_007_/status/2135825422466355670"
+      }
     },
     {
       "id": "807afcd3d082",
@@ -7745,15 +4557,20 @@ const catalog = {
         103.8545
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/realityzero/vibe-city-sg"
+        "https://github.com/realityzero/vibe-city-sg",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Fly",
         "Sail"
-      ]
+      ],
+      "repo": "https://github.com/realityzero/vibe-city-sg",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/realityzero/vibe-city-sg"
+      }
     },
     {
       "id": "849a5e862768",
@@ -7779,14 +4596,19 @@ const catalog = {
         103.834
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/zeyu2001/busdriver.sg"
+        "https://github.com/zeyu2001/busdriver.sg",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive",
         "Walk",
         "Transit"
-      ]
+      ],
+      "repo": "https://github.com/zeyu2001/busdriver.sg",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/zeyu2001/busdriver.sg"
+      }
     },
     {
       "id": "ad68fceb7beb",
@@ -7810,13 +4632,23 @@ const catalog = {
         103.8545
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/rajivjc/singaride"
+        "https://github.com/rajivjc/singaride",
+        "https://x.com/rajivjc/status/2136379671256375568",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/rajivjc/status/2136379671256375568",
       "modes": [
         "Cycle"
-      ]
+      ],
+      "post": "https://x.com/rajivjc/status/2136379671256375568",
+      "repo": "https://github.com/rajivjc/singaride",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/rajivjc/singaride/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/rajivjc/singaride"
+      }
     },
     {
       "id": "b24f7f6331e4",
@@ -7843,70 +4675,20 @@ const catalog = {
         103.8473
       ],
       "sources": [
+        "https://x.com/chazrt/status/2136128702014709837",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/chazrt/status/2136128702014709837",
       "modes": [
         "Cycle",
         "Fly",
         "Sail",
         "Transit"
-      ]
-    },
-    {
-      "id": "95015c33c6e7",
-      "url": "https://volan.xtrslab.com/",
-      "terms": [
-        "SI",
-        "drive",
-        "multiplayer",
-        "missions"
       ],
-      "name": "Volan",
-      "place": "Slovenia (whole country)",
-      "maker": "Nik Bogataj",
-      "country": "Slovenia",
-      "checked": "2026-12-24",
-      "summary": "Drive the real roads of Slovenia in live weather, with traffic and other drivers",
-      "center": [
-        46.1199,
-        14.8153
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/berttemme/status/2136030290053116044",
-      "multi": true,
-      "modes": [
-        "Drive"
-      ]
-    },
-    {
-      "id": "e8fe726a98d2",
-      "url": "https://smuk.xtrslab.com/",
-      "terms": [
-        "SI",
-        "AT",
-        "multiplayer",
-        "missions"
-      ],
-      "name": "Smuk",
-      "place": "Slovenia and Carinthia (37 ski areas)",
-      "maker": "Nik Bogataj",
-      "country": "Slovenia / Austria",
-      "checked": "2026-12-24",
-      "summary": "Ski real runs in 37 ski areas, in the weather that each one has now",
-      "center": [
-        46.2994,
-        14.53
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Explore"
-      ]
+      "post": "https://x.com/chazrt/status/2136128702014709837",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/chazrt/status/2136128702014709837"
+      }
     },
     {
       "id": "3ecf9e79434f",
@@ -7928,38 +4710,18 @@ const catalog = {
         39.7231
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/zmlsaggg/gtasochi"
+        "https://github.com/zmlsaggg/gtasochi",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
-    },
-    {
-      "id": "2d6f9c5db068",
-      "url": "https://solothurn3d.ch/",
-      "terms": [
-        "CH",
-        "walk"
       ],
-      "name": "Barockstadt Solothurn",
-      "place": "Solothurn",
-      "maker": "Alain Kaiser",
-      "country": "Switzerland",
-      "checked": "2026-12-22",
-      "summary": "The old town and the cathedral on foot, in four languages",
-      "center": [
-        47.2083,
-        7.5371
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/alainkbuilds/status/2134947373952507910",
-      "modes": [
-        "Walk"
-      ]
+      "repo": "https://github.com/zmlsaggg/gtasochi",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/zmlsaggg/gtasochi"
+      }
     },
     {
       "id": "f85957b38ad8",
@@ -7982,13 +4744,18 @@ const catalog = {
         9.3762
       ],
       "sources": [
+        "https://x.com/agoeldi/status/2131809366533865654",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/agoeldi/status/2131809366533865654",
       "modes": [
         "Walk",
         "Drive"
-      ]
+      ],
+      "post": "https://x.com/agoeldi/status/2131809366533865654",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/agoeldi/status/2131809366533865654"
+      }
     },
     {
       "id": "e3cc3006f865",
@@ -8015,13 +4782,18 @@ const catalog = {
         -90.187
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/earlsimms/stl-downtown-prototype"
+        "https://github.com/earlsimms/stl-downtown-prototype",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/earlsimms/stl-downtown-prototype",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/earlsimms/stl-downtown-prototype"
+      }
     },
     {
       "id": "1f7300dfd8c8",
@@ -8056,10 +4828,10 @@ const catalog = {
         -122.1695
       ],
       "sources": [
+        "https://x.com/matthewyuart/status/2127181770022150152",
         "https://roamhere.org/",
         "https://neongamewall.com/game/stanford-simulator"
       ],
-      "post": "https://x.com/matthewyuart/status/2127181770022150152",
       "added": "2026-12-11",
       "controls": "WASD · E for bike",
       "modes": [
@@ -8080,7 +4852,12 @@ const catalog = {
       },
       "model": "Opus 5.5",
       "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/stanford-simulator-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/stanford-simulator-1200.webp",
+      "post": "https://x.com/matthewyuart/status/2127181770022150152",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/matthewyuart/status/2127181770022150152"
+      }
     },
     {
       "id": "8d4664dc526e",
@@ -8107,13 +4884,18 @@ const catalog = {
         -77.8616
       ],
       "sources": [
+        "https://x.com/sreenidhb/status/2131190268426621103",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/sreenidhb/status/2131190268426621103",
       "modes": [
         "Walk",
         "Cycle"
-      ]
+      ],
+      "post": "https://x.com/sreenidhb/status/2131190268426621103",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sreenidhb/status/2131190268426621103"
+      }
     },
     {
       "id": "4d38cde4755d",
@@ -8138,8 +4920,8 @@ const catalog = {
         18.0711
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/12ants/terminalvelocity"
+        "https://github.com/12ants/terminalvelocity",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
@@ -8147,39 +4929,12 @@ const catalog = {
         "Drive",
         "Fly",
         "Transit"
-      ]
-    },
-    {
-      "id": "f1e2e6c08a00",
-      "url": "https://sbusimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "fly",
-        "Campus",
-        "College",
-        "New York State",
-        "University",
-        "USA",
-        "United States of America"
       ],
-      "name": "SBU Simulator",
-      "place": "Stony Brook",
-      "maker": "David Lai",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The West Campus of Stony Brook University on foot, by scooter or in the air",
-      "center": [
-        40.9126,
-        -73.1234
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
+      "repo": "https://github.com/12ants/terminalvelocity",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/12ants/terminalvelocity"
+      }
     },
     {
       "id": "e62865ac2b9b",
@@ -8200,12 +4955,21 @@ const catalog = {
         19.6651
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/apavliukov/subotica-3d-explorer"
+        "https://github.com/apavliukov/subotica-3d-explorer",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/apavliukov/subotica-3d-explorer",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/apavliukov/subotica-3d-explorer/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/apavliukov/subotica-3d-explorer"
+      }
     },
     {
       "id": "6c031e09e218",
@@ -8227,8 +4991,8 @@ const catalog = {
         22.123
       ],
       "sources": [
-        "https://roamhere.org/",
         "https://github.com/comanjoni/svrljig-auto-theft",
+        "https://roamhere.org/",
         "https://www.kurir.rs/vesti/srbija/10177479/svrljig-auto-theft-aleksandar-napravio-gta-igricu-u-rodnom-svrljigu"
       ],
       "controls": "Drive through the streets of Svrljig.",
@@ -8241,180 +5005,16 @@ const catalog = {
       },
       "modes": [
         "Drive"
-      ]
-    },
-    {
-      "id": "91c31c2216ac",
-      "url": "https://pov.sydney/",
-      "terms": [
-        "AU",
-        "walk",
-        "fly",
-        "NSW",
-        "New South Wales"
       ],
-      "name": "pov.sydney",
-      "place": "Sydney",
-      "maker": "Ruban Bhatia",
-      "country": "Australia",
-      "checked": "2026-12-25",
-      "summary": "Walk along Bondi Beach at any time of day, surf or fly over it. More places in Sydney are planned",
-      "center": [
-        -33.891,
-        151.277
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/RubanBhatia/status/2136464664355836027",
-      "modes": [
-        "Walk",
-        "Fly"
-      ]
-    },
-    {
-      "id": "e1430a32a099",
-      "url": "https://3700.goncaloteixeira.eu/",
-      "terms": [
-        "PT",
-        "walk",
-        "bike",
-        "drive",
-        "fly"
-      ],
-      "name": "3700",
-      "place": "São João da Madeira",
-      "maker": "Gonçalo Teixeira",
-      "country": "Portugal",
-      "checked": "2026-12-25",
-      "summary": "Walk, cycle, drive or fly through the whole town and look for hidden hats. The game is in Portuguese",
-      "model": "Claude Opus 5.6",
-      "center": [
-        40.8974,
-        -8.4907
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/gteixeiraa20/status/2136496347347910860",
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Drive",
-        "Fly"
-      ]
-    },
-    {
-      "id": "55a71e89c804",
-      "url": "https://www.taipei-rush.app/en/",
-      "terms": [
-        "TW",
-        "drive",
-        "bike",
-        "transit",
-        "multiplayer",
-        "Taipei 101, Ximending, MRT",
-        "Taipei Rush (臺北狂飆)",
-        "ride",
-        "scooter",
-        "Taipei 101",
-        "臺北",
-        "Taipei City",
-        "Taipei GTA",
-        "台北",
-        "台北狂飆"
-      ],
-      "name": "Taipei Rush",
-      "place": "Taipei",
-      "maker": "AICodeWithMe",
-      "country": "Taiwan",
-      "checked": "2026-12-25",
-      "summary": "Scooter open world, formerly known as Taipei GTA",
-      "model": "AI-assisted",
-      "center": [
-        25.0375,
-        121.5637
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://neongamewall.com/game/taipei-rush"
-      ],
-      "added": "2026-10-07",
-      "controls": "WASD · F for vehicles · M for map",
-      "phone": "touch",
-      "modes": [
-        "Drive",
-        "Cycle",
-        "Transit",
-        "Ride"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/taipei-rush",
-          "visits": 178,
-          "visitsToday": 2
-        }
+      "repo": "https://github.com/comanjoni/svrljig-auto-theft",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/comanjoni/svrljig-auto-theft/blob/main/LICENSE"
       },
-      "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/taipei-rush-1200.webp"
-    },
-    {
-      "id": "fd9a3a556c88",
-      "url": "https://digital-gunma.com/takasaki-east/",
-      "terms": [
-        "JP",
-        "walk"
-      ],
-      "name": "Takasaki Station East Exit Walk (高崎駅東口さんぽ)",
-      "place": "Takasaki, Gunma",
-      "maker": "GEN",
-      "country": "Japan",
-      "checked": "2026-12-24",
-      "summary": "Walk the station deck and the bus terminal as yourself or as a cat-shaped daruma",
-      "center": [
-        36.3224,
-        139.0135
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/Gen_x111x/status/2136071698852302941",
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "5fb461de44c0",
-      "url": "https://tashkentdrive.com/en",
-      "terms": [
-        "UZ",
-        "drive",
-        "walk",
-        "missions",
-        "multiplayer"
-      ],
-      "name": "Tashkent Drive",
-      "place": "Tashkent",
-      "maker": "Khikmatilla Ubaydullaev",
-      "country": "Uzbekistan",
-      "checked": "2026-12-23",
-      "summary": "Drive through Tashkent as you like, take taxi fares or sit a driving test",
-      "model": "Astra, Claude Opus 5.6",
-      "center": [
-        41.3113,
-        69.2797
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/KhikmatPulatov/status/2135639851294970343",
-      "multi": true,
-      "modes": [
-        "Drive",
-        "Walk"
-      ]
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/comanjoni/svrljig-auto-theft"
+      }
     },
     {
       "id": "6da11a5d4b26",
@@ -8436,42 +5036,22 @@ const catalog = {
         69.2787
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/DIY0R/tashkent-3d"
+        "https://github.com/DIY0R/tashkent-3d",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Fly"
-      ]
-    },
-    {
-      "id": "d934d1865b87",
-      "url": "https://balagan-tlv.vercel.app/",
-      "terms": [
-        "IL",
-        "walk",
-        "bike",
-        "missions"
       ],
-      "name": "Balagan TLV",
-      "place": "Tel Aviv",
-      "maker": "Dana Akerman Green",
-      "country": "Israel",
-      "checked": "2026-12-25",
-      "summary": "Deliver food by scooter against the clock, with traffic, police and grumpy pedestrians, or explore on foot",
-      "model": "Claude Fable 5.2 and Opus 5.5",
-      "center": [
-        32.0745,
-        34.777
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/DanaGreenAI/status/2122939965256437853",
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "repo": "https://github.com/DIY0R/tashkent-3d",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/DIY0R/tashkent-3d/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/DIY0R/tashkent-3d"
+      }
     },
     {
       "id": "e85349608f5d",
@@ -8492,13 +5072,21 @@ const catalog = {
         34.7693
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/joroizin/beit-romano-teder"
+        "https://github.com/joroizin/beit-romano-teder",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/jonathanroizin/status/2135738434744660329",
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/joroizin/beit-romano-teder",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/joroizin/beit-romano-teder/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/joroizin/beit-romano-teder"
+      }
     },
     {
       "id": "010f1151ce71",
@@ -8522,69 +5110,21 @@ const catalog = {
         34.7742
       ],
       "sources": [
+        "https://x.com/TamirSPIRITT/status/2135855471290351939",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/TamirSPIRITT/status/2135855471290351939",
       "added": "2026-12-23",
       "controls": "Choose an animal to explore central Tel Aviv.",
       "phone": "limited",
       "modes": [
         "Walk",
         "Fly"
-      ]
-    },
-    {
-      "id": "a98d315cb269",
-      "url": "https://sites.uravation.com/shibuya-afterglow/",
-      "terms": [
-        "JP",
-        "walk",
-        "drive",
-        "Shibuya, Tokyo, 渋谷",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "渋谷",
-        "Tokyo Japan"
       ],
-      "name": "Shibuya Afterglow",
-      "place": "Tokyo",
-      "maker": "@SuguruKun_ai",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "summary": "Night drive in Shibuya",
-      "model": "GPT-6.3 Astra",
-      "center": [
-        35.6769,
-        139.7639
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://vibegamebox.com/games/shibuya-afterglow/"
-      ],
-      "post": "https://x.com/SuguruKun_ai/status/2131953259095204072",
-      "added": "2026-12-14",
-      "controls": "WASD · E for car · M for map",
-      "phone": "desktop",
-      "modes": [
-        "Walk",
-        "Drive"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/shibuya-afterglow/",
-          "plays": 129,
-          "players": 118,
-          "plays7d": 95,
-          "players7d": 91,
-          "avgSeconds": 101,
-          "retained60": 59
-        }
-      },
-      "imageSource": "https://vibegamebox.com/images/games/shibuya-afterglow-960.webp"
+      "post": "https://x.com/TamirSPIRITT/status/2135855471290351939",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/TamirSPIRITT/status/2135855471290351939"
+      }
     },
     {
       "id": "855e69e311ed",
@@ -8611,77 +5151,23 @@ const catalog = {
         139.7639
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/Ralphbupt/tokyo-free-roam"
+        "https://github.com/Ralphbupt/tokyo-free-roam",
+        "https://roamhere.org/"
       ],
       "multi": true,
       "modes": [
         "Walk",
         "Fly"
-      ]
-    },
-    {
-      "id": "a219b8500751",
-      "url": "https://work.sano.shop/minigame/tokyotaxi",
-      "terms": [
-        "JP",
-        "drive",
-        "missions",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
       ],
-      "name": "Tokyo Taxi",
-      "place": "Tokyo",
-      "maker": "sano.shop",
-      "country": "Japan",
-      "checked": "2026-12-22",
-      "summary": "Taxi shifts or free roam on surveyed city data",
-      "center": [
-        35.6769,
-        139.7639
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/yummysubzero/status/2119435542148550717",
-      "modes": [
-        "Drive"
-      ]
-    },
-    {
-      "id": "c5835cff7add",
-      "url": "https://yamanotetrainsim.z11.web.core.windows.net/",
-      "terms": [
-        "JP",
-        "transit",
-        "Tokio",
-        "Tōkyō",
-        "山手線",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
-      ],
-      "name": "Yamanote Train Simulator",
-      "place": "Tokyo",
-      "maker": "Taiki Yoshida",
-      "country": "Japan",
-      "checked": "2026-12-23",
-      "summary": "Drive an E235 train on Tokyo’s Yamanote Line. Start at any of 30 stations and follow the fixed loop in either direction",
-      "model": "Claude Opus 5.6",
-      "center": [
-        35.6896,
-        139.7006
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/TaikiYoshidaJP/status/2135503856868147587",
-      "modes": [
-        "Transit"
-      ]
+      "repo": "https://github.com/Ralphbupt/tokyo-free-roam",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Ralphbupt/tokyo-free-roam/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Ralphbupt/tokyo-free-roam"
+      }
     },
     {
       "id": "1aaede20e1ee",
@@ -8716,10 +5202,10 @@ const catalog = {
         -79.3839
       ],
       "sources": [
+        "https://x.com/yegor/status/2119569510810177766",
         "https://roamhere.org/",
         "https://neongamewall.com/game/coo"
       ],
-      "post": "https://x.com/yegor/status/2119569510810177766",
       "added": "2026-11-12",
       "controls": "WASD · hold Space to fly",
       "phone": "touch",
@@ -8741,7 +5227,12 @@ const catalog = {
         }
       },
       "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/coo-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/coo-1200.webp",
+      "post": "https://x.com/yegor/status/2119569510810177766",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/yegor/status/2119569510810177766"
+      }
     },
     {
       "id": "c6735a171d9e",
@@ -8772,15 +5263,20 @@ const catalog = {
         -79.3835
       ],
       "sources": [
+        "https://x.com/thirdchillest/status/2135951205000188234",
         "https://roamhere.org/",
         "https://www.promptshipped.com/app/toronto-3d-city-simulator-built-with-claude"
       ],
-      "post": "https://x.com/thirdchillest/status/2135951205000188234",
       "added": "2026-12-24",
       "controls": "Map or address search, GPU required",
       "modes": [
         "Walk"
-      ]
+      ],
+      "post": "https://x.com/thirdchillest/status/2135951205000188234",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/thirdchillest/status/2135951205000188234"
+      }
     },
     {
       "id": "03b55ecd994c",
@@ -8811,9 +5307,9 @@ const catalog = {
         -79.383
       ],
       "sources": [
+        "https://x.com/div8k/status/2135768645590569266",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/div8k/status/2135589821749891081",
       "added": "2026-12-23",
       "controls": "WASD walk, E interact, M places, C view. Lite mode available.",
       "phone": "limited",
@@ -8822,7 +5318,12 @@ const catalog = {
         "Drive",
         "Sail",
         "Fly"
-      ]
+      ],
+      "post": "https://x.com/div8k/status/2135768645590569266",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/div8k/status/2135768645590569266"
+      }
     },
     {
       "id": "91fe186c4ef9",
@@ -8854,78 +5355,18 @@ const catalog = {
         -79.3957
       ],
       "sources": [
+        "https://x.com/fund_kabir/status/2127847709453471861",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/fund_kabir/status/2127847709453471861",
       "multi": true,
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "4c1211140e43",
-      "url": "https://www.yorkusimulator.xyz/",
-      "terms": [
-        "CA",
-        "walk",
-        "Campus",
-        "College",
-        "Ontario",
-        "T.O.",
-        "The Six",
-        "Toronto ON",
-        "University",
-        "YYZ"
       ],
-      "name": "York University Campus Simulator",
-      "place": "Toronto",
-      "maker": "Naeem Baig",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "The Keele Campus in autumn, with a trail of nine places",
-      "center": [
-        43.7735,
-        -79.5019
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "908f0749499d",
-      "url": "https://bama-sim.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "missions",
-        "Alabama",
-        "Campus",
-        "College",
-        "University",
-        "University of Alabama",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Bama Simulator",
-      "place": "Tuscaloosa",
-      "maker": "Vedanta",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of the University of Alabama, free or against the clock",
-      "center": [
-        33.214,
-        -87.5391
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/thvdnta/status/2127775254369927369",
-      "modes": [
-        "Walk"
-      ]
+      "post": "https://x.com/fund_kabir/status/2127847709453471861",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/fund_kabir/status/2127847709453471861"
+      }
     },
     {
       "id": "90554bbf6b21",
@@ -8946,135 +5387,17 @@ const catalog = {
         73.6863
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/ejekanshjain/gta-udaipur"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "064578d8292a",
-      "url": "https://lateforclassgame.com/",
-      "terms": [
-        "US",
-        "missions",
-        "Illinois",
-        "University of Illinois",
-        "UIUC",
-        "Campus",
-        "Landmark",
-        "USA",
-        "UIUC, Illinois, University of Illinois, Lincoln Hall",
-        "skate",
-        "Champaign Urbana",
-        "College",
-        "University",
-        "United States of America"
-      ],
-      "name": "Late for Class",
-      "place": "Urbana-Champaign",
-      "maker": "suraj",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "summary": "Skate across the University of Illinois campus. Race the clock to class or explore at your own pace in Free Roam",
-      "model": "Opus 5.6",
-      "center": [
-        40.1074,
-        -88.2272
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://www.promptshipped.com/app/late-for-class-3d-skateboarding-game-built-with-claude",
-        "https://neongamewall.com/game/late-for-class"
-      ],
-      "post": "https://x.com/suraj3/status/2135475420976050569",
-      "added": "2026-12-22",
-      "controls": "WASD · Space to jump",
-      "phone": "touch",
-      "modes": [
-        "Skate"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/late-for-class",
-          "visits": 67,
-          "visitsToday": 5
-        }
-      },
-      "imageSource": "https://neongamewall.com/thumbs/late-for-class-1200.webp"
-    },
-    {
-      "id": "5574f2447ac5",
-      "url": "https://uiucsimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "multiplayer",
-        "Campus",
-        "Champaign Urbana",
-        "College",
-        "Illinois",
-        "UIUC",
-        "University",
-        "University of Illinois",
-        "USA",
-        "United States of America"
-      ],
-      "name": "The Quad",
-      "place": "Urbana-Champaign",
-      "maker": "Yaseen Halabi",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of the University of Illinois with other players",
-      "center": [
-        40.1074,
-        -88.2272
-      ],
-      "sources": [
+        "https://github.com/ejekanshjain/gta-udaipur",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/yazinhal/status/2128180071823294934",
-      "multi": true,
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "87cd7528f794",
-      "url": "https://illinoissimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "Campus",
-        "Champaign Urbana",
-        "College",
-        "Illinois",
-        "UIUC",
-        "University",
-        "University of Illinois",
-        "USA",
-        "United States of America"
       ],
-      "name": "UIUC Simulator",
-      "place": "Urbana-Champaign",
-      "maker": "Victor",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The campus of the University of Illinois at full scale, with the time and weather of today",
-      "center": [
-        40.1074,
-        -88.2272
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/Is__Victor/status/2128183250741039167",
-      "modes": [
-        "Walk"
-      ]
+      "repo": "https://github.com/ejekanshjain/gta-udaipur",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ejekanshjain/gta-udaipur"
+      }
     },
     {
       "id": "d20e2df603e4",
@@ -9094,67 +5417,17 @@ const catalog = {
         14.5137
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/philipmeng/play-valletta"
+        "https://github.com/philipmeng/play-valletta",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "2c6059f147d1",
-      "url": "https://danluu.com/game/vancouver/",
-      "terms": [
-        "CA",
-        "walk",
-        "fly",
-        "British Columbia",
-        "Science World",
-        "Vancouver Aquarium",
-        "City",
-        "Water Street, British Columbia, inline skating",
-        "skate",
-        "Water Street",
-        "Downtown Vancouver",
-        "YVR"
       ],
-      "name": "Off the Page",
-      "place": "Vancouver",
-      "maker": "Dan Luu",
-      "country": "Canada",
-      "checked": "2026-12-25",
-      "summary": "Skating tricks through downtown, or explore it on foot and in the air. Keeps up to 2 GB on your device",
-      "center": [
-        49.2839,
-        -123.1088
-      ],
-      "sources": [
-        "https://roamhere.org/",
-        "https://www.promptshipped.com/app/off-the-page-3d-skating-browser-game-built-with-claude",
-        "https://neongamewall.com/game/vancouver"
-      ],
-      "post": "https://x.com/danluu/status/2135251978267840560",
-      "added": "2026-12-22",
-      "model": "Opus 5.6",
-      "controls": "WASD · Space to jump · F for tricks",
-      "phone": "desktop",
-      "modes": [
-        "Skate",
-        "Walk",
-        "Fly"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/vancouver",
-          "visits": 66,
-          "visitsToday": 4,
-          "loadSeconds": 50,
-          "loadNote": "Within 50 s to city"
-        }
-      },
-      "imageSource": "https://neongamewall.com/thumbs/vancouver-1200.webp"
+      "repo": "https://github.com/philipmeng/play-valletta",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/philipmeng/play-valletta"
+      }
     },
     {
       "id": "489542439e07",
@@ -9178,14 +5451,23 @@ const catalog = {
         -123.114
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/ArryPandher/rain-city-vancouver"
+        "https://github.com/ArryPandher/rain-city-vancouver",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Cycle"
-      ]
+      ],
+      "repo": "https://github.com/ArryPandher/rain-city-vancouver",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/ArryPandher/rain-city-vancouver/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ArryPandher/rain-city-vancouver"
+      }
     },
     {
       "id": "5fd1560a133c",
@@ -9214,11 +5496,10 @@ const catalog = {
         -123.117
       ],
       "sources": [
-        "https://roamhere.org/",
         "https://github.com/isaiahmacadam/true-scale-earth",
+        "https://roamhere.org/",
         "https://neongamewall.com/game/true-scale-earth"
       ],
-      "post": "https://x.com/casualisaiah/status/2136221071506575641",
       "added": "2026-12-25",
       "controls": "Bike · boat · seaplane · touch",
       "phone": "touch",
@@ -9240,77 +5521,12 @@ const catalog = {
         }
       },
       "model": "AI agents",
-      "imageSource": "https://neongamewall.com/thumbs/true-scale-earth-1200.webp"
-    },
-    {
-      "id": "f7a02e1e13cf",
-      "url": "https://ubcsimulator.com/",
-      "terms": [
-        "CA",
-        "walk",
-        "bike",
-        "multiplayer",
-        "British Columbia",
-        "Campus",
-        "College",
-        "Point Grey",
-        "University",
-        "University of British Columbia",
-        "YVR"
-      ],
-      "name": "UBC Simulator",
-      "place": "Vancouver",
-      "maker": "Pawn",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "The Point Grey campus at full scale, built from the open data of the university",
-      "center": [
-        49.2606,
-        -123.246
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "e16046e9b960",
-      "url": "https://ubcsim.ca/",
-      "terms": [
-        "CA",
-        "walk",
-        "bike",
-        "multiplayer",
-        "British Columbia",
-        "Campus",
-        "College",
-        "Point Grey",
-        "University",
-        "University of British Columbia",
-        "YVR"
-      ],
-      "name": "UBC Simulator",
-      "place": "Vancouver",
-      "maker": "Andrew",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "The Point Grey campus with friends. You can also fish",
-      "center": [
-        49.2606,
-        -123.246
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "imageSource": "https://neongamewall.com/thumbs/true-scale-earth-1200.webp",
+      "repo": "https://github.com/isaiahmacadam/true-scale-earth",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/isaiahmacadam/true-scale-earth"
+      }
     },
     {
       "id": "1871be7d1f09",
@@ -9331,42 +5547,17 @@ const catalog = {
         72.9084
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/EklavyaGoyal17/Vapi-Hustle"
-      ],
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "98651602466e",
-      "url": "https://vienna.homemade.dev/",
-      "terms": [
-        "AT",
-        "walk",
-        "multiplayer",
-        "Wien",
-        "Österreich"
-      ],
-      "name": "Graben, Vienna",
-      "place": "Vienna",
-      "maker": "tunctn_",
-      "country": "Austria",
-      "checked": "2026-12-22",
-      "summary": "Walk from the Graben to St. Stephen's Cathedral, the Opera and the Hofburg on a December evening",
-      "model": "Claude Opus 5.6",
-      "center": [
-        48.2089,
-        16.3698
-      ],
-      "sources": [
+        "https://github.com/EklavyaGoyal17/Vapi-Hustle",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/tunctn_/status/2135291554201735374",
-      "multi": true,
       "modes": [
         "Walk"
-      ]
+      ],
+      "repo": "https://github.com/EklavyaGoyal17/Vapi-Hustle",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/EklavyaGoyal17/Vapi-Hustle"
+      }
     },
     {
       "id": "14542ff79f15",
@@ -9394,16 +5585,21 @@ const catalog = {
         16.369
       ],
       "sources": [
+        "https://x.com/apptor_at/status/2135494952989638738",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/apptor_at/status/2135494952989638738",
       "modes": [
         "Walk",
         "Drive",
         "Transit",
         "Fly",
         "Sail"
-      ]
+      ],
+      "post": "https://x.com/apptor_at/status/2135494952989638738",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/apptor_at/status/2135494952989638738"
+      }
     },
     {
       "id": "76c0bcf4197b",
@@ -9428,141 +5624,21 @@ const catalog = {
         -8.728
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/ccp85/gt-vigo"
+        "https://github.com/ccp85/gt-vigo",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/ccastroperez/status/2132170528207303104",
       "modes": [
         "Walk",
         "Drive",
         "Cycle",
         "Fly",
         "Sail"
-      ]
-    },
-    {
-      "id": "c98303aa6917",
-      "url": "https://meinwagenschwend.de/",
-      "terms": [
-        "DE",
-        "walk",
-        "drive",
-        "missions"
       ],
-      "name": "Rund um Wagenschwend",
-      "place": "Wagenschwend",
-      "maker": "Annabell",
-      "country": "Germany",
-      "checked": "2026-12-25",
-      "summary": "Explore a small village in the Odenwald on foot, by scooter, car or tractor, or play through a year of village life",
-      "model": "Claude Opus",
-      "center": [
-        49.4734,
-        9.149
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/annabellschfr/status/2136452259458240832",
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
-    },
-    {
-      "id": "b4012d2528b4",
-      "url": "https://games.kakaki.pl/kurier/",
-      "terms": [
-        "PL",
-        "bike",
-        "drive",
-        "missions",
-        "Warszawa"
-      ],
-      "name": "Mój kurier",
-      "place": "Warsaw",
-      "maker": "KakakiSoft",
-      "country": "Poland",
-      "checked": "2026-12-24",
-      "summary": "Deliver food by bike in Warsaw and open new districts as you work. Kraków and Lublin are in the game too",
-      "model": "Opus 5.6",
-      "center": [
-        52.2319,
-        21.0067
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/kakaki26/status/2136026551338905768",
-      "modes": [
-        "Cycle",
-        "Drive"
-      ]
-    },
-    {
-      "id": "07004e64a241",
-      "url": "https://warsaw.pawelwrzosek.com/",
-      "terms": [
-        "PL",
-        "walk",
-        "multiplayer",
-        "missions",
-        "Warszawa"
-      ],
-      "name": "Virtual Castle Square",
-      "place": "Warsaw",
-      "maker": "Paweł Wrzosek",
-      "country": "Poland",
-      "checked": "2026-12-22",
-      "summary": "Castle Square on a winter evening, on foot, with a story and shared walks",
-      "center": [
-        52.2477,
-        21.0137
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/wzs/status/2134451723922194693",
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "bcc6e4df25bf",
-      "url": "https://georgetown-simulator.vercel.app/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "Campus",
-        "College",
-        "D.C.",
-        "District of Columbia",
-        "Georgetown University",
-        "University",
-        "Washington DC",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Georgetown Simulator",
-      "place": "Washington",
-      "maker": "@antnoniooo",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Georgetown campus with the clock tower of Healy Hall and the Exorcist Steps",
-      "center": [
-        38.9076,
-        -77.0723
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/antnoniooo/status/2128831637433856485",
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "repo": "https://github.com/ccp85/gt-vigo",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ccp85/gt-vigo"
+      }
     },
     {
       "id": "757edc90a387",
@@ -9591,12 +5667,17 @@ const catalog = {
         -77.0723
       ],
       "sources": [
+        "https://x.com/gtown80/status/2127905851398562237",
         "https://roamhere.org/"
       ],
-      "post": "https://x.com/gtown80/status/2127905851398562237",
       "modes": [
         "Walk"
-      ]
+      ],
+      "post": "https://x.com/gtown80/status/2127905851398562237",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/gtown80/status/2127905851398562237"
+      }
     },
     {
       "id": "5c9a8f851425",
@@ -9622,212 +5703,18 @@ const catalog = {
         -80.5449
       ],
       "sources": [
+        "https://x.com/hanznathanpo/status/2132258512730226955",
         "https://roamhere.org/"
+      ],
+      "multi": true,
+      "modes": [
+        "Walk"
       ],
       "post": "https://x.com/hanznathanpo/status/2132258512730226955",
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "c004583c26fe",
-      "url": "https://waterloo-simulator.vercel.app/",
-      "terms": [
-        "CA",
-        "walk",
-        "bike",
-        "drive",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Ontario",
-        "University",
-        "University of Waterloo"
-      ],
-      "name": "Waterloo Simulator",
-      "place": "Waterloo",
-      "maker": "Rohanth Marem",
-      "country": "Canada",
-      "checked": "2026-12-22",
-      "summary": "The University of Waterloo on foot, by bike or in a racing car around Ring Road. You can also be a goose",
-      "center": [
-        43.4723,
-        -80.5449
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Drive"
-      ]
-    },
-    {
-      "id": "c1f10e2e69a0",
-      "url": "https://babsonsim.com/",
-      "terms": [
-        "US",
-        "walk",
-        "drive",
-        "missions",
-        "multiplayer",
-        "Massachusetts",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Babson Simulator",
-      "place": "Wellesley",
-      "maker": "Nabeel Ishoof",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Babson College with a story about a student company, or free roaming with friends",
-      "center": [
-        42.298,
-        -71.265
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
-    },
-    {
-      "id": "a213915b6ce3",
-      "url": "https://wellesleysimulator.katswint.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "history",
-        "Massachusetts",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Wellesley College Simulator",
-      "place": "Wellesley",
-      "maker": "Kat Swint",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The college from Galen Stone Tower to Lake Waban, on foot or by bike, with rooms to enter",
-      "center": [
-        42.2936,
-        -71.3061
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "f0913fd0ab06",
-      "url": "https://purduesim.com/",
-      "terms": [
-        "US",
-        "walk",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Indiana",
-        "Purdue University",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Boilersim",
-      "place": "West Lafayette",
-      "maker": "Josh",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Purdue campus in winter, with snowballs and the real event calendar of the university",
-      "center": [
-        40.4237,
-        -86.9212
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "b6b56b73e610",
-      "url": "https://purdueafterrain.com/",
-      "terms": [
-        "US",
-        "walk",
-        "multiplayer",
-        "Campus",
-        "College",
-        "Indiana",
-        "Purdue University",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Purdue After Rain",
-      "place": "West Lafayette",
-      "maker": "Joonyeoup Kim",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Purdue campus, Chauncey Village and the airport, with snowball fights",
-      "center": [
-        40.4237,
-        -86.9212
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/wnsduq67/status/2128293459966447739",
-      "multi": true,
-      "modes": [
-        "Walk"
-      ]
-    },
-    {
-      "id": "6cbadf07a6bf",
-      "url": "https://purdue-sim.siddharthdbobba.workers.dev/",
-      "terms": [
-        "US",
-        "walk",
-        "drive",
-        "missions",
-        "Campus",
-        "College",
-        "Indiana",
-        "Purdue University",
-        "University",
-        "USA",
-        "United States of America"
-      ],
-      "name": "Purdue Simulator",
-      "place": "West Lafayette",
-      "maker": "@siddharthdbobba",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "The Purdue campus with a phone, missions and secret places",
-      "center": [
-        40.4237,
-        -86.9212
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/siddharthdbobba/status/2128353877930233867",
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hanznathanpo/status/2132258512730226955"
+      }
     },
     {
       "id": "227755cd2406",
@@ -9855,46 +5742,21 @@ const catalog = {
         -86.9212
       ],
       "sources": [
+        "https://github.com/cartiyoungercousin/purdue-simulator",
         "https://roamhere.org/"
       ],
       "modes": [
         "Walk"
-      ]
-    },
-    {
-      "id": "03183d361de7",
-      "url": "https://monmouthsimulator.com/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "multiplayer",
-        "missions",
-        "Campus",
-        "College",
-        "New Jersey",
-        "University",
-        "USA",
-        "United States of America"
       ],
-      "name": "Monmouth Simulator",
-      "place": "West Long Branch",
-      "maker": "Danny Crawford",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "Monmouth University at full scale, with squirrels to feed and a way to the beach",
-      "center": [
-        40.2795,
-        -74.0057
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
+      "repo": "https://github.com/cartiyoungercousin/purdue-simulator",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/cartiyoungercousin/purdue-simulator/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/cartiyoungercousin/purdue-simulator"
+      }
     },
     {
       "id": "9decb6a08423",
@@ -9918,71 +5780,18 @@ const catalog = {
         -97.1385
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/harpreetsahota204/xmas_game"
+        "https://github.com/harpreetsahota204/xmas_game",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Drive",
         "Fly"
-      ]
-    },
-    {
-      "id": "7f2ce707eb60",
-      "url": "https://wpisimulator.netlify.app/",
-      "terms": [
-        "US",
-        "walk",
-        "bike",
-        "multiplayer",
-        "Massachusetts",
-        "USA",
-        "United States of America"
       ],
-      "name": "WPI Simulator",
-      "place": "Worcester",
-      "maker": "Doanh Phung",
-      "country": "United States",
-      "checked": "2026-12-22",
-      "summary": "A quiet autumn walk around Boynton Hill, on foot or by bike",
-      "center": [
-        42.2746,
-        -71.8063
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Cycle"
-      ]
-    },
-    {
-      "id": "56909ef10b59",
-      "url": "https://yala.suveenellawela.com/",
-      "terms": [
-        "LK",
-        "drive",
-        "missions"
-      ],
-      "name": "Yala Safari",
-      "place": "Yala National Park",
-      "maker": "Suveen Ellawela",
-      "country": "Sri Lanka",
-      "checked": "2026-12-25",
-      "summary": "Drive a safari jeep on the real tracks of Block I and look for elephants and leopards, freely or against the clock",
-      "model": "GPT 6.3 Astra",
-      "center": [
-        6.2799,
-        81.4015
-      ],
-      "sources": [
-        "https://roamhere.org/"
-      ],
-      "post": "https://x.com/SuveenE/status/2136486373918142764",
-      "modes": [
-        "Drive"
-      ]
+      "repo": "https://github.com/harpreetsahota204/xmas_game",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/harpreetsahota204/xmas_game"
+      }
     },
     {
       "id": "b9ae22a093dd",
@@ -10005,14 +5814,23 @@ const catalog = {
         78.1204
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/ajzz1234/yavatmal-postal-ground"
+        "https://github.com/ajzz1234/yavatmal-postal-ground",
+        "https://roamhere.org/"
       ],
       "modes": [
         "Walk",
         "Drive",
         "Ride"
-      ]
+      ],
+      "repo": "https://github.com/ajzz1234/yavatmal-postal-ground",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/ajzz1234/yavatmal-postal-ground/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ajzz1234/yavatmal-postal-ground"
+      }
     },
     {
       "id": "9a81a431311f",
@@ -10035,14 +5853,22 @@ const catalog = {
         44.5127
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/VazgenBadalyan/barev-yerevan-game"
+        "https://github.com/VazgenBadalyan/barev-yerevan-game",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/fogueiraVB/status/2135765618015998061",
       "modes": [
         "Walk",
         "Drive"
-      ]
+      ],
+      "repo": "https://github.com/VazgenBadalyan/barev-yerevan-game",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/VazgenBadalyan/barev-yerevan-game/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/VazgenBadalyan/barev-yerevan-game"
+      }
     },
     {
       "id": "487182739510",
@@ -10065,1007 +5891,20 @@ const catalog = {
         35.0976
       ],
       "sources": [
-        "https://roamhere.org/",
-        "https://github.com/vltansky/zp"
+        "https://github.com/vltansky/zp",
+        "https://roamhere.org/"
       ],
-      "post": "https://x.com/vltansky/status/2136085891516952758",
       "multi": true,
       "modes": [
         "Walk",
         "Drive",
         "Transit"
-      ]
-    },
-    {
-      "id": "f1abed249db5",
-      "url": "https://instantcities.net/paris/play/",
-      "terms": [
-        "Île de la Cité",
-        "Seine",
-        "Notre Dame",
-        "Pont Neuf",
-        "Louvre",
-        "Eiffel Tower",
-        "Sainte-Chapelle",
-        "Conciergerie",
-        "Centre Pompidou",
-        "Hôtel de Ville",
-        "City",
-        "paname"
       ],
-      "name": "Instant Paris",
-      "place": "Paris",
-      "maker": "Wouter Smet & Julia",
-      "country": "France",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "8e627d3bd9eb",
-      "url": "https://instantcities.net/rome/play/",
-      "terms": [
-        "Piazza Venezia",
-        "Via del Corso",
-        "Pantheon",
-        "Colosseum",
-        "Roma",
-        "Sistine Chapel",
-        "Vatican",
-        "Vatican City",
-        "City"
-      ],
-      "name": "Instant Rome",
-      "place": "Rome",
-      "maker": "Wouter Smet & Julia",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "b390292d3f4c",
-      "url": "https://instantcities.net/london/play/",
-      "terms": [
-        "Trafalgar Square",
-        "Whitehall",
-        "Big Ben",
-        "Thames",
-        "UK",
-        "England",
-        "National Gallery",
-        "British Museum",
-        "City",
-        "GB",
-        "Britain",
-        "london uk"
-      ],
-      "name": "Instant London",
-      "place": "London",
-      "maker": "Wouter Smet & Julia",
-      "country": "United Kingdom",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "57636ab1206c",
-      "url": "https://instantcities.net/new-york/play/",
-      "terms": [
-        "NYC",
-        "New York City",
-        "Manhattan",
-        "Times Square",
-        "Empire State Building",
-        "Grand Central",
-        "Chrysler Building",
-        "City",
-        "Big Apple",
-        "NY",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "USA",
-        "US",
-        "United States of America"
-      ],
-      "name": "Instant New York",
-      "place": "New York",
-      "maker": "Wouter Smet & Julia",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "664e19f215e4",
-      "url": "https://instantcities.net/venice/play/",
-      "terms": [
-        "Venezia",
-        "Piazza San Marco",
-        "Rialto",
-        "St Mark’s Basilica",
-        "City"
-      ],
-      "name": "Instant Venice",
-      "place": "Venice",
-      "maker": "Wouter Smet & Julia",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "cf809fb3b1dd",
-      "url": "https://instantcities.net/barcelona/play/",
-      "terms": [
-        "La Rambla",
-        "Gothic Quarter",
-        "City",
-        "Catalonia",
-        "Catalunya",
-        "barna"
-      ],
-      "name": "Instant Barcelona",
-      "place": "Barcelona",
-      "maker": "Wouter Smet & Julia",
-      "country": "Spain",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "eb7c6aa365b9",
-      "url": "https://instantcities.net/istanbul/play/",
-      "terms": [
-        "Turkey",
-        "Hagia Sophia",
-        "Blue Mosque",
-        "Grand Bazaar",
-        "Golden Horn",
-        "City",
-        "İstanbul",
-        "istanbul",
-        "istanbul turkey"
-      ],
-      "name": "Instant Istanbul",
-      "place": "Istanbul",
-      "maker": "Wouter Smet & Julia",
-      "country": "Türkiye",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "208cd0154c34",
-      "url": "https://instantcities.net/amsterdam/play/",
-      "terms": [
-        "Dam",
-        "Singel",
-        "Spui",
-        "Rijksmuseum",
-        "City"
-      ],
-      "name": "Instant Amsterdam",
-      "place": "Amsterdam",
-      "maker": "Wouter Smet & Julia",
-      "country": "Netherlands",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "dfb85b14aeb3",
-      "url": "https://instantcities.net/san-francisco/play/",
-      "terms": [
-        "SF",
-        "San Fran",
-        "Chinatown",
-        "Transamerica Pyramid",
-        "Ferry Building",
-        "California",
-        "City",
-        "Bay Area",
-        "Northern California",
-        "SF Bay",
-        "SFO",
-        "San Francisco Bay",
-        "サンフランシスコ",
-        "三藩市",
-        "旧金山",
-        "USA",
-        "US",
-        "United States of America"
-      ],
-      "name": "Instant San Francisco",
-      "place": "San Francisco",
-      "maker": "Wouter Smet & Julia",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "df467caad9da",
-      "url": "https://instantcities.net/florence/play/",
-      "terms": [
-        "Firenze",
-        "Duomo",
-        "Piazza della Signoria",
-        "Ponte Vecchio",
-        "Uffizi",
-        "Florence Cathedral",
-        "City"
-      ],
-      "name": "Instant Florence",
-      "place": "Florence",
-      "maker": "Wouter Smet & Julia",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "c8e6892eca65",
-      "url": "https://instantcities.net/prague/play/",
-      "terms": [
-        "Praha",
-        "Old Town Square",
-        "Charles Bridge",
-        "Czech Republic",
-        "City"
-      ],
-      "name": "Instant Prague",
-      "place": "Prague",
-      "maker": "Wouter Smet & Julia",
-      "country": "Czechia",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "c23e161882ee",
-      "url": "https://instantcities.net/vienna/play/",
-      "terms": [
-        "Wien",
-        "Stephansdom",
-        "Graben",
-        "Hofburg",
-        "Kunsthistorisches Museum",
-        "City",
-        "Österreich"
-      ],
-      "name": "Instant Vienna",
-      "place": "Vienna",
-      "maker": "Wouter Smet & Julia",
-      "country": "Austria",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "6a95c8a71c25",
-      "url": "https://instantcities.net/berlin/play/",
-      "terms": [
-        "Brandenburg Gate",
-        "Unter den Linden",
-        "Gendarmenmarkt",
-        "Neues Museum",
-        "Pergamon Museum",
-        "City",
-        "Deutschland"
-      ],
-      "name": "Instant Berlin",
-      "place": "Berlin",
-      "maker": "Wouter Smet & Julia",
-      "country": "Germany",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "157475f29a8a",
-      "url": "https://instantcities.net/madrid/play/",
-      "terms": [
-        "Puerta del Sol",
-        "Calle Mayor",
-        "Royal Palace",
-        "Plaza de Oriente",
-        "Prado",
-        "City"
-      ],
-      "name": "Instant Madrid",
-      "place": "Madrid",
-      "maker": "Wouter Smet & Julia",
-      "country": "Spain",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "62166beec1ec",
-      "url": "https://instantcities.net/copenhagen/play/",
-      "terms": [
-        "København",
-        "Nyhavn",
-        "Christiansborg",
-        "Strøget",
-        "City",
-        "Kobenhavn"
-      ],
-      "name": "Instant Copenhagen",
-      "place": "Copenhagen",
-      "maker": "Wouter Smet & Julia",
-      "country": "Denmark",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "958697eefa1a",
-      "url": "https://instantcities.net/brussels/play/",
-      "terms": [
-        "Bruxelles",
-        "Brussel",
-        "Grand Place",
-        "Manneken Pis",
-        "City"
-      ],
-      "name": "Instant Brussels",
-      "place": "Brussels",
-      "maker": "Wouter Smet & Julia",
-      "country": "Belgium",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "cc22e4716be0",
-      "url": "https://instantcities.net/bruges/play/",
-      "terms": [
-        "Brugge",
-        "Markt",
-        "Belfry",
-        "City"
-      ],
-      "name": "Instant Bruges",
-      "place": "Bruges",
-      "maker": "Wouter Smet & Julia",
-      "country": "Belgium",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "d3b17d60f338",
-      "url": "https://instantcities.net/antwerp/play/",
-      "terms": [
-        "Antwerpen",
-        "Grote Markt",
-        "Het Steen",
-        "City",
-        "Anvers"
-      ],
-      "name": "Instant Antwerp",
-      "place": "Antwerp",
-      "maker": "Wouter Smet & Julia",
-      "country": "Belgium",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "89794333a1a0",
-      "url": "https://instantcities.net/avignon/play/",
-      "terms": [
-        "Palais des Papes",
-        "Rhône",
-        "City"
-      ],
-      "name": "Instant Avignon",
-      "place": "Avignon",
-      "maker": "Wouter Smet & Julia",
-      "country": "France",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "17f2e80cd836",
-      "url": "https://instantcities.net/salerno/play/",
-      "terms": [
-        "Amalfi Coast",
-        "Lungomare",
-        "City"
-      ],
-      "name": "Instant Salerno",
-      "place": "Salerno",
-      "maker": "Wouter Smet & Julia",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "f5b422074875",
-      "url": "https://instantcities.net/pompeii/play/",
-      "terms": [
-        "Pompei",
-        "Forum",
-        "Vesuvius",
-        "House of the Faun",
-        "House of the Vettii",
-        "House of the Tragic Poet",
-        "House of Menander",
-        "Thermopolium of Vetutius Placidus",
-        "House of Octavius Quartio",
-        "House of Venus in the Shell",
-        "City"
-      ],
-      "name": "Instant Pompeii",
-      "place": "Pompeii",
-      "maker": "Wouter Smet & Julia",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "caae48260d9f",
-      "url": "https://instantcities.net/siena/play/",
-      "terms": [
-        "Piazza del Campo",
-        "Torre del Mangia",
-        "City"
-      ],
-      "name": "Instant Siena",
-      "place": "Siena",
-      "maker": "Wouter Smet & Julia",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "ca775e62f044",
-      "url": "https://instantcities.net/pisa/play/",
-      "terms": [
-        "Leaning Tower",
-        "Piazza dei Miracoli",
-        "City"
-      ],
-      "name": "Instant Pisa",
-      "place": "Pisa",
-      "maker": "Wouter Smet & Julia",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "9b418d7d1953",
-      "url": "https://instantcities.net/utrecht/play/",
-      "terms": [
-        "Dom Tower",
-        "City"
-      ],
-      "name": "Instant Utrecht",
-      "place": "Utrecht",
-      "maker": "Wouter Smet & Julia",
-      "country": "Netherlands",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "da83075835da",
-      "url": "https://instantcities.net/rotterdam/play/",
-      "terms": [
-        "Markthal",
-        "Erasmusbrug",
-        "City"
-      ],
-      "name": "Instant Rotterdam",
-      "place": "Rotterdam",
-      "maker": "Wouter Smet & Julia",
-      "country": "Netherlands",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "2426fe2d84b5",
-      "url": "https://instantcities.net/delft/play/",
-      "terms": [
-        "Vermeer",
-        "Nieuwe Kerk",
-        "City"
-      ],
-      "name": "Instant Delft",
-      "place": "Delft",
-      "maker": "Wouter Smet & Julia",
-      "country": "Netherlands",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "bddd3269bd9a",
-      "url": "https://instantcities.net/lecce/play/",
-      "terms": [
-        "Puglia",
-        "Santa Croce",
-        "City"
-      ],
-      "name": "Instant Lecce",
-      "place": "Lecce",
-      "maker": "Wouter Smet & Julia",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "42322425cb81",
-      "url": "https://instantcities.net/ghent/play/",
-      "terms": [
-        "Gent",
-        "Belfry",
-        "Overpoort",
-        "St Bavo’s Cathedral",
-        "City",
-        "Gand"
-      ],
-      "name": "Instant Ghent",
-      "place": "Ghent",
-      "maker": "Wouter Smet & Julia",
-      "country": "Belgium",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/cities/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "e3353088a6a7",
-      "url": "https://instantcities.net/taj-mahal/play/",
-      "terms": [
-        "Taj Mahal",
-        "Uttar Pradesh",
-        "Landmark"
-      ],
-      "name": "Instant Taj Mahal",
-      "place": "Agra",
-      "maker": "Wouter Smet & Julia",
-      "country": "India",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/sites/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "9030281957d9",
-      "url": "https://instantcities.net/angkor-wat/play/",
-      "terms": [
-        "Angkor Wat",
-        "Landmark"
-      ],
-      "name": "Instant Angkor Wat",
-      "place": "Siem Reap",
-      "maker": "Wouter Smet & Julia",
-      "country": "Cambodia",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/sites/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "f5a19a14180f",
-      "url": "https://instantcities.net/stonehenge/play/",
-      "terms": [
-        "Stonehenge",
-        "UK",
-        "England",
-        "Landmark",
-        "GB",
-        "Britain"
-      ],
-      "name": "Instant Stonehenge",
-      "place": "Wiltshire",
-      "maker": "Wouter Smet & Julia",
-      "country": "United Kingdom",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/sites/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "22041d21ec69",
-      "url": "https://instantcities.net/giza/play/",
-      "terms": [
-        "Pyramids",
-        "Sphinx",
-        "Cairo",
-        "Landmark",
-        "Al Jizah"
-      ],
-      "name": "Instant Giza",
-      "place": "Giza",
-      "maker": "Wouter Smet & Julia",
-      "country": "Egypt",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/sites/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "ee49a09ca76b",
-      "url": "https://instantcities.net/acropolis/play/",
-      "terms": [
-        "Parthenon",
-        "Erechtheion",
-        "Acropolis",
-        "Landmark",
-        "Athina",
-        "Αθήνα"
-      ],
-      "name": "Instant Acropolis",
-      "place": "Athens",
-      "maker": "Wouter Smet & Julia",
-      "country": "Greece",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/sites/",
-        "https://instantcities.net/en/"
-      ]
-    },
-    {
-      "id": "6db8f8ff659b",
-      "url": "https://instantcities.net/machu-picchu/play/",
-      "terms": [
-        "Machu Picchu",
-        "Huayna Picchu",
-        "Landmark"
-      ],
-      "name": "Instant Machu Picchu",
-      "place": "Cusco",
-      "maker": "Wouter Smet & Julia",
-      "country": "Peru",
-      "checked": "2026-12-25",
-      "model": "Claude Opus + OpenAI Sol",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle",
-        "Walk",
-        "Ride"
-      ],
-      "sources": [
-        "https://instantcities.net/en/sites/",
-        "https://instantcities.net/en/"
-      ]
+      "repo": "https://github.com/vltansky/zp",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/vltansky/zp"
+      }
     },
     {
       "id": "f0d742926d96",
@@ -11087,7 +5926,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/abyss"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/abyss"
+      }
     },
     {
       "id": "121476d82423",
@@ -11112,7 +5955,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/metro-paris"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/metro-paris"
+      }
     },
     {
       "id": "a11f99943077",
@@ -11152,7 +5999,11 @@ const catalog = {
         }
       },
       "phone": "touch",
-      "imageSource": "https://neongamewall.com/thumbs/afterlight-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/afterlight-1200.webp",
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/afterlight"
+      }
     },
     {
       "id": "a68536ab70a0",
@@ -11189,7 +6040,11 @@ const catalog = {
         }
       },
       "phone": "touch",
-      "imageSource": "https://neongamewall.com/thumbs/slopwater-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/slopwater-1200.webp",
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/slopwater"
+      }
     },
     {
       "id": "babd9dab3fa6",
@@ -11219,7 +6074,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/parkbound"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/parkbound"
+      }
     },
     {
       "id": "c8f94ac78694",
@@ -11241,7 +6100,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/void-explorer"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/void-explorer"
+      }
     },
     {
       "id": "8d40365c8f71",
@@ -11263,7 +6126,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/sunwake"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/sunwake"
+      }
     },
     {
       "id": "6b69b13fbcfb",
@@ -11286,7 +6153,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/little-ritual"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/little-ritual"
+      }
     },
     {
       "id": "5fec879de0ab",
@@ -11312,7 +6183,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/notre-damn"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/notre-damn"
+      }
     },
     {
       "id": "633ec0170c5e",
@@ -11334,7 +6209,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/forest-walks"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/forest-walks"
+      }
     },
     {
       "id": "d063eac90608",
@@ -11356,7 +6235,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/light-and-matter"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/light-and-matter"
+      }
     },
     {
       "id": "bc8b6ba83d84",
@@ -11380,7 +6263,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/physics-museum"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/physics-museum"
+      }
     },
     {
       "id": "928d77a07ef9",
@@ -11403,7 +6290,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/tidegarden"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/tidegarden"
+      }
     },
     {
       "id": "4dd13387503d",
@@ -11426,7 +6317,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/backroom-center-corrupted"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/backroom-center-corrupted"
+      }
     },
     {
       "id": "26b628a0a623",
@@ -11455,432 +6350,11 @@ const catalog = {
       ],
       "sources": [
         "https://developers.openai.com/showcase/paris-atlas"
-      ]
-    },
-    {
-      "id": "86be3e9a25cd",
-      "url": "https://bangalore-metro.pages.dev/",
-      "terms": [
-        "Bangalore",
-        "Namma Metro",
-        "Karnataka",
-        "City",
-        "BLR",
-        "ಬೆಂಗಳೂರು"
       ],
-      "name": "Bengaluru Metro 3D",
-      "place": "Bengaluru",
-      "maker": "@prabhat_pgp",
-      "country": "India",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "model": "Claude Opus 5.6",
-      "controls": "Station and track map",
-      "modes": [
-        "Train"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/bengaluru-metro-3d-metro-map-built-with-claude",
-        "https://x.com/prabhat_pgp/status/2136361758218739754"
-      ]
-    },
-    {
-      "id": "0963817b8796",
-      "url": "https://beautifulqatar.app/",
-      "terms": [
-        "Doha Bay",
-        "Doha landmarks",
-        "City",
-        "الدوحة"
-      ],
-      "name": "Qatar, hour by hour",
-      "place": "Doha",
-      "maker": "@stacksatsvj",
-      "country": "Qatar",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "controls": "3D map and scenic flight",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/qatar-hour-by-hour-3d-qatar-map-vibe-coded",
-        "https://x.com/stacksatsvj/status/2136256288720036305"
-      ]
-    },
-    {
-      "id": "994d8325bdb9",
-      "url": "https://dohabybike.vijilvpillai.workers.dev/",
-      "terms": [
-        "Al Corniche",
-        "West Bay",
-        "Al Mirqab Tower",
-        "City",
-        "الدوحة"
-      ],
-      "name": "Doha by bike",
-      "place": "Doha",
-      "maker": "@stacksatsvj",
-      "country": "Qatar",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "model": "Claude",
-      "controls": "WASD, Shift and 1–4 to change vehicle",
-      "modes": [
-        "Cycle",
-        "Drive"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/doha-by-bike-cycling-browser-game-built-with-claude",
-        "https://x.com/stacksatsvj/status/2135851153313161317"
-      ]
-    },
-    {
-      "id": "f47519039c77",
-      "url": "https://roma.goskip.app/",
-      "terms": [
-        "Ancient Rome",
-        "27 BC",
-        "City",
-        "roma"
-      ],
-      "name": "Roma",
-      "place": "Rome",
-      "maker": "@axelriosg",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "model": "Claude Opus 5.6",
-      "controls": "WASD and Shift",
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/roma-3d-history-game-built-with-claude",
-        "https://x.com/axelriosg/status/2135613477997724072"
-      ]
-    },
-    {
-      "id": "3a76d799419b",
-      "url": "https://glider.mingalabs.com/",
-      "terms": [
-        "Bavaria",
-        "Konigsdorf",
-        "Koenigsdorf",
-        "Vario",
-        "Airfield",
-        "Nature"
-      ],
-      "name": "Königsdorf Glider",
-      "place": "Königsdorf",
-      "maker": "@OlivierCharra",
-      "country": "Germany",
-      "checked": "2026-12-25",
-      "added": "2026-12-21",
-      "model": "GPT-6.3 Astra",
-      "controls": "Keyboard, controller or touch",
-      "phone": "touch",
-      "modes": [
-        "Fly"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/konigsdorf-glider-flight-simulator-vibe-coded",
-        "https://x.com/OlivierCharra/status/2134971120113570195"
-      ]
-    },
-    {
-      "id": "96a07b200d66",
-      "url": "https://mambilla-3d.vercel.app/",
-      "terms": [
-        "Ngel Nyaki",
-        "Forest Reserve",
-        "Taraba",
-        "Nature"
-      ],
-      "name": "Mambilla 3D",
-      "place": "Mambilla Plateau",
-      "maker": "@AbdulSonaike",
-      "country": "Nigeria",
-      "checked": "2026-12-25",
-      "added": "2026-12-20",
-      "model": "Claude",
-      "controls": "WASD, F to walk, Q and E for altitude",
-      "modes": [
-        "Fly",
-        "Walk"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/mambilla-3d-terrain-map-built-with-claude",
-        "https://x.com/AbdulSonaike/status/2134728759961866557"
-      ]
-    },
-    {
-      "id": "9ec2ab51afd2",
-      "url": "https://j20.nz/ridgebreak",
-      "terms": [
-        "Lake Ohau",
-        "Ohau Weir",
-        "South Island",
-        "Nature"
-      ],
-      "name": "Ridgebreak",
-      "place": "Lake Ōhau",
-      "maker": "@8017",
-      "country": "New Zealand",
-      "checked": "2026-12-25",
-      "added": "2026-12-19",
-      "model": "GPT-6.3 Astra",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Cycle"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/ridgebreak-3d-dirt-bike-game-built-with-codex",
-        "https://x.com/8017/status/2134177049581617653"
-      ]
-    },
-    {
-      "id": "d7bb1b550b98",
-      "url": "https://slate-stone-dune-bloom.grok.me/",
-      "terms": [
-        "Shibuya",
-        "Osaka",
-        "Japan at night",
-        "The Tenth Plate",
-        "City",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
-      ],
-      "name": "Sarayashiki",
-      "place": "Tokyo",
-      "maker": "@whimsical523456",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-12-15",
-      "model": "Grok",
-      "controls": "Train, ferry or skydive",
-      "modes": [
-        "Walk",
-        "Train",
-        "Sail"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/sarayashiki-japan-exploration-game-built-with-grok",
-        "https://x.com/whimsical523456/status/2132670460949320125"
-      ]
-    },
-    {
-      "id": "a7c8cef9d367",
-      "url": "https://ikorodu-garage.pages.dev/",
-      "terms": [
-        "Ikorodu",
-        "Danfo",
-        "City"
-      ],
-      "name": "Ikorodu Garage",
-      "place": "Lagos",
-      "maker": "@emmanueltaiwo",
-      "country": "Nigeria",
-      "checked": "2026-12-25",
-      "added": "2026-12-12",
-      "model": "GPT-6.3 Astra",
-      "controls": "WASD, mouse and E to board",
-      "phone": "desktop",
-      "modes": [
-        "Drive",
-        "Walk"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/ikorodu-garage-lagos-driving-game-vibe-coded",
-        "https://x.com/emmanueltaiwo/status/2131544961351090506"
-      ]
-    },
-    {
-      "id": "47d5c02b8182",
-      "url": "https://zazag.dev/lab/paintings/van-gogh-bedroom/",
-      "terms": [
-        "Van Gogh",
-        "Provence",
-        "The Bedroom",
-        "Landmark"
-      ],
-      "name": "Bedroom in Arles",
-      "place": "Arles",
-      "maker": "@ZazaGDev",
-      "country": "France",
-      "checked": "2026-12-25",
-      "added": "2026-12-09",
-      "model": "Claude Code",
-      "controls": "WASD, Shift and C for free camera",
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/bedroom-in-arles-van-gogh-bedroom-3d-built-with-claude",
-        "https://x.com/ZazaGDev/status/2130725106020454560"
-      ]
-    },
-    {
-      "id": "4e8add6e0aa6",
-      "url": "https://minutechbuilds.com/games/tuk-hora",
-      "terms": [
-        "Kandy",
-        "Galle Fort",
-        "Jaffna",
-        "Arugam Bay",
-        "Tuk tuk",
-        "City"
-      ],
-      "name": "Tuk Hora",
-      "place": "Colombo",
-      "maker": "@rayanabdulcader",
-      "country": "Sri Lanka",
-      "checked": "2026-12-25",
-      "added": "2026-12-04",
-      "model": "Claude",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/tuk-hora-tuk-tuk-game-built-with-claude",
-        "https://x.com/rayanabdulcader/status/2128829933426548826"
-      ]
-    },
-    {
-      "id": "8ae3679cd377",
-      "url": "https://stahlview.vercel.app/",
-      "terms": [
-        "Stahl House",
-        "Hollywood Hills",
-        "LA",
-        "California",
-        "Case Study House 22",
-        "Landmark",
-        "Los Angeles County",
-        "SoCal",
-        "Southern California",
-        "USA",
-        "US",
-        "United States of America"
-      ],
-      "name": "Case Study House Nº 22",
-      "place": "Los Angeles",
-      "maker": "@_y_a_v_a_",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "added": "2026-12-02",
-      "model": "Claude",
-      "controls": "Drag to look around, adjust sunset",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/case-study-house-no-22-los-angeles-3d-map-built-with-claude",
-        "https://x.com/_y_a_v_a_/status/2128229207952290269"
-      ]
-    },
-    {
-      "id": "f1b37e48db48",
-      "url": "https://green-prairie-acorn-berry.grok.me/",
-      "terms": [
-        "Michigan",
-        "Woodward Avenue",
-        "Hart Plaza",
-        "City",
-        "USA",
-        "US",
-        "United States of America"
-      ],
-      "name": "Groklet in the D",
-      "place": "Detroit",
-      "maker": "@ParodyGroklet",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "added": "2026-11-03",
-      "model": "Grok",
-      "controls": "WASD, F to skate at Hart Plaza",
-      "modes": [
-        "Drive",
-        "Skate"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/groklet-in-the-d-detroit-car-game-built-with-grok",
-        "https://x.com/ParodyGroklet/status/2117477981249491399"
-      ]
-    },
-    {
-      "id": "6387d60d6654",
-      "url": "https://everest.saurav.io/",
-      "terms": [
-        "Khumbu",
-        "Base Camp",
-        "Sagarmatha",
-        "Himalayas",
-        "Nature",
-        "Qomolangma"
-      ],
-      "name": "Everest",
-      "place": "Mount Everest",
-      "maker": "@ravsau",
-      "country": "Nepal",
-      "checked": "2026-12-25",
-      "added": "2026-11-02",
-      "model": "GPT-6 Astra",
-      "controls": "WASD, touch or automatic trek",
-      "phone": "touch",
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/everest-simulator-built-with-codex",
-        "https://x.com/ravsau/status/2117054300870578555"
-      ]
-    },
-    {
-      "id": "80a8b522e0ac",
-      "url": "https://parallel-world-cities-opening.vercel.app/explore",
-      "terms": [
-        "Paris",
-        "France",
-        "Abu Dhabi",
-        "Dubai",
-        "UAE",
-        "United Arab Emirates",
-        "Sydney",
-        "Australia",
-        "Cairo",
-        "Egypt",
-        "New York",
-        "NYC",
-        "USA",
-        "City",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
-      ],
-      "name": "Parallel World",
-      "place": "Tokyo",
-      "maker": "@viviennaBTC",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-11-01",
-      "model": "Claude",
-      "controls": "WASD, drag to look, Chinese interface",
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/parallel-world-3d-city-explorer-built-with-claude",
-        "https://x.com/viviennaBTC/status/2116954044082298896"
-      ]
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://developers.openai.com/showcase/paris-atlas"
+      }
     },
     {
       "id": "7d22b5252f1c",
@@ -11910,113 +6384,14 @@ const catalog = {
         "Orbit"
       ],
       "sources": [
-        "https://www.promptshipped.com/app/terra-africana-african-monuments-3d-built-with-claude",
-        "https://x.com/heyboma/status/2112581867962802217"
-      ]
-    },
-    {
-      "id": "3bd72460ff78",
-      "url": "https://puneri-code-411-game.vercel.app/",
-      "terms": [
-        "FC Road",
-        "Peths",
-        "Shaniwar Wada",
-        "Deccan Corner",
-        "Lakdi Pul",
-        "Dagdusheth",
-        "Maharashtra",
-        "City"
+        "https://x.com/heyboma/status/2112581867962802217",
+        "https://www.promptshipped.com/app/terra-africana-african-monuments-3d-built-with-claude"
       ],
-      "name": "Puneri",
-      "place": "Pune",
-      "maker": "@0xChirag",
-      "country": "India",
-      "checked": "2026-12-25",
-      "added": "2026-11-24",
-      "controls": "WASD, F to enter a vehicle, M for GPS",
-      "modes": [
-        "Drive",
-        "Walk"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/puneri-pune-driving-game-vibe-coded",
-        "https://x.com/0xChirag/status/2125208232448909573"
-      ]
-    },
-    {
-      "id": "d13bdeaa77ee",
-      "url": "https://skyline.supernovalabs.co.uk/",
-      "terms": [
-        "Drone",
-        "Freestyle",
-        "FPV",
-        "Fictional"
-      ],
-      "name": "Skyline FPV",
-      "place": "Mill town",
-      "maker": "@AdamPaigge",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "controls": "Keyboard, touch, gamepad or USB radio",
-      "phone": "touch",
-      "modes": [
-        "Fly"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/skyline-fpv-drone-simulator-vibe-coded",
-        "https://x.com/AdamPaigge/status/2135793756611699039"
-      ]
-    },
-    {
-      "id": "2498c28b46bc",
-      "url": "https://skybreak.merryfancy33.chatgpt.site/",
-      "terms": [
-        "Hoverboard",
-        "Free flight",
-        "Fictional"
-      ],
-      "name": "Skybreak",
-      "place": "Floating city",
-      "maker": "@RahulDahre",
-      "checked": "2026-12-25",
-      "added": "2026-12-20",
-      "model": "GPT-6.3 Astra",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Fly"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/skybreak-hoverboard-online-game-vibe-coded",
-        "https://x.com/RahulDahre/status/2134696101718712524"
-      ]
-    },
-    {
-      "id": "8f08cfc85666",
-      "url": "https://koi-crossing-amaya.vukrosic1.chatgpt.site/",
-      "terms": [
-        "Night market",
-        "Neon",
-        "Cyberpunk",
-        "Fictional"
-      ],
-      "name": "Koi Crossing",
-      "place": "Amaya",
-      "maker": "@VukRosic99",
-      "checked": "2026-12-25",
-      "added": "2026-12-14",
-      "model": "Codex",
-      "controls": "Keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Walk",
-        "Drive",
-        "Fly"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/koi-crossing-cyberpunk-browser-game-built-with-codex",
-        "https://x.com/VukRosic99/status/2132338904867213404"
-      ]
+      "post": "https://x.com/heyboma/status/2112581867962802217",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/heyboma/status/2112581867962802217"
+      }
     },
     {
       "id": "418103d2353c",
@@ -12039,33 +6414,16 @@ const catalog = {
         "Fly"
       ],
       "sources": [
-        "https://www.promptshipped.com/app/elysia-iii-futuristic-city-3d-built-with-codex",
-        "https://x.com/JasonMichalas/status/2131787384094163097"
-      ]
-    },
-    {
-      "id": "9dc5a399ebcd",
-      "url": "https://riptide-freedive.zhanshi-wang.chatgpt.site/",
-      "terms": [
-        "Freediving",
-        "Coral",
-        "Ocean",
-        "Nature"
+        "https://github.com/JasonMichalas/agent-demos",
+        "https://x.com/JasonMichalas/status/2131787384094163097",
+        "https://www.promptshipped.com/app/elysia-iii-futuristic-city-3d-built-with-codex"
       ],
-      "name": "Riptide",
-      "place": "Tropical lagoon",
-      "maker": "@zswang24",
-      "checked": "2026-12-25",
-      "added": "2026-12-12",
-      "model": "GPT-6.3 Astra",
-      "controls": "W or Space to swim, V to look up",
-      "modes": [
-        "Dive"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/riptide-freediving-game-vibe-coded",
-        "https://x.com/zswang24/status/2131552384514204114"
-      ]
+      "post": "https://x.com/JasonMichalas/status/2131787384094163097",
+      "repo": "https://github.com/JasonMichalas/agent-demos",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/JasonMichalas/agent-demos"
+      }
     },
     {
       "id": "40d23613bf27",
@@ -12088,157 +6446,14 @@ const catalog = {
         "Drive"
       ],
       "sources": [
-        "https://www.promptshipped.com/app/er-6-terrain-explorer-mars-rover-simulator-built-with-claude",
-        "https://x.com/DilumSanjaya/status/2120561077385867663"
-      ]
-    },
-    {
-      "id": "5dd51c4ae775",
-      "url": "https://wavedash.com/games/reef-dive",
-      "terms": [
-        "Ocean",
-        "Submarine",
-        "Scuba",
-        "Nature"
+        "https://x.com/DilumSanjaya/status/2120561077385867663",
+        "https://www.promptshipped.com/app/er-6-terrain-explorer-mars-rover-simulator-built-with-claude"
       ],
-      "name": "Reef Dive",
-      "place": "Coral reef",
-      "maker": "@boona11",
-      "checked": "2026-12-25",
-      "added": "2026-11-11",
-      "model": "Claude Fable 5.2",
-      "controls": "Mouse and keyboard or touch",
-      "phone": "touch",
-      "modes": [
-        "Dive"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/reef-dive-spearfishing-game-built-with-claude",
-        "https://x.com/boona11/status/2120482516733702472"
-      ]
-    },
-    {
-      "id": "0309b43dfb95",
-      "url": "https://stv1024.asia/flotopia/",
-      "terms": [
-        "Artificial islands",
-        "Island city",
-        "Jets",
-        "Jetpack",
-        "Fictional"
-      ],
-      "name": "Flotopia",
-      "place": "Flotopia",
-      "maker": "@stv1024",
-      "checked": "2026-12-25",
-      "added": "2026-11-11",
-      "model": "Claude Opus 5.5",
-      "controls": "WASD or guided tour",
-      "modes": [
-        "Walk",
-        "Fly",
-        "Sail"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/flotopia-open-world-browser-game-built-with-claude",
-        "https://x.com/stv1024/status/2120459086512922842"
-      ]
-    },
-    {
-      "id": "422212b84f63",
-      "url": "https://hiraeth.my/",
-      "terms": [
-        "Ink world",
-        "Desert",
-        "Space",
-        "Fictional"
-      ],
-      "name": "Hiraeth",
-      "place": "Sunken cities",
-      "maker": "@yoosuf_sayyid",
-      "checked": "2026-12-25",
-      "added": "2026-11-04",
-      "model": "Claude Opus 5.5",
-      "controls": "Browser or Android app",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/hiraeth-hand-drawn-adventure-game-built-with-claude",
-        "https://x.com/yoosuf_sayyid/status/2117927732298588564"
-      ]
-    },
-    {
-      "id": "fcbfd80061ad",
-      "url": "https://sael.net/ring-city/",
-      "terms": [
-        "City of the future",
-        "RingCity",
-        "Fictional"
-      ],
-      "name": "Ring City",
-      "place": "Crater lake",
-      "maker": "@RyanSael",
-      "checked": "2026-12-25",
-      "added": "2026-10-30",
-      "controls": "Timeline, site view or ride mode",
-      "modes": [
-        "Ride"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/ring-city-megastructure-city-vibe-coded",
-        "https://x.com/RyanSael/status/2116088797847003587"
-      ]
-    },
-    {
-      "id": "6fb3488a900f",
-      "url": "https://dyson.scottsun.io/",
-      "terms": [
-        "Dyson sphere",
-        "Space",
-        "2127",
-        "Fictional"
-      ],
-      "name": "Dyson City",
-      "place": "Alpha Centauri A",
-      "maker": "@scottstts",
-      "checked": "2026-12-25",
-      "added": "2026-10-18",
-      "model": "Claude Opus 5.5",
-      "controls": "WebGPU, WASD and E to interact",
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/dyson-city-dyson-sphere-city-built-with-claude",
-        "https://x.com/scottstts/status/2111766307582410774"
-      ]
-    },
-    {
-      "id": "14b6a5905741",
-      "url": "https://hasib-kestrel-nights.netlify.app/",
-      "terms": [
-        "Skyline",
-        "River",
-        "Towers",
-        "Gliding",
-        "Fictional"
-      ],
-      "name": "Kestrel Nights",
-      "place": "Kestrel Nights",
-      "maker": "@hasibdreamer35",
-      "checked": "2026-12-25",
-      "added": "2026-10-14",
-      "model": "Claude Opus",
-      "controls": "Mouse and Space or touch",
-      "phone": "touch",
-      "modes": [
-        "Fly"
-      ],
-      "sources": [
-        "https://www.promptshipped.com/app/kestrel-nights-3d-web-swinging-game-built-with-claude",
-        "https://x.com/hasibdreamer35/status/2110421049544491500"
-      ]
+      "post": "https://x.com/DilumSanjaya/status/2120561077385867663",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/DilumSanjaya/status/2120561077385867663"
+      }
     },
     {
       "id": "e3a013f0e138",
@@ -12267,7 +6482,11 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/the-general-from-france-1v"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/the-general-from-france-1v"
+      }
     },
     {
       "id": "0492c39504b9",
@@ -12309,7 +6528,11 @@ const catalog = {
       "sources": [
         "https://astra-games.ycombinator.com/g/san-francisco-world-s-fair-1915-y",
         "https://sanfrancisco1915.com/"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/san-francisco-world-s-fair-1915-y"
+      }
     },
     {
       "id": "ec06ea8e9719",
@@ -12344,7 +6567,11 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/skywing-iy"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/skywing-iy"
+      }
     },
     {
       "id": "307a83b841c8",
@@ -12376,7 +6603,11 @@ const catalog = {
       "sources": [
         "https://astra-games.ycombinator.com/g/vibe-skate-lj"
       ],
-      "multi": true
+      "multi": true,
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/vibe-skate-lj"
+      }
     },
     {
       "id": "ca235d36747b",
@@ -12406,8 +6637,14 @@ const catalog = {
         "Train"
       ],
       "sources": [
+        "https://github.com/katadelos/oxford.js",
         "https://astra-games.ycombinator.com/g/explore-oxford-1897-1914-gj"
-      ]
+      ],
+      "repo": "https://github.com/katadelos/oxford.js",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/katadelos/oxford.js"
+      }
     },
     {
       "id": "58785fe162cc",
@@ -12430,33 +6667,11 @@ const catalog = {
       "sources": [
         "https://astra-games.ycombinator.com/g/camwalk-w4"
       ],
-      "multi": true
-    },
-    {
-      "id": "50c17a269df9",
-      "url": "https://gleblapkovsky.com/northwind/",
-      "terms": [
-        "Endless sea",
-        "Boat",
-        "Ocean",
-        "Storm",
-        "Sunrise",
-        "Gamepad",
-        "Nature"
-      ],
-      "name": "Northwind",
-      "place": "Open sea",
-      "maker": "Gleb Lapkovsky",
-      "checked": "2026-12-25",
-      "model": "GPT-6.3 Astra",
-      "controls": "Steer with A and D or swipe. W and S adjust speed.",
-      "phone": "touch",
-      "modes": [
-        "Sail"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/northwind-ev"
-      ]
+      "multi": true,
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/camwalk-w4"
+      }
     },
     {
       "id": "dcd5e1c8caad",
@@ -12493,8 +6708,14 @@ const catalog = {
         "Drive"
       ],
       "sources": [
+        "https://github.com/katherinebernstein/san-francisco-parking-simulator",
         "https://astra-games.ycombinator.com/g/san-francisco-parking-simulator-gh"
-      ]
+      ],
+      "repo": "https://github.com/katherinebernstein/san-francisco-parking-simulator",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/katherinebernstein/san-francisco-parking-simulator"
+      }
     },
     {
       "id": "c0f3f5c50be5",
@@ -12521,7 +6742,11 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/kowloon-walled-city-1"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/kowloon-walled-city-1"
+      }
     },
     {
       "id": "fc9df8efceec",
@@ -12546,7 +6771,11 @@ const catalog = {
       "sources": [
         "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt"
       ],
-      "multi": true
+      "multi": true,
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt"
+      }
     },
     {
       "id": "ab0a8f5ae7a6",
@@ -12575,7 +6804,11 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/deepavali-in-mylapore-ln"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/deepavali-in-mylapore-ln"
+      }
     },
     {
       "id": "5c0c18eb5431",
@@ -12608,10 +6841,18 @@ const catalog = {
         "Operate"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/cargo-ship-crane-operator-1jf",
         "https://github.com/snowmaker/cargo-crane-operator"
       ],
-      "phone": "limited"
+      "phone": "limited",
+      "repo": "https://github.com/snowmaker/cargo-crane-operator",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/snowmaker/cargo-crane-operator/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/snowmaker/cargo-crane-operator"
+      }
     },
     {
       "id": "14886de2390d",
@@ -12654,10 +6895,18 @@ const catalog = {
         "Ride"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/cable-car-driver-1jh",
         "https://github.com/snowmaker/grip-school"
       ],
-      "phone": "limited"
+      "phone": "limited",
+      "repo": "https://github.com/snowmaker/grip-school",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/snowmaker/grip-school/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/snowmaker/grip-school"
+      }
     },
     {
       "id": "fadf3be5590b",
@@ -12699,10 +6948,18 @@ const catalog = {
         "Drive"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/under-the-street-1jj",
         "https://github.com/snowmaker/under-the-street"
       ],
-      "phone": "limited"
+      "phone": "limited",
+      "repo": "https://github.com/snowmaker/under-the-street",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/snowmaker/under-the-street/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/snowmaker/under-the-street"
+      }
     },
     {
       "id": "965f971ca369",
@@ -12742,10 +6999,18 @@ const catalog = {
         "Sail"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/bay-pilot-1ji",
         "https://github.com/snowmaker/bay-pilot"
       ],
-      "phone": "limited"
+      "phone": "limited",
+      "repo": "https://github.com/snowmaker/bay-pilot",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/snowmaker/bay-pilot/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/snowmaker/bay-pilot"
+      }
     },
     {
       "id": "6779c1695a4e",
@@ -12778,7 +7043,11 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/human-hours-manhattan-2036-qg"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/human-hours-manhattan-2036-qg"
+      }
     },
     {
       "id": "33166ac2e97e",
@@ -12802,176 +7071,11 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/microduck-the-last-pollinator-rk"
-      ]
-    },
-    {
-      "id": "caeb7de475a7",
-      "url": "https://gta-dubai.vercel.app/",
-      "terms": [
-        "UAE",
-        "دبي",
-        "Burj Khalifa",
-        "Multiplayer",
-        "Open world",
-        "City"
       ],
-      "name": "Dubai Explorer",
-      "place": "Dubai",
-      "maker": "Tarun Venkat",
-      "country": "United Arab Emirates",
-      "checked": "2026-12-25",
-      "controls": "WASD to move, E to enter a car and M for the map.",
-      "modes": [
-        "Walk",
-        "Drive",
-        "Fly"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/dubai-explorer-e8"
-      ],
-      "multi": true
-    },
-    {
-      "id": "a9699bbae7bb",
-      "url": "https://hyperhoods.com/",
-      "terms": [
-        "Earth",
-        "Karachi",
-        "Dhaka",
-        "Hyderabad",
-        "Bengaluru",
-        "Bangalore",
-        "Algiers",
-        "São Paulo",
-        "Goma",
-        "Mexico City",
-        "CDMX",
-        "Istanbul",
-        "Seoul",
-        "Shanghai",
-        "Paris",
-        "New York",
-        "London",
-        "Agra",
-        "Taj Mahal",
-        "Rome",
-        "Colosseum",
-        "Athens",
-        "Eiffel Tower",
-        "Cairo",
-        "Giza",
-        "Rajshahi",
-        "City"
-      ],
-      "name": "Hyperhoods",
-      "place": "Worldwide",
-      "maker": "Ram Sai Charan A",
-      "checked": "2026-12-25",
-      "controls": "WASD to move, F to drive and M to find a place. On phones, turn sideways and use the stick.",
-      "phone": "touch",
-      "modes": [
-        "Walk",
-        "Drive"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/hyperhoods-lf"
-      ]
-    },
-    {
-      "id": "9cb70a07bdbb",
-      "url": "https://pocketbound-game.vercel.app/",
-      "terms": [
-        "Toys",
-        "Free roam",
-        "Quests",
-        "Fictional"
-      ],
-      "name": "Pocketbound: The Firefly Line",
-      "place": "Toy town",
-      "maker": "Sairam Koppula",
-      "checked": "2026-12-25",
-      "controls": "Use WASD to move, Space to jump and E to interact.",
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw"
-      ]
-    },
-    {
-      "id": "7a918437547e",
-      "url": "https://bay-rum.diamond.vybloop.app/",
-      "terms": [
-        "Caribbean",
-        "Tortola",
-        "1924",
-        "Sloop",
-        "Cargo",
-        "Nature"
-      ],
-      "name": "Bay Rum: The Narrows",
-      "place": "Road Town",
-      "maker": "Diamond Bishop",
-      "country": "British Virgin Islands",
-      "checked": "2026-12-25",
-      "controls": "Load cargo at the dock, then manage the sail and crew.",
-      "modes": [
-        "Sail"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6"
-      ]
-    },
-    {
-      "id": "fdf7b13206c3",
-      "url": "https://formosa-flight.harryworld.workers.dev/",
-      "terms": [
-        "Taipei",
-        "臺北",
-        "台北",
-        "台灣",
-        "臺灣",
-        "Twin engine",
-        "Airplane",
-        "Nature"
-      ],
-      "name": "Formosa Flight",
-      "place": "Taiwan",
-      "maker": "Harry Ng",
-      "country": "Taiwan",
-      "checked": "2026-12-25",
-      "controls": "Space to fly. Use the arrow keys to turn and pitch, W and S for speed.",
-      "modes": [
-        "Fly"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/formosa-flight-1qu"
-      ]
-    },
-    {
-      "id": "2f977e65231e",
-      "url": "https://yas-island-twin.vercel.app/",
-      "terms": [
-        "UAE",
-        "Yas Marina",
-        "أبوظبي",
-        "جزيرة ياس",
-        "Mangroves",
-        "Landmark"
-      ],
-      "name": "Yas Island, a walkable twin",
-      "place": "Abu Dhabi",
-      "maker": "Ahmad Khamis",
-      "country": "United Arab Emirates",
-      "checked": "2026-12-25",
-      "controls": "Use the keyboard and mouse to walk or fly.",
-      "modes": [
-        "Walk",
-        "Fly"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/yas-island-a-walkable-twin-1jq"
-      ]
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/microduck-the-last-pollinator-rk"
+      }
     },
     {
       "id": "a5f326a79f07",
@@ -12994,61 +7098,11 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/mbz-horizon-1fe"
-      ]
-    },
-    {
-      "id": "1de7cabed57c",
-      "url": "https://drift-district.celestewu1980.chatgpt.site/",
-      "terms": [
-        "Garage",
-        "Cars",
-        "Tuning",
-        "Free roam",
-        "Fictional"
       ],
-      "name": "Drift District",
-      "place": "Minato Bay",
-      "maker": "Lucas Tang",
-      "checked": "2026-12-25",
-      "controls": "Select and tune a car in the garage.",
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/drift-district-1as"
-      ]
-    },
-    {
-      "id": "7601af088c14",
-      "url": "https://osu.badatala.com/",
-      "terms": [
-        "Ohio State University",
-        "Ohio",
-        "Buckeyes",
-        "Jetpack",
-        "Stadium",
-        "Dorms",
-        "College",
-        "@badatalalala",
-        "Landmark",
-        "Campus",
-        "University",
-        "USA",
-        "US",
-        "United States of America"
-      ],
-      "name": "OSU Campus Simulator",
-      "place": "Columbus",
-      "maker": "Ankit Badatala",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "modes": [
-        "Walk",
-        "Fly"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/osu-campus-simulator-181"
-      ]
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/mbz-horizon-1fe"
+      }
     },
     {
       "id": "fb86c4e484f8",
@@ -13079,7 +7133,11 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/gethu-theru-auto-iii-zz"
-      ]
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/gethu-theru-auto-iii-zz"
+      }
     },
     {
       "id": "4507d1da591a",
@@ -13107,7 +7165,11 @@ const catalog = {
       "sources": [
         "https://astra-games.ycombinator.com/g/multiworlds-yw"
       ],
-      "multi": true
+      "multi": true,
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/multiworlds-yw"
+      }
     },
     {
       "id": "030e8a7e2812",
@@ -13143,97 +7205,13 @@ const catalog = {
         "Drive"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/last-human-driver-1r7"
-      ]
-    },
-    {
-      "id": "78f21e70468b",
-      "url": "https://raemond.com/cablecar-simulator/",
-      "terms": [
-        "SF",
-        "Bay Area",
-        "California",
-        "Muni",
-        "Powell–Hyde",
-        "Hyde Street",
-        "Waymo",
-        "Powell Street",
-        "City",
-        "Northern California",
-        "SF Bay",
-        "SFO",
-        "San Fran",
-        "San Francisco Bay",
-        "サンフランシスコ",
-        "三藩市",
-        "旧金山",
-        "USA",
-        "US",
-        "United States of America"
+        "https://github.com/majilesh/last-human-driver"
       ],
-      "name": "San Francisco Cable Car Simulator",
-      "place": "San Francisco",
-      "maker": "Raemond Bergstrom-Wood",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "controls": "Work the grip, brake and bell. Swipe or tap Push at the turntable.",
-      "phone": "touch",
-      "modes": [
-        "Ride"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/san-francisco-cable-car-simulator-1qz"
-      ]
-    },
-    {
-      "id": "ed292b72d672",
-      "url": "https://london-race-apex.captivatingcrumb128.chatgpt.site/",
-      "terms": [
-        "UK",
-        "Central London",
-        "England",
-        "Race",
-        "Car",
-        "Free drive",
-        "City",
-        "GB",
-        "Britain",
-        "london uk"
-      ],
-      "name": "London Race",
-      "place": "London",
-      "maker": "Mustafa Suleman",
-      "country": "United Kingdom",
-      "checked": "2026-12-25",
-      "controls": "Choose a route or select Free Drive.",
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/london-race-1qj"
-      ]
-    },
-    {
-      "id": "df111a3b9372",
-      "url": "https://snowyard-ten.vercel.app/",
-      "terms": [
-        "Christmas",
-        "Tree",
-        "Snowball",
-        "Friends",
-        "Winter",
-        "Fictional"
-      ],
-      "name": "Snowyard",
-      "place": "Snow village",
-      "maker": "Khushi Keswani",
-      "checked": "2026-12-25",
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://astra-games.ycombinator.com/g/snowyard-1nm"
-      ]
+      "repo": "https://github.com/majilesh/last-human-driver",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/majilesh/last-human-driver"
+      }
     },
     {
       "id": "07066da3db99",
@@ -13258,8 +7236,13 @@ const catalog = {
         "Walk"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/xmas-glitch-1h9"
-      ]
+        "https://github.com/vladasanadev/xmasglitch"
+      ],
+      "repo": "https://github.com/vladasanadev/xmasglitch",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/vladasanadev/xmasglitch"
+      }
     },
     {
       "id": "ff759acc25cf",
@@ -13298,47 +7281,18 @@ const catalog = {
         "Drive"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/road-zipper-golden-gate-bridge-1je",
         "https://github.com/snowmaker/road-zipper"
       ],
-      "phone": "touch"
-    },
-    {
-      "id": "8aafe9a60e76",
-      "url": "https://www.elderwake.dev/",
-      "terms": [
-        "New York",
-        "Manhattan",
-        "NYC",
-        "New York City",
-        "Oahu",
-        "Hawaii",
-        "Shibuya",
-        "Shinjuku",
-        "東京",
-        "Kaiju",
-        "Mech",
-        "Multiplayer",
-        "Co-op",
-        "City",
-        "Tokyo Japan"
-      ],
-      "name": "Elderwake",
-      "place": "Tokyo",
-      "maker": "Morlight",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "controls": "Choose Tokyo, New York or Oahu. Open Settings to change key bindings. Compact maps use less memory.",
       "phone": "touch",
-      "modes": [
-        "Walk",
-        "Fly"
-      ],
-      "sources": [
-        "https://morlight.itch.io/elderwake",
-        "https://github.com/zz85/slop-cities"
-      ],
-      "multi": true
+      "repo": "https://github.com/snowmaker/road-zipper",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/snowmaker/road-zipper/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/snowmaker/road-zipper"
+      }
     },
     {
       "id": "ef7a8f89730a",
@@ -13368,7 +7322,12 @@ const catalog = {
       "sources": [
         "https://github.com/greggman/gen-city-auto",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/greggman/gen-city-auto",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/greggman/gen-city-auto"
+      }
     },
     {
       "id": "db9931de1994",
@@ -13404,9 +7363,19 @@ const catalog = {
         }
       },
       "sources": [
+        "https://github.com/nim442/cdmx-eagle",
         "https://neongamewall.com/game/cdmx-eagle"
       ],
-      "imageSource": "https://neongamewall.com/thumbs/cdmx-eagle-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/cdmx-eagle-1200.webp",
+      "repo": "https://github.com/nim442/cdmx-eagle",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/nim442/cdmx-eagle/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/nim442/cdmx-eagle"
+      }
     },
     {
       "id": "11c39c6a966c",
@@ -13462,10 +7431,10 @@ const catalog = {
         }
       },
       "sources": [
-        "https://neongamewall.com/game/swing-city",
-        "https://vibegamebox.com/games/swingverse/",
         "https://github.com/earthtojake/swingverse",
-        "https://x.com/earthtojake/status/2135544666070356141"
+        "https://x.com/earthtojake/status/2135544666070356141",
+        "https://neongamewall.com/game/swing-city",
+        "https://vibegamebox.com/games/swingverse/"
       ],
       "model": "Astra 6.3",
       "report": {
@@ -13475,125 +7444,18 @@ const catalog = {
         "date": "2026-12-23",
         "source": "https://x.com/earthtojake/status/2135544666070356141"
       },
-      "post": "https://x.com/earthtojake/status/2131870709098107222",
       "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/swing-city-1200.webp"
-    },
-    {
-      "id": "40ec838a140c",
-      "url": "https://gali-gali-market.vercel.app/",
-      "terms": [
-        "IN",
-        "ride",
-        "scooter",
-        "market",
-        "bazaar",
-        "Dilli",
-        "National Capital Region",
-        "दिल्ली"
-      ],
-      "name": "Gali Gali",
-      "place": "India",
-      "maker": "Dennison Bertram",
-      "country": "India",
-      "checked": "2026-12-25",
-      "added": "2026-12-15",
-      "controls": "WASD · Space for horn · touch",
-      "phone": "touch",
-      "modes": [
-        "Ride"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/gali-gali",
-          "visits": 1590,
-          "visitsToday": 117,
-          "rating": 3,
-          "votes": 2
-        },
-        "VibeGameBox": {
-          "source": "https://vibegamebox.com/games/gali-gali-market-game/",
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "plays": 1
-        }
+      "imageSource": "https://neongamewall.com/thumbs/swing-city-1200.webp",
+      "post": "https://x.com/earthtojake/status/2135544666070356141",
+      "repo": "https://github.com/earthtojake/swingverse",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/earthtojake/swingverse/blob/main/LICENSE"
       },
-      "sources": [
-        "https://neongamewall.com/game/gali-gali",
-        "https://vibegamebox.com/games/gali-gali-market-game/"
-      ],
-      "model": "Astra 6.3",
-      "imageSource": "https://neongamewall.com/thumbs/gali-gali-1200.webp"
-    },
-    {
-      "id": "551f173c1bfb",
-      "url": "https://1956.litbase.hu/",
-      "terms": [
-        "Corvin Passage, 1956"
-      ],
-      "name": "Corvin ’56",
-      "place": "Budapest",
-      "maker": "Arthur",
-      "country": "Hungary",
-      "checked": "2026-12-25",
-      "added": "2026-12-13",
-      "controls": "WASD · mouse to aim",
-      "modes": [
-        "Walk"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/corvin-56",
-          "visits": 248,
-          "visitsToday": 6,
-          "loadMB": 26
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/corvin-56"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/corvin-56-1200.webp"
-    },
-    {
-      "id": "1e4f8f058be7",
-      "url": "https://sorpasso.club/",
-      "terms": [
-        "Real routes, road trip",
-        "Earth",
-        "drive",
-        "roads"
-      ],
-      "name": "Sorpasso",
-      "place": "Worldwide",
-      "maker": "Arya Manjaramkar",
-      "checked": "2026-12-25",
-      "added": "2026-12-21",
-      "controls": "WASD · Space for handbrake",
-      "phone": "desktop",
-      "modes": [
-        "Drive"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/sorpasso",
-          "visits": 328,
-          "visitsToday": 36,
-          "rating": 5,
-          "votes": 1,
-          "loadSeconds": 30,
-          "loadNote": "Menu only"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/sorpasso"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/sorpasso-1200.webp"
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/earthtojake/swingverse"
+      }
     },
     {
       "id": "29773e3b3cd1",
@@ -13633,95 +7495,20 @@ const catalog = {
         }
       },
       "sources": [
+        "https://github.com/diffusionstudio/fuji-drift",
         "https://neongamewall.com/game/fuji-drift"
       ],
       "model": "Astra 6.3",
-      "imageSource": "https://neongamewall.com/thumbs/fuji-drift-1200.webp"
-    },
-    {
-      "id": "f59447f383d8",
-      "url": "https://tokyodrift.mindblown.ai/",
-      "terms": [
-        "Tokyo garage",
-        "JP",
-        "drive",
-        "drift",
-        "garage",
-        "multiplayer",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
-      ],
-      "name": "Tokyo Drift",
-      "place": "Tokyo",
-      "maker": "Mindblown",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-12-03",
-      "controls": "WASD · Space for handbrake",
-      "modes": [
-        "Drive"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/tokyo-drift",
-          "visits": 194,
-          "visitsToday": 9,
-          "rating": 3,
-          "votes": 1
-        }
+      "imageSource": "https://neongamewall.com/thumbs/fuji-drift-1200.webp",
+      "repo": "https://github.com/diffusionstudio/fuji-drift",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/diffusionstudio/fuji-drift/blob/main/LICENSE"
       },
-      "sources": [
-        "https://neongamewall.com/game/tokyo-drift"
-      ],
-      "model": "Fable 5.2",
-      "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/tokyo-drift-1200.webp"
-    },
-    {
-      "id": "0914d6d48a6d",
-      "url": "https://maxxing.games/speedmaxxing",
-      "terms": [
-        "UAE",
-        "Sheikh Zayed Road, UAE",
-        "Speedmaxxing: Dubai Edition",
-        "AE",
-        "drive",
-        "race",
-        "Sheikh Zayed Road",
-        "دبي"
-      ],
-      "name": "Speedmaxxing",
-      "place": "Dubai",
-      "maker": "P3RPL3XITY",
-      "country": "United Arab Emirates",
-      "checked": "2026-12-25",
-      "added": "2026-11-08",
-      "controls": "WASD · touch steering",
-      "phone": "touch",
-      "modes": [
-        "Drive",
-        "Race"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/speedmaxxing",
-          "visits": 196,
-          "visitsToday": 2,
-          "loadSeconds": 8,
-          "loadNote": "Title screen"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/speedmaxxing"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/speedmaxxing-1200.webp"
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/diffusionstudio/fuji-drift"
+      }
     },
     {
       "id": "d3286bef41ff",
@@ -13768,170 +7555,20 @@ const catalog = {
         }
       },
       "sources": [
-        "https://neongamewall.com/game/koenji-station",
-        "https://github.com/norio/tokyo-platform"
+        "https://github.com/norio/tokyo-platform",
+        "https://neongamewall.com/game/koenji-station"
       ],
       "model": "Astra 6.3",
-      "imageSource": "https://neongamewall.com/shots/koenji-station-black-hole.jpg"
-    },
-    {
-      "id": "fa7aba3760cf",
-      "url": "https://everest.pplx.app/",
-      "terms": [
-        "Everest, Himalayas",
-        "Everest",
-        "Himalayas",
-        "Qomolangma",
-        "Sagarmatha"
-      ],
-      "name": "8848",
-      "place": "Mount Everest",
-      "maker": "Aravind Srinivas (Perplexity)",
-      "country": "Nepal",
-      "checked": "2026-12-25",
-      "added": "2026-11-28",
-      "controls": "WASD · E to interact",
-      "modes": [
-        "Walk"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/8848",
-          "visits": 83,
-          "visitsToday": 4,
-          "loadMB": 236,
-          "loadSeconds": 180,
-          "loadNote": "Main menu"
-        }
+      "imageSource": "https://neongamewall.com/shots/koenji-station-black-hole.jpg",
+      "repo": "https://github.com/norio/tokyo-platform",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/norio/tokyo-platform/blob/main/LICENSE"
       },
-      "sources": [
-        "https://neongamewall.com/game/8848"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/8848-1200.webp"
-    },
-    {
-      "id": "be364aa8da41",
-      "url": "https://spacesim.pplx.app/",
-      "terms": [
-        "Space",
-        "Mars, lunar landing sites",
-        "walk",
-        "drive",
-        "rover",
-        "train",
-        "Mars"
-      ],
-      "name": "Getsumen Express",
-      "place": "Moon",
-      "maker": "Aravind Srinivas (Perplexity)",
-      "checked": "2026-12-25",
-      "added": "2026-11-21",
-      "controls": "WASD · Shift for thrusters",
-      "modes": [
-        "Walk",
-        "Drive",
-        "Train"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/getsumen-express",
-          "visits": 39,
-          "visitsToday": 0,
-          "loadMB": 34,
-          "loadSeconds": 120,
-          "loadNote": "Menu"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/getsumen-express"
-      ],
-      "model": "Fable 5.2",
-      "imageSource": "https://neongamewall.com/thumbs/getsumen-express-1200.webp"
-    },
-    {
-      "id": "b9e989c66ad4",
-      "url": "https://last-day-of-pompeii.vercel.app/",
-      "terms": [
-        "Vesuvius, Pompei",
-        "IT",
-        "walk",
-        "run",
-        "Vesuvius",
-        "volcano",
-        "Pompei"
-      ],
-      "name": "The Last Day of Pompeii",
-      "place": "Pompeii",
-      "maker": "ball-zee",
-      "country": "Italy",
-      "checked": "2026-12-25",
-      "added": "2026-11-13",
-      "controls": "WASD · E to interact",
-      "phone": "desktop",
-      "modes": [
-        "Walk"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/last-day-of-pompeii",
-          "visits": 54,
-          "visitsToday": 0,
-          "loadMB": 7.4,
-          "loadNote": "First load"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/last-day-of-pompeii"
-      ],
-      "model": "Fable 5.2",
-      "imageSource": "https://neongamewall.com/thumbs/last-day-of-pompeii-1200.webp"
-    },
-    {
-      "id": "0e30f3503959",
-      "url": "https://okayama-sim.pages.dev/",
-      "terms": [
-        "Shinkansen, tram, Okaden",
-        "JP",
-        "drive",
-        "train",
-        "helicopter",
-        "transit",
-        "岡山"
-      ],
-      "name": "Okayama Simulator",
-      "place": "Okayama",
-      "maker": "okayama-sim",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-12-14",
-      "controls": "W/S to adjust power · arrows for brakes",
-      "phone": "limited",
-      "modes": [
-        "Train",
-        "Drive",
-        "Transit"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/okayama-simulator",
-          "visits": 42,
-          "visitsToday": 3,
-          "loadMB": 150,
-          "loadNote": "City data for first drive"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/okayama-simulator"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/okayama-simulator-1200.webp"
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/norio/tokyo-platform"
+      }
     },
     {
       "id": "305b67d51725",
@@ -13963,352 +7600,20 @@ const catalog = {
         }
       },
       "sources": [
+        "https://github.com/lauramionel/cayley-flight-simulator",
         "https://neongamewall.com/game/cayley-flight-simulator"
       ],
       "model": "Fable 5.2",
-      "imageSource": "https://neongamewall.com/thumbs/cayley-flight-simulator-1200.webp"
-    },
-    {
-      "id": "a88c7c1205a9",
-      "url": "https://ovnl.matttimmermans.com/",
-      "terms": [
-        "Amsterdam, Dutch trains, Rotterdam",
-        "NL",
-        "trains",
-        "transit",
-        "ferry",
-        "fly",
-        "Amsterdam"
-      ],
-      "name": "OVNL",
-      "place": "Netherlands",
-      "maker": "Matt Timmermans",
-      "country": "Netherlands",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "controls": "Drag to move · scroll to zoom",
-      "phone": "touch",
-      "modes": [
-        "Map",
-        "Transit",
-        "Fly"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/ovnl",
-          "visits": 15,
-          "visitsToday": 15,
-          "loadRange": [
-            4,
-            12
-          ],
-          "loadNote": "First controls",
-          "loadSeconds": 4
-        }
+      "imageSource": "https://neongamewall.com/thumbs/cayley-flight-simulator-1200.webp",
+      "repo": "https://github.com/lauramionel/cayley-flight-simulator",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/lauramionel/cayley-flight-simulator/blob/main/LICENSE"
       },
-      "sources": [
-        "https://neongamewall.com/game/ovnl"
-      ],
-      "model": "Opus 5.6",
-      "imageSource": "https://neongamewall.com/thumbs/ovnl-1200.webp"
-    },
-    {
-      "id": "e9ddc3c50b7f",
-      "url": "https://tayelet.ziplyne.agency/",
-      "terms": [
-        "Tayelet, beachfront",
-        "Tel Aviv Tayelet Racer",
-        "IL",
-        "race",
-        "drive",
-        "kart",
-        "boardwalk"
-      ],
-      "name": "Tayelet Racer",
-      "place": "Tel Aviv",
-      "maker": "Isaac Horowitz",
-      "country": "Israel",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "controls": "WASD · Space to slide · E for item",
-      "phone": "desktop",
-      "modes": [
-        "Race",
-        "Drive"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/tel-aviv-tayelet-racer",
-          "visits": 27,
-          "visitsToday": 10,
-          "loadMB": 201,
-          "loadRange": [
-            45,
-            50
-          ],
-          "loadSeconds": 45,
-          "loadNote": "First load"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/tel-aviv-tayelet-racer"
-      ],
-      "model": "Opus 5.6",
-      "imageSource": "https://neongamewall.com/thumbs/tel-aviv-tayelet-racer-1200.webp"
-    },
-    {
-      "id": "ef09d5ea20bb",
-      "url": "https://downhill-sf.pages.dev/",
-      "terms": [
-        "USA",
-        "SF, Lombard Street, Powell Street, skateboard",
-        "US",
-        "skate",
-        "SF",
-        "Lombard Street",
-        "Bay Area",
-        "California",
-        "Northern California",
-        "SF Bay",
-        "SFO",
-        "San Fran",
-        "San Francisco Bay",
-        "サンフランシスコ",
-        "三藩市",
-        "旧金山",
-        "United States of America"
-      ],
-      "name": "Downhill SF",
-      "place": "San Francisco",
-      "maker": "Higgsfield AI",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "controls": "WASD · Space to jump",
-      "phone": "desktop",
-      "modes": [
-        "Skate"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/downhill-sf",
-          "visits": 16,
-          "visitsToday": 16,
-          "loadMB": 147,
-          "loadSeconds": 60,
-          "loadNote": "First load"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/downhill-sf"
-      ],
-      "model": "Opus 5.6",
-      "imageSource": "https://neongamewall.com/thumbs/downhill-sf-1200.webp"
-    },
-    {
-      "id": "c020c59c8aa7",
-      "url": "https://lucasmartinic.com/coast-line/",
-      "terms": [
-        "Gono Line, Akita, Aomori",
-        "JP",
-        "train",
-        "Sea of Japan",
-        "Aomori",
-        "Akita"
-      ],
-      "name": "Coast Line",
-      "place": "Gonō Line",
-      "maker": "Lucas Martinic",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-12-06",
-      "controls": "Drag to look · T for time · F to speed up",
-      "modes": [
-        "Train"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/coast-line",
-          "visits": 17,
-          "visitsToday": 2,
-          "loadMB": 16,
-          "loadSeconds": 10,
-          "loadNote": "After boarding"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/coast-line"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/coast-line-1200.webp"
-    },
-    {
-      "id": "1814d44f8103",
-      "url": "https://slipstream-5i3.pages.dev/",
-      "terms": [
-        "Valais, Swiss Alps, wingsuit",
-        "Valais",
-        "CH",
-        "fly",
-        "wingsuit",
-        "Alps"
-      ],
-      "name": "Slipstream",
-      "place": "Sion",
-      "maker": "adi",
-      "country": "Switzerland",
-      "checked": "2026-12-25",
-      "added": "2026-12-19",
-      "controls": "W/S for pitch · A/D to bank",
-      "phone": "desktop",
-      "modes": [
-        "Fly"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/slipstream",
-          "visits": 911,
-          "visitsToday": 463,
-          "loadSeconds": 720,
-          "loadNote": "0.95 to 1.87 GiB depending on quality"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/slipstream"
-      ],
-      "model": "Astra 6.3",
-      "imageSource": "https://neongamewall.com/thumbs/slipstream-1200.webp"
-    },
-    {
-      "id": "5190dc1ee9df",
-      "url": "https://lastchair.dev/",
-      "terms": [
-        "USA",
-        "Wyoming, Corbet’s Couloir, Everest, snowboard",
-        "US",
-        "United States of America"
-      ],
-      "name": "Last Chair",
-      "place": "Jackson Hole",
-      "maker": "Jeff Hurray (Just Because Labs)",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "controls": "A/D to turn · W to push",
-      "phone": "limited",
-      "modes": [
-        "Ski"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/last-chair",
-          "visits": 0,
-          "visitsToday": 0,
-          "loadMB": 47,
-          "loadSeconds": 27,
-          "loadNote": "First run"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/last-chair"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/last-chair-1200.webp"
-    },
-    {
-      "id": "6d4a64cd001e",
-      "url": "https://lch-games.itch.io/treeline-downhill",
-      "terms": [
-        "French Pyrenees, mountain bike",
-        "FR",
-        "bike",
-        "Ax-les-Thermes",
-        "Formiguères"
-      ],
-      "name": "Treeline Downhill",
-      "place": "Pyrenees",
-      "maker": "LCH Games",
-      "country": "France",
-      "checked": "2026-12-25",
-      "added": "2026-12-18",
-      "controls": "Arrow keys · Space to jump",
-      "phone": "touch",
-      "modes": [
-        "Cycle"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/treeline-downhill",
-          "visits": 318,
-          "visitsToday": 11,
-          "rating": 5,
-          "votes": 3,
-          "loadMB": 13,
-          "loadNote": "First load"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/treeline-downhill"
-      ],
-      "model": "AI-assisted",
-      "imageSource": "https://neongamewall.com/thumbs/treeline-downhill-1200.webp"
-    },
-    {
-      "id": "7a0aef7ab84e",
-      "url": "https://sankaigo.com/",
-      "terms": [
-        "Streif, Lauberhorn, Zermatt, Switzerland",
-        "Alps",
-        "ski",
-        "snowboard",
-        "Lauberhorn",
-        "Zermatt",
-        "Switzerland",
-        "Hakuba",
-        "Japan"
-      ],
-      "name": "Sankaigo Downhill",
-      "place": "Kitzbühel",
-      "maker": "Sankaigo",
-      "country": "Austria",
-      "checked": "2026-12-25",
-      "added": "2026-12-18",
-      "controls": "Arrow keys · Space to jump",
-      "phone": "limited",
-      "modes": [
-        "Ski",
-        "Snowboard"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/sankaigo-downhill",
-          "visits": 47,
-          "visitsToday": 4,
-          "rating": 5,
-          "votes": 1,
-          "loadMB": 2,
-          "loadSeconds": 6,
-          "loadNote": "Zermatt, 2 MB in first 6 seconds"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/sankaigo-downhill"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/sankaigo-downhill-1200.webp"
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/lauramionel/cayley-flight-simulator"
+      }
     },
     {
       "id": "06f8662d93e0",
@@ -14366,6 +7671,7 @@ const catalog = {
         }
       },
       "sources": [
+        "https://x.com/mindblown_ai/status/2113013434203910266",
         "https://neongamewall.com/game/teleoperator"
       ],
       "model": "Fable 5.5",
@@ -14376,267 +7682,13 @@ const catalog = {
         "date": "2026-10-21",
         "source": "https://x.com/mindblown_ai/status/2113013434203910266"
       },
+      "multi": true,
+      "imageSource": "https://neongamewall.com/thumbs/teleoperator-1200.webp",
       "post": "https://x.com/mindblown_ai/status/2113013434203910266",
-      "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/teleoperator-1200.webp"
-    },
-    {
-      "id": "2162b894bdcd",
-      "url": "https://www.spawn.co/@spawn/earth-modded",
-      "terms": [
-        "Worldwide",
-        "Earth, Paris, San Francisco, Starbase, Texas",
-        "walk",
-        "fly",
-        "drive",
-        "multiplayer",
-        "skydive",
-        "Paris",
-        "Tokyo",
-        "New York",
-        "San Francisco",
-        "Mars",
-        "surf"
-      ],
-      "name": "Earth (Modded)",
-      "place": "Earth",
-      "maker": "Spawn",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "controls": "Pick a destination as you skydive. Pinch to zoom on touch.",
-      "phone": "touch",
-      "modes": [
-        "Fly",
-        "Walk",
-        "Drive",
-        "Surf"
-      ],
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "asOf": "2026-12-25",
-          "source": "https://neongamewall.com/game/earth-modded",
-          "visits": 35488,
-          "visitsToday": 2117,
-          "rating": 3.3,
-          "votes": 50,
-          "loadSeconds": 15,
-          "loadNote": "Within 15 s to skydive on desktop"
-        },
-        "Spawn": {
-          "provider": "Spawn",
-          "asOf": "2026-12-25",
-          "source": "https://www.spawn.co/@spawn/earth-modded",
-          "plays": 2264538
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/earth-modded"
-      ],
-      "model": "AI agents",
-      "post": "https://x.com/EarthModded/status/2135720712191045922",
-      "multi": true,
-      "imageSource": "https://neongamewall.com/thumbs/earth-modded-1200.webp"
-    },
-    {
-      "id": "eae0def84c12",
-      "url": "https://torontodrift.gg/",
-      "terms": [
-        "Ontario, TTC",
-        "Ontario",
-        "T.O.",
-        "The Six",
-        "Toronto ON",
-        "YYZ"
-      ],
-      "name": "Toronto Drift",
-      "place": "Toronto",
-      "maker": "Select_Hat_2923",
-      "country": "Canada",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "controls": "WASD · Space to drift · E for vehicles",
-      "phone": "touch",
-      "modes": [
-        "Drive"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/torontodrift/",
-          "plays": 14,
-          "players": 12,
-          "plays7d": 14,
-          "avgSeconds": 121,
-          "retained60": 58
-        }
-      },
-      "sources": [
-        "https://vibegamebox.com/games/torontodrift/"
-      ],
-      "imageSource": "https://vibegamebox.com/images/games/torontodrift-960.webp"
-    },
-    {
-      "id": "c47983f67bc1",
-      "url": "https://shift-riot.vercel.app/",
-      "terms": [
-        "night drive",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
-      ],
-      "name": "Shift Riot",
-      "place": "Tokyo",
-      "maker": "@CaffinatedAK",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "controls": "WASD · Space to drift · touch",
-      "phone": "touch",
-      "modes": [
-        "Drive"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/shift-riot/",
-          "plays": 22,
-          "players": 22,
-          "plays7d": 21,
-          "avgSeconds": 87,
-          "retained60": 45
-        }
-      },
-      "sources": [
-        "https://vibegamebox.com/games/shift-riot/"
-      ]
-    },
-    {
-      "id": "d563cc969ac2",
-      "url": "https://tokyo-subway-sim-13r.virtualreality602693.chatgpt.site/",
-      "terms": [
-        "Tokyo Metro",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
-      ],
-      "name": "Tokyo Subway Simulator",
-      "place": "Tokyo",
-      "maker": "@Nameiseuforico",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-12-19",
-      "controls": "W/S for speed · touch levers",
-      "phone": "touch",
-      "modes": [
-        "Train"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/tokyo-subway-sim/",
-          "plays": 16,
-          "players": 16,
-          "plays7d": 16,
-          "players7d": 16,
-          "avgSeconds": 70,
-          "retained60": 38
-        }
-      },
-      "sources": [
-        "https://vibegamebox.com/games/tokyo-subway-sim/"
-      ],
-      "imageSource": "https://play.vibegamebox.com/covers/tokyo-subway-sim.jpg"
-    },
-    {
-      "id": "7e97712218eb",
-      "url": "https://hodgson-driving-test.vercel.app/",
-      "terms": [
-        "Happy Valley, So Kon Po",
-        "HK",
-        "Xianggang",
-        "香港",
-        "hongkong"
-      ],
-      "name": "Hodgson Driving Test",
-      "place": "Hong Kong",
-      "maker": "tomyan112",
-      "country": "China",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "controls": "WASD · analog controller",
-      "phone": "desktop",
-      "modes": [
-        "Drive"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/hodgson-hk-driving-test/",
-          "plays": 6,
-          "players": 5,
-          "plays7d": 6,
-          "players7d": 5,
-          "avgSeconds": 35,
-          "retained60": 40
-        }
-      },
-      "sources": [
-        "https://vibegamebox.com/games/hodgson-hk-driving-test/"
-      ]
-    },
-    {
-      "id": "d215c29ba5bc",
-      "url": "https://spidey-skyrigger.vercel.app/",
-      "terms": [
-        "USA",
-        "Manhattan, NYC",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America",
-        "manhattan"
-      ],
-      "name": "Spidey Skyrigger",
-      "place": "New York",
-      "maker": "Dinesh H",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "controls": "WASD · right-click to swing",
-      "phone": "desktop",
-      "modes": [
-        "Swing"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/spidey-skyrigger/",
-          "plays": 7,
-          "players": 7,
-          "plays7d": 7,
-          "players7d": 7,
-          "avgSeconds": 108,
-          "retained60": 57
-        }
-      },
-      "sources": [
-        "https://vibegamebox.com/games/spidey-skyrigger/"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mindblown_ai/status/2113013434203910266"
+      }
     },
     {
       "id": "c8bff650dcd7",
@@ -14669,45 +7721,15 @@ const catalog = {
         }
       },
       "sources": [
+        "https://github.com/shalenchanka/TheVilnius",
         "https://vibegamebox.com/games/vilnius-tycoon/"
       ],
-      "imageSource": "https://vibegamebox.com/images/games/vilnius-tycoon.jpg"
-    },
-    {
-      "id": "d37671c79fef",
-      "url": "https://taiwanlixiu.com/",
-      "terms": [
-        "李秀的溫柔台灣"
-      ],
-      "name": "Lixiu’s Taiwan",
-      "place": "Taiwan",
-      "maker": "LIXIU",
-      "country": "Taiwan",
-      "checked": "2026-12-25",
-      "added": "2026-12-22",
-      "controls": "Keyboard · mouse",
-      "modes": [
-        "Walk",
-        "Cycle",
-        "Train"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/vgb-433f06e3e7/",
-          "plays": 8,
-          "players": 8,
-          "plays7d": 8,
-          "players7d": 8,
-          "avgSeconds": 20,
-          "retained60": 13
-        }
-      },
-      "sources": [
-        "https://vibegamebox.com/games/vgb-433f06e3e7/"
-      ],
-      "phone": "touch"
+      "imageSource": "https://vibegamebox.com/images/games/vilnius-tycoon.jpg",
+      "repo": "https://github.com/shalenchanka/TheVilnius",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/shalenchanka/TheVilnius"
+      }
     },
     {
       "id": "f8408d2cb612",
@@ -14744,9 +7766,19 @@ const catalog = {
         }
       },
       "sources": [
+        "https://github.com/johnsontamiwt/pelican-hk",
         "https://vibegamebox.com/games/pelican-hk/"
       ],
-      "imageSource": "https://vibegamebox.com/images/games/pelican-hk.jpg"
+      "imageSource": "https://vibegamebox.com/images/games/pelican-hk.jpg",
+      "repo": "https://github.com/johnsontamiwt/pelican-hk",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/johnsontamiwt/pelican-hk/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/johnsontamiwt/pelican-hk"
+      }
     },
     {
       "id": "1972c896e01a",
@@ -14793,43 +7825,14 @@ const catalog = {
         }
       },
       "sources": [
+        "https://github.com/SimonSaysGiveMeSmile/gtasf.lol",
         "https://vibegamebox.com/games/founder-simulator/"
-      ]
-    },
-    {
-      "id": "65843fc76fab",
-      "url": "https://titanic.polyworld.workers.dev/",
-      "terms": [
-        "Atlantic Ocean",
-        "Shipboard walk"
       ],
-      "name": "RMS Titanic",
-      "place": "North Atlantic",
-      "maker": "ybbster",
-      "checked": "2026-12-25",
-      "added": "2026-12-18",
-      "controls": "WASD · M for deck plan",
-      "phone": "desktop",
-      "modes": [
-        "Walk"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/titanic-shipboard-walk/",
-          "plays": 19,
-          "players": 17,
-          "plays7d": 18,
-          "players7d": 16,
-          "avgSeconds": 114,
-          "retained60": 53
-        }
-      },
-      "sources": [
-        "https://vibegamebox.com/games/titanic-shipboard-walk/"
-      ],
-      "imageSource": "https://vibegamebox.com/images/games/titanic-shipboard-walk-960.webp"
+      "repo": "https://github.com/SimonSaysGiveMeSmile/gtasf.lol",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/SimonSaysGiveMeSmile/gtasf.lol"
+      }
     },
     {
       "id": "f0af66485caf",
@@ -14857,412 +7860,14 @@ const catalog = {
         }
       },
       "sources": [
+        "https://github.com/anythingeverything556-blip/browser-flight-sim",
         "https://vibegamebox.com/games/earthwing/"
-      ]
-    },
-    {
-      "id": "89d345ad1f17",
-      "url": "https://trains.rxtx.io/",
-      "terms": [
-        "SBB, Alps, Gotthard"
       ],
-      "name": "Swiss Pocket Train",
-      "place": "Switzerland",
-      "maker": "bekoeppel",
-      "country": "Switzerland",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "controls": "Drag to pan · select a train",
-      "phone": "touch",
-      "modes": [
-        "Train"
-      ],
-      "signals": {
-        "VibeGameBox": {
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "source": "https://vibegamebox.com/games/swiss-pocket-train/?autoplay=1",
-          "plays": 6,
-          "players": 6,
-          "plays7d": 6,
-          "players7d": 6,
-          "avgSeconds": 55,
-          "retained60": 50
-        }
-      },
-      "sources": [
-        "https://vibegamebox.com/games/swiss-pocket-train/?autoplay=1"
-      ],
-      "imageSource": "https://vibegamebox.com/images/games/swiss-pocket-train-960.webp"
-    },
-    {
-      "id": "3bfe7d6c69e8",
-      "url": "https://www.taipei-rush.app/en/kaohsiung/",
-      "terms": [
-        "Pier 2, Love River, Cijin",
-        "高雄"
-      ],
-      "name": "Kaohsiung Rush",
-      "place": "Kaohsiung",
-      "maker": "AICodeWithMe",
-      "country": "Taiwan",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "8193d5350bd6",
-      "url": "https://www.taipei-rush.app/en/taichung/",
-      "terms": [
-        "Miyahara, Fengjia",
-        "台中",
-        "臺中"
-      ],
-      "name": "Taichung Rush",
-      "place": "Taichung",
-      "maker": "AICodeWithMe",
-      "country": "Taiwan",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "c4bb2503836c",
-      "url": "https://www.taipei-rush.app/en/tainan/",
-      "terms": [
-        "Anping, Chihkan Tower",
-        "台南",
-        "臺南"
-      ],
-      "name": "Tainan Rush",
-      "place": "Tainan",
-      "maker": "AICodeWithMe",
-      "country": "Taiwan",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "70c7b0fde6be",
-      "url": "https://www.taipei-rush.app/en/taoyuan/",
-      "terms": [
-        "THSR, Airport MRT",
-        "桃園"
-      ],
-      "name": "Taoyuan Rush",
-      "place": "Taoyuan",
-      "maker": "AICodeWithMe",
-      "country": "Taiwan",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "616e757ba15c",
-      "url": "https://www.taipei-rush.app/en/hong-kong/",
-      "terms": [
-        "Star Ferry, Victoria Peak",
-        "HK",
-        "Xianggang",
-        "香港",
-        "hongkong"
-      ],
-      "name": "Hong Kong Rush",
-      "place": "Hong Kong",
-      "maker": "AICodeWithMe",
-      "country": "China",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "2027cf1d9e71",
-      "url": "https://www.taipei-rush.app/en/tokyo/",
-      "terms": [
-        "Shibuya, Asakusa, Tokyo Tower",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
-      ],
-      "name": "Tokyo Rush",
-      "place": "Tokyo",
-      "maker": "AICodeWithMe",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "c0e4c3598e03",
-      "url": "https://www.taipei-rush.app/en/seoul/",
-      "terms": [
-        "Gyeongbokgung, Myeongdong",
-        "Korea",
-        "서울"
-      ],
-      "name": "Seoul Rush",
-      "place": "Seoul",
-      "maker": "AICodeWithMe",
-      "country": "South Korea",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "1de8e02393c7",
-      "url": "https://www.taipei-rush.app/en/jakarta/",
-      "terms": [
-        "Monas, Bajaj",
-        "DKI Jakarta"
-      ],
-      "name": "Jakarta Rush",
-      "place": "Jakarta",
-      "maker": "AICodeWithMe",
-      "country": "Indonesia",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "48e62348a58d",
-      "url": "https://www.taipei-rush.app/en/kuala-lumpur/",
-      "terms": [
-        "Petronas, Bukit Bintang, Jalan Alor",
-        "KL"
-      ],
-      "name": "Kuala Lumpur Rush",
-      "place": "Kuala Lumpur",
-      "maker": "AICodeWithMe",
-      "country": "Malaysia",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "eb7b413a46d6",
-      "url": "https://www.taipei-rush.app/en/mumbai/",
-      "terms": [
-        "Marine Drive, Gateway of India, Bombay",
-        "Bombay",
-        "Maharashtra",
-        "Mumbai City",
-        "मुंबई"
-      ],
-      "name": "Mumbai Rush",
-      "place": "Mumbai",
-      "maker": "AICodeWithMe",
-      "country": "India",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "38e9a63ee3bf",
-      "url": "https://www.taipei-rush.app/en/london/",
-      "terms": [
-        "UK",
-        "London Eye, Big Ben",
-        "England",
-        "GB",
-        "Britain",
-        "london uk"
-      ],
-      "name": "London Rush",
-      "place": "London",
-      "maker": "AICodeWithMe",
-      "country": "United Kingdom",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "a709dbdd1589",
-      "url": "https://www.taipei-rush.app/en/paris/",
-      "terms": [
-        "Eiffel Tower, Louvre, Seine",
-        "paname"
-      ],
-      "name": "Paris Rush",
-      "place": "Paris",
-      "maker": "AICodeWithMe",
-      "country": "France",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "1df17d93afde",
-      "url": "https://www.taipei-rush.app/en/san-francisco/",
-      "terms": [
-        "USA",
-        "SF, Golden Gate, Lombard Street",
-        "Bay Area",
-        "California",
-        "Northern California",
-        "SF",
-        "SF Bay",
-        "SFO",
-        "San Fran",
-        "San Francisco Bay",
-        "サンフランシスコ",
-        "三藩市",
-        "旧金山",
-        "US",
-        "United States of America"
-      ],
-      "name": "San Francisco Rush",
-      "place": "San Francisco",
-      "maker": "AICodeWithMe",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "5ba6c743ebbb",
-      "url": "https://www.taipei-rush.app/en/cdmx/",
-      "terms": [
-        "CDMX, Zócalo, Garibaldi",
-        "CDMX",
-        "Ciudad de México",
-        "Mexico DF",
-        "ciudad de mexico"
-      ],
-      "name": "Mexico City Rush",
-      "place": "Mexico City",
-      "maker": "AICodeWithMe",
-      "country": "Mexico",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "c79b6f2001f2",
-      "url": "https://www.taipei-rush.app/en/cairo/",
-      "terms": [
-        "Tahrir, Khan el-Khalili, Nile",
-        "القاهرة"
-      ],
-      "name": "Cairo Rush",
-      "place": "Cairo",
-      "maker": "AICodeWithMe",
-      "country": "Egypt",
-      "checked": "2026-12-25",
-      "controls": "Keyboard · touch",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://www.taipei-rush.app/en/cities/"
-      ]
-    },
-    {
-      "id": "f1e3f24cfae2",
-      "url": "https://abujatour.site/",
-      "terms": [
-        "Aso Rock, National Mosque, FCT"
-      ],
-      "name": "Abuja Tour",
-      "place": "Abuja",
-      "maker": "@0xkodesage",
-      "country": "Nigeria",
-      "checked": "2026-12-25",
-      "added": "2026-10-23",
-      "controls": "WebGPU browser",
-      "post": "https://x.com/0xkodesage/status/2113449044206920085",
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/anythingeverything556-blip/browser-flight-sim",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/anythingeverything556-blip/browser-flight-sim"
+      }
     },
     {
       "id": "bf9dc4e91984",
@@ -15282,7 +7887,16 @@ const catalog = {
       "sources": [
         "https://github.com/simandebvu/harare",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/simandebvu/harare",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/simandebvu/harare/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/simandebvu/harare"
+      }
     },
     {
       "id": "dfbb6f601bf6",
@@ -15302,7 +7916,16 @@ const catalog = {
       "sources": [
         "https://github.com/Akay-mighty/Kaduna-need-for-speed-",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/Akay-mighty/Kaduna-need-for-speed-",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Akay-mighty/Kaduna-need-for-speed-/blob/main/README.md#L120"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Akay-mighty/Kaduna-need-for-speed-"
+      }
     },
     {
       "id": "ae258cae30af",
@@ -15315,78 +7938,24 @@ const catalog = {
       "added": "2026-10-27",
       "controls": "1–4 to walk, drive, cycle or fly",
       "phone": "touch",
-      "post": "https://x.com/briankariuki/status/2115157292685635881",
       "modes": [
         "Explore"
       ],
       "sources": [
         "https://github.com/briankariuki/slop-nairobi",
+        "https://x.com/briankariuki/status/2115157292685635881",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "eded708133c0",
-      "url": "https://raw.githack.com/olivalcf/slop-bangkok/main/index.html",
-      "terms": [
-        "Sukhumvit",
-        "Krung Thep",
-        "กรุงเทพ"
       ],
-      "name": "Slop Bangkok",
-      "place": "Bangkok",
-      "maker": "olivalcf",
-      "country": "Thailand",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "interstitial": true,
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://github.com/olivalcf/slop-bangkok",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "d25d89a42f20",
-      "url": "https://abirdcity.com/city/daejeon?lang=en",
-      "name": "abirdcity",
-      "place": "Daejeon",
-      "maker": "@ggybbo220913",
-      "country": "South Korea",
-      "checked": "2026-12-25",
-      "added": "2026-10-27",
-      "post": "https://x.com/ggybbo220913/status/2115066376440455466",
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "aef79541beab",
-      "url": "https://slop-dubai-kfmedia.netlify.app/",
-      "terms": [
-        "UAE",
-        "Burj Khalifa, Palm Jumeirah, Burj Al Arab",
-        "دبي"
-      ],
-      "name": "Discover Dubai",
-      "place": "Dubai",
-      "maker": "@kayf2010",
-      "country": "United Arab Emirates",
-      "checked": "2026-12-25",
-      "added": "2026-10-24",
-      "controls": "WASD · Shift to accelerate",
-      "post": "https://x.com/kayf2010/status/2114050750074548626",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+      "post": "https://x.com/briankariuki/status/2115157292685635881",
+      "repo": "https://github.com/briankariuki/slop-nairobi",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/briankariuki/slop-nairobi/blob/main/README.md#L52"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/briankariuki/slop-nairobi"
+      }
     },
     {
       "id": "6e6b107d727c",
@@ -15409,31 +7978,16 @@ const catalog = {
       "sources": [
         "https://github.com/dearfaint/slop-guangzhou",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "64c076e25f7f",
-      "url": "https://raw.githack.com/keithligh/slop-hongkong/main/index.html",
-      "terms": [
-        "Kowloon, Hong Kong Island",
-        "HK",
-        "Xianggang",
-        "香港",
-        "hongkong"
       ],
-      "name": "Slop Hong Kong",
-      "place": "Hong Kong",
-      "maker": "keithligh",
-      "country": "China",
-      "checked": "2026-12-25",
-      "interstitial": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/keithligh/slop-hongkong",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/dearfaint/slop-guangzhou",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/dearfaint/slop-guangzhou/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/dearfaint/slop-guangzhou"
+      }
     },
     {
       "id": "573e980c10b0",
@@ -15458,7 +8012,16 @@ const catalog = {
       "sources": [
         "https://github.com/linxichen/sdu-night-patrol",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/linxichen/sdu-night-patrol",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/linxichen/sdu-night-patrol/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/linxichen/sdu-night-patrol"
+      }
     },
     {
       "id": "8d35c51cfe3f",
@@ -15480,7 +8043,16 @@ const catalog = {
       "sources": [
         "https://github.com/dash122/ski_map",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/dash122/ski_map",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/dash122/ski_map/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/dash122/ski_map"
+      }
     },
     {
       "id": "372c27acf127",
@@ -15500,50 +8072,16 @@ const catalog = {
       "sources": [
         "https://github.com/Aymn74/riyadh-360",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "acf8402e61a8",
-      "url": "https://hypeseoul.xyz/",
-      "terms": [
-        "Korea",
-        "서울"
       ],
-      "name": "HypeSeoul",
-      "place": "Seoul",
-      "maker": "bitjaru",
-      "country": "South Korea",
-      "checked": "2026-12-25",
-      "controls": "Scroll to zoom",
-      "modes": [
-        "Map"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "d026baa0e5c2",
-      "url": "https://raw.githack.com/edumgt/Slop-Seoul/main/index.html",
-      "terms": [
-        "Gangnam, Teheran-ro, Sejong",
-        "Korea",
-        "서울"
-      ],
-      "name": "Slop Korea",
-      "place": "Seoul",
-      "maker": "edumgt",
-      "country": "South Korea",
-      "checked": "2026-12-25",
-      "controls": "Taxi · bike · helicopter",
-      "interstitial": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/edumgt/Slop-Seoul",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/Aymn74/riyadh-360",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Aymn74/riyadh-360/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Aymn74/riyadh-360"
+      }
     },
     {
       "id": "3b6f3c26cabe",
@@ -15563,7 +8101,16 @@ const catalog = {
       "sources": [
         "https://github.com/YakirLove/ShangHai",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/YakirLove/ShangHai",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/YakirLove/ShangHai/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/YakirLove/ShangHai"
+      }
     },
     {
       "id": "2c712eb426d9",
@@ -15585,7 +8132,16 @@ const catalog = {
       "sources": [
         "https://github.com/skyh24/slop-shenzhen",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/skyh24/slop-shenzhen",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/skyh24/slop-shenzhen/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/skyh24/slop-shenzhen"
+      }
     },
     {
       "id": "c7f704f99b03",
@@ -15605,7 +8161,6 @@ const catalog = {
       "added": "2026-10-25",
       "controls": "1–4 to walk, drive, cycle or fly",
       "phone": "touch",
-      "post": "https://x.com/BlurSpline/status/2114222434425745531",
       "modes": [
         "Explore"
       ],
@@ -15613,7 +8168,16 @@ const catalog = {
         "https://github.com/zz85/slop-singapore",
         "https://github.com/zz85/slop-cities"
       ],
-      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/singapore.jpg"
+      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/singapore.jpg",
+      "repo": "https://github.com/zz85/slop-singapore",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/zz85/slop-singapore/blob/gh-pages/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/zz85/slop-singapore"
+      }
     },
     {
       "id": "585205411d2a",
@@ -15636,7 +8200,16 @@ const catalog = {
       "sources": [
         "https://github.com/shwang1979/slop-taipei",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/shwang1979/slop-taipei",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/shwang1979/slop-taipei/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/shwang1979/slop-taipei"
+      }
     },
     {
       "id": "ce56c2c4d721",
@@ -15659,7 +8232,16 @@ const catalog = {
       "sources": [
         "https://github.com/hebe13579/slop-taipei",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/hebe13579/slop-taipei",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/hebe13579/slop-taipei/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/hebe13579/slop-taipei"
+      }
     },
     {
       "id": "ba5c3ff1aec0",
@@ -15681,7 +8263,16 @@ const catalog = {
       "sources": [
         "https://github.com/sc0Vu/slop-taipei",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/sc0Vu/slop-taipei",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/sc0Vu/slop-taipei/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/sc0Vu/slop-taipei"
+      }
     },
     {
       "id": "364010c23a14",
@@ -15702,7 +8293,16 @@ const catalog = {
       "sources": [
         "https://github.com/AmirRangerYr/slop-tehran",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/AmirRangerYr/slop-tehran",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/AmirRangerYr/slop-tehran/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/AmirRangerYr/slop-tehran"
+      }
     },
     {
       "id": "e7d7c2c2d1cb",
@@ -15723,13 +8323,18 @@ const catalog = {
       "added": "2026-10-23",
       "controls": "Drag to look · pinch to zoom",
       "phone": "touch",
-      "post": "https://x.com/sara_kumodeck/status/2113548620448645578",
       "modes": [
         "Explore"
       ],
       "sources": [
+        "https://x.com/sara_kumodeck/status/2113548620448645578",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "post": "https://x.com/sara_kumodeck/status/2113548620448645578",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sara_kumodeck/status/2113548620448645578"
+      }
     },
     {
       "id": "63804435f1d7",
@@ -15750,7 +8355,16 @@ const catalog = {
       "sources": [
         "https://github.com/LightYearZh/slop-wuhan",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/LightYearZh/slop-wuhan",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/LightYearZh/slop-wuhan/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/LightYearZh/slop-wuhan"
+      }
     },
     {
       "id": "1b0c9ed4a7ee",
@@ -15769,7 +8383,16 @@ const catalog = {
       "sources": [
         "https://github.com/Liuzr-523/slop-xining",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/Liuzr-523/slop-xining",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Liuzr-523/slop-xining/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Liuzr-523/slop-xining"
+      }
     },
     {
       "id": "bc737f2c4b3f",
@@ -15790,7 +8413,16 @@ const catalog = {
       "sources": [
         "https://github.com/askonring/aalborg-twin",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/askonring/aalborg-twin",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/askonring/aalborg-twin/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/askonring/aalborg-twin"
+      }
     },
     {
       "id": "52d4ba3b77e4",
@@ -15813,7 +8445,16 @@ const catalog = {
       "sources": [
         "https://github.com/biko8/slop-barcelona",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/biko8/slop-barcelona",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/biko8/slop-barcelona/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/biko8/slop-barcelona"
+      }
     },
     {
       "id": "0bb31bfc7cbe",
@@ -15830,14 +8471,19 @@ const catalog = {
       "added": "2026-10-24",
       "controls": "1–4 to walk, drive, cycle or fly",
       "phone": "touch",
-      "post": "https://x.com/Aaron_1337/status/2113969912158847343",
       "modes": [
         "Drive"
       ],
       "sources": [
+        "https://x.com/Aaron_1337/status/2113969912158847343",
         "https://github.com/zz85/slop-cities"
       ],
-      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/berlin.jpg"
+      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/berlin.jpg",
+      "post": "https://x.com/Aaron_1337/status/2113969912158847343",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Aaron_1337/status/2113969912158847343"
+      }
     },
     {
       "id": "5691341cf20c",
@@ -15857,7 +8503,16 @@ const catalog = {
       "sources": [
         "https://github.com/oskarrough/nkgta",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/oskarrough/nkgta",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/oskarrough/nkgta/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/oskarrough/nkgta"
+      }
     },
     {
       "id": "e5c8395cc25f",
@@ -15879,7 +8534,16 @@ const catalog = {
       "sources": [
         "https://github.com/martincollignon/copenhagen-twin",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/martincollignon/copenhagen-twin",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/martincollignon/copenhagen-twin/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/martincollignon/copenhagen-twin"
+      }
     },
     {
       "id": "4ddb0d2cacfe",
@@ -15903,7 +8567,16 @@ const catalog = {
       "sources": [
         "https://github.com/ginocingolani/slop-donostia",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/ginocingolani/slop-donostia",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/ginocingolani/slop-donostia/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ginocingolani/slop-donostia"
+      }
     },
     {
       "id": "f500a5a51cf0",
@@ -15924,7 +8597,16 @@ const catalog = {
       "sources": [
         "https://github.com/rolandsmeenk/ede-in-3d",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/rolandsmeenk/ede-in-3d",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/rolandsmeenk/ede-in-3d/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/rolandsmeenk/ede-in-3d"
+      }
     },
     {
       "id": "8b5f346be712",
@@ -15945,24 +8627,16 @@ const catalog = {
       "sources": [
         "https://github.com/emmanpi/slop-geneva",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "74a1360448af",
-      "url": "https://raw.githack.com/rgaricano/Vista_de_Granada/feature/granada-conversion/index/granada/index.html",
-      "name": "Vista de Granada",
-      "place": "Granada",
-      "maker": "rgaricano",
-      "country": "Spain",
-      "checked": "2026-12-25",
-      "interstitial": true,
-      "modes": [
-        "Explore"
       ],
-      "sources": [
-        "https://github.com/rgaricano/Vista_de_Granada",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/emmanpi/slop-geneva",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/emmanpi/slop-geneva/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/emmanpi/slop-geneva"
+      }
     },
     {
       "id": "7f91fc2258a0",
@@ -15983,7 +8657,16 @@ const catalog = {
       "sources": [
         "https://github.com/kinotus/slop-helsinki",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/kinotus/slop-helsinki",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/kinotus/slop-helsinki/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/kinotus/slop-helsinki"
+      }
     },
     {
       "id": "6608cbfc438c",
@@ -16005,7 +8688,16 @@ const catalog = {
       "sources": [
         "https://github.com/mhmmd5225/SLOPMARAS",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/mhmmd5225/SLOPMARAS",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mhmmd5225/SLOPMARAS/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/mhmmd5225/SLOPMARAS"
+      }
     },
     {
       "id": "f5ad56ae5f23",
@@ -16026,27 +8718,16 @@ const catalog = {
       "sources": [
         "https://github.com/meoyawn/slop-kazan",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "bb0b923baf7b",
-      "url": "https://henry94bt.github.io/slop-LPGC/",
-      "terms": [
-        "Las Canteras, Guanarteme"
       ],
-      "name": "Las Palmas Golden Hour",
-      "place": "Las Palmas de Gran Canaria",
-      "maker": "henry94bt",
-      "country": "Spain",
-      "checked": "2026-12-25",
-      "controls": "WASD",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/henry94bt/slop-LPGC",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/meoyawn/slop-kazan",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/meoyawn/slop-kazan/blob/feat/kazan-tatarstan/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/meoyawn/slop-kazan"
+      }
     },
     {
       "id": "d1bb9dc841c1",
@@ -16067,7 +8748,16 @@ const catalog = {
       "sources": [
         "https://github.com/basteau/leuven.social",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/basteau/leuven.social",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/basteau/leuven.social/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/basteau/leuven.social"
+      }
     },
     {
       "id": "60221ea5beb4",
@@ -16088,57 +8778,23 @@ const catalog = {
       "added": "2026-10-24",
       "controls": "Drive a bus · explore",
       "phone": "touch",
-      "post": "https://x.com/Nelson_christof/status/2113986000112296170",
       "modes": [
         "Drive"
       ],
       "sources": [
-        "https://github.com/nelsonchris1/london-loop",
+        "https://github.com/Nelsonchris1/london-loop",
         "https://github.com/zz85/slop-cities"
       ],
-      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/london.jpg"
-    },
-    {
-      "id": "38cda0830b03",
-      "url": "https://tiny.london/",
-      "terms": [
-        "UK",
-        "Greater London",
-        "England",
-        "GB",
-        "Britain",
-        "london uk"
-      ],
-      "name": "tiny.london",
-      "place": "London",
-      "maker": "@ktoya_me",
-      "country": "United Kingdom",
-      "checked": "2026-12-25",
-      "controls": "Pan · zoom",
-      "modes": [
-        "Map"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "059313ae5adf",
-      "url": "https://germanpadua.github.io/slop-madrid/",
-      "name": "Slop Madrid",
-      "place": "Madrid",
-      "maker": "germanpadua",
-      "country": "Spain",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/germanpadua/slop-madrid",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/london.jpg",
+      "repo": "https://github.com/Nelsonchris1/london-loop",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Nelsonchris1/london-loop/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Nelsonchris1/london-loop"
+      }
     },
     {
       "id": "0136931156ce",
@@ -16153,35 +8809,18 @@ const catalog = {
       "checked": "2026-12-25",
       "added": "2026-10-26",
       "controls": "Drive",
-      "post": "https://x.com/bchapuis/status/2114778049204129827",
       "modes": [
         "Drive"
       ],
       "sources": [
+        "https://x.com/bchapuis/status/2120571275743784990",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "c485b4f45d2f",
-      "url": "https://raw.githack.com/yymir/virtual-oslo/main/index.html",
-      "terms": [
-        "Ekeberg"
       ],
-      "name": "Virtual Oslo",
-      "place": "Oslo",
-      "maker": "yymir",
-      "country": "Norway",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "interstitial": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/yymir/virtual-oslo",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "post": "https://x.com/bchapuis/status/2120571275743784990",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/bchapuis/status/2120571275743784990"
+      }
     },
     {
       "id": "c25366c6e0a1",
@@ -16202,49 +8841,16 @@ const catalog = {
       "sources": [
         "https://github.com/selakavon/slop-pardubice",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "f8938909dc49",
-      "url": "https://postcardroads.com/paris",
-      "terms": [
-        "Eiffel Tower, La Défense",
-        "paname"
       ],
-      "name": "Isometric Paris",
-      "place": "Paris",
-      "maker": "@remivalade",
-      "country": "France",
-      "checked": "2026-12-25",
-      "added": "2026-11-09",
-      "controls": "Pan · zoom",
-      "post": "https://x.com/remivalade/status/2119889156817952803",
-      "modes": [
-        "Map"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "cb88ce880122",
-      "url": "https://petitparis.app/",
-      "terms": [
-        "Eiffel Tower",
-        "paname"
-      ],
-      "name": "Petit Paris",
-      "place": "Paris",
-      "maker": "@pierbapt",
-      "country": "France",
-      "checked": "2026-12-25",
-      "controls": "Car · plane",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/selakavon/slop-pardubice",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/selakavon/slop-pardubice/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/selakavon/slop-pardubice"
+      }
     },
     {
       "id": "f81c836efbfd",
@@ -16265,30 +8871,16 @@ const catalog = {
       "sources": [
         "https://github.com/rnachoc/sevilla-sim",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "800e88289be6",
-      "url": "https://raw.githack.com/oegea/slop-egara/main/index.html",
-      "terms": [
-        "Catalonia",
-        "Catalunya"
       ],
-      "name": "Grand Theft Ègara",
-      "place": "Terrassa",
-      "maker": "oegea",
-      "country": "Spain",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "interstitial": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/oegea/slop-egara",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/rnachoc/sevilla-sim",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/rnachoc/sevilla-sim/blob/master/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/rnachoc/sevilla-sim"
+      }
     },
     {
       "id": "91b861114c45",
@@ -16304,14 +8896,24 @@ const catalog = {
       "added": "2026-10-26",
       "controls": "Cargo bike",
       "phone": "touch",
-      "post": "https://x.com/berttemme/status/2114848313182965925",
       "modes": [
         "Cycle"
       ],
       "sources": [
         "https://github.com/bertt/slop-utrecht",
+        "https://x.com/berttemme/status/2114848313182965925",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "post": "https://x.com/berttemme/status/2114848313182965925",
+      "repo": "https://github.com/bertt/slop-utrecht",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/bertt/slop-utrecht/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/bertt/slop-utrecht"
+      }
     },
     {
       "id": "d4370735a085",
@@ -16326,14 +8928,24 @@ const catalog = {
       "checked": "2026-12-25",
       "added": "2026-11-09",
       "controls": "Click for GPS · drag to pan",
-      "post": "https://x.com/yurtarmehmet/status/2119748923950514434",
       "modes": [
         "Explore"
       ],
       "sources": [
         "https://github.com/yurtarmehmet/slop-valencia",
+        "https://x.com/yurtarmehmet/status/2119748923950514434",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "post": "https://x.com/yurtarmehmet/status/2119748923950514434",
+      "repo": "https://github.com/yurtarmehmet/slop-valencia",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/yurtarmehmet/slop-valencia/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/yurtarmehmet/slop-valencia"
+      }
     },
     {
       "id": "34ff8537d734",
@@ -16348,75 +8960,18 @@ const catalog = {
       "checked": "2026-12-25",
       "added": "2026-10-25",
       "controls": "Ride · fly",
+      "modes": [
+        "Explore"
+      ],
+      "sources": [
+        "https://x.com/OrestesGaolin/status/2114423799382679687",
+        "https://github.com/zz85/slop-cities"
+      ],
       "post": "https://x.com/OrestesGaolin/status/2114423799382679687",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "9ed7c0f59353",
-      "url": "https://bedirhanyildirim.com/warsaw-izo/",
-      "terms": [
-        "Warszawa"
-      ],
-      "name": "Isometric Warsaw",
-      "place": "Warsaw",
-      "maker": "@bedcodes",
-      "country": "Poland",
-      "checked": "2026-12-25",
-      "added": "2026-10-22",
-      "controls": "WASD · Q/E to rotate",
-      "post": "https://x.com/bedcodes/status/2113176644479229953",
-      "modes": [
-        "Map"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "547fbf016b08",
-      "url": "https://raw.githack.com/keymaker2005/szczesliwe-bielany/main/index.html",
-      "terms": [
-        "Stare Bielany, Wawrzyszew, Młociny",
-        "Warszawa"
-      ],
-      "name": "Szczęśliwe Bielany",
-      "place": "Warsaw",
-      "maker": "keymaker2005",
-      "country": "Poland",
-      "checked": "2026-12-25",
-      "interstitial": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/keymaker2005/szczesliwe-bielany",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "7c1c086675b3",
-      "url": "https://zirndorf.nullzwo.dev/",
-      "terms": [
-        "Franconia"
-      ],
-      "name": "Slop Zirndorf",
-      "place": "Zirndorf",
-      "maker": "Danny02",
-      "country": "Germany",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/OrestesGaolin/status/2114423799382679687"
+      }
     },
     {
       "id": "89fd306719c3",
@@ -16438,7 +8993,16 @@ const catalog = {
       "sources": [
         "https://github.com/colorfield/slop-zurich",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/colorfield/slop-zurich",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/colorfield/slop-zurich/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/colorfield/slop-zurich"
+      }
     },
     {
       "id": "40ebf1eecdfa",
@@ -16456,14 +9020,22 @@ const catalog = {
       "checked": "2026-12-25",
       "added": "2026-11-07",
       "controls": "Click to teleport · right-click for route",
-      "post": "https://x.com/mattrubens/status/2118905256759513332",
       "modes": [
         "Explore"
       ],
       "sources": [
         "https://github.com/mrubens/go-to-ann-arbor",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/mrubens/go-to-ann-arbor",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mrubens/go-to-ann-arbor/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/mrubens/go-to-ann-arbor"
+      }
     },
     {
       "id": "5b78854f7917",
@@ -16488,7 +9060,12 @@ const catalog = {
       "sources": [
         "https://github.com/markleary/drive-boston",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/markleary/drive-boston",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/markleary/drive-boston"
+      }
     },
     {
       "id": "ce0a450f5984",
@@ -16504,36 +9081,24 @@ const catalog = {
       "checked": "2026-12-25",
       "added": "2026-11-09",
       "controls": "Map search · tap a destination",
-      "post": "https://x.com/edwinzhng/status/2119695745465085952",
       "modes": [
         "Explore"
       ],
       "sources": [
         "https://github.com/edwinzhng/slop-calgary",
+        "https://x.com/edwinzhng/status/2119695745465085952",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "b42101de0227",
-      "url": "https://raw.githack.com/JuanittoSantana/SlopSonora/obregon/obregon.html",
-      "terms": [
-        "Sonora"
       ],
-      "name": "Slop Ciudad Obregón",
-      "place": "Ciudad Obregón",
-      "maker": "JuanittoSantana",
-      "country": "Mexico",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "interstitial": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/JuanittoSantana/SlopSonora",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "post": "https://x.com/edwinzhng/status/2119695745465085952",
+      "repo": "https://github.com/edwinzhng/slop-calgary",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/edwinzhng/slop-calgary/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/edwinzhng/slop-calgary"
+      }
     },
     {
       "id": "ae373729025a",
@@ -16557,7 +9122,16 @@ const catalog = {
       "sources": [
         "https://github.com/strapcat/slop-glens-falls",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/strapcat/slop-glens-falls",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/strapcat/slop-glens-falls/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/strapcat/slop-glens-falls"
+      }
     },
     {
       "id": "3568b4caba24",
@@ -16579,7 +9153,16 @@ const catalog = {
       "sources": [
         "https://github.com/amaryland87/mpls-drive",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/amaryland87/mpls-drive",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/amaryland87/mpls-drive/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/amaryland87/mpls-drive"
+      }
     },
     {
       "id": "3a7c4228219f",
@@ -16599,7 +9182,16 @@ const catalog = {
       "sources": [
         "https://github.com/moeealii/little-mississauga",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/moeealii/little-mississauga",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/moeealii/little-mississauga/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/moeealii/little-mississauga"
+      }
     },
     {
       "id": "bf17b66f68ad",
@@ -16629,14 +9221,22 @@ const catalog = {
       "added": "2026-10-24",
       "controls": "1–4 to walk, drive, cycle or fly",
       "phone": "touch",
-      "post": "https://x.com/unable0_/status/2113784642406842438",
       "modes": [
         "Explore"
       ],
       "sources": [
         "https://github.com/unable12/slop-sanfrancisco",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/unable12/slop-sanfrancisco",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/unable12/slop-sanfrancisco/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/unable12/slop-sanfrancisco"
+      }
     },
     {
       "id": "63c4c1227933",
@@ -16670,13 +9270,17 @@ const catalog = {
         "Explore"
       ],
       "sources": [
-        "https://github.com/zz85/slop-cities",
         "https://astra-games.ycombinator.com/g/sweep-sf-b9",
+        "https://github.com/zz85/slop-cities",
         "https://sweepsf.nicolas.dev/"
       ],
       "maker": "Nicolas Grenié",
       "multi": true,
-      "summary": "Drive a street sweeper to real San Francisco 311 reports. Invite friends to join your crew."
+      "summary": "Drive a street sweeper to real San Francisco 311 reports. Invite friends to join your crew.",
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/sweep-sf-b9"
+      }
     },
     {
       "id": "ceb28d1b8f51",
@@ -16711,7 +9315,16 @@ const catalog = {
       "sources": [
         "https://github.com/VibezZzCoder/euc-sanfrancisco",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/VibezZzCoder/euc-sanfrancisco",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/VibezZzCoder/euc-sanfrancisco/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/VibezZzCoder/euc-sanfrancisco"
+      }
     },
     {
       "id": "8d519dad6689",
@@ -16736,31 +9349,16 @@ const catalog = {
       "sources": [
         "https://github.com/treycausey/slop-seattle",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "b492a1d11259",
-      "url": "https://brinewater.vlad.yt/play/",
-      "terms": [
-        "USA",
-        "Missouri",
-        "STL",
-        "Saint Louis",
-        "US",
-        "United States of America"
       ],
-      "name": "Brinewater",
-      "place": "St. Louis",
-      "maker": "u/Ok_Incident222",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "controls": "WASD",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/treycausey/slop-seattle",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/treycausey/slop-seattle/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/treycausey/slop-seattle"
+      }
     },
     {
       "id": "51095b80dc09",
@@ -16781,7 +9379,6 @@ const catalog = {
       "added": "2026-10-24",
       "controls": "1–4 to walk, drive, cycle or fly",
       "phone": "touch",
-      "post": "https://x.com/johnfewell/status/2114053187946545313",
       "modes": [
         "Explore"
       ],
@@ -16789,7 +9386,16 @@ const catalog = {
         "https://github.com/johnfewell/slop-toronto",
         "https://github.com/zz85/slop-cities"
       ],
-      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/toronto.jpg"
+      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/toronto.jpg",
+      "repo": "https://github.com/johnfewell/slop-toronto",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/johnfewell/slop-toronto/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/johnfewell/slop-toronto"
+      }
     },
     {
       "id": "73fe51799e42",
@@ -16814,7 +9420,16 @@ const catalog = {
       "sources": [
         "https://github.com/aalghooneh/slop-toronto",
         "https://github.com/zz85/slop-cities"
-      ]
+      ],
+      "repo": "https://github.com/aalghooneh/slop-toronto",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/aalghooneh/slop-toronto/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/aalghooneh/slop-toronto"
+      }
     },
     {
       "id": "ce6e641bef85",
@@ -16835,40 +9450,24 @@ const catalog = {
       "added": "2026-11-02",
       "controls": "Drag to look · pinch to zoom",
       "phone": "touch",
-      "post": "https://x.com/seifos/status/2117317259223773446",
       "modes": [
         "Explore"
       ],
       "sources": [
         "https://github.com/Youseph-Elkhouly/gta-the-6",
+        "https://x.com/seifos/status/2117317259223773446",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "3e78a39106d2",
-      "url": "https://iso.sloptoronto.ca/",
-      "terms": [
-        "Ontario",
-        "T.O.",
-        "The Six",
-        "Toronto ON",
-        "YYZ"
       ],
-      "name": "Isometric Toronto",
-      "place": "Toronto",
-      "maker": "@johnfewell",
-      "country": "Canada",
-      "checked": "2026-12-25",
-      "added": "2026-11-02",
-      "controls": "Pan · zoom",
-      "phone": "touch",
-      "post": "https://x.com/johnfewell/status/2117390647904612526",
-      "modes": [
-        "Map"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+      "post": "https://x.com/seifos/status/2117317259223773446",
+      "repo": "https://github.com/Youseph-Elkhouly/gta-the-6",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Youseph-Elkhouly/gta-the-6/blob/main/city/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Youseph-Elkhouly/gta-the-6"
+      }
     },
     {
       "id": "30eaf851e9aa",
@@ -16888,29 +9487,16 @@ const catalog = {
       "sources": [
         "https://github.com/riantorres1975/slop-uruapan",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "d2d8fbe33601",
-      "url": "https://slopcouver.ca/",
-      "terms": [
-        "Stanley Park, False Creek, BC",
-        "British Columbia",
-        "YVR"
       ],
-      "name": "Slopcouver",
-      "place": "Vancouver",
-      "maker": "Slopcouver",
-      "country": "Canada",
-      "checked": "2026-12-25",
-      "controls": "Walk · bike · drive",
-      "phone": "touch",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/riantorres1975/slop-uruapan",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/riantorres1975/slop-uruapan/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/riantorres1975/slop-uruapan"
+      }
     },
     {
       "id": "4c761d524cfd",
@@ -16933,49 +9519,12 @@ const catalog = {
       "sources": [
         "https://github.com/backmeupplz/vancouver",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "605f612f0fe3",
-      "url": "https://pengqianhan.github.io/slop-auckland/",
-      "terms": [
-        "Sky Tower, Parnell, Ponsonby"
       ],
-      "name": "Slop Auckland",
-      "place": "Auckland",
-      "maker": "pengqianhan",
-      "country": "New Zealand",
-      "controls": "Walk · bike · drive · fly",
-      "unconfirmed": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/pengqianhan/slop-auckland",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "6877c09c77af",
-      "url": "https://syd.maize.live",
-      "terms": [
-        "Harbour Bridge, Sydney CBD",
-        "NSW",
-        "New South Wales"
-      ],
-      "name": "Slop Sydney",
-      "place": "Sydney",
-      "maker": "@RadWebGame",
-      "country": "Australia",
-      "controls": "Walk · bike · drive · fly",
-      "unconfirmed": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/doublependu/m-sydney",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/backmeupplz/vancouver",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/backmeupplz/vancouver"
+      }
     },
     {
       "id": "2529d7fcc076",
@@ -16993,14 +9542,19 @@ const catalog = {
       "added": "2026-10-26",
       "controls": "1–4 to walk, drive, cycle or fly",
       "phone": "touch",
-      "post": "https://x.com/mesantelli/status/2114805565813936618",
       "modes": [
         "Explore"
       ],
       "sources": [
+        "https://x.com/mesantelli/status/2114805565813936618",
         "https://github.com/zz85/slop-cities"
       ],
-      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/buenosaires.jpg"
+      "imageSource": "https://github.com/zz85/slop-cities/blob/daec93782b11c40ecbe40ddc710fca7208c53491/screenshots/buenosaires.jpg",
+      "post": "https://x.com/mesantelli/status/2114805565813936618",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mesantelli/status/2114805565813936618"
+      }
     },
     {
       "id": "9da46753e5fd",
@@ -17015,222 +9569,18 @@ const catalog = {
       "checked": "2026-12-25",
       "added": "2026-10-23",
       "controls": "Drag to select",
-      "post": "https://x.com/xthomasms/status/2113641952931377428",
       "modes": [
         "Map"
       ],
       "sources": [
+        "https://x.com/xthomasms/status/2113641952931377428",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "ea19f2450fb8",
-      "url": "https://raw.githack.com/ArtoriasDelAbismo/slop-sf/santa-fe/index.html",
-      "terms": [
-        "Riacho Santa Fe, Gálvez"
       ],
-      "name": "Slop Santa Fe",
-      "place": "Santa Fe",
-      "maker": "ArtoriasDelAbismo",
-      "country": "Argentina",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "interstitial": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/ArtoriasDelAbismo/slop-sf",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "6da10b21750a",
-      "url": "https://midagedev.github.io/extinction-avenue/",
-      "terms": [
-        "USA",
-        "Midtown, Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America",
-        "manhattan"
-      ],
-      "name": "Extinction Avenue",
-      "place": "New York",
-      "maker": "midagedev",
-      "country": "United States",
-      "unconfirmed": true,
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://github.com/midagedev/extinction-avenue",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "ec4c7c1d2ee6",
-      "url": "https://raw.githack.com/pulsybkr/slop-newyork/main/index.html",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Film-set Studio",
-      "place": "New York",
-      "maker": "pulsybkr",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "interstitial": true,
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://github.com/pulsybkr/slop-newyork",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "bdf24bdbc19d",
-      "url": "https://flyingcarsimulator.io",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Flying Car Simulator",
-      "place": "New York",
-      "maker": "@josephzhangai",
-      "country": "United States",
-      "added": "2026-10-26",
-      "controls": "Fly",
-      "unconfirmed": true,
-      "post": "https://x.com/josephzhangai/status/2114743491196850426",
-      "modes": [
-        "Fly"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "e3f3161b2aaa",
-      "url": "https://genzquant.com/",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Gen Z Quant",
-      "place": "New York",
-      "maker": "ceogenz",
-      "country": "United States",
-      "controls": "WASD · mouse · gamepad",
-      "unconfirmed": true,
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://github.com/ceogenz/gen-z-quant",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "501fef3e6195",
-      "url": "https://raw.githack.com/tiborsaas/slop-newyork/main/index.html",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Handbrake Drift",
-      "place": "New York",
-      "maker": "tiborsaas",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "interstitial": true,
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://github.com/tiborsaas/slop-newyork",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "a44b0c9d0fc6",
-      "url": "https://raw.githack.com/reyrojo2/zombies-everywhere/main/index.html",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Zombies Everywhere",
-      "place": "New York",
-      "maker": "reyrojo2",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "controls": "1–4 to walk, drive, cycle or fly",
-      "phone": "touch",
-      "interstitial": true,
-      "modes": [
-        "Walk"
-      ],
-      "sources": [
-        "https://github.com/reyrojo2/zombies-everywhere",
-        "https://github.com/zz85/slop-cities"
-      ]
+      "post": "https://x.com/xthomasms/status/2113641952931377428",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/xthomasms/status/2113641952931377428"
+      }
     },
     {
       "id": "dac267b2f526",
@@ -17262,264 +9612,16 @@ const catalog = {
       "sources": [
         "https://github.com/Denzy7/slop-newyork",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "2f49a217fe59",
-      "url": "https://makeitanywhere.xyz",
-      "terms": [
-        "USA",
-        "Manhattan, Times Square",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America",
-        "manhattan"
       ],
-      "name": "Make It Anywhere",
-      "place": "New York",
-      "maker": "@mattiadmr",
-      "country": "United States",
-      "unconfirmed": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "b11d21cc465f",
-      "url": "https://vibezzzcoder.github.io/euc-nyc/",
-      "terms": [
-        "USA",
-        "Manhattan, electric unicycle",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America",
-        "manhattan"
-      ],
-      "name": "EUC Thrills NYC",
-      "place": "New York",
-      "maker": "VibezZzCoder",
-      "country": "United States",
-      "controls": "Electric unicycle",
-      "unconfirmed": true,
-      "modes": [
-        "Ride"
-      ],
-      "sources": [
-        "https://github.com/VibezZzCoder/euc-nyc",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "f1ec8cf99ce0",
-      "url": "https://pablo-mayrgundter.github.io/slop-newyork/?ground=terrain",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Real Terrain NYC",
-      "place": "New York",
-      "maker": "pablo-mayrgundter",
-      "country": "United States",
-      "unconfirmed": true,
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://github.com/pablo-mayrgundter/slop-newyork",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "084bca00446e",
-      "url": "https://mattiaongit.github.io/slop-newyork-mini/",
-      "terms": [
-        "USA",
-        "Manhattan, Midtown",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America",
-        "manhattan"
-      ],
-      "name": "Slop New York Mini",
-      "place": "New York",
-      "maker": "mattiaongit",
-      "country": "United States",
-      "controls": "Touch · keyboard",
-      "phone": "touch",
-      "unconfirmed": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/mattiaongit/slop-newyork-mini",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "01e9c1a33652",
-      "url": "https://azkian1.github.io/slop-newyork/",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Slop Cockroach",
-      "place": "New York",
-      "maker": "@azaticus",
-      "country": "United States",
-      "added": "2026-10-31",
-      "unconfirmed": true,
-      "post": "https://x.com/azaticus/status/2116621970112741536",
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/azkian1/slop-newyork",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "1ba56f638c31",
-      "url": "https://jnaranj09.github.io/claude-spiderman-game/",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Web Swing NYC",
-      "place": "New York",
-      "maker": "jnaranj09",
-      "country": "United States",
-      "controls": "Touch · gamepad",
-      "phone": "touch",
-      "unconfirmed": true,
-      "modes": [
-        "Swing"
-      ],
-      "sources": [
-        "https://github.com/jnaranj09/claude-spiderman-game",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "2eda68460789",
-      "url": "https://mrubens.github.io/new-york/",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Taxi Fares",
-      "place": "New York",
-      "maker": "mrubens",
-      "country": "United States",
-      "unconfirmed": true,
-      "modes": [
-        "Drive"
-      ],
-      "sources": [
-        "https://github.com/mrubens/new-york",
-        "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "8c8b41bd264d",
-      "url": "https://playmapz.com",
-      "name": "Mapz",
-      "place": "Worldwide",
-      "maker": "u/SolidAcanthisitta691",
-      "controls": "Search a street or landmark",
-      "unconfirmed": true,
-      "modes": [
-        "Explore"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ],
-      "multi": true
-    },
-    {
-      "id": "e7d303f0d369",
-      "url": "https://isometric.nyc",
-      "terms": [
-        "USA",
-        "Manhattan",
-        "Big Apple",
-        "NY",
-        "NYC",
-        "New York City",
-        "ニューヨーク",
-        "紐約",
-        "纽约",
-        "US",
-        "United States of America"
-      ],
-      "name": "Isometric NYC",
-      "place": "New York",
-      "maker": "@_coenen",
-      "country": "United States",
-      "checked": "2026-12-25",
-      "controls": "Pan · zoom",
-      "modes": [
-        "Map"
-      ],
-      "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+      "repo": "https://github.com/Denzy7/slop-newyork",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Denzy7/slop-newyork/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Denzy7/slop-newyork"
+      }
     },
     {
       "id": "4c25ec0d37bc",
@@ -17543,55 +9645,24 @@ const catalog = {
       "country": "United States",
       "checked": "2026-12-25",
       "added": "2026-10-10",
-      "post": "https://x.com/mkturkcan/status/2108946258081743097",
       "modes": [
         "Map"
       ],
       "sources": [
         "https://github.com/mkturkcan/valdrada",
+        "https://x.com/mkturkcan/status/2108946258081743097",
         "https://github.com/zz85/slop-cities"
-      ]
-    },
-    {
-      "id": "4e97ee875685",
-      "url": "https://dead-signal-tokyo.pages.dev/",
-      "terms": [
-        "JP",
-        "shooter",
-        "Shibuya",
-        "Harajuku",
-        "Tokio",
-        "Tōkyō",
-        "東京",
-        "東京都",
-        "Tokyo Japan"
       ],
-      "name": "Dead Signal: Tokyo Crossing",
-      "place": "Tokyo",
-      "maker": "KT",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "model": "Astra 6.3",
-      "phone": "touch",
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "source": "https://neongamewall.com/game/dead-signal-tokyo",
-          "asOf": "2026-12-25",
-          "visits": 42,
-          "visitsToday": 6,
-          "loadMB": 16,
-          "loadSeconds": 6,
-          "loadNote": "High quality"
-        }
+      "post": "https://x.com/mkturkcan/status/2108946258081743097",
+      "repo": "https://github.com/mkturkcan/valdrada",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mkturkcan/valdrada/blob/main/LICENSE"
       },
-      "sources": [
-        "https://neongamewall.com/game/dead-signal-tokyo"
-      ],
-      "modes": [
-        "Explore"
-      ]
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/mkturkcan/valdrada"
+      }
     },
     {
       "id": "116eb36e7c70",
@@ -17627,6 +9698,7 @@ const catalog = {
         }
       },
       "sources": [
+        "https://github.com/billpwchan/neon-zenith",
         "https://neongamewall.com/game/neon-zenith"
       ],
       "modes": [
@@ -17634,117 +9706,16 @@ const catalog = {
         "Fly"
       ],
       "phone": "touch",
-      "imageSource": "https://neongamewall.com/thumbs/neon-zenith-1200.webp"
-    },
-    {
-      "id": "3d2bbc0dd76a",
-      "url": "https://tidetown.chirostudio.xyz/",
-      "terms": [
-        "city builder",
-        "simulator",
-        "globe"
-      ],
-      "name": "Tidetown",
-      "place": "Earth",
-      "maker": "Chiro Visuals",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "model": "Opus 5.6",
-      "phone": "touch",
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "source": "https://neongamewall.com/game/tidetown",
-          "asOf": "2026-12-25",
-          "visits": 14,
-          "visitsToday": 14,
-          "loadSeconds": 2,
-          "loadNote": "Globe. Under 0.5 MB."
-        }
+      "imageSource": "https://neongamewall.com/thumbs/neon-zenith-1200.webp",
+      "repo": "https://github.com/billpwchan/neon-zenith",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/billpwchan/neon-zenith/blob/main/LICENSE"
       },
-      "sources": [
-        "https://neongamewall.com/game/tidetown"
-      ],
-      "modes": [
-        "Explore"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/tidetown-1200.webp"
-    },
-    {
-      "id": "284d512ef47b",
-      "url": "https://fly.pieter.com/",
-      "terms": [
-        "fly",
-        "MMO",
-        "multiplayer"
-      ],
-      "name": "fly.pieter.com",
-      "place": "Flight sim",
-      "maker": "Pieter Levels",
-      "checked": "2026-12-25",
-      "added": "2026-10-05",
-      "model": "Cursor",
-      "phone": "touch",
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "source": "https://neongamewall.com/game/fly-pieter",
-          "asOf": "2026-12-25",
-          "visits": 54,
-          "visitsToday": 0
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/fly-pieter"
-      ],
-      "multi": true,
-      "modes": [
-        "Fly"
-      ],
-      "imageSource": "https://browsergaming.com/_astro/fly-pieter.DAXmeRoM_Z3DUKF.webp"
-    },
-    {
-      "id": "5c9c14705038",
-      "url": "https://shuto-edenfall.tokengremlin.chatgpt.site/",
-      "terms": [
-        "JP",
-        "drive",
-        "fly",
-        "race",
-        "fictional",
-        "neon"
-      ],
-      "name": "Shuto Edenfall",
-      "place": "Japan",
-      "maker": "Token Gremlin",
-      "country": "Japan",
-      "checked": "2026-12-25",
-      "added": "2026-12-15",
-      "model": "Astra 6.3",
-      "phone": "touch",
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "source": "https://neongamewall.com/game/shuto-edenfall",
-          "asOf": "2026-12-25",
-          "visits": 2059,
-          "visitsToday": 235,
-          "rating": 4,
-          "votes": 1,
-          "loadMB": 6.6,
-          "loadSeconds": 10,
-          "loadNote": "City ready"
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/shuto-edenfall"
-      ],
-      "modes": [
-        "Drive",
-        "Fly",
-        "Race"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/shuto-edenfall-1200.webp"
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/billpwchan/neon-zenith"
+      }
     },
     {
       "id": "bd1daaff2fad",
@@ -17784,6 +9755,7 @@ const catalog = {
         }
       },
       "sources": [
+        "https://x.com/mindblown_ai/status/2133343565849772387",
         "https://neongamewall.com/game/formula-racer"
       ],
       "controls": "WASD drive, Space brake, C camera.",
@@ -17794,138 +9766,17 @@ const catalog = {
         "date": "2026-12-16",
         "source": "https://x.com/mindblown_ai/status/2133343565849772387"
       },
-      "post": "https://x.com/mindblown_ai/status/2133343565849772387",
       "multi": true,
       "modes": [
         "Race",
         "Drive"
       ],
-      "imageSource": "https://neongamewall.com/thumbs/formula-racer-1200.webp"
-    },
-    {
-      "id": "9cf2737e8e37",
-      "url": "https://open-racer.com/sim/",
-      "terms": [
-        "PT",
-        "race",
-        "drive",
-        "Algarve",
-        "Portimao"
-      ],
-      "name": "Open Racer",
-      "place": "Portimão",
-      "maker": "Gabor Herget",
-      "country": "Portugal",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "model": "Astra 6.3",
-      "phone": "touch",
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "source": "https://neongamewall.com/game/open-racer",
-          "asOf": "2026-12-25",
-          "visits": 57,
-          "visitsToday": 57,
-          "loadMB": 63,
-          "loadSeconds": 30,
-          "loadNote": "To drive"
-        },
-        "VibeGameBox": {
-          "source": "https://vibegamebox.com/games/open-racer/",
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "plays": 3
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/open-racer",
-        "https://vibegamebox.com/games/open-racer/"
-      ],
-      "modes": [
-        "Race",
-        "Drive"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/open-racer-1200.webp"
-    },
-    {
-      "id": "bf8f62e9e0c7",
-      "url": "https://www.ovrflo.studio/games/wake-rush/",
-      "terms": [
-        "boat",
-        "race",
-        "fictional"
-      ],
-      "name": "Wake Rush",
-      "place": "Sunbreak Inlet",
-      "maker": "Jarrad Grigg",
-      "checked": "2026-12-25",
-      "added": "2026-12-15",
-      "phone": "touch",
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "source": "https://neongamewall.com/game/wake-rush",
-          "asOf": "2026-12-25",
-          "visits": 3,
-          "visitsToday": 3
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/wake-rush"
-      ],
-      "modes": [
-        "Sail",
-        "Race"
-      ],
-      "imageSource": "https://neongamewall.com/thumbs/wake-rush-1200.webp"
-    },
-    {
-      "id": "9b52f1cfdcf0",
-      "url": "https://www.threejspunk.com/",
-      "terms": [
-        "drive",
-        "race",
-        "fictional"
-      ],
-      "name": "Threejs-Punk Drive",
-      "place": "Cyberpunk City",
-      "maker": "Anderson Mancini and Sunag",
-      "checked": "2026-12-25",
-      "added": "2026-11-07",
-      "signals": {
-        "Neon Gamewall": {
-          "provider": "Neon Gamewall",
-          "source": "https://neongamewall.com/game/threejs-punk-drive",
-          "asOf": "2026-12-25",
-          "visits": 124,
-          "visitsToday": 0,
-          "rating": 5,
-          "votes": 2,
-          "loadSeconds": 20,
-          "loadNote": "Title screen and shaders",
-          "loadRange": [
-            20,
-            30
-          ]
-        },
-        "VibeGameBox": {
-          "source": "https://vibegamebox.com/games/threejs-punk/",
-          "provider": "VibeGameBox",
-          "asOf": "2026-12-25",
-          "plays": 25
-        }
-      },
-      "sources": [
-        "https://neongamewall.com/game/threejs-punk-drive",
-        "https://vibegamebox.com/games/threejs-punk/"
-      ],
-      "modes": [
-        "Drive",
-        "Race"
-      ],
-      "phone": "touch",
-      "imageSource": "https://neongamewall.com/thumbs/threejs-punk-drive-1200.webp"
+      "imageSource": "https://neongamewall.com/thumbs/formula-racer-1200.webp",
+      "post": "https://x.com/mindblown_ai/status/2133343565849772387",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mindblown_ai/status/2133343565849772387"
+      }
     },
     {
       "id": "367cdf9f272d",
@@ -17946,155 +9797,18 @@ const catalog = {
       "added": "2026-12-22",
       "model": "Opus 5.6",
       "controls": "WASD ride, Shift stand, Space hop, V view.",
-      "post": "https://x.com/VaibhavSisinty/status/2135473056260960512",
       "modes": [
         "Cycle"
       ],
       "sources": [
+        "https://x.com/VaibhavSisinty/status/2135473056260960512",
         "https://bikeformumbai.netlify.app/"
-      ]
-    },
-    {
-      "id": "da090c44beb6",
-      "url": "https://bike-around-mumbai.pages.dev/",
-      "terms": [
-        "IN",
-        "bike",
-        "Bombay",
-        "Gateway of India",
-        "CSMT",
-        "South Mumbai",
-        "Churchgate",
-        "Marine Drive",
-        "Maharashtra",
-        "Mumbai City",
-        "मुंबई"
       ],
-      "name": "Marine Drive to the Gateway",
-      "place": "Mumbai",
-      "maker": "Rushabh Yeole",
-      "country": "India",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "controls": "WASD ride, E place details, M map. Left thumb steers.",
-      "phone": "touch",
-      "post": "https://x.com/YeoleRushabh/status/2135559114386538843",
-      "modes": [
-        "Cycle"
-      ],
-      "sources": [
-        "https://bike-around-mumbai.pages.dev/"
-      ]
-    },
-    {
-      "id": "2922206e68a1",
-      "url": "https://ride-manchester.vercel.app/",
-      "terms": [
-        "GB",
-        "bike",
-        "UK",
-        "St Peter’s Square",
-        "England",
-        "Britain"
-      ],
-      "name": "Ride Manchester",
-      "place": "Manchester",
-      "maker": "@defisensei7",
-      "country": "United Kingdom",
-      "checked": "2026-12-25",
-      "added": "2026-12-25",
-      "model": "Opus 5.6",
-      "controls": "WASD ride, N night mode, C view. Drag the pad to steer.",
-      "phone": "touch",
-      "post": "https://x.com/defisensei7/status/2136533892211294650",
-      "modes": [
-        "Cycle"
-      ],
-      "sources": [
-        "https://ride-manchester.vercel.app/"
-      ]
-    },
-    {
-      "id": "f043c6d7ab41",
-      "url": "https://drivethemoon.com/",
-      "terms": [
-        "drive",
-        "walk",
-        "space",
-        "rover",
-        "Apollo 17",
-        "Taurus-Littrow"
-      ],
-      "name": "Drive the Moon",
-      "place": "Moon",
-      "maker": "Shawn Smith",
-      "checked": "2026-12-25",
-      "added": "2026-12-24",
-      "model": "Claude",
-      "controls": "Choose Just drive to start in the rover.",
-      "post": "https://x.com/GrayskullTX/status/2136233522964939021",
-      "modes": [
-        "Drive",
-        "Walk"
-      ],
-      "sources": [
-        "https://drivethemoon.com/"
-      ]
-    },
-    {
-      "id": "5ad505e1bd93",
-      "url": "https://elite-racer.fliqr.ai/",
-      "terms": [
-        "IN",
-        "race",
-        "drive",
-        "Fateh Sagar Lake",
-        "Rajasthan"
-      ],
-      "name": "Elite Racer",
-      "place": "Udaipur",
-      "maker": "Aditya Rathore",
-      "country": "India",
-      "checked": "2026-12-25",
-      "added": "2026-12-23",
-      "controls": "WASD drive, Shift boost, C camera, M map.",
-      "phone": "limited",
-      "post": "https://x.com/adityalogiq/status/2135556035557646388",
-      "modes": [
-        "Race",
-        "Drive"
-      ],
-      "sources": [
-        "https://elite-racer.fliqr.ai/"
-      ]
-    },
-    {
-      "id": "b853b31e26eb",
-      "url": "https://3dorra.com/",
-      "terms": [
-        "AD",
-        "orbit",
-        "explore",
-        "Andorra la Vella",
-        "Valira",
-        "Pyrenees"
-      ],
-      "name": "3Dorra",
-      "place": "Andorra",
-      "maker": "@_LR_",
-      "country": "Andorra",
-      "checked": "2026-12-25",
-      "added": "2026-12-22",
-      "model": "AI agent",
-      "controls": "Drag to orbit, pinch to zoom, S time, Y season.",
-      "phone": "touch",
-      "post": "https://x.com/_LR_/status/2135205789883040169",
-      "modes": [
-        "Orbit"
-      ],
-      "sources": [
-        "https://3dorra.com/"
-      ]
+      "post": "https://x.com/VaibhavSisinty/status/2135473056260960512",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/VaibhavSisinty/status/2135473056260960512"
+      }
     },
     {
       "id": "085ac81554ab",
@@ -18114,7 +9828,6 @@ const catalog = {
       "checked": "2026-12-25",
       "added": "2026-12-23",
       "controls": "Press Space twice to glide.",
-      "post": "https://x.com/konstiwohlwend/status/2135605080053428533",
       "multi": true,
       "modes": [
         "Walk",
@@ -18122,8 +9835,14 @@ const catalog = {
         "Fly"
       ],
       "sources": [
+        "https://x.com/konstiwohlwend/status/2132621999147294892",
         "https://projectoverworld.com/"
-      ]
+      ],
+      "post": "https://x.com/konstiwohlwend/status/2132621999147294892",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/konstiwohlwend/status/2132621999147294892"
+      }
     },
     {
       "id": "565487b53578",
@@ -18142,52 +9861,18 @@ const catalog = {
       "added": "2026-12-04",
       "model": "Fable 5.2",
       "controls": "Find the hidden sleighs and workshop surprises.",
-      "post": "https://x.com/anmoltukrel/status/2128972522066481247",
       "modes": [
         "Explore"
       ],
       "sources": [
+        "https://x.com/anmoltukrel/status/2128972522066481247",
         "https://tinynorthpole.com/"
-      ]
-    },
-    {
-      "id": "869940eddbfa",
-      "url": "https://vatarverse.com/",
-      "terms": [
-        "NG",
-        "walk",
-        "drive",
-        "life",
-        "multiplayer",
-        "Lekki",
-        "Abuja",
-        "Port Harcourt"
       ],
-      "name": "Lagos Life",
-      "place": "Lagos",
-      "maker": "Vatar",
-      "country": "Nigeria",
-      "checked": "2026-12-25",
-      "added": "2026-10-09",
-      "model": "Claude",
-      "controls": "Create a character to explore Lagos.",
-      "report": {
-        "amount": 11000000,
-        "unit": "players",
-        "window": "At least, across 3 cities",
-        "date": "2026-12-25",
-        "source": "https://vatar.com/lagos-life/"
-      },
-      "post": "https://x.com/ShalomVatar/status/2108480592471879985",
-      "sources": [
-        "https://missumai.com/p/lagos-life",
-        "https://vatar.com/lagos-life/"
-      ],
-      "multi": true,
-      "modes": [
-        "Walk",
-        "Drive"
-      ]
+      "post": "https://x.com/anmoltukrel/status/2128972522066481247",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/anmoltukrel/status/2128972522066481247"
+      }
     }
   ],
   "featured": [

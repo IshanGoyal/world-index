@@ -4,6 +4,7 @@ const IndexEngine = (() => {
   // Each sort has one unit. A repeat click and a play can come from the same
   // person, so combining those numbers would count activity twice.
   const sortTypes = {
+    relevance: ["Best match", "Match", -1],
     visits: ["Most visited", "Visits", -1],
     daily: ["Daily visits", "Dec 25", -1],
     load: ["Fastest load", "Load time", 1],
@@ -16,18 +17,10 @@ const IndexEngine = (() => {
     place: ["By place", "Place", 1],
   };
   const labels = { touch: "Touch", limited: "Limited", desktop: "Desktop" };
-  const norm = (v) =>
-    String(v ?? "")
-      .toLowerCase()
-      .normalize("NFKD")
-      .replace(/\p{M}/gu, "")
-      .replace(/ß/g, "ss")
-      .replace(/ø/g, "o")
-      .replace(/ł/g, "l")
-      .replace(/æ/g, "ae")
-      .replace(/['’]/g, "")
-      .replace(/[^\p{L}\p{N}]+/gu, " ")
-      .trim();
+  const search =
+    typeof module !== "undefined" && module.exports ? require("./search.js") : WorldSearch;
+  const { norm } = search;
+  const indexes = new WeakMap();
   const neon = (w) => w.signals?.["Neon Gamewall"] || {};
   const vibe = (w) => w.signals?.VibeGameBox || {};
   const value = (w, k) => {
@@ -57,90 +50,27 @@ const IndexEngine = (() => {
     }
   };
   const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
-  // Build search keys once, keeping the original spelling for display.
   function prepare(worlds) {
-    for (const w of worlds) {
-      w.words = norm(
-        [
-          w.name,
-          w.place,
-          w.country,
-          w.maker,
-          w.model,
-          ...w.modes,
-          ...(w.terms || []),
-          w.summary,
-          w.multi ? "multiplayer" : "",
-        ]
-          .filter(Boolean)
-          .join(" "),
-      );
-      w.anchors = norm(
-        [
-          w.place,
-          w.country,
-          w.name,
-          w.maker,
-          w.model,
-          ...w.modes,
-          ...(w.terms || []),
-          w.multi ? "multiplayer" : "",
-        ]
-          .filter(Boolean)
-          .join(" "),
-      );
-      w.tokens = new Set(w.anchors.split(" "));
-      w.termsExact = new Set((w.terms || []).map(norm));
-      w.titleKey = norm(w.name);
-      w.placeKey = norm(w.place);
-      w.makerKey = norm(w.maker);
-    }
+    indexes.set(worlds, search.build(worlds));
     return worlds;
   }
-  function find(worlds, s, saved) {
-    const q = norm(
-        String(s.q || "").replace(/\b(?:[a-z]\.)+[a-z]\b\.?/gi, (v) => v.replaceAll(".", "")),
-      ),
-      parts = q.split(" ").filter(Boolean);
-    const order = s.dir || sortTypes[s.sort][2];
-    const n = (w) => value(w, s.sort);
-    const rows = worlds.filter((w) => {
+
+  function find(worlds, s, saved = new Set()) {
+    if (!indexes.has(worlds)) prepare(worlds);
+    const eligible = worlds.filter((w) => {
       if (s.saved && !saved.has(w.id)) return false;
+      if (s.openSource && !w.license) return false;
       if (s.activity && !w.modes.includes(s.activity)) return false;
       if (s.device && (w.phone || "unknown") !== s.device) return false;
       if (s.country && !w.country?.split(" / ").includes(s.country)) return false;
       if (s.multiple && !w.multi) return false;
-      if (s.measured && n(w) == null) return false;
-      if (!parts.length) return true;
-      if (q === w.titleKey || q === w.placeKey || q === w.makerKey || w.termsExact.has(q))
-        return true;
-      return parts.every((part) => {
-        // Short names must stand alone. Otherwise "LA" matches every landmark.
-        if (part === "la" && q === "la") return w.place === "Los Angeles" || w.termsExact.has("la");
-        if (part === "sf" && q === "sf")
-          return (
-            w.place === "San Francisco" ||
-            w.termsExact.has("sf") ||
-            w.termsExact.has("san francisco")
-          );
-        if (parts.length > 1) {
-          const expansions = {
-            st: ["street", "saint"],
-            ave: ["avenue"],
-            rd: ["road"],
-            blvd: ["boulevard"],
-            sq: ["square"],
-            mt: ["mount"],
-            ft: ["fort"],
-          };
-          if (expansions[part]?.some?.((term) => w.tokens.has(term))) return true;
-        }
-        if (/^[a-z]{1,2}$/.test(part)) return w.tokens.has(part);
-        if (/^[a-z]{3}$/.test(part))
-          return w.words.startsWith(part) || w.words.includes(" " + part);
-        return w.words.includes(part);
-      });
+      return !s.measured || s.sort === "relevance" || value(w, s.sort) != null;
     });
+    const { scores, corrections } = indexes.get(worlds).query(s.q || "", new Set(eligible));
+    const rows = scores ? eligible.filter((w) => scores.has(w)) : eligible;
+    const sort = s.sort === "relevance" && !scores ? "visits" : s.sort;
+    const order = s.dir || sortTypes[sort][2];
+    const n = (w) => (sort === "relevance" ? scores.get(w) : value(w, sort));
     rows.sort((a, b) => {
       const x = n(a),
         y = n(b);
@@ -155,12 +85,8 @@ const IndexEngine = (() => {
       // Use the same visit ordering within device groups with or without a query.
       if (s.sort === "phone" && x != null && (neon(a).visits ?? -1) !== (neon(b).visits ?? -1))
         return (neon(b).visits ?? -1) - (neon(a).visits ?? -1);
-      if (q) {
-        const exact = (w) =>
-          w.titleKey === q ? 3 : w.placeKey === q ? 2 : w.anchors.includes(q) ? 1 : 0;
-        const delta = exact(b) - exact(a);
-        if (delta) return delta;
-      }
+      if (sort === "relevance" && (neon(a).visits ?? -1) !== (neon(b).visits ?? -1))
+        return (neon(b).visits ?? -1) - (neon(a).visits ?? -1);
       return (
         collator.compare(a.name, b.name) ||
         collator.compare(a.maker || "", b.maker || "") ||
@@ -174,14 +100,14 @@ const IndexEngine = (() => {
     let prev, rank;
     for (const [idx, w] of rows.entries()) {
       const score = n(w);
-      if (score == null || ["name", "place", "phone"].includes(s.sort)) ranks.push(null);
+      if (score == null || ["name", "place", "phone", "relevance"].includes(sort)) ranks.push(null);
       else {
         if (idx === 0 || score !== prev) rank = idx + 1;
         ranks.push(rank);
         prev = score;
       }
     }
-    return { rows, ranked, ranks };
+    return { rows, ranked, ranks, correction: corrections?.get(rows[0]) };
   }
   return { sortTypes, labels, norm, neon, vibe, value, prepare, find };
 })();

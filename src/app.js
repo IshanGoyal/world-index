@@ -12,6 +12,7 @@ const defaults = {
   measured: false,
   multiple: false,
   saved: false,
+  openSource: false,
   sort: "visits",
   dir: -1,
   view: "list",
@@ -28,6 +29,7 @@ try {
   if (Array.isArray(stored)) saved = new Set(stored.filter((id) => byId.has(id)));
 } catch {}
 const icons = {
+  code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/>',
   bookmark: '<path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4-6 4z"/>',
   shuffle:
@@ -127,6 +129,17 @@ function play(w, style = "round launch", text = "") {
     `class="${style}" aria-label="${esc(label)}" title="${esc(label)}"`,
   );
 }
+// Real links preserve browser shortcuts and leave the query and scroll position here.
+function worldLink(w) {
+  return external(
+    w.url,
+    esc(w.name),
+    `class="worldLink" aria-label="Open ${esc(w.name)} in a new tab" title="${esc(w.name)} · Opens in a new tab"`,
+  );
+}
+function details(w, overlay = false) {
+  return `<button class="details${overlay ? " heroSave" : ""}" data-open="${w.id}" aria-label="${detailsLabel(w)}" title="Details and sources">${icon("info", 19)}</button>`;
+}
 function artwork(w) {
   if (w.imageSource)
     return `<img src="assets/${w.id}.webp" alt="" loading="${featured.includes(w.id) ? "eager" : "lazy"}" decoding="async">`;
@@ -142,7 +155,7 @@ function buildFeatures() {
   $("featured").innerHTML = featured
     .map((id) => {
       const w = byId.get(id);
-      return `<article class="feature" data-row="${id}">${artwork(w)}<div class="featureText"><button class="worldLink" data-open="${id}">${esc(w.name)}</button><span>${icon("pin", 15)}${esc(shorter(w))}</span></div>${play(w)}${bookmark(w, "heroSave")}</article>`;
+      return `<article class="feature" data-row="${id}">${artwork(w)}<div class="featureText">${worldLink(w)}<span>${icon("pin", 15)}${esc(shorter(w))}</span></div>${play(w)}${details(w, true)}${bookmark(w, "heroSave")}</article>`;
     })
     .join("");
   $("pips").innerHTML = featured
@@ -178,7 +191,7 @@ function listing(rows, ranks) {
   if (["plays", "players"].includes(k)) [primary, secondary] = ["plays", "players"];
   if (["weight", "load"].includes(k)) [primary, secondary] = ["visits", "weight"];
   const cols = [primary, secondary, "rating", "load", "phone"];
-  const mobileMetric = ["name", "place"].includes(k) ? primary : k;
+  const mobileMetric = ["name", "place", "relevance"].includes(k) ? primary : k;
   const cellClass = (idx) =>
     `metric col-${idx}${cols[idx] === mobileMetric ? " activeMobile" : ""}`;
   const heads = cols.map((key, i) => sortedHead(key, cellClass(i))).join("");
@@ -191,14 +204,14 @@ function listing(rows, ranks) {
             `<td class="${cellClass(j)}${key === k ? " highlighted" : ""}">${metric(w, key)}</td>`,
         )
         .join("");
-      return `<tr data-row="${w.id}"><td class="rank">${rank ?? ""}</td><td class="titlecell"><div class="world"><div class="thumb">${artwork(w)}</div><div class="lines"><button class="worldLink" data-open="${w.id}" aria-label="${detailsLabel(w)}">${esc(w.name)}</button><span class="creator">${esc(w.maker || "Creator unconfirmed")}</span><span class="mobilePlace">${esc(shorter(w))}</span></div></div></td><td class="place"><div class="lines"><span class="placeName">${esc(w.place)}</span><span class="activity">${esc(w.modes.slice(0, 2).join(" · "))}</span></div></td>${vals}<td class="actions"><div>${bookmark(w)}${play(w, "rowPlay")}</div></td></tr>`;
+      return `<tr data-row="${w.id}"><td class="rank">${rank ?? ""}</td><td class="titlecell"><div class="world"><div class="thumb">${artwork(w)}</div><div class="lines">${worldLink(w)}<span class="creator">${esc(w.maker || "Creator unconfirmed")}</span><span class="mobilePlace">${esc(shorter(w))}</span></div></div></td><td class="place"><div class="lines"><span class="placeName">${esc(w.place)}</span><span class="activity">${esc(w.modes.slice(0, 2).join(" · "))}</span></div></td>${vals}<td class="actions"><div>${details(w)}${bookmark(w)}</div></td></tr>`;
     })
     .join("");
-  return `<table><caption class="sr">World rankings sorted by ${esc(sortTypes[k][0])}</caption><thead><tr><th class="rank" scope="col">#</th>${sortedHead("name", "titlecell")}${sortedHead("place", "place")}${heads}<th class="actions" scope="col"><span class="sr">Save or play</span></th></tr></thead><tbody>${markup}</tbody></table>`;
+  return `<table><caption class="sr">World rankings sorted by ${esc(sortTypes[k][0])}</caption><thead><tr><th class="rank" scope="col">#</th>${sortedHead("name", "titlecell")}${sortedHead("place", "place")}${heads}<th class="actions" scope="col"><span class="sr">Details and save</span></th></tr></thead><tbody>${markup}</tbody></table>`;
 }
 function gallery(rows, ranks) {
-  const key = ["name", "place"].includes(state.sort) ? "visits" : state.sort;
-  return `<div class="gallery">${rows.map((w, i) => `<article class="tile" data-row="${w.id}"><div class="photo">${artwork(w)}${bookmark(w, "heroSave")}${play(w)}${ranks[i] ? `<span class="tileRank">#${ranks[i]}</span>` : ""}</div><button class="worldLink" data-open="${w.id}" aria-label="${detailsLabel(w)}">${esc(w.name)}</button><p>${esc(shorter(w))}</p><div class="tileMetric"><span>${esc(sortTypes[key][1])}</span><span>${metric(w, key)}</span></div></article>`).join("")}</div>`;
+  const key = ["name", "place", "relevance"].includes(state.sort) ? "visits" : state.sort;
+  return `<div class="gallery">${rows.map((w, i) => `<article class="tile" data-row="${w.id}"><div class="photo">${artwork(w)}${details(w, true)}${bookmark(w, "heroSave")}${play(w)}${ranks[i] ? `<span class="tileRank">#${ranks[i]}</span>` : ""}</div>${worldLink(w)}<p>${esc(shorter(w))}</p><div class="tileMetric"><span>${esc(sortTypes[key][1])}</span><span>${metric(w, key)}</span></div></article>`).join("")}</div>`;
 }
 function updateNav() {
   $("saved").setAttribute("aria-pressed", String(state.saved));
@@ -223,14 +236,18 @@ function render(reset = true) {
     count = rows.length,
     sorted = state.sort;
   const filters = ["activity", "device", "country", "measured", "multiple"].filter((k) => state[k]);
-  const hide = !!(q || state.saved || filters.length);
+  const hide = !!(q || state.saved || state.openSource || filters.length);
+  $("openSource").setAttribute("aria-pressed", String(state.openSource));
+  $("openSource").classList.toggle("on", state.openSource);
+  $("correction").hidden = !current.correction;
+  $("correction").textContent = current.correction ? `Matching “${current.correction}”` : "";
   $("featured").hidden = hide;
   $("pips").hidden = hide;
   $("heading").textContent = state.saved
     ? "Saved"
     : q
       ? "Results"
-      : filters.length
+      : filters.length || state.openSource
         ? "Worlds"
         : "All worlds";
   $("count").textContent = number(count);
@@ -245,6 +262,10 @@ function render(reset = true) {
       (key) =>
         `<button data-drop="${key}">${esc({ multiple: "Multiplayer", measured: "Ranked only", device: labels[state.device] || "No device data" }[key] || state[key])}${icon("close", 15)}</button>`,
     )
+    .join("");
+  $("sort").innerHTML = Object.entries(sortTypes)
+    .filter(([key]) => key !== "relevance" || q)
+    .map(([k, [title]]) => option(k, title))
     .join("");
   $("sort").value = sorted;
   const rev = state.dir !== sortTypes[sorted][2];
@@ -375,10 +396,23 @@ function detail(w) {
     );
   }
   const used = new Set([...Object.values(w.signals || {}).map((r) => r.source), w.report?.source]);
+  const proof = [
+    [
+      w.evidence.url,
+      { repo: "Project repository", post: "Creator post", showcase: sourceName(w.evidence.url) }[
+        w.evidence.kind
+      ],
+    ],
+  ];
+  if (w.repo && w.repo !== w.evidence.url) proof.push([w.repo, "Project repository"]);
+  if (w.post && w.post !== w.evidence.url) proof.push([w.post, "Creator post"]);
+  if (w.license) proof.push([w.license.url, w.license.spdx + " license"]);
+  for (const [url] of proof) used.add(url);
+  const proofLinks = proof.map(([url, label]) => external(url, esc(label))).join("");
   const sourceList = w.sources
     .filter((url) => !used.has(url) && url !== w.post)
     .map((url) => [url, sourceName(url)]);
-  if (w.post && !used.has(w.post)) sourceList.push([w.post, "Linked post"]);
+
   if (w.center) {
     const [lat, lon] = w.center;
     sourceList.push([
@@ -406,24 +440,28 @@ function detail(w) {
   ];
   openPanel(`${w.imageSource ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${w.imageSource ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>
  <div class="cta">${play(w, "mainPlay", w.unconfirmed || w.interstitial ? "Open link" : "Play world")}${bookmark(w)}</div>
+ <section class="proof"><h3>${w.license ? "Open source" : "Public source"}</h3><div class="linkList">${proofLinks}</div>${w.license ? '<p class="note">Applies to code. Assets and map data may have separate terms.</p>' : ""}</section>
  ${avail ? `<p class="warning">${avail}</p>` : ""}
  ${w.summary ? `<p class="summary">${esc(w.summary)}</p>` : ""}
  ${fields(about)}
  ${w.controls ? `<section><h3>Controls</h3><p>${esc(w.controls)}</p></section>` : ""}
  ${sections.join("")}${!sections.length ? '<section><p class="note">No comparable usage data reported.</p></section>' : ""}
- ${links ? `<section><h3>Sources</h3><div class="linkList">${links}</div></section>` : ""}</div>`);
+ ${links ? `<section><h3>More sources</h3><div class="linkList">${links}</div></section>` : ""}</div>`);
 }
 function methodology() {
   const coverage = (k) => worlds.filter((w) => value(w, k) != null).length;
   openPanel(`<div class="body noPic about"><h2 id="panelTitle">About the rankings</h2><p class="by">${worlds.length} worlds · ${shown(date)}</p>
+ <section><h3>What gets listed</h3><p>Every world has a creator credit and a public project repository, creator post or project showcase. Use the info button to see the evidence. A directory listing alone doesn’t qualify.</p></section>
+ <section><h3>Open source <span>${worlds.filter((w) => w.license).length} worlds</span></h3><p>This filter requires an explicit open-source license for the code. Each qualifying world links to its repository and license. Art, maps and other assets can have different terms.</p></section>
+ <section><h3>Best match</h3><p>Search looks at titles, places, aliases, creators and activities. It matches partial words and tries spelling corrections when exact results run out. Choose a metric to order matches by that measure.</p></section>
  <section><h3>Arcade visits <span>${coverage("visits")} worlds</span></h3><p>${external("https://neongamewall.com/", "Neon Gamewall")} counts clicks from its arcade. Visits can include repeat clicks. The ${sortTypes.daily[1]} column shows clicks on the snapshot date, up to collection time.</p></section>
  <section><h3>Plays and players <span>${coverage("plays")} worlds</span></h3><p>${external("https://vibegamebox.com/", "VibeGameBox")} reports sessions and distinct players separately. Other platforms and creators use different measures and time periods. Their counts appear in individual world details. Social views and likes never affect rank.</p></section>
  <section><h3>Load time <span>${coverage("load")} worlds</span></h3><p>Neon Gamewall’s tests vary by device, connection and starting point. Some end at a menu and others at the first playable scene. We sort ranges by the slower result. Open a world for its test notes.</p></section>
  <section><h3>Device support <span>${coverage("phone")} worlds</span></h3><p>Touch first groups documented touch controls, limited touch, then desktop only. Within groups, higher visit counts come first. Device support is based on public listings and creator notes.</p></section>
  <section><h3>Ratings <span>${coverage("rating")} worlds</span></h3><p>Neon Gamewall scores are out of five. The number in parentheses is the vote count. More votes break ties.</p></section>
  <section><h3>Missing data</h3><p>A dash means the source didn’t report a value. Those worlds appear last without a rank. Zero is a reported result. Ranks update within your filters. This is a dated snapshot.</p></section>
- <section><h3>Creator credits <span>${worlds.filter((w) => w.maker).length} worlds</span></h3><p>Credits come from project pages, public posts and directories. A credit can name a person, handle or team. Check each listing’s sources for attribution. Built with identifies a reported development tool. It does not tell us how the world runs.</p><p>${worlds.filter((w) => w.unconfirmed).length} launch links remain unconfirmed. Another ${worlds.filter((w) => w.interstitial).length} may open an intermediate page. We haven’t played every world.</p></section>
- <section><h3>Directory</h3><p>Three featured worlds are editorial picks. The index combines ${external("https://roamhere.org/", "Roam Here")} by Ivo Stock, ${external("https://astra-games.ycombinator.com/", "YC Astra Games")}, ${external("https://instantcities.net/en/cities/", "Instant Cities")}, ${external("https://github.com/zz85/slop-cities", "Slop Cities")}, OpenAI Showcase, PromptShipped, arcade listings and creator posts. Each entry links to its sources. Creators and publishers retain rights to their screenshots.</p><p>Games open on external sites. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
+ <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>
+ <section><h3>Directory</h3><p>Three featured worlds are editorial picks. Creators and publishers retain rights to their screenshots. Games open on external sites in new tabs. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
 }
 function persistSave(id) {
   const on = !saved.has(id);
@@ -446,7 +484,7 @@ function persistSave(id) {
   );
 }
 function sync() {
-  $("measured").disabled = ["name", "place"].includes(state.sort);
+  $("measured").disabled = ["name", "place", "relevance"].includes(state.sort);
   for (const key of ["activity", "country", "device", "q"]) $(key).value = state[key];
   for (const key of ["multiple", "measured"]) $(key).checked = state[key];
   render();
@@ -464,14 +502,15 @@ function resetAll() {
   $("featured").scrollLeft = 0;
 }
 function selectSort(key, header = false) {
+  if (key === "relevance" && !state.q.trim()) key = "visits";
   if (state.sort === key && header) state.dir *= -1;
   else {
     state.sort = key;
     state.dir = sortTypes[key][2];
   }
-  if (["name", "place"].includes(key)) state.measured = false;
+  if (["name", "place", "relevance"].includes(key)) state.measured = false;
   $("measured").checked = state.measured;
-  $("measured").disabled = ["name", "place"].includes(key);
+  $("measured").disabled = ["name", "place", "relevance"].includes(key);
   render();
 }
 function focusSearch() {
@@ -479,15 +518,11 @@ function focusSearch() {
   $("q").select();
 }
 function clearQuery() {
-  state.q = "";
   $("q").value = "";
-  render();
+  changeQuery("");
   focusSearch();
 }
 function choices() {
-  $("sort").innerHTML = Object.entries(sortTypes)
-    .map(([k, [title]]) => option(k, title))
-    .join("");
   const choose = (key, title, values) => {
     $(key).innerHTML =
       option("", title) +
@@ -508,17 +543,30 @@ function choices() {
     worlds.flatMap((w) => w.country?.split(" / ") || []),
   );
 }
-$("q").addEventListener("input", (e) => {
-  state.q = e.target.value;
+function changeQuery(text) {
+  const wasSearching = !!state.q.trim();
+  state.q = text;
+  if (!wasSearching && text.trim() && !state.measured) selectSort("relevance");
+  else if (!text.trim() && state.sort === "relevance") selectSort("visits");
+  else render();
+}
+$("q").addEventListener("input", (e) => changeQuery(e.target.value));
+$("correction").onclick = () => {
+  $("q").value = current.correction;
+  changeQuery($("q").value);
+  focusSearch();
+};
+$("openSource").onclick = () => {
+  state.openSource = !state.openSource;
   render();
-});
+};
 // Enter and Escape belong to the input method while the user chooses a character.
 const composing = (event) => event.isComposing || event.keyCode === 229;
 $("q").addEventListener("keydown", (e) => {
   if (composing(e)) return;
   if (e.key === "Enter" && current.rows.length) {
     e.preventDefault();
-    detail(current.rows[0]);
+    document.querySelector("#results .worldLink")?.click();
   }
 });
 $("clear").onclick = clearQuery;
@@ -526,6 +574,7 @@ $("home").onclick = resetAll;
 $("saved").onclick = () => {
   state.saved = !state.saved;
   state.q = "";
+  if (state.sort === "relevance") state.sort = "visits";
   setFilterPanel(false);
   sync();
   window.scrollTo(0, 0);
@@ -539,7 +588,7 @@ $("random").onclick = () => {
 $("filters").onclick = () => setFilterPanel($("filterArea").hidden);
 $("sort").onchange = (e) => selectSort(e.target.value);
 $("resetFilters").onclick = () => {
-  for (const key of ["multiple", "measured", "activity", "device", "country"])
+  for (const key of ["multiple", "measured", "activity", "device", "country", "openSource"])
     state[key] = defaults[key];
   sync();
 };
@@ -557,7 +606,7 @@ $("more").onclick = () => {
   const prev = limit;
   limit += 30;
   render(false);
-  document.querySelectorAll("#results [data-open]")[prev]?.focus({ preventScroll: true });
+  document.querySelectorAll("#results .worldLink")[prev]?.focus({ preventScroll: true });
 };
 $("top").onclick = () => $("index").scrollIntoView({ block: "start" });
 $("method").onclick = $("about").onclick = methodology;
@@ -605,7 +654,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   const row = e.target.closest("[data-row]");
-  if (row && !window.getSelection()?.toString()) detail(byId.get(row.dataset.row));
+  if (row && !window.getSelection()?.toString()) row.querySelector(".worldLink")?.click();
 });
 document.addEventListener("keydown", (e) => {
   if (composing(e)) return;
@@ -631,8 +680,12 @@ document.addEventListener("keydown", (e) => {
 function writeSearchLink() {
   if (location.protocol === "file:") return;
   const hash = location.hash;
-  if (hash && !hash.startsWith("#q=") && !(hash === "#index" && state.q)) return;
-  const next = state.q && !state.saved ? "#" + new URLSearchParams({ q: state.q }) : "";
+  if (hash && !/^#(q|open)=/.test(hash) && !(hash === "#index" && (state.q || state.openSource)))
+    return;
+  const params = new URLSearchParams();
+  if (state.q) params.set("q", state.q);
+  if (state.openSource) params.set("open", "1");
+  const next = params.toString() && !state.saved ? "#" + params : "";
   if (hash === next) return;
   // Some browsers throttle history updates while typing. Search still works.
   try {
@@ -641,9 +694,16 @@ function writeSearchLink() {
 }
 
 function readSearchLink() {
-  if (!location.hash.startsWith("#q=") && location.hash) return;
-  const q = new URLSearchParams(location.hash.slice(1)).get("q") || "";
-  state = { ...defaults, view: state.view, q: q.slice(0, 110) };
+  if (!/^#(q|open)=/.test(location.hash) && location.hash) return;
+  const params = new URLSearchParams(location.hash.slice(1));
+  const q = (params.get("q") || "").slice(0, 512);
+  state = {
+    ...defaults,
+    view: state.view,
+    q,
+    openSource: params.get("open") === "1",
+    sort: q.trim() ? "relevance" : "visits",
+  };
   if ($("dialog").open) $("dialog").close();
   setFilterPanel(false);
   sync();
@@ -656,5 +716,5 @@ sortTypes.daily[1] = shown(date).split(",")[0];
 choices();
 buildFeatures();
 window.addEventListener("hashchange", readSearchLink);
-if (location.hash.startsWith("#q=")) readSearchLink();
+if (/^#(q|open)=/.test(location.hash)) readSearchLink();
 else sync();
