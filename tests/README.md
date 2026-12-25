@@ -8,6 +8,7 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | --- | --- |
 | Start on the home page | Three featured worlds, 30 rows and a count of 257. No horizontal page scroll. |
 | Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | Cards stay separate in the three-column layout. At 900 pixels the third Play button sits entirely inside the page. |
+| Search `Jared Friedman` at 1241, 1280, 1440 and 1500 pixels | The Device column shows the whole word Limited. Compare each metric cell’s scroll width and visible width. |
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
 | Choose Touch supported | Road Zipper stays and Bay Pilot drops out. Open Road Zipper’s info panel. Check controls, sources and the launch destination. |
 | Save a world | Reload, visit Saved, remove it and return to the index. The count reflects each change. |

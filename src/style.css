@@ -644,8 +644,9 @@ td.rank {
   width: 26%;
   padding-left: 3px;
 }
+/* Place can truncate. Give device labels a predictable width including their icon. */
 .place {
-  width: 16%;
+  width: auto;
 }
 .metric {
   text-align: right;
@@ -670,7 +671,8 @@ td.metric {
 }
 .col-4 {
   text-align: left;
-  padding-left: clamp(16px, 2.8vw, 50px);
+  width: 110px;
+  padding-inline: 18px 6px;
 }
 .actions {
   width: 92px;
@@ -1162,7 +1164,8 @@ dd {
     width: 27%;
   }
   .col-4 {
-    padding-left: 3vw;
+    width: 126px;
+    padding-left: 28px;
   }
   .actions {
     width: 105px;
@@ -1184,9 +1187,6 @@ dd {
   }
   .titlecell {
     width: 25%;
-  }
-  .place {
-    width: 14%;
   }
   .actions {
     width: 82px;
@@ -1328,6 +1328,10 @@ dd {
   .col-4,
   .col-0 {
     width: 14%;
+  }
+  .col-4 {
+    padding-left: 8px;
+    padding-right: 4px;
   }
   .col-4:not(.activeMobile) {
     display: none;
@@ -1858,12 +1862,6 @@ dd {
   }
   .feature .launch {
     position: relative;
-  }
-}
-@media (min-width: 1500px) {
-  td.col-4,
-  th.col-4 {
-    padding-left: clamp(18px, 3vw, 48px);
   }
 }
 @media (min-width: 761px) {
