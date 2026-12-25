@@ -4997,14 +4997,16 @@ const catalog = {
       "name": "Second Melbourne",
       "place": "Melbourne",
       "country": "Australia",
-      "checked": "2026-12-22",
+      "checked": "2026-12-25",
       "summary": "Walk, drive, take the tram or fly over the city",
       "center": [
         -37.8136,
         144.9631
       ],
       "sources": [
-        "https://roamhere.org/"
+        "https://roamhere.org/",
+        "https://second.melbourne/credits.html",
+        "https://tympanus.net/codrops/discover/second-melbourne/"
       ],
       "post": "https://x.com/bryceadams/status/2134554577047618034",
       "modes": [
@@ -5012,7 +5014,11 @@ const catalog = {
         "Drive",
         "Fly",
         "Transit"
-      ]
+      ],
+      "maker": "Bryce Adams and Oomba",
+      "phone": "touch",
+      "controls": "E enters a vehicle. F activates the jetpack. Touch controls are available. Desktop is recommended.",
+      "multi": true
     },
     {
       "id": "5a61275ab6c9",
@@ -13762,7 +13768,8 @@ const catalog = {
         }
       },
       "sources": [
-        "https://neongamewall.com/game/koenji-station"
+        "https://neongamewall.com/game/koenji-station",
+        "https://github.com/norio/tokyo-platform"
       ],
       "model": "Astra 6.3",
       "imageSource": "https://neongamewall.com/shots/koenji-station-black-hole.jpg"
@@ -16649,18 +16656,27 @@ const catalog = {
         "三藩市",
         "旧金山",
         "US",
-        "United States of America"
+        "United States of America",
+        "311",
+        "street sweeper",
+        "street cleaning"
       ],
       "name": "Sweep SF",
       "place": "San Francisco",
       "country": "United States",
       "checked": "2026-12-25",
       "modes": [
+        "Drive",
         "Explore"
       ],
       "sources": [
-        "https://github.com/zz85/slop-cities"
-      ]
+        "https://github.com/zz85/slop-cities",
+        "https://astra-games.ycombinator.com/g/sweep-sf-b9",
+        "https://sweepsf.nicolas.dev/"
+      ],
+      "maker": "Nicolas Grenié",
+      "multi": true,
+      "summary": "Drive a street sweeper to real San Francisco 311 reports. Invite friends to join your crew."
     },
     {
       "id": "ceb28d1b8f51",

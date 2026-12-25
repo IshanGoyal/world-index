@@ -19,6 +19,13 @@ const pics = Object.fromEntries(
     .map((f) => [f.slice(0, -5), fs.readFileSync("assets/" + f)]),
 );
 const { worlds: orig } = data;
+const { audit } = require("../scripts/credits.cjs");
+const summary = audit(orig);
+assert.equal(summary.credited, 574);
+assert.equal(summary.labels, 500);
+assert.equal(summary.creditedWithLink, 366);
+assert.equal(summary.unconfirmed, 14);
+assert.equal(summary.intermediate, 12);
 const E = require("../src/engine.js");
 const worlds = E.prepare(orig),
   N = worlds.length;
@@ -110,7 +117,7 @@ assert.equal(run({ sort: "players" }).ranked, 19);
 assert.equal(run({ sort: "load" }).ranked, 41);
 assert.equal(run({ sort: "weight" }).ranked, 35);
 assert.equal(run({ sort: "rating" }).ranked, 20);
-assert.equal(run({ sort: "phone" }).ranked, 196);
+assert.equal(run({ sort: "phone" }).ranked, 197);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
 assert.equal(run({ saved: true }).rows.length, 0);
 // A source may have recorded no visits. That's more information than a blank.
@@ -295,6 +302,7 @@ for (let i = 0; i < worlds.length; i++) {
   const page = elements.panel.innerHTML;
   assert(!page.includes("undefined") && !page.includes("[object Object]"), w.name);
   assert(page.includes('id="panelTitle"'));
+  assert.equal(page.includes("Creator unconfirmed"), !w.maker);
   assert(page.includes(w.url.replaceAll("&", "&amp;")), w.name);
   assert.equal(page.includes("could not be verified"), !!w.unconfirmed);
   if (w.signals?.["Neon Gamewall"]) assert(page.includes("Arcade visits"));

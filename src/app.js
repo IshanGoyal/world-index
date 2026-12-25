@@ -86,6 +86,7 @@ const shorter = (w) =>
         .join(", ");
 const option = (key, name) => `<option value="${esc(key)}">${esc(name)}</option>`;
 const sourceName = (url) => {
+  if (url.startsWith("https://github.com/zz85/slop-cities")) return "Slop Cities";
   const h = new URL(url).hostname.replace(/^www\./, "");
   return (
     {
@@ -190,7 +191,7 @@ function listing(rows, ranks) {
             `<td class="${cellClass(j)}${key === k ? " highlighted" : ""}">${metric(w, key)}</td>`,
         )
         .join("");
-      return `<tr data-row="${w.id}"><td class="rank">${rank ?? ""}</td><td class="titlecell"><div class="world"><div class="thumb">${artwork(w)}</div><div class="lines"><button class="worldLink" data-open="${w.id}" aria-label="${detailsLabel(w)}">${esc(w.name)}</button><span class="creator">${esc(w.maker || w.place)}</span><span class="mobilePlace">${esc(shorter(w))}</span></div></div></td><td class="place"><div class="lines"><span class="placeName">${esc(w.place)}</span><span class="activity">${esc(w.modes.slice(0, 2).join(" · "))}</span></div></td>${vals}<td class="actions"><div>${bookmark(w)}${play(w, "rowPlay")}</div></td></tr>`;
+      return `<tr data-row="${w.id}"><td class="rank">${rank ?? ""}</td><td class="titlecell"><div class="world"><div class="thumb">${artwork(w)}</div><div class="lines"><button class="worldLink" data-open="${w.id}" aria-label="${detailsLabel(w)}">${esc(w.name)}</button><span class="creator">${esc(w.maker || "Creator unconfirmed")}</span><span class="mobilePlace">${esc(shorter(w))}</span></div></div></td><td class="place"><div class="lines"><span class="placeName">${esc(w.place)}</span><span class="activity">${esc(w.modes.slice(0, 2).join(" · "))}</span></div></td>${vals}<td class="actions"><div>${bookmark(w)}${play(w, "rowPlay")}</div></td></tr>`;
     })
     .join("");
   return `<table><caption class="sr">World rankings sorted by ${esc(sortTypes[k][0])}</caption><thead><tr><th class="rank" scope="col">#</th>${sortedHead("name", "titlecell")}${sortedHead("place", "place")}${heads}<th class="actions" scope="col"><span class="sr">Save or play</span></th></tr></thead><tbody>${markup}</tbody></table>`;
@@ -377,7 +378,7 @@ function detail(w) {
   const sourceList = w.sources
     .filter((url) => !used.has(url) && url !== w.post)
     .map((url) => [url, sourceName(url)]);
-  if (w.post && !used.has(w.post)) sourceList.push([w.post, "Original post"]);
+  if (w.post && !used.has(w.post)) sourceList.push([w.post, "Linked post"]);
   if (w.center) {
     const [lat, lon] = w.center;
     sourceList.push([
@@ -401,9 +402,9 @@ function detail(w) {
         w.phone
       ] || "Unreported",
     ],
-    ["Model", w.model],
+    ["Built with", w.model],
   ];
-  openPanel(`${w.imageSource ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${w.imageSource ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2>${w.maker ? `<p class="by">${esc(w.maker)}</p>` : ""}
+  openPanel(`${w.imageSource ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${w.imageSource ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>
  <div class="cta">${play(w, "mainPlay", w.unconfirmed || w.interstitial ? "Open link" : "Play world")}${bookmark(w)}</div>
  ${avail ? `<p class="warning">${avail}</p>` : ""}
  ${w.summary ? `<p class="summary">${esc(w.summary)}</p>` : ""}
@@ -421,6 +422,7 @@ function methodology() {
  <section><h3>Device support <span>${coverage("phone")} worlds</span></h3><p>Touch first groups documented touch controls, limited touch, then desktop only. Within groups, higher visit counts come first. Device support is based on public listings and creator notes.</p></section>
  <section><h3>Ratings <span>${coverage("rating")} worlds</span></h3><p>Neon Gamewall scores are out of five. The number in parentheses is the vote count. More votes break ties.</p></section>
  <section><h3>Missing data</h3><p>A dash means the source didn’t report a value. Those worlds appear last without a rank. Zero is a reported result. Ranks update within your filters. This is a dated snapshot.</p></section>
+ <section><h3>Creator credits <span>${worlds.filter((w) => w.maker).length} worlds</span></h3><p>Credits come from project pages, public posts and directories. A credit can name a person, handle or team. Check each listing’s sources for attribution. Built with identifies a reported development tool. It does not tell us how the world runs.</p><p>${worlds.filter((w) => w.unconfirmed).length} launch links remain unconfirmed. Another ${worlds.filter((w) => w.interstitial).length} may open an intermediate page. We haven’t played every world.</p></section>
  <section><h3>Directory</h3><p>Three featured worlds are editorial picks. The index combines ${external("https://roamhere.org/", "Roam Here")} by Ivo Stock, ${external("https://astra-games.ycombinator.com/", "YC Astra Games")}, ${external("https://instantcities.net/en/cities/", "Instant Cities")}, ${external("https://github.com/zz85/slop-cities", "Slop Cities")}, OpenAI Showcase, PromptShipped, arcade listings and creator posts. Each entry links to its sources. Creators and publishers retain rights to their screenshots.</p><p>Games open on external sites. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
 }
 function persistSave(id) {
