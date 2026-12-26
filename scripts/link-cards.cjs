@@ -62,7 +62,7 @@ function page(template, file, pathname, world) {
 
 function pages() {
   const template = read("index.html");
-  const player = template.replace(/\b(src|srcset|href)="(?=(?:play|src|data|assets)\/|catalog\.html)/g, '$1="/');
+  const player = template.replace(/\b(src|href)="(?=(?:play|src|data|assets)\/|catalog\.html)/g, '$1="/');
   const result = [
     page(template, "index.html", "/"),
     page(read("catalog.html"), "catalog.html", "/catalog.html"),

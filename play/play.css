@@ -381,7 +381,10 @@ button .route svg { width:13px; height:13px; }
   #query::placeholder { font-size:12px; }
 }
 @media (max-width: 359px) {
-  #player #leave img, #player:not(.browsing) #leave img { width:36px; height:36px; object-fit:contain; }
+  /* Crop the mascot from the existing wordmark. A second image would
+     change intrinsic height during rotation while the asset decodes. */
+  #leave .brandArt { display:block; width:36px; overflow:hidden; }
+  #player #leave img, #player:not(.browsing) #leave img { width:168px; }
 }
 footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; gap:12px; border-top:1px solid var(--line); }
 #status {flex:1;}

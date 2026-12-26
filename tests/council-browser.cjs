@@ -83,7 +83,7 @@ async function header(page, touch, browsing) {
   }
   for (const [i, c] of controls.entries()) {
     const key = label + " #" + c.id;
-    assert(c.left >= 0 && c.top >= 0 && c.right <= width && c.bottom <= height, key + " outside viewport");
+    assert(c.left >= 0 && c.top >= 0 && c.right <= width && c.bottom <= height, key + " outside viewport " + JSON.stringify(c));
     if (touch) assert(c.width >= 44 && c.height >= 44, key + " target " + c.width + "×" + c.height);
     for (const other of controls.slice(0, i)) {
       assert(c.left >= other.right || c.right <= other.left || c.top >= other.bottom || c.bottom <= other.top,
@@ -116,7 +116,7 @@ async function checkDirectory(context, touch) {
   const selected = await page.locator("#liveTitle").textContent();
   assert.equal(await original.getAttribute("href"), tour.find(w => w.name === selected).url);
   const act = selector => touch ? page.locator(selector).tap() : page.locator(selector).click();
-  const sizes = touch ? [[320,568],[360,780],[375,667],[430,932],[667,375],[768,1024],[844,390],[390,844]] : [[1024,768],[1280,800],[1440,900]];
+  const sizes = touch ? [[320,568],[360,780],[375,667],[430,932],[667,375],[768,1024],[320,568],[844,390],[390,844]] : [[1024,768],[1280,800],[1440,900]];
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     await header(page, touch, false);
@@ -124,6 +124,7 @@ async function checkDirectory(context, touch) {
     await page.locator("#directory").waitFor();
     await header(page, touch, true);
     await directoryTools(page);
+    assert(await page.locator("#directory").evaluate(d=>d.scrollWidth<=d.clientWidth), "Directory overflow at " + width);
     await act("#close");
     await page.locator("#directory").waitFor({ state: "hidden" });
   }
