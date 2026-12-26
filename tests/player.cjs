@@ -143,6 +143,7 @@ function host({ random = Math.random, storage, eligible = 3, disabled = [], ...o
     timers = new Set();
   window.sessionStorage = storage;
   const document = {
+    ...target(),
     body: {},
     createElement(tag) {
       assert.equal(tag, "iframe");
@@ -1000,6 +1001,35 @@ test("history skips paused worlds while explicit retries can recover them and di
   assert.equal(h.requests.length, requests + 1, "manual selection should still work");
   assert.equal(h.ui.liveCount.textContent, "2 / 2");
   assert(!h.requests.some((request) => request.url.includes("/sample/one/")));
+});
+
+test("a smaller viewport drops the staged desktop but reuses verified files", async () => {
+  const changes = [];
+  const h = host({preview:true, prepare:true, onChange:(w,action,primed)=>changes.push([w.id,primed])});
+  h.window.navigator = {hardwareConcurrency:8,deviceMemory:8};
+  h.window.matchMedia = () => ({matches:true});
+  const create = h.document.createElement;
+  let slot, removed = false;
+  h.screen.before = node => {slot = node;};
+  h.document.createElement = tag => tag === "div" ? {
+    setAttribute(){}, append(frame){this.frame = frame;}, remove(){removed = true;},
+  } : create(tag);
+  h.player.open("one");
+  const send = await mount(h);
+  send("ready");
+  h.requests[1].respond();
+  await until(() => h.timers.size === 1, "expected delayed standby");
+  const delay = [...h.timers][0];
+  h.timers.delete(delay);
+  delay();
+  assert.equal(slot.id, "standby");
+  h.window.matchMedia = () => ({matches:false});
+  h.player.advance();
+  await until(() => h.screen.frame?.title === "two", "expected a responsive frame");
+  assert(removed);
+  assert.notEqual(slot.frame, h.screen.frame);
+  assert.deepEqual(changes.at(-1), ["two",false]);
+  assert.equal(h.requests.length,2);
 });
 
 test("Oakland on touch waits for the active bay, then reports ready once", () => {

@@ -1,5 +1,11 @@
 # World cover review
 
+## December 26 review
+
+The first sweep attempted 236 distinct catalog URLs. This included all 209 entries missing a reviewed image and 33 compatibility targets, with six entries in both groups. We inspected 53 candidate images and then six more from a slower pass over 48 of the same URLs. Many showed menus, loading screens, incomplete rendering or unclear artwork rights. A failed capture describes this browser run only.
+
+Four new scene images passed review, bringing the total to 52 of 257 entries. [Artwork credits](../play/README.md#december-26-scene-captures) cover the New York, Shanghai, Manila and Islamabad captures. The 205 other entries remain searchable in compact rows. The [launch results](eligibility.md#fresh-browser-checks) track compatibility separately.
+
 ## What runs
 
 A push to main that changes `data/catalog.js` compares the new inventory with the exact revision before the push. The **Review newly indexed worlds** job visits new worlds without covers and revisits changed launch URLs, even when a previous cover exists. Reordering, removing and renaming worlds leave network checks idle. Each batch is independent. A failed candidate never replaces a live image.

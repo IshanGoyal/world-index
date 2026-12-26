@@ -1,0 +1,848 @@
+{
+  "frameDate": "2026-12-25",
+  "reviewed": "2026-12-26",
+  "pins": {
+    "578a079f09ec": "883c945be82dd6646456d1fab8532ccd1c35237f",
+    "5c0c18eb5431": "46200dbe5c43427e8b366e7fe9eacf3779ebcd76",
+    "d732d04c8f02": "a82d82b9c3828b111ec33c560c84d3c1a4b4d946",
+    "fadf3be5590b": "a8bfd728ce18a61726455ac066bbdab09cd51c81",
+    "573e980c10b0": "c5b28da63e86dee634e307f328340d35e6268fd2"
+  },
+  "frames": {
+    "5f46f029cd8a": ["3d87c85ec14bae1319ba91b11ac6019bb307ff390531e2d9e171ddfddc43a03e", "Frame blocked"],
+    "de995caae043": ["7941888245b24533d3af773e27a83ccdb1d50f4f939ecb10784fb539921612c0", "Graphics observed"],
+    "3d7082b92f62": ["89421cc10678ad32220fadd83fc4b52b5ebdca3c0dadf9197732af04147dda1c", "Graphics observed"],
+    "437cab632505": ["ba68bcd900f656c7322a1c7433387122ff7092df74e54de2eefda934273f636a", "Graphics observed"],
+    "4abc585884e2": ["b09aa145089e659e4c6efb743f4102adfd38360850f8eb902da0a38af9d3150d", "Frame blocked"],
+    "de12f8bdba01": ["bb10b987f488368db4798b4df44a24a1744ee9da337a2bac8b655ebafb9e0b02", "Frame blocked"],
+    "c12987599139": ["454ca136148f22ca569bd9cc4732dad885e2a1cff5b6a7ab80f168a0dedea67f", "Graphics observed"],
+    "77241e1e3221": ["31711a92a25ac535f5d67c3202c186e3bd5b9c1fa8df9fb50655237bce6898ff", "Canvas only"],
+    "eeba643d96b8": ["85e4f176fedf6f14d459c816eb940bfdd5db5251325591b7182a1bfb8942fa14", "Frame blocked"],
+    "4bf515be2750": ["545485ca74cb07055f3b2083c696c1a75e797a78fc7429254e96c90eb98ab471", "Canvas only"],
+    "c986afa40a3a": ["4dc7892ec65661058569036c39fd2e3be5d993075a92ea7d2a41587d5f94a5b8", "Page content only"],
+    "d2b37c56b3f0": ["f4aa0069643d0f7b03daf1518f392a9fcc303512d5c5cab33b62f91ebceae0a4", "Frame blocked"],
+    "57ba90a091bd": ["70a741f7c5cf786958bc4263e38fe84b8d1e8bbd0ba84f7eb446fc88d34d7a84", "Canvas only"],
+    "7e90bf79e382": ["1c9022cdfa2d39fbd393786a590665d072d4cb1f39a5476f0d328dc25b62d431", "Canvas only"],
+    "a16ee7a62ec1": ["83253afbbb4d1ca0160107c5f4720cf44f1699caabe36f483570c96c1a08a246", "Canvas only"],
+    "92d817bc7fed": ["43110d0721019c9301a7835915dfae9f8016a3196ddecccd46c768d488fa9104", "Frame blocked"],
+    "20a3c262bc3d": ["a46d47ba9c6471830d55b52dd71e2c6cefc6c88f36a72e66f42030ee1e9a3684", "Canvas only"],
+    "929f38fa476a": ["0a5ab520afb14afca2cfbc5bc40ca848db0a8a03240ab06a4d6d091ca593d72f", "Page content only"],
+    "c33678000d11": ["30159b0d9e40798873b7ecdf1d2f7bc99693ee30e93c5c108f2ed29743bcde87", "Page content only"],
+    "86f7bc25fd5c": ["a8fc51de86ddccd0c53bfa5f48affa5faed82bcd2e6beaba27948c769b90e098", "Canvas only"],
+    "d5c6380281f6": ["c9813e0ac740a64c159c3c584858266b258fcc36962ec2661bd28ac77306935b", "Graphics observed"],
+    "19db5f93604c": ["1978d4c146617f486128a87331d5aeaa497432a5afef6986e83c2913afde70b1", "Graphics observed"],
+    "fb658e6dbfd9": ["ca0b875d3c778e044802620f59cca48a5e6ab3849e0bf4ee28397cd8c6b3ffde", "No visible content"],
+    "5c6072b4d952": ["fbd40e2644897138e2affa40251dcfa5e7b4f7edfd7b1a0a53439305fe976a9e", "Canvas only"],
+    "3c42880e6873": ["0766c42c046c03bfb2cbcc1048dcbe2a5b04895e74e7b466d197a4ef95d74b22", "Canvas only"],
+    "8937f5d24ac7": ["9ca93b09f90369e92d0b52a62045cba2a048f74a3ba0d4d83bd13b8ad7d9d04b", "Canvas only"],
+    "768d66bd38d8": ["10a96f6eed91f8446615bc93ff0c498f3fd24cdc3fcabe630593adfc2362d30a", "Page content only"],
+    "095f1af652e5": ["b8cda5b75a53e78a56cfeadcf3e166520c2e5f8423ca5dfc6ea2c8cd2b0fa370", "Canvas only"],
+    "d6199010485a": ["465adf7276d57642816659f8dbd9a4b259e367357553370cd93d9a739530ce5b", "Page content only"],
+    "b00e98af8217": ["ee4b5b78be9257e16b43b34c93055c2bbb20a50fa52a29c638ec79acd1b07ce8", "Graphics observed"],
+    "90ba31eba854": ["d0c63679314faef267996170904a11aa7f73494ac0b3e603cd39bdfcfc5b3d9d", "Graphics observed"],
+    "72120d1ebec6": ["76bc5a3d846c7c20b21491938e1768e717d1a52c14c3eb733ed9188a4f5d3631", "Graphics observed"],
+    "84387cc20dfc": ["6165a2084dfb341828f1fdf7521f6b7df55d854b4ed01a97625110b1f17bd09e", "Page content only"],
+    "8e43176f7fb3": ["7324d619b046784792fb60dfa71b41a2f36a3cad9266a45e94c1ed3a4ca891b8", "Page content only"],
+    "a3171f949037": ["9a526907f4eb9ab779d58bf1ca889da460ef8e3f5d25fbd6848db867c2cff7d8", "Graphics observed"],
+    "f95c9821338f": ["e43e46afa131d83ce4eed5e916f6e532dd705f4e4fe6a3198cbf6731874458db", "Page content only"],
+    "eb5a3b6e9e49": ["916f35f86643b63857b22af6cf088a0a376d17c3406d375bc56896cabf895161", "Page content only"],
+    "aa8e6450e63a": ["6e7d182f03d11b01ad37dbcfa71226bf694c608cfa5ebe42954f5d500d931ca4", "Graphics observed"],
+    "d732d04c8f02": ["9c7cf0fb692319d961278e59af1a4a057e1f9f81f93e8ca4f0f832cbdc54655e", "Graphics observed"],
+    "b1c0830cd862": ["91aa18a3131dd6197df0f9d494e278b77cc087d9649fa62761c9be7228782581", "Graphics observed"],
+    "6a7c2d98bdb2": ["3282ed9358eb2f01a7b26d90109e424de64b5f19b133232f5c195da6c5ec5869", "Graphics observed"],
+    "46f4415395a7": ["9cee210e7f30cc29bfe260f4379fbc8964a82b6201914e9d22c526f940082ca8", "Graphics observed"],
+    "66562a41c218": ["008635ce03f4a6893902ad73831abcf7c3588b4b0e844d52306011132069d71f", "Canvas only"],
+    "8db998063647": ["64bdf0a6ca42d0b5d99e88fbb659cd249795cc78fc4c1babd76fd0e67225a1c5", "Graphics observed"],
+    "ec6f0794fe58": ["fcf533b4ed10b83fbb43aa770ac3f5c0b1576c52c74c316ef6268544ac300f44", "Canvas only"],
+    "30d3baf2251b": ["8981954b73f0921a5a666ec06193361b7acbb00e22fd27dae8905aa51f93a617", "Frame blocked"],
+    "89a604c802f4": ["c0e45589349be077b0ab32ac131dc083c116cf821d29e3c332e96d91ba76c081", "Graphics observed"],
+    "ef0cb26f7dcc": ["a494f41400549db8e5903a8a50bd6eca964a358ec46b5f9385a56a5b2c6495cd", "Graphics observed"],
+    "03bc21bafb21": ["1bd0c10ecfd3b8f1372163ea5cebd807ba812e1783ae4654050d70fc93efbb5a", "Graphics observed"],
+    "a8ce7e162abf": ["7ad490da5459d7073fadd873442cb1dc504002aa9bde103f52f37e9aa3b0c78e", "Graphics observed"],
+    "20dba7c3101d": ["881a1ee72276b8fde2cdf26eb7ad0416cf62b2b3de19d1aac6a7b29ee72181ee", "Canvas only"],
+    "e4b6f8ba5cf7": ["da7fa384d99933fa38777801cd3e8ec78a7df117fdf5236878a44ad17d700baa", "Graphics observed"],
+    "f86fc14b4fee": ["f996fafa3ed0be92442c2d6f2e3b0fca63712474eb8635447d7b0a5390edf2d4", "Frame blocked"],
+    "c24c0c2aa014": ["eb188b0db9575dd8334fadeef4085b707ec70165495c71bdea430b9919cbcf48", "Canvas only"],
+    "96e9e538f201": ["6a7d8e02cd7e24268c438cb165645969281c339327413244b1307404e2e4c5ee", "Canvas only"],
+    "94b7cd72e87e": ["44ff88a09f5dd5d3ea2e98acc19af4a51160c8a6b12319be1048831dc278b0a1", "Canvas only"],
+    "5a022f475ab1": ["25d87855ff49f996c9e3dcf0286a1a53d85493112383649faac34902231fdf77", "Canvas only"],
+    "10cac96d6514": ["13e39140c2503e81b9bfe803cf6e74b55aa324104250ef0e495419dde4fa6cd6", "Graphics observed"],
+    "b27eaba52730": ["ed3581acc742f14c3de26538236fd6c012d02f533ef3e663a7a52bb3b4043ff1", "Canvas only"],
+    "a74723e5911d": ["759331ea8febd3b800d24d41d04281ce60938c2b513d3e8024012fbe3416a9ef", "Canvas only"],
+    "19068000e4eb": ["b735d04ac096db33f583ebd8735cf3c211706e12c06f080456bcef378313ca76", "Graphics observed"],
+    "fbd49154a2b5": ["7f8221d67af4c6497f388eb0c9834f876bb6062d716e011d8622715144609d87", "Graphics observed"],
+    "b65d54684119": ["1a96bcbee22c7526ed7c8d626b7b06a1736b0e422e9406f9c012b3d8a7be5630", "Page content only"],
+    "3d58373608c6": ["fffd7a76f8d05612e4d528c5c4fff45487e113c5ffb7e246fbac63e616f23cbd", "Canvas only"],
+    "fa16372d1046": ["5416c744b5d0c985ee75ed619f604651dac63589fb2c53a5a41aa13e52a14533", "Canvas only"],
+    "a823bd2c501a": ["f46afb3151af3197aeebc7475c646f6b692a1490c6a3d6cab84b51fdb49a58f1", "Page content only"],
+    "0edb36d819f1": ["de956bd007b52c27fd90cbcff44769f692739066f7b964cbb1c03322d1a45791", "Graphics observed"],
+    "eab63025112e": ["813490e7c7a338e6c7ab9a1b9ac227e560fff2af1099f1f228ccd55901406020", "Graphics observed"],
+    "978b23c25878": ["d25de6017faa4276e7c69245935f1f0e706ce5752f7ed6421aab63634b16697e", "Canvas only"],
+    "6c1d322b8a2e": ["a94126c22f0d6c8af85ec999bff40f318b7ae0136bdc2450114d717dea0105e2", "Page content only"],
+    "578a079f09ec": ["e834887d98b9cc70e4097cbf951d1a2037c294dd1b6cab4ea04bf279a0cbfa9f", "Graphics observed"],
+    "72339da2d2cf": ["361a62484a4cf734e856e7106aa6ff115426e213a958aa5a52cb0092b59db31e", "Page content only"],
+    "949c4bf69c9a": ["0bf56ab5f5d0d246b7fc3fe2e9f20bd5ce22170c7be6df5d03ce05318dbc201b", "Frame blocked"],
+    "a97cbe8759e2": ["f725b850e382dcbf4f9b1a86d5f6d7076c1d6608bbb7618c7770e7ceb62f6262", "Frame blocked"],
+    "913413445405": ["12f3782b0b71468b02d244c1aab61c9f39fc5afcb8d6685c8a9325c7118edad4", "Frame blocked"],
+    "bc91752b9ee5": ["d4a8abc2484b1c0c2c22ee1e3b1fe82e2cae4fb71fdbfab354b11b2414e2c446", "Graphics observed"],
+    "53ac7d8265f4": ["2d0312ef953d7134f9246f595b4ada0de3bf4ad31d5a46fd7f9f0f186c99c736", "Canvas only"],
+    "b025500c294d": ["17888b335452f2d5f55fd3073c78656eda8e630dd19deb3789f065c312338e13", "Canvas only"],
+    "b6366e7abcc4": ["cbab4e5ed12b2540963d8a07111cf01a26ddc1e0b397be746deded2d358336d7", "Graphics observed"],
+    "ddf56e6d0717": ["6963c88e0f80ce6ccc3698ae9d8cc082d74f41f5720404d8ad2947e5da53b4ff", "Page content only"],
+    "0477278b746a": ["216242fd31633913f9dc887f1561b8601285e666e5b1b15e5773fc49297d3ed6", "Canvas only"],
+    "26c19174177f": ["30c8905d8adce2eaf013d18537a73e4497e466cfe0d302835ad44bcde352ebef", "Frame blocked"],
+    "d4a6739151fb": ["45988c8aa291a466ab2322aaba44163059e8c0865626612daec84fc1fccccce0", "Canvas only"],
+    "da564541986e": ["9219565bb660bbe9d687a7ad484ddbaf4635827c64fae116192695b1f6ba5717", "Page content only"],
+    "332eaaee488d": ["d8a6a7806e84b0c4a7e41fe10091fa53c3ec13196304b55b7458ec2def4c1009", "Canvas only"],
+    "747b97c5450e": ["b2e7907e737410ff0005b7c8f2a10a9b750362bf78a6181ab8e06b069b803257", "WebGPU required"],
+    "037814c6df21": ["25f10330287485a11fb04a35e658dfcbb3bc72d79cf4f682efa1738d9b25e497", "Frame blocked"],
+    "a244b037aa6e": ["d53fbe5c2edd6fcec8bbfa4a8e9efd531582e14cd2f3edc88f71b9322160a1a8", "Graphics observed"],
+    "36f09e08a4dd": ["c5f77f34c18552b480b2dbc9c3e06e03c87b3a33a83acf1489529a24e7fbf4ee", "Canvas only"],
+    "8b6ee0adc725": ["794ffe20ce0fd731567d6ee2b553f9e971cfd699054c0dfcdd9d17f9bc6e8bf6", "Graphics observed"],
+    "a89d3d475979": ["e6a256fd2e5d103fdf1f44f0b6be358cbf6d828107bcd07b5c2409b901877600", "Canvas only"],
+    "a9f2abbd1eaa": ["2f52a9f05e7ada21a3147a94cb91eef6efea2a87256326309e34e091ccf654c4", "Canvas only"],
+    "521b762c406f": ["622d273777cb30cdf7af5309f72b205aadfcf71fa20ba4c041e014dafdfae011", "Canvas only"],
+    "194ba9335935": ["af582f690d1428418cae4934f54a5b8280a2b038bf2ab9bebc6e0c2463678d2c", "Page content only"],
+    "b4dc44b59f68": ["d61d6588a36584b9c10647d1b3390fc7994ce513045ce00f23dd7177ee68b8c3", "Page content only"],
+    "d9fd9a6f0682": ["5fe8b145801a5e34103073738f82559adf454feb99a68eafa81a3843760ba0e3", "Graphics observed"],
+    "a0e8b648f33a": ["cda3927f1913d65b32aa96c177df125ef6b4c95b0cc7ec077fd0a601e58fd2a3", "Frame blocked"],
+    "7f1b146695ce": ["af8340eb37a12289b674b1caa9da649f40acef40f08773e9589d5992090e68d6", "Canvas only"],
+    "488369d3010c": ["df064cfa3dce40815c5ddcf24b605cd85acd407b9010c7e3b26608d9420a7c67", "Page content only"],
+    "5a7bf1eb690e": ["c37ad37de33d1cf331b1dcc90dc7354488a41ba6ecd89dfd204dfadf0bb2e294", "Load error"],
+    "55d410e92aac": ["5469604806576ce0d8edfe8c778bba8e65b272c404a5d77eecd9d40a87f1264d", "Graphics observed"],
+    "a043cc9692f4": ["94ef6781a2b58b75ac54701ebb30fd1a0c8de5d629df7aadf703fee2446f9660", "Graphics observed"],
+    "0a4a02d0e30d": ["87ab6c25dc32c7263854ade239226adbbbad2bf97d2672cdb16bdd38e0e241fb", "Frame blocked"],
+    "93467250f0aa": ["35001c4b6144dd319766695334e144e9772adaf86932dd7da93093207f5892f1", "Frame blocked"],
+    "1475643dfd6a": ["05b99bb1fcbb943c881ed0ba86d8c4dd379000e15272732c8972c2dcc3760c8a", "Page content only"],
+    "302c9c35d3fc": ["9639b2af0dc387cbb4c1ffc6add14b3b29a7b4ad37c332ee7e8c2734c4269488", "Canvas only"],
+    "1f2f511c6a02": ["c4896e136d37ba356f7f3d76ff0c7bd3fc5fa46b7e67f3d8f62f10698bd78a8c", "Frame blocked"],
+    "0039301e0023": ["cdc5f1d9aa093ea48d84edbba01a77d316df2fe85a279d1690a179e06a9fd7df", "Canvas only"],
+    "af91987f18bc": ["f9a2fc41827cbdcdf183dc85c9c893890a60d1ec0841c9f8a2522999286fbdb9", "Graphics observed"],
+    "48b6991ae2f2": ["cc1e9549193abcd1119e998062f58fa0a572f3d1c4f5b17e93ee96e0545b89cc", "Graphics observed"],
+    "9054c99c0fcb": ["4ec22bb91ec7b87563453c5f502e168a43e436d89c64419d9424516e51883599", "Graphics observed"],
+    "807afcd3d082": ["851ec1847fc9121bb60ffae19185c295c9860c318290a28d7caa38ec2af57d78", "Canvas only"],
+    "849a5e862768": ["cad3c6d7ee21d0fb432611e9f13e2b53f81ffe5072c41348225c2fdc93c2c5e5", "Page content only"],
+    "ad68fceb7beb": ["c89fbacb8a703e0129911425a4cb5f2b044c7888f0b028cbac6f4ea49d5b8ef0", "Graphics observed"],
+    "b24f7f6331e4": ["cd7978514bcc5ec13e2d61a60b93816607ca8587ff1fff97e43d03c77ec54ed6", "Graphics observed"],
+    "3ecf9e79434f": ["24f31338c563264b44e00d374b20182f20d34dbaa120f94603bd9d88b740fcfd", "Canvas only"],
+    "f85957b38ad8": ["6d9e70afd75a25cc01d3feb1c946a41fb83aba9f69b69b1cba519de0856ac8c6", "Canvas only"],
+    "e3cc3006f865": ["55c152e2df2d280b890d4e47cd1014854a756c816d5c5f0d0c6974c30016c772", "Graphics observed"],
+    "1f7300dfd8c8": ["9c22290c96f9e99af245fcd5f9d5ec4c411f9aeb3a5572e368af69330fba40e3", "Frame blocked"],
+    "8d4664dc526e": ["b0e18f966f0b0d29914b4c9f1651654c94f44c1baa947f6773b11dfc8ac2be24", "Canvas only"],
+    "4d38cde4755d": ["7bd37a14a2b82afbde0a512a4082833b695bb3e09697f1727037ec9ededb1b2c", "Graphics observed"],
+    "e62865ac2b9b": ["257092591f25ddd18d5757b8e981daed05fd25dc4d55754b43983205156015d5", "Frame blocked"],
+    "6c031e09e218": ["b4789a3d9cdb097ccec61834051fba3fc68c5baf8908a6cb0e6ecb3bf4b189ff", "Canvas only"],
+    "6da11a5d4b26": ["e04c11f00ac687700fb84cdb6b4a9c62da090cdb6b75c4e8fa8aa03066f8349c", "Graphics observed"],
+    "e85349608f5d": ["b4e2f149b8b9c30994c35d8d22bd196059b90d026b929950240711efc2485c4a", "Graphics observed"],
+    "010f1151ce71": ["97708719e214a78e24edc520295cdfa82f2f36ea6e85314d3b1575c458ee31cd", "Graphics observed"],
+    "855e69e311ed": ["b498156afb76a9a6a12f55f7a80c3d933e5d5fa053d7dca4d14c204a9bb56e66", "Graphics observed"],
+    "1aaede20e1ee": ["1ad9315f8a6cf8aa5bb0fa40194c091bbbd0528e5cbe4b6b3c0c9384221cf182", "Graphics observed"],
+    "c6735a171d9e": ["25762dbfbc13d94c6c10ca78ec381c2216e83b540ba3e029dd4610760f74b02d", "Canvas only"],
+    "03b55ecd994c": ["b64ed39c37d8de354926a9451ac3a3e568ffbf205a8c2a939c1a811fd618d1a4", "Frame blocked"],
+    "91fe186c4ef9": ["3d3b433d9dbc626a820b69ad4789299b97540b945de63a801048a88bbbcd0354", "Frame blocked"],
+    "90554bbf6b21": ["8c53e78def66c5daaa905edd45576daa8ac92fc55962ac5c7c2e5efb29351e2a", "Canvas only"],
+    "d20e2df603e4": ["aea1f09d9a7782ca65a1560b12dc1a71b258291fe060cf5c2e3a696b1bc626fa", "Canvas only"],
+    "489542439e07": ["55e6a3a0fa2aa22a62e729eaeefdc217c2594937e7a3a1afbe6e056e6dc05541", "Canvas only"],
+    "5fd1560a133c": ["cb6c9ed9c224c5fac7c057b72ea29120ca4f1c114eb0efb1a92bf0076c97cd4f", "Graphics observed"],
+    "1871be7d1f09": ["e363b1d886223d216d8931ae81227a8d7049af5132caa3bd6f1bf7258ca390ff", "Page content only"],
+    "14542ff79f15": ["7f5e1d357a3dc93c80f12424b98dbb019c14937f4ee4fee74d5c3dbdc65cb20b", "Graphics observed"],
+    "76c0bcf4197b": ["eb997c7747e5cff0a773d71882a9d162fcf8ea20ca17c2cadb988b0bcc383403", "Page content only"],
+    "757edc90a387": ["fcfa84f83f7a09510c2017156d12d8340da13d466fbb7cefa51bd70bc5d9bf3a", "Graphics observed"],
+    "5c9a8f851425": ["75c281d96a8420ac1a577d9596765d642f67d1ef33ba1f67802c32656597d736", "Graphics observed"],
+    "227755cd2406": ["6c32d372b9940d86fee14204355b25a588d4825f0bfe84d962cfc76cd7f580e7", "Graphics observed"],
+    "9decb6a08423": ["6821a856a1af1a1d80ad7cfc59fe8acdb7c8a27755fe923b46b1dffa83276e9e", "Canvas only"],
+    "b9ae22a093dd": ["57e4644898d6a96b8b137e6f0bbb1d456c5bd2334a2c99b1b8389d2b819e8b90", "Canvas only"],
+    "9a81a431311f": ["fdb6231aaf2a37d21afd20a71070542a8d261b2fd624aa4444274be8ee6efff4", "Page content only"],
+    "487182739510": ["caf5d9863d9858eda2a0a83502a94f58e1296f1e468d8f42afa40dc45c207961", "Canvas only"],
+    "f0d742926d96": ["7bf72f708467b0c692c0fd7d940b4643cc9becd2a4959af9c3a3574e19e71234", "Page content only"],
+    "121476d82423": ["b524f4c3d038c17f7f51470ff44b723d6ae7fcaaf41d25629073ba8ae2963b26", "Page content only"],
+    "a11f99943077": ["3ab2a2d6cc5dbe17b4fdf9510c2eea6de30d6401d27092975382270b4c8a93f6", "WebGPU required"],
+    "a68536ab70a0": ["2ee460aa0d1be1465ee8685d0484dff6469223c84b6fc0aaba4a0db857cfb84f", "Graphics observed"],
+    "babd9dab3fa6": ["91187d14fff3fcdd0cb8ba761343d271ec7bde1a85964e9ca74ed9c2b510ca9e", "Page content only"],
+    "c8f94ac78694": ["a146d55700f2a6e3456c3721968e0d684a5075a7764a6e8f28e245e324544ad9", "Graphics observed"],
+    "8d40365c8f71": ["265416533012870d99426c995406be8ea2fb2ab21eb4c7c10c3c8476426686eb", "Graphics observed"],
+    "6b69b13fbcfb": ["4f37ffb419ee15645241ee4d0c1d5c2712d9a6253228772d0f468203bb5353c5", "Canvas only"],
+    "5fec879de0ab": ["baff6df70f49a00626bfe78c23574c5647044eb27f888ea89c6a0a26da60678f", "Canvas only"],
+    "633ec0170c5e": ["c2a016cb415db65f4ba3a74df684daebbbcfd1c7dc57572565b7fec64ab4f343", "Page content only"],
+    "d063eac90608": ["cb48e229dfc7edb121da6f3f37c1507ddd79a6fc165a10910b7c9174c45ed8d9", "WebGPU required"],
+    "bc8b6ba83d84": ["f55f8790e9b1ddd8ebc5140fae004597dc769c867c4a23c364e726a840b63289", "Graphics observed"],
+    "928d77a07ef9": ["fe0fd340b7d0fc207a5c9bdd5885a7d581ebec98e1f8f9888c3fc2728fe9a299", "Page content only"],
+    "4dd13387503d": ["fde0e1afa2ba74aaa2a523edc8e628c74febf4c5f75dca7cad3dbb9dfeb99db5", "Graphics observed"],
+    "26b628a0a623": ["0fb71b78c0bc7f345532f5f293d15c5ace3c9bb9bcd3416ea5acb75203203880", "Graphics observed"],
+    "7d22b5252f1c": ["cae111edc25ead5e135da54502748a22037067b1904a7e936a90c2d690687e80", "Graphics observed"],
+    "418103d2353c": ["8c02ea97d178959706924e7902cabb62ea41aa135d45150d72c7d400acf6cb93", "Page content only"],
+    "40d23613bf27": ["766b10076b3fb2f9a725f2dbb7e5c2fe70d324fbef87e9afac485e7d8687890e", "Graphics observed"],
+    "e3a013f0e138": ["e9199d7539693f8fb7efe7a28eda77435e79045d6877976b1c007145e7b193e6", "Graphics observed"],
+    "0492c39504b9": ["f9e72281dd1f0c69575202bd01b5388d5c978d79a14b2b629109d21767932da2", "Canvas only"],
+    "ec06ea8e9719": ["15e974d6063006fb5d5f73ff9b63c5ca2c35ffb19d7034b289842e6a194c8213", "Page content only"],
+    "307a83b841c8": ["e3186ff43db54fbb9a4630732fa7ee8ae0319b1c0d8f2d8fc119e524c0da5c5e", "Page content only"],
+    "ca235d36747b": ["895a8910bbd911be5a6eeccd7d4d242df4e20c50f833d1c62a9baf0d8f9990be", "Page content only"],
+    "58785fe162cc": ["02244ed333ba759e30f140d0e47106972422e862907d0a6fb19036f219566d30", "Page content only"],
+    "dcd5e1c8caad": ["baa633339644feda669c4ab87e57ed32931ca4e71ad4101b8bc034c237639b26", "Canvas only"],
+    "c0f3f5c50be5": ["ce69fe680eff8216ec703ea30943d8bcf89cc21bebbf3e437007ae41a9ecb518", "Canvas only"],
+    "fc9df8efceec": ["8f03c302e1f6c1d651967706e8f40bbe338e34292a07021811af26f777ad0a7f", "Graphics observed"],
+    "ab0a8f5ae7a6": ["c75d74584e71a0f73393d120ccf574d267a33d8145df25bd698bcbe8e3d22172", "Page content only"],
+    "5c0c18eb5431": ["d8ac130e3e101454d23ea1d55662141b7a4f657e66a39782d512b07cac82ce20", "Graphics observed"],
+    "14886de2390d": ["e125b142e99cfaf03c2e158c91c653a2818fe59cf2a382fc2fa2b657de1d159f", "Canvas only"],
+    "fadf3be5590b": ["d7f258e51b6c949b83d6b9ce59abe325db1d515e0d3757e6f089af4358766eba", "Canvas only"],
+    "965f971ca369": ["13d510e24c969567b60988e5ffb07d3385de78a67c0e0227f227e3df638a2c52", "Canvas only"],
+    "6779c1695a4e": ["6724c6eab59c33d4cd20d9ffc4bcc123aab101cc811ce1bf6b442334eeb33267", "Canvas only"],
+    "33166ac2e97e": ["345729601b506b79fbb1e17a6925b97bdec14ae4be23c8f50fd02b872ad12fde", "Graphics observed"],
+    "a5f326a79f07": ["6c5fa1c315efa849b856706764b792268926d472168cd334189e3d09f2d93250", "Graphics observed"],
+    "fb86c4e484f8": ["d7fba08ee7c6be6b3cc9d0dff199527fc0244bfb088687decec00e28b9878f7c", "Frame blocked"],
+    "4507d1da591a": ["1115557f47307f81607439d5676447e9837f2e3277b4a22f8cec76b3e9a21480", "Graphics observed"],
+    "030e8a7e2812": ["1bfdaff34cb17db111237da1bffeece1a77de2288a82a318b5c459e72accfbab", "Graphics observed"],
+    "07066da3db99": ["ca55b5746a8f21c1563d8be23ee6239b49ec73c4fd9baae0b44cd5f7d44a0de8", "Graphics observed"],
+    "ff759acc25cf": ["0d7603d6749cc233ae5e883aea785380eb6ee925796202e77335ac50c6b2da27", "Graphics observed"],
+    "ef7a8f89730a": ["d521687bc314a55ff07ec81904487f23b3ac98c13d899dec424a40b10988dd30", "Graphics observed"],
+    "db9931de1994": ["7d7d03c7127181e6b417df664f3caec5788d6291e7aa52781b6e8fd936f5da47", "Canvas only"],
+    "11c39c6a966c": ["ac1884d3c996d06aba2d1d7a68cc8aa600686760879f0dcb5de4b5a19dd083fe", "Frame blocked"],
+    "29773e3b3cd1": ["e43772e1ab569209328cf2fb77e3f5c3ef0536a2e0dabac30d84548568ce4b4a", "Page content only"],
+    "d3286bef41ff": ["e3308fd1e5e9fec21869b1ee7541a91108f08ea9b61863b486d175c6e2c7964b", "WebGPU required"],
+    "305b67d51725": ["b1c4ec5b12c7d68615198bf41bfd4d2ad19803258b70deb1d59a0828c77d0b0a", "Graphics observed"],
+    "06f8662d93e0": ["666230ac8a78ce533c4a38d2695fd2994672ac74f3579df0348dc4f6c744f874", "Frame blocked"],
+    "c8bff650dcd7": ["fd2036409d66891fc7e346ed8f5db91840aed83967354f0ad8b36cc3cb4389a3", "Graphics observed"],
+    "f8408d2cb612": ["78b1055a1763c8b60a94920cf67056732be6ee2ae2c617360eee1bfa3f5675d2", "Graphics observed"],
+    "1972c896e01a": ["114666f85e67e48642aeed834a63733faba3322b4c8949176891467b4edf8e73", "Graphics observed"],
+    "f0af66485caf": ["74b1ae49e91b5b114c426b0634202f28145bd1d1bea848e33de3848a01505510", "Frame blocked"],
+    "bf9dc4e91984": ["ff13043762711e6c086cb7c6092251de817c0e307129ae1af9e698ff125fcdee", "Canvas only"],
+    "dfbb6f601bf6": ["fda6a5cc4fd99232811b89a0cfe29c57694d8794aa318648e6029504fab6005a", "Page content only"],
+    "ae258cae30af": ["621b3fcfbf708b1eb6601599242c010325eda07546f0cbdebb60a7d03d2d12ef", "Graphics observed"],
+    "6e6b107d727c": ["cf9a87719252f761647185792460efc80958b5598c5db96b9d95cae1df237be3", "Frame blocked"],
+    "573e980c10b0": ["fbfc3a026e0ebf4cd96982f2e8eea56815a68a7ef29083a14ebc4885124ad7b0", "Page content only"],
+    "8d35c51cfe3f": ["ca2b1d6b8edf0c186741cc3b1ed028aeedc6cc8bf6c015da45654f1f0920bb5b", "Page content only"],
+    "372c27acf127": ["edb7872515a5f7c786492c369e2e29be36f13d45ba29a450bc371d7698d9bcd2", "Graphics observed"],
+    "3b6f3c26cabe": ["2413de7858948e755ddd7fdda444f2128bd9940e0677d4542e862558c15c1356", "Page content only"],
+    "2c712eb426d9": ["73ff4bb1bececc278f9fbb17b551d05de106345baae656b3a4c68a131e3c5df5", "Page content only"],
+    "c7f704f99b03": ["6f5e618eaa805e1bc3893715b0740946908f9bfc373e8efe9456c30835aa944d", "Graphics observed"],
+    "585205411d2a": ["54b422ed3b26af4815feebc847d217611287d3991c47bf9b3a4cd8a881a8eda0", "Graphics observed"],
+    "ce56c2c4d721": ["dd6fa4b18d6b5acd25412b126ba06f259d29c9f83d560fd22bc6b134add8cee9", "Page content only"],
+    "ba5c3ff1aec0": ["28107e58dcf18bbb24d5d041b115accd29f8e2b5e2e94dcabe41bb75bd9e8b35", "Graphics observed"],
+    "364010c23a14": ["f0194833b4a52e5e01b13c753a09b5f1c52cd138aa404c24d0b97a6416ba541e", "Graphics observed"],
+    "e7d7c2c2d1cb": ["0b0c2b23aa1ce19082012e7438c8aedb2db7121a996e170179858a142ced173b", "Graphics observed"],
+    "63804435f1d7": ["d9e1699722a5712ffdcec40348bb93a74e35ac1c98baddf31dba665365dd59d9", "Graphics observed"],
+    "1b0c9ed4a7ee": ["df2c5bdae8550ee58dbecae490c41d7cc88df984ca849e52baf44415d13d028e", "Graphics observed"],
+    "bc737f2c4b3f": ["812512031f0204a8b6a882fb7d124ee3f232e7266f44452a966fb8e0ef869079", "Page content only"],
+    "52d4ba3b77e4": ["ba1663f18b6ef60e4be0250e7259d9b2a3f1513dd1525439641139179c7e4948", "Graphics observed"],
+    "0bb31bfc7cbe": ["cb878c8deb49bf74b39ae0b4ce3b56e3bf0b8f3cd6256f26657412ee09afa328", "Page content only"],
+    "5691341cf20c": ["6c279b30b4ec5ec6e7fa27d450cee1f29e8e78c9d04f5dac77e9ffad799ed1ab", "Canvas only"],
+    "e5c8395cc25f": ["0d5a84285dfe6a92f80272be609cfdd445eb69e6d43ae2e34f7042f9a73ecb93", "Graphics observed"],
+    "4ddb0d2cacfe": ["c388d0d415d375bacda9ebc3919dd65f8f5cc660cf89bd0b52b95bc5142f391d", "Page content only"],
+    "f500a5a51cf0": ["34dbe7c0397c5b19bc07fed8fcf3e3331aa32c09eb287d90a8f648af0c93a51b", "Page content only"],
+    "8b5f346be712": ["5a84474477524659d0c5a5afb8d0aa7ea2992f96b024fbe114a808e536caeb92", "Page content only"],
+    "7f91fc2258a0": ["8fa8691eb467b2718427b127001a412a46fc89066d11a4920af60ea0b268777d", "Page content only"],
+    "6608cbfc438c": ["2345333aa89415703ec9884913f8744b04aad47b1d49a69fe19277006a6fc91c", "Graphics observed"],
+    "f5ad56ae5f23": ["509968c2a9620b860de630f27351e2697ae76c5fe354146b522d45b41553f9d0", "Page content only"],
+    "d1bb9dc841c1": ["cfd8afa61fc01c832a14a87710ded25a2b78a45847c22ae903694f137cb7815d", "Graphics observed"],
+    "60221ea5beb4": ["0ea116c9fe684ecc9b534266d70d7dd582576ecab7d000299f9f67f7fd0ae1fb", "Graphics observed"],
+    "0136931156ce": ["10f604d4d3bbf75b42ce3ed9b2e37bd53731d623e5464d3c533ea851e1c43fe5", "Graphics observed"],
+    "c25366c6e0a1": ["27320f346e6db3db59292391ae20e9c60ba24248a3d40985380b8e66b6c8e172", "Graphics observed"],
+    "f81c836efbfd": ["109aead23365dfd74f45a94a7bbb2e6a24f9cea17e6230ce735b1b67f8fc2900", "Graphics observed"],
+    "91b861114c45": ["d4a9e1238ed79f10a2741f1e5edbed36761d4a5abb07e500b8b72695ce21b624", "Graphics observed"],
+    "d4370735a085": ["d75b3fdfe946e0531363e78786d742fcaee64bd1dc28e88e74d48213b61258cc", "Graphics observed"],
+    "34ff8537d734": ["c4aff7157629d30c25d2e46d9518e26b804e46840f44c996fdf6ddc4f7e8fd70", "Graphics observed"],
+    "89fd306719c3": ["3212dbc250e20a8ad24ea47ec47c0cff9a5126e9be686f714f70308ec67f786b", "Graphics observed"],
+    "40ebf1eecdfa": ["3b63c0be211a0f29d68463b083975d5a6b7acaf723218d1331c5fff371a30448", "Page content only"],
+    "5b78854f7917": ["f19a031174f3eb16b523a9754aa38ea40ccd8b50ca7e95a81560e939d2b84a83", "Canvas only"],
+    "ce0a450f5984": ["ce3957dbb22cf6eb2879807363b1d47957d94e946ac24b1bdc7687732afbb66a", "Frame blocked"],
+    "ae373729025a": ["58c658e4d39dcd6546b5ac857f8b44ac26e03dd49b13cc04f498f54fbaba8cdb", "Graphics observed"],
+    "3568b4caba24": ["539bd1bd4feef5e66a6af11e9c47232fb4c7024eef832b891e7ba6debf277222", "Graphics observed"],
+    "3a7c4228219f": ["1e7b105658aeb3bfce15f4d8bee95e9a7d0b44cc93f9c62a52d79e772b1cabd5", "Frame blocked"],
+    "bf17b66f68ad": ["ee37491fa3fede8df93507d92d10e2234a72c24bb293a0811e5fc35a111c1ce6", "Page content only"],
+    "63c4c1227933": ["b0ae52105872f6ef2cb386facb7441efb09faa738dcaf5ebefd0b13dad87adf1", "Graphics observed"],
+    "ceb28d1b8f51": ["1bbc14bb7347f0184d80f267757bf31e01808038c8b17880260039884eca88a1", "Canvas only"],
+    "8d519dad6689": ["be103a8844f19d2387de6a1b243e8be5a525d134282558c95cf31e8092800048", "Graphics observed"],
+    "51095b80dc09": ["df93120300c477e99fcb54c517c753089b1535df6080003301a930a7e06edbc8", "Page content only"],
+    "73fe51799e42": ["2cda86f62f019d22a6da7002dd0ebae71b4f19c8660463a3bb10226607ee498e", "Canvas only"],
+    "ce6e641bef85": ["6fa473b95269bf7b9cf97599be275570ef4bc63fa0b225656633e07a8a3726dd", "Graphics observed"],
+    "30eaf851e9aa": ["a1a4ba4a4d480e5ef8afc4e3a340694ba5b089453a9ce47e955045a5c7628b58", "Graphics observed"],
+    "4c761d524cfd": ["e25b839ef8ef6401d97233e153a38647536167a549d639ed4cf81af4ffde6599", "Frame blocked"],
+    "2529d7fcc076": ["aa5f7c3f667e841a2d6500e441148b91b73d4111e45ab7bde817e4367d21b877", "Graphics observed"],
+    "9da46753e5fd": ["bd7b69944520fc12e6669cdfd1fd512c5689673bc4fa73330caab122cfc0d834", "Graphics observed"],
+    "dac267b2f526": ["3175f7ba5ebfadeb7097ce20a62e30b0973110ca0c17ec083bc26c5da68a0227", "Graphics observed"],
+    "4c25ec0d37bc": ["337d9b1420054654674bf918181445fb8e2370f15a72e3f260b7173c779343f0", "Page content only"],
+    "116eb36e7c70": ["4c4d81ee4ff58a0b44e48132715500deeef337fe42a5cdd33c01a188c2173073", "Frame blocked"],
+    "bd1daaff2fad": ["6423fe882b0af2f252f62e069340a3e0e95c7b7f6b30eca13b87b91746ff26be", "Frame blocked"],
+    "367cdf9f272d": ["811bf9261b422fb5eaa48963e0b1d75d7004d514dda240448b9df7fd6aae3dde", "Frame blocked"],
+    "085ac81554ab": ["1d6bca9c0043019aeb98aef56edf072d3ead90d49a1b97a659aaa0b47fc8337a", "Frame blocked"],
+    "565487b53578": ["5d1a297ef018ad06cc5dc4b1b037a4a24162568e16b40a9d79c4572523fb6eea", "Frame blocked"]
+  },
+  "play": {
+    "a16ee7a62ec1": {
+      "method": "report",
+      "date": "2026-12-24",
+      "source": "https://neongamewall.com/game/bogotown",
+      "code": "MIT"
+    },
+    "a8ce7e162abf": {
+      "method": "report",
+      "date": "2026-12-24",
+      "source": "https://neongamewall.com/game/jakarta-pusat-drive"
+    },
+    "f86fc14b4fee": {
+      "method": "report",
+      "date": "2026-12-22",
+      "source": "https://neongamewall.com/game/kigali-drive"
+    },
+    "3d58373608c6": {
+      "method": "report",
+      "date": "2026-12-04",
+      "source": "https://neongamewall.com/game/sete-colinas"
+    },
+    "fa16372d1046": {
+      "method": "report",
+      "date": "2026-12-23",
+      "source": "https://neongamewall.com/game/boris-bikes",
+      "code": "MIT"
+    },
+    "ddf56e6d0717": {
+      "method": "report",
+      "date": "2026-12-21",
+      "source": "https://neongamewall.com/game/ruhrside"
+    },
+    "d4a6739151fb": {
+      "method": "direct",
+      "date": "2026-12-25",
+      "source": "https://nyc.somethingbig.ai/"
+    },
+    "332eaaee488d": {
+      "method": "report",
+      "date": "2026-12-23",
+      "source": "https://neongamewall.com/game/bike-around-nyc"
+    },
+    "a244b037aa6e": {
+      "method": "report",
+      "date": "2026-12-20",
+      "source": "https://neongamewall.com/game/miami-oh-simulator"
+    },
+    "5a7bf1eb690e": {
+      "method": "report",
+      "date": "2026-12-25",
+      "source": "https://neongamewall.com/game/ride-around-sf",
+      "code": "MIT"
+    },
+    "9054c99c0fcb": {
+      "method": "report",
+      "date": "2026-12-25",
+      "source": "https://neongamewall.com/game/fly-around-sg"
+    },
+    "1f7300dfd8c8": {
+      "method": "report",
+      "date": "2026-12-11",
+      "source": "https://neongamewall.com/game/stanford-simulator"
+    },
+    "1aaede20e1ee": {
+      "method": "direct",
+      "date": "2026-12-25",
+      "source": "https://coo.mx/"
+    },
+    "5fd1560a133c": {
+      "method": "report",
+      "date": "2026-12-25",
+      "source": "https://neongamewall.com/game/true-scale-earth",
+      "code": "AGPL-3.0-or-later"
+    },
+    "a11f99943077": {
+      "method": "report",
+      "date": "2026-12-22",
+      "source": "https://neongamewall.com/game/afterlight"
+    },
+    "a68536ab70a0": {
+      "method": "report",
+      "date": "2026-12-11",
+      "source": "https://neongamewall.com/game/slopwater"
+    },
+    "db9931de1994": {
+      "method": "report",
+      "date": "2026-12-17",
+      "source": "https://neongamewall.com/game/cdmx-eagle",
+      "code": "MIT"
+    },
+    "11c39c6a966c": {
+      "method": "report",
+      "date": "2026-12-22",
+      "source": "https://neongamewall.com/game/swing-city",
+      "code": "MIT"
+    },
+    "29773e3b3cd1": {
+      "method": "report",
+      "date": "2026-12-23",
+      "source": "https://neongamewall.com/game/fuji-drift",
+      "code": "MIT"
+    },
+    "d3286bef41ff": {
+      "method": "report",
+      "date": "2026-12-12",
+      "source": "https://neongamewall.com/game/koenji-station",
+      "code": "MIT"
+    },
+    "305b67d51725": {
+      "method": "report",
+      "date": "2026-12-12",
+      "source": "https://neongamewall.com/game/cayley-flight-simulator",
+      "code": "MIT"
+    },
+    "06f8662d93e0": {
+      "method": "direct",
+      "date": "2026-12-25",
+      "source": "https://teleoperator.mindblown.ai/"
+    },
+    "116eb36e7c70": {
+      "method": "report",
+      "date": "2026-12-08",
+      "source": "https://neongamewall.com/game/neon-zenith",
+      "code": "MIT"
+    },
+    "bd1daaff2fad": {
+      "method": "report",
+      "date": "2026-12-12",
+      "source": "https://neongamewall.com/game/formula-racer"
+    }
+  },
+  "assets": {
+    "a16ee7a62ec1": {
+      "repo": "juliannunezbarrero/bogotown",
+      "note": "ODbL streets, CC BY terrain and models, adapted CC BY-SA engine audio. Reconcile vehicle-level credits and sound notices before bundling.",
+      "blobs": {
+        "README.md": "1d7e0891d761b08096d6fe2dfab7772abff0d458",
+        "CREDITS.md": "afb544a78fdcb454d8e0eea482c2a776dc472cd8"
+      }
+    },
+    "eb5a3b6e9e49": {
+      "repo": "NatusPella/GDE-Groningen",
+      "note": "GPL code has separate CC BY-NC-SA content including screenshots. Review content scope before any redistribution.",
+      "blobs": {
+        "README.md": "3a1b0f85bd0ff6fe24ff8b41d6c4c18ab0e80dbc"
+      }
+    },
+    "ec6f0794fe58": {
+      "repo": "freaxnx01/game-rhyflitzer",
+      "note": "Model adaptations carry separate author credits. Check the complete vehicle list, attribution, engine and touch support.",
+      "blobs": {
+        "README.md": "d39fbadfe9e973d4e0f0fc13a40b39f948d124b1"
+      }
+    },
+    "b65d54684119": {
+      "repo": "ricardosilva1998/lisboa-walk",
+      "note": "Apache notice required. City assets do not ship with source. Check generated models, ODbL data, logos and rendering inside the sandbox.",
+      "blobs": {
+        "README.md": "8809b7f63b0d65d2057be993ac6e35b49ae2653c",
+        "CREDITS.md": "d31920651812d307b31527f0446157a58015a1c3"
+      }
+    },
+    "fa16372d1046": {
+      "repo": "terminum-labs/boris-bikes",
+      "note": "ODbL map, TfL, CC BY scans and OFL font notices. Keep the in-game credits and dist/licences.txt. Verify limited touch controls.",
+      "blobs": {
+        "README.md": "b31f62d560c347e0134692f9d90d67710ca14996"
+      }
+    },
+    "6c1d322b8a2e": {
+      "repo": "donmutti/city",
+      "note": "No verified code reuse grant. Review LiDAR, map provenance and all remaining assets before considering a build.",
+      "blobs": {
+        "README.md": "244897c3e67be3bf2cebf98349f59f51ab02385d"
+      }
+    },
+    "747b97c5450e": {
+      "repo": "mrdoob/slop-newyork",
+      "note": "NYC Open Data, MTA and OSM have separate notices. Check the WebGPU start on supported hardware. Test a fallback before enabling the full rotation.",
+      "blobs": {
+        "README.md": "82066b78e1803330a3995a9cca4db7173b050db5"
+      }
+    },
+    "5a7bf1eb690e": {
+      "repo": "asadbekdev/ride-around-sf",
+      "note": "Tile data and the city database carry separate terms. Credits list models, fonts and trademarks. Resolve frame load and preserve city and per-asset notices.",
+      "blobs": {
+        "README.md": "58fb32448a97ff1af77f2e07b6be7b288dce1298",
+        "public/credits.json": "8f3c78700200d1aa4b2bfa35ee5690984fe57d81"
+      }
+    },
+    "48b6991ae2f2": {
+      "repo": "linranff/GTA_SZ",
+      "note": "Project flags unresolved distribution of character models and other material. Keep external until the exact build excludes these or permission is documented.",
+      "blobs": {
+        "README.md": "cf00b1bb12d1e59dc77ca3ddb03f0a52365d56ba"
+      }
+    },
+    "5fd1560a133c": {
+      "repo": "isaiahmacadam/true-scale-earth",
+      "note": "AGPL with additional attribution terms and separate ODbL data. Review the source offer, persistent creator credit and separate media credit before use.",
+      "blobs": {
+        "README.md": "12bdf78b010ebf7db86206bf22bbc11b83d7a493",
+        "LICENSE-EXCEPTION.md": "2659c723d6112c96786f0c1364b6fb04280ca9a3"
+      }
+    },
+    "14886de2390d": {
+      "repo": "snowmaker/grip-school",
+      "note": "Original art CC BY. Check separate map, font and library notices, pin the web/assets tree and verify loading in an isolated frame.",
+      "blobs": {
+        "README.md": "1d2b5d687a1c5170873be55471ac0c0fa7b68d89",
+        "CREDITS.md": "1ed5d168caad3820fd0956c5504a87943f89daa3"
+      }
+    },
+    "965f971ca369": {
+      "repo": "snowmaker/bay-pilot",
+      "note": "Original media CC BY. Inventory external assets and Basis transcoder notices. Verify touch missions and bandwidth on a pinned build.",
+      "blobs": {
+        "README.md": "4728aa1986ec48bee62980b8f29809e6db6e7961",
+        "CREDITS.md": "83a048f595d3bc27c84850716a84a6a680d10f8d"
+      }
+    },
+    "ff759acc25cf": {
+      "repo": "snowmaker/road-zipper",
+      "note": "Original assets CC BY. Retain Three.js, font and elevation notices. Pin all static assets and verify steering and Escape on desktop and touch.",
+      "blobs": {
+        "README.md": "479653bfff921866cb7da75dd1e400c917f5b945",
+        "CREDITS.md": "c23b66e1ec09a277049d162fc48c65f66d6eae29",
+        "LICENSE-ASSETS.md": "f4e71e043011940b66b160b869b23367c8b88e2b"
+      }
+    },
+    "ef7a8f89730a": {
+      "repo": "greggman/gen-city-auto",
+      "note": "No code reuse grant verified. WebGPU runtime needs a compatible device check and a reviewed offline build.",
+      "blobs": {
+        "README.md": "62451b1aef97580ddcec5656300554fc09958598"
+      }
+    },
+    "db9931de1994": {
+      "repo": "nim442/cdmx-eagle",
+      "note": "Retain INEGI terrain attribution and bundled font notices. Check every model, graphics requirements and touch support against a fixed build.",
+      "blobs": {
+        "README.md": "b88299c807eb9c8d0329354b0ae97ed4b4b561ec",
+        "CREDITS.md": "5e2c5c4dc431dc661909a3aafcde3bc583fb65d8"
+      }
+    },
+    "11c39c6a966c": {
+      "repo": "earthtojake/swingverse",
+      "note": "Project excludes Jelly Games branding and characters and uses external radio. Do not bundle these. Check map notices and the frame block.",
+      "blobs": {
+        "README.md": "9b0246620dad1649dd3a2c08582695caa06d3077",
+        "LICENSE": "30be518b2415d9a7514d4bfb879c157d18673b6b"
+      }
+    },
+    "29773e3b3cd1": {
+      "repo": "diffusionstudio/fuji-drift",
+      "note": "Development notes estimate 170 MB on first visit. Review texture and model sources, server dependencies and a smaller offline build before testing touch.",
+      "blobs": {
+        "README.md": "6499daad8de963a3f1c1bef77b0ae3311be16abf",
+        "DEVELOPMENT.md": "10f208c2e767768507a18a1f562d27b0b003c66b"
+      }
+    },
+    "d3286bef41ff": {
+      "repo": "norio/tokyo-platform",
+      "note": "Separate VRM avatar terms, tracking models, posters and sounds. Test a camera-free first-person build with mobile graphics and verify poster credits.",
+      "blobs": {
+        "README.md": "ea346f100a958fb443f2ead9f65be311798d29e1",
+        "CREDITS.md": "58829b01e9047bc4758927d1b696e552092246f0"
+      }
+    },
+    "305b67d51725": {
+      "repo": "lauramionel/cayley-flight-simulator",
+      "note": "Terrain, weather and imagery have separate terms and external requests. Check tile access, attribution and offline behavior inside the sandbox.",
+      "blobs": {
+        "README.md": "d35481b8c3a7f901c095b8a3188a3759acb562a3"
+      }
+    },
+    "c8bff650dcd7": {
+      "repo": "shalenchanka/TheVilnius",
+      "note": "CC BY-SA city artwork excludes software, geographic data and third-party material. Review engine rights and individual datasets separately.",
+      "blobs": {
+        "README.md": "b8df0325e8e1edbed567f2daa9305af303fd9c53"
+      }
+    },
+    "f8408d2cb612": {
+      "repo": "johnsontamiwt/pelican-hk",
+      "note": "Original characters, story and artwork have separate CC BY-NC terms. Review any media and hosted player dependencies independently.",
+      "blobs": {
+        "README.md": "3c01c56015b8f6c1f20aefb25c11de5b00f741de",
+        "LICENSE-CONTENT.md": "35bbbd54012e6a8ac3280dd4696366cd4f5ac5be"
+      }
+    },
+    "1972c896e01a": {
+      "repo": "SimonSaysGiveMeSmile/gtasf.lol",
+      "note": "Model credits include CC0 character and vehicle assets. Verify source licensing and the remaining assets independently.",
+      "blobs": {
+        "README.md": "7bb651d5a7ebc300689ebfa600d3f773226adb62"
+      }
+    },
+    "f0af66485caf": {
+      "repo": "anythingeverything556-blip/browser-flight-sim",
+      "note": "Personal-use terms explicitly prohibit rehosting. Keep the official link. Any screenshot needs the official build, game name and link.",
+      "blobs": {
+        "README.md": "2602260987c7a482f7e024d19c6c8ba7860705c5",
+        "LICENSE": "f2ca8282458b14c26f5c1b57a2cae30acdf8f6cd",
+        "NOTICE.md": "2ff0f4c182e943fac535c736e164dc278167ca12"
+      }
+    },
+    "63804435f1d7": {
+      "repo": "LightYearZh/slop-wuhan",
+      "note": "Retain upstream code, ODbL database, CC BY footprints and terrain credits. Test a fixed local copy of the runtime data.",
+      "blobs": {
+        "README.md": "403d94f133edcf2632b97d7fdeb451153f15534a"
+      }
+    },
+    "40ebf1eecdfa": {
+      "repo": "mrubens/go-to-ann-arbor",
+      "note": "Retain upstream and map credits. Verify Bird feed, weather and other changing endpoints with networking disabled.",
+      "blobs": {
+        "README.md": "b7da3df55490a05e610f4bd506a20e8a45935856"
+      }
+    },
+    "bf17b66f68ad": {
+      "repo": "unable12/slop-sanfrancisco",
+      "note": "Pin Three.js and all city dependencies. Preserve upstream notice and map credits. Check WebGPU support and the city asset inventory.",
+      "blobs": {
+        "README.md": "712ae33fe97270be73e61f427c4f005453c54719",
+        "NOTICE.md": "8b9c7473967e450825393555b46b7362757259cb"
+      }
+    },
+    "51095b80dc09": {
+      "repo": "johnfewell/slop-toronto",
+      "note": "City data has ODbL and Toronto notices. The Royal Ontario Museum model is excluded from MIT. Resolve its rights or omit it.",
+      "blobs": {
+        "README.md": "466cbff12617bebf72a926ad05ada42024325570",
+        "CREDITS.md": "ddb56a4789fe8b55b0bad7796e1a83152b74ceff"
+      }
+    },
+    "4c761d524cfd": {
+      "repo": "backmeupplz/vancouver",
+      "note": "No verified code reuse grant. Reconcile Mapillary share-alike imagery and Canadian city and terrain notices.",
+      "blobs": {
+        "README.md": "79b0330a5bada87b3e6924bca1d57e41a316090f"
+      }
+    },
+    "4c25ec0d37bc": {
+      "repo": "mkturkcan/valdrada",
+      "note": "City tiles, pedestrian models and MetaHuman components have distinct terms. Identify the exact browser export and verify distribution rights for that subset.",
+      "blobs": {
+        "README.md": "66e7da8bddaf098c2448e922102dd6a92729f97f",
+        "LICENSING.md": "24119dd7f8d78aa15fb889ec71a3515f295ca1c9"
+      }
+    },
+    "116eb36e7c70": {
+      "repo": "billpwchan/neon-zenith",
+      "note": "CC BY vehicle and facade models, CC0 textures, OFL fonts and original audio. Preserve adaptation notices and resolve blocked framing before controls QA.",
+      "blobs": {
+        "README.md": "832011dd24f8bb4760b8f8e2fd87d2dc27fd301c",
+        "CREDITS.md": "f46316498f598d11b1339621bfb71e94c2acb718"
+      }
+    }
+  },
+  "qualified": {
+    "d3286bef41ff": {
+      "proof": [
+        {
+          "provider": "GitHub",
+          "unit": "GitHub stars",
+          "value": 222,
+          "date": "2026-12-25",
+          "source": "https://github.com/norio/tokyo-platform"
+        }
+      ]
+    },
+    "fa16372d1046": {
+      "proof": [
+        {
+          "provider": "GitHub",
+          "unit": "GitHub stars",
+          "value": 65,
+          "date": "2026-12-25",
+          "source": "https://github.com/terminum-labs/boris-bikes"
+        }
+      ]
+    },
+    "11c39c6a966c": {
+      "proof": [
+        {
+          "provider": "Neon Gamewall",
+          "unit": "outbound clicks",
+          "value": 7850,
+          "date": "2026-12-25",
+          "source": "https://neongamewall.com/game/swing-city"
+        },
+        {
+          "provider": "Jake Fitzgerald",
+          "unit": "unique devices",
+          "value": 500000,
+          "date": "2026-12-23",
+          "source": "https://x.com/earthtojake/status/2135544666070356141"
+        },
+        {
+          "provider": "GitHub",
+          "unit": "GitHub stars",
+          "value": 389,
+          "date": "2026-12-25",
+          "source": "https://github.com/earthtojake/swingverse"
+        }
+      ]
+    },
+    "a11f99943077": {
+      "proof": [
+        {
+          "provider": "Neon Gamewall",
+          "unit": "outbound clicks",
+          "value": 811,
+          "date": "2026-12-25",
+          "source": "https://neongamewall.com/game/afterlight"
+        }
+      ],
+      "gap": "Showcase credit establishes provenance. Obtain permission for the pool scene and sound design. Verify WebGPU and inventory input."
+    },
+    "332eaaee488d": {
+      "proof": [
+        {
+          "provider": "Neon Gamewall",
+          "unit": "outbound clicks",
+          "value": 2592,
+          "date": "2026-12-25",
+          "source": "https://neongamewall.com/game/bike-around-nyc"
+        },
+        {
+          "provider": "GGGames",
+          "unit": "plays",
+          "value": 304,
+          "date": "2026-12-25",
+          "source": "https://gggames.cc/game/ride-a-bike-through-new-york"
+        }
+      ],
+      "gap": "The ThreeRT adaptation excludes original game files. Request the official map, model and audio manifest. Check cycling controls and mobile camera."
+    },
+    "29773e3b3cd1": {
+      "proof": [
+        {
+          "provider": "GitHub",
+          "unit": "GitHub stars",
+          "value": 103,
+          "date": "2026-12-25",
+          "source": "https://github.com/diffusionstudio/fuji-drift"
+        }
+      ]
+    },
+    "3d58373608c6": {
+      "proof": [
+        {
+          "provider": "Neon Gamewall",
+          "unit": "outbound clicks",
+          "value": 5739,
+          "date": "2026-12-25",
+          "source": "https://neongamewall.com/game/sete-colinas"
+        }
+      ],
+      "gap": "Obtain a Lisbon build and street, vehicle and sound credits. Verify wheel and walking controls. No touch evidence in the catalog."
+    },
+    "116eb36e7c70": {
+      "proof": [
+        {
+          "provider": "GitHub",
+          "unit": "GitHub stars",
+          "value": 88,
+          "date": "2026-12-25",
+          "source": "https://github.com/billpwchan/neon-zenith"
+        }
+      ]
+    },
+    "db9931de1994": {
+      "proof": [
+        {
+          "provider": "GitHub",
+          "unit": "GitHub stars",
+          "value": 124,
+          "date": "2026-12-25",
+          "source": "https://github.com/nim442/cdmx-eagle"
+        }
+      ]
+    },
+    "bd1daaff2fad": {
+      "proof": [
+        {
+          "provider": "Neon Gamewall",
+          "unit": "outbound clicks",
+          "value": 729,
+          "date": "2026-12-25",
+          "source": "https://neongamewall.com/game/formula-racer"
+        },
+        {
+          "provider": "Mindblown",
+          "unit": "players",
+          "value": 25000,
+          "date": "2026-12-16",
+          "source": "https://x.com/mindblown_ai/status/2133343565849772387"
+        }
+      ],
+      "gap": "Verify track, car and branding permissions. Request an isolated offline race and test touch steering without online sessions."
+    },
+    "a244b037aa6e": {
+      "proof": [
+        {
+          "provider": "Neon Gamewall",
+          "unit": "players",
+          "value": 17475,
+          "date": "2026-12-20",
+          "source": "https://neongamewall.com/game/miami-oh-simulator"
+        }
+      ],
+      "gap": "Request game and campus asset terms and an isolated build. Verify guest entry, movement and vehicle controls without persistent identity."
+    },
+    "1aaede20e1ee": {
+      "proof": [
+        {
+          "provider": "Neon Gamewall",
+          "unit": "outbound clicks",
+          "value": 983,
+          "date": "2026-12-25",
+          "source": "https://neongamewall.com/game/coo"
+        }
+      ],
+      "gap": "Request model, map and audio permissions for the pigeon scene. Test Free roam entry and movement on both input modes."
+    },
+    "06f8662d93e0": {
+      "proof": [
+        {
+          "provider": "Neon Gamewall",
+          "unit": "outbound clicks",
+          "value": 5172,
+          "date": "2026-12-25",
+          "source": "https://neongamewall.com/game/teleoperator"
+        }
+      ],
+      "gap": "Request a reviewed self-contained build, vehicle and street asset notices and terms for the shared scene. Resolve blocked framing."
+    }
+  },
+  "browser": {
+    "5a7bf1eb690e": {"runs":[{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0},{"status":"scene-detected","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "3d58373608c6": {"runs":[{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0},{"status":"scene-detected","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "b65d54684119": {"runs":[{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0}]},
+    "d3286bef41ff": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "116eb36e7c70": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "747b97c5450e": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2"],"canvas":true,"actionAttempted":false,"errors":0},{"status":"loading","http":200,"contexts":["webgl2"],"canvas":false,"actionAttempted":false,"errors":0}]},
+    "fa16372d1046": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "1f7300dfd8c8": {"runs":[{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0}]},
+    "48b6991ae2f2": {"runs":[{"status":"needs-review","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "11c39c6a966c": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "db9931de1994": {"runs":[{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0},{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0}]},
+    "ef7a8f89730a": {"runs":[{"status":"needs-review","http":200,"contexts":["2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "a68536ab70a0": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "a8ce7e162abf": {"runs":[{"status":"unavailable","http":403,"actionAttempted":false,"errors":0}]},
+    "c8bff650dcd7": {"runs":[{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0}]},
+    "a16ee7a62ec1": {"runs":[{"status":"loading","http":200,"contexts":["webgl2"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "ddf56e6d0717": {"runs":[{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0}]},
+    "f0af66485caf": {"runs":[{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0}]},
+    "a11f99943077": {"runs":[{"status":"scene-detected","http":200,"contexts":[],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "305b67d51725": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "40ebf1eecdfa": {"runs":[{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0},{"status":"loading","http":200,"contexts":["webgl2","2d"],"canvas":false,"actionAttempted":false,"errors":0}]},
+    "5fd1560a133c": {"runs":[{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0}]},
+    "bd1daaff2fad": {"runs":[{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0},{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0}]},
+    "51095b80dc09": {"runs":[{"status":"unavailable","http":403,"actionAttempted":false,"errors":0}]},
+    "f86fc14b4fee": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2"],"canvas":true,"actionAttempted":true,"errors":0}]},
+    "a244b037aa6e": {"runs":[{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0},{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0}]},
+    "4c25ec0d37bc": {"runs":[{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0}]},
+    "332eaaee488d": {"runs":[{"status":"capture-failed","actionAttempted":false,"errors":0},{"status":"capture-failed","actionAttempted":false,"errors":0}]},
+    "d4a6739151fb": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "29773e3b3cd1": {"runs":[{"status":"loading","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":true,"errors":0},{"status":"loading","http":200,"contexts":["webgl2","2d"],"canvas":true,"actionAttempted":true,"errors":0}]},
+    "1aaede20e1ee": {"runs":[{"status":"scene-detected","http":200,"contexts":["webgl2"],"canvas":true,"actionAttempted":false,"errors":0}]},
+    "9054c99c0fcb": {"runs":[{"status":"capture-failed","http":200,"actionAttempted":false,"errors":0}]},
+    "06f8662d93e0": {"runs":[{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0},{"status":"no-scene","http":200,"contexts":[],"canvas":false,"actionAttempted":false,"errors":0}]}
+  }
+}

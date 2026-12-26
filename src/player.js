@@ -645,6 +645,7 @@ const LiveTour = (() => {
       if (job.limit) clearTimeout(job.limit);
       job.stage?.remove();
       job.stage = job.frame = null;
+      job.primed = false;
     }
     function cancelWarmup() {
       const job = upcoming;
@@ -680,6 +681,7 @@ const LiveTour = (() => {
     }
     function warm() {
       if (
+        active?.retired || upcoming ||
         !window.matchMedia?.("(pointer: fine)").matches ||
         document.hidden ||
         window.navigator?.connection?.saveData ||
@@ -807,6 +809,9 @@ const LiveTour = (() => {
       const destination = (at + games.length) % games.length;
       const game = gameAt(destination),
         w = byId.get(game.id);
+      // A phone layout, reduced data mode or loss of a fine pointer can
+      // invalidate desktop controls while a game waits. Keep verified bytes.
+      if (upcoming?.stage && !fastDesktop()) dropScene(upcoming);
       const reuse = upcoming?.game === game && !!upcoming.stage && (explicit || !paused(game));
       clear("skipped", reuse);
       position = destination;

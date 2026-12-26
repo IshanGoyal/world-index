@@ -1,9 +1,9 @@
 name: Measure Tab transitions
 on:
   workflow_dispatch:
-  push:
-    branches: [perf/instant-tour]
-    paths: ['src/player.js', 'tests/instant-browser.cjs', '.github/workflows/instant.yml']
+  pull_request:
+    branches: [main]
+    paths: ['src/player.js', 'play/play.js', 'play/play.css', 'tests/instant-browser.cjs', '.github/workflows/instant.yml']
 permissions:
   contents: read
 concurrency:

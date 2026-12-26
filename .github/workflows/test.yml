@@ -22,5 +22,5 @@ jobs:
       - run: node tests/tour-target.test.cjs
       - run: node tests/live-worlds.cjs
       - run: node tests/availability.test.cjs
-      - run: node --test tests/art.cjs tests/travel.cjs
+      - run: node --test tests/art.cjs tests/travel.cjs tests/eligibility.cjs tests/capture.cjs tests/capture-delta.cjs
       - run: node scripts/build.cjs
