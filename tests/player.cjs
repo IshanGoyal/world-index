@@ -1421,3 +1421,134 @@ test("unknown memory allows one standby only after fast play on a capable deskto
     h.ui.leave.onclick();
   }
 });
+
+test("campus paints interior textures on first use and scopes lighter shading to software", () => {
+  const campus = lineup.find(g=>g.credit==="harbin");
+  const html = `<head></head><script id="campus">(function(){
+    const qn={standard:{uniforms:{}},lambert:{vertexShader:ft.meshlambert_vert,fragmentShader:ft.meshlambert_frag}};
+    qn.physical={uniforms:dn([qn.standard.uniforms,{}]),vertexShader:"lit",fragmentShader:"physical"};
+    function Kt(n,e){return {width:n,height:e,getContext(){return {scale(){}}}}}
+    function Jt(data,options){return {source:{data},options}}
+    function Xt(n,e,t,i={}){const s=Kt(n,e),o=s.getContext("2d");return t(o,n,e),Jt(s,{repeat:i.repeat===!0,anisotropy:8})}
+    function Pp(){const e=Kt(1024,1024);return e}
+    const t={shadowMap:{},getContext:()=>({getExtension:()=>({}),getParameter:()=>gpu})},qc=1;
+    t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc;
+    return {room:Xt(1024,640,paint),ground:Pp(),shader:qn.physical};
+  }).call({save:{}})</script>
+  this.hud.setProgress(h,d),await Rc(),await Rc()
+  const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),
+  this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,
+  this.update(t),this.renderer.render(this.scene,this.camera)`;
+  const build = staged=>page(campus,[html],"key",origin,true,staged);
+  assert.match(build(false), /scheduler\?\.yield/);
+  assert.doesNotMatch(build(true), /scheduler\?\.yield/);
+  for (const gpu of ["Apple", "SwiftShader"]) {
+    let paints=0;
+    const source=build(false).split('<script id="campus">')[1].split('</script>')[0];
+    const {room,ground,shader}=vm.runInNewContext(source,{
+      gpu, dn:()=>({}), ft:{meshlambert_vert:"lite",meshlambert_frag:"diffuse"},
+      paint(ctx,w,h){paints++;assert.equal(w,1024);assert.equal(h,640)}
+    });
+    assert.equal(paints,0);
+    assert.equal(ground.width,gpu==="Apple"?1024:512);
+    assert.equal(shader.fragmentShader,gpu==="Apple"?"physical":"diffuse");
+    assert.equal(room.source.data.width,1024);
+    assert.equal(room.source.data.height,640);
+    assert.equal(paints,1);
+  }
+});
+
+test("both city adapters emit correctly wound textured walls and roofs, preserving each vertical offset", () => {
+  const input='<head></head><script id="build">renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\nconst sh = new THREE.Shape();\nsh.moveTo(b.pts[0], -b.pts[1]);\nconst ng = g.index ? g.toNonIndexed() : g;\ntin.push(ta); inf.push(ia);\n      g.dispose();</script>';
+  const game = lineup.find(g=>g.credit==="madrid");
+  const result = page(game,[input,""],"key",origin,true,false);
+  const helper = result.split("function ttFootprint(")[1].split("const ng = ttFootprint")[0];
+  const build = vm.runInNewContext("(function ttFootprint("+helper+")");
+  class Point { constructor(x,y) {this.x=x;this.y=y;} equals(b){return this.x===b.x&&this.y===b.y;} }
+  const THREE={Vector2:Point, ShapeUtils:{
+    isClockWise:p=>p[0].y===0,
+    triangulateShape:p=>[[0,2,1],[0,3,2]]
+  }};
+  for(const [pts,base] of [[[0,0,4,0,4,6,0,6,0,0],0], [[[0,6],[4,6],[4,0],[0,0]],8]]) {
+    const {position,normal}=build(THREE,pts,base,8).attributes;
+    assert.equal(position.count,36);
+    const P=position.array,N=normal.array;
+    for(let i=0;i<P.length;i+=9) {
+      assert(P[i+1]===base||P[i+1]===base+8);
+      const x=P[i+3]-P[i],y=P[i+4]-P[i+1],z=P[i+5]-P[i+2];
+      const u=P[i+6]-P[i],v=P[i+7]-P[i+1],w=P[i+8]-P[i+2];
+      assert((y*w-z*v)*N[i]+(z*u-x*w)*N[i+1]+(x*v-y*u)*N[i+2]>0);
+      assert((P[i]-2)*N[i]+(P[i+1]-base-4)*N[i+1]+(P[i+2]-3)*N[i+2]>0);
+    }
+  }
+});
+
+test("Roadster defers the outline mesh and keeps native surface materials on a hardware renderer", () => {
+  const game=lineup.find(g=>g.credit==="madrid");
+  const source=`renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true;
+const paint = new THREE.MeshPhysicalMaterial({color:"car",metalness:0.7,clearcoat:1});
+let cityMesh, cityEdges;
+cityEdges = new THREE.LineSegments();
+scene.add(cityEdges);
+function setStyle(real){cityEdges.visible = !real;}
+setStyle(true);
+({paint,setStyle});`;
+  const patched=page(game,[source,""],"key",origin,true,false);
+  function surface(opts) {return opts;}
+  for(const software of [false,true]) {
+    const added=[];
+    const renderer={shadowMap:{},getContext:()=>({getExtension:()=>({}),getParameter:()=>software?"SwiftShader":"GPU"}),setPixelRatio(){}};
+    const state=vm.runInNewContext(patched,{renderer, THREE:{MeshPhysicalMaterial:surface,MeshLambertMaterial:surface,LineSegments:class{}}, scene:{add:c=>added.push(c)},innerWidth:900,innerHeight:700,window:{devicePixelRatio:2}});
+    assert.equal(renderer.shadowMap.enabled,!software);
+    assert.equal(state.paint.color,"car");
+    assert.equal(state.paint.metalness,software?undefined:0.7);
+    assert.equal(added.length,0);
+    state.setStyle(false);state.setStyle(true);
+    assert.equal(added.length,1);
+    assert.equal(added[0].visible,false);
+  }
+});
+
+test("Cargo discards unseen title images, retaining all cab assets for desktop and standby", () => {
+  const game = lineup.find(g => g.credit==="oakland");
+  const html = [
+    "if(override==='1'||media.matches)return useTouch();",
+    'function x2(e,t,r){let i=document.getElementById("hero");i.decode()}var q2="oakland.daily.v1.";',
+    'function Xe(pe){if(s)return;pe>=ze',
+    'if(!document.documentElement.classList.contains("touch")){const {bakes,cabLines,...maps}=more}delete window.__berthAssets;',
+    '<picture id="hero" hidden aria-hidden="true"><img src="example"></picture>',
+  ].join("\n");
+  const render = staged=>page(game,[html],"test",origin,true,staged);
+  const old = globalThis.matchMedia;
+  try {
+    globalThis.matchMedia = () => ({matches:false});
+    const desktop=render(false);
+    assert(desktop.includes("cabLines,...maps"));
+    assert(!desktop.includes("i.decode()"));
+    assert(!desktop.includes("example"));
+    assert(desktop.includes("ttOpening&&"));
+    globalThis.matchMedia = () => ({matches:true});
+    assert(render(true).includes("cabLines,...maps"));
+    const phone=render(false);
+    assert(!phone.includes("cabLines,...maps"));
+    assert(!phone.includes("example"));
+    assert(phone.includes("return useTouch();"));
+    assert(phone.includes("delete window.__berthAssets;"));
+  } finally {
+    if (old) globalThis.matchMedia=old;
+    else delete globalThis.matchMedia;
+  }
+});
+
+test("Street initial Free Dig state is reused only by its own first button", () => {
+  const game = lineup.find(g => g.credit==="san-francisco");
+  const html = 's=re.load(i,{});ys(wf,{title:eb})';
+  const result=page(game,[html],"test",origin,true,false);
+  assert(result.includes('ttLevel===re.state'));
+  assert(result.includes('e==="free"&&ttLevel'));
+  assert(result.includes('ttLevel=null,re.state'));
+  assert(result.includes('if(eb){ys("free",{title:true'));
+  assert.equal(page(game,[html],"test",origin,false,false),html);
+});

@@ -663,6 +663,57 @@ const LiveTour = (() => {
         .replace(sport, `tourNear(F,V,ke.poly,2+De)&&(${sport})`)
         .replace(building, `Math.max(Math.abs(F-ke.x),Math.abs(V-ke.y))<=(ke.w+ke.d)/2+2*(Be+De)+1&&${building}`);
     }
+    // The host owns progress. Yield between expensive loading phases without
+    // forcing a whole display refresh for each invisible progress bar update.
+    if (!staged) html = html.replace("this.hud.setProgress(h,d),await Rc(),await Rc()",
+      "this.hud.setProgress(h,d),await (globalThis.scheduler?.yield?.() ?? new Promise(done=>setTimeout(done,0)))");
+
+    // Classroom blackboards, bookshelves and posters keep their original
+    // painters and dimensions. The first actual texture upload paints once,
+    // including when several meshes share the same Three.js texture source.
+    html = html.replace('function Xt(n,e,t,i={}){const s=Kt(n,e),o=s.getContext("2d");return t(o,n,e),Jt(s,{repeat:i.repeat===!0,anisotropy:8})}', `
+      function Xt(n,e,t,i={}) {
+        const texture=Jt(null,{repeat:i.repeat===!0,anisotropy:8});
+        const source=texture.source;
+        Object.defineProperty(source,"data",{configurable:true,enumerable:true,get(){
+          const canvas=Kt(n,e);
+          t(canvas.getContext("2d"),n,e);
+          Object.defineProperty(source,"data",{value:canvas,writable:true,configurable:true,enumerable:true});
+          return canvas;
+        }});
+        return texture;
+      }`);
+
+    // Reuse the bundled Lambert lighting shaders on software renderers.
+    // Their inputs are a subset of the scene's standard material uniforms.
+    // Keep wind, sun, room lights, window emission, normals and texture UVs.
+    const canvas = "function Kt(n,e){";
+    const physical = "qn.physical={uniforms:dn([qn.standard.uniforms,";
+    if ([canvas,physical,"vertexShader:ft.meshlambert_vert,fragmentShader:ft.meshlambert_frag"].every(token=>html.includes(token))) {
+      html = html.replace(canvas, `
+        let tourRaster=false;
+        function tourAtlas(w,h){
+          if(!tourRaster) return Kt(w,h);
+          const c=Kt(w/2,h/2);
+          c.getContext("2d").scale(.5,.5);
+          return c;
+        }
+        ${canvas}`)
+        .replace("this.tourAutoscale = tourCPU;", `
+          this.tourAutoscale = tourRaster = tourCPU;
+          if (tourCPU) {
+            qn.physical.vertexShader = qn.lambert.vertexShader;
+            qn.physical.fragmentShader = qn.lambert.fragmentShader;
+          }`)
+        .replace("t.anisotropy=o,t.minFilter=r,t.magFilter=a,t.generateMipmaps=l",
+          "t.anisotropy=tourRaster?1:o,t.minFilter=r,t.magFilter=a,t.generateMipmaps=l")
+        // Scale the large repeating surface textures only. Keep lettering,
+        // signs, the campus map and all room artwork at native resolution.
+        .replace("function Pp(){const e=Kt(1024,1024)", "function Pp(){const e=tourAtlas(1024,1024)")
+        .replace("function Op(){const t=Kt(2048,2048)", "function Op(){const t=tourAtlas(2048,2048)")
+        .replace('function Up(n,e,t){const o=Kt(1024,512),r=o.getContext("2d"),a=Kt(1024,512)',
+          'function Up(n,e,t){const o=tourAtlas(1024,512),r=o.getContext("2d"),a=tourAtlas(1024,512)');
+    }
     return html;
   }
 
@@ -671,6 +722,32 @@ const LiveTour = (() => {
   function machineLaunch(game, html, staged) {
     const software = '(()=>{try{const x=i.getExtension("WEBGL_debug_renderer_info");return !!x&&/swiftshader|llvmpipe|software/i.test(i.getParameter(x.UNMASKED_RENDERER_WEBGL))}catch{return false}})()';
     if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
+      // Do not decode a 1.85 MB title picture that is covered by the host.
+      // Retain the hero node for cleanup and the game's animated title view
+      // if the player returns to the menu later in this session.
+      const plate = '<picture id="hero" hidden aria-hidden="true">';
+      const title = 'function x2(e,t,r){let i=document.getElementById("hero")';
+      const at = html.indexOf(plate), end = html.indexOf('</picture>', at);
+      const titleStart = html.indexOf(title), titleEnd = html.indexOf('var q2="oakland.daily.v1."', titleStart);
+      if (titleStart >= 0 && titleEnd > titleStart && at > titleEnd && end > at) {
+        html = (html.slice(0,titleStart) +
+          'function x2(){return {show(){},hide(){},resize(){},live(){return true},start(fn){fn()}}}' +
+          html.slice(titleEnd,at+plate.length) + html.slice(end))
+          .replace('function Xe(pe){if(s)return;pe>=ze', 'let ttOpening=true;function Xe(pe){if(s)return;if(ttOpening&&l==="title"){requestAnimationFrame(Xe);return}ttOpening=false;pe>=ze');
+      }
+      // The phone edition never changes back to desktop. Preserve its normal
+      // useTouch() setup and omit the unused desktop-only maps from srcdoc.
+      const desktop = 'if(!document.documentElement.classList.contains("touch")){const {bakes,cabLines,...maps}=';
+      const marker = 'delete window.__berthAssets;';
+      const start = html.indexOf(desktop), stop = html.indexOf(marker, start);
+      const choose = "if(override==='1'||media.matches)return useTouch();";
+      if (!staged && start >= 0 && stop > start && html.includes(choose) &&
+          globalThis.matchMedia?.("(pointer: coarse), (max-width: 600px)").matches) {
+        html = (html.slice(0,start) + html.slice(stop)).replace(choose, "return useTouch();");
+      }
+      // Three's built-in diffuse shader keeps the original directional
+      // lighting, fog and maps. Never substitute a custom shader or env map.
+      html = html.replace('if(W){let Ke=Xi[W];', 'if(W){let Ke=e.ttDiffuse&&x.type==="MeshStandardMaterial"&&!R&&!Object.hasOwn(x,"onBeforeCompile")?Xi.lambert:Xi[W];');
       // The native play button already draws the cab. On cold entry, avoid a
       // full render from the unused berth camera. Keep the staged cab draw.
       if (!staged) html = html.replace(',ae(),We("loading").remove(),requestAnimationFrame(Xe)',
@@ -691,16 +768,25 @@ const LiveTour = (() => {
         // to transparent, so the shader uses its real ocean and sky lighting.
         .replace('e.setQuality(an[o])', 'e.setQuality(n==="auto"&&e.software?{...an[o],ttLite:true,mirror:64,maxPixels:240000}:an[o])')
         .replace('function fe(ae){Ve=ae,P.configure(ae),z.configure(ae),qe()}',
-          'function fe(ae){o.shadowMap.enabled=!ae.ttLite;Ve=ae,P.configure(ae),z.configure(ae),qe()}')
+          'function fe(ae){o.shadowMap.enabled=!ae.ttLite;o.ttDiffuse=!!ae.ttLite;Ve=ae,P.configure(ae),z.configure(ae),qe()}')
         .replace('r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)', 'r.shadowMap.enabled&&r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)');
       // Skip the phone renderer's separate shadow pass from the first
       // draw on CPU renderers, without waiting for six slow frames.
       const phone = "u.configure(Do),Object.assign(u.sun.shadow.camera";
       if (html.includes(phone) && html.includes("X=Do.pixelRatio;function H()")) {
-        html = html.replace(phone, 'const ttCPU='+software+';a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
+        html = html.replace(phone, 'const ttCPU='+software+';a.ttDiffuse=ttCPU;a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
           .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.8:Do.pixelRatio;function H()');
       }
     } else if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
+      // Cold launch chooses Free Dig immediately. Build that exact state
+      // once, without constructing the unseen tutorial. Keep the native
+      // button and play transition. Suppress only the initial title photo.
+      const first = 'ys(wf,{', level = 's=re.load(i,';
+      if (!staged && html.includes(first) && html.includes(level)) {
+        html = html.replace(level, 's=e==="free"&&ttLevel&&ttLevel===re.state?(ttLevel=null,re.state):re.load(i,')
+          .replace(first, 'var ttLevel;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});ttLevel=re.state}else ys(wf,{')
+          .replace('<div class="frontArt" aria-hidden="true"></div>\n    <div class="frontShade"', '<div class="frontArt" aria-hidden="true" style="background-image:${Ee?"":"none"}"></div>\n    <div class="frontShade"');
+      }
       // Keep the authored scene, material colors, work lights, HUD and
       // excavation geometry. Skip the dynamic shadow pass, its scene walk,
       // and the optional reflected asphalt and weathering shaders on CPU.
@@ -708,7 +794,8 @@ const LiveTour = (() => {
       if (html.includes(renderer)) {
         html = html.replace(renderer, 'const ttCPU='+software+';'+renderer)
           .replace('s=Om(714),r=Om(984,!0);o.shadowMap.enabled=!0',
-            's=Om(714,false,ttCPU?256:512),r=Om(984,true,ttCPU?256:512);o.shadowMap.enabled=!ttCPU')
+            's=Om(714,false,ttCPU?256:512),r=Om(984,true,ttCPU?256:512);o.ttDiffuse=ttCPU;o.shadowMap.enabled=!ttCPU')
+          .replace('if(O){let Te=hs[O];', 'if(O){let Te=e.ttDiffuse&&S.type==="MeshStandardMaterial"&&!R&&!Object.hasOwn(S,"onBeforeCompile")?hs.lambert:hs[O];')
           .replace('l=new Ds,f=gv(l),u=hE(s,r)', 'l=new Ds,f=ttCPU?()=>{}:gv(l),u=hE(s,r)')
           .replace('let x=A5(u,d.uniforms),g=new P0', 'let x=ttCPU?{light(){},time(){}}:A5(u,d.uniforms),g=new P0')
           .replace('let V=d.draw(c,O.g,B,b.g,T.F,J.t,q)', 'let V=ttCPU?null:d.draw(c,O.g,B,b.g,T.F,J.t,q)')
@@ -717,6 +804,55 @@ const LiveTour = (() => {
       }
     }
     return html;
+  }
+
+  // Both reviewed city maps extrude simple polygons without bevels or holes.
+  // Emit just the position and normal streams consumed by their own mergers.
+  // Keep Three's triangulator and each game's original floor and roof heights.
+  function ttFootprint(THREE, points, base, height) {
+    const p = [];
+    for (let i = 0; i < points.length; i++) {
+      const [x,z] = Array.isArray(points[i]) ? points[i] : [points[i],points[++i]];
+      if (!p.length || p.at(-1).x !== x || p.at(-1).y !== -z) p.push(new THREE.Vector2(x,-z));
+    }
+    if (p.length && p[0].equals(p.at(-1))) p.pop();
+    if (!THREE.ShapeUtils.isClockWise(p)) p.reverse();
+    const faces = THREE.ShapeUtils.triangulateShape(p, []);
+    const count = (p.length + faces.length) * 6;
+    const positions = new Float32Array(count * 3), normals = new Float32Array(count * 3);
+    const top = base + height;
+    let n = 0;
+    function put(a, y, nx, ny, nz) {
+      positions[n] = a.x; normals[n++] = nx;
+      positions[n] = y;   normals[n++] = ny;
+      positions[n] = -a.y; normals[n++] = nz;
+    }
+    for (const [i,j,k] of faces) {
+      for (const v of [i,j,k]) put(p[v], top, 0,1,0);
+      for (const v of [k,j,i]) put(p[v], base, 0,-1,0);
+    }
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i], b = p[(i+1)%p.length], dx = b.x-a.x, dz = a.y-b.y;
+      const len = Math.hypot(dx,dz) || 1, nx = dz/len, nz = -dx/len;
+      put(a,base,nx,0,nz); put(a,top,nx,0,nz); put(b,base,nx,0,nz);
+      put(b,base,nx,0,nz); put(a,top,nx,0,nz); put(b,top,nx,0,nz);
+    }
+    return {attributes:{position:{count,array:positions},normal:{array:normals}}};
+  }
+
+  // Preserve all maps, opacity, tint, emissive and light sources on CPU.
+  // Use diffuse lighting there to avoid separate metal and clearcoat shaders.
+  function cityMaterials(source, anchor) {
+    if (!source.includes(anchor)) return source;
+    return source.replaceAll("new THREE.MeshStandardMaterial(", "ttSurface(")
+      .replaceAll("new THREE.MeshPhysicalMaterial(", "ttSurfacePhysical(")
+      .replace(anchor, anchor + `
+        function ttDiffuse({roughness,metalness,envMapIntensity,clearcoat,clearcoatRoughness,...opts}){
+          return new THREE.MeshLambertMaterial(opts);
+        }
+        function ttSurface(opts){return ttSoftware?ttDiffuse(opts):new THREE.MeshStandardMaterial(opts);}
+        function ttSurfacePhysical(opts){return ttSoftware?ttDiffuse(opts):new THREE.MeshPhysicalMaterial(opts);}
+      `);
   }
 
   function page(game, [html, script, three, map], key, origin, preview = false, staged = false) {
@@ -734,12 +870,26 @@ const LiveTour = (() => {
             const gl=renderer.getContext(), ext=gl.getExtension("WEBGL_debug_renderer_info");
             ttSoftware=!!ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
           } catch {}
-          renderer.setPixelRatio(ttSoftware ? 1 : Math.min(window.devicePixelRatio, 2));`)
+          renderer.setPixelRatio(ttSoftware ? Math.min(1,Math.sqrt(300000/Math.max(1,innerWidth*innerHeight))) : Math.min(window.devicePixelRatio, 2));`)
           .replace("(function env() {", "(function env() { if (ttSoftware) return;")
           .replace("sun.shadow.mapSize.set(2048, 2048);", "sun.shadow.mapSize.setScalar(ttSoftware ? 512 : 2048);")
           .replaceAll("maxT >= 4096 ? 4096 : 2048", "!ttSoftware && maxT >= 4096 ? 4096 : 2048")
           .replace("Math.min(8, renderer.capabilities.getMaxAnisotropy())", "ttSoftware ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy())")
           .replace("if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintPlan);", "");
+        html = cityMaterials(html, "renderer.outputEncoding = THREE.sRGBEncoding;")
+          .replace("renderer.shadowMap.enabled = true;", "renderer.shadowMap.enabled = !ttSoftware;")
+          .replace("const N = Math.round(PW * PH / 70);", "const N = ttSoftware?8192:Math.round(PW * PH / 70);")
+          .replace(/const sh = new THREE\.Shape\(\);\s+sh\.moveTo\(b\.pts\[0\][\s\S]{1,440}?const ng = g\.index \? g\.toNonIndexed\(\) : g;/,
+            () => `${ttFootprint}\nconst ng = ttFootprint(THREE,b.pts,0,b.h);`)
+          .replace("tin.push(ta); inf.push(ia);\n      g.dispose();", "tin.push(ta); inf.push(ia);");
+        // The alternate white model is only reachable through the style control.
+        // Avoid hashing every triangle for its outline before the first drive.
+        if (html.includes("cityEdges.visible = !real;") && html.includes("scene.add(cityEdges);")) {
+          html = html.replace("let cityMesh, cityEdges;", "let cityMesh, cityEdges, ttOutline;")
+            .replace("cityEdges = new THREE.LineSegments", "ttOutline = () => { cityEdges = new THREE.LineSegments")
+            .replace("scene.add(cityEdges);", "scene.add(cityEdges); };")
+            .replace("cityEdges.visible = !real;", "if(!real && !cityEdges) ttOutline(); if(cityEdges) cityEdges.visible = !real;");
+        }
         // Stage the actual chase view once before the relay's fence. No
         // animation loop, simulated inputs, or gameplay advance in standby.
         if (staged) html = html.replace("setStyle(true);", `setStyle(true);
@@ -749,6 +899,24 @@ const LiveTour = (() => {
       }
     }
     if (preview && game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {
+      const ratio = "renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));";
+      if (script.includes(ratio)) {
+        script = script.replace(ratio, `
+          let ttSoftware=false;
+          try {
+            const gl=renderer.getContext(), ext=gl.getExtension("WEBGL_debug_renderer_info");
+            ttSoftware=!new URLSearchParams(location.search).has('hq') && !!ext &&
+              /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+          } catch {}
+          renderer.setPixelRatio(ttSoftware?Math.min(1,Math.sqrt(280000/Math.max(1,innerWidth*innerHeight))):Math.min(devicePixelRatio||1,1.75));`);
+        script = cityMaterials(script, "renderer.outputColorSpace=THREE.SRGBColorSpace;")
+          .replace("t.anisotropy=4;", "t.anisotropy=ttSoftware?1:4;")
+          .replace("let usePost=true;", "let usePost=!ttSoftware;")
+          .replace("init(w,h){", "init(w,h){if(!usePost)return;")
+          .replace("degraded=false,nvgMix=0", "degraded=ttSoftware,nvgMix=0")
+          .replace(/const shape=new THREE\.Shape\(\);\s+shape\.moveTo\(pts\[0\][\s\S]{1,430}?parts\.push\(geo\);/,
+            () => `${ttFootprint}\ntry{parts.push(ttFootprint(THREE,pts,b.h,b.h))}catch{continue}`);
+      }
       // The 118 lamp sites share a single glow. Text, tint and orientation
       // fully specify each neon texture. Neither cache outlives this game.
       script = script.replace("function glowSprite(", "let ttHalo; function glowSprite(")
@@ -763,19 +931,6 @@ const LiveTour = (() => {
           function ttPaintSign(text,color,vertical){`)
         // Avoid compiling the empty menu's shaders before the map resolves.
         .replace("updateHUD();\nframe();", "updateHUD();\nrequestAnimationFrame(frame);")
-        .replace('loadCity().then(()=>{', `
-        if(!FORCE_HQ){
-          let software=false;
-          try {
-            const gl=renderer.getContext(), ext=gl.getExtension("WEBGL_debug_renderer_info");
-            software=ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
-          } catch {}
-          if(software){
-            degraded=true;usePost=false;
-            renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
-          }
-        }
-        loadCity().then(()=>{`)
         // On software WebGL keep signs, glow and character lighting but avoid
         // unrolling a shader loop over every sign across the entire district.
         .replace("scene.add(l);neonLights.push(l);", "if(!degraded){scene.add(l);neonLights.push(l);}");

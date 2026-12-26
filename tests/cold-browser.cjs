@@ -25,6 +25,12 @@ async function launch(game, build) {
       isMobile:touch, hasTouch:touch, serviceWorkers:"block", acceptDownloads:false
     });
     page.setDefaultTimeout(125000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.name + " " + error.message.slice(0,140)));
+    page.on("console", msg => {
+      if (msg.type() === "error" && /shader error|program not valid|INVALID_OPERATION|failed to compile/i.test(msg.text()))
+        errors.push(msg.text().slice(0,350));
+    });
     await page.route("**/*", route => {
       const url = new URL(route.request().url());
       if (url.origin !== base) return route.abort();
@@ -54,7 +60,29 @@ async function launch(game, build) {
     await frame.locator("canvas").first().waitFor({state:"attached"});
     assert(await frame.locator("canvas").evaluateAll(cs => cs.some(c =>
       c.clientWidth>180 && c.clientHeight>100 && c.width>0 && c.height>0)));
-    console.log("COLD", game.credit, build, JSON.stringify({...data,controls}));
+    const gameFrame = await (await page.locator("#screen iframe").elementHandle()).contentFrame();
+    const phases = await gameFrame.evaluate(() => {
+      const nav = performance.getEntriesByType("navigation")[0];
+      return {parseMs:Math.round(nav?.domContentLoadedEventEnd||0), frameAge:Math.round(performance.now())};
+    });
+    console.log("COLD", game.credit, build, JSON.stringify({...data,controls,...phases}));
+    // Reject blank output and shader errors even if the native HUD is present.
+    // Sample only local, isolated game output after the timer has stopped.
+    const shot = await page.screenshot({type:"png"});
+    const colors = await page.evaluate(async bytes => {
+      const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(bytes),ch=>ch.charCodeAt(0))],{type:"image/png"}));
+      const c = document.createElement("canvas"), ctx=c.getContext("2d");
+      c.width=48; c.height=32;
+      ctx.drawImage(bitmap,bitmap.width*.2,bitmap.height*.25,bitmap.width*.6,bitmap.height*.5,0,0,48,32);
+      bitmap.close();
+      const p=ctx.getImageData(0,0,48,32).data;
+      const values=new Set();
+      for(let i=0;i<p.length;i+=4)values.add((p[i]>>3)*1024+(p[i+1]>>3)*32+(p[i+2]>>3));
+      return values.size;
+    }, shot.toString("base64"));
+    console.log("SCENE",game.credit,build,colors,"sampled colors");
+    assert.deepEqual(errors.slice(0,3),[]);
+    assert(colors>4,"empty central viewport");
     return {...data,controls};
   } finally { await browser.close(); }
 }
