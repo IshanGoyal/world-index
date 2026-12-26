@@ -1,0 +1,37 @@
+name: Review missing world covers
+on:
+  workflow_dispatch:
+  push:
+    branches: [perf/instant-tour]
+    paths: ['scripts/capture.cjs', '.github/workflows/capture.yml']
+permissions:
+  contents: read
+concurrency:
+  group: covers-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Screen public scenes in disposable sandboxed Chrome sessions
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          node --test tests/capture.cjs
+          node scripts/capture.cjs "${{ matrix.batch }}" 12
+      - name: Save unpublished covers and review evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: cover-review-${{ matrix.batch }}
+          path: test-results/covers/
+          retention-days: 7
+          if-no-files-found: warn
