@@ -324,11 +324,11 @@ const LiveTour = (() => {
       modal.close();
       returnTo?.focus({ preventScroll: true });
     }
-    function fail() {
+    function fail(reason = "Couldn’t load this world.") {
       cancelWarmup();
       clear();
       $("loading").hidden = false;
-      $("loadText").textContent = "Couldn’t load this world. Try again or skip ahead.";
+      $("loadText").textContent = reason + " Try again or skip ahead.";
       $("retry").hidden = false;
       $("loading").classList.remove("waiting");
       next.focus({ preventScroll: true });
@@ -356,13 +356,18 @@ const LiveTour = (() => {
       upcoming = null;
       const session = (active = {
         controller: cached?.controller ?? new AbortController(),
-        timer: setTimeout(fail, 30000),
+        timer: setTimeout(() => fail("Download timed out."), 30000),
       });
       try {
         let files = cached && (await cached.files);
         if (active !== session) return;
         if (!files) files = await read(game, session.controller);
         if (active !== session) return;
+        // Large scenes can spend longer compiling shaders in software than
+        // fetching the game. The player stays responsive during both phases.
+        clearTimeout(session.timer);
+        $("loadText").textContent = "Starting " + w.name + "…";
+        session.timer = setTimeout(() => fail("Graphics took too long to start."), 90000);
         const frame = (session.frame = document.createElement("iframe"));
         session.key = crypto.randomUUID();
         frame.setAttribute(
@@ -415,7 +420,7 @@ const LiveTour = (() => {
           leave();
           break;
         case "error":
-          fail();
+          fail("This game couldn’t start in your browser.");
           break;
         case "ready":
           if ($("loading").hidden) return;
