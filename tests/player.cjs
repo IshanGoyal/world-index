@@ -137,12 +137,13 @@ test("a failed WebGL setup reports an error before the game starts", () => {
 
 // Each host gets a private module instance and three one-file fixtures.
 // A fetch stays pending until the test responds, even after cancellation.
-function host({ random = Math.random, storage, eligible = 3, disabled = [], site = origin, boot, ...options } = {}) {
+function host({ random = Math.random, storage, localStorage, eligible = 3, disabled = [], site = origin, boot, ...options } = {}) {
   const window = target(),
     deadlines = new Set(),
     requests = [],
     timers = new Set();
   window.sessionStorage = storage;
+  window.localStorage = localStorage;
   const document = {
     ...target(),
     body: {},
@@ -319,12 +320,54 @@ test("a random entry rotates the entire reviewed order once and keeps retries in
   }
 });
 
-test("reload excludes the last visited world, even after advancing beyond the opener", () => {
+function store() {
   const memory = new Map();
-  const storage = {
-    getItem: (key) => memory.get(key),
+  return {
+    getItem: (key) => memory.get(key) ?? null,
     setItem: (key, value) => memory.set(key, value),
   };
+}
+
+test("fresh tabs draw every opener once per cycle, including across manual travel", () => {
+  const localStorage = store();
+  const titles = [];
+  for (let i = 0; i < 6; i++) {
+    const h = host({ preview: true, localStorage, storage: store(), random: () => 0.999999 });
+    h.player.start();
+    titles.push(h.ui.liveTitle.textContent);
+    if (i === 2) {
+      h.player.advance();
+      assert.equal(h.ui.liveTitle.textContent, "two");
+      h.ui.retry.onclick();
+    }
+    h.ui.leave.onclick();
+  }
+  assert.deepEqual(titles, ["three", "two", "one", "three", "two", "one"]);
+  // At a cycle boundary, drawing the first item must still skip the last opener.
+  const next = host({ localStorage, storage: store(), random: () => 0 });
+  next.player.start();
+  assert.equal(next.ui.liveTitle.textContent, "two");
+  next.ui.leave.onclick();
+});
+
+test("sampling each equal-probability branch covers all six three-world permutations", () => {
+  const orders = new Set();
+  for (const a of [0, 0.5, 0.999999]) for (const b of [0, 0.999999]) {
+    const storage = store(), titles = [];
+    for (const draw of [a, b, 0]) {
+      const h = host({ storage, random: () => draw });
+      h.player.start();
+      titles.push(h.ui.liveTitle.textContent);
+      h.ui.leave.onclick();
+    }
+    assert.equal(new Set(titles).size, 3);
+    orders.add(titles.join());
+  }
+  assert.equal(orders.size, 6);
+});
+
+test("manual visits do not consume a draw or skip the last unseen opener", () => {
+  const storage = store();
   const initial = host({ storage, random: () => 0 });
   initial.player.start();
   initial.ui.liveNext.onclick();
@@ -332,27 +375,57 @@ test("reload excludes the last visited world, even after advancing beyond the op
   initial.ui.leave.onclick();
   const reload = host({ storage, random: () => 0.49 });
   reload.player.start();
-  assert.equal(reload.ui.liveTitle.textContent, "one");
+  assert.equal(reload.ui.liveTitle.textContent, "three");
   reload.ui.leave.onclick();
-  reload.player.start("one");
-  assert.equal(reload.ui.liveTitle.textContent, "one");
+  reload.player.start("two");
+  assert.equal(reload.ui.liveTitle.textContent, "two");
   reload.ui.leave.onclick();
   reload.player.start();
   assert.equal(reload.ui.liveTitle.textContent, "two");
+  reload.ui.livePrev.onclick(); // Last visited one, but last automatic opener two.
   reload.ui.leave.onclick();
+  reload.player.start();
+  assert.equal(reload.ui.liveTitle.textContent, "three");
+  reload.ui.leave.onclick();
+});
+
+test("malformed storage cannot inject, duplicate or enable a disabled opener", () => {
+  for (const raw of ["{", "null", '{"last":"one","seen":"one"}',
+    '{"last":"one","seen":["mismatch","two","one","one","unreviewed"]}']) {
+    const localStorage = store();
+    localStorage.setItem("tab-tourist.openers.v1", raw);
+    const h = host({ localStorage, disabled: ["two"], random: () => 0 });
+    h.player.start();
+    const first = h.ui.liveTitle.textContent;
+    h.ui.leave.onclick();
+    h.player.start();
+    assert.deepEqual([first, h.ui.liveTitle.textContent].sort(), ["one", "three"]);
+    h.ui.leave.onclick();
+  }
+});
+
+test("an unwritable local store cannot shadow the session shuffle across reloads", () => {
+  const localStorage = { getItem: () => null, setItem() { throw new Error("quota"); } };
+  const storage = store();
+  for (const expected of ["one", "two", "three", "one"]) {
+    const h = host({ storage, localStorage, random: () => 0 });
+    h.player.start();
+    assert.equal(h.ui.liveTitle.textContent, expected);
+    h.ui.leave.onclick();
+  }
 });
 
 test("blocked storage still avoids consecutive starts on the same page", () => {
   const blocked = () => {
     throw new Error("storage disabled");
   };
-  const h = host({ storage: { getItem: blocked, setItem: blocked }, random: () => 0 });
-  h.player.start();
-  assert.equal(h.ui.liveTitle.textContent, "one");
-  h.ui.leave.onclick();
-  h.player.start();
-  assert.equal(h.ui.liveTitle.textContent, "two");
-  h.ui.leave.onclick();
+  const storage = { getItem: blocked, setItem: blocked };
+  const h = host({ storage, localStorage: storage, random: () => 0 });
+  for (const expected of ["one", "two", "three", "one"]) {
+    h.player.start();
+    assert.equal(h.ui.liveTitle.textContent, expected);
+    h.ui.leave.onclick();
+  }
 });
 
 test("a single eligible game can repeat and an unavailable request never opens another", () => {
@@ -1219,6 +1292,72 @@ test("a paused random opener rotates, and an unreachable health service leaves t
   }
 });
 
+test("a late health hold replaces a pending opener without losing the prior draw", async () => {
+  const localStorage = store(), storage = store();
+  const tab = () => host({ localStorage, storage, preview: true, random: () => 0 });
+  const first = tab();
+  first.player.start();
+  assert.equal(first.ui.liveTitle.textContent, "one");
+  first.player.advance();
+  first.ui.leave.onclick();
+
+  const h = host({ site:"https://tabtourist.com", preview:true, localStorage, storage, random:()=>0 });
+  h.player.start();
+  assert.equal(h.ui.liveTitle.textContent, "three", "avoid the previous opener and last visit");
+  h.requests[0].resolve({ ok:true, json:async()=>({paused:["three"],manual:["three"]}) });
+  await h.api.healthReady;
+  assert(h.requests[1].signal.aborted);
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  assert.equal(h.ui.liveCount.textContent, "1 / 3");
+  assert(h.press("Tab", {shiftKey:true}));
+  assert.equal(h.ui.liveTitle.textContent, "one", "Back must skip the paused opener");
+  h.ui.leave.onclick();
+
+  const recovered = tab();
+  recovered.player.start();
+  assert.equal(recovered.ui.liveTitle.textContent, "three", "the blocked opener remains unseen");
+  recovered.ui.leave.onclick();
+});
+
+test("late health after Shift+Tab back to the opener must not start a second shuffle", async () => {
+  const localStorage = store();
+  let draws = 0;
+  const h = host({ site:"https://tabtourist.com", localStorage, preview:true, random:()=> (draws++,0) });
+  h.player.start();
+  const state = localStorage.getItem("tab-tourist.openers.v1");
+  assert(h.press("Tab"));
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  assert(h.press("Tab", {shiftKey:true}));
+  assert.equal(h.ui.liveTitle.textContent, "one");
+  h.requests[0].resolve({ok:true,json:async()=>({paused:["one"],manual:[]})});
+  await h.api.healthReady;
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  assert.equal(draws, 1);
+  assert.equal(localStorage.getItem("tab-tourist.openers.v1"),state);
+  h.ui.leave.onclick();
+});
+
+test("an all-paused response releases a provisional opener without undoing another tab", async () => {
+  for (const otherTab of [false, true]) {
+    const localStorage = store();
+    const h = host({ site:"https://tabtourist.com", localStorage, preview:true, random:()=>0 });
+    h.player.start();
+    if (otherTab) {
+      const newer = host({ localStorage, random:()=>0 });
+      newer.player.start();
+      assert.equal(newer.ui.liveTitle.textContent,"two");
+      newer.ui.leave.onclick();
+    }
+    h.requests[0].resolve({ok:true,json:async()=>({paused:["one","two","three"],manual:[]})});
+    await h.api.healthReady;
+    assert(!h.dialog.open);
+    const next = host({ localStorage, random:()=>0 });
+    next.player.start();
+    assert.equal(next.ui.liveTitle.textContent, otherTab ? "three" : "one");
+    next.ui.leave.onclick();
+  }
+});
+
 test("campus renders only standby titles, preserving lighting on hardware and requiring gameplay frames", async () => {
   const game = lineup.find(g => g.credit === "harbin");
   // Exercise the substitutions against a synthetic scene only.
@@ -1567,7 +1706,7 @@ test("an early verified opener issues one request and keeps transfer time in the
   for (const direct of [true,false]) {
     let draws=0,timing;
     const h=host({site:"http://127.0.0.1:8023",boot:{hash:direct?"#world=two":""},
-      random:()=>{draws++;return 0.3},preview:true,prepare:true,onReady:(w,t)=>timing=t});
+      random:()=>{draws++;return 0.4},preview:true,prepare:true,onReady:(w,t)=>timing=t});
     assert.equal(h.requests.length,1);
     assert(!h.screen.frame);
     h.window.now=160;
@@ -1618,4 +1757,22 @@ test("machine adapters keep shader selection paired with the original material d
       assert(!actual.includes(".ttDiffuse"));
     }
   }
+});
+
+test("preparing an opener preserves the shuffle cycle and honors last-minute changes in another tab", () => {
+  const key="tab-tourist.openers.v1", localStorage=store();
+  const settings={site:"http://127.0.0.1:8023",boot:{},preview:true,random:()=>0,localStorage};
+  const first=host(settings);
+  assert.equal(localStorage.getItem(key),null);
+  first.player.start();
+  assert.equal(first.ui.liveTitle.textContent,"one");
+  const next=host(settings);
+  assert.deepEqual(JSON.parse(localStorage.getItem(key)).seen,["one"]);
+  const secondTab=host(settings);
+  secondTab.player.start();
+  assert.equal(secondTab.ui.liveTitle.textContent,"two");
+  next.player.start();
+  assert.equal(next.ui.liveTitle.textContent,"three");
+  assert(next.requests[0].signal.aborted);
+  assert.deepEqual(JSON.parse(localStorage.getItem(key)).seen,["one","two","three"]);
 });

@@ -623,7 +623,9 @@ document.addEventListener("keydown", (e) => {
       clearQuery();
     } else if (state.map) {
       e.preventDefault();
-      if (state.placeId) mapView.pick("");
+      // Rebuilds replace the focused place controls. Return to the city when
+      // leaving a detail, but keep focus in search if Escape was pressed there.
+      if (state.placeId) mapView.pick("", !!e.target.closest?.("#mapFocus, #mapItems, #unplaced"));
       else toggleMap();
     } else if (e.target === $("q")) $("q").blur();
   }

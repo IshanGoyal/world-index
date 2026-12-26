@@ -151,7 +151,7 @@ const HostedPlayer = (() => {
           if (wrapper !== box) return;
           // Cross-origin load events also fire for blocked content.
           clearTimeout(timer);
-          status.textContent = "Select the game to focus. Blank screen? Retry or open original.";
+          status.textContent = "";
         });
         child.src = active.hostedUrl;
         doc.body.append(child);

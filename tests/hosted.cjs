@@ -18,7 +18,7 @@ test("homepage controls resolve and the underlying tour cannot take keyboard foc
   const html=read("index.html"),app=read("play/play.js");
   const ids=[...html.matchAll(/\bid="([\w-]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
-  assert.match(html, /id="playHere"[^>]*>Play here/);
+  assert.match(html, /id="playHere"[^>]*><span class="label">Play here<\/span>/);
   assert.match(html, /data-scope="live"[^>]*>Play here<span id="playHereMatches" hidden>/);
   assert.match(html, /id="status" role="status"/);
   assert.match(app,/playFilter\.getAttribute\("aria-pressed"\)/);

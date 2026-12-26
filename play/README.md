@@ -2,9 +2,9 @@
 
 Serve the repository root with a static HTTP server and open `/`. The detailed catalog and map are at `/catalog.html`. Links to `/play/` redirect to the homepage.
 
-The player chooses one of five [reviewed builds](../TOUR.md) at random. A shared link like [Madrid](https://tabtourist.com/roadster-thrust) starts at that world. Once inside a game, press Tab to advance or Shift+Tab to retrace your visits. In Under the Street, X toggles X-ray. Changing worlds restarts the game.
+The player chooses one of five [reviewed builds](../TOUR.md) at random without replacement across ordinary visits and new tabs. The browser stores the previous opener and the IDs already drawn this cycle. A shared link like [Madrid](https://tabtourist.com/roadster-thrust) starts at that world. Once inside a game, press Tab to advance or Shift+Tab to retrace your visits. In Under the Street, X toggles X-ray. Changing worlds restarts the game.
 
-Click the running tab or press Escape to browse the full directory. The current game stays mounted in its own view. Resume, Escape and the logo take you back. Games can continue running while you browse. In search, Tab accepts the gray completion. Up and Down move between matches, Enter opens the selection and Escape returns to the world. The pink play symbol launches here. A diagonal arrow opens the original. **Play here** filters the directory to the in-page rotation.
+Click the running tab or press Escape to browse the full directory. The current game stays mounted in its own view. Resume, Escape and the logo take you back. Games can continue running while you browse. In search, Tab accepts the gray completion. Up and Down move between matches, Enter opens the selection and Escape returns to the world. Pink launches a tour world. Blue launches a creator-hosted game on request. A diagonal arrow opens the original. **Play here** shows both kinds of playable worlds. **Touch** includes tour builds with tested touch controls and other worlds marked touch in the catalog. The map opens in a separate tab to keep your game running.
 
 The passport records successful starts on this browser only. Clear stamps from the passport. Share uses a link to the selected world on HTTP(S). When running a downloaded HTML file it shares the creator’s URL so a local path stays private.
 

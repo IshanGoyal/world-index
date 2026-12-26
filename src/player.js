@@ -709,6 +709,19 @@ const LiveTour = (() => {
         .replace('function Up(n,e,t){const o=Kt(1024,512),r=o.getContext("2d"),a=Kt(1024,512)',
           'function Up(n,e,t){const o=tourAtlas(1024,512),r=o.getContext("2d"),a=tourAtlas(1024,512)');
     }
+    // The pinned road index already includes the full road half-width plus
+    // eight metres on all sides. Vegetation requests at most 4.2 additional
+    // metres. The candidate's own cell therefore contains every possible hit.
+    const roads = "function y(F,V){const se=[];for(let me=Math.floor(F/p)-1;me<=Math.floor(F/p)+1;me++)for(let Be=Math.floor(V/p)-1;Be<=Math.floor(V/p)+1;Be++){const De=b.get(v(me,Be));if(De)for(const qe of De)se.push(g[qe])}return se}";
+    if (html.includes("const p=28,b=new Map,v=(F,V)=>F*92837111^V*689287499;") &&
+        html.includes("se=Math.min(F.ax,F.bx)-F.half-8,ve=Math.max(F.ax,F.bx)+F.half+8") &&
+        html.includes("me=Math.min(F.ay,F.by)-F.half-8,Be=Math.max(F.ay,F.by)+F.half+8")) {
+      html = html.replace(roads, `
+        const tourRoads = new Map(), tourEmpty=[];
+        for (const [key,ids] of b) tourRoads.set(key,ids.map(id=>g[id]));
+        function y(F,V){return tourRoads.get(v(Math.floor(F/p),Math.floor(V/p))) || tourEmpty}
+      `);
+    }
     return html;
   }
 
@@ -873,6 +886,22 @@ const LiveTour = (() => {
           .replace(/const sh = new THREE\.Shape\(\);\s+sh\.moveTo\(b\.pts\[0\][\s\S]{1,440}?const ng = g\.index \? g\.toNonIndexed\(\) : g;/,
             () => `${ttFootprint}\nconst ng = ttFootprint(THREE,b.pts,0,b.h);`)
           .replace("tin.push(ta); inf.push(ia);\n      g.dispose();", "tin.push(ta); inf.push(ia);");
+        // A 4K plan has 130,000 individual dust marks. Sample different native
+        // resolution patches from one grain atlas at the same density, retaining
+        // all roads, signage, the larger oil stains and the texture dimensions.
+        const dust = /for \(let i = 0; i < N; i\+\+\) \{ g\.fillStyle = Math\.random\(\) < 0\.5[^\n]*?g\.fillRect\(Math\.random\(\) \* PW, Math\.random\(\) \* PH, s, s\); \}/;
+        html = html.replace(dust, original => `
+          if (PW < 4096) { ${original} } else {
+            const grain = makeCanvas(1024,1024,(g,PW,PH)=>{
+              const N = Math.round(PW * PH / 70);
+              ${original}
+            });
+            for(let y=0;y<PH;y+=256) for(let x=0;x<PW;x+=256) {
+              const sx=1+Math.floor(Math.random()*766), sy=1+Math.floor(Math.random()*766);
+              g.drawImage(grain,sx,sy,256,256,x,y,256,256);
+            }
+            grain.width=grain.height=0;
+          }`);
         // The alternate white model is only reachable through the style control.
         // Avoid hashing every triangle for its outline before the first drive.
         if (html.includes("cityEdges.visible = !real;") && html.includes("scene.add(cityEdges);")) {
@@ -907,6 +936,21 @@ const LiveTour = (() => {
           .replace("degraded=false,nvgMix=0", "degraded=ttSoftware,nvgMix=0")
           .replace(/const shape=new THREE\.Shape\(\);\s+shape\.moveTo\(pts\[0\][\s\S]{1,430}?parts\.push\(geo\);/,
             () => `${ttFootprint}\ntry{parts.push(ttFootprint(THREE,pts,b.h,b.h))}catch{continue}`);
+      }
+      // Keep the exact same triangles and road order without creating a
+      // BufferGeometry, two attributes and two temporary buffers per segment.
+      const ribbon = /const g=new THREE\.BufferGeometry\(\);\s+g\.setAttribute\('position',new THREE\.BufferAttribute\(new Float32Array\(\[([\s\S]{1,190}?)\]\),3\)\);[\s\S]{1,190}?roadParts\.push\(g\);/;
+      if (ribbon.test(script) && script.includes("mergeInto(roadParts)")) {
+        script = script.replace("const roadParts=[];", `
+          const roadXYZ=new Float32Array(data.roads.reduce((n,[,,pts])=>n+Math.max(0,pts.length-1)*18,0));
+          let roadEnd=0;`)
+          .replace(ribbon, (_,values) => "roadXYZ.set(["+values+"],roadEnd); roadEnd+=18;")
+          .replace("const roadMesh=new THREE.Mesh(mergeInto(roadParts),", `
+          const roads=new THREE.BufferGeometry(), normal=new Float32Array(roadEnd);
+          for(let y=1;y<roadEnd;y+=3) normal[y]=1;
+          roads.setAttribute("position",new THREE.BufferAttribute(roadXYZ.subarray(0,roadEnd),3));
+          roads.setAttribute("normal",new THREE.BufferAttribute(normal,3));
+          const roadMesh=new THREE.Mesh(roads,`);
       }
       // The 118 lamp sites share a single glow. Text, tint and orientation
       // fully specify each neon texture. Neither cache outlives this game.
@@ -1014,12 +1058,42 @@ const LiveTour = (() => {
   }
 
   const lastKey = "tab-tourist.last-world";
-  function choose(available, last) {
-    if (last == null) {
-      try { last = window.sessionStorage?.getItem(lastKey); } catch {}
+  const openerKey = "tab-tourist.openers.v1";
+  function drawOpener(raw, available, sample, games, lastId) {
+    let prior;
+    try { prior = JSON.parse(raw || "null"); } catch {}
+    // The saved IDs only subtract from the approved pool. A new game is
+    // unseen, and storage can never introduce a new game or change its order.
+    const valid = typeof prior?.last === "string" && Array.isArray(prior.seen) &&
+      prior.seen.includes(prior.last) && prior.seen.every(id => typeof id === "string");
+    const seen = new Set(valid ? games.filter(g => prior.seen.includes(g.id)).map(g => g.id) : []);
+    const last = valid ? prior.last : null;
+    const allowed = available.filter(g => available.length === 1 || g.id !== last);
+    let pool = allowed.filter(g => !seen.has(g.id));
+    if (!pool.length) {
+      seen.clear();
+      pool = allowed;
     }
-    const choices = available.filter(game => game.id !== last);
-    return choices.length ? choices[Math.floor(Math.random()*choices.length)] : available[0];
+    // Manual travel is a preference only. Never skip the final unseen
+    // opener or repeat the last opener just because somebody pressed Tab.
+    if (pool.length > 1) pool = pool.filter(g => g.id !== lastId);
+    const game = pool[Math.floor(sample * pool.length)];
+    seen.add(game.id);
+    return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };
+  }
+
+  // Predict the same draw without consuming a slot. The authoritative draw
+  // rereads storage at start in case another tab just advanced the cycle.
+  function predict(games, sample) {
+    let lastId;
+    try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
+    for (const name of ["localStorage", "sessionStorage", null]) {
+      try {
+        const store = name && window[name];
+        if (name && !store) continue;
+        return drawOpener(store?.getItem(openerKey), games, sample, games, lastId).game;
+      } catch {}
+    }
   }
 
   // Fetch the opener alongside the catalog and directory modules. This is
@@ -1028,7 +1102,9 @@ const LiveTour = (() => {
     if (!localMirror || document.hidden || travel.catalogRoute(location.hash)) return;
     const available = lineup.filter(g => !g.disabled);
     const id = travel.sharedId(available.map(g=>g.id), location.hash, location.pathname);
-    const game = id ? available.find(g=>g.id===id) : choose(available);
+    if (!available.length) return;
+    const sample = id || available.length === 1 ? 0 : Math.random();
+    const game = id ? available.find(g=>g.id===id) : predict(available,sample);
     if (!game || remote.has(game.id)) return;
     const controller = new AbortController();
     const started = performance.now();
@@ -1040,7 +1116,7 @@ const LiveTour = (() => {
         controller.abort();
       }
     }, 30000);
-    return {game, files, controller, started, timer, id};
+    return {game, files, controller, started, timer, id, sample};
   }
   let opening = globalThis.document?.currentScript?.hasAttribute?.("data-launch") &&
     typeof Travel !== "undefined" ? begin(Travel) : undefined;
@@ -1056,6 +1132,7 @@ const LiveTour = (() => {
     const games = ordered.length ? ordered : eligible;
     const modal = $("player"), next = $("liveNext");
     let screen = $("screen");
+    let openerMemory = "", pendingOpener;
     const history = [];
     const canFocus = () => !preview || options.canFocus?.() !== false;
     const focus = () => {
@@ -1079,12 +1156,46 @@ const LiveTour = (() => {
     }
     const paused = (game) => remote.has(game.id) || failures(game.id) >= 2;
 
-    // Rotate the reviewed order once per tour. The counter, Back and warmup
-    // all use the same starting point, even when the tour wraps around.
+    // Shuffle only the entry point. The counter, Back and warmup continue to
+    // follow the same reviewed order, even when the tour wraps around.
     const gameAt = (at) => games[(offset + at) % games.length];
-    function randomStart() {
-      if (games.length === 1) return 0;
-      return games.indexOf(choose(games.filter(game => !paused(game)), lastId) ?? games[0]);
+    function rememberVisit(id) {
+      lastId = id;
+      try { window.sessionStorage?.setItem(lastKey, id); } catch {}
+    }
+    function randomStart(prediction) {
+      const available = games.filter(g => !paused(g));
+      if (!available.length) return 0;
+      if (lastId == null) {
+        try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
+      }
+      const sample = available.length === 1 ? 0 : (prediction ?? Math.random());
+      // Read on every draw so a new tab shares the current cycle. A readable
+      // but unwritable store must not shadow the session or memory fallback.
+      for (const name of ["localStorage", "sessionStorage", null]) {
+        let store, before;
+        try {
+          store = name && window[name];
+          if (name && !store) continue;
+          before = store?.getItem(openerKey) ?? openerMemory;
+        } catch { continue; }
+        const { game, saved } = drawOpener(before, available, sample, games, lastId);
+        try { store?.setItem(openerKey, saved); } catch { continue; }
+        openerMemory = saved;
+        pendingOpener = { store, before, saved, lastId };
+        return games.indexOf(game);
+      }
+    }
+    function undoPendingOpener() {
+      // Health may answer after the first download began. Reuse that draw's
+      // slot, unless a different tab has already moved the cycle forward.
+      const { store, before, saved, lastId: priorVisit } = pendingOpener;
+      pendingOpener = null;
+      openerMemory = before;
+      rememberVisit(priorVisit ?? "");
+      try {
+        if (store?.getItem(openerKey) === saved) store.setItem(openerKey, before);
+      } catch {}
     }
     function neighbor(direction) {
       for (let step = 1; step <= games.length; step++) {
@@ -1339,12 +1450,7 @@ const LiveTour = (() => {
         return;
       }
       if (!explicit && paused(game)) return showRetry(pausedMessage);
-      lastId = game.id;
-      try {
-        window.sessionStorage?.setItem(lastKey, lastId);
-      } catch {
-        // A failed write only affects the next reload.
-      }
+      rememberVisit(game.id);
       $("loading").hidden = false;
       $("loading").classList.add("waiting");
       $("loadText").textContent = navigation === "previous" ? "Retracing our steps…" : "Packing our tiny bags…";
@@ -1417,7 +1523,11 @@ const LiveTour = (() => {
       if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
       modal.showModal();
-      offset = id == null ? (first ? games.indexOf(first.game) : randomStart()) : 0;
+      offset = id == null ? randomStart(first?.sample) : 0;
+      if (first && gameAt(at) !== first.game) {
+        first.controller.abort();
+        first = undefined;
+      }
       return load(at, "start", id != null, first);
     }
     function travel(at, navigation, explicit = false) {
@@ -1532,6 +1642,9 @@ const LiveTour = (() => {
     const available = () => games.some(g => !remote.has(g.id));
     if (production) changes.add(() => {
       if (upcoming && remote.has(upcoming.game.id)) cancelWarmup();
+      const rebase = pendingOpener && active?.navigation === "start" && !active.explicit &&
+        !active.ready && remote.has(active.id);
+      if (rebase) undoPendingOpener();
       if (modal.open && !available()) {
         leave();
         if (preview) location.replace("/catalog.html");
@@ -1540,7 +1653,7 @@ const LiveTour = (() => {
         // the next prefetch aligned with the actual opening game.
         if (active.explicit) {
           load(position, "retry", true);
-        } else if (!position && !history.length) {
+        } else if (rebase) {
           offset = randomStart();
           load(0, "start");
         } else advance();
