@@ -1,6 +1,10 @@
 # Browser walkthrough
 
-Run `node tests/index.cjs`, `node tests/player.cjs` and `node tests/tour-target.test.cjs` first. The offline suite checks the catalog, ranking rules, player, allowed monitor destinations and tour order. A passing run cannot confirm that a page fits on a phone or that a creator's site still works.
+Run the offline suites from the repository root in Bash or Zsh. They cover the catalog, player, delivery, monitor and health transitions using local fixtures.
+
+```sh
+node scripts/check.cjs
+```
 
 Use a clean browser profile on a laptop and a phone. For responsive checks, start at 1440 × 900 and 390 × 844, then check 320, 768 and 1024 pixels wide. Record the viewport and browser. Report physical device tests separately. [Viewport checks](viewport.html) embeds the same app at fixed CSS widths. It is useful for testing an inner game when browser emulation scales the outer page alone. Test arrival shortcuts in a top-level tab.
 
@@ -17,7 +21,7 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Combine Japan, Walk and Touch supported | Each result matches all three filters. Ranked only removes worlds with no observation for this sort. |
 | Switch between list and gallery | Keep the same query, order, filters and loaded rows. Random draws from current results. |
 | Press Tab on arrival in the detailed index | A random game starts at 1 of the enabled worlds. Play it. Press Tab while the game has focus. The same browser tab switches to the next stop. |
-| Verify the [direct play link](https://tabtourist.com/#play) | Use Next through the enabled worlds. Confirm each has a working game and one frame. Check wraparound. Exit and start a new tour. If another game is available, the tour should skip the world you just left. |
+| Verify the [direct play link](https://tabtourist.com/#play) | Use Next through the enabled worlds. Confirm one active game in the viewport. A capable desktop can also stage an inert next scene. Check wraparound. Exit and start a new tour. If another game is available, the tour should skip the world you just left. |
 | Choose Map and select San Francisco | 14 worlds. Zoom, drag, reset, then try New York City from the list. Reload the link and verify 9 worlds. |
 | Search and filter on the map | Counts match the index. The unmapped list contains only results without a single reliable location. Clear the filters and close the map to return to previews. |
 | Switch while loading | Press Tab twice quickly. No earlier request can replace the last game. Exit while loading and confirm it stays closed. |
@@ -37,10 +41,22 @@ Record a site failure separately from a blocked external host or a browser permi
 
 ## Browser regression tests
 
-[Check the tour before release](../.github/workflows/tour.yml) runs on PRs targeting main and pushes to main. Desktop and touch Chromium jobs exercise the map, play through the enabled lineup from a random start, test wraparound and exit, then open the direct play link in the same tab. These jobs serve the checkout locally and need network access for the reviewed builds and WebGL support for the games.
+[Pre-release gameplay](../.github/workflows/tour.yml) tests the built site on pull requests targeting main and pushes to main. Use a clean checkout, the pinned Playwright version and its matching Chromium shell. Building the mirror needs network access. The browser then blocks external sources to prove the packaged games work on their own.
 
-To reproduce a job, use the Playwright version pinned in the workflow with its matching Chromium shell. Serve the checkout with `python3 -m http.server 8023 --bind 127.0.0.1`. In a second terminal run `node tests/browser.cjs desktop` or `node tests/browser.cjs touch`.
+```sh
+WORLD_MIRROR=1 node scripts/build.cjs
+python3 -m http.server 8023 --directory dist --bind 127.0.0.1
+```
 
-[Verify the production tour](../.github/workflows/live-tour.yml) runs the same checks at the fixed public origin on a successful Vercel status for the current main commit, daily at 16:43 UTC and manually on main. Only the status run compares the published player bytes with the checked-out version. A mismatch can indicate a newer release, delayed promotion or rollback. For an intentional rollback, rerun manually to check the active site. The production jobs block analytics and writes. If all worlds are explicitly paused, they verify the catalog fallback and emit a warning.
+In a second terminal, with Playwright available to Node, run both modes.
 
-[Check Tab Tourist production](../.github/workflows/health.yml) checks HTTPS, the www redirect, response headers, assets, the map directory, search and the hosted analytics scripts hourly. It skips game downloads and never sends telemetry. A successful script fetch cannot establish whether usage events are being recorded.
+```sh
+MIRROR_ONLY=1 node tests/browser.cjs desktop
+MIRROR_ONLY=1 node tests/browser.cjs touch
+```
+
+[Production gameplay](../.github/workflows/live-tour.yml) runs after Vercel reports success for current main, every four hours at minute 43 UTC and on manual dispatch. To inspect the public site without changing shared state, run `node tests/browser.cjs desktop production` and `node tests/browser.cjs touch production`. Each device reports a `TOUR_RESULT` with per-world outcomes and timings. These are software-rendered Chromium runs. Slow flags above two seconds for primed launches or 15 seconds otherwise are advisory.
+
+All production runs compare the deployed player with the checkout. A mismatch fails a promotion check and disqualifies other runs from automatic state changes. A fresh manual dispatch can count toward [pause and recovery decisions](../OPERATIONS.md#automatic-recovery). Rerunning the same workflow cannot count twice. Manual pauses are excluded from recovery probes. If every title is paused, verify catalog fallback.
+
+[Availability](../.github/workflows/availability.yml) validates public response content without executing scripts. [The hourly browser check](../.github/workflows/health.yml) checks the www redirect, core assets, health feed, directory, catalog, map, search and hosted analytics scripts. It skips game downloads and sends no telemetry. A successful script fetch cannot establish whether usage events are recorded.

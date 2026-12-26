@@ -48,6 +48,7 @@
     "ready", "skipped", "download_error", "startup_error", "download_timeout", "graphics_timeout",
   ]);
   let budget = 100;
+  let firstReady, reachedSecond = false;
   function track(name, data) {
     if (!budget) return;
     budget--;
@@ -68,10 +69,28 @@
     load(world, action) {
       if (titles.has(world) && actions.has(action)) track("world_load", { world, action });
     },
-    result(world, outcome, ms) {
+    result(world, outcome, ms, timing) {
       if (!titles.has(world) || !outcomes.has(outcome) || !Number.isFinite(ms)) return;
       const elapsed = ms < 2000 ? "under_2s" : ms < 5000 ? "2-5s" : ms < 15000 ? "5-15s" : "15s+";
-      track("world_result", { world, outcome, elapsed });
+      const metrics = {world, outcome, elapsed};
+      if (timing && actions.has(timing.action) &&
+          ["primed","preparing","cached","prefetch","cold"].includes(timing.path) &&
+          [timing.download,timing.graphics].every(n=>Number.isFinite(n)&&n>=0)) {
+        const bucket = n => n<100?"under_100ms":n<500?"100-500ms":n<1000?"500ms-1s":
+          n<2000?"1-2s":n<5000?"2-5s":"5s+";
+        Object.assign(metrics, {action:timing.action, path:timing.path,
+          transfer:bucket(timing.download), graphics:bucket(timing.graphics), switchTime:bucket(ms)});
+        // Count the first two distinct playable arrivals once per document.
+        // No visit identifier, passport or previous destination is sent.
+        if (outcome === "ready" && !firstReady) {
+          firstReady = world;
+          metrics.arrival = "first";
+        } else if (outcome === "ready" && !reachedSecond && world !== firstReady) {
+          reachedSecond = true;
+          metrics.arrival = "second";
+        }
+      }
+      track("world_result", metrics);
     },
     crash(world) {
       if (titles.has(world)) track("world_crash", { world });

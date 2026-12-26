@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node --test tests/index.cjs tests/player.cjs tests/telemetry.cjs tests/tour-target.test.cjs tests/live-worlds.cjs tests/availability.test.cjs tests/art.cjs tests/travel.cjs && node scripts/build.cjs",
+  "buildCommand": "node scripts/check.cjs && node scripts/build.cjs",
   "outputDirectory": "dist",
   "routes": [
     {
@@ -10,7 +10,7 @@
       }
     },
     {
-      "src": "/(?:index\\.html|catalog\\.html|play(?:/.*)?|data/.*|src/.*|assets/.*|world\\.svg)?",
+      "src": "/(?:index\\.html|catalog\\.html|play(?:/.*)?|_worlds/.*|data/.*|src/.*|assets/.*|world\\.svg)?",
       "methods": [
         "POST",
         "PUT",
@@ -30,6 +30,31 @@
         "Content-Security-Policy": "base-uri 'none'; object-src 'none'"
       },
       "continue": true
+    },
+    {
+      "src": "/_worlds/([0-9a-f]{40})\\.bin",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "Content-Type": "application/octet-stream",
+        "Content-Disposition": "attachment",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
+        "Cross-Origin-Resource-Policy": "same-origin",
+        "Link": "</TOUR.md>; rel=\"license\""
+      },
+      "continue": true
+    },
+    {
+      "src": "/_worlds/manifest\\.json",
+      "headers": {
+        "Cache-Control": "no-cache"
+      },
+      "continue": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "tour-health": false
+    }
+  }
 }
