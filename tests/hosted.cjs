@@ -1,0 +1,302 @@
+"use strict";
+const fs = require("node:fs");
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {compile,checkEntry,subject,generate} = require("../scripts/hosted.cjs");
+const {approvals, create, extend, validate, validity} = require("../src/hosted.js");
+const pins = require("../scripts/live-worlds.json").map(p=>p.id);
+const read = file => fs.readFileSync(require("node:path").join(__dirname,"..",file),"utf8");
+const catalog = JSON.parse(read("data/catalog.js").split("const catalog = ")[1].trim().replace(/;$/,""));
+const directory=catalog.worlds.slice();
+const extras=approvals.filter(a=>a.supplement);
+for (const a of extras) extend(directory,validity(a).checked);
+assert.equal(directory.length,catalog.worlds.length+extras.length);
+const worlds = new Map(directory.map(w=>[w.id,w]));
+const own="tabtourist.com";
+
+test("homepage controls resolve and the underlying tour cannot take keyboard focus",()=>{
+  const html=read("index.html"),app=read("play/play.js");
+  const ids=[...html.matchAll(/\bid="([\w-]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.match(html, /id="playHere"[^>]*>Play here/);
+  assert.match(html, /data-scope="live"[^>]*>Play here<span id="playHereMatches" hidden>/);
+  assert.match(html, /id="status" role="status"/);
+  assert.match(app,/playFilter\.getAttribute\("aria-pressed"\)/);
+  assert.match(app, /LiveTour\.create\(catalogById,/);
+  for (const [,id] of read("src/hosted.js").matchAll(/\$\("([\w-]+)"\)/g)) assert(ids.includes(id),id);
+  assert.match(app,/canFocus:\(\)=>!hosted\.open && dir\.hidden/);
+  assert.match(app,/document\.addEventListener\("keydown",e=>\{\s*if\(hosted\.open\)return;/);
+  assert(extras.every(a=>!a.supplement.imageSource));
+  assert.deepEqual(read("index.html").match(/src="src\/hosted\.js"/g),['src="src/hosted.js"']);
+});
+
+test("creator approvals are separate from the pinned player and match the catalog",()=>{
+  assert.equal(read("src/hosted-list.js"),generate(approvals));
+  const seen=new Set();
+  for (const a of approvals) {
+    checkEntry(a);
+    for (const key of new Set([a.id,a.url,a.hostedUrl])) {
+      assert(!seen.has(key));
+      seen.add(key);
+    }
+    assert(!pins.includes(a.id));
+    assert.equal(worlds.get(a.id)?.url,a.url);
+    assert.equal(worlds.get(a.id).name,a.name);
+    assert.equal(worlds.get(a.id).maker,a.maker);
+    assert.equal(worlds.get(a.id).repo||null,a.repo);
+  }
+  assert.match(read("index.html"),/src="src\/hosted\.js"[\s\S]+src="play\/play\.js"/);
+  assert.match(read("play/play.js"),/hosted\.start\(id,target\)/);
+  assert.match(read("play/play.js"),/live:playable, touch:/);
+  assert(!/postMessage|allow-popups|allow-top-navigation|allow-forms/.test(read("src/hosted.js")));
+});
+
+test("only exact, independent HTTPS locations are permitted",()=>{
+  const row={id:"111111111111",url:"https://demo.dev/",hostedUrl:"https://demo.dev/",controls:"Select play",checked:"2026-12-26",proof:{provider:"GitHub",date:"2026-12-26"}};
+  validate(row,own);
+  for (const hostedUrl of ["http://demo.dev/","https://127.0.0.1/","https://localhost/","https://intranet.local/",
+    "https://tabtourist.com/","https://sub.tabtourist.com/","https://world-index-seven.vercel.app/",
+    "https://demo.dev@tabtourist.com/","https://demo.dev:444/","https://demo.dev/../route","https://demo.dev/%2e/",
+    "https://demo.dev/redirect?url=https://tabtourist.com/","https://demo.dev/#world","https://demo.dev/\n"]) {
+    assert.throws(()=>validate({...row,hostedUrl},own),hostedUrl);
+  }
+  for (const url of ["https://tabtourist.com/", "https://www.tabtourist.com/", "https://world-index-orig.vercel.app/",
+    "https://demo.dev/../route", "https://demo.dev/%2e/", "https://demo.dev/#world",
+    "https://demo.dev@tabtourist.com/", "https://127.0.0.1/", "https://localhost/"]) {
+    assert.throws(()=>validate({...row,url,hostedUrl:url},own),url);
+  }
+  assert.throws(()=>validate({...row,checked:"2026-02-30"},own));
+  assert.throws(()=>validate(row,"demo.dev"));
+  assert.throws(()=>validate({...row,hostedUrl:"https://other.dev/"},own));
+  assert.throws(()=>validate({...row,hostedUrl:"https://demo.dev/account/"},own));
+});
+
+function element() {
+  const events={};
+  return {events,isConnected:true,open:false,
+    setAttribute(k,v){this[k]=v;},addEventListener(k,f){events[k]=f;},
+    replaceChildren(node){this.child=node;},append(node){this.child=node;},
+    focus(){this.focused=true;},showModal(){this.open=true;},close(){this.open=false;}
+  };
+}
+
+test("only a fresh reviewed target can open, retry or remain mounted", t=>{
+  let now=0;
+  t.mock.method(Date,"now",()=>now);
+  const nodes={};
+  const get=id=>(nodes[id]??=element());
+  const newDocument=()=>({...element(),body:element(),createElement:()=>element()});
+  Object.assign(global,{
+    location:{hostname:own},window:element(),document:{...newDocument(),getElementById:get,
+      createElement:()=>({...element(),contentDocument:newDocument()})},
+  });
+  t.after(()=>{delete global.location;delete global.window;delete global.document;});
+  const player=create(worlds,pins);
+  assert.equal(player.start("https://example.org/"),false);
+  assert(!get("hostedScreen").child);
+  for(const a of approvals) {
+    const {checked:start,expires}=validity(a);
+    const opener=element();
+    now=start-1;
+    assert.equal(player.start(a.id),false);
+    now=start;
+    const changed=new Map(worlds);
+    changed.set(a.id,{...worlds.get(a.id),url:"https://other.dev/"});
+    assert(!create(changed,pins).has(a.id));
+    changed.set(a.id,{...worlds.get(a.id),maker:"Different creator"});
+    assert(!create(changed,pins).has(a.id));
+    assert(!create(worlds,[...pins,a.id]).has(a.id));
+    // Rebind this fixture's controls after constructing the negative cases.
+    const ui=create(worlds,pins);
+    assert(ui.start(a.id,opener));
+    assert(!ui.start(a.id));
+    let stopped=false;
+    get("hosted").events.keydown({key:"Tab",stopPropagation(){stopped=true;}});
+    assert(stopped && ui.open);
+    assert.equal(get("hostedOriginal").href,a.url);
+    const box=get("hostedScreen").child;
+    assert.equal(box.srcdoc.match(/frame-src ([^"]+)/)[1],a.hostedUrl);
+    assert(!box.srcdoc.includes("<script"));
+    assert.match(box.allow,/display-capture 'none'/);
+    assert.match(box.allow,/clipboard-read 'none'/);
+    assert.equal(box.referrerPolicy,"no-referrer");
+    box.events.load();
+    const child=box.contentDocument.body.child;
+    assert.equal(child.src,a.hostedUrl);
+    assert.equal(child.referrerPolicy,"no-referrer");
+    assert.equal(child.sandbox,"allow-scripts allow-same-origin allow-pointer-lock");
+    assert.equal(child.credentialless,"");
+    assert.match(child.allow,/fullscreen 'none'/);
+    child.events.load();
+    assert(!/ready|playing/i.test(get("hostedStatus").textContent));
+    get("hostedRetry").onclick();
+    const second=get("hostedScreen").child;
+    assert.notEqual(second,box);
+    child.events.error();
+    assert.equal(get("hostedScreen").child,second);
+    second.events.error();
+    assert(!get("hostedScreen").child);
+    get("hostedRetry").onclick();
+    assert(get("hostedScreen").child);
+    get("hostedExitAfter").onclick();
+    assert(opener.focused && !ui.open && !get("hostedScreen").child);
+    assert(ui.start(a.id,opener));
+    get("hosted").events.keydown({key:"Escape",stopPropagation(){},preventDefault(){}});
+    assert(!ui.open && !get("hostedScreen").child);
+    assert(ui.start(a.id,opener));
+    let prevented=false;
+    get("hosted").events.cancel({preventDefault(){prevented=true;}});
+    assert(prevented && !ui.open && !get("hostedScreen").child);
+    assert(ui.start(a.id,opener));
+    const old=get("hostedScreen").child;
+    window.events.pagehide();
+    old.events.load();
+    assert(!ui.open && !old.contentDocument.body.child && !get("hostedScreen").child);
+    now=expires-1;
+    assert(ui.start(a.id));
+    now++;
+    document.events.visibilitychange();
+    assert(!get("hostedScreen").child && !ui.has(a.id) && get("hostedRetry").disabled);
+    get("hostedRetry").onclick();
+    assert(!get("hostedScreen").child);
+    get("hostedExit").onclick();
+    assert(!ui.open);
+  }
+});
+
+test("additional games are unique, expire and never change the map inventory",()=>{
+  const initial=catalog.worlds.slice();
+  const retired=initial.slice();
+  extend(retired,Math.max(0,...approvals.map(a=>validity(a).expires)));
+  assert.deepEqual(retired,initial);
+  for (const a of extras) {
+    const copy=initial.slice();
+    const {checked}=validity(a);
+    extend(copy,checked);extend(copy,checked);
+    assert.equal(copy.filter(w=>w.id===a.id).length,1);
+    assert(!initial.some(w=>w.id===a.id));
+  }
+  assert.deepEqual(initial,catalog.worlds);
+});
+
+function fixture(index=1) {
+  const repo="https://github.com/creator/studio-"+index;
+  const url="https://studio-"+index+".dev/";
+  const checked="2026-12-26";
+  const row={
+    id:String(index).padStart(12,"0"),url,hostedUrl:url,name:"Fixture "+index,maker:"Studio",repo,
+    creatorSource:repo,checked,mode:"embed",approved:true,verdict:"interactive",
+    action:"Held the left key for three seconds.",result:"The vehicle moved to the next lane.",
+    device:"Chromium Desktop",controls:"Use the arrow keys to move.",
+    proof:{kind:"stars",provider:"GitHub",unit:"GitHub stars",value:25,source:repo,date:checked,window:"Repository snapshot"},
+    supplement:{place:"Test track",modes:["Drive"],summary:"Drive the car",imageSource:"untrusted"},
+  };
+  row.subject=subject(row);
+  return row;
+}
+test("an explicit input review is required for each world and only public metadata ships",()=>{
+  const a=fixture(), b=fixture(2), now=Date.parse(a.checked);
+  const catalogWorld=catalog.worlds.find(w=>w.id==="a16ee7a62ec1");
+  const listed={...fixture(3),id:catalogWorld.id,name:catalogWorld.name,maker:catalogWorld.maker,
+    url:catalogWorld.url,hostedUrl:catalogWorld.url,repo:catalogWorld.repo,creatorSource:catalogWorld.repo,
+    proof:{...a.proof,source:catalogWorld.repo}};
+  delete listed.supplement;
+  listed.subject=subject(listed);
+  const ready=compile([a,b,listed],now);
+  assert.equal(ready.length,3);
+  assert(!ready[2].supplement);
+  assert.equal(ready[0].supplement.phone,"desktop");
+  for (const privateValue of [a.device,a.action,a.result,a.subject,"untrusted"]) assert(!generate(ready).includes(privateValue));
+  for (const changed of [{approved:false},{approved:"true"},{mode:"link"},{verdict:"loads"},
+    {subject:""},{action:""},{device:""},{result:a.action},{result:"canvas"},
+    {checked:"2026-12-27"},{checked:"2026-11-25"},{checked:"2026-11-31"},
+    {name:"Changed"},{repo:null},{maker:"Another author"},{controls:""},
+    {proof:null},{creatorSource:null},{hostedUrl:"https://elsewhere.dev/"},{supplement:null}]) {
+    assert.throws(()=>compile([{...a,...changed}],now));
+  }
+  const mismatch={...listed, maker:"Impersonator"};
+  mismatch.subject=subject(mismatch);
+  assert.throws(()=>compile([mismatch],now),/identity/);
+  assert.throws(()=>compile([a,a],now),/Duplicate/);
+  assert.deepEqual(compile([],now),[]);
+});
+test("proof counts, provider, unit, freshness and exact source must all qualify",()=>{
+  const row=fixture(), now=Date.parse(row.checked);
+  const approve=p=>compile([{...row,proof:{...row.proof,...p}}],now);
+  for(const p of [{value:24},{value:25.1},{unit:"views"},{source:"https://github.com/creator/another"},
+    {date:"2026-11-25"},{date:"2026-12-27"},{date:"2026-02-30"},{provider:"X"},{window:""}])
+    assert.throws(()=>approve(p));
+  const visits={kind:"visits",provider:"Neon Gamewall",unit:"outbound clicks",value:500,
+    source:"https://neongamewall.com/game/fixture",window:"Total at snapshot"};
+  assert.equal(approve(visits).length,1);
+  for (const p of [{value:499},{unit:"views"},{source:"https://unverified.dev/game/fixture"},{window:"Daily"}])
+    assert.throws(()=>approve({...visits,...p}));
+  const post="https://x.com/studio/status/123456789";
+  const social={...row,creatorSource:post,proof:{kind:"likes",provider:"X",unit:"likes",
+    value:25,source:post,window:"Post snapshot",date:"2026-12-19"}};
+  assert.equal(compile([social],now).length,1);
+  assert.throws(()=>compile([social],now+86400000));
+});
+
+function reviewed(id,proof) {
+  const w=catalog.worlds.find(w=>w.id===id);
+  const a={...fixture(),id,name:w.name,maker:w.maker,url:w.url,hostedUrl:w.url,
+    repo:w.repo||null,creatorSource:proof.source,proof};
+  delete a.supplement;
+  a.subject=subject(a);
+  return a;
+}
+const yc=(slug,value)=>({provider:"YC Astra Games",kind:"likes",unit:"likes",value,
+  source:"https://astra-games.ycombinator.com/g/"+slug,date:"2026-12-26",window:"Game snapshot"});
+
+test("YC likes bind to one reviewed listing and expire at the start of day 31",()=>{
+  const proof=yc("san-francisco-parking-simulator-gh",148);
+  const a=reviewed("dcd5e1c8caad",proof);
+  const start=Date.parse(proof.date), expiry=start+31*86400000;
+  const [result]=compile([a],start);
+  assert.equal(validity(result).expires,expiry);
+  assert.equal(compile([{...a,creatorSource:a.repo}],expiry-1).length,1);
+  assert.throws(()=>compile([a],expiry));
+  assert.throws(()=>compile([a],start-1));
+  for(const change of [{value:99},{value:149},{kind:"visits"},{unit:"votes"},{window:"Creator total"},
+    {source:yc("san-francisco-parking-simulator-1zz",148).source},
+    {source:yc("skywing-iy",170).source},{source:proof.source+"/"},{date:"2026-12-25"}]){
+    assert.throws(()=>compile([{...a,proof:{...proof,...change}}],start));
+  }
+  const sky=reviewed("ec06ea8e9719",yc("skywing-iy",170));
+  assert.equal(compile([sky,a],start).length,2);
+  assert.throws(()=>compile([{...sky,proof}],start));
+  assert.throws(()=>compile([reviewed("fadf3be5590b",yc("under-the-street-1jj",100))],start),/pinned/);
+});
+
+test("additional YC games require an approved input review, independent identity and search fields",()=>{
+  const proof=yc("office-printer-64",187), now=Date.parse(proof.date);
+  const url="https://katherinebernstein.github.io/office-printer/";
+  const a={...fixture(),id:"78bda92a7b2b",name:"Office Printer",maker:"Katherine Bernstein",
+    url,hostedUrl:url,repo:"https://github.com/katherinebernstein/office-printer",
+    proof,creatorSource:proof.source};
+  a.subject=subject(a);
+  assert(compile([a],now)[0].supplement);
+  for(const changes of [{approved:false},{action:""},{supplement:null},{name:"Printer"},{maker:"Someone else"},
+    {id:"111111111111"},{repo:null},{url:"https://other.dev/",hostedUrl:"https://other.dev/"},
+    {creatorSource:"https://other.dev/"},{proof:yc("formula-drip-fz",172)}]){
+    const bad={...a,...changes};
+    bad.subject=subject(bad);
+    assert.throws(()=>compile([bad],now));
+  }
+  assert.deepEqual(compile([],now),[]);
+});
+
+test("only the selected SF post has independent attribution; the X cutoff and expiry are unchanged",()=>{
+  const proof={provider:"X",kind:"likes",unit:"likes",value:7250,window:"Post snapshot",
+    date:"2026-12-26",source:"https://x.com/thijs/status/2091909073038082139"};
+  const a=reviewed("55d410e92aac",proof);
+  const now=Date.parse(proof.date), end=now+8*86400000;
+  assert.equal(compile([a],end-1).length,1);
+  assert.equal(compile([{...a,creatorSource:worlds.get(a.id).post}],now).length,1);
+  assert.throws(()=>compile([a],end));
+  for(const change of [{value:7300},{date:"2026-12-25"},{source:"https://x.com/thijs/status/2091909074556428474"},
+    {source:"https://x.com/thijs/status/2091947008122929632"},{kind:"reposts",unit:"reposts"}])
+    assert.throws(()=>compile([{...a,proof:{...proof,...change}}],now));
+  assert.throws(()=>compile([{...fixture(),creatorSource:proof.source,proof}],now));
+});

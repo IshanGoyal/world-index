@@ -3,7 +3,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const paths = {
-    down:"M6 9l6 6 6-6", back:"M19 12H5m6-6-6 6 6 6",
+    down:"M6 9l6 6 6-6", forward:"M5 12h14m-6-6 6 6-6 6", back:"M19 12H5m6-6-6 6 6 6",
     share:"M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3",
     x:"M6 6l12 12M6 18 18 6", search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6",
     sliders:"M3 7h9m5 0h4M3 17h4m5 0h9M17 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM12 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z",
@@ -21,15 +21,29 @@
   const svg = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="${name==="play"?"currentColor":"none"}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
   document.querySelectorAll("[data-icon]").forEach(el => el.innerHTML = svg(el.dataset.icon));
   const plain = s => String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-  const {worlds, featured} = catalog;
+  const {featured} = catalog;
+  // Keep the catalog and the verified tour intact. Additional entries can
+  // join only this copy of the directory, never the pinned roster.
+  const worlds = catalog.worlds.slice();
+  const catalogById = new Map(worlds.map(w=>[w.id,w]));
+  const hasHosted = typeof HostedPlayer !== "undefined" && $("hosted");
+  if (hasHosted) HostedPlayer.extend(worlds);
   const byId = new Map(worlds.map(w => [w.id,w]));
-  const ids = LiveTour.lineup.filter(g=>!g.disabled && byId.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
+  const ids = LiveTour.lineup.filter(g=>!g.disabled && catalogById.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
   const catalogPage=location.protocol==="file:" ? "catalog.html" : "/catalog.html";
   if(!ids.length || Travel.catalogRoute(location.hash)){
     location.replace(catalogPage + (Travel.catalogRoute(location.hash) ? location.hash : ""));
     return;
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
+  const hosted = hasHosted
+    ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id))
+    : {count:0,has:()=>false, start:()=>false};
+  const playable = w => live(w) || hosted.has(w.id);
+  function refreshCount() {
+    $("playHereCount").textContent=worlds.filter(playable).length;
+  }
+  refreshCount();
   const badges = {
     "578a079f09ec": ["car","#efb1fc",-8], "5c0c18eb5431":["ship","#95d9ff",8],
     d732d04c8f02:["hall","#ffb693",-6], fadf3be5590b:["bridge","#a4edc1",7],
@@ -53,8 +67,9 @@
   }
   const dir=$("directory"), input=$("query"), results=$("results");
   const filters = [...document.querySelectorAll("[data-scope]")];
+  const playFilter = filters.find(b=>b.dataset.scope==="live");
   const scopes = {
-    live, touch: w => w.phone === "touch", multi: w => !!w.multi,
+    live:playable, touch: w => w.phone === "touch", multi: w => !!w.multi,
   };
   // All playable covers come first in their filter. Mix bright and dark scenes
   // in the default view to make each destination recognisable at a glance.
@@ -133,13 +148,14 @@
     finally { if(captures.get(id)===img)captures.delete(id); }
   }
   function tile(w,i) {
-    const internal=live(w);
+    const creator=hosted.has(w.id);
+    const internal=live(w)||creator;
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const caption=plain(w.place+(input.value.trim() || !worldImage(w) ? " · "+w.maker : ""));
-    return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="tile" role="option" aria-label="${plain(w.name+", "+w.place+(internal?", play here":", opens creator site in a new tab"))}" title="${plain(w.name+" by "+w.maker+(internal?" · Play here":" · Opens in new tab"))}">
+    return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="tile" role="option" aria-label="${plain(w.name+", "+w.place+(creator?", play here, hosted by creator":internal?", play here":", opens creator site in a new tab"))}" title="${plain(w.name+" by "+w.maker+(creator?" · Play here, hosted by creator":internal?" · Play here":" · Opens in new tab"))}">
       <span class="meta"><strong>${plain(w.name)}</strong><small>${caption}</small></span>
-      <span class="route">${svg(internal?"play":"out")}</span>
+      <span class="route${creator?" creator":""}">${svg(internal?"play":"out")}</span>
     </${tag}>`;
   }
   function stamp(w,i) {
@@ -193,6 +209,11 @@
     if(!pass)pictured.forEach((w,i)=>hydrate(w,i+(first?textOnly.length:0)));
     if(!count)results.innerHTML=`<div class="empty">${pass?"Play a world to collect its stamp.":"No matching worlds."}<button id="again">${pass?"Explore worlds":"Clear search and filters"}</button></div>`;
     $("status").textContent=pass?count+" of "+ids.length+" stamps":count+(count===1?" world":" worlds");
+    // Keep the filtered count in view on short screens. The footer still
+    // announces changes to assistive technology, even below the fold.
+    const matches=$("playHereMatches");
+    matches.hidden=pass || playFilter.getAttribute("aria-pressed")!=="true";
+    matches.textContent=matches.hidden?"":"("+count+")";
     $("clearPass").hidden=!pass || !count;
     choose(previous?rows.findIndex(w=>w.id===previous):list && count?0:-1);
     rendered=true;
@@ -200,12 +221,13 @@
   function render() {
     const enabled=filters.filter(b=>b.getAttribute("aria-pressed")==="true");
     $("tune").classList.toggle("filtered",!!enabled.length);
-    const filtered=directory.filter(w=>enabled.every(b=>scopes[b.dataset.scope](w)));
+    const filtered=directory.filter(w=>(catalogById.has(w.id) || hosted.has(w.id)) &&
+      enabled.every(b=>scopes[b.dataset.scope](w)));
     rows=pass?passport.visited().map(id=>byId.get(id)):search(input.value,filtered);
     if(input.value.trim() && !pass) {
       const term=WorldSearch.norm(input.value);
       const exact=w=>WorldSearch.norm(w.name)===term;
-      const priority=w=>exact(w)?-1:live(w)?0:1;
+      const priority=w=>exact(w)?-1:playable(w)?0:1;
       const prefix=rows.filter(w=>[w.name,w.place,w.maker].some(s=>WorldSearch.norm(s).startsWith(term)));
       if(prefix.length && !rows.some(exact))rows=prefix;
       rows.sort((a,b)=>priority(a)-priority(b));
@@ -214,6 +236,21 @@
     showRows();
     updateGhost();
   }
+  // Reviews turn over on UTC days. Recheck long-lived or restored tabs.
+  let lastCount=hosted.count, reviewTimer;
+  function refreshReviews(){
+    clearTimeout(reviewTimer);
+    const count=hosted.count;
+    if(count!==lastCount){
+      lastCount=count;
+      refreshCount();
+      if(dir.hidden)rendered=false;
+      else if(!pass)render();
+    }
+    reviewTimer=setTimeout(refreshReviews,86400000-Date.now()%86400000+100);
+  }
+  document.addEventListener("visibilitychange",refreshReviews);
+  refreshReviews();
   function switchTab(book) {
     if(book && !pass)savedTop=scroll.scrollTop;
     const returning=pass && !book;
@@ -254,10 +291,11 @@
     $("notice").hidden=false;
     timer=setTimeout(()=>$("notice").hidden=true,1800);
   }
-  const player=LiveTour.create(byId,$,{
-    preview:true,prepare:true,order:ids,canFocus:()=>dir.hidden && $("copy").hidden,
+  const player=LiveTour.create(catalogById,$,{
+    preview:true,prepare:true,order:ids,canFocus:()=>!hosted.open && dir.hidden && $("copy").hidden,
     onScene:showScene,
     onRoster(){
+      refreshCount();
       if(!dir.hidden)render();
       else rendered=false;
     },
@@ -288,6 +326,15 @@
     }
   });
   $("leave").onclick=()=>setMenu(dir.hidden);
+  $("playHere").onclick=()=>{
+    reportSearch();
+    input.value="";
+    for(const b of filters)b.setAttribute("aria-pressed",String(b.dataset.scope==="live"));
+    $("tune").setAttribute("aria-expanded","true");
+    rendered=false;
+    savedTop=0;
+    setMenu(true);
+  };
   $("close").onclick=()=>setMenu(false);
   for(const id of ["liveNext","livePrev"]) $(id).addEventListener("click",()=>{
     if(!dir.hidden)setMenu(false);
@@ -343,7 +390,13 @@
     const link=e.target.closest("a[data-world]");
     if(link)window.TourStats?.open(link.dataset.world);
     const target=e.target.closest("button[data-world]");
-    if(target){setMenu(false);player.open(target.dataset.world);}
+    if(target){
+      const id=target.dataset.world, w=byId.get(id);
+      if(w && live(w)){setMenu(false);player.open(id);}
+      else if(!hosted.start(id,target)){
+        render();notice("Review expired. Use the original link.");
+      }
+    }
   };
   $("original").addEventListener("click",()=>window.TourStats?.open(active.id));
   $("share").onclick=async()=>{
@@ -366,6 +419,7 @@
   };
   $("closeCopy").onclick=()=>{$("copy").hidden=true;if(dir.hidden)player.focus();else $("close").focus();};
   document.addEventListener("keydown",e=>{
+    if(hosted.open)return;
     if(!dir.hidden || !$("copy").hidden){
       if(e.key==="Escape"){
         e.preventDefault();
