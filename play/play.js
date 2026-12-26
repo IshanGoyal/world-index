@@ -50,8 +50,9 @@
   }
   function tile(w,i,list) {
     const src=worldImage(w);
-    const img=src ? `<img src="${window.tourInlineAssets?.[src] || src}" loading="lazy" alt="">`
-      : `<span class="placeholder">${plain(w.place.slice(0,2).toUpperCase())}</span>`;
+    const [symbol,color] = badges[w.id] || ["world","#c9b3e6"];
+    const img=src ? `<img src="${window.tourInlineAssets?.[src] || src}" loading="${i<8?"eager":"lazy"}" alt="">`
+      : `<span class="placeholder" style="--stamp:${color}">${svg(symbol)}</span>`;
     const internal=live(w);
     const icon=svg(internal?"play":"out");
     const tag=internal?"button":"a";

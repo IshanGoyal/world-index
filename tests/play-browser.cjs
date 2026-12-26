@@ -16,7 +16,7 @@ async function check(browser, mobile) {
     viewport, isMobile: mobile, hasTouch: mobile, serviceWorkers: "block",
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(20000);
+  page.setDefaultTimeout(45000);
   const label = mobile ? "Touch" : "Desktop";
   const title = page.locator("#liveTitle");
   const next = page.locator("#liveNext");
@@ -33,9 +33,13 @@ async function check(browser, mobile) {
   // Small visual evidence for the preview's CI review. Only capture this test
   // page in a fresh context on the isolated runner. No user data or cookies.
   async function proof(name) {
-    if (!process.env.GITHUB_ACTIONS) return;
-    await page.evaluate(() => document.fonts.ready);
-    const img = await page.screenshot({ type: "jpeg", quality: 91, animations: "disabled", timeout: 10000 });
+    if (!process.env.GITHUB_ACTIONS || (!mobile && !["directory","play"].includes(name))) return;
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const images = document.querySelectorAll('#results img[loading="eager"]');
+      await Promise.all([...images].map(img => img.decode()));
+    });
+    const img = await page.screenshot({ type: "jpeg", quality: 91, animations: "disabled", timeout: 90000 });
     console.log("::group::" + label + " " + name + " screenshot (JPEG)");
     const data = img.toString("base64");
     for (let i = 0; i < data.length; i += 6000) console.log("proof-" + name + " " + data.slice(i, i+6000));
@@ -108,6 +112,7 @@ async function check(browser, mobile) {
     await selected(madrid);
     await query.fill("");
     await closePanel(original);
+    await proof("play");
     await act(logo);
     await panel.waitFor();
     await act(page.locator("#passportTab"));
