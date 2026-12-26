@@ -1,4 +1,3 @@
-tests/
-scripts/
 .github/
 OPERATIONS.md
+dist/

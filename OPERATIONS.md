@@ -2,7 +2,7 @@
 
 [Public site](https://tabtourist.com/) · [Deployments](https://vercel.com/ishans-projects-1c32dd24/world-index/deployments) · [Requests](https://vercel.com/ishans-projects-1c32dd24/world-index/observability) · [Firewall](https://vercel.com/ishans-projects-1c32dd24/world-index/firewall) · [Project usage](https://vercel.com/ishans-projects-1c32dd24/world-index/usage) · [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/analytics) · [Speed Insights](https://vercel.com/ishans-projects-1c32dd24/world-index/speed-insights)
 
-Production runs from main on Vercel. Usage, security and billing details stay in the provider dashboards. A badge reflects the last recorded check. Open the run for its timestamp.
+Production runs from main on Vercel. Each Vercel build runs the offline suites before packaging the public site in dist. The browser checks run separately on GitHub. Usage, security and billing details stay in the provider dashboards. A badge reflects the last recorded check. Open the run for its timestamp.
 
 | Check | Latest result | Scope |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ For a failed world, inspect the source mirrors and the last known good revision.
 
 ## Shipping a change
 
-Require a pull request to main, disallow force pushes and deletion, and require `catalog-and-interface`, `browser (desktop)` and `browser (touch)`. Use only checks that run on every candidate for promotion. Never make a test of the already-published site a prerequisite for publishing it. Following a rollback, manually rerun the public workflows. On the next successful Vercel status the live test will compare the deployed player with the pushed revision.
+Require a pull request to main, disallow force pushes and deletion, and require `catalog-and-interface`, `browser (desktop)` and `browser (touch)`. Verify the repository and project settings separately. The code alone cannot enforce branch protection. Use only checks that run on every candidate for promotion. Never make a test of the already-published site a prerequisite for publishing it. Following a rollback, manually rerun the public workflows. On the next successful Vercel status the live test will compare the deployed player with the pushed revision.
 
 A catalog listing alone cannot enable play. Review the source, dependencies and assets. Record license and attribution evidence in TOUR.md and the exact inventory in scripts/live-worlds.json. Add interaction coverage. Run `node scripts/live-worlds.cjs` to check the review record. Manual permission review remains necessary.
 
