@@ -31,3 +31,7 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Follow a world from the list, gallery or tour | A separate tab opens. The original tab keeps the results. The bookmark and info buttons do not launch a world. |
 
 Record a site failure separately from a blocked external host or a browser permission prompt. Include steps and the observed result. Never report a blocked check as a pass.
+
+## Browser regression tests
+
+[Play the live tour](../.github/workflows/tour.yml) runs this checkout in a fresh Chromium profile at desktop and touch sizes. It downloads the reviewed builds, interacts with the games, switches from inside a focused game and checks that closing the player releases the frame. It requires network and WebGL support. You can also run `node tests/browser.cjs` with the workflow’s Playwright version and this repository served at `http://127.0.0.1:8023/`.
