@@ -24,17 +24,21 @@ Build with Node using scripts/build.cjs and serve the resulting dist directory t
 
 ## Switching worlds
 
-Desktop browsers with a fine pointer, viewport at least 960 pixels wide, eight reported logical processors and at least 8 GB of reported device memory can prepare one extra scene. Missing hardware information keeps the single-frame path. Data saver and slow connections disable prefetch. Hiding the tab cancels unused preparation. Returning to an earlier world can reuse its verified files from the bounded memory cache. It always starts a fresh game.
+A desktop can prepare one extra scene with a fine pointer, a viewport at least 960 pixels wide and at least eight logical processors. This requires at least 8 GB of reported device memory. Browsers that omit the memory hint can also qualify after a launch under 1.5 seconds. A reported value below 8 GB always keeps one scene. Data saver and slow connections disable prefetch. Hiding the tab cancels unused preparation. Returning to an earlier world can reuse its verified files from the bounded memory cache. It always starts a fresh game.
 
 A prepared frame keeps its opaque origin and its own session key. No input, autoplayed game action, telemetry result or passport stamp is allowed before promotion. Preparation pauses the game's animation callbacks at its own start screen. Travel promotes the same document and a single start click releases the game loop. Switching elsewhere cancels preparation. Background errors are isolated from the active game's retry and failure counters.
 
-When a local game provides readable pixels, the directory shows a 400 × 225 crop of the player's own game canvas. Only the latest decoded frame per world is kept in page memory. It is never uploaded, persisted or shared. Failed or empty reads preserve the reviewed local image. External sites never run in the directory. The [capture review](../docs/capture.md) covers external launch checks.
+When the directory opens and a local game provides readable pixels, the directory shows a 400 × 225 crop of the player's own game canvas. Only the latest decoded frame per world is kept in page memory. It is never uploaded, persisted or shared. Failed or empty reads preserve the reviewed local image. External sites never run in the directory. The [capture review](../docs/capture.md) covers external launch checks.
 
 ## Verification
 
 Run `node --test tests/index.cjs tests/player.cjs tests/travel.cjs`. With Playwright and Chromium installed, serve the repository root on 127.0.0.1 port 8023 and run `node tests/play-browser.cjs`. The browser check requires internet access for the pinned game files. `performance.getEntriesByName("world-ready")` reports the latest time to ready for this page, including download and initialization. Production sends coarse event counts and startup duration buckets to the [existing telemetry collector](../OPERATIONS.md). Searches and passport history stay local.
 
 Run `node tests/instant-browser.cjs` against a fresh local build on port 8023 for the browser benchmark. It emulates eligibility, checks frame identity, animation suspension, keyboard focus and stamp isolation, then exercises real controls. Report its software-renderer timings separately from visitor devices. The [eligibility checks](../docs/eligibility.md) keep source review and runtime approval separate.
+
+For a paired cold comparison, pull requests on branches beginning with `perf/` run `tests/cold-browser.cjs` in the **Measure Tab transitions** workflow. It swaps only the player script, alternates run order and starts fresh Chromium processes on each runner. Its summary includes both the in-game signal and a separate check that controls are visible. Each cell represents a single launch with local verified files. Compare several runs before drawing conclusions about a small difference.
+
+The player skips redundant title frames and postpones indexing until a search. On software WebGL, reviewed games can also reduce resolution, decorative lighting, shadows or reflections. Hardware and unidentified renderers keep the native graphics settings. All paths use the same verified game files and wait for the game's own start state.
 
 ## Artwork
 

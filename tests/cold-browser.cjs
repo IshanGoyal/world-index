@@ -1,0 +1,77 @@
+"use strict";
+// Hold the release bundle, verified game bytes and machine constant. Only the
+// player changes between the two launches. Use a clean process for each to
+// avoid reusing a compiled shader or a cached resource from the other build.
+const { chromium } = require("playwright");
+const { readFileSync, appendFileSync } = require("node:fs");
+const assert = require("node:assert/strict");
+const { lineup } = require("../src/player.js");
+const old = readFileSync(process.argv[3]);
+const touch = process.argv[2] === "touch";
+const base = "http://127.0.0.1:8023";
+const visible = {
+  madrid: touch ? "#tFlip" : "#btnWing",
+  oakland: touch ? "#touchAct" : "#hud",
+  harbin: "#hud",
+  "san-francisco": 'canvas[aria-label="Excavator operator view"]',
+  "hong-kong": "#waveN"
+};
+
+async function launch(game, build) {
+  const browser = await chromium.launch({args:["--use-angle=swiftshader"]});
+  try {
+    const page = await browser.newPage({
+      viewport: touch ? {width:390,height:844} : {width:960,height:600},
+      isMobile:touch, hasTouch:touch, serviceWorkers:"block", acceptDownloads:false
+    });
+    page.setDefaultTimeout(125000);
+    await page.route("**/*", route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== base) return route.abort();
+      if (build === "base" && url.pathname === "/src/player.js")
+        return route.fulfill({contentType:"text/javascript", body:old});
+      return route.continue();
+    });
+    const begin = performance.now();
+    await page.goto(base + "/#world=" + game.id, {waitUntil:"domcontentloaded"});
+    await page.waitForFunction(id =>
+      !document.querySelector("#retry").hidden ||
+      (document.querySelector("#loading").hidden &&
+       performance.getEntriesByName("world-ready").at(-1)?.detail?.id === id),
+      game.id, {polling:50});
+    assert(await page.locator("#retry").isHidden(), "failed startup for " + game.credit);
+    const frame = page.frameLocator("#screen iframe");
+    await frame.locator(visible[game.credit]).waitFor({state:"visible"});
+    const controls = Math.round(performance.now()-begin);
+    const data = await page.evaluate(() => {
+      const {path,total,download,graphics,id} = performance.getEntriesByName("world-ready").at(-1).detail;
+      return {path,player:Math.round(total),download:Math.round(download),graphics:Math.round(graphics),id};
+    });
+    assert.equal(data.path, "cold");
+    assert.equal(data.id, game.id);
+    assert(Number.isFinite(data.player) && data.player>0);
+    // An optimistic signal without a visible game canvas is not a success.
+    await frame.locator("canvas").first().waitFor({state:"attached"});
+    assert(await frame.locator("canvas").evaluateAll(cs => cs.some(c =>
+      c.clientWidth>180 && c.clientHeight>100 && c.width>0 && c.height>0)));
+    console.log("COLD", game.credit, build, JSON.stringify({...data,controls}));
+    return {...data,controls};
+  } finally { await browser.close(); }
+}
+
+(async()=>{
+  const table = ["### Cold launches · " + (touch?"touch":"desktop"),"",
+    "One fresh Chromium process per cell, local verified files, software WebGL. All times in ms.",
+    "Player measures launch to the in-game readiness signal. Controls includes navigation and the external visibility check.",
+    "", "| World | Base player | PR player | Base controls | PR controls |",
+    "| --- | ---: | ---: | ---: | ---: |"];
+  for (const [index,game] of lineup.filter(g => !g.disabled && visible[g.credit]).entries()) {
+    // Alternate order to limit systematic bias from the runner warming up.
+    const pair = {};
+    for (const build of (index + Number(touch)) % 2 ? ["base","pr"] : ["pr","base"])
+      pair[build] = await launch(game,build);
+    table.push("| " + [game.credit, pair.base.player, pair.pr.player, pair.base.controls, pair.pr.controls].join(" | ") + " |");
+  }
+  if (process.env.GITHUB_STEP_SUMMARY)
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY,table.join("\n")+"\n");
+})().catch(error=>{console.error(error);process.exitCode=1});

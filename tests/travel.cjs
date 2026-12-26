@@ -138,6 +138,22 @@ test("disabled storage, failed writes and tampered entries do not prevent sessio
   assert.deepEqual(book.visited(), ["c", "a"]);
 });
 
+test("startup and empty filters skip indexing, then queries reuse one index", () => {
+  let builds = 0;
+  const worlds = [{id:"A"}];
+  const find = Travel.search(worlds, {build(list){
+    assert.equal(list, worlds);
+    builds++;
+    return { query: () => ({ scores: new Map([[worlds[0], 1]]) }) };
+  }});
+  assert.deepEqual(find(" "), worlds);
+  assert.deepEqual(find("paris", []), []);
+  assert.equal(builds, 0);
+  assert.deepEqual(find("sf"), worlds);
+  assert.deepEqual(find("tokyo"), worlds);
+  assert.equal(builds, 1);
+});
+
 test("search ranks titles first, supports natural requests and filters before typo recovery", () => {
   const a = { name: "Harbor", place: "San Francisco", modes: ["Drive"], maker: "Ari Sun" };
   const b = { name: "Harbour", place: "Kyoto", modes: ["Walk"], maker: "Bo", summary: "Tokyo" };
