@@ -164,6 +164,13 @@ function artwork(w) {
 const tour = WorldTour.create(worlds, featured);
 const stage = $("featured");
 const player = LiveTour.create(byId, $);
+$("next").hidden = $("next").disabled = !player.available;
+if (!player.available) {
+  $("tourKeys").textContent = "Enter opens the featured world. Arrows browse previews.";
+} else {
+  $("next").title = "Play worlds here. Tab switches worlds.";
+  $("tourKeys").textContent = "Tab starts the live tour. Enter opens this featured world separately. Arrows browse previews.";
+}
 let mapView;
 function mapEntry(w) {
   const open = player.has(w.id)
@@ -252,7 +259,7 @@ function tourShortcut(e) {
     (window.scrollY || 0) < 40 &&
     $("filterArea").hidden &&
     !window.getSelection?.()?.toString();
-  if (e.key === "Tab" && (locked || onArrival)) {
+  if (player.available && e.key === "Tab" && (locked || onArrival)) {
     e.preventDefault();
     if (!e.repeat) player.start();
     return true;
@@ -282,7 +289,7 @@ function tourShortcut(e) {
   return false;
 }
 stage.addEventListener("blur", () => setTourKeys(false));
-$("next").onclick = () => player.start();
+$("next").onclick = () => { if (player.available) player.start(); };
 $("forward").onclick = () => moveTour(1, true);
 $("previous").onclick = () => moveTour(-1, true);
 let start;
@@ -621,7 +628,7 @@ function methodology() {
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>
  <section><h3>World coverage</h3><p>The map counts worlds by setting. Nearby dots can overlap. Select a place for its exact count. City centers are approximate. Games without a clear location are listed separately. Map data from Natural Earth.</p></section>
  <section><h3>Privacy</h3><p>We use Vercel to measure visits, search result counts, world opens and game load outcomes. A sample of visits also measures page performance. Search text and saved lists stay in your browser. We skip these analytics when Global Privacy Control or Do Not Track is enabled.</p></section>
- <section><h3>Directory</h3><p>Press Tab or tap Play tour to play five open-source worlds here. Tab switches games. Escape takes you back. Leaving a game resets it. Swipe or use the arrows to browse 32 featured previews. Open world and links in the index go to the original sites in new tabs. Creators and publishers retain rights to their screenshots. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
+ <section><h3>Directory</h3><p>${player.available ? "Press Tab or tap Play tour to play here. Tab switches games. Escape takes you back. Leaving a game resets it." : "The live tour is paused. You can still visit the original sites."} Swipe or use the arrows to browse 32 featured previews. Open world and links in the index go to the original sites in new tabs. Creators and publishers retain rights to their screenshots. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
 }
 function persistSave(id) {
   const on = !saved.has(id);
@@ -928,7 +935,7 @@ function launchLink() {
   if (location.hash !== "#play") return false;
   history.replaceState(null, "", location.pathname + location.search);
   if ($("dialog").open) $("dialog").close();
-  player.start();
+  if (player.available) player.start();
   return true;
 }
 window.addEventListener("hashchange", () => {

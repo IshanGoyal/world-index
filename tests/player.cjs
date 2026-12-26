@@ -129,7 +129,7 @@ test("a failed WebGL setup reports an error before the game starts", () => {
 
 // Each host gets a private module instance and three one-file fixtures.
 // A fetch stays pending until the test responds, even after cancellation.
-function host({ random = Math.random, storage, eligible = 3 } = {}) {
+function host({ random = Math.random, storage, eligible = 3, disabled = [] } = {}) {
   const window = target(),
     requests = [],
     timers = new Set();
@@ -200,6 +200,7 @@ function host({ random = Math.random, storage, eligible = 3 } = {}) {
   const api = vm.runInNewContext(readFileSync(playerFile, "utf8") + "\nLiveTour", context);
   const games = ["one", "two", "three", "mismatch"].map((id) => ({
     id,
+    disabled: disabled.includes(id),
     repo: "sample/" + id,
     ref: "a".repeat(40),
     files: [["index.html", blobId]],
@@ -349,6 +350,185 @@ test("a single eligible game can repeat and an unavailable request never opens a
   assert.equal(empty.requests.length, 0);
 });
 
+test("reviewed disables apply to direct launches, automatic navigation and prefetch", async () => {
+  const h = host({ disabled: ["two"], random: () => 0 });
+  assert(h.player.available && !h.player.has("two"));
+  h.player.start("two");
+  assert(!h.dialog.open && !h.requests.length);
+  h.window.matchMedia = () => ({ matches: true });
+  h.player.start();
+  const first = await mount(h);
+  first("ready");
+  assert.equal(h.ui.liveCount.textContent, "1 / 2");
+  assert.match(h.requests[1].url, /\/sample\/three\//);
+  first("next");
+  assert.equal(h.ui.liveTitle.textContent, "three");
+  h.ui.livePrev.onclick();
+  assert.equal(h.ui.liveTitle.textContent, "one");
+  h.ui.leave.onclick();
+  assert(!h.requests.some((request) => request.url.includes("/sample/two/")));
+
+  const empty = host({ disabled: ["one", "two", "three"] });
+  assert(!empty.player.available);
+  empty.player.start();
+  empty.player.start("one");
+  empty.ui.liveNext.onclick();
+  empty.ui.retry.onclick();
+  assert(!empty.dialog.open && !empty.requests.length && !empty.timers.size);
+});
+
+function timeOut(h) {
+  assert.equal(h.timers.size, 1);
+  const [timeout] = h.timers;
+  timeout();
+}
+
+test("two faults pause only that title, then rotation and warmup recover on expiry", async () => {
+  const h = host({ random: () => 0.5 });
+  h.player.start("two");
+  timeOut(h);
+  h.ui.livePrev.onclick();
+  assert(h.press("Tab"));
+  assert.equal(h.ui.liveTitle.textContent, "two", "one timeout does not pause a game");
+  const broken = await mount(h);
+  broken("error");
+  broken("ready");
+  assert.match(h.ui.loadText.textContent, /temporarily paused/);
+  assert.equal(h.ui.original.href, "https://world.example/two");
+  assert(!h.ui.retry.hidden && !h.timers.size);
+  h.ui.livePrev.onclick();
+  h.ui.leave.onclick();
+  h.player.start();
+  assert.equal(h.ui.liveTitle.textContent, "three", "avoid both last and paused");
+  assert.equal(h.ui.liveCount.textContent, "1 / 3");
+  h.ui.livePrev.onclick();
+  assert.equal(h.ui.liveTitle.textContent, "one");
+  h.window.matchMedia = () => ({ matches: true });
+  const first = await mount(h);
+  first("ready");
+  const warm = h.requests.at(-1);
+  assert.match(warm.url, /\/sample\/three\//);
+  first("next");
+  assert.equal(h.ui.liveTitle.textContent, "three");
+  assert(!warm.signal.aborted);
+  assert(h.press("Tab"));
+  assert.equal(h.ui.liveTitle.textContent, "one");
+  (await mount(h))("ready");
+  const stale = h.requests.at(-1);
+  h.window.now = 300000;
+  h.ui.liveNext.onclick();
+  assert(stale.signal.aborted);
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  assert.match(h.requests.at(-1).url, /\/sample\/two\//);
+  h.ui.livePrev.onclick();
+  (await mount(h))("ready");
+  assert.match(h.requests.at(-1).url, /\/sample\/two\//);
+  h.ui.leave.onclick();
+});
+
+test("a direct launch bypasses a local pause and ready clears the fault history", async () => {
+  const h = host();
+  h.player.start("two");
+  timeOut(h);
+  h.ui.retry.onclick();
+  timeOut(h);
+  h.ui.leave.onclick();
+  assert(h.player.has("two"));
+  h.player.start("two");
+  const send = await mount(h);
+  send("ready");
+  send("error"); // A recoverable runtime error is not a startup failure.
+  send("exit");
+  h.player.start("two");
+  timeOut(h);
+  h.ui.livePrev.onclick();
+  h.ui.liveNext.onclick();
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  h.ui.leave.onclick();
+});
+
+test("offline, hidden, stale and deliberately skipped attempts do not pause a title", () => {
+  const h = host();
+  h.player.start("two");
+  timeOut(h);
+  h.window.now = 300001;
+  h.ui.retry.onclick();
+  h.window.navigator = { onLine: false };
+  timeOut(h);
+  h.window.navigator.onLine = true;
+  h.document.hidden = true;
+  h.ui.retry.onclick();
+  timeOut(h);
+  h.document.hidden = false;
+  h.ui.retry.onclick();
+  const [stale] = h.timers;
+  h.ui.livePrev.onclick();
+  stale();
+  h.ui.liveNext.onclick();
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  timeOut(h);
+  h.ui.livePrev.onclick();
+  h.ui.liveNext.onclick();
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  h.ui.leave.onclick();
+});
+
+test("a failed prefetch does not count as a failed launch", async () => {
+  const h = observedHost();
+  h.window.matchMedia = () => ({ matches: true });
+  h.player.start("one");
+  const one = await mount(h);
+  one("ready");
+  h.requests.at(-1).reject(new Error("warmup failed"));
+  await until(() => h.requests.length === 3, "expected mirror warmup");
+  h.requests.at(-1).reject(new Error("warmup mirror failed"));
+  await tick();
+  assert.equal(h.events.length, 2);
+  one("next");
+  await until(() => h.requests.length === 4, "expected uncached launch");
+  timeOut(h);
+  h.ui.livePrev.onclick();
+  h.ui.liveNext.onclick();
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  assert.match(h.requests.at(-1).url, /\/sample\/two\//);
+  h.ui.leave.onclick();
+});
+
+test("all paused stops offer originals and retry without automatic requests or metrics", async () => {
+  const h = observedHost({ eligible: 2 });
+  h.window.matchMedia = () => ({ matches: true });
+  h.player.start("one");
+  for (const title of ["one", "two"]) {
+    assert.equal(h.ui.liveTitle.textContent, title);
+    timeOut(h);
+    h.ui.retry.onclick();
+    timeOut(h);
+    assert(h.press("Tab"));
+  }
+  assert(h.press("Escape"));
+  h.player.start();
+  assert(!h.ui.retry.hidden);
+  assert.equal(h.ui.original.href, "https://world.example/one");
+  h.ui.livePrev.onclick();
+  assert.equal(h.ui.original.href, "https://world.example/two");
+  assert(!h.timers.size && !h.screen.frame);
+  assert.equal(h.requests.length, 4);
+  assert.equal(h.events.length, 8);
+  h.ui.retry.onclick();
+  assert.deepEqual(h.events.at(-1), ["load", "two", "retry"]);
+  const recovered = await mount(h);
+  recovered("ready");
+  recovered("next");
+  assert.equal(h.requests.length, 5, "never prefetch or replace the only playable game");
+  assert.equal(h.screen.frame.title, "two");
+  recovered("exit");
+  h.player.start();
+  assert.equal(h.ui.liveTitle.textContent, "two", "the only playable game can repeat");
+  assert.equal(h.requests.length, 6);
+  assert(h.press("Escape"));
+  assert(!h.timers.size && h.requests.at(-1).signal.aborted);
+});
+
 test("only the active frame and current session can switch worlds or exit", async () => {
   const h = host();
   h.player.start("two");
@@ -474,8 +654,8 @@ test("the crane starts its smaller touch edition on a phone", () => {
   assert.equal(frame.button.clicks, 1);
 });
 
-function observedHost() {
-  const h = host();
+function observedHost(options) {
+  const h = host(options);
   h.events = [];
   h.window.TourStats = {
     load: (...args) => h.events.push(["load", ...args]),

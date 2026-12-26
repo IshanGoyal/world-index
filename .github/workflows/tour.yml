@@ -1,17 +1,18 @@
-name: Play the live tour
+name: Check the tour before release
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
-    paths:
-      - "index.html"
-      - "src/player.js"
-      - "tests/browser.cjs"
-      - ".github/workflows/tour.yml"
 
 permissions:
   contents: read
+
+concurrency:
+  group: tour-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   browser:
@@ -20,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [desktop, touch]
-    timeout-minutes: 7
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -29,14 +30,6 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
           "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
-      - name: Check the public tour address
-        if: matrix.device == 'desktop'
-        run: |
-          if curl --max-time 12 -fsS https://tabtourist.com/src/player.js | grep 'const LiveTour =' > /dev/null; then
-            echo "Public play link points to the tour player"
-          else
-            echo "::warning::Could not confirm the public tour address"
-          fi
       - name: Play the reviewed builds
         run: |
           python3 -m http.server 8023 --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &

@@ -19,3 +19,7 @@ jobs:
       - run: node tests/index.cjs
       - run: node tests/player.cjs
       - run: node tests/telemetry.cjs
+      - run: node tests/tour-target.test.cjs
+      - run: node tests/live-worlds.cjs
+      - run: node tests/availability.test.cjs
+      - run: node scripts/build.cjs

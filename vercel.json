@@ -1,5 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node --test tests/index.cjs tests/player.cjs tests/telemetry.cjs tests/tour-target.test.cjs tests/live-worlds.cjs tests/availability.test.cjs && node scripts/build.cjs",
+  "outputDirectory": "dist",
   "routes": [
     {
       "src": "/(?:\\.env(?:\\.[^/]*)?|\\.git(?:/.*)?|wp-login\\.php|wp-admin(?:/.*)?|xmlrpc\\.php|phpmyadmin(?:/.*)?)",
