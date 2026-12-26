@@ -114,7 +114,7 @@ async function probe(browser) {
       throw new CheckFailure("www must redirect directly to the HTTPS root");
     stage = "homepage";
     checkStatus(home, 200, stage);
-    if (home.url() !== origin + "/" || !/^(?:.+ · )?Tab Tourist$/.test(title))
+    if (home.url() !== origin + "/" || title !== "Tab Tourist")
       throw new CheckFailure("Unexpected homepage or title");
     const headers = home.headers();
     if (headers["x-content-type-options"] !== "nosniff" || headers["referrer-policy"] !== "no-referrer")

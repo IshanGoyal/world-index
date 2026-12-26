@@ -7,6 +7,7 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { chromium } = require("playwright");
 const { tourTarget, productionRequest, tourPlan, recoveryState, rotation } = require("./tour-target.cjs");
+const { tabTitle } = require("../play/travel.js");
 const { sample, publish } = require("./monitor.cjs");
 const { base, production } = tourTarget(process.argv[3]);
 const promoting = production && process.env.VERIFY_DEPLOYED_PLAYER === "true";
@@ -74,8 +75,9 @@ async function play(browser, mobile, results, probe = null) {
     if (production && !legacy) await page.evaluate(async () => { await LiveTour.healthReady; });
     const heading = await page.title();
     if (/security checkpoint|just a moment/i.test(heading)) throw new Blocked("Firewall checkpoint");
-    if (map || fallback || legacy) assert.equal(heading, "Tab Tourist");
-    else assert.match(heading, /^(?:.+ · )?Tab Tourist$/);
+    const direct = fragment.startsWith("#world=") && controlsByGame.find(g => fragment === "#world=" + g.id);
+    const expected = map || fallback ? "Worlds" : direct ? tabTitle(direct) : "Tab Tourist";
+    assert.equal(heading, legacy ? "Tab Tourist" : expected);
     assert.equal(page.url().split("#")[0], expectedPage, "Unexpected redirect");
     assert(await page.evaluate(() => navigator.webdriver), "Expected an automated browser");
     assert(!collectorRequested, "Automated visit attempted to load telemetry");
@@ -176,7 +178,7 @@ async function play(browser, mobile, results, probe = null) {
   async function verify(name, control) {
     stage = "loading " + name;
     await page.getByText(name, { exact: true }).and(title).waitFor({ state: "attached" });
-    if (!legacy) assert.equal(await page.title(), name + " · Tab Tourist");
+    if (!legacy) assert.equal(await page.title(), probe ? tabTitle(controlsByGame.find(g => g.id === probe.id)) : "Tab Tourist");
     console.log(prefix, "loading", name);
     const retry = page.locator("#retry");
     await Promise.race([

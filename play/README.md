@@ -20,7 +20,10 @@ Random trips stay at the root. Starting with a shared link makes the address bar
 | Under the Street | [San Francisco](https://tabtourist.com/under-the-street) |
 | Night Patrol | [Hong Kong](https://tabtourist.com/night-patrol) |
 
-Build with Node using scripts/build.cjs and serve the resulting dist directory to test the individual addresses locally. Each page includes the game title, creator, place and a reviewed local image for link previews. Keep new paths in play/travel.js and the route allowlists in vercel.json in sync with the verified lineup. Only the public preview image can appear on a shared card. Session images remain in memory on the visitor’s device.
+Build with Node using scripts/build.cjs and serve the resulting dist directory to test the individual addresses locally. The home tab keeps its name throughout a random trip. Shared tabs use compact titles, including NEFU Campus and Cargo Crane. The full creator names and game titles stay in the directory and player. Mobile sharing sends just the URL.
+
+The build writes one set of Open Graph and large card tags per destination into the first HTML response. The homepage and directory use the illustrated San Francisco postcard. Each game uses a 1200 × 630 JPEG from its reviewed artwork, with dimensions, alt text, creator and canonical URL. These files are only referenced from metadata. They are separate from live directory captures. When replacing a preview, use a new asset filename to distinguish the new image from previously cached copies.
+ Keep new paths in play/travel.js and the route allowlists in vercel.json in sync with the verified lineup. Only the public preview image can appear on a shared card. Session images remain in memory on the visitor’s device.
 
 ## Switching worlds
 
@@ -42,7 +45,7 @@ The player skips redundant title frames and postpones indexing until a search. O
 
 ## Artwork
 
-The logo and icon come from the [approved design](../docs/design/). The directory uses existing catalog images and the following smaller WebP thumbnails from the games’ repositories. The thumbnails fit the card area. The first two are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The logo and runner come from the [approved design](../docs/design/). The browser icon uses a simplified vector of the tab face. The homepage illustration shows the mascot at the Golden Gate Bridge. The world share images are resized crops of the sources below and the [NEFU Campus Explorer catalog image](../SOURCES.md). The directory uses existing catalog images and the following smaller WebP thumbnails from the games’ repositories. The thumbnails fit the card area. The first two are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - [Under the Street](https://underthestreetsf.com/) by Jared Friedman, © 2026. [Poster](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/media/poster.jpg).
 - [Cargo Ship Crane Operator](https://cargocraneoperator.com/) by Jared Friedman, © 2026. [Poster](https://github.com/snowmaker/cargo-crane-operator/blob/46200dbe5c43427e8b366e7fe9eacf3779ebcd76/media/poster.jpg).

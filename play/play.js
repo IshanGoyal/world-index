@@ -309,7 +309,8 @@
       active=w;
       $("loading").classList.toggle("quick",primed);
       $("loading").classList.toggle("backward",action==="previous");
-      document.title=w.name+" · Tab Tourist";
+      // A random trip keeps one recognizable tab. A shared trip names its destination.
+      document.title=Travel.sharedId(ids,location.hash,location.pathname) ? Travel.tabTitle(w) : "Tab Tourist";
       $("maker").textContent=w.place+" · "+w.maker;
       $("gameName").textContent=w.name;
       $("notice").hidden=true;
@@ -404,7 +405,7 @@
     const w=active;
     const url=location.protocol==="file:" ? w.url : Travel.link(location.href,w.id);
     if(navigator.share && matchMedia("(pointer: coarse)").matches){
-      try{await navigator.share({title:w.name+" · Tab Tourist",url});return;}
+      try{await navigator.share({url});return;}
       catch(error){if(error.name==="AbortError")return;}
     }
     try{
@@ -442,4 +443,3 @@
   if(location.hash==="#play") history.replaceState(null,"",location.pathname+location.search);
   player.start(Travel.sharedId(ids,location.hash,location.pathname));
 })();
-
