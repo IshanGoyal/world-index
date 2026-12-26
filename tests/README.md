@@ -11,9 +11,9 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Task | Expected result |
 | --- | --- |
 | Start on the home page | A random game launches immediately. Click the logo, search, then resume the same game. |
-| Open the detailed index at /catalog.html | Ride Around SF, 32 featured previews, 30 rows and a count of 257. No horizontal page scroll. |
+| Open the detailed index at /catalog.html | Ride Around SF, 32 featured previews, all 257 rows. No horizontal page scroll. |
 | Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | The wordmark, preview controls and all four sort controls stay usable. Check long titles. |
-| Search `Jared Friedman` at 1241, 1280, 1440 and 1500 pixels | The Device column shows the whole word Limited. Compare each metric cell’s scroll width and visible width. |
+| Search `Jared Friedman` at 1241, 1280, 1440 and 1500 pixels | The headers stay aligned with their paired sort controls. Long model credits wrap. |
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
 | Choose a creator | The credits dialog opens with the source and controls. No bookmark or info buttons appear in the list. |
 | Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
@@ -32,9 +32,9 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Share Night Patrol | The link ends in /night-patrol. Reload and confirm the game, title and Shift + Tab hint. Old #world links still work. |
 | Scroll the full index | All 257 entries are available with no paging. The column headers stay visible. Back to top returns to the directory. |
 | Use the keyboard | Slash focuses search. Enter opens the first match. Escape dismisses the panel before clearing search. |
-| Select Open source | 102 results. Reload and confirm the switch stays on. Check the repository and code license in the info panel. |
+| Select Open source | 102 results. Reload and confirm the switch stays on. Check the repository and code license in the creator credits. |
 | Type `london biek` | Best match shows Boris Bikes first. Accepting the correction preserves the filter. |
-| Follow a world from the list, gallery or tour | A separate tab opens. The original tab keeps the results. The bookmark and info buttons do not launch a world. |
+| Follow a world from the list, gallery or tour | A separate tab opens. The original tab keeps the results. Selecting a creator opens details in place. |
 
 Record a site failure separately from a blocked external host or a browser permission prompt. Include steps and the observed result. Never report a blocked check as a pass.
 

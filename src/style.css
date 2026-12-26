@@ -286,7 +286,7 @@ td.model { overflow-wrap:anywhere; color:#d2d0dc; font-size:.9rem; text-wrap:pre
 .world { display:flex; gap:14px; align-items:center; }
 .world .preview { width:74px; height:46px; border-radius:8px; flex:none; object-fit:cover; }
 .lines, .tileText { min-width:0; }
-.lines > *, .place > *, .tileText > * {
+.lines > *, td.place > *, .tileText > * {
   display:block;
   max-width:100%;
   overflow:hidden;
@@ -344,9 +344,12 @@ td.model { overflow-wrap:anywhere; color:#d2d0dc; font-size:.9rem; text-wrap:pre
   .options button,.modelFilter { min-width:38px; }
   .bar { flex-wrap:wrap; }
   .options { margin-left:auto; }
+  .modelFilter:has(#modelLabel:not(:empty)) { padding:0 6px; }
+  #modelLabel:not(:empty) { margin:0 0 0 3px; font-size:.75rem; }
   th,td { padding-inline:4px; }
   td, .worldLink { font-size:.82rem; }
-  .place span, .lines .worldLink { white-space:normal; overflow-wrap:anywhere; }
+  td.place small { display:none; }
+  td.place span, .lines .worldLink { white-space:normal; overflow-wrap:anywhere; }
   td.model, .lines .creator, .place small { font-size:.745rem; }
   th.name { width:35%; }
   th.place { width:23%; }
@@ -364,6 +367,9 @@ td.model { overflow-wrap:anywhere; color:#d2d0dc; font-size:.9rem; text-wrap:pre
   th { font-size:.70rem; }
   th.name { width:34%; }
   .navtools { gap:7px; }
+  .modelFilter:has(#modelLabel:not(:empty)) [data-icon] { display:none; }
+  .views { margin-left:0; }
+  #modelLabel:not(:empty) { margin:0; }
 }
 footer {
   display: flex;

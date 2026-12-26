@@ -43,7 +43,15 @@ async function check(browser, mobile) {
     for (const field of ["name","place","model","visits"]) {
       const button = page.locator('th [data-sort="' + field + '"]');
       assert.equal(await button.count(),1);
-      if (mobile && !await button.isVisible()) continue;
+      assert(await button.isVisible(), field + " sort was hidden");
+      const aligned = await button.evaluate(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el.firstChild);
+        const text = range.getBoundingClientRect();
+        const arrow = el.querySelector("svg").getBoundingClientRect();
+        return arrow.left >= text.right - 1 && Math.abs(arrow.top + arrow.height/2 - text.top - text.height/2) < 4;
+      });
+      assert(aligned, field + " sort arrows do not sit beside the heading");
       const direction = () => button.evaluate(el => el.closest("th").getAttribute("aria-sort"));
       await act(button);
       const first = await direction();
@@ -92,6 +100,12 @@ async function check(browser, mobile) {
       assert(box && box.x >= 0 && box.x + box.width <= viewport.width);
     }
     await layout("Player");
+    // A plain static server redirects directory links to a trailing slash.
+    // The first selection should canonicalize it before gameplay is ready.
+    await page.goto(root + "/night-patrol/", { waitUntil:"domcontentloaded" });
+    await page.waitForURL(root + "/night-patrol");
+    assert.equal(await page.locator("#liveTitle").textContent(), "Night Patrol");
+    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), "https://tabtourist.com/night-patrol");
     assert.deepEqual(errors,[]);
     console.log(mobile ? "Touch" : "Desktop", "catalog and player header passed");
   } finally {
