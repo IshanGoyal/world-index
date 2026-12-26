@@ -5,7 +5,7 @@ const fs = require("node:fs"),
 const path = require("node:path");
 process.chdir(path.resolve(__dirname, ".."));
 const read = (file) => fs.readFileSync(file, "utf8");
-const html = read("index.html");
+const html = read("catalog.html");
 const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
 assert.deepEqual(scripts, [
   "data/catalog.js",

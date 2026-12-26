@@ -3,7 +3,7 @@
 const { setTimeout: delay } = require("node:timers/promises");
 const origin = "https://tabtourist.com";
 const targets = [
-  ["/", /^text\/html\b/i, ["<title>Tab Tourist</title>", 'src="src/player.js"', 'src="src/app.js"']],
+  ["/", /^text\/html\b/i, ["<title>Tab Tourist</title>", 'src="src/player.js"', 'src="play/play.js"', 'id="directory"', 'id="liveNext"']],
   ["/src/player.js", /^(?:application|text)\/(?:java|ecma)script\b/i, ["const LiveTour =", "function create(", "lineup"]],
 ];
 

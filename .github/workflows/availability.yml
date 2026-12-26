@@ -29,5 +29,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: /tests/availability.cjs
           sparse-checkout-cone-mode: false
+      - name: Let the new deployment reach the production domain
+        if: github.event_name == 'push'
+        run: sleep 45
       - name: Check the public homepage and player over HTTPS
         run: node tests/availability.cjs

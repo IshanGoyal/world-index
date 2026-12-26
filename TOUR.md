@@ -1,6 +1,6 @@
 # Tab Tourist live tour
 
-Choose [Play tour](https://tabtourist.com/#play) to start at a random stop on this five-game loop. The player remembers the last world ID in session storage for this tab so it can start elsewhere next time. Choosing a specific game always opens it. Inside a game, **Tab** moves to the next stop and **Escape** exits. **Open world** takes you to the creator’s version.
+Choose [Play tour](https://tabtourist.com/#play) to start at a random stop on this five-game loop. The player remembers the last world ID in session storage for this tab so it can start elsewhere next time. Choosing a specific game always opens it. Inside a game, **Tab** moves to the next stop and **Shift+Tab** goes back. On the homepage, **Escape** opens the directory and **Resume** returns to the same game. In the detailed catalog, Escape exits the tour.
 
 The [player](src/player.js) downloads the files listed below at launch, checks their Git blob IDs and opens each game in a separate sandboxed frame. It adds a keyboard handler and a content security policy, and clicks the start button where configured. Leaving a stop discards the frame. After a game starts, a desktop browser may fetch the next game’s files in advance. The player skips this step on coarse pointers and connections reporting data saver or 3G and slower. The [MIT notices](#mit-notices) cover code. Each stop lists separate terms for its assets and data.
 
@@ -26,7 +26,7 @@ The standalone build includes [Three.js r180 under MIT](https://github.com/mrdoo
 
 **[Under the Street](https://underthestreetsf.com/)** by Jared Friedman. [Game file](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/web/index.html) · [Code license](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/LICENSE) · [Credits](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/CREDITS.md)
 
-The [title art and Rodeo cards](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/LICENSE-ASSETS.md) are © 2026 Jared Friedman, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The tour leaves these images unchanged. The game bundles [Three.js r180 under MIT](https://github.com/mrdoob/three.js/blob/r180/LICENSE). The tour starts in Free dig. Use **Shift + Tab** for the game’s X-ray view while plain Tab advances the tour.
+The [title art and Rodeo cards](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/LICENSE-ASSETS.md) are © 2026 Jared Friedman, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The tour leaves these images unchanged. The game bundles [Three.js r180 under MIT](https://github.com/mrdoob/three.js/blob/r180/LICENSE). The tour starts in Free dig. Use **X** for X-ray on the homepage. In the detailed catalog tour, use **Shift+Tab**.
 
 ## Hong Kong
 

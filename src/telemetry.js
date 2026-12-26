@@ -3,6 +3,8 @@
 // browsers with tracking disabled should never load either collector.
 (() => {
   if (location.origin !== "https://tabtourist.com" || window.TourStats) return;
+  // Legacy fragments redirect to the dedicated catalog. Count only the destination.
+  if (typeof Travel !== "undefined" && Travel.catalogRoute(location.hash)) return;
   if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === "1" ||
       window.doNotTrack === "1") return;
 

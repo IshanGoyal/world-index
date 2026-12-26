@@ -4,7 +4,11 @@ const { tourTarget, productionRequest, activeStops, rotation } = require("./tour
 assert.deepEqual(tourTarget(), { base: "http://127.0.0.1:8023/", production: false });
 assert.deepEqual(tourTarget("production"), { base: "https://tabtourist.com/", production: true });
 assert.throws(() => tourTarget("https://example.org"));
-for (const path of ["/", "/src/player.js", "/data/catalog.js", "/assets/game.webp", "/world.svg"]) {
+for (const path of [
+  "/", "/src/player.js", "/data/catalog.js", "/assets/game.webp", "/world.svg",
+  "/catalog.html#map", "/play/play.css", "/play/play.js", "/play/travel.js", "/play/art.js",
+  "/play/art/runner.png", "/play/art/brand.webp", "/play/art/578a079f09ec.webp",
+]) {
   assert(productionRequest("https://tabtourist.com" + path, "GET"));
   assert(!productionRequest("https://tabtourist.com" + path, "POST"));
 }
@@ -17,6 +21,9 @@ for (const url of [
   "https://cdn.jsdelivr.net.example.org/gh/maker/game@ref/index.html", "https://raw.githubusercontent.com/",
   "https://tabtourist.com/_vercel/speed-insights/vitals", "https://cdn.jsdelivr.net/npm/foo",
   "https://example.org/", "https://user@tabtourist.com/",
+  "https://tabtourist.com/catalog.html/anything", "https://tabtourist.com/play/README.md",
+  "https://tabtourist.com/play/art/unknown.webp", "https://tabtourist.com/play/other.js",
+  "https://tabtourist.com/play/../_vercel/insights/script.js",
 ]) {
   assert(!productionRequest(url, "GET"));
   assert(!productionRequest(url, "POST"));

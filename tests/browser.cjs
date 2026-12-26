@@ -8,6 +8,7 @@ const { readFileSync } = require("node:fs");
 const { chromium } = require("playwright");
 const { tourTarget, productionRequest, activeStops, rotation } = require("./tour-target.cjs");
 const { base, production } = tourTarget(process.argv[3]);
+const promoting = production && process.env.VERIFY_DEPLOYED_PLAYER === "true";
 
 class DeploymentMismatch extends Error {}
 class Blocked extends Error {}
@@ -22,18 +23,19 @@ async function play(browser, mobile) {
     acceptDownloads: false,
   });
   let collectorRequested = false;
-  if (production) {
-    await context.route("**/*", (route) => {
-      const req = route.request();
-      const url = new URL(req.url());
-      if (/^\/_vercel\/(?:insights|speed-insights)\//.test(url.pathname)) collectorRequested = true;
-      return productionRequest(req.url(), req.method()) ? route.continue() : route.abort();
-    });
-  }
+  // Routing disables the HTTP cache. Check a fresh player response on both
+  // pages, including when the local server would otherwise return a 304.
+  await context.route("**/*", (route) => {
+    if (!production) return route.continue();
+    const req = route.request();
+    const url = new URL(req.url());
+    if (/^\/_vercel\/(?:insights|speed-insights)\//.test(url.pathname)) collectorRequested = true;
+    return productionRequest(req.url(), req.method()) ? route.continue() : route.abort();
+  });
   const page = await context.newPage();
-  page.setDefaultTimeout(20000);
+  page.setDefaultTimeout(45000);
   let stage = "opening the map";
-  let playerScript;
+  let playerScript, legacy = false;
   page.on("response", (response) => {
     if (response.url() === base + "src/player.js") playerScript = response;
   });
@@ -42,15 +44,36 @@ async function play(browser, mobile) {
       throw new Blocked("Possible firewall challenge or rate limit");
     assert.equal(response?.status(), 200, "Expected a successful response");
   }
-  async function open(fragment = "") {
-    const response = await page.goto(base + fragment, { waitUntil: "domcontentloaded" });
+  async function open(fragment = "", disabled = false) {
+    const map = fragment === "#map";
+    const fallback = !map && disabled && !legacy;
+    playerScript = null;
+    let response = await page.goto(base + (map ? "catalog.html" : "") + fragment, {
+      waitUntil: fallback ? "commit" : "domcontentloaded",
+    });
+    // Only a manual or scheduled check of a rollback may use the former
+    // root catalog. Never accept a missing catalog in a new release.
+    if (map && production && !promoting && response?.status() === 404 &&
+        !response.headers()["x-vercel-mitigated"]) {
+      legacy = true;
+      response = await page.goto(base + fragment, { waitUntil: "domcontentloaded" });
+    }
     checkResponse(response);
+    const expectedPage = base + (!legacy && (map || fallback) ? "catalog.html" : "");
+    if (fallback) await page.waitForURL(expectedPage, { waitUntil: "domcontentloaded" });
     const heading = await page.title();
     if (/security checkpoint|just a moment/i.test(heading)) throw new Blocked("Firewall checkpoint");
-    assert.equal(heading, "Tab Tourist");
-    assert.equal(page.url().split("#")[0], base, "Unexpected redirect");
+    if (map || fallback || legacy) assert.equal(heading, "Tab Tourist");
+    else assert.match(heading, /^(?:.+ · )?Tab Tourist$/);
+    assert.equal(page.url().split("#")[0], expectedPage, "Unexpected redirect");
     assert(await page.evaluate(() => navigator.webdriver), "Expected an automated browser");
     assert(!collectorRequested, "Automated visit attempted to load telemetry");
+    checkResponse(playerScript);
+    if (promoting) {
+      const expected = readFileSync(require.resolve("../src/player.js"));
+      if (!(await playerScript.body()).equals(expected))
+        throw new DeploymentMismatch("Published player differs from main. Check the production alias or a newer promotion.");
+    }
   }
   const game = page.frameLocator("#screen iframe");
   // SwiftShader on shared runners can take several frames to dispatch a tap
@@ -119,7 +142,8 @@ async function play(browser, mobile) {
   ];
   async function verify(name, control) {
     stage = "loading " + name;
-    await page.getByText(name, { exact: true }).and(title).waitFor();
+    await page.getByText(name, { exact: true }).and(title).waitFor({ state: "attached" });
+    if (!legacy) assert.equal(await page.title(), name + " · Tab Tourist");
     console.log(prefix, "loading", name);
     const retry = page.locator("#retry");
     await Promise.race([
@@ -143,17 +167,33 @@ async function play(browser, mobile) {
     console.log(prefix, "playing", name);
   }
 
+  async function browse(resume) {
+    const frame = page.locator("#screen iframe");
+    const mounted = resume && !legacy ? await frame.elementHandle() : null;
+    if (mobile) await action(exit);
+    else await page.keyboard.press("Escape");
+    if (legacy) {
+      await page.locator("#player").waitFor({ state: "hidden" });
+      assert.equal(await page.locator("iframe").count(), 0);
+      return;
+    }
+    await page.locator("#directory").waitFor();
+    await page.locator("#query").waitFor();
+    assert(await next.isHidden() && await frame.isHidden());
+    assert(await page.locator("#results [data-world]").count() > 1);
+    if (resume) {
+      await action(page.locator("#close"));
+      await page.locator("#directory").waitFor({ state: "hidden" });
+      await frame.waitFor();
+      assert.equal(await frame.count(), 1);
+      assert(await mounted.evaluate((el) => el === document.querySelector("#screen iframe")),
+        "resuming the world replaced its game");
+    }
+  }
+
   try {
     // Test a real pointer on the canvas, then reach a second city without it.
     await open("#map");
-    checkResponse(playerScript);
-    // A promotion test must reach the newly published player. Daily and
-    // manual checks deliberately support an older, rolled-back deployment.
-    if (production && process.env.VERIFY_DEPLOYED_PLAYER === "true") {
-      const expected = readFileSync(require.resolve("../src/player.js"));
-      if (!(await playerScript.body()).equals(expected))
-        throw new DeploymentMismatch("Published player differs from main. Check the production alias or a newer promotion.");
-    }
     stage = "checking the map";
     const planet = page.locator("#planet");
     await page.waitForFunction(() => {
@@ -195,28 +235,36 @@ async function play(browser, mobile) {
     await action(page.locator("#closeMap"));
     assert.equal(new URL(page.url()).hash, "");
     console.log(prefix, "map selection, zoom, reset and city link passed");
-    stage = "starting the tour";
-    await page.goto("about:blank");
-    await open();
+    // Read the deployed inventory before going to the root, since the root
+    // can send users straight back to the catalog during a full pause.
     const roster = await page.evaluate(() => LiveTour.lineup.map(({ id, disabled }) => ({ id, disabled })));
     const stops = activeStops(roster, controlsByGame);
-    assert.equal(await page.locator("iframe").count(), 0);
     const start = page.locator("#next");
     if (!stops.length) {
       assert(await start.isDisabled() || !(await start.isVisible()));
-      await page.goto("about:blank");
-      await open("#play");
-      await page.locator("#results .worldLink").first().waitFor();
-      assert.equal(new URL(page.url()).hash, "");
-      assert.equal(await page.locator("#player").isVisible(), false);
-      assert.equal(await page.locator("iframe").count(), 0);
+      for (const fragment of ["", "#play"]) {
+        await page.goto("about:blank");
+        await open(fragment, true);
+        await page.locator("#results .worldLink").first().waitFor();
+        assert.equal(new URL(page.url()).hash, "");
+        assert.equal(await page.locator("#player").isVisible(), false);
+        assert.equal(await page.locator("iframe").count(), 0);
+      }
+      assert(!collectorRequested, "Automated visit attempted to load telemetry");
       console.warn("::warning::All games are paused. Verified catalog fallback only.");
       return;
     }
-    await start.waitFor();
-    if (mobile) await action(start);
-    else await page.keyboard.press("Tab");
-    await title.waitFor();
+    stage = "starting the tour";
+    await page.goto("about:blank");
+    await open();
+    if (legacy) {
+      assert.equal(await page.locator("iframe").count(), 0);
+      await start.waitFor();
+      if (mobile) await action(start);
+      else await page.keyboard.press("Tab");
+    }
+    await page.locator("#player[open]").waitFor();
+    await title.waitFor({ state: "attached" });
     const opening = await title.textContent();
     for (const [i, stop] of rotation(stops, opening).entries()) {
       await verify(stop.name, stop.control);
@@ -227,19 +275,17 @@ async function play(browser, mobile) {
       else await page.keyboard.press("Tab");
     }
     stage = "checking wraparound and exit";
-    await page.getByText(opening, { exact: true }).and(title).waitFor();
+    await page.getByText(opening, { exact: true }).and(title).waitFor({ state: "attached" });
     assert.equal(await count.textContent(), `1 / ${stops.length}`);
-    if (mobile) await action(exit);
-    else await page.keyboard.press("Escape");
-    await page.locator("#player").waitFor({ state: "hidden" });
-    assert.equal(await page.locator("iframe").count(), 0);
+    await browse(false);
 
     // Force a fresh document in the same tab. A fragment-only navigation
     // would keep the previous player's in-memory history alive.
     stage = "opening the direct play link";
     await page.goto("about:blank");
     await open("#play");
-    await title.waitFor();
+    await page.locator("#player[open]").waitFor();
+    await title.waitFor({ state: "attached" });
     const direct = await title.textContent();
     if (stops.length > 1) assert.notEqual(direct, opening);
     const stop = stops.find((entry) => entry.name === direct);
@@ -248,13 +294,10 @@ async function play(browser, mobile) {
     stage = "returning to the catalog";
     assert.equal(await count.textContent(), `1 / ${stops.length}`);
     assert.equal(new URL(page.url()).hash, "");
-    if (mobile) await action(exit);
-    else await page.keyboard.press("Escape");
-    await page.locator("#player").waitFor({ state: "hidden" });
-    assert.equal(await page.locator("iframe").count(), 0);
+    await browse(true);
     assert.equal(context.pages().length, 1);
     assert(!collectorRequested, "Automated visit attempted to load telemetry");
-    console.log(prefix, "returned to index");
+    console.log(prefix, legacy ? "returned to index" : "opened the directory and resumed the same game");
   } catch (error) {
     // Never include remote text or headers in public logs. A missing page
     // should fail immediately instead of timing out again in the reporter.

@@ -13,16 +13,19 @@ function publish(path) {
   copyFileSync(path, join(output, path), constants.COPYFILE_EXCL);
 }
 
-for (const path of ["index.html", "world.svg", "README.md", "SOURCES.md", "TOUR.md",
+for (const path of ["index.html", "catalog.html", "world.svg", "README.md", "SOURCES.md", "TOUR.md",
                     "CHANGELOG.md", "CONTRIBUTING.md"]) publish(path);
 for (const [dir, allowed] of [
   ["src", /^[\w-]+\.(?:css|js)$/],
+  ["play", /^(?:index\.html|play\.css|(?:redirect|travel|art|play)\.js)$/],
+  ["play/art", /^(?:[a-f0-9]{12}\.webp|brand\.webp|runner\.png)$/],
+  ["assets/tour", /^[a-f0-9]{12}\.webp$/],
   ["data", /^catalog\.js$/],
   ["assets", /^[\w-]+\.(?:webp|svg|png|jpe?g|avif|woff2)$/],
 ]) {
   const stat = lstatSync(dir);
   assert(stat.isDirectory(), "Expected a real public directory");
-  mkdirSync(join(output, dir));
+  mkdirSync(join(output, dir), {recursive:true});
   for (const file of readdirSync(dir)) {
     if (allowed.test(file)) publish(join(dir, file));
   }

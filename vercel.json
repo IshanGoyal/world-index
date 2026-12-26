@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node --test tests/index.cjs tests/player.cjs tests/telemetry.cjs tests/tour-target.test.cjs tests/live-worlds.cjs tests/availability.test.cjs && node scripts/build.cjs",
+  "buildCommand": "node --test tests/index.cjs tests/player.cjs tests/telemetry.cjs tests/tour-target.test.cjs tests/live-worlds.cjs tests/availability.test.cjs tests/art.cjs tests/travel.cjs && node scripts/build.cjs",
   "outputDirectory": "dist",
   "routes": [
     {
@@ -10,7 +10,7 @@
       }
     },
     {
-      "src": "/(?:index\\.html|data/.*|src/.*|assets/.*|world\\.svg)?",
+      "src": "/(?:index\\.html|catalog\\.html|play(?:/.*)?|data/.*|src/.*|assets/.*|world\\.svg)?",
       "methods": [
         "POST",
         "PUT",

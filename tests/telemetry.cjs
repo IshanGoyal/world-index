@@ -88,7 +88,7 @@ test("edge rules leave site reads, well-known paths and Vercel collectors availa
   const denied = (path, method = "GET") => routes.some((rule) =>
     rule.mitigate?.action === "deny" && (!rule.methods || rule.methods.includes(method)) &&
     new RegExp("^" + rule.src + "$").test(path));
-  for (const path of ["/", "/src/app.js", "/assets/example.webp", "/data/catalog.js"]) {
+  for (const path of ["/", "/src/app.js", "/assets/example.webp", "/catalog.html", "/play/play.css", "/play/art/brand.webp", "/data/catalog.js"]) {
     assert(!denied(path));
     assert(!denied(path, "HEAD"));
     assert(denied(path, "POST"));

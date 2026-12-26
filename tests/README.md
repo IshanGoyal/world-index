@@ -6,7 +6,8 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 
 | Task | Expected result |
 | --- | --- |
-| Start on the home page | Ride Around SF, 32 featured previews, 30 rows and a count of 257. No horizontal page scroll. |
+| Start on the home page | A random game launches immediately. Click the logo, search, then resume the same game. |
+| Open the detailed index at /catalog.html | Ride Around SF, 32 featured previews, 30 rows and a count of 257. No horizontal page scroll. |
 | Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | The wordmark, preview controls and both ranking buttons stay usable. Check long titles. |
 | Search `Jared Friedman` at 1241, 1280, 1440 and 1500 pixels | The Device column shows the whole word Limited. Compare each metric cell’s scroll width and visible width. |
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
@@ -15,7 +16,7 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
 | Combine Japan, Walk and Touch supported | Each result matches all three filters. Ranked only removes worlds with no observation for this sort. |
 | Switch between list and gallery | Keep the same query, order, filters and loaded rows. Random draws from current results. |
-| Press Tab immediately on arrival | A random game starts at 1 of the enabled worlds. Play it. Press Tab while the game has focus. The same browser tab switches to the next stop. |
+| Press Tab on arrival in the detailed index | A random game starts at 1 of the enabled worlds. Play it. Press Tab while the game has focus. The same browser tab switches to the next stop. |
 | Verify the [direct play link](https://tabtourist.com/#play) | Use Next through the enabled worlds. Confirm each has a working game and one frame. Check wraparound. Exit and start a new tour. If another game is available, the tour should skip the world you just left. |
 | Choose Map and select San Francisco | 14 worlds. Zoom, drag, reset, then try New York City from the list. Reload the link and verify 9 worlds. |
 | Search and filter on the map | Counts match the index. The unmapped list contains only results without a single reliable location. Clear the filters and close the map to return to previews. |

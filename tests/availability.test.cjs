@@ -26,7 +26,7 @@ function run(...responses) {
 const page = () => new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 const script = () => new Response(js, { headers: { "content-type": "application/javascript" } });
 
-test("only the real catalog HTML and player JS are requested", async () => {
+test("only the real homepage HTML and player JS are requested", async () => {
   const { urls, waits, result } = run(page(), script());
   assert.deepEqual(await result, { retried: false });
   assert.deepEqual(urls, [home, player]);

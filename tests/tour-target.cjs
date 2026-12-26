@@ -12,8 +12,10 @@ function productionRequest(raw, method) {
   if (method !== "GET") return false;
   const url = new URL(raw);
   if (url.protocol !== "https:" || url.username || url.password) return false;
-  if (url.origin === "https://tabtourist.com")
-    return /^\/(?:$|(?:src|data|assets)\/|world\.svg$)/.test(url.pathname);
+  if (url.origin === "https://tabtourist.com") {
+    if (/^\/(?:$|(?:src|data|assets)\/|world\.svg$|catalog\.html$)/.test(url.pathname)) return true;
+    return /^\/play\/(?:(?:play|travel|art)\.js|play\.css|art\/(?:runner\.png|(?:brand|[0-9a-f]{12})\.webp))$/.test(url.pathname);
+  }
   if (url.origin === "https://raw.githubusercontent.com") return url.pathname.split("/").length >= 5;
   return url.origin === "https://cdn.jsdelivr.net" && url.pathname.startsWith("/gh/");
 }

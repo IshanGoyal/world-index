@@ -60,12 +60,26 @@ async function probe(browser) {
       throw new CheckFailure("www must redirect directly to the HTTPS root");
     stage = "homepage";
     checkStatus(home, 200, stage);
-    if (home.url() !== origin + "/" || title !== "Tab Tourist")
+    if (home.url() !== origin + "/" || !/^(?:.+ · )?Tab Tourist$/.test(title))
       throw new CheckFailure("Unexpected homepage or title");
     const headers = home.headers();
     if (headers["x-content-type-options"] !== "nosniff" || headers["referrer-policy"] !== "no-referrer")
       throw new CheckFailure("Missing protection against content sniffing or referrer disclosure");
+    stage = "live directory";
+    const enabled = await page.evaluate(() => LiveTour.lineup.some(game=>!game.disabled));
+    if (enabled) {
+      await page.locator("#leave").click();
+      await page.locator("#directory").waitFor();
+      await page.locator("#query").fill("Boris Bikes");
+      await page.locator("#results .tile strong").filter({hasText:/^Boris Bikes$/}).first().waitFor();
+      await page.locator("#close").click();
+      await page.locator("#liveNext").waitFor();
+      checkStatus(await page.goto(origin + "/catalog.html", {waitUntil:"domcontentloaded"}), 200, "catalog");
+    } else {
+      await page.waitForURL(origin + "/catalog.html");
+    }
     for (const path of [
+      "/play/play.js", "/play/travel.js", "/play/art.js", "/play/play.css",
       "/src/app.js", "/src/style.css", "/data/catalog.js", "/src/player.js", "/src/telemetry.js",
       "/src/map.css", "/src/map.js", "/src/places.js", "/src/engine.js", "/src/search.js", "/src/tour.js",
     ]) {
