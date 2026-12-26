@@ -127,10 +127,18 @@ async function check(browser, mobile) {
     const audit = await page.evaluate(()=>{
       const entries=Array.from(document.querySelectorAll('#results [data-world]'));
       const images=Array.from(document.querySelectorAll('#results img'));
+      const current=HostedList.filter(a=>{
+        const {checked,expires}=HostedPlayer.validity(a);
+        return Date.now()>=checked && Date.now()<expires;
+      });
+      const hosted=new Set(current.map(a=>a.id));
       const expected=catalog.worlds.filter(w=>TourArt.path(w,catalog.featured)).length;
       return {
         count:entries.length, unique:new Set(entries.map(n=>n.dataset.world)).size,
-        expected:catalog.worlds.length, photos:images.length, required:expected,
+        expected:catalog.worlds.length+current.filter(a=>a.supplement).length,
+        hostedIds:[...hosted].sort(),
+        hostedPhotos:catalog.worlds.filter(w=>hosted.has(w.id) && TourArt.path(w,catalog.featured)).length,
+        photos:images.length, required:expected,
         empty:images.filter(i=>!i.complete||i.naturalWidth<200).length,
         placeholders:document.querySelectorAll(".placeholder, .thumb:empty, #shade").length,
         fits:document.getElementById("scroll").scrollWidth<=innerWidth
@@ -216,8 +224,11 @@ async function check(browser, mobile) {
     await act(page.locator("#tune"));
     await act(page.locator('[data-scope="live"]'));
     await page.locator('#results [data-world]').first().waitFor();
-    assert.equal(await page.locator('#results [data-world]').count(), 5);
-    assert.equal(await page.locator('#results .card img').count(), 5);
+    assert.equal(await page.locator('#results [data-world]').count(), 5 + audit.hostedIds.length);
+    assert.equal(await page.locator('#results .card img').count(), 5 + audit.hostedPhotos);
+    const creators=page.locator('#results button[data-world]:has(.route.creator)');
+    assert.deepEqual(await creators.evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort()),audit.hostedIds);
+    assert.equal(await page.locator("#hostedScreen iframe").count(),0);
     await proof("filters");
     await act(page.locator('#passportTab'));
     assert.equal(await page.locator('#results [data-world]').count(), 2);

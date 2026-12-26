@@ -1,0 +1,112 @@
+"use strict";
+
+// Playwright smoke, independent of live game availability. Every request is
+// either a checked-in site file, a local fake creator response, or aborted.
+// This confirms the integration, never a creator's actual input review.
+const assert=require("node:assert/strict");
+const {join}=require("node:path");
+const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? "playwright-core" : "playwright");
+const {approvals,validity}=require("../src/hosted.js");
+const {lineup}=require("../src/player.js");
+const origin="https://tour.test";
+const pins=lineup.filter(g=>!g.disabled);
+const now=Math.max(0,...approvals.map(a=>validity(a).checked));
+const active=approvals.filter(a=>validity(a).expires>now);
+const targets=new Set(active.map(a=>new URL(a.hostedUrl).href));
+const fixture='<!doctype html><button onclick="this.textContent=1;window.open(location.href)">Play</button>';
+async function smoke(browser,mobile) {
+  const context=await browser.newContext({
+    viewport:mobile?{width:360,height:780}:{width:1280,height:800},
+    hasTouch:mobile,isMobile:mobile,serviceWorkers:"block",acceptDownloads:false,
+  });
+  const calls=[],errors=[];
+  await context.route("**/*",async route=>{
+    const uri=new URL(route.request().url());
+    if(targets.has(uri.href)) {
+      calls.push(uri.href);
+      return route.fulfill({contentType:"text/html",body:fixture});
+    }
+    if(uri.origin===origin && /^\/(?:(?:play|src|data|assets)\/[\w./-]+)?$/.test(uri.pathname)){
+      return route.fulfill({
+        path:join(__dirname,"..",uri.pathname==="/"?"index.html":uri.pathname),
+        headers:{"Content-Security-Policy":"base-uri 'none'; object-src 'none'"},
+      });
+    }
+    return route.abort();
+  });
+  const page=await context.newPage();
+  page.on("pageerror",err=>errors.push(err.message));
+  const act=l=>mobile?l.tap():l.click();
+  page.setDefaultTimeout(7500);
+  try {
+    await page.clock.setFixedTime(new Date(now));
+    await page.goto(origin+"/#world="+pins[0].id,{waitUntil:"domcontentloaded"});
+    assert.equal(await page.locator("#playHereCount").textContent(),String(pins.length+active.length));
+    assert(await page.locator("#liveNext").evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
+    await act(page.locator("#playHere"));
+    await page.locator('[data-scope="live"][aria-pressed="true"]').waitFor();
+    const shownCount=page.locator("#playHereMatches");
+    const checkCount=async expected=>{
+      assert.equal(await shownCount.textContent(),"("+expected+")");
+      assert(await shownCount.evaluate(e=>{
+        const r=e.getBoundingClientRect();
+        return r.width>0 && r.height>0 && r.x>=0 && r.y>=0 && r.right<=innerWidth && r.bottom<=innerHeight;
+      }),"The filtered count must remain in view without scrolling");
+    };
+    await checkCount(pins.length+active.length);
+    assert.equal(await page.locator("#results button[data-world]").count(),pins.length+active.length);
+    assert.equal(await page.locator("#results a").count(),0);
+    assert.equal(await page.locator("#hostedScreen iframe").count(),0);
+    assert.deepEqual(calls,[]);
+    const before=await page.locator("#liveTitle").textContent();
+    const stamps=()=>page.evaluate(()=>localStorage.getItem("tabtourist.passport.v1"));
+    const saved=await stamps();
+    const game=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").locator("button");
+    const query=page.locator("#query");
+    for(const [i,a] of active.entries()) {
+      await query.fill(a.name);
+      await checkCount(await page.locator("#results button[data-world]").count());
+      const tile=page.locator('#results button[data-world="'+a.id+'"]');
+      if(mobile)await act(tile);
+      else await query.press("Enter");
+      await game.waitFor();
+      assert.equal(calls.at(-1),new URL(a.hostedUrl).href);
+      assert.equal(await page.locator("#hostedTitle").textContent(),a.name);
+      assert.equal(await page.locator("#hostedOriginal").getAttribute("href"),a.url);
+      assert(await page.locator("#hostedExit").evaluate(e=>document.activeElement===e));
+      if(!mobile)await page.keyboard.press("Tab");
+      assert.equal(await page.locator("#liveTitle").textContent(),before);
+      await act(game);
+      assert.equal(await game.textContent(),"1");
+      assert.equal(context.pages().length,1);
+      if(i===0){
+        await act(page.locator("#hostedRetry"));
+        await game.filter({hasText:"Play"}).waitFor();
+        assert.equal(await page.locator("#hostedScreen iframe").count(),1);
+      }
+      if(!mobile && i===0){
+        await page.locator("#hostedExit").focus();
+        await page.keyboard.press("Escape");
+      } else await act(page.locator(i%2?"#hostedExit":"#hostedExitAfter"));
+      await page.locator("#hosted").waitFor({state:"hidden"});
+      assert.equal(await page.locator("#hostedScreen iframe").count(),0);
+      assert.equal(await page.locator("#liveTitle").textContent(),before);
+      assert.equal(await query.inputValue(),a.name);
+      assert(await tile.evaluate(e=>document.activeElement===e));
+      assert.equal(await stamps(),saved);
+    }
+    const end=Math.max(now,...active.map(a=>validity(a).expires));
+    await page.clock.setFixedTime(new Date(end));
+    await query.fill("");
+    assert.equal(await page.locator("#results button[data-world]").count(),pins.length);
+    await checkCount(pins.length);
+    assert.deepEqual(errors,[]);
+    console.log(mobile?"Touch":"Desktop","passed",active.length,"mocked creator launches");
+  } finally {await context.close();}
+}
+
+(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH});
+  try {await smoke(browser,false);await smoke(browser,true);}
+  finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

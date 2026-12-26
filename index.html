@@ -18,6 +18,8 @@
   <script src="src/search.js" defer></script>
   <script src="src/telemetry.js" defer></script>
   <script src="play/art.js" defer></script>
+  <script src="src/hosted-list.js" defer></script>
+  <script src="src/hosted.js" defer></script>
   <script src="play/play.js" defer></script>
 </head>
 <body>
@@ -29,11 +31,12 @@
         <span data-icon="down"></span>
       </button>
       <div class="controls">
+        <button id="playHere" type="button" aria-controls="directory">Play here <span id="playHereCount"></span></button>
         <button id="share" class="icon" aria-label="Share this world" title="Share this world" data-icon="share"></button>
         <button id="livePrev" class="icon" aria-label="Previous world" aria-keyshortcuts="Shift+Tab" title="Previous world (Shift+Tab)">
           <span data-icon="back"></span><kbd aria-hidden="true">Shift + Tab</kbd>
         </button>
-        <button id="liveNext" aria-keyshortcuts="Tab" aria-label="Next world">Next world <kbd>Tab</kbd></button>
+        <button id="liveNext" aria-keyshortcuts="Tab" aria-label="Next world"><span>Next world</span> <kbd>Tab</kbd><span data-icon="forward"></span></button>
       </div>
       <button id="close" aria-keyshortcuts="Escape" title="Return to your world (Esc)" hidden><span data-icon="play"></span>Resume <kbd>Esc</kbd></button>
     </header>
@@ -68,7 +71,7 @@
         </div>
       </div>
       <div id="filters" hidden>
-        <button data-scope="live" aria-pressed="false">Play here</button>
+        <button data-scope="live" aria-pressed="false">Play here<span id="playHereMatches" hidden></span></button>
         <button data-scope="touch" aria-pressed="false">Touch</button>
         <button data-scope="multi" aria-pressed="false">Multiplayer</button>
       </div>
@@ -84,7 +87,7 @@
         <button id="back" class="icon" aria-label="Back to directory" data-icon="back"></button>
         <h2 id="gameName"></h2><p id="maker"></p><p id="liveHint"></p>
         <p>Tab goes forward. Shift+Tab goes back. Esc opens the directory. Changing worlds restarts the game.</p>
-        <p>Your passport saves visits in this browser. A diagonal arrow opens a creator’s site separately.</p>
+        <p>Your passport saves tour stamps in this browser. Blue play buttons open creator games here. Choose Back to worlds to return. A diagonal arrow opens a creator’s site separately.</p>
         <div><a id="original" target="_blank" rel="noopener noreferrer">Original world</a>
         <a id="credits" target="_blank" rel="noopener noreferrer">Credits</a></div>
         <p>Under the Street, Cargo Ship Crane Operator, Grip School (made with Astra), Road Zipper and Bay Pilot by Jared Friedman, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Thumbnails cropped to fit. Map data © OpenStreetMap contributors. <a href="https://github.com/IshanGoyal/world-index/tree/main/play#artwork" target="_blank" rel="noopener noreferrer">Artwork credits</a></p>
@@ -92,6 +95,19 @@
     </section>
     <div id="notice" role="status" hidden></div>
     <div id="copy" hidden><label for="url">Share this world</label><input readonly id="url"><button id="closeCopy" data-icon="x" aria-label="Close"></button></div>
+  </dialog>
+  <dialog id="hosted" aria-labelledby="hostedTitle">
+    <div class="hostedHead">
+      <button id="hostedExit" type="button">Back to worlds</button>
+      <div><strong id="hostedTitle"></strong><small id="hostedProvider"></small></div>
+      <button id="hostedRetry" type="button">Retry</button>
+      <a id="hostedOriginal" target="_blank" rel="noopener noreferrer">Open original</a>
+    </div>
+    <div id="hostedScreen"></div>
+    <div class="hostedFoot">
+      <button id="hostedExitAfter" type="button">Exit</button>
+      <div><span id="hostedHint"></span><small id="hostedStatus" role="status"></small></div>
+    </div>
   </dialog>
 </body>
 </html>

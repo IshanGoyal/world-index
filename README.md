@@ -8,7 +8,9 @@
 
 The homepage opens a game immediately. Press **Tab** or **Next world** to travel and **Shift+Tab** to retrace your visits. Switching games starts a fresh session. Press **Escape** or choose the mascot to search, filter and view your passport. **Resume** returns to the same running game.
 
-Five worlds support [live play](TOUR.md). The directory uses a pink play icon for these worlds and an arrow for creator sites. [Map, source filters and rankings](https://tabtourist.com/catalog.html#map) remain available in the detailed index.
+Select **Play here** to see the [five tour stops](TOUR.md) and reviewed creator games together. A pink play icon marks a tour stop. A blue one loads the creator’s game in a sandboxed frame after you select it. The creator receives the request and handles the controls. **Back to worlds** closes the game and restores your search. Only tour stops earn passport stamps. A diagonal arrow opens the original site separately.
+
+[Map, source filters and rankings](https://tabtourist.com/catalog.html#map) remain available in the detailed index.
 
 ## Find a world from the part you remember
 
@@ -18,7 +20,7 @@ Try [Golden Gate Bridge](https://tabtourist.com/catalog.html#q=Golden+Gate+Bridg
 
 Each world has a creator credit and a public link to the project. The December 25, 2026 index includes 163 worlds with project repositories, 65 more with creator posts and 29 more with project showcases. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
 
-Click a title to open the world in another tab. Select a creator’s name to inspect the source, controls and measurements. The **Open source** filter shows 102 worlds with a documented code license. The license may cover only the code.
+In the detailed index, click a title to open the world in another tab. Select a creator’s name to inspect the source, controls and measurements. The **Open source** filter shows 102 worlds with a documented code license. The license may cover only the code.
 
 ## Find a world
 

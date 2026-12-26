@@ -61,6 +61,14 @@ Calculate startup success as ready divided by ready plus errors and timeouts. Ex
 
 [Speed Insights](https://vercel.com/ishans-projects-1c32dd24/world-index/speed-insights) samples 10% of eligible documents. It measures the page. Use world_result to assess the separate game startup time. Only the canonical production origin loads telemetry. The site excludes WebDriver, Do Not Track and Global Privacy Control. Page paths are normalized to the root. Group by title for a readable breakdown. Use the world ID to distinguish duplicate names. Custom events contain public catalog IDs and titles, fixed categories and booleans. Do not add search text, saved lists, raw exceptions or destination URLs.
 
+## Reviewing creator games for Play here
+
+Keep the operator’s JSON array of receipts outside the repository. Every entry needs explicit approval after a user action produces an observable change in a cross-origin frame with the shipping restrictions. A page load, canvas, still image or popularity alone cannot establish this. Record the date, device, controls, action and result. The fixture in [tests/hosted.cjs](tests/hosted.cjs) shows the field names. Preserve exact catalog identity and cite the creator plus a dated public metric. Additional worlds require the supplement fields and a unique address. Any separate frame address needs an independently reviewed mapping in [src/hosted.js](src/hosted.js).
+
+Run `node scripts/hosted.cjs ../approvals.json` and review the change to `src/hosted-list.js`. Only that generated file ships with the site. Remove a broken game from the private list and regenerate to withdraw it. An empty array disables all creator games. Run `node scripts/check.cjs` and `node scripts/build.cjs` with a clean output directory. Run `node tests/hosted-browser.cjs` in a disposable Playwright environment to verify the interface with mocked network responses. Confirm the selected game independently on the target devices.
+
+The player expires reviews after day 30 and X snapshots after day 7, counted in UTC. Verify both again before renewing. Changes to a catalog identity or an approved destination require a new review. The tour health monitor and passport cover only pinned games. Creator frames cannot report trusted startup events. Browsers with credentialless iframe support use ephemeral storage. In others, the creator’s storage and cookies follow browser settings.
+
 ## Responding to a failure
 
 1. Check production in a normal browser. A blocked automated probe may indicate a firewall policy. Inspect [Firewall](https://vercel.com/ishans-projects-1c32dd24/world-index/firewall) before treating that as an outage. Review bot matches separately from actual denies. Avoid broad exemptions for CI.
