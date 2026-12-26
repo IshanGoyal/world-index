@@ -137,7 +137,7 @@ test("a failed WebGL setup reports an error before the game starts", () => {
 
 // Each host gets a private module instance and three one-file fixtures.
 // A fetch stays pending until the test responds, even after cancellation.
-function host({ random = Math.random, storage, eligible = 3, disabled = [], site = origin, ...options } = {}) {
+function host({ random = Math.random, storage, eligible = 3, disabled = [], site = origin, boot, ...options } = {}) {
   const window = target(),
     deadlines = new Set(),
     requests = [],
@@ -209,7 +209,6 @@ function host({ random = Math.random, storage, eligible = 3, disabled = [], site
       return promise;
     },
   };
-  const api = vm.runInNewContext(readFileSync(playerFile, "utf8") + "\nLiveTour", context);
   const games = ["one", "two", "three", "mismatch"].map((id) => ({
     id,
     disabled: disabled.includes(id),
@@ -218,7 +217,17 @@ function host({ random = Math.random, storage, eligible = 3, disabled = [], site
     files: [["index.html", blobId]],
     credit: id,
   }));
-  api.lineup.splice(0, api.lineup.length, ...games);
+  let playerCode = readFileSync(playerFile, "utf8");
+  if (boot) {
+    window.now=60;
+    document.currentScript = {hasAttribute: key=>key==="data-launch"};
+    context.Travel = require("../play/travel.js");
+    Object.assign(context.location, {hash:boot.hash||"", pathname:"/"});
+    context.fixtures = games;
+    playerCode = playerCode.replace("let opening =", "lineup.splice(0,lineup.length,...fixtures); let opening =");
+  }
+  const api = vm.runInNewContext(playerCode + "\nLiveTour", context);
+  if (!boot) api.lineup.splice(0, api.lineup.length, ...games);
   const catalog = new Map(
     games.map(({ id, repo }) => [
       id,
@@ -267,7 +276,7 @@ async function mount(h) {
   assert.equal(frame.referrerPolicy, "no-referrer");
   const messages = [];
   const relay = child(frame.srcdoc, (data, dest) => {
-    assert.equal(dest, origin);
+    assert.equal(dest, h.context.location.origin);
     messages.push({ origin: "null", source: frame.contentWindow, data });
   });
   relay.window.load();
@@ -1243,7 +1252,7 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     assert.equal(world.intro?.dur,cpu ? undefined : .18);
     assert.equal(renderer.scale,cpu ? .5 : 1.75);
     assert.equal(room.visible,!cpu);
-    assert.equal(light.visible,!cpu);
+    assert.equal(light.visible,false);
     world.setQuality("high");
     world.scale();
     assert.equal(renderer.scale,1.75);
@@ -1264,7 +1273,7 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     world.py=0; light.intensity=0;
     world.loop();
     assert.equal(room.visible,!cpu);
-    assert.equal(light.visible,!cpu);
+    assert.equal(light.visible,false);
   }
   assert(!build(false,fixture.replace("type=qc","type=1")).includes("let tourCPU"));
   assert(!build(false,fixture,{...game,ref:"0".repeat(40)}).includes("let tourCPU"));
@@ -1422,7 +1431,7 @@ test("unknown memory allows one standby only after fast play on a capable deskto
   }
 });
 
-test("campus paints interior textures on first use and scopes lighter shading to software", () => {
+test("campus paints interiors on first use and preserves physical shaders with smaller CPU textures", () => {
   const campus = lineup.find(g=>g.credit==="harbin");
   const html = `<head></head><script id="campus">(function(){
     const qn={standard:{uniforms:{}},lambert:{vertexShader:ft.meshlambert_vert,fragmentShader:ft.meshlambert_frag}};
@@ -1451,7 +1460,8 @@ test("campus paints interior textures on first use and scopes lighter shading to
     });
     assert.equal(paints,0);
     assert.equal(ground.width,gpu==="Apple"?1024:512);
-    assert.equal(shader.fragmentShader,gpu==="Apple"?"physical":"diffuse");
+    assert.equal(shader.fragmentShader,"physical");
+    assert.equal(shader.vertexShader,"lit");
     assert.equal(room.source.data.width,1024);
     assert.equal(room.source.data.height,640);
     assert.equal(paints,1);
@@ -1551,4 +1561,61 @@ test("Street initial Free Dig state is reused only by its own first button", () 
   assert(result.includes('ttLevel=null,re.state'));
   assert(result.includes('if(eb){ys("free",{title:true'));
   assert.equal(page(game,[html],"test",origin,false,false),html);
+});
+
+test("an early verified opener issues one request and keeps transfer time in the cold sample", async () => {
+  for (const direct of [true,false]) {
+    let draws=0,timing;
+    const h=host({site:"http://127.0.0.1:8023",boot:{hash:direct?"#world=two":""},
+      random:()=>{draws++;return 0.3},preview:true,prepare:true,onReady:(w,t)=>timing=t});
+    assert.equal(h.requests.length,1);
+    assert(!h.screen.frame);
+    h.window.now=160;
+    h.player.start(direct?"two":undefined);
+    assert.equal(h.ui.liveTitle.textContent,"two");
+    assert.equal(h.requests.length,1);
+    const send=await mount(h);
+    h.window.now=550;
+    send("ready");
+    assert.equal(timing.path,"cold");
+    assert.equal(timing.total,550);
+    assert.equal(timing.handoff,60);
+    assert.equal(timing.download,100);
+    assert.equal(draws,Number(!direct));
+    h.ui.leave.onclick();
+  }
+});
+
+test("the opener respects catalog redirects, health changes and cancellation", async () => {
+  const site="http://127.0.0.1:8023";
+  assert.equal(host({site,preview:true,boot:{hash:"#map"}}).requests.length,0);
+  const h=host({site,boot:{hash:"#world=two"},preview:true});
+  h.player.start("two");
+  h.player.advance();
+  assert(h.requests[0].signal.aborted);
+  assert.equal(h.requests.length,2);
+  const paused=host({site:"https://tabtourist.com",random:()=>0,boot:{},preview:true});
+  assert.equal(paused.requests.length,2);
+  paused.requests[0].resolve({ok:true,json:async()=>({paused:["one"],manual:[]})});
+  await paused.api.healthReady;
+  paused.player.start();
+  assert.equal(paused.ui.liveTitle.textContent,"two");
+  assert(paused.requests[1].signal.aborted);
+  await mount(paused);
+  assert.equal(paused.requests.length,3);
+});
+
+test("machine adapters keep shader selection paired with the original material defines", () => {
+  for (const [credit, selector] of [
+    ["oakland", "if(W){let Ke=Xi[W];"],
+    ["san-francisco", "if(O){let Te=hs[O];"],
+  ]) {
+    const game = lineup.find(g=>g.credit===credit);
+    const input = 'let o=new Qh({canvas:e,context:i,...n}),s=Om(714),r=Om(984,!0);o.shadowMap.enabled=!0;' + selector;
+    for (const staged of [true,false]) {
+      const actual=page(game,[input],"test",origin,true,staged);
+      assert(actual.includes(selector));
+      assert(!actual.includes(".ttDiffuse"));
+    }
+  }
 });

@@ -626,11 +626,14 @@ const LiveTour = (() => {
         // the 16 indoor lights at zero intensity while the player is outside.
         // Keep collisions and door updates live. Draw the complete room well
         // before the player reaches it, using the game's existing lamp fades.
-        if (tourCPU && this.interiors) {
+        if (this.interiors) {
           this.tourRooms = () => {
             for (const def of this.interiors.defs) {
               for (const {light} of def.lights) light.visible = light.intensity > 0;
             }
+            // Only cull distant rooms on software renderers. Zero-intensity
+            // light sources contribute nothing on either rendering path.
+            if (!tourCPU) return;
             for (const room of this.interiors.root.children) {
               const dx = room.position.x - this.px, dz = room.position.z + this.py;
               room.visible = dx*dx + dz*dz < 90*90;
@@ -684,12 +687,9 @@ const LiveTour = (() => {
         return texture;
       }`);
 
-    // Reuse the bundled Lambert lighting shaders on software renderers.
-    // Their inputs are a subset of the scene's standard material uniforms.
-    // Keep wind, sun, room lights, window emission, normals and texture UVs.
+    // Keep the renderer's own materials, uniforms and shader definitions paired.
     const canvas = "function Kt(n,e){";
-    const physical = "qn.physical={uniforms:dn([qn.standard.uniforms,";
-    if ([canvas,physical,"vertexShader:ft.meshlambert_vert,fragmentShader:ft.meshlambert_frag"].every(token=>html.includes(token))) {
+    if (html.includes(canvas)) {
       html = html.replace(canvas, `
         let tourRaster=false;
         function tourAtlas(w,h){
@@ -699,12 +699,7 @@ const LiveTour = (() => {
           return c;
         }
         ${canvas}`)
-        .replace("this.tourAutoscale = tourCPU;", `
-          this.tourAutoscale = tourRaster = tourCPU;
-          if (tourCPU) {
-            qn.physical.vertexShader = qn.lambert.vertexShader;
-            qn.physical.fragmentShader = qn.lambert.fragmentShader;
-          }`)
+        .replace("this.tourAutoscale = tourCPU;", "this.tourAutoscale = tourRaster = tourCPU;")
         .replace("t.anisotropy=o,t.minFilter=r,t.magFilter=a,t.generateMipmaps=l",
           "t.anisotropy=tourRaster?1:o,t.minFilter=r,t.magFilter=a,t.generateMipmaps=l")
         // Scale the large repeating surface textures only. Keep lettering,
@@ -745,9 +740,6 @@ const LiveTour = (() => {
           globalThis.matchMedia?.("(pointer: coarse), (max-width: 600px)").matches) {
         html = (html.slice(0,start) + html.slice(stop)).replace(choose, "return useTouch();");
       }
-      // Three's built-in diffuse shader keeps the original directional
-      // lighting, fog and maps. Never substitute a custom shader or env map.
-      html = html.replace('if(W){let Ke=Xi[W];', 'if(W){let Ke=e.ttDiffuse&&x.type==="MeshStandardMaterial"&&!R&&!Object.hasOwn(x,"onBeforeCompile")?Xi.lambert:Xi[W];');
       // The native play button already draws the cab. On cold entry, avoid a
       // full render from the unused berth camera. Keep the staged cab draw.
       if (!staged) html = html.replace(',ae(),We("loading").remove(),requestAnimationFrame(Xe)',
@@ -768,13 +760,13 @@ const LiveTour = (() => {
         // to transparent, so the shader uses its real ocean and sky lighting.
         .replace('e.setQuality(an[o])', 'e.setQuality(n==="auto"&&e.software?{...an[o],ttLite:true,mirror:64,maxPixels:240000}:an[o])')
         .replace('function fe(ae){Ve=ae,P.configure(ae),z.configure(ae),qe()}',
-          'function fe(ae){o.shadowMap.enabled=!ae.ttLite;o.ttDiffuse=!!ae.ttLite;Ve=ae,P.configure(ae),z.configure(ae),qe()}')
+          'function fe(ae){o.shadowMap.enabled=!ae.ttLite;Ve=ae,P.configure(ae),z.configure(ae),qe()}')
         .replace('r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)', 'r.shadowMap.enabled&&r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)');
       // Skip the phone renderer's separate shadow pass from the first
       // draw on CPU renderers, without waiting for six slow frames.
       const phone = "u.configure(Do),Object.assign(u.sun.shadow.camera";
       if (html.includes(phone) && html.includes("X=Do.pixelRatio;function H()")) {
-        html = html.replace(phone, 'const ttCPU='+software+';a.ttDiffuse=ttCPU;a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
+        html = html.replace(phone, 'const ttCPU='+software+';a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
           .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.8:Do.pixelRatio;function H()');
       }
     } else if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
@@ -794,8 +786,7 @@ const LiveTour = (() => {
       if (html.includes(renderer)) {
         html = html.replace(renderer, 'const ttCPU='+software+';'+renderer)
           .replace('s=Om(714),r=Om(984,!0);o.shadowMap.enabled=!0',
-            's=Om(714,false,ttCPU?256:512),r=Om(984,true,ttCPU?256:512);o.ttDiffuse=ttCPU;o.shadowMap.enabled=!ttCPU')
-          .replace('if(O){let Te=hs[O];', 'if(O){let Te=e.ttDiffuse&&S.type==="MeshStandardMaterial"&&!R&&!Object.hasOwn(S,"onBeforeCompile")?hs.lambert:hs[O];')
+            's=Om(714,false,ttCPU?256:512),r=Om(984,true,ttCPU?256:512);o.shadowMap.enabled=!ttCPU')
           .replace('l=new Ds,f=gv(l),u=hE(s,r)', 'l=new Ds,f=ttCPU?()=>{}:gv(l),u=hE(s,r)')
           .replace('let x=A5(u,d.uniforms),g=new P0', 'let x=ttCPU?{light(){},time(){}}:A5(u,d.uniforms),g=new P0')
           .replace('let V=d.draw(c,O.g,B,b.g,T.F,J.t,q)', 'let V=ttCPU?null:d.draw(c,O.g,B,b.g,T.F,J.t,q)')
@@ -1022,6 +1013,38 @@ const LiveTour = (() => {
     );
   }
 
+  const lastKey = "tab-tourist.last-world";
+  function choose(available, last) {
+    if (last == null) {
+      try { last = window.sessionStorage?.getItem(lastKey); } catch {}
+    }
+    const choices = available.filter(game => game.id !== last);
+    return choices.length ? choices[Math.floor(Math.random()*choices.length)] : available[0];
+  }
+
+  // Fetch the opener alongside the catalog and directory modules. This is
+  // still a cold visit. Revalidate eligibility and health before execution.
+  function begin(travel) {
+    if (!localMirror || document.hidden || travel.catalogRoute(location.hash)) return;
+    const available = lineup.filter(g => !g.disabled);
+    const id = travel.sharedId(available.map(g=>g.id), location.hash, location.pathname);
+    const game = id ? available.find(g=>g.id===id) : choose(available);
+    if (!game || remote.has(game.id)) return;
+    const controller = new AbortController();
+    const started = performance.now();
+    const files = Promise.all(game.files.map(file => source(game, file, controller.signal)))
+      .catch(() => null);
+    const timer = setTimeout(() => {
+      if (opening?.controller === controller) {
+        opening = undefined;
+        controller.abort();
+      }
+    }, 30000);
+    return {game, files, controller, started, timer, id};
+  }
+  let opening = globalThis.document?.currentScript?.hasAttribute?.("data-launch") &&
+    typeof Travel !== "undefined" ? begin(Travel) : undefined;
+
   function create(byId, $, options = {}) {
     const preview = options.preview === true;
     const eligible = lineup.filter(
@@ -1033,7 +1056,6 @@ const LiveTour = (() => {
     const games = ordered.length ? ordered : eligible;
     const modal = $("player"), next = $("liveNext");
     let screen = $("screen");
-    const lastKey = "tab-tourist.last-world";
     const history = [];
     const canFocus = () => !preview || options.canFocus?.() !== false;
     const focus = () => {
@@ -1062,17 +1084,7 @@ const LiveTour = (() => {
     const gameAt = (at) => games[(offset + at) % games.length];
     function randomStart() {
       if (games.length === 1) return 0;
-      if (lastId == null) {
-        try {
-          lastId = window.sessionStorage?.getItem(lastKey);
-        } catch {
-          // Storage may be blocked. The current page still remembers its last stop.
-        }
-      }
-      const available = games.filter((game) => !paused(game));
-      const choices = available.filter((game) => game.id !== lastId);
-      if (!choices.length) return games.indexOf(available[0] ?? games[0]);
-      return games.indexOf(choices[Math.floor(Math.random() * choices.length)]);
+      return games.indexOf(choose(games.filter(game => !paused(game)), lastId) ?? games[0]);
     }
     function neighbor(direction) {
       for (let step = 1; step <= games.length; step++) {
@@ -1088,14 +1100,15 @@ const LiveTour = (() => {
     // stop can be prepared, and a previous session is never re-used.
     const cache = new Map();
     let cacheSize = 0;
-    async function read(game, controller) {
+    async function read(game, controller, first) {
       if (cache.has(game)) {
         const entry = cache.get(game);
         cache.delete(game);
         cache.set(game, entry);
         return entry.files;
       }
-      const files = await Promise.all(game.files.map((file) => source(game, file, controller.signal)));
+      const files = await (first?.files ?? Promise.all(game.files.map(file => source(game, file, controller.signal))));
+      if (!files) throw Error("Build unavailable");
       if (preview && !controller.signal.aborted) {
         const size = files.reduce((sum, s) => sum + 2 * s.length, 0);
         const limit = 32 * 1024 * 1024;
@@ -1296,9 +1309,10 @@ const LiveTour = (() => {
       clear(outcome);
       showRetry(paused(gameAt(position)) ? pausedMessage : reason + " Try again or skip ahead.");
     }
-    async function load(at, navigation = "start", explicit = false) {
+    async function load(at, navigation = "start", explicit = false, first) {
       if (!modal.open) return;
-      const started = now();
+      // Include the navigation and shell in the initial cold clock.
+      const started = first ? 0 : now();
       const destination = (at + games.length) % games.length;
       const game = gameAt(destination),
         w = byId.get(game.id);
@@ -1341,7 +1355,7 @@ const LiveTour = (() => {
       upcoming = null;
       if (cached?.delay) clearTimeout(cached.delay);
       const session = (active = {
-        controller: cached?.controller ?? new AbortController(),
+        controller: first?.controller ?? cached?.controller ?? new AbortController(),
         id: game.id,
         started, navigation, explicit,
         path: cached?.stage ? (cached.primed ? "primed" : "preparing")
@@ -1352,12 +1366,12 @@ const LiveTour = (() => {
       });
       report(() => window.TourStats?.load(game.id, navigation));
       try {
-        session.requested = now();
+        session.requested = first?.started ?? now();
         let files = reuse ? null : cached && (await cached.files);
         if (active !== session) return;
         if (!reuse && !files) {
           if (cached) session.path = "cold";
-          files = await read(game, session.controller);
+          files = await read(game, session.controller, first);
         }
         if (active !== session) return;
         if (gate) await gate;
@@ -1389,13 +1403,22 @@ const LiveTour = (() => {
       }
     }
     function start(id) {
+      let first = opening;
+      opening = undefined;
+      if (first) {
+        clearTimeout(first.timer);
+        if (!preview || modal.open || first.id !== id || !games.includes(first.game) || paused(first.game)) {
+          first.controller.abort();
+          first = undefined;
+        }
+      }
       if (modal.open || !games.length) return;
       const at = id == null ? 0 : games.findIndex((g) => g.id === id);
       if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
       modal.showModal();
-      offset = id == null ? randomStart() : 0;
-      return load(at, "start", id != null);
+      offset = id == null ? (first ? games.indexOf(first.game) : randomStart()) : 0;
+      return load(at, "start", id != null, first);
     }
     function travel(at, navigation, explicit = false) {
       if (!modal.open) return;

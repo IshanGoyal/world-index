@@ -1,12 +1,14 @@
 "use strict";
-// Hold the release bundle, verified game bytes and machine constant. Only the
-// player changes between the two launches. Use a clean process for each to
+// Hold the verified game bytes and machine constant. Compare the opening
+// shell and player together. Use a clean process for each launch to
 // avoid reusing a compiled shader or a cached resource from the other build.
 const { chromium } = require("playwright");
 const { readFileSync, appendFileSync } = require("node:fs");
 const assert = require("node:assert/strict");
 const { lineup } = require("../src/player.js");
 const old = readFileSync(process.argv[3]);
+const oldHTML = process.argv[4] ? readFileSync(process.argv[4]) :
+  process.env.GITHUB_ACTIONS ? require("node:child_process").execFileSync("git", ["show","HEAD^1:index.html"]) : null;
 const touch = process.argv[2] === "touch";
 const base = "http://127.0.0.1:8023";
 const visible = {
@@ -34,6 +36,8 @@ async function launch(game, build) {
     await page.route("**/*", route => {
       const url = new URL(route.request().url());
       if (url.origin !== base) return route.abort();
+      if (build === "base" && oldHTML && url.pathname === "/")
+        return route.fulfill({contentType:"text/html; charset=utf-8", body:oldHTML});
       if (build === "base" && url.pathname === "/src/player.js")
         return route.fulfill({contentType:"text/javascript", body:old});
       return route.continue();
@@ -93,13 +97,34 @@ async function launch(game, build) {
     "Player measures launch to the in-game readiness signal. Controls includes navigation and the external visibility check.",
     "", "| World | Base player | PR player | Base controls | PR controls |",
     "| --- | ---: | ---: | ---: | ---: |"];
+  const samples = {base:[], pr:[]};
+  const failures = [];
   for (const [index,game] of lineup.filter(g => !g.disabled && visible[g.credit]).entries()) {
     // Alternate order to limit systematic bias from the runner warming up.
     const pair = {};
-    for (const build of (index + Number(touch)) % 2 ? ["base","pr"] : ["pr","base"])
-      pair[build] = await launch(game,build);
-    table.push("| " + [game.credit, pair.base.player, pair.pr.player, pair.base.controls, pair.pr.controls].join(" | ") + " |");
+    for (const build of (index + Number(touch)) % 2 ? ["base","pr"] : ["pr","base"]) {
+      try {
+        pair[build] = await launch(game,build);
+        samples[build].push(pair[build].controls);
+      } catch (error) {
+        failures.push(game.credit+" "+build);
+        console.error("FAILED",game.credit,build,error);
+      }
+    }
+    table.push("| " + [game.credit, pair.base?.player, pair.pr?.player, pair.base?.controls, pair.pr?.controls]
+      .map(v=>v??"failed").join(" | ") + " |");
+  }
+  if (!failures.length && samples.pr.length) {
+    function median(values) {
+      const a=values.slice().sort((x,y)=>x-y);
+      return (a[Math.floor((a.length-1)/2)] + a[Math.floor(a.length/2)])/2;
+    }
+    const result = "Median to controls in ms, base " + median(samples.base) + ", PR " + median(samples.pr);
+    table.push("",result);
+    console.log(result);
   }
   if (process.env.GITHUB_STEP_SUMMARY)
     appendFileSync(process.env.GITHUB_STEP_SUMMARY,table.join("\n")+"\n");
+  assert.deepEqual(failures,[]);
+  assert(samples.pr.length>0);
 })().catch(error=>{console.error(error);process.exitCode=1});
