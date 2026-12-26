@@ -68,8 +68,11 @@
   const dir=$("directory"), input=$("query"), results=$("results");
   const filters = [...document.querySelectorAll("[data-scope]")];
   const playFilter = filters.find(b=>b.dataset.scope==="live");
+  // All pinned builds exercise touch controls in tests/browser.cjs. When a
+  // build is paused the tile opens the original, so its own rating applies.
   const scopes = {
-    live:playable, touch: w => w.phone === "touch", multi: w => !!w.multi,
+    live:playable, touch: w => live(w) || w.phone === "touch",
+    multi: w => !!w.multi,
   };
   // All playable covers come first in their filter. Mix bright and dark scenes
   // in the default view to make each destination recognisable at a glance.
@@ -116,7 +119,7 @@
       if(item)attach(item,w);
     }).catch(()=>{
       failed.add(id);
-      if(!pass && rows.includes(w)){
+      if(!pass && !input.value.trim() && rows.includes(w)){
         const top=scroll.scrollTop;
         const focused=document.activeElement?.dataset?.world;
         const previous=rows[selected]?.id;
@@ -140,7 +143,7 @@
       await img.decode();
       if(img.naturalWidth!==400 || img.naturalHeight!==225 || captures.get(id)!==img)return;
       photos.set(id,img);
-      if(failed.delete(id) && !pass && !dir.hidden)showRows(rows[selected]?.id);
+      if(failed.delete(id) && !pass && !dir.hidden && !input.value.trim())showRows(rows[selected]?.id);
       const item=results.querySelector('.tile[data-world="'+id+'"]');
       if(item?.classList.contains("card"))item.querySelector("img")?.replaceWith(img);
       else if(item)attach(item,byId.get(id));
@@ -164,26 +167,27 @@
     return `<button class="stamp" data-world="${w.id}" id="result-${i}" role="option" style="--stamp:${color};--angle:${angle}deg">
       <span>${svg(symbol)}<b>${plain(w.place)}</b></span><small>${plain(w.name)}</small></button>`;
   }
+  let composing=false;
   function updateGhost() {
     const q=input.value;
-    const match=(term)=>term && term.length>q.length && term.toLowerCase().startsWith(q.toLowerCase());
+    const current=rows[selected];
     suggestion="";
-    if(q.length>=2 && input.selectionStart===q.length && input.selectionEnd===q.length && !input.scrollLeft) {
-      const fields=["place","maker","name"];
-      for (const key of fields) {
-        const value=rows.find(w=>match(w[key]))?.[key];
-        if(value) {suggestion=value; break;}
-      }
+    if(!pass && !composing && current && q.length>=2 && input.selectionStart===q.length && input.selectionEnd===q.length && !input.scrollLeft) {
+      // Tab completes the highlighted row only. Stop offering a longer title
+      // once the user has accepted a city such as San Francisco.
+      const value=[current.place,current.name,current.maker].find(s=>s?.toLowerCase().startsWith(q.toLowerCase()));
+      if(value && value.length>q.length)suggestion=value;
     }
     $("ghost").firstElementChild.textContent=q;
     $("ghost").lastElementChild.textContent=suggestion.slice(q.length);
     $("accept").hidden=!suggestion;
-    $("reset").hidden=!q || !!suggestion;
+    $("reset").hidden=!q;
   }
   function choose(i) {
     const old=$("result-"+selected);
     if(old){old.classList.remove("active");old.setAttribute("aria-selected","false");}
     selected=i;
+    updateGhost();
     const current=$("result-"+i);
     if(!current) return input.removeAttribute("aria-activedescendant");
     current.classList.add("active");
@@ -194,21 +198,22 @@
   function showRows(previous) {
     const count=rows.length;
     const list=!!input.value.trim() && !pass;
-    const pictured=pass?[]:rows.filter(worldImage);
-    const textOnly=pass?[]:rows.filter(w=>!worldImage(w));
-    // An exact result without artwork still belongs at the top.
-    const first=rows[0] && !worldImage(rows[0]) && !pass && list;
-    if(!pass)rows=first?[...textOnly,...pictured]:[...pictured,...textOnly];
+    // Search uses one list in score order. Artwork never changes which world
+    // Enter opens, or how far the user moves with an arrow key.
     const section=(group,kind,offset)=>group.length
       ? '<div role="group" class="'+kind+'">'+group.map((w,i)=>tile(w,i+offset)).join("")+"</div>" : "";
-    const gallery=section(pictured,"gallery",first?textOnly.length:0);
-    const links=section(textOnly,"links",first?0:pictured.length);
-    results.innerHTML=pass?'<div class="stamps">'+rows.map(stamp).join("")+'</div>'
-      : first ? links+gallery : gallery+links;
+    if(pass)results.innerHTML='<div class="stamps">'+rows.map(stamp).join("")+'</div>';
+    else if(list)results.innerHTML=section(rows,"searchResults",0);
+    else {
+      const pictured=rows.filter(worldImage);
+      const textOnly=rows.filter(w=>!worldImage(w));
+      rows=[...pictured,...textOnly];
+      results.innerHTML=section(pictured,"gallery",0)+section(textOnly,"links",pictured.length);
+    }
     results.setAttribute("aria-label",pass?"Passport stamps":"Worlds");
-    if(!pass)pictured.forEach((w,i)=>hydrate(w,i+(first?textOnly.length:0)));
+    if(!pass)rows.forEach((w,i)=>{if(worldImage(w))hydrate(w,i);});
     if(!count)results.innerHTML=`<div class="empty">${pass?"Play a world to collect its stamp.":"No matching worlds."}<button id="again">${pass?"Explore worlds":"Clear search and filters"}</button></div>`;
-    $("status").textContent=pass?count+" of "+ids.length+" stamps":count+(count===1?" world":" worlds");
+    $("status").textContent=pass?count+" of "+ids.length+" tour stamps":count+(count===1?" world":" worlds");
     // Keep the filtered count in view on short screens. The footer still
     // announces changes to assistive technology, even below the fold.
     const matches=$("playHereMatches");
@@ -226,15 +231,17 @@
     rows=pass?passport.visited().map(id=>byId.get(id)):search(input.value,filtered);
     if(input.value.trim() && !pass) {
       const term=WorldSearch.norm(input.value);
-      const exact=w=>WorldSearch.norm(w.name)===term;
-      const priority=w=>exact(w)?-1:playable(w)?0:1;
-      const prefix=rows.filter(w=>[w.name,w.place,w.maker].some(s=>WorldSearch.norm(s).startsWith(term)));
-      if(prefix.length && !rows.some(exact))rows=prefix;
-      rows.sort((a,b)=>priority(a)-priority(b));
+      const ranks=new Map();
+      for(const w of rows) {
+        const name=WorldSearch.norm(w.name);
+        const prefix=name.startsWith(term) || [w.place,w.maker].some(s=>WorldSearch.norm(s).startsWith(term));
+        // Keep activity, alias and mid-title matches behind direct prefixes.
+        ranks.set(w,name===term ? -1 : (prefix ? 0 : 2)+(playable(w) ? 0 : 1));
+      }
+      rows.sort((a,b)=>ranks.get(a)-ranks.get(b));
     }
     scroll.scrollTop=0;
     showRows();
-    updateGhost();
   }
   // Reviews turn over on UTC days. Recheck long-lived or restored tabs.
   let lastCount=hosted.count, reviewTimer;
@@ -264,6 +271,17 @@
     render();
     if(returning)scroll.scrollTop=savedTop;
   }
+  window.addEventListener("storage",e=>{
+    if(e.storageArea!==storage || !passport.refresh(e.key) || dir.hidden || !pass)return;
+    const focused=document.activeElement;
+    const id=focused?.dataset.world;
+    const restore=results.contains(focused) || focused===$("clearPass");
+    switchTab(true);
+    if(restore){
+      const stamp=id && results.querySelector('[data-world="'+id+'"]');
+      (stamp || $("passportTab")).focus({preventScroll:true});
+    }
+  });
   function setMenu(open) {
     if(open)player.capture();
     $("copy").hidden=true;
@@ -313,6 +331,7 @@
       document.title=Travel.sharedId(ids,location.hash,location.pathname) ? Travel.tabTitle(w) : "Tab Tourist";
       $("maker").textContent=w.place+" · "+w.maker;
       $("gameName").textContent=w.name;
+      $("loadOriginal").href=w.url;
       $("notice").hidden=true;
       if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
         $("liveNext").animate?.([{transform:"scale(.96)"},{transform:"scale(1)"}],{duration:145,easing:"ease-out"});
@@ -358,7 +377,7 @@
   $("back").onclick=()=>{$("about").hidden=true;$("info").focus();};
   $("clearPass").onclick=()=>{
     if(!confirmClear){confirmClear=true;$("clearPass").textContent="Confirm clear";return;}
-    passport.clear();switchTab(true);
+    passport.clear();switchTab(true);$("again")?.focus({preventScroll:true});
   };
   $("reset").onclick=()=>{input.value="";input.focus();render();};
   function accept(){
@@ -368,10 +387,14 @@
   }
   $("accept").onclick=accept;
   input.oninput=()=>{render();settleSearch();};
-  input.addEventListener("click",updateGhost);
-  input.addEventListener("keyup",e=>{if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key))updateGhost();});
+  input.addEventListener("compositionstart",()=>{composing=true;updateGhost();});
+  input.addEventListener("compositionend",()=>{composing=false;updateGhost();});
+  input.addEventListener("selectionchange",updateGhost);
+  input.addEventListener("scroll",updateGhost);
+  const typing=e=>composing || e.isComposing || e.keyCode===229;
   input.onkeydown=e=>{
-    if(e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)return;
+    if(typing(e) || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)return;
+    if(e.key==="Tab")updateGhost();
     if(e.key==="Tab" && (suggestion || e.repeat)){e.preventDefault();if(!e.repeat)accept();return;}
     if(["ArrowUp","ArrowDown"].includes(e.key) && rows.length){
       e.preventDefault();
@@ -384,8 +407,13 @@
   };
   results.onclick=e=>{
     if(e.target.id==="again"){
-      input.value="";
-      filters.forEach(b=>b.setAttribute("aria-pressed","false"));switchTab(false);return;
+      if(!pass){
+        input.value="";
+        filters.forEach(b=>b.setAttribute("aria-pressed","false"));
+      }
+      switchTab(false);
+      (matchMedia("(pointer: fine)").matches ? input : $("worldsTab")).focus({preventScroll:true});
+      return;
     }
     if(e.target.closest("[data-world]"))reportSearch();
     const link=e.target.closest("a[data-world]");
@@ -399,7 +427,7 @@
       }
     }
   };
-  $("original").addEventListener("click",()=>window.TourStats?.open(active.id));
+  for(const link of [$("original"),$("loadOriginal")])link.addEventListener("click",()=>window.TourStats?.open(active.id));
   $("share").onclick=async()=>{
     try {
     const w=active;
@@ -421,6 +449,7 @@
   $("closeCopy").onclick=()=>{$("copy").hidden=true;if(dir.hidden)player.focus();else $("close").focus();};
   document.addEventListener("keydown",e=>{
     if(hosted.open)return;
+    if(typing(e))return;
     if(!dir.hidden || !$("copy").hidden){
       if(e.key==="Escape"){
         e.preventDefault();

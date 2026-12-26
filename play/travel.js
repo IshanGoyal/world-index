@@ -67,31 +67,52 @@ const Travel = (() => {
     const key = "tabtourist.passport.v1";
     const known = new Set(ids);
     let visits = [];
-    try {
-      const saved = JSON.parse(storage?.getItem(key) ?? "[]");
-      if (Array.isArray(saved)) visits = [...new Set(saved.filter((id) => known.has(id)))];
-    } catch {
-      // Private browsing and damaged saved data should never block play.
+    function refresh(changedKey) {
+      if (!storage || (changedKey != null && changedKey !== key)) return false;
+      let raw;
+      try { raw = storage.getItem(key); }
+      catch {
+        // Keep the session copy if the browser stops allowing storage access.
+        storage = undefined;
+        return false;
+      }
+      let saved;
+      try { saved = JSON.parse(raw ?? "[]"); } catch { return false; }
+      if (!Array.isArray(saved)) return false;
+      const next = [...new Set(saved.filter((id) => known.has(id)))];
+      if (visits.length === next.length && next.every((id, i) => id === visits[i])) return false;
+      visits = next;
+      return true;
     }
+    refresh();
     function save() {
       try {
         if (visits.length) storage?.setItem(key, JSON.stringify(visits));
         else storage?.removeItem(key);
       } catch {
-        // Keep using the in-memory passport when persistence is unavailable.
+        // Never read a stale disk copy over a stamp or clear that failed to save.
+        storage = undefined;
       }
     }
     return {
+      refresh,
       // Call only after a successful visit, never on selection or prefetch.
       stamp(id) {
-        if (!known.has(id) || visits[0] === id) return false;
+        if (!known.has(id)) return false;
+        // A different tab may have stamped or cleared the passport since this
+        // page opened, even if its storage event has not arrived yet.
+        refresh();
+        if (visits[0] === id) return false;
         const previous = visits.indexOf(id);
         if (previous !== -1) visits.splice(previous, 1);
         visits.unshift(id);
         save();
         return previous === -1;
       },
-      visited: () => visits.slice(),
+      visited() {
+        refresh();
+        return visits.slice();
+      },
       clear() {
         visits = [];
         save();

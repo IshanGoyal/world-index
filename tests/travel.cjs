@@ -119,6 +119,44 @@ test("passport saves known visits once, most recent first, and clears only its o
   assert.deepEqual([...data], [["other", "kept"]]);
 });
 
+test("tabs share stamps and respect clears even before a storage event arrives", () => {
+  const data = new Map();
+  const storage = {
+    getItem: (key) => data.get(key),
+    setItem: (key, val) => data.set(key, val),
+    removeItem: (key) => data.delete(key),
+  };
+  const first = Travel.passport(ids, storage);
+  const second = Travel.passport(ids, storage);
+  first.stamp("a");
+  second.stamp("b");
+  assert.equal(first.refresh("unrelated"), false);
+  assert.equal(first.refresh("tabtourist.passport.v1"), true);
+  assert.deepEqual(first.visited(), ["b", "a"]);
+  first.clear();
+  second.stamp("c");
+  assert.deepEqual(first.visited(), ["c"]);
+  assert.equal(first.refresh("tabtourist.passport.v1"), false);
+  data.clear();
+  assert.equal(second.refresh(null), true);
+  assert.deepEqual(second.visited(), []);
+});
+
+test("a failed storage write never rolls back a new stamp or a clear", () => {
+  const blocked = () => { throw new Error("quota"); };
+  const storage = { getItem: () => '["a"]', setItem: blocked, removeItem: blocked };
+  const first = Travel.passport(ids, storage);
+  first.stamp("b");
+  assert.deepEqual(first.visited(), ["b", "a"]);
+  first.stamp("c");
+  assert.deepEqual(first.visited(), ["c", "b", "a"]);
+  const second = Travel.passport(ids, storage);
+  second.clear();
+  assert.deepEqual(second.visited(), []);
+  second.stamp("c");
+  assert.deepEqual(second.visited(), ["c"]);
+});
+
 test("disabled storage, failed writes and tampered entries do not prevent session play", () => {
   const blocked = () => { throw new Error("storage disabled"); };
   for (const storage of [
