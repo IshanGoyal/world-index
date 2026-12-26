@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node --test tests/index.cjs tests/player.cjs tests/telemetry.cjs tests/tour-target.test.cjs tests/live-worlds.cjs tests/availability.test.cjs tests/art.cjs tests/travel.cjs && node scripts/build.cjs",
+  "outputDirectory": "dist",
+  "routes": [
+    {
+      "src": "/(?:\\.env(?:\\.[^/]*)?|\\.git(?:/.*)?|wp-login\\.php|wp-admin(?:/.*)?|xmlrpc\\.php|phpmyadmin(?:/.*)?)",
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/(?:index\\.html|catalog\\.html|play(?:/.*)?|data/.*|src/.*|assets/.*|world\\.svg)?",
+      "methods": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "Content-Security-Policy": "base-uri 'none'; object-src 'none'"
+      },
+      "continue": true
+    }
+  ]
+}

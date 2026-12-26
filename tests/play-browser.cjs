@@ -8,7 +8,7 @@ const madrid = "Roadster Thrust";
 const oakland = "Cargo Ship Crane Operator";
 const harbin = "NEFU Campus Explorer";
 const firstId = "578a079f09ec";
-const url = "http://127.0.0.1:8023/play/#world=" + firstId;
+const url = "http://127.0.0.1:8023/#world=" + firstId;
 
 async function check(browser, mobile) {
   const viewport = mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 };
@@ -33,7 +33,7 @@ async function check(browser, mobile) {
   // Small visual evidence for the preview's CI review. Only capture this test
   // page in a fresh context on the isolated runner. No user data or cookies.
   async function proof(name) {
-    if (!process.env.GITHUB_ACTIONS || (!mobile && !["directory","search"].includes(name))) return;
+    if (process.env.REVIEW_IMAGES !== "1" || (!mobile && !["directory","search"].includes(name))) return;
     await page.evaluate(async () => {
       await document.fonts.ready;
       const images = document.querySelectorAll('#results img');
@@ -218,6 +218,16 @@ async function check(browser, mobile) {
       assert.equal(await recovered.locator("strong").textContent(),madrid);
       assert(await recovered.isEnabled());
       console.log(label,"recovered a missing cover without dropping the world");
+      await failure.goto("about:blank");
+      const base=new URL(url).origin;
+      await failure.goto(base+"/#q=Boris+Bikes",{waitUntil:"commit"});
+      await failure.waitForURL(base+"/catalog.html#q=Boris+Bikes");
+      await failure.locator("#results .worldLink").filter({hasText:/^Boris Bikes$/}).first().waitFor();
+      assert.equal(await failure.locator("iframe").count(),0);
+      await failure.goto(base+"/play/#world="+firstId,{waitUntil:"commit"});
+      await failure.waitForURL(url);
+      await failure.locator("#liveTitle").filter({hasText:madrid}).waitFor({state:"attached"});
+      console.log(label,"catalog queries and direct play URLs preserved");
     } finally { await failure.close(); }
   } catch (error) {
     const status = await page.evaluate(() => ["liveTitle", "loadText"].map((id) =>

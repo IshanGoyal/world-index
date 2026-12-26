@@ -7,6 +7,7 @@
     share:"M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3",
     x:"M6 6l12 12M6 18 18 6", search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6",
     sliders:"M3 7h9m5 0h4M3 17h4m5 0h9M17 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM12 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z",
+    map:"M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16",
     world:"M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0ZM2 12h20M12 2q-9 10 0 20 9-10 0-20Z",
     book:"M5 5q0-2 2-2h12v18H7q-2 0-2-2ZM5 18q0-2 2-2h12M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
     play:"M7 4l12 8-12 8Z", out:"M5 19 19 5M6 5h13v13",
@@ -22,7 +23,11 @@
   const plain = s => String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
   const {worlds, featured} = catalog;
   const byId = new Map(worlds.map(w => [w.id,w]));
-  const ids = LiveTour.lineup.filter(g=>byId.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
+  const ids = LiveTour.lineup.filter(g=>!g.disabled && byId.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
+  if(!ids.length || Travel.catalogRoute(location.hash)){
+    location.replace("catalog.html" + (Travel.catalogRoute(location.hash) ? location.hash : ""));
+    return;
+  }
   const live = w => ids.includes(w.id);
   const badges = {
     "578a079f09ec": ["car","#efb1fc",-8], "5c0c18eb5431":["ship","#95d9ff",8],
@@ -32,7 +37,19 @@
   let storage;
   try { storage = window.localStorage; } catch {}
   const passport = Travel.passport(ids,storage);
-  const search = Travel.search(worlds,WorldSearch);
+  let corrected=false, searchTimer;
+  const search = Travel.search(worlds,WorldSearch,value=>{corrected=value;});
+  function reportSearch(){
+    if(searchTimer===undefined)return;
+    clearTimeout(searchTimer);
+    searchTimer=undefined;
+    if(!pass && input.value.trim())window.TourStats?.search(rows.length,corrected);
+  }
+  function settleSearch(){
+    clearTimeout(searchTimer);
+    searchTimer=undefined;
+    if(input.value.trim() && window.TourStats)searchTimer=setTimeout(reportSearch,800);
+  }
   const dir=$("directory"), input=$("query"), results=$("results");
   const filters = [...document.querySelectorAll("[data-scope]")];
   const scopes = {
@@ -266,7 +283,7 @@
     render();
   }
   $("accept").onclick=accept;
-  input.oninput=render;
+  input.oninput=()=>{render();settleSearch();};
   input.addEventListener("click",updateGhost);
   input.addEventListener("keyup",e=>{if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key))updateGhost();});
   input.onkeydown=e=>{
@@ -286,9 +303,13 @@
       input.value="";
       filters.forEach(b=>b.setAttribute("aria-pressed","false"));switchTab(false);return;
     }
+    if(e.target.closest("[data-world]"))reportSearch();
+    const link=e.target.closest("a[data-world]");
+    if(link)window.TourStats?.open(link.dataset.world);
     const target=e.target.closest("button[data-world]");
     if(target){setMenu(false);player.open(target.dataset.world);}
   };
+  $("original").addEventListener("click",()=>window.TourStats?.open(active.id));
   $("share").onclick=async()=>{
     try {
     const w=active;
@@ -324,9 +345,11 @@
     player.keydown(e);
   });
   window.addEventListener("hashchange",()=>{
-    const id=new URLSearchParams(location.hash.slice(1)).get("world");
+    if(Travel.catalogRoute(location.hash)){location.replace("catalog.html"+location.hash);return;}
+    const id=Travel.sharedId(ids,location.hash);
     if(ids.includes(id)){setMenu(false);player.open(id);}
   });
-  player.start(Travel.startId(ids,location.hash));
+  if(location.hash==="#play") history.replaceState(null,"",location.pathname+location.search);
+  player.start(Travel.sharedId(ids,location.hash));
 })();
 

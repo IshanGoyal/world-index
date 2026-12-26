@@ -1,6 +1,6 @@
-# Tab Tourist player preview
+# Tab Tourist player
 
-Serve the repository root with a static HTTP server and open `/play/`. This is a separate entry point. The main directory and its keyboard behavior remain available at `/`.
+Serve the repository root with a static HTTP server and open `/`. The detailed catalog and map are at `/catalog.html`. Links to `/play/` redirect to the homepage.
 
 The player chooses one of five [reviewed builds](../TOUR.md) at random. A shared link like [Madrid](./#world=578a079f09ec) starts at that world. Once inside a game, press Tab to advance or Shift+Tab to retrace your visits. In Under the Street, X toggles X-ray. Changing worlds restarts the game.
 
@@ -10,7 +10,7 @@ The passport records successful starts on this browser only. Clear stamps from t
 
 ## Verification
 
-Run `node --test tests/index.cjs tests/player.cjs tests/travel.cjs`. With Playwright and Chromium installed, serve the repository root on 127.0.0.1 port 8023 and run `node tests/play-browser.cjs`. The browser check requires internet access for the pinned game files. `performance.getEntriesByName("world-ready")` reports the latest time to ready for this page, including download and initialization. No tracking events leave the player.
+Run `node --test tests/index.cjs tests/player.cjs tests/travel.cjs`. With Playwright and Chromium installed, serve the repository root on 127.0.0.1 port 8023 and run `node tests/play-browser.cjs`. The browser check requires internet access for the pinned game files. `performance.getEntriesByName("world-ready")` reports the latest time to ready for this page, including download and initialization. Production sends coarse event counts and startup duration buckets to the [existing telemetry collector](../OPERATIONS.md). Searches and passport history stay local.
 
 ## Artwork
 

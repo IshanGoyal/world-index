@@ -1,5 +1,10 @@
 # Release history
 
+## 0.5.0 · December 25, 2026
+
+- [Explore the map](https://tabtourist.com/#map). Browse 231 worlds across 160 places. Select a hotspot to see its worlds or share a link to the place. The remaining 26 worlds are in the unmapped list.
+- [Start a tour](https://tabtourist.com/#play) at a random stop. A new tour in the same tab avoids the last game. Pick a game by name to start there.
+
 ## 0.4.0 · December 25, 2026
 
 [Play the tour](https://world-index-seven.vercel.app/#play). Press Tab after a jump in Madrid and land in the crane cab in Oakland.

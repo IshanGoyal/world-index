@@ -3,6 +3,8 @@
 // Only reviewed, versioned builds are eligible. A catalog URL or user input
 // can never become a script, a frame address or a message destination.
 const LiveTour = (() => {
+  // To pause one reviewed build for everyone, add disabled: true to its row.
+  // The catalog and its link to the creator's original remain available.
   const lineup = [
     {
       id: "578a079f09ec",
@@ -166,9 +168,11 @@ const LiveTour = (() => {
       },
       true,
     );
-    let ready = false;
+    let reported = false;
     const failed = () => {
-      if (!ready) send("error");
+      if (reported) return;
+      reported = true;
+      send("error");
     };
     window.addEventListener("error", failed);
     document.addEventListener("webglcontextcreationerror", failed, true);
@@ -195,7 +199,6 @@ const LiveTour = (() => {
             if (canvas && !canvas.hasAttribute("tabindex")) canvas.tabIndex = -1;
             if (canvas && document.activeElement === document.body && (!preview || document.hasFocus()))
               canvas.focus({ preventScroll: true });
-            ready = true;
             send("ready");
           });
         }
@@ -338,7 +341,9 @@ const LiveTour = (() => {
 
   function create(byId, $, options = {}) {
     const preview = options.preview === true;
-    const eligible = lineup.filter((g) => byId.get(g.id)?.repo === "https://github.com/" + g.repo);
+    const eligible = lineup.filter(
+      (g) => !g.disabled && byId.get(g.id)?.repo === "https://github.com/" + g.repo,
+    );
     const ordered = preview && Array.isArray(options.order)
       ? [...new Set(options.order)].map((id) => eligible.find((g) => g.id === id)).filter(Boolean)
       : [];
@@ -346,15 +351,56 @@ const LiveTour = (() => {
     const modal = $("player"),
       screen = $("screen"),
       next = $("liveNext");
+    const lastKey = "tab-tourist.last-world";
     const history = [];
     const canFocus = () => !preview || options.canFocus?.() !== false;
     const focus = () => {
       if (modal.open && canFocus()) (active?.frame ?? next).focus({ preventScroll: true });
     };
     let position = 0,
+      offset = 0,
+      lastId,
       active,
       returnTo,
       upcoming;
+
+    // Two failed launches within five minutes pause automatic visits for five
+    // minutes on this page only. A manual retry can clear the pause sooner.
+    const now = () => globalThis.performance?.now() ?? Date.now();
+    const faults = new Map();
+    const cooldown = 5 * 60 * 1000;
+    function failures(id) {
+      const fault = faults.get(id);
+      return fault && now() < fault.until ? fault.count : 0;
+    }
+    const paused = (game) => failures(game.id) >= 2;
+
+    // Rotate the reviewed order once per tour. The counter, Back and warmup
+    // all use the same starting point, even when the tour wraps around.
+    const gameAt = (at) => games[(offset + at) % games.length];
+    function randomStart() {
+      if (games.length === 1) return 0;
+      if (lastId == null) {
+        try {
+          lastId = window.sessionStorage?.getItem(lastKey);
+        } catch {
+          // Storage may be blocked. The current page still remembers its last stop.
+        }
+      }
+      const available = games.filter((game) => !paused(game));
+      const choices = available.filter((game) => game.id !== lastId);
+      if (!choices.length) return games.indexOf(available[0] ?? games[0]);
+      return games.indexOf(choices[Math.floor(Math.random() * choices.length)]);
+    }
+    function neighbor(direction) {
+      for (let step = 1; step <= games.length; step++) {
+        const at = (position + direction * step + games.length) % games.length;
+        if (!paused(gameAt(at))) return at;
+      }
+      // Every stop is paused. Leave the original links and manual retries
+      // browsable without starting another download.
+      return (position + direction + games.length) % games.length;
+    }
 
     // Warm at most one stop. Never instantiate a second game or prefetch
     // before a tour starts. Avoid spending a phone's data on a 10 MB shift.
@@ -397,13 +443,28 @@ const LiveTour = (() => {
         /^(slow-2g|2g|3g)$/.test(window.navigator?.connection?.effectiveType)
       )
         return;
-      const game = games[(position + 1) % games.length];
-      if (cache.has(game) || games.length < 2) return;
+      const game = gameAt(neighbor(1));
+      if (game === gameAt(position) || paused(game) || cache.has(game)) return;
       const controller = new AbortController();
       upcoming = { game, controller, files: read(game, controller).catch(() => null) };
     }
-    function clear() {
+    function report(event) {
+      try {
+        event();
+      } catch {
+        // A blocked or broken analytics client must never interrupt the tour.
+      }
+    }
+    // A warmed build has no session until the visitor asks to play it.
+    function finish(outcome) {
+      if (active.outcome) return;
+      active.outcome = outcome;
+      if (outcome === "ready") faults.delete(active.id);
+      report(() => window.TourStats?.result(active.id, outcome, now() - active.started));
+    }
+    function clear(outcome = "skipped") {
       if (!active) return;
+      finish(outcome);
       clearTimeout(active.timer);
       active.controller.abort();
       active = null;
@@ -423,20 +484,31 @@ const LiveTour = (() => {
         if (canFocus()) options.onMenu();
       } else leave();
     }
-    function fail(reason = "Couldn’t load this world.") {
+    function showRetry(message) {
       cancelWarmup();
-      clear();
       $("loading").hidden = false;
-      $("loadText").textContent = reason + " Try again or skip ahead.";
+      $("loadText").textContent = message;
       $("retry").hidden = false;
       $("loading").classList.remove("waiting");
       focus();
-      if (preview) options.onFail?.(byId.get(games[position].id));
+      if (preview) options.onFail?.(byId.get(gameAt(position).id));
     }
-    async function load(at) {
+    const pausedMessage = "This world is temporarily paused. Try again or open the original.";
+    function fail(outcome, reason = "Couldn’t load this world.") {
+      // A disconnected browser or throttled background tab is poor evidence
+      // of a broken game. Skips, warmups and late frame errors never call fail.
+      if (window.navigator?.onLine !== false && !document.hidden) {
+        const { id } = active;
+        faults.set(id, { count: failures(id) + 1, until: now() + cooldown });
+      }
+      clear(outcome);
+      showRetry(paused(gameAt(position)) ? pausedMessage : reason + " Try again or skip ahead.");
+    }
+    async function load(at, navigation = "start", explicit = false) {
+      if (!modal.open) return;
       clear();
       position = (at + games.length) % games.length;
-      const game = games[position],
+      const game = gameAt(position),
         w = byId.get(game.id);
       $("liveTitle").textContent = w.name;
       $("liveMaker").textContent = `${w.place} · ${w.maker}`;
@@ -448,6 +520,14 @@ const LiveTour = (() => {
       $("original").setAttribute("aria-label", `Open ${w.name} in a new tab`);
       $("credits").href =
         "https://github.com/IshanGoyal/world-index/blob/main/TOUR.md#" + game.credit;
+      if (preview) options.onChange?.(w);
+      if (!explicit && paused(game)) return showRetry(pausedMessage);
+      lastId = game.id;
+      try {
+        window.sessionStorage?.setItem(lastKey, lastId);
+      } catch {
+        // A failed write only affects the next reload.
+      }
       $("loading").hidden = false;
       $("loading").classList.add("waiting");
       $("loadText").textContent = `Loading ${w.name}…`;
@@ -458,9 +538,13 @@ const LiveTour = (() => {
       upcoming = null;
       const session = (active = {
         controller: cached?.controller ?? new AbortController(),
-        timer: setTimeout(() => fail("Download timed out."), 30000),
+        id: game.id,
+        started: now(),
+        timer: setTimeout(() => {
+          if (active === session) fail("download_timeout", "Download timed out.");
+        }, 30000),
       });
-      if (preview) options.onChange?.(w);
+      report(() => window.TourStats?.load(game.id, navigation));
       try {
         let files = cached && (await cached.files);
         if (active !== session) return;
@@ -470,7 +554,10 @@ const LiveTour = (() => {
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
         $("loadText").textContent = "Starting " + w.name + "…";
-        session.timer = setTimeout(() => fail("Graphics took too long to start."), 90000);
+        session.timer = setTimeout(() => {
+          if (active === session && !session.outcome)
+            fail("graphics_timeout", "Graphics took too long to start.");
+        }, 90000);
         const frame = (session.frame = document.createElement("iframe"));
         session.key = crypto.randomUUID();
         frame.setAttribute(
@@ -483,42 +570,50 @@ const LiveTour = (() => {
         screen.replaceChildren(frame);
         focus();
       } catch {
-        if (active === session) fail();
+        if (active === session) fail(session.frame ? "startup_error" : "download_error");
       }
     }
     function start(id) {
       if (modal.open || !games.length) return;
+      const at = id == null ? 0 : games.findIndex((g) => g.id === id);
+      if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
       modal.showModal();
-      return load(
-        Math.max(
-          0,
-          games.findIndex((g) => g.id === id),
-        ),
-      );
+      offset = id == null ? randomStart() : 0;
+      return load(at, "start", id != null);
     }
-    function travel(at) {
+    function travel(at, navigation, explicit = false) {
       if (!modal.open) return;
-      if (preview) {
+      // A lone working game should stay mounted even if its neighbors are paused.
+      if (at === position && active) return focus();
+      if (preview && navigation !== "previous" && at !== position) {
         if (history.length === 100) history.shift();
         history.push(position);
       }
-      return load(at);
+      return load(at, navigation, explicit);
     }
     function open(id) {
-      const at = games.findIndex((g) => g.id === id);
-      if (at < 0) return;
+      const index = games.findIndex((game) => game.id === id);
+      if (index < 0) return;
       if (!modal.open) return start(id);
-      if (at === position) return active ? focus() : load(at);
-      return travel(at);
+      // Counter, history and warmup use positions relative to the random opener.
+      const at = (index - offset + games.length) % games.length;
+      return travel(at, at === position ? "retry" : "start", true);
     }
-    const advance = () => travel(position + 1);
-    const previous = () => {
-      if (modal.open) return load(history.pop() ?? position - 1);
-    };
+    function advance() {
+      if (modal.open) return travel(neighbor(1), "next");
+    }
+    function previous() {
+      if (!modal.open) return;
+      while (history.length) {
+        const at = history.pop();
+        if (at !== position && !paused(gameAt(at))) return travel(at, "previous");
+      }
+      return travel(neighbor(-1), "previous");
+    }
     next.onclick = advance;
     $("livePrev").onclick = previous;
-    $("retry").onclick = () => load(position);
+    $("retry").onclick = () => load(position, "retry", true);
     $("leave").onclick = menu;
     modal.addEventListener("cancel", (e) => {
       e.preventDefault();
@@ -544,22 +639,28 @@ const LiveTour = (() => {
           menu();
           break;
         case "error":
-          fail("This game couldn’t start in your browser.");
+          if (active.outcome === "ready") {
+            // Report a late frame error once. A recoverable error needn't end play.
+            if (!active.crashed) report(() => window.TourStats?.crash(active.id));
+            active.crashed = true;
+          } else fail("startup_error", "This game couldn’t start in your browser.");
           break;
         case "ready":
           if ($("loading").hidden) return;
+          finish("ready");
           clearTimeout(active.timer);
           active.ready = true;
           $("loading").hidden = true;
           warm();
           if (document.activeElement === next || document.activeElement === active.frame)
             focus();
-          if (preview) options.onReady?.(byId.get(games[position].id));
+          if (preview) options.onReady?.(byId.get(gameAt(position).id));
           break;
       }
     });
     return {
       start,
+      available: games.length > 0,
       open,
       previous,
       advance,

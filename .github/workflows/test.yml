@@ -18,3 +18,9 @@ jobs:
           persist-credentials: false
       - run: node tests/index.cjs
       - run: node tests/player.cjs
+      - run: node tests/telemetry.cjs
+      - run: node tests/tour-target.test.cjs
+      - run: node tests/live-worlds.cjs
+      - run: node tests/availability.test.cjs
+      - run: node --test tests/art.cjs tests/travel.cjs
+      - run: node scripts/build.cjs

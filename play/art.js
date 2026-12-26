@@ -21,8 +21,8 @@ const TourArt = (() => {
     "55d410e92aac",
   ]);
   function path(world,featured) {
-    if(covers.has(world.id))return "art/"+world.id+".webp";
-    if(world.imageSource)return "../assets/"+(featured.includes(world.id)?"":"tour/")+world.id+".webp";
+    if(covers.has(world.id))return "play/art/"+world.id+".webp";
+    if(world.imageSource)return "assets/"+(featured.includes(world.id)?"":"tour/")+world.id+".webp";
     return "";
   }
   return {path};

@@ -15,7 +15,7 @@ const fs = require("node:fs");
     for(const g of missing){
       const page = await browser.newPage({viewport:{width:960,height:604},serviceWorkers:"block"});
       try{
-        await page.goto("http://127.0.0.1:8023/play/#world="+g.id);
+        await page.goto("http://127.0.0.1:8023/#world="+g.id);
         await page.waitForFunction(()=>document.getElementById("loading").hidden,null,{timeout:125000});
         const game = page.locator("#screen iframe");
         const box = await game.boundingBox();

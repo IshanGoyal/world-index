@@ -1,0 +1,39 @@
+name: Check Tab Tourist production
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/health.yml"
+      - "tests/health.cjs"
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tab-tourist-production-health
+  cancel-in-progress: false
+
+jobs:
+  public-site:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+          sparse-checkout: tests/health.cjs
+          sparse-checkout-cone-mode: false
+      - name: Install headless Chromium in the disposable runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
+      - name: Allow the new deployment to reach production
+        if: github.event_name == 'push'
+        run: sleep 60
+      - name: Verify the public site without sending usage events
+        run: NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/health.cjs

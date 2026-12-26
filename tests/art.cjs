@@ -13,7 +13,7 @@ test("every playable build has a reviewed cover and all covers resolve locally",
   for(const world of catalog.worlds) {
     const file=art.path(world,catalog.featured);
     if(!file)continue;
-    const absolute=path.resolve(__dirname,"../play",file);
+    const absolute=path.resolve(__dirname,"..",file);
     assert(existsSync(absolute),world.name+" is missing its cover");
     assert(!approved.has(absolute),"preview assigned to two different worlds");
     const bytes=readFileSync(absolute);

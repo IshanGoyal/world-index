@@ -1,312 +1,92 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0c0c10" />
-    <meta name="referrer" content="no-referrer" />
-    <meta
-      name="description"
-      content="Press Tab to play a world, then Tab again to jump to the next. Explore the full index by city, creator or activity."
-    />
-    <title>Tab Tourist</title>
-    <link rel="stylesheet" href="src/style.css" />
-    <link rel="icon" href="world.svg" type="image/svg+xml" />
-  </head>
-  <body>
-    <a id="skip" class="skip" href="#index">Skip to worlds</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Drop into a playable world. Press Tab to visit the next one, or search by city, creator or world.">
+  <title>Tab Tourist</title>
+  <link rel="icon" href="play/art/runner.png">
+  <link rel="stylesheet" href="play/play.css">
+</head>
+<body>
+  <noscript>Enable JavaScript to play Tab Tourist.</noscript>
+  <dialog id="player" aria-label="Tab Tourist player">
     <header>
-      <div class="wrap nav">
-        <button class="brand" id="home" aria-label="Tab Tourist home">
-          <img class="cap" src="world.svg" width="56" height="44" alt="Tab" />
-          <span class="word">tourist</span>
-        </button>
-        <div class="search" role="search">
-          <span data-icon="search"></span>
-          <input
-            type="search"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="none"
-            spellcheck="false"
-            aria-label="Search by city, place, world or creator"
-            placeholder="Search cities, worlds, creators…"
-            id="q"
-            maxlength="512"
-          />
-          <button
-            id="clear"
-            title="Clear search"
-            aria-label="Clear search"
-            hidden
-            data-icon="close"
-          ></button>
-          <kbd id="shortcut">/</kbd>
-        </div>
-        <div class="navtools">
-          <button class="navbtn" id="saved" aria-pressed="false">
-            <span data-icon="bookmark"></span>
-            <span>Saved</span>
-            <span id="nSaved"></span>
-          </button>
-          <span class="vr"></span>
-          <button
-            id="random"
-            class="navbtn"
-            title="Pick a random world from these results"
-            aria-label="Pick a random world"
-          >
-            <span data-icon="shuffle"></span>
-            <span class="wide">Random</span>
-          </button>
-        </div>
+      <button id="leave" aria-controls="directory" aria-expanded="false" aria-label="Search worlds and open passport" title="Explore worlds (Esc)">
+        <img src="play/art/brand.webp" alt="Tab Tourist" width="660" height="134">
+        <span data-icon="down"></span>
+      </button>
+      <div class="controls">
+        <button id="livePrev" class="icon" aria-label="Previous world" aria-keyshortcuts="Shift+Tab" title="Previous world (Shift+Tab)" data-icon="back"></button>
+        <button id="share" class="icon" aria-label="Share this world" title="Share this world" data-icon="share"></button>
+        <button id="liveNext" aria-keyshortcuts="Tab" aria-label="Next world">Next world <kbd>Tab</kbd></button>
       </div>
+      <button id="close" aria-keyshortcuts="Escape" title="Return to your world (Esc)" hidden><span data-icon="play"></span>Resume <kbd>Esc</kbd></button>
     </header>
-    <main class="wrap">
-      <section
-        id="featured"
-        tabindex="-1"
-        aria-label="Featured worlds"
-        aria-roledescription="carousel"
-        aria-describedby="tourKeys"
-      >
-        <div id="scene"></div>
-        <div id="tourActions"></div>
-        <div class="tourFoot">
-          <button
-            id="next"
-            type="button"
-            aria-keyshortcuts="Tab"
-            aria-label="Play live tour"
-            title="Play five worlds here. Tab switches worlds."
-          >
-            <kbd>TAB</kbd>
-            Play tour
-            <span data-icon="play"></span>
-          </button>
-          <a id="enter" class="enter" target="_blank" rel="noopener noreferrer">
-            Open world
-            <span data-icon="out"></span>
-          </a>
-          <span id="tourKeys" class="sr">
-            Tab starts a live tour of five worlds. Enter opens this featured world separately.
-            Arrows browse previews.
-          </span>
-        </div>
-        <div class="tourStep">
-          <button
-            id="previous"
-            aria-label="Previous preview"
-            title="Previous preview"
-            data-icon="prev"
-          ></button>
-          <span id="step"></span>
-          <button
-            id="forward"
-            aria-label="Next preview"
-            title="Next preview"
-            data-icon="next"
-          ></button>
-        </div>
-        <div class="sr" id="announce" role="status" aria-atomic="true"></div>
-        <div id="preload" aria-hidden="true" hidden></div>
+    <main>
+      <div id="screen"></div>
+      <section id="loading" aria-live="polite">
+        <img src="play/art/runner.png" width="62" height="62" alt="">
+        <h1 id="liveTitle"></h1><p id="liveMaker"></p><p id="loadText"></p>
+        <button id="retry" hidden>Retry</button><span id="liveCount" hidden></span>
       </section>
-      <section id="index" aria-labelledby="heading">
-        <div class="bar">
-          <h1 class="sr" id="heading">All worlds</h1>
-          <div class="ranking" role="group" aria-label="World rankings">
-            <button id="popular" aria-pressed="true">
-              <span data-icon="bars"></span>
-              Most visited
-            </button>
-            <button id="trending" aria-pressed="false">
-              <span data-icon="trend"></span>
-              Trending
-            </button>
-          </div>
-          <div class="options">
-            <button
-              id="openSource"
-              class="ctrl"
-              aria-pressed="false"
-              title="Only worlds with an open-source code license"
-            >
-              <span data-icon="code"></span>
-              Open source
-            </button>
-            <button class="ctrl" id="filters" aria-expanded="false" aria-controls="filterArea">
-              <span data-icon="sliders"></span>
-              Filters
-              <span id="filterNum"></span>
-            </button>
-            <div class="views" role="group" aria-label="Layout">
-              <button
-                id="list"
-                aria-label="List view"
-                title="List view"
-                data-icon="list"
-                aria-pressed="true"
-              ></button>
-              <button
-                id="grid"
-                aria-label="Gallery view"
-                title="Gallery view"
-                data-icon="grid"
-                aria-pressed="false"
-              ></button>
-            </div>
-          </div>
-        </div>
-        <div id="filterArea" hidden>
-          <label>
-            Activity
-            <div class="filter-select">
-              <select id="activity" aria-label="Activity"></select>
-              <span data-icon="chevron"></span>
-            </div>
-          </label>
-          <label>
-            Device
-            <div class="filter-select">
-              <select id="device" aria-label="Device">
-                <option value="">All devices</option>
-                <option value="touch">Touch supported</option>
-                <option value="limited">Limited touch</option>
-                <option value="desktop">Desktop only</option>
-                <option value="unknown">No device data</option>
-              </select>
-              <span data-icon="chevron"></span>
-            </div>
-          </label>
-          <label>
-            Country or region
-            <div class="filter-select">
-              <select id="country" aria-label="Country or region"></select>
-              <span data-icon="chevron"></span>
-            </div>
-          </label>
-          <label id="sortWrap">
-            Sort by
-            <div class="filter-select">
-              <select id="sort" aria-label="Rank worlds by"></select>
-              <span data-icon="chevron"></span>
-            </div>
-          </label>
-          <div class="checks">
-            <label>
-              <input id="measured" type="checkbox" />
-              Ranked only
-            </label>
-            <label>
-              <input id="multiple" type="checkbox" />
-              Multiplayer
-            </label>
-          </div>
-          <button class="text-btn" id="resetFilters">Reset filters</button>
-        </div>
-        <div id="applied" hidden></div>
-        <button id="correction" class="text-btn" hidden></button>
-        <div class="meta">
-          <div class="numbers">
-            <span class="total">
-              <span id="count" aria-live="polite"></span>
-              <span id="noun">worlds</span>
-            </span>
-            <span id="sortLabel"></span>
-            <button id="about">
-              <span data-icon="info"></span>
-              <span id="coverage"></span>
-            </button>
-          </div>
-          <time id="asOf"></time>
-        </div>
-        <div id="results"></div>
-        <div class="more">
-          <button id="more" class="ctrl" hidden>Show more</button>
-          <button class="text-btn" id="top" hidden>Back to top</button>
-        </div>
-      </section>
-      <footer>
-        <button id="method">Sources &amp; methodology</button>
-        <a
-          href="https://github.com/IshanGoyal/world-index"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-      </footer>
     </main>
-    <dialog id="dialog" aria-labelledby="panelTitle">
-      <div id="panel"></div>
-      <button class="round close" id="dismiss" aria-label="Close dialog" data-icon="close"></button>
-    </dialog>
-    <dialog id="player" aria-label="Live tour">
-      <div class="flightBar">
-        <button
-          id="leave"
-          type="button"
-          aria-label="Exit tour"
-          aria-keyshortcuts="Escape"
-          title="Back to index (Esc)"
-        >
-          <span data-icon="close"></span>
-          <span>Esc</span>
-        </button>
-        <div class="now" aria-live="polite">
-          <strong id="liveTitle"></strong>
-          <span id="liveMaker"></span>
-        </div>
-        <span id="liveHint"></span>
-        <a
-          id="credits"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Credits and licenses"
-          title="Credits and licenses"
-        >
-          <span data-icon="info"></span>
-        </a>
-        <a
-          id="original"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Open original in a new tab"
-        >
-          <span data-icon="out"></span>
-        </a>
-        <span id="liveCount"></span>
-        <button id="livePrev" type="button" aria-label="Previous game" title="Previous game">
-          <span data-icon="prev"></span>
-        </button>
-        <button
-          id="liveNext"
-          type="button"
-          aria-keyshortcuts="Tab"
-          aria-label="Next world"
-          autofocus
-        >
-          <kbd>TAB</kbd>
-          Next
-          <span data-icon="next"></span>
-        </button>
-      </div>
-      <div class="flightView">
-        <div id="screen"></div>
-        <div id="loading" class="waiting">
-          <img src="world.svg" width="68" height="54" alt="" />
-          <span id="loadText" role="status"></span>
-          <button id="retry" type="button" hidden>Try again</button>
+    <section id="directory" aria-label="World directory" hidden>
+      <div id="tools">
+        <nav>
+          <button id="worldsTab" aria-pressed="true"><span data-icon="world"></span>Worlds</button>
+          <button id="passportTab" aria-pressed="false"><span data-icon="book"></span>Passport</button>
+          <a id="atlas" href="catalog.html#map" aria-label="World map" title="World map" data-icon="map"></a>
+        </nav>
+        <div id="finder">
+          <div class="field">
+            <span data-icon="search"></span>
+            <div class="input">
+              <div id="ghost" aria-hidden="true"><span></span><em></em></div>
+              <input maxlength="512" id="query" aria-label="World, city or creator" type="text" placeholder="Search worlds, cities, creators" role="combobox" autocomplete="off" aria-autocomplete="both" aria-controls="results" aria-expanded="true" autocorrect="off" spellcheck="false">
+            </div>
+            <button id="accept" aria-label="Accept suggestion" tabindex="-1" hidden><kbd>Tab</kbd></button>
+            <button id="reset" aria-label="Clear search" data-icon="x" hidden></button>
+          </div>
+          <button class="icon" id="tune" data-icon="sliders" aria-expanded="false" aria-controls="filters" aria-label="Filters" title="Filters"></button>
         </div>
       </div>
-    </dialog>
-    <div id="notice" role="status" aria-live="polite"></div>
-    <noscript>Enable JavaScript to search this catalog.</noscript>
-    <script src="data/catalog.js"></script>
-    <script src="src/search.js"></script>
-    <script src="src/engine.js"></script>
-    <script src="src/tour.js"></script>
-    <script src="src/player.js"></script>
-    <script src="src/app.js"></script>
-  </body>
+      <div id="filters" hidden>
+        <button data-scope="live" aria-pressed="false">Play here</button>
+        <button data-scope="touch" aria-pressed="false">Touch</button>
+        <button data-scope="multi" aria-pressed="false">Multiplayer</button>
+      </div>
+      <div id="scroll">
+        <div id="results" role="listbox" aria-label="Worlds" tabindex="-1"></div>
+        <footer>
+          <span id="status" role="status"></span>
+          <button id="clearPass" hidden>Clear stamps</button>
+          <button id="info" aria-label="Controls and credits" title="Controls and credits" data-icon="info"></button>
+        </footer>
+      </div>
+      <div id="about" hidden>
+        <button id="back" class="icon" aria-label="Back to directory" data-icon="back"></button>
+        <h2 id="gameName"></h2><p id="maker"></p><p id="liveHint"></p>
+        <p>Tab goes forward. Shift+Tab goes back. Esc opens the directory. Changing worlds restarts the game.</p>
+        <p>Your passport saves visits in this browser. A diagonal arrow opens a creator’s site separately.</p>
+        <div><a id="original" target="_blank" rel="noopener noreferrer">Original world</a>
+        <a id="credits" target="_blank" rel="noopener noreferrer">Credits</a></div>
+        <p>Under the Street, Cargo Ship Crane Operator, Grip School (made with Astra), Road Zipper and Bay Pilot by Jared Friedman, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Thumbnails cropped to fit. Map data © OpenStreetMap contributors. <a href="https://github.com/IshanGoyal/world-index/tree/main/play#artwork" target="_blank" rel="noopener noreferrer">Artwork credits</a></p>
+      </div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <div id="copy" hidden><label for="url">Share this world</label><input readonly id="url"><button id="closeCopy" data-icon="x" aria-label="Close"></button></div>
+  </dialog>
+  <script src="data/catalog.js"></script>
+  <script src="src/search.js"></script>
+  <script src="play/travel.js"></script>
+  <script src="src/telemetry.js"></script>
+  <script src="src/player.js"></script>
+  <script src="play/art.js"></script>
+  <script src="play/play.js"></script>
+</body>
 </html>
+

@@ -3,6 +3,8 @@ on:
   push:
     branches: [design/tab-tourist]
     paths:
+      - "index.html"
+      - "catalog.html"
       - "play/**"
       - "src/player.js"
       - "tests/play-browser.cjs"
@@ -23,11 +25,12 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test tests/index.cjs tests/player.cjs tests/travel.cjs tests/art.cjs
+      - run: node scripts/build.cjs
       - name: Check real in-game navigation and the directory
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
           "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
-          python3 -m http.server 8023 --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
+          python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/play-browser.cjs "${{ matrix.device }}"

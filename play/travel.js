@@ -1,13 +1,19 @@
 "use strict";
 
 const Travel = (() => {
-  function startId(ids, hash, random = Math.random) {
-    if (!ids.length) return null;
+  function catalogRoute(hash) {
+    return /^#(?:(?:q|rank|open)=|map(?:=|&|$)|index$)/.test(hash);
+  }
+  function sharedId(ids,hash) {
     if (/^#world=[^&]+$/.test(hash)) {
       const id = new URLSearchParams(hash.slice(1)).get("world");
       if (ids.includes(id)) return id;
     }
-    return ids[Math.floor(random() * ids.length)];
+    return undefined;
+  }
+  function startId(ids, hash, random = Math.random) {
+    if (!ids.length) return null;
+    return sharedId(ids,hash) ?? ids[Math.floor(random() * ids.length)];
   }
 
   function link(href, id) {
@@ -53,9 +59,10 @@ const Travel = (() => {
     };
   }
 
-  function search(worlds, WorldSearch) {
+  function search(worlds, WorldSearch, onCorrection = () => {}) {
     const index = WorldSearch.build(worlds);
     return (query, list = worlds) => {
+      onCorrection(false);
       const text = String(query ?? "").trim();
       if (!text || !list.length) return list.slice();
       // Scope before spelling recovery so an exact hit elsewhere can't hide a match.
@@ -68,12 +75,13 @@ const Travel = (() => {
         .replace(/^ride (?:a |my )?(?=bike\b|bicycle\b)/i, "")
         .replace(/\b(?:made|created|built) by\s+/i, "")
         .replace(/\s+please[.!?]*$/i, "");
-      const { scores } = index.query(request.trim() || text, new Set(list));
+      const { scores, corrections } = index.query(request.trim() || text, new Set(list));
       if (!scores) return list.slice();
+      onCorrection(Boolean(corrections?.size));
       return list.filter((w) => scores.has(w)).sort((a, b) => scores.get(b) - scores.get(a));
     };
   }
 
-  return { startId, link, passport, search };
+  return { catalogRoute, sharedId, startId, link, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

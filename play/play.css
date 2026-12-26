@@ -176,6 +176,8 @@ h1, h2, p { margin: 0; }
 nav { gap:28px; height:42px; color:var(--muted); }
 nav button { gap:8px; font-size:16px; font-weight:630; letter-spacing:-.025em; height:42px; }
 nav svg { width:18px; height:18px; }
+#atlas { display:grid; place-items:center; height:40px; width:40px; margin-left:-8px; }
+#atlas:hover { color:var(--pink); }
 nav [aria-pressed="true"] { color:var(--pink); }
 #finder { gap:10px; width:min(422px,51%); }
 #filters { flex:none; padding-bottom:12px; width:100%; gap:8px; flex-wrap:wrap; justify-content:flex-end; }

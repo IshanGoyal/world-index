@@ -9,6 +9,16 @@ const Travel = require("../play/travel.js");
 const WorldSearch = require("../src/search.js");
 const ids = ["a", "b", "c"];
 
+test("deep links preserve map views, rankings and catalog queries separately from the player", () => {
+  for (const hash of ["#map", "#map=new-york-city", "#map&q=SF", "#open=1", "#rank=visits", "#q=SF&open=1", "#index"])
+    assert(Travel.catalogRoute(hash));
+  for (const hash of ["", "#play", "#world=b", "#maple", "#q", "#world=b&rank=1"])
+    assert(!Travel.catalogRoute(hash));
+  assert.equal(Travel.sharedId(ids,"#world=b"),"b");
+  for (const hash of ["", "#play", "#world=z", "#world=b&extra=1"])
+    assert.equal(Travel.sharedId(ids,hash),undefined);
+});
+
 test("each world gets the same share of the random range, including the endpoints", () => {
   const counts = new Map(ids.map((id) => [id, 0]));
   for (let n = 0; n < 300; n++) {

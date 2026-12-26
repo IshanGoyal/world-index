@@ -12,6 +12,8 @@ const defaults = {
   measured: false,
   multiple: false,
   saved: false,
+  map: false,
+  placeId: "",
   openSource: false,
   sort: "visits",
   dir: -1,
@@ -29,6 +31,9 @@ try {
   if (Array.isArray(stored)) saved = new Set(stored.filter((id) => byId.has(id)));
 } catch {}
 const icons = {
+  plus: '<path d="M4 12h16M12 4v16"/>',
+  minus: '<path d="M4 12h16"/>',
+  frame: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
   next: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   prev: '<path d="M19 12H5m6 6-6-6 6-6"/>',
   bars: '<path d="M5 19v-5m7 5V5m7 14v-9" stroke-width="3.4"/>',
@@ -159,6 +164,49 @@ function artwork(w) {
 const tour = WorldTour.create(worlds, featured);
 const stage = $("featured");
 const player = LiveTour.create(byId, $);
+$("next").hidden = $("next").disabled = !player.available;
+if (!player.available) {
+  $("tourKeys").textContent = "Enter opens the featured world. Arrows browse previews.";
+} else {
+  $("next").title = "Play worlds here. Tab switches worlds.";
+  $("tourKeys").textContent = "Tab starts the live tour. Enter opens this featured world separately. Arrows browse previews.";
+}
+let mapView;
+function mapEntry(w) {
+  const open = player.has(w.id)
+    ? `<button class="mapPlay" data-live="${w.id}" aria-label="Play ${esc(w.name)} here" title="Play here">${icon("play", 16)}</button>`
+    : external(
+        w.url,
+        icon("out", 16),
+        `aria-label="Open ${esc(w.name)} in a new tab" class="mapPlay"`,
+      );
+  return `<div class="mapWorld"><button class="mapAbout" data-open="${w.id}" title="${esc(w.name)}"><strong>${esc(w.name)}</strong><small>${esc(w.maker)}</small></button>${open}</div>`;
+}
+function renderMap(rows) {
+  $("worldMap").hidden = !state.map;
+  $("mapToggle").setAttribute("aria-pressed", String(state.map));
+  if (!state.map) return;
+  mapView ??= CoverageMap.create({
+    $,
+    icon,
+    esc,
+    mapEntry,
+    onPick(id) {
+      state.placeId = id;
+      writeSearchLink();
+    },
+  });
+  state.placeId = mapView.update(rows, state.placeId);
+}
+function toggleMap() {
+  state.map = !state.map;
+  state.placeId = "";
+  mapView?.reset();
+  render(false);
+  window.scrollTo(0, 0);
+  if (!state.map) $("mapToggle").focus({ preventScroll: true });
+}
+$("mapToggle").onclick = $("closeMap").onclick = toggleMap;
 let touring = false,
   lastStop = null;
 function setTourKeys(on) {
@@ -211,7 +259,7 @@ function tourShortcut(e) {
     (window.scrollY || 0) < 40 &&
     $("filterArea").hidden &&
     !window.getSelection?.()?.toString();
-  if (e.key === "Tab" && (locked || onArrival)) {
+  if (player.available && e.key === "Tab" && (locked || onArrival)) {
     e.preventDefault();
     if (!e.repeat) player.start();
     return true;
@@ -241,7 +289,7 @@ function tourShortcut(e) {
   return false;
 }
 stage.addEventListener("blur", () => setTourKeys(false));
-$("next").onclick = () => player.start();
+$("next").onclick = () => { if (player.available) player.start(); };
 $("forward").onclick = () => moveTour(1, true);
 $("previous").onclick = () => moveTour(-1, true);
 let start;
@@ -338,13 +386,14 @@ function render(reset = true) {
   if (reset) limit = 30;
   current = find(worlds, state, saved);
   const { rows, ranked, ranks } = current;
+  renderMap(rows);
   writeSearchLink();
   const q = state.q.trim(),
     count = rows.length,
     sorted = state.sort;
   const filters = ["activity", "device", "country", "measured", "multiple"].filter((k) => state[k]);
   const selection = tour.filter(rows);
-  const hide = !!(q || state.saved || !selection.total);
+  const hide = !!(state.map || q || state.saved || !selection.total);
   $("openSource").setAttribute("aria-pressed", String(state.openSource));
   $("openSource").classList.toggle("on", state.openSource);
   $("correction").hidden = !current.correction;
@@ -577,7 +626,9 @@ function methodology() {
  <section><h3>Ratings <span>${coverage("rating")} worlds</span></h3><p>Neon Gamewall scores are out of five. The number in parentheses is the vote count. More votes break ties.</p></section>
  <section><h3>Missing data</h3><p>A dash means the source didn’t report a value. Those worlds appear last without a rank. Zero is a reported result. Ranks update within your filters. This is a dated snapshot.</p></section>
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>
- <section><h3>Directory</h3><p>Press Tab or tap Play tour to play five open-source worlds here. Tab switches games. Escape takes you back. Leaving a game resets it. Swipe or use the arrows to browse 32 featured previews. Open world and links in the index go to the original sites in new tabs. Creators and publishers retain rights to their screenshots. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
+ <section><h3>World coverage</h3><p>The map counts worlds by setting. Nearby dots can overlap. Select a place for its exact count. City centers are approximate. Games without a clear location are listed separately. Map data from Natural Earth.</p></section>
+ <section><h3>Privacy</h3><p>We use Vercel to measure visits, search result counts, world opens and game load outcomes. A sample of visits also measures page performance. Search text and saved lists stay in your browser. We skip these analytics when Global Privacy Control or Do Not Track is enabled.</p></section>
+ <section><h3>Directory</h3><p>${player.available ? "Press Tab or tap Play tour to play here. Tab switches games. Escape takes you back. Leaving a game resets it." : "The live tour is paused. You can still visit the original sites."} Swipe or use the arrows to browse 32 featured previews. Open world and links in the index go to the original sites in new tabs. Creators and publishers retain rights to their screenshots. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
 }
 function persistSave(id) {
   const on = !saved.has(id);
@@ -600,6 +651,7 @@ function persistSave(id) {
   );
 }
 function sync() {
+  cancelSearchReport();
   $("measured").disabled = ["name", "place", "relevance"].includes(state.sort);
   for (const key of ["activity", "country", "device", "q"]) $(key).value = state[key];
   for (const key of ["multiple", "measured"]) $(key).checked = state[key];
@@ -659,12 +711,28 @@ function choices() {
     worlds.flatMap((w) => w.country?.split(" / ") || []),
   );
 }
+// Only report settled searches. Never pass text, saved items or the URL.
+let pendingSearch;
+function cancelSearchReport() {
+  clearTimeout(pendingSearch);
+  pendingSearch = undefined;
+}
+function reportSearch() {
+  if (pendingSearch === undefined) return;
+  cancelSearchReport();
+  if (state.q.trim() && !state.saved)
+    window.TourStats?.search(current.rows.length, !!current.correction);
+}
 function changeQuery(text) {
   const wasSearching = !!state.q.trim();
+  state.placeId = "";
   state.q = text;
   if (!wasSearching && text.trim() && !state.measured) selectSort("relevance");
   else if (!text.trim() && state.sort === "relevance") selectSort("visits");
   else render();
+  cancelSearchReport();
+  if (window.TourStats && text.trim() && !state.saved)
+    pendingSearch = setTimeout(reportSearch, 800);
 }
 $("q").addEventListener("input", (e) => changeQuery(e.target.value));
 $("correction").onclick = () => {
@@ -688,6 +756,7 @@ $("q").addEventListener("keydown", (e) => {
 $("clear").onclick = clearQuery;
 $("home").onclick = resetAll;
 $("saved").onclick = () => {
+  state.placeId = "";
   state.saved = !state.saved;
   state.q = "";
   if (state.sort === "relevance") state.sort = "visits";
@@ -736,6 +805,13 @@ document.addEventListener("click", (e) => {
   const trigger = e.target.closest("button,a,input,select");
   if (trigger) {
     const d = trigger.dataset;
+    if (trigger.tagName === "A" && window.TourStats) {
+      const world = worlds.find((w) => w.url === trigger.getAttribute("href"));
+      if (world) {
+        reportSearch();
+        window.TourStats.open(world.id);
+      }
+    }
     if (d.save) persistSave(d.save);
     if (d.open) detail(byId.get(d.open));
     if (d.live && player.has(d.live)) {
@@ -775,6 +851,10 @@ document.addEventListener("keydown", (e) => {
     } else if (!$("filterArea").hidden) {
       setFilterPanel(false);
       $("filters").focus();
+    } else if (state.map) {
+      e.preventDefault();
+      if (state.placeId) mapView.pick("");
+      else toggleMap();
     } else if (state.saved) resetAll();
     else if (e.target === $("q")) $("q").blur();
   }
@@ -791,10 +871,11 @@ function writeSearchLink() {
   const hash = location.hash;
   if (
     hash &&
-    !/^#(q|open|rank)=/.test(hash) &&
+    !/^#(?:(q|open|rank)=|map(?:=|&|$))/.test(hash) &&
     !(
       hash === "#index" &&
-      (state.q ||
+      (state.map ||
+        state.q ||
         state.openSource ||
         state.sort === "daily" ||
         (state.sort === "visits" && state.dir === 1))
@@ -808,7 +889,10 @@ function writeSearchLink() {
     params.set("rank", state.sort === "daily" ? "trending" : "visits");
     if (state.dir === 1) params.set("asc", "1");
   }
-  const next = params.toString() && !state.saved ? "#" + params : "";
+  const parts = [];
+  if (state.map) parts.push("map" + (state.placeId ? "=" + encodeURIComponent(state.placeId) : ""));
+  if (params.toString()) parts.push(params.toString());
+  const next = parts.length && !state.saved ? "#" + parts.join("&") : "";
   if (hash === next) return;
   // Some browsers throttle history updates while typing. Search still works.
   try {
@@ -817,13 +901,15 @@ function writeSearchLink() {
 }
 
 function readSearchLink() {
-  if (!/^#(q|open|rank)=/.test(location.hash) && location.hash) return;
+  if (!/^#(?:(q|open|rank)=|map(?:=|&|$))/.test(location.hash) && location.hash) return;
   const params = new URLSearchParams(location.hash.slice(1));
   const q = (params.get("q") || "").slice(0, 512);
   state = {
     ...defaults,
     view: state.view,
     q,
+    map: params.has("map"),
+    placeId: params.get("map") || "",
     openSource: params.get("open") === "1",
     sort:
       params.get("rank") === "trending"
@@ -849,13 +935,13 @@ function launchLink() {
   if (location.hash !== "#play") return false;
   history.replaceState(null, "", location.pathname + location.search);
   if ($("dialog").open) $("dialog").close();
-  player.start();
+  if (player.available) player.start();
   return true;
 }
 window.addEventListener("hashchange", () => {
   if (!launchLink()) readSearchLink();
 });
-if (/^#(q|open|rank)=/.test(location.hash)) readSearchLink();
+if (/^#(?:(q|open|rank)=|map(?:=|&|$))/.test(location.hash)) readSearchLink();
 else {
   sync();
   launchLink();
