@@ -39,7 +39,8 @@
   }
 
   // Keep traffic bounded, including when a content blocker stalls the SDK.
-  const ids = new Set(catalog.worlds.map((w) => w.id));
+  // Keep a stable ID for duplicate names, plus a readable dashboard label.
+  const titles = new Map(catalog.worlds.map((w) => [w.id, w.name.slice(0, 80)]));
   const actions = new Set(["start", "next", "previous", "retry"]);
   const outcomes = new Set([
     "ready", "skipped", "download_error", "startup_error", "download_timeout", "graphics_timeout",
@@ -49,6 +50,7 @@
     if (!budget) return;
     budget--;
     try {
+      if (data.world) data.title = titles.get(data.world);
       window.va("event", { name, data });
     } catch {}
   }
@@ -59,18 +61,18 @@
       track("search", { results, corrected: Boolean(correction) });
     },
     open(world) {
-      if (ids.has(world)) track("world_open", { world });
+      if (titles.has(world)) track("world_open", { world });
     },
     load(world, action) {
-      if (ids.has(world) && actions.has(action)) track("world_load", { world, action });
+      if (titles.has(world) && actions.has(action)) track("world_load", { world, action });
     },
     result(world, outcome, ms) {
-      if (!ids.has(world) || !outcomes.has(outcome) || !Number.isFinite(ms)) return;
+      if (!titles.has(world) || !outcomes.has(outcome) || !Number.isFinite(ms)) return;
       const elapsed = ms < 2000 ? "under_2s" : ms < 5000 ? "2-5s" : ms < 15000 ? "5-15s" : "15s+";
       track("world_result", { world, outcome, elapsed });
     },
     crash(world) {
-      if (ids.has(world)) track("world_crash", { world });
+      if (titles.has(world)) track("world_crash", { world });
     },
   });
 })();

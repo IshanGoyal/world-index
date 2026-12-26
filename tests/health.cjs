@@ -63,6 +63,9 @@ async function probe(browser) {
     checkStatus(home, 200, stage);
     if (home.url() !== origin + "/" || title !== "Tab Tourist")
       throw new CheckFailure("Unexpected homepage or title");
+    const headers = home.headers();
+    if (headers["x-content-type-options"] !== "nosniff" || headers["referrer-policy"] !== "no-referrer")
+      throw new CheckFailure("Missing protection against content sniffing or referrer disclosure");
     for (const path of [
       "/src/app.js", "/src/style.css", "/data/catalog.js", "/src/player.js", "/src/telemetry.js",
     ]) {

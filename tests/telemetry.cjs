@@ -10,7 +10,7 @@ function visit({ url = root + "?key=private#q=private", preferences = {}, sample
   const window = {}, scripts = [];
   const context = vm.createContext({
     window, navigator: preferences, location: new URL(url), Math: { random: () => sample },
-    catalog: { worlds: [{ id: "demo" }] },
+    catalog: { worlds: [{ id: "demo", name: "Test World" }] },
     document: {
       createElement: () => ({ dataset: {} }),
       head: { appendChild(script) {
@@ -66,8 +66,8 @@ test("only known IDs, fixed labels and aggregate buckets can enter events", () =
   assert.equal(JSON.stringify(events).includes("private"), false);
   assert.deepEqual(events.map(([, v]) => v.data), [
     { results: "0", corrected: false }, { results: "11+", corrected: true },
-    { world: "demo" }, { world: "demo", action: "start" },
-    { world: "demo", outcome: "ready", elapsed: "2-5s" }, { world: "demo" },
+    { world: "demo", title: "Test World" }, { world: "demo", title: "Test World", action: "start" },
+    { world: "demo", title: "Test World", outcome: "ready", elapsed: "2-5s" }, { world: "demo", title: "Test World" },
   ]);
 });
 

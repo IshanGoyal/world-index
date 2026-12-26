@@ -22,7 +22,7 @@ Use [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/anal
 
 Calculate startup success as ready divided by ready plus errors and timeouts. Exclude skips. Check skips and missing results separately. A spike in download_error or download_timeout suggests source availability, a content mismatch or connectivity. Check the pinned files and mirrors before updating any hashes. For startup_error or graphics_timeout, compare browser and device groups and reproduce the game in a browser.
 
-[Speed Insights](https://vercel.com/ishans-projects-1c32dd24/world-index/speed-insights) samples 10% of eligible documents. It measures the page. Use world_result to assess the separate game startup time. Only the canonical production origin loads telemetry. The site excludes WebDriver, Do Not Track and Global Privacy Control. Page paths are normalized to the root. Custom events contain catalog IDs, fixed categories and booleans. Do not add search text, saved lists, raw exceptions or destination URLs.
+[Speed Insights](https://vercel.com/ishans-projects-1c32dd24/world-index/speed-insights) samples 10% of eligible documents. It measures the page. Use world_result to assess the separate game startup time. Only the canonical production origin loads telemetry. The site excludes WebDriver, Do Not Track and Global Privacy Control. Page paths are normalized to the root. Group by title for a readable breakdown. Use the world ID to distinguish duplicate names. Custom events contain public catalog IDs and titles, fixed categories and booleans. Do not add search text, saved lists, raw exceptions or destination URLs.
 
 ## Responding to a failure
 
