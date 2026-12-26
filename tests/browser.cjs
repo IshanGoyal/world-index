@@ -107,6 +107,12 @@ async function play(browser, mobile) {
       return el && el.width >= el.clientWidth && !el.closest("[hidden]");
     });
     const bounds = await planet.boundingBox();
+    const container = await page.locator("#worldMap").boundingBox();
+    const controls = await page.locator("#mapControls").boundingBox();
+    const panel = await page.locator(".mapSide").boundingBox();
+    const edge = panel.y >= bounds.y + bounds.height ? container.x + container.width : panel.x;
+    assert(bounds.x >= container.x && bounds.x + bounds.width <= edge + 1, "map clipped");
+    assert(controls.x + controls.width <= edge + 1, "zoom controls clipped");
     const position = {
       x: (bounds.width * (180 - 122.416)) / 360,
       y: (bounds.height * (84 - 37.778)) / 146,

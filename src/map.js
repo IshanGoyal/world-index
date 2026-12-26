@@ -124,12 +124,14 @@ const CoverageMap = (() => {
         }
       }
       labels = [];
+      const controlsOverlap = canvas.offsetHeight === canvas.parentElement.clientHeight;
       const highlight = hover || selected;
       const priority = points.find((pt) => pt.p.id === highlight);
-      if (priority) label(priority, true);
+      if (priority) label(priority, true, controlsOverlap);
       for (const pt of points) {
         if (labels.length >= (w < 500 ? 2 : w < 780 ? 4 : 7)) break;
-        if (pt !== priority && (pt.n >= 3 || points.length <= 8 || zoom > 1)) label(pt, false);
+        if (pt !== priority && (pt.n >= 3 || points.length <= 8 || zoom > 1))
+          label(pt, false, controlsOverlap);
       }
       $("zoomIn").disabled = zoom >= 12;
       $("zoomOut").disabled = $("zoomHome").disabled = zoom <= 1;
@@ -137,7 +139,7 @@ const CoverageMap = (() => {
     }
 
     // Place labels into open water or empty land before covering another pin.
-    function label({ x, y, p, n, r, color }, active) {
+    function label({ x, y, p, n, r, color }, active, controlsOverlap) {
       const small = w < 520;
       const name =
         small && !active
@@ -169,11 +171,7 @@ const CoverageMap = (() => {
           )
         )
           continue;
-        if (
-          (l + a > w - 55 && t + b > h - 144) ||
-          (l < 135 && t + b > h - 47) ||
-          (l + a > w - 145 && t + b > h - 56)
-        )
+        if (controlsOverlap && ((l + a > w - 55 && t + b > h - 144) || (l < 135 && t + b > h - 47)))
           continue;
         const cost = points.reduce(
           (s, pt) =>

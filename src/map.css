@@ -61,8 +61,11 @@
 }
 .mapOcean {
   position: relative;
+  /* An automatic width lets min-height stretch an aspect-ratio box under
+     the places panel. Pin both edges to the available column instead. */
+  width: 100%;
   aspect-ratio: 2.14;
-  min-height: 356px;
+  min-height: 282px;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 38%, #1b1b32, #111123 63%, #0e0e19);
 }
@@ -263,8 +266,13 @@
     padding: 0;
   }
   .mapOcean {
+    box-sizing: content-box;
     aspect-ratio: 2.05;
-    min-height: 224px;
+    min-height: 162px;
+    padding-bottom: 56px;
+  }
+  #planet {
+    height: calc(100% - 56px);
   }
   .mapSide {
     position: static;
