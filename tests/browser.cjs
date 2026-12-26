@@ -7,7 +7,8 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { chromium } = require("playwright");
 const { tourTarget, productionRequest, tourPlan, recoveryState, rotation } = require("./tour-target.cjs");
-const { tabTitle } = require("../play/travel.js");
+// Production checks only pull tests/ and src/. Keep expectations independent of the player.
+const tabTitle = stop => stop.shortTitle ?? stop.name;
 const { sample, publish } = require("./monitor.cjs");
 const { base, production } = tourTarget(process.argv[3]);
 const promoting = production && process.env.VERIFY_DEPLOYED_PLAYER === "true";
@@ -123,6 +124,7 @@ async function play(browser, mobile, results, probe = null) {
     {
       id: "5c0c18eb5431",
       name: "Cargo Ship Crane Operator",
+      shortTitle: "Cargo Crane",
       control: mobile ? "#touchAct" : "#hud",
       async play() {
         if (mobile) await action(game.locator("#touchAct"));
@@ -135,6 +137,7 @@ async function play(browser, mobile, results, probe = null) {
     {
       id: "d732d04c8f02",
       name: "NEFU Campus Explorer",
+      shortTitle: "NEFU Campus",
       control: "#hud",
       async play() {
         if (mobile) await action(game.getByRole("button", { name: "Jump", exact: true }));
