@@ -1209,3 +1209,160 @@ test("a paused random opener rotates, and an unreachable health service leaves t
     h.ui.leave.onclick();
   }
 });
+
+test("campus renders only standby titles, preserving lighting on hardware and requiring gameplay frames", async () => {
+  const game = lineup.find(g => g.credit === "harbin");
+  // Exercise the substitutions against a synthetic scene only.
+  const fixture = `<head></head><script id="fixture">(async function(){
+    const t=this.renderer, qc=1, oa=0, e=async()=>{}, Xp=()=>null;
+    class Ja {fromEquirectangular(){return {texture:"environment"}} dispose(){}}
+    t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc;
+    const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),await e(0);
+    this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,"done");
+    this.loop=()=>{this.update(t),this.renderer.render(this.scene,this.camera)};
+  })</script>`;
+  const build=(staged, input=fixture, current=game) => page(current,[input],"key",origin,true,staged);
+  for (const staged of [false,true]) for (const gpu of ["Hardware","SwiftShader",null]) {
+    const hidden={castShadow:true,material:{colorWrite:false,depthWrite:false}};
+    const visible={castShadow:true,material:{colorWrite:true,depthWrite:false}};
+    let draws=0;
+    const renderer={shadowMap:{},render(){draws++},getContext(){
+      return {getExtension:()=>gpu && {},getParameter:()=>gpu};
+    }};
+    const world={scene:{}, renderer, veg:{root:{children:[hidden,visible]},update(){}},update(){}};
+    const source=build(staged).split('<script id="fixture">')[1].split('</script>')[0];
+    await vm.runInNewContext(source).call(world);
+    assert.equal(draws,Number(staged));
+    assert.equal(renderer.shadowMap.enabled,gpu!=="SwiftShader");
+    assert.equal(world.scene.environment,gpu==="SwiftShader"?undefined:"environment");
+    assert.equal(hidden.visible===false,gpu==="SwiftShader");
+    assert.notEqual(visible.visible,false);
+    world.state="title";
+    world.loop();
+    assert.equal(world.tourDrawn,false);
+    world.state="playing";
+    world.loop();
+    assert.equal(world.tourDrawn,true);
+  }
+  assert(!build(false,fixture.replace("type=qc","type=1")).includes("let tourCPU"));
+  assert(!build(false,fixture,{...game,ref:"0".repeat(40)}).includes("let tourCPU"));
+});
+
+test("Oakland skips only redundant title work, keeping the real job draw and staged cab", () => {
+  const game = lineup.find(g => g.credit === "oakland");
+  const html = [
+    ',ae(),We("loading").remove(),requestAnimationFrame(Xe)',
+    'function z(E){if(N)return;if(r()||i.hidden||!o)return E();',
+    'await n.loaded,u?!1:(n.frame(),Xe(0),N=!0,!0)',
+    'fe(!0),await new Promise(B=>requestAnimationFrame(()=>requestAnimationFrame(B))),!await oe()',
+    'k.reset(c),o="play",O=0,T=U=j="",Ve(),n.frame(),ke(),Xe(0),fe(!1)',
+    'e.setQuality(an[o])',
+  ].join("\n");
+  const render = (g, preview, staged) => page(g, [html], "test", origin, preview, staged);
+  const cold = render(game, true, false);
+  assert(cold.includes('l==="title"||ae()'));
+  assert(cold.includes('ttFirst=false;return E()'));
+  assert(cold.includes('fe(!0),!await oe()'));
+  assert(cold.includes('await n.loaded,u?!1:(N=!0,!0)'));
+  assert(cold.includes('Ve(),n.frame(),ke(),Xe(0),fe(!1)'));
+  assert(cold.includes('e.setQuality(n==="auto"&&e.software?'));
+  assert(render(game, true, true).includes('q.setCamera("cab");q.draw('));
+  assert.equal(render(game, false, false), html);
+  assert.equal(render({...game, ref:"unreviewed"}, true, false), html);
+});
+
+test("Street caps software drawing and shadow cost only on its reviewed renderer", () => {
+  const game = lineup.find(g => g.credit === "san-francisco");
+  const head = 'let o=new Qh({canvas:e,context:i,...n}),s=Om(714)';
+  const draw = 'v.shadow.mapSize.set(2048,2048);o.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1))';
+  const render = (g, html) => page(g, [html], "test", origin, true, false);
+  const html = head + ";" + draw;
+  const actual = render(game, html);
+  assert(actual.includes('ttCPU?768:2048'));
+  assert(actual.includes('ttCPU?0.8:1.5'));
+  assert.equal(render(game, draw), draw);
+  assert.equal(render({...game, ref:"unreviewed"}, html), html);
+});
+
+test("Roadster paints its plan once and pre-renders only a staged chase view", () => {
+  const game = lineup.find(g => g.credit === "madrid");
+  const html = `<html><head></head><body>
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+(function env() {})();
+sun.shadow.mapSize.set(2048, 2048);
+const PW = maxT >= 4096 ? 4096 : 2048;
+setStyle(true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintPlan);
+</body></html>`;
+  const render = (g, staged) => page(g, [html, ""], "key", origin, true, staged);
+  const cold = render(game, false);
+  assert.match(cold, /ttSoftware \? 512 : 2048/);
+  assert.match(cold, /if \(ttSoftware\) return;/);
+  assert.match(cold, /!ttSoftware && maxT >= 4096/);
+  assert.doesNotMatch(cold, /then\(paintPlan\)|updateCamera\(0,0\)/);
+  assert.match(render(game, true), /updateCamera\(0,0\);\s*renderer.render\(scene,camExt\);/);
+  assert.doesNotMatch(render({...game,ref:"new"}, true), /ttSoftware|updateCamera\(0,0\)/);
+});
+
+test("Night Patrol shares repeated textures and prepares the first teammate light without starting AI", () => {
+  const game = lineup.find(g => g.credit === "hong-kong");
+  const html = '<html><head></head><body><script type="importmap"></script><script type="module" src="./game.js"></script></body></html>';
+  const script = `function glowSprite(){const tex=canvasTex(128,128,draw);}
+function signTex(text,color,vertical){return canvasTex();}
+function startGame(){
+  if(!city.ready)return;
+}
+function frame(){
+  requestAnimationFrame(frame);
+}
+scene.add(l);neonLights.push(l);
+loadCity().then(()=>{});
+updateHUD();
+frame();`;
+  const render = (g, staged) => page(g, [html, script, "", "{}"], "key", origin, true, staged);
+  const cold = render(game, false);
+  assert.match(cold, /ttHalo \?\?= canvasTex/);
+  assert.match(cold, /ttSigns\.get\(id\)/);
+  assert.match(cold, /if\(!degraded\)\{scene.add\(l\)/);
+  assert.match(cold, /updateHUD\(\);\s*requestAnimationFrame\(frame\)/);
+  assert.doesNotMatch(cold, /ttFill/);
+  const standby = render(game, true);
+  assert.match(standby, /scene.add\(ttFill\);\s*post.draw\(renderer,scene,camera,0,0\);\s*scene.remove\(ttFill\);/);
+  assert.doesNotMatch(standby, /spawnMate\(/);
+  assert.doesNotMatch(render({...game,ref:"new"}, true), /ttHalo|ttSigns|ttFill/);
+});
+
+test("streamed chunks preserve Unicode and split boundaries before verifying the complete byte sequence", async () => {
+  const h=host({site:"http://127.0.0.1:8023"});
+  const source=documentHTML.replace("Test world","Montréal · 東京");
+  const data=Buffer.from(source);
+  const blob=require("node:crypto").createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex");
+  h.api.lineup[0].files[0][1]=blob;
+  h.player.start("one");
+  h.requests[0].resolve(new Response(new ReadableStream({start(c){
+    for(const value of data)c.enqueue(new Uint8Array([value]));
+    c.close();
+  }})));
+  await until(()=>h.screen.frame,"streamed file did not mount");
+  assert(h.screen.frame.srcdoc.includes("Montréal · 東京"));
+  assert.equal(h.requests.length,1);
+  assert.equal(h.deadlines.size,0);
+  h.ui.leave.onclick();
+});
+
+test("unknown memory allows one standby only after fast play on a capable desktop",async()=>{
+  for(const [memory,elapsed,expected] of [[undefined,300,true],[undefined,2400,false],[4,240,false]]){
+    const h=host({preview:true,prepare:true});
+    h.window.navigator={hardwareConcurrency:8,deviceMemory:memory};
+    h.window.matchMedia=()=>({matches:true});
+    h.player.start("one");
+    const send=await mount(h);
+    h.window.now=elapsed;
+    send("ready");
+    h.requests[1].respond();
+    await until(()=>h.requests[1].signal.aborted,"completed fetch");
+    await tick();
+    assert.equal(h.timers.size,Number(expected));
+    h.ui.leave.onclick();
+  }
+});
