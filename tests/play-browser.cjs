@@ -164,6 +164,7 @@ async function check(browser, mobile) {
     if (mobile) await act(next);
     else await page.keyboard.press("Tab");
     await playing(oakland, started);
+    assert.equal(new URL(page.url()).pathname, "/cargo-crane");
 
     step = "return to Madrid from the focused crane";
     if (mobile) {
@@ -177,6 +178,7 @@ async function check(browser, mobile) {
     if (mobile) await act(previous);
     else await page.keyboard.press("Shift+Tab");
     await playing(madrid, started);
+    assert.equal(new URL(page.url()).pathname, "/roadster-thrust");
 
     step = "rapid skips through a pending download";
     started = clock();
@@ -256,4 +258,3 @@ async function check(browser, mobile) {
     await browser.close();
   }
 })();
-

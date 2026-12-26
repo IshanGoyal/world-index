@@ -27,8 +27,10 @@
         <span data-icon="down"></span>
       </button>
       <div class="controls">
-        <button id="livePrev" class="icon" aria-label="Previous world" aria-keyshortcuts="Shift+Tab" title="Previous world (Shift+Tab)" data-icon="back"></button>
         <button id="share" class="icon" aria-label="Share this world" title="Share this world" data-icon="share"></button>
+        <button id="livePrev" class="icon" aria-label="Previous world" aria-keyshortcuts="Shift+Tab" title="Previous world (Shift+Tab)">
+          <span data-icon="back"></span><kbd aria-hidden="true">Shift + Tab</kbd>
+        </button>
         <button id="liveNext" aria-keyshortcuts="Tab" aria-label="Next world">Next world <kbd>Tab</kbd></button>
       </div>
       <button id="close" aria-keyshortcuts="Escape" title="Return to your world (Esc)" hidden><span data-icon="play"></span>Resume <kbd>Esc</kbd></button>
@@ -36,8 +38,10 @@
     <main>
       <div id="screen"></div>
       <section id="loading" aria-live="polite">
-        <img src="play/art/runner.png" width="62" height="62" alt="">
-        <h1 id="liveTitle"></h1><p id="liveMaker"></p><p id="loadText"></p>
+        <img src="play/art/runner.png" width="72" height="72" alt="">
+        <h1 id="liveTitle"></h1>
+        <p id="liveMaker"></p>
+        <p id="loadText"></p>
         <button id="retry" hidden>Retry</button><span id="liveCount" hidden></span>
       </section>
     </main>

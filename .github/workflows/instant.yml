@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['src/player.js', 'play/play.js', 'play/play.css', 'tests/instant-browser.cjs', '.github/workflows/instant.yml']
+    paths: ['src/player.js', 'play/play.js', 'play/play.css', 'tests/instant-browser.cjs', 'tests/cold-browser.cjs', '.github/workflows/instant.yml']
 permissions:
   contents: read
 concurrency:

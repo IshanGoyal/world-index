@@ -4,7 +4,7 @@
 const {execFileSync} = require("node:child_process");
 const {resolve} = require("node:path");
 const suites = [
-  "index", "player", "telemetry", "tour-target.test", "live-worlds",
+  "index", "models", "player", "telemetry", "tour-target.test", "live-worlds",
   "availability.test", "art", "travel", "eligibility", "capture", "capture-delta",
   "mirror.test", "delivery.test", "tour-health.test",
 ];

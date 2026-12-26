@@ -1220,18 +1220,31 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),await e(0);
     this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,"done");
     this.loop=()=>{this.update(t),this.renderer.render(this.scene,this.camera)};
+    this.scale=()=>{ const t=2,e=true; this.renderer.setPixelRatio(Math.min(t,e?1.75:1.15)); };
+    Object.assign(this,{setQuality(e){this.save.quality=e}});
   })</script>`;
   const build=(staged, input=fixture, current=game) => page(current,[input],"key",origin,true,staged);
   for (const staged of [false,true]) for (const gpu of ["Hardware","SwiftShader",null]) {
     const hidden={castShadow:true,material:{colorWrite:false,depthWrite:false}};
     const visible={castShadow:true,material:{colorWrite:true,depthWrite:false}};
     let draws=0;
-    const renderer={shadowMap:{},render(){draws++},getContext(){
+    const renderer={shadowMap:{},setPixelRatio(n){this.scale=n},render(){draws++},getContext(){
       return {getExtension:()=>gpu && {},getParameter:()=>gpu};
     }};
-    const world={scene:{}, renderer, veg:{root:{children:[hidden,visible]},update(){}},update(){}};
+    const light={intensity:0,visible:true}, room={position:{x:0,z:-100},visible:true};
+    const interiors={defs:[{lights:[{light}]}],root:{children:[room]}};
+    const world={scene:{},save:{},interiors,px:0,py:0, renderer, veg:{root:{children:[hidden,visible]},update(){}},update(){}};
     const source=build(staged).split('<script id="fixture">')[1].split('</script>')[0];
-    await vm.runInNewContext(source).call(world);
+    await vm.runInNewContext(source,{window:{innerWidth:1000,innerHeight:960}}).call(world);
+    world.scale();
+    const cpu = gpu==="SwiftShader";
+    assert.equal(renderer.scale,cpu ? .5 : 1.75);
+    assert.equal(room.visible,!cpu);
+    assert.equal(light.visible,!cpu);
+    world.setQuality("high");
+    world.scale();
+    assert.equal(renderer.scale,1.75);
+    assert.equal(world.save.quality,"high");
     assert.equal(draws,Number(staged));
     assert.equal(renderer.shadowMap.enabled,gpu!=="SwiftShader");
     assert.equal(world.scene.environment,gpu==="SwiftShader"?undefined:"environment");
@@ -1240,9 +1253,15 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     world.state="title";
     world.loop();
     assert.equal(world.tourDrawn,false);
+    world.py=100; light.intensity=.1;
     world.state="playing";
     world.loop();
     assert.equal(world.tourDrawn,true);
+    assert(room.visible && light.visible);
+    world.py=0; light.intensity=0;
+    world.loop();
+    assert.equal(room.visible,!cpu);
+    assert.equal(light.visible,!cpu);
   }
   assert(!build(false,fixture.replace("type=qc","type=1")).includes("let tourCPU"));
   assert(!build(false,fixture,{...game,ref:"0".repeat(40)}).includes("let tourCPU"));
@@ -1257,6 +1276,8 @@ test("Oakland skips only redundant title work, keeping the real job draw and sta
     'fe(!0),await new Promise(B=>requestAnimationFrame(()=>requestAnimationFrame(B))),!await oe()',
     'k.reset(c),o="play",O=0,T=U=j="",Ve(),n.frame(),ke(),Xe(0),fe(!1)',
     'e.setQuality(an[o])',
+    'function fe(ae){Ve=ae,P.configure(ae),z.configure(ae),qe()}',
+    'r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)',
   ].join("\n");
   const render = (g, preview, staged) => page(g, [html], "test", origin, preview, staged);
   const cold = render(game, true, false);
@@ -1266,6 +1287,8 @@ test("Oakland skips only redundant title work, keeping the real job draw and sta
   assert(cold.includes('await n.loaded,u?!1:(N=!0,!0)'));
   assert(cold.includes('Ve(),n.frame(),ke(),Xe(0),fe(!1)'));
   assert(cold.includes('e.setQuality(n==="auto"&&e.software?'));
+  assert(cold.includes('o.shadowMap.enabled=!ae.ttLite'));
+  assert(cold.includes('r.shadowMap.enabled&&r.render(t,l)'));
   assert(render(game, true, true).includes('q.setCamera("cab");q.draw('));
   assert.equal(render(game, false, false), html);
   assert.equal(render({...game, ref:"unreviewed"}, true, false), html);
@@ -1274,12 +1297,13 @@ test("Oakland skips only redundant title work, keeping the real job draw and sta
 test("Street caps software drawing and shadow cost only on its reviewed renderer", () => {
   const game = lineup.find(g => g.credit === "san-francisco");
   const head = 'let o=new Qh({canvas:e,context:i,...n}),s=Om(714)';
-  const draw = 'v.shadow.mapSize.set(2048,2048);o.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1))';
+  const draw = 'o.shadowMap.enabled=!0;let x=A5(u,d.uniforms),g=new P0;o.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1))';
   const render = (g, html) => page(g, [html], "test", origin, true, false);
-  const html = head + ";" + draw;
+  const html = head + ",r=Om(984,!0);" + draw;
   const actual = render(game, html);
-  assert(actual.includes('ttCPU?768:2048'));
-  assert(actual.includes('ttCPU?0.8:1.5'));
+  assert(actual.includes('o.shadowMap.enabled=!ttCPU'));
+  assert(actual.includes('ttCPU?{light(){},time(){}}:A5(u,d.uniforms)'));
+  assert(actual.includes('ttCPU?0.68:1.5'));
   assert.equal(render(game, draw), draw);
   assert.equal(render({...game, ref:"unreviewed"}, html), html);
 });

@@ -596,7 +596,7 @@ const LiveTour = (() => {
     if (![light, env, title, frame].every(token => html.includes(token))) return html;
     // The CPU rasterizer pays for a 2048² sun shadow map, shadow-only tree
     // geometry and a prefiltered reflection map. Keep the actual sun, sky,
-    // ambient lighting, all visible geometry, collision and quality controls.
+    // ambient lighting, collision, rooms and quality controls.
     html = html.replace(light, `
       t.toneMappingExposure=1;
       let tourCPU = false;
@@ -604,20 +604,41 @@ const LiveTour = (() => {
         const gl = t.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info");
         tourCPU = !!ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
       } catch {}
+      this.tourAutoscale = tourCPU;
       t.shadowMap.enabled = !tourCPU, t.shadowMap.type=qc`)
+      // Keep CSS sizing and the HUD sharp. Explicit quality selection takes
+      // precedence over the automatic software-renderer pixel budget.
+      .replace("this.renderer.setPixelRatio(Math.min(t,e?1.75:1.15))",
+        "this.renderer.setPixelRatio(this.tourAutoscale?Math.min(t,1,Math.sqrt(240000/Math.max(1,window.innerWidth*window.innerHeight))):Math.min(t,e?1.75:1.15))")
+      .replace("setQuality(e){this.save.quality=e", "setQuality(e){this.tourAutoscale=false;this.save.quality=e")
       .replace(env, `if (!tourCPU) {${env.slice(0,-1)};}`)
       .replace(title, `this.veg.update(.016,0,oa);
         if (tourCPU) for (const mesh of this.veg.root.children) {
           if (mesh.castShadow && mesh.material?.colorWrite === false && mesh.material.depthWrite === false)
             mesh.visible = false;
         }
+        // Three.js unrolls shader code for every visible point light, even
+        // the 16 indoor lights at zero intensity while the player is outside.
+        // Keep collisions and door updates live. Draw the complete room well
+        // before the player reaches it, using the game's existing lamp fades.
+        if (tourCPU && this.interiors) {
+          this.tourRooms = () => {
+            for (const def of this.interiors.defs) {
+              for (const {light} of def.lights) light.visible = light.intensity > 0;
+            }
+            for (const room of this.interiors.root.children) {
+              const dx = room.position.x - this.px, dz = room.position.z + this.py;
+              room.visible = dx*dx + dz*dz < 90*90;
+            }
+          };
+          this.tourRooms();
+        }
         ${staged ? "this.renderer.render(this.scene,this.camera);" : ""}
         this.tourDrawn = false;
         await e(1,`)
-      .replace(frame, frame + ',this.state==="playing"&&(this.tourDrawn=true)');
+      .replace(frame, 'this.update(t),this.tourRooms?.(),this.renderer.render(this.scene,this.camera),this.state==="playing"&&(this.tourDrawn=true)');
     return html;
   }
-
 
   // Tune only the checked-in, reviewed builds. Both games keep their native
   // WebGL contexts. Missing renderer information means normal hardware quality.
@@ -638,24 +659,35 @@ const LiveTour = (() => {
         .replace('let o="high",l=null,c=0,u=0,f=[],N=', 'let o="high",l=e.software?"low":null,c=0,u=0,f=[],N=')
         .replace('i.value=n,h!==o&&(o=h,e.setQuality(', 'i.value=n,(h!==o||e.software)&&(o=h,e.setQuality(')
         .replace('h==="auto"&&(l=null,c=0,u=0,f.length=0)', 'h==="auto"&&(l=e.software?"low":null,c=0,u=0,f.length=0)')
-        .replace('e.setQuality(an[o])', 'e.setQuality(n==="auto"&&e.software?{...an[o],shadow:512,mirror:256,maxPixels:360000}:an[o])');
-      // Apply the phone renderer's trimmed shadow settings from the first
+        // Cab, loading camera, reflected harbor and sun shadows each submit
+        // their own geometry. On CPU automatic quality, keep both game views
+        // and the sky-lit water shader. Clear the optional reflection target
+        // to transparent, so the shader uses its real ocean and sky lighting.
+        .replace('e.setQuality(an[o])', 'e.setQuality(n==="auto"&&e.software?{...an[o],ttLite:true,mirror:64,maxPixels:240000}:an[o])')
+        .replace('function fe(ae){Ve=ae,P.configure(ae),z.configure(ae),qe()}',
+          'function fe(ae){o.shadowMap.enabled=!ae.ttLite;Ve=ae,P.configure(ae),z.configure(ae),qe()}')
+        .replace('r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)', 'r.shadowMap.enabled&&r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)');
+      // Skip the phone renderer's separate shadow pass from the first
       // draw on CPU renderers, without waiting for six slow frames.
       const phone = "u.configure(Do),Object.assign(u.sun.shadow.camera";
       if (html.includes(phone) && html.includes("X=Do.pixelRatio;function H()")) {
-        html = html.replace(phone, 'const ttCPU='+software+';u.configure(ttCPU?{...Do,shadow:512,shadowHz:8}:Do),Object.assign(u.sun.shadow.camera')
-          .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.85:Do.pixelRatio;function H()');
+        html = html.replace(phone, 'const ttCPU='+software+';a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
+          .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.8:Do.pixelRatio;function H()');
       }
     } else if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
-      // Only scale the 3D drawing buffer and sun shadow atlas. Keep CSS size,
-      // hit testing, the HUD, mirror and simulation on their native paths.
+      // Keep the authored scene, material colors, work lights, HUD and
+      // excavation geometry. Skip the dynamic shadow pass, its scene walk,
+      // and the optional reflected asphalt and weathering shaders on CPU.
       const renderer = 'let o=new Qh({canvas:e,context:i,...n}),s=Om(714)';
       if (html.includes(renderer)) {
         html = html.replace(renderer, 'const ttCPU='+software+';'+renderer)
-          .replace('v.shadow.mapSize.set(2048,2048)', 'v.shadow.mapSize.set(ttCPU?768:2048,ttCPU?768:2048)')
-          .replace('v.shadow.normalBias=.028,l.add(v,v.target,w,c)', 'v.shadow.normalBias=ttCPU?0.075:0.028,l.add(v,v.target,w,c)')
+          .replace('s=Om(714),r=Om(984,!0);o.shadowMap.enabled=!0',
+            's=Om(714,false,ttCPU?256:512),r=Om(984,true,ttCPU?256:512);o.shadowMap.enabled=!ttCPU')
+          .replace('l=new Ds,f=gv(l),u=hE(s,r)', 'l=new Ds,f=ttCPU?()=>{}:gv(l),u=hE(s,r)')
+          .replace('let x=A5(u,d.uniforms),g=new P0', 'let x=ttCPU?{light(){},time(){}}:A5(u,d.uniforms),g=new P0')
+          .replace('let V=d.draw(c,O.g,B,b.g,T.F,J.t,q)', 'let V=ttCPU?null:d.draw(c,O.g,B,b.g,T.F,J.t,q)')
           .replace('o.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1))',
-            'o.setPixelRatio(Math.min(ttCPU?0.8:1.5,window.devicePixelRatio||1))');
+            'o.setPixelRatio(Math.min(ttCPU?0.68:1.5,window.devicePixelRatio||1))');
       }
     }
     return html;
@@ -1121,7 +1153,7 @@ const LiveTour = (() => {
       }
       $("loading").hidden = false;
       $("loading").classList.add("waiting");
-      $("loadText").textContent = preview ? "Loading world…" : `Loading ${w.name}…`;
+      $("loadText").textContent = navigation === "previous" ? "Retracing our steps…" : "Packing our tiny bags…";
       $("retry").hidden = true;
       if (!reuse) focus();
       if (upcoming?.game !== game) cancelWarmup();
@@ -1154,7 +1186,13 @@ const LiveTour = (() => {
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
         session.mounted = now();
-        $("loadText").textContent = preview ? "Starting scene…" : "Starting " + w.name + "…";
+        $("loadText").textContent = {
+          madrid: "Buckling up…",
+          oakland: "Calling the tugboats…",
+          harbin: "Tying our shoelaces…",
+          "san-francisco": "Hard hats on…",
+          "hong-kong": "Lighting the neon…",
+        }[game.credit] || "Off we go…";
         session.timer = setTimeout(() => {
           if (active === session && !session.outcome)
             fail("graphics_timeout", "Graphics took too long to start.");

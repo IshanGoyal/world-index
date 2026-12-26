@@ -24,8 +24,9 @@
   const {worlds, featured} = catalog;
   const byId = new Map(worlds.map(w => [w.id,w]));
   const ids = LiveTour.lineup.filter(g=>!g.disabled && byId.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
+  const catalogPage=location.protocol==="file:" ? "catalog.html" : "/catalog.html";
   if(!ids.length || Travel.catalogRoute(location.hash)){
-    location.replace("catalog.html" + (Travel.catalogRoute(location.hash) ? location.hash : ""));
+    location.replace(catalogPage + (Travel.catalogRoute(location.hash) ? location.hash : ""));
     return;
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
@@ -92,7 +93,7 @@
     waiting.add(id);
     img.alt="";
     img.fetchPriority=index<8?"high":"low";
-    img.src=window.tourInlineAssets?.[path] || path;
+    img.src=window.tourInlineAssets?.[path] || (location.protocol==="file:" ? path : "/"+path);
     img.decode().then(()=>{
       if(img.naturalWidth<200 || img.naturalHeight<100)throw Error("invalid cover");
       if(!photos.get(id)?.hasAttribute("data-session"))photos.set(id,img);
@@ -262,6 +263,11 @@
     },
     onMenu:()=>setMenu(true),
     onChange(w,action,primed){
+      const address=Travel.address(location.href,w.id,!active);
+      if(address) {
+        // A restricted history API must never interrupt the game.
+        try { history.replaceState(history.state,"",address); } catch {}
+      }
       active=w;
       $("loading").classList.toggle("quick",primed);
       $("loading").classList.toggle("backward",action==="previous");
@@ -375,11 +381,11 @@
     player.keydown(e);
   });
   window.addEventListener("hashchange",()=>{
-    if(Travel.catalogRoute(location.hash)){location.replace("catalog.html"+location.hash);return;}
-    const id=Travel.sharedId(ids,location.hash);
+    if(Travel.catalogRoute(location.hash)){location.replace(catalogPage+location.hash);return;}
+    const id=Travel.sharedId(ids,location.hash,location.pathname);
     if(ids.includes(id)){setMenu(false);player.open(id);}
   });
   if(location.hash==="#play") history.replaceState(null,"",location.pathname+location.search);
-  player.start(Travel.sharedId(ids,location.hash));
+  player.start(Travel.sharedId(ids,location.hash,location.pathname));
 })();
 

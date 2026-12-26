@@ -10,13 +10,64 @@ const WorldSearch = require("../src/search.js");
 const ids = ["a", "b", "c"];
 
 test("deep links preserve map views, rankings and catalog queries separately from the player", () => {
-  for (const hash of ["#map", "#map=new-york-city", "#map&q=SF", "#open=1", "#rank=visits", "#q=SF&open=1", "#index"])
+  for (const hash of ["#map", "#map=new-york-city", "#map&q=SF", "#open=1", "#model=Claude", "#rank=visits", "#q=SF&open=1", "#index"])
     assert(Travel.catalogRoute(hash));
   for (const hash of ["", "#play", "#world=b", "#maple", "#q", "#world=b&rank=1"])
     assert(!Travel.catalogRoute(hash));
   assert.equal(Travel.sharedId(ids,"#world=b"),"b");
   for (const hash of ["", "#play", "#world=z", "#world=b&extra=1"])
     assert.equal(Travel.sharedId(ids,hash),undefined);
+});
+
+test("every reviewed world has a distinct, stable address and an exact GET and HEAD route", () => {
+  const lineup = require("../src/player.js").lineup;
+  const liveIds = lineup.filter(g=>!g.disabled).map(g=>g.id);
+  const {routes} = require("../vercel.json");
+  const matches = (path, method) => routes.filter(r =>
+    (!r.methods || r.methods.includes(method)) && new RegExp("^" + r.src + "$").test(path));
+  assert.equal(Object.keys(Travel.slugs).length, new Set(Object.values(Travel.slugs)).size);
+  for(const id of liveIds){
+    const slug = Travel.slugs[id];
+    assert.match(slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    const canonical = "https://tour.example:444/" + slug;
+    assert.equal(Travel.link("https://user:pass@tour.example:444/play/?ref=ignored#world=abc",id),canonical);
+    assert.equal(Travel.sharedId(liveIds, "#world="+id),id);
+    for(const path of ["/"+slug, "/"+slug+"/"]){
+      assert.equal(Travel.sharedId(liveIds,"",path),id);
+      assert.equal(Travel.sharedId(liveIds.filter(k=>k!==id),"",path),undefined);
+      for(const method of ["GET","HEAD"]){
+        const rewrites = matches(path,method).filter(r=>r.dest);
+        assert.equal(rewrites.length,1);
+        const route = rewrites[0];
+        const dest = path.replace(new RegExp("^"+route.src+"$"),route.dest);
+        assert.equal(dest, "/"+slug+"/index.html");
+        assert.equal(Travel.sharedId(liveIds,"",dest),id);
+      }
+      for(const method of ["POST","PATCH","PUT","DELETE"]){
+        assert(!matches(path,method).some(r=>r.dest));
+        assert(matches(path,method).some(r=>r.mitigate?.action==="deny"));
+      }
+    }
+  }
+  for (const path of ["/", "/catalog.html", "/fake", "/night-patrol/a", "/night-patrol//", "/%6Eight-patrol", "/api/world-health"]) {
+    assert.equal(Travel.sharedId(liveIds,"",path),undefined);
+    assert(!matches(path,"GET").some(r=>r.dest));
+  }
+});
+
+test("only a trip started from a shared address tracks later destinations", () => {
+  const origin="https://tabtourist.com";
+  const madrid="578a079f09ec", hk="573e980c10b0";
+  const old=origin+"/#world="+madrid;
+  assert.equal(Travel.address(origin+"/",madrid,true), undefined);
+  assert.equal(Travel.address(origin+"/",hk,false), undefined);
+  assert.equal(Travel.address(old,madrid,true),undefined);
+  assert.equal(Travel.address(old,hk,false),origin+"/night-patrol");
+  assert.equal(Travel.address(origin+"/night-patrol/",hk,true),origin+"/night-patrol");
+  assert.equal(Travel.address(origin+"/night-patrol",hk,true),undefined);
+  assert.equal(Travel.address(origin+"/night-patrol",madrid,false),origin+"/roadster-thrust");
+  assert.equal(Travel.address("file:///night-patrol/",hk,false),undefined);
+  assert.equal(Travel.sharedId([madrid,hk],"#world="+hk,"/roadster-thrust"),hk);
 });
 
 test("each world gets the same share of the random range, including the endpoints", () => {
@@ -85,6 +136,22 @@ test("disabled storage, failed writes and tampered entries do not prevent sessio
   }
   const book = Travel.passport(ids, { getItem: () => '["c","fake",null,"c",7,"a"]' });
   assert.deepEqual(book.visited(), ["c", "a"]);
+});
+
+test("startup and empty filters skip indexing, then queries reuse one index", () => {
+  let builds = 0;
+  const worlds = [{id:"A"}];
+  const find = Travel.search(worlds, {build(list){
+    assert.equal(list, worlds);
+    builds++;
+    return { query: () => ({ scores: new Map([[worlds[0], 1]]) }) };
+  }});
+  assert.deepEqual(find(" "), worlds);
+  assert.deepEqual(find("paris", []), []);
+  assert.equal(builds, 0);
+  assert.deepEqual(find("sf"), worlds);
+  assert.deepEqual(find("tokyo"), worlds);
+  assert.equal(builds, 1);
 });
 
 test("search ranks titles first, supports natural requests and filters before typo recovery", () => {

@@ -10,7 +10,7 @@
       }
     },
     {
-      "src": "/(?:index\\.html|catalog\\.html|play(?:/.*)?|_worlds/.*|data/.*|src/.*|assets/.*|world\\.svg)?",
+      "src": "/(?:index\\.html|catalog\\.html|play(?:/.*)?|_worlds/.*|data/.*|src/.*|assets/.*|world\\.svg|(?:roadster-thrust|cargo-crane|nefu-campus|under-the-street|night-patrol)(?:/.*)?)?",
       "methods": [
         "POST",
         "PUT",
@@ -30,6 +30,11 @@
         "Content-Security-Policy": "base-uri 'none'; object-src 'none'"
       },
       "continue": true
+    },
+    {
+      "src": "/(roadster-thrust|cargo-crane|nefu-campus|under-the-street|night-patrol)/?",
+      "methods": ["GET", "HEAD"],
+      "dest": "/$1/index.html"
     },
     {
       "src": "/_worlds/([0-9a-f]{40})\\.bin",

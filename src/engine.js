@@ -15,10 +15,13 @@ const IndexEngine = (() => {
     weight: ["Lightest download", "Data size", 1],
     name: ["A to Z", "World", 1],
     place: ["By place", "Place", 1],
+    model: ["By model", "Model", 1],
   };
   const labels = { touch: "Touch", limited: "Limited", desktop: "Desktop" };
   const search =
     typeof module !== "undefined" && module.exports ? require("./search.js") : WorldSearch;
+  const models = () =>
+    typeof module !== "undefined" && module.exports ? require("./models.js") : WorldModels;
   const { norm } = search;
   const indexes = new WeakMap();
   const neon = (w) => w.signals?.["Neon Gamewall"] || {};
@@ -30,6 +33,8 @@ const IndexEngine = (() => {
         return w.name;
       case "place":
         return w.place;
+      case "model":
+        return models().label(w) || undefined;
       case "visits":
         return a.visits;
       case "daily":
@@ -59,6 +64,7 @@ const IndexEngine = (() => {
     if (!indexes.has(worlds)) prepare(worlds);
     const eligible = worlds.filter((w) => {
       if (s.saved && !saved.has(w.id)) return false;
+      if (s.model && !models().matches(w, s.model)) return false;
       if (s.openSource && !w.license) return false;
       if (s.activity && !w.modes.includes(s.activity)) return false;
       if (s.device && (w.phone || "unknown") !== s.device) return false;
@@ -100,7 +106,7 @@ const IndexEngine = (() => {
     let prev, rank;
     for (const [idx, w] of rows.entries()) {
       const score = n(w);
-      if (score == null || ["name", "place", "phone", "relevance"].includes(sort)) ranks.push(null);
+      if (score == null || ["name", "place", "model", "phone", "relevance"].includes(sort)) ranks.push(null);
       else {
         if (idx === 0 || score !== prev) rank = idx + 1;
         ranks.push(rank);
