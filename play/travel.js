@@ -91,7 +91,8 @@ const Travel = (() => {
   }
 
   function search(worlds, WorldSearch, onCorrection = () => {}) {
-    const index = WorldSearch.build(worlds);
+    // A new visitor can play and browse without building the full search index.
+    let index;
     return (query, list = worlds) => {
       onCorrection(false);
       const text = String(query ?? "").trim();
@@ -106,6 +107,7 @@ const Travel = (() => {
         .replace(/^ride (?:a |my )?(?=bike\b|bicycle\b)/i, "")
         .replace(/\b(?:made|created|built) by\s+/i, "")
         .replace(/\s+please[.!?]*$/i, "");
+      index ??= WorldSearch.build(worlds);
       const { scores, corrections } = index.query(request.trim() || text, new Set(list));
       if (!scores) return list.slice();
       onCorrection(Boolean(corrections?.size));

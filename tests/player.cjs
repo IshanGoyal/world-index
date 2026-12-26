@@ -1209,3 +1209,215 @@ test("a paused random opener rotates, and an unreachable health service leaves t
     h.ui.leave.onclick();
   }
 });
+
+test("campus renders only standby titles, preserving lighting on hardware and requiring gameplay frames", async () => {
+  const game = lineup.find(g => g.credit === "harbin");
+  // Exercise the substitutions against a synthetic scene only.
+  const fixture = `<head></head><script id="fixture">(async function(){
+    const t=this.renderer, qc=1, oa=0, e=async()=>{}, Xp=()=>null;
+    class Ja {fromEquirectangular(){return {texture:"environment"}} dispose(){}}
+    t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc;
+    this.intro={t:0,dur:1.9,fromPos:{}};
+    const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),await e(0);
+    this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,"done");
+    this.loop=()=>{this.update(t),this.renderer.render(this.scene,this.camera)};
+    this.scale=()=>{ const t=2,e=true; this.renderer.setPixelRatio(Math.min(t,e?1.75:1.15)); };
+    Object.assign(this,{setQuality(e){this.save.quality=e}});
+  })</script>`;
+  const build=(staged, input=fixture, current=game) => page(current,[input],"key",origin,true,staged);
+  for (const staged of [false,true]) for (const gpu of ["Hardware","SwiftShader",null]) {
+    const hidden={castShadow:true,material:{colorWrite:false,depthWrite:false}};
+    const visible={castShadow:true,material:{colorWrite:true,depthWrite:false}};
+    let draws=0;
+    const renderer={shadowMap:{},setPixelRatio(n){this.scale=n},render(){draws++},getContext(){
+      return {getExtension:()=>gpu && {},getParameter:()=>gpu};
+    }};
+    const light={intensity:0,visible:true}, room={position:{x:0,z:-100},visible:true};
+    const interiors={defs:[{lights:[{light}]}],root:{children:[room]}};
+    const world={scene:{},save:{},interiors,px:0,py:0, renderer, veg:{root:{children:[hidden,visible]},update(){}},update(){}};
+    const source=build(staged).split('<script id="fixture">')[1].split('</script>')[0];
+    await vm.runInNewContext(source,{window:{innerWidth:1000,innerHeight:960}}).call(world);
+    world.scale();
+    const cpu = gpu==="SwiftShader";
+    assert.equal(world.save.quality,cpu ? "standard" : undefined);
+    assert.equal(world.intro?.dur,cpu ? undefined : .18);
+    assert.equal(renderer.scale,cpu ? .5 : 1.75);
+    assert.equal(room.visible,!cpu);
+    assert.equal(light.visible,!cpu);
+    world.setQuality("high");
+    world.scale();
+    assert.equal(renderer.scale,1.75);
+    assert.equal(world.save.quality,"high");
+    assert.equal(draws,Number(staged));
+    assert.equal(renderer.shadowMap.enabled,gpu!=="SwiftShader");
+    assert.equal(world.scene.environment,gpu==="SwiftShader"?undefined:"environment");
+    assert.equal(hidden.visible===false,gpu==="SwiftShader");
+    assert.notEqual(visible.visible,false);
+    world.state="title";
+    world.loop();
+    assert.equal(world.tourDrawn,false);
+    world.py=100; light.intensity=.1;
+    world.state="playing";
+    world.loop();
+    assert.equal(world.tourDrawn,true);
+    assert(room.visible && light.visible);
+    world.py=0; light.intensity=0;
+    world.loop();
+    assert.equal(room.visible,!cpu);
+    assert.equal(light.visible,!cpu);
+  }
+  assert(!build(false,fixture.replace("type=qc","type=1")).includes("let tourCPU"));
+  assert(!build(false,fixture,{...game,ref:"0".repeat(40)}).includes("let tourCPU"));
+});
+
+test("campus obstacle bounds preserve padded boundary tests and avoid distant polygon work", () => {
+  const game = lineup.find(g => g.credit === "harbin");
+  const input=`<head></head><script id="bounds">(()=>{
+    const f=[{x:0,y:0,w:8,d:6}],u=[[[20,20],[30,30]]],m=[{poly:[[40,40],[50,50]]}];
+    let checks=0;
+    function K(F){let V=1/0,se=-1/0;return {minX:F[0][0],minY:F[0][1],maxX:F[1][0],maxY:F[1][1]}}
+    function ta(x,y,k,pad){ checks++; return Math.abs(x-k.x)<=k.w/2+pad && Math.abs(y-k.y)<=k.d/2+pad }
+    function Ui(x,y,k){checks++;return x>=k[0][0]&&x<=k[1][0]&&y>=k[0][1]&&y<=k[1][1]}
+    function zc(x,y,k){return Math.hypot(Math.max(k[0][0]-x,0,x-k[1][0]),Math.max(k[0][1]-y,0,y-k[1][1]))}
+    function M(F,V,se={}){const{allowOutside:ve=0,roadPad:me=2.25,buildPad:Be=2.4,treeRadius:De=0}=se;
+      for(const ke of f)if(ta(F,V,ke,Be+De))return false;
+      for(const ke of u)if(Ui(F,V,ke)||zc(F,V,ke)<2.6+De)return false;
+      for(const ke of m)if(Ui(F,V,ke.poly)||zc(F,V,ke.poly)<2+De)return false;
+      return true;
+    }
+    return {M,count:()=>checks};
+  })()</script>
+  t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc
+  const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),
+  this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,
+  this.update(t),this.renderer.render(this.scene,this.camera)`;
+  const run = html=>vm.runInNewContext(html.split('<script id="bounds">')[1].split('</script>')[0]);
+  const a=run(input), b=run(page(game,[input],"key",origin,true,false));
+  for(let x=-12;x<=64;x+=1) for(let y=-5;y<=60;y+=2) for(const treeRadius of [0,.75,1.2])
+    assert.equal(a.M(x,y,{treeRadius}),b.M(x,y,{treeRadius}));
+  assert(b.count()<a.count()/3);
+});
+
+test("Oakland skips only redundant title work, keeping the real job draw and staged cab", () => {
+  const game = lineup.find(g => g.credit === "oakland");
+  const html = [
+    ',ae(),We("loading").remove(),requestAnimationFrame(Xe)',
+    'function z(E){if(N)return;if(r()||i.hidden||!o)return E();',
+    'await n.loaded,u?!1:(n.frame(),Xe(0),N=!0,!0)',
+    'fe(!0),await new Promise(B=>requestAnimationFrame(()=>requestAnimationFrame(B))),!await oe()',
+    'k.reset(c),o="play",O=0,T=U=j="",Ve(),n.frame(),ke(),Xe(0),fe(!1)',
+    'e.setQuality(an[o])',
+    'function fe(ae){Ve=ae,P.configure(ae),z.configure(ae),qe()}',
+    'r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)',
+  ].join("\n");
+  const render = (g, preview, staged) => page(g, [html], "test", origin, preview, staged);
+  const cold = render(game, true, false);
+  assert(cold.includes('l==="title"||ae()'));
+  assert(cold.includes('ttFirst=false;return E()'));
+  assert(cold.includes('fe(!0),!await oe()'));
+  assert(cold.includes('await n.loaded,u?!1:(N=!0,!0)'));
+  assert(cold.includes('Ve(),n.frame(),ke(),Xe(0),fe(!1)'));
+  assert(cold.includes('e.setQuality(n==="auto"&&e.software?'));
+  assert(cold.includes('o.shadowMap.enabled=!ae.ttLite'));
+  assert(cold.includes('r.shadowMap.enabled&&r.render(t,l)'));
+  assert(render(game, true, true).includes('q.setCamera("cab");q.draw('));
+  assert.equal(render(game, false, false), html);
+  assert.equal(render({...game, ref:"unreviewed"}, true, false), html);
+});
+
+test("Street caps software drawing and shadow cost only on its reviewed renderer", () => {
+  const game = lineup.find(g => g.credit === "san-francisco");
+  const head = 'let o=new Qh({canvas:e,context:i,...n}),s=Om(714)';
+  const draw = 'o.shadowMap.enabled=!0;let x=A5(u,d.uniforms),g=new P0;o.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1))';
+  const render = (g, html) => page(g, [html], "test", origin, true, false);
+  const html = head + ",r=Om(984,!0);" + draw;
+  const actual = render(game, html);
+  assert(actual.includes('o.shadowMap.enabled=!ttCPU'));
+  assert(actual.includes('ttCPU?{light(){},time(){}}:A5(u,d.uniforms)'));
+  assert(actual.includes('ttCPU?0.68:1.5'));
+  assert.equal(render(game, draw), draw);
+  assert.equal(render({...game, ref:"unreviewed"}, html), html);
+});
+
+test("Roadster paints its plan once and pre-renders only a staged chase view", () => {
+  const game = lineup.find(g => g.credit === "madrid");
+  const html = `<html><head></head><body>
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+(function env() {})();
+sun.shadow.mapSize.set(2048, 2048);
+const PW = maxT >= 4096 ? 4096 : 2048;
+setStyle(true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintPlan);
+</body></html>`;
+  const render = (g, staged) => page(g, [html, ""], "key", origin, true, staged);
+  const cold = render(game, false);
+  assert.match(cold, /ttSoftware \? 512 : 2048/);
+  assert.match(cold, /if \(ttSoftware\) return;/);
+  assert.match(cold, /!ttSoftware && maxT >= 4096/);
+  assert.doesNotMatch(cold, /then\(paintPlan\)|updateCamera\(0,0\)/);
+  assert.match(render(game, true), /updateCamera\(0,0\);\s*renderer.render\(scene,camExt\);/);
+  assert.doesNotMatch(render({...game,ref:"new"}, true), /ttSoftware|updateCamera\(0,0\)/);
+});
+
+test("Night Patrol shares repeated textures and prepares the first teammate light without starting AI", () => {
+  const game = lineup.find(g => g.credit === "hong-kong");
+  const html = '<html><head></head><body><script type="importmap"></script><script type="module" src="./game.js"></script></body></html>';
+  const script = `function glowSprite(){const tex=canvasTex(128,128,draw);}
+function signTex(text,color,vertical){return canvasTex();}
+function startGame(){
+  if(!city.ready)return;
+}
+function frame(){
+  requestAnimationFrame(frame);
+}
+scene.add(l);neonLights.push(l);
+loadCity().then(()=>{});
+updateHUD();
+frame();`;
+  const render = (g, staged) => page(g, [html, script, "", "{}"], "key", origin, true, staged);
+  const cold = render(game, false);
+  assert.match(cold, /ttHalo \?\?= canvasTex/);
+  assert.match(cold, /ttSigns\.get\(id\)/);
+  assert.match(cold, /if\(!degraded\)\{scene.add\(l\)/);
+  assert.match(cold, /updateHUD\(\);\s*requestAnimationFrame\(frame\)/);
+  assert.doesNotMatch(cold, /ttFill/);
+  const standby = render(game, true);
+  assert.match(standby, /scene.add\(ttFill\);\s*post.draw\(renderer,scene,camera,0,0\);\s*scene.remove\(ttFill\);/);
+  assert.doesNotMatch(standby, /spawnMate\(/);
+  assert.doesNotMatch(render({...game,ref:"new"}, true), /ttHalo|ttSigns|ttFill/);
+});
+
+test("streamed chunks preserve Unicode and split boundaries before verifying the complete byte sequence", async () => {
+  const h=host({site:"http://127.0.0.1:8023"});
+  const source=documentHTML.replace("Test world","Montréal · 東京");
+  const data=Buffer.from(source);
+  const blob=require("node:crypto").createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex");
+  h.api.lineup[0].files[0][1]=blob;
+  h.player.start("one");
+  h.requests[0].resolve(new Response(new ReadableStream({start(c){
+    for(const value of data)c.enqueue(new Uint8Array([value]));
+    c.close();
+  }})));
+  await until(()=>h.screen.frame,"streamed file did not mount");
+  assert(h.screen.frame.srcdoc.includes("Montréal · 東京"));
+  assert.equal(h.requests.length,1);
+  assert.equal(h.deadlines.size,0);
+  h.ui.leave.onclick();
+});
+
+test("unknown memory allows one standby only after fast play on a capable desktop",async()=>{
+  for(const [memory,elapsed,expected] of [[undefined,300,true],[undefined,2400,false],[4,240,false]]){
+    const h=host({preview:true,prepare:true});
+    h.window.navigator={hardwareConcurrency:8,deviceMemory:memory};
+    h.window.matchMedia=()=>({matches:true});
+    h.player.start("one");
+    const send=await mount(h);
+    h.window.now=elapsed;
+    send("ready");
+    h.requests[1].respond();
+    await until(()=>h.requests[1].signal.aborted,"completed fetch");
+    await tick();
+    assert.equal(h.timers.size,Number(expected));
+    h.ui.leave.onclick();
+  }
+});

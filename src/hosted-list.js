@@ -711,6 +711,46 @@ const HostedList = [
       "date": "2026-12-26",
       "window": "Repository observed on retrieval date"
     }
+  },
+  {
+    "id": "ad68fceb7beb",
+    "name": "Ride Around Singapore",
+    "maker": "Rajiv Cheriyan",
+    "url": "https://singaride.com/",
+    "hostedUrl": "https://singaride.com/",
+    "repo": "https://github.com/rajivjc/singaride",
+    "checked": "2026-12-26",
+    "controls": "Select Start riding, then W to pedal and A or D to steer. Press M to choose another starting point.",
+    "creatorSource": "https://github.com/rajivjc/singaride",
+    "proof": {
+      "kind": "likes",
+      "value": 67,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/rajivjc/status/2136379671256375568",
+      "date": "2026-12-26",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "ec06ea8e9719",
+    "name": "Skywing",
+    "maker": "Daniel Bilotti",
+    "url": "https://skywing.dbilotti.chatgpt.site/",
+    "hostedUrl": "https://skywing.dbilotti.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-26",
+    "controls": "Choose Free flight. Drag to steer, select Soar to use a thermal and press V to cycle cameras.",
+    "creatorSource": "https://astra-games.ycombinator.com/g/skywing-iy",
+    "proof": {
+      "kind": "likes",
+      "value": 170,
+      "unit": "likes",
+      "provider": "YC Astra Games",
+      "source": "https://astra-games.ycombinator.com/g/skywing-iy",
+      "date": "2026-12-26",
+      "window": "Game snapshot"
+    }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

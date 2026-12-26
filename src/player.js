@@ -67,12 +67,24 @@ const LiveTour = (() => {
   ];
 
   // Match the exact bytes in the reviewed Git tree, including line endings.
+  // Assemble the Git header and streamed bytes once. The decoder consumes
+  // a view of the same buffer after verification, even for the 9 MB crane.
+  async function verified(chunks, size, id) {
+    const header = `blob ${size}\0`;
+    const data = new Uint8Array(header.length + size);
+    for (let i = 0; i < header.length; i++) data[i] = header.charCodeAt(i);
+    let at = header.length;
+    for (const chunk of chunks) {
+      data.set(chunk, at);
+      at += chunk.byteLength;
+    }
+    if (at !== data.length) return null;
+    const digest = await crypto.subtle.digest("SHA-1", data);
+    const hash = Array.from(new Uint8Array(digest), v => v.toString(16).padStart(2, "0")).join("");
+    return hash === id ? data.subarray(header.length) : null;
+  }
   async function matches(bytes, id) {
-    const data = new Blob([`blob ${bytes.byteLength}\0`, bytes]);
-    const digest = await crypto.subtle.digest("SHA-1", await data.arrayBuffer());
-    return (
-      Array.from(new Uint8Array(digest), (v) => v.toString(16).padStart(2, "0")).join("") === id
-    );
+    return !!(await verified([new Uint8Array(bytes)], bytes.byteLength, id));
   }
   // Delivery configuration can only remove reviewed games. Start the request
   // alongside game downloads. An unavailable status service never blocks play.
@@ -143,10 +155,10 @@ const LiveTour = (() => {
         if (!response.ok || controller.signal.aborted) continue;
         const max = 24 * 1024 * 1024;
         if (+response.headers?.get("content-length") > max) continue;
-        let data;
+        const chunks = [];
+        let size = 0;
         if (response.body?.getReader) {
-          const reader = response.body.getReader(), chunks = [];
-          let size = 0;
+          const reader = response.body.getReader();
           for (;;) {
             const { done, value } = await reader.read();
             if (done) break;
@@ -156,10 +168,14 @@ const LiveTour = (() => {
             alarm = setTimeout(abort, 5000);
             chunks.push(value);
           }
-          data = await new Blob(chunks).arrayBuffer();
-        } else data = await response.arrayBuffer();
-        if (!controller.signal.aborted && data.byteLength <= max && await matches(data, id))
-          return new TextDecoder().decode(data);
+        } else {
+          const bytes = new Uint8Array(await response.arrayBuffer());
+          size = bytes.byteLength;
+          chunks.push(bytes);
+        }
+        if (controller.signal.aborted || size > max) continue;
+        const data = await verified(chunks, size, id);
+        if (data && !controller.signal.aborted) return new TextDecoder().decode(data);
       } catch {
         // Try the same revision on the next host, never unverified content.
       } finally {
@@ -384,7 +400,7 @@ const LiveTour = (() => {
             } else if (start === "go") {
               playable = document.getElementById("start")?.hidden;
             } else if (start === "btn-start") {
-              playable = window.__game?.state === "playing";
+              playable = window.__game?.state === "playing" && window.__game.tourDrawn !== false;
             } else if (start === "startBtn") {
               playable = window.__game?.state === "play";
             } else if (start === "free") {
@@ -569,17 +585,185 @@ const LiveTour = (() => {
     return {html, script};
   }
 
+  // On a direct launch the title is never shown. Avoid submitting its entire
+  // campus draw ahead of the first playable frame. Keep that draw in standby
+  // because it primes the GPU while the visitor is still in the previous game.
+  function prepareCampus(html, staged) {
+    const light = "t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc";
+    const env = "const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),";
+    const title = "this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,";
+    const frame = "this.update(t),this.renderer.render(this.scene,this.camera)";
+    if (![light, env, title, frame].every(token => html.includes(token))) return html;
+    // The CPU rasterizer pays for a 2048² sun shadow map, shadow-only tree
+    // geometry and a prefiltered reflection map. Keep the actual sun, sky,
+    // ambient lighting, collision, rooms and quality controls.
+    html = html.replace(light, `
+      t.toneMappingExposure=1;
+      let tourCPU = false;
+      try {
+        const gl = t.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info");
+        tourCPU = !!ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+      } catch {}
+      this.tourAutoscale = tourCPU;
+      // The standard preset uses the game's own lighter vegetation layout.
+      if (tourCPU) this.save.quality = "standard";
+      t.shadowMap.enabled = !tourCPU, t.shadowMap.type=qc`)
+      // Land at the player's camera on software WebGL. The native flyover
+      // caps animation time per frame and otherwise stalls even short intros.
+      .replace("this.intro={t:0,dur:1.9,", "this.intro=this.tourAutoscale?null:{t:0,dur:.18,")
+      // Keep CSS sizing and the HUD sharp. Explicit quality selection takes
+      // precedence over the automatic software-renderer pixel budget.
+      .replace("this.renderer.setPixelRatio(Math.min(t,e?1.75:1.15))",
+        "this.renderer.setPixelRatio(this.tourAutoscale?Math.min(t,1,Math.sqrt(240000/Math.max(1,window.innerWidth*window.innerHeight))):Math.min(t,e?1.75:1.15))")
+      .replace("setQuality(e){this.save.quality=e", "setQuality(e){this.tourAutoscale=false;this.save.quality=e")
+      .replace(env, `if (!tourCPU) {${env.slice(0,-1)};}`)
+      .replace(title, `this.veg.update(.016,0,oa);
+        if (tourCPU) for (const mesh of this.veg.root.children) {
+          if (mesh.castShadow && mesh.material?.colorWrite === false && mesh.material.depthWrite === false)
+            mesh.visible = false;
+        }
+        // Three.js unrolls shader code for every visible point light, even
+        // the 16 indoor lights at zero intensity while the player is outside.
+        // Keep collisions and door updates live. Draw the complete room well
+        // before the player reaches it, using the game's existing lamp fades.
+        if (tourCPU && this.interiors) {
+          this.tourRooms = () => {
+            for (const def of this.interiors.defs) {
+              for (const {light} of def.lights) light.visible = light.intensity > 0;
+            }
+            for (const room of this.interiors.root.children) {
+              const dx = room.position.x - this.px, dz = room.position.z + this.py;
+              room.visible = dx*dx + dz*dz < 90*90;
+            }
+          };
+          this.tourRooms();
+        }
+        ${staged ? "this.renderer.render(this.scene,this.camera);" : ""}
+        this.tourDrawn = false;
+        await e(1,`)
+      .replace(frame, 'this.update(t),this.tourRooms?.(),this.renderer.render(this.scene,this.camera),this.state==="playing"&&(this.tourDrawn=true)');
+
+    // Vegetation scatters thousands of candidates. Reject distant obstacles by
+    // bounds before testing oriented buildings, lake edges and sports fields.
+    // Reuse this build's local polygon bounds helper K, then keep the exact
+    // original predicates for nearby candidates. No random draws change.
+    const clearance = "function M(F,V,se={}){const{allowOutside:ve=0,roadPad:me=2.25,buildPad:Be=2.4,treeRadius:De=0}";
+    const water = "Ui(F,V,ke)||zc(F,V,ke)<2.6+De";
+    const sport = "Ui(F,V,ke.poly)||zc(F,V,ke.poly)<2+De";
+    const building = "ta(F,V,ke,Be+De)";
+    if ([clearance,water,sport,building,"function K(F){let V=1/0,se=-1/0"].every(token => html.includes(token))) {
+      html = html.replace(clearance, `
+        const tourBounds = new Map([...u,...m.map(item => item.poly)].map(poly => [poly,K(poly)]));
+        function tourNear(x,y,poly,pad) {
+          const box = tourBounds.get(poly);
+          return x >= box.minX-pad && x <= box.maxX+pad && y >= box.minY-pad && y <= box.maxY+pad;
+        }
+        ${clearance}`)
+        .replace(water, `tourNear(F,V,ke,2.6+De)&&(${water})`)
+        .replace(sport, `tourNear(F,V,ke.poly,2+De)&&(${sport})`)
+        .replace(building, `Math.max(Math.abs(F-ke.x),Math.abs(V-ke.y))<=(ke.w+ke.d)/2+2*(Be+De)+1&&${building}`);
+    }
+    return html;
+  }
+
+  // Tune only the checked-in, reviewed builds. Both games keep their native
+  // WebGL contexts. Missing renderer information means normal hardware quality.
+  function machineLaunch(game, html, staged) {
+    const software = '(()=>{try{const x=i.getExtension("WEBGL_debug_renderer_info");return !!x&&/swiftshader|llvmpipe|software/i.test(i.getParameter(x.UNMASKED_RENDERER_WEBGL))}catch{return false}})()';
+    if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
+      // The native play button already draws the cab. On cold entry, avoid a
+      // full render from the unused berth camera. Keep the staged cab draw.
+      if (!staged) html = html.replace(',ae(),We("loading").remove(),requestAnimationFrame(Xe)',
+        ',l==="title"||ae(),We("loading").remove(),requestAnimationFrame(Xe)');
+      // Skip only the initial title fade. The game still owns every start and
+      // action. Touch must load its textures and paint the selected job, but
+      // needn't paint a different job behind the title or wait two frames.
+      html = html.replace('function z(E){if(N)return;if(r()||i.hidden||!o)return E();',
+          'let ttFirst=true;function z(E){if(N)return;if(ttFirst){ttFirst=false;return E()}if(r()||i.hidden||!o)return E();')
+        .replace('await n.loaded,u?!1:(n.frame(),Xe(0),N=!0,!0)', 'await n.loaded,u?!1:(N=!0,!0)')
+        .replace('fe(!0),await new Promise(B=>requestAnimationFrame(()=>requestAnimationFrame(B))),!await oe()', 'fe(!0),!await oe()')
+        .replace('let o="high",l=null,c=0,u=0,f=[],N=', 'let o="high",l=e.software?"low":null,c=0,u=0,f=[],N=')
+        .replace('i.value=n,h!==o&&(o=h,e.setQuality(', 'i.value=n,(h!==o||e.software)&&(o=h,e.setQuality(')
+        .replace('h==="auto"&&(l=null,c=0,u=0,f.length=0)', 'h==="auto"&&(l=e.software?"low":null,c=0,u=0,f.length=0)')
+        // Cab, loading camera, reflected harbor and sun shadows each submit
+        // their own geometry. On CPU automatic quality, keep both game views
+        // and the sky-lit water shader. Clear the optional reflection target
+        // to transparent, so the shader uses its real ocean and sky lighting.
+        .replace('e.setQuality(an[o])', 'e.setQuality(n==="auto"&&e.software?{...an[o],ttLite:true,mirror:64,maxPixels:240000}:an[o])')
+        .replace('function fe(ae){Ve=ae,P.configure(ae),z.configure(ae),qe()}',
+          'function fe(ae){o.shadowMap.enabled=!ae.ttLite;Ve=ae,P.configure(ae),z.configure(ae),qe()}')
+        .replace('r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)', 'r.shadowMap.enabled&&r.render(t,l),U&&(O.visible=!0,j.needsUpdate=Y)');
+      // Skip the phone renderer's separate shadow pass from the first
+      // draw on CPU renderers, without waiting for six slow frames.
+      const phone = "u.configure(Do),Object.assign(u.sun.shadow.camera";
+      if (html.includes(phone) && html.includes("X=Do.pixelRatio;function H()")) {
+        html = html.replace(phone, 'const ttCPU='+software+';a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
+          .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.8:Do.pixelRatio;function H()');
+      }
+    } else if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
+      // Keep the authored scene, material colors, work lights, HUD and
+      // excavation geometry. Skip the dynamic shadow pass, its scene walk,
+      // and the optional reflected asphalt and weathering shaders on CPU.
+      const renderer = 'let o=new Qh({canvas:e,context:i,...n}),s=Om(714)';
+      if (html.includes(renderer)) {
+        html = html.replace(renderer, 'const ttCPU='+software+';'+renderer)
+          .replace('s=Om(714),r=Om(984,!0);o.shadowMap.enabled=!0',
+            's=Om(714,false,ttCPU?256:512),r=Om(984,true,ttCPU?256:512);o.shadowMap.enabled=!ttCPU')
+          .replace('l=new Ds,f=gv(l),u=hE(s,r)', 'l=new Ds,f=ttCPU?()=>{}:gv(l),u=hE(s,r)')
+          .replace('let x=A5(u,d.uniforms),g=new P0', 'let x=ttCPU?{light(){},time(){}}:A5(u,d.uniforms),g=new P0')
+          .replace('let V=d.draw(c,O.g,B,b.g,T.F,J.t,q)', 'let V=ttCPU?null:d.draw(c,O.g,B,b.g,T.F,J.t,q)')
+          .replace('o.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1))',
+            'o.setPixelRatio(Math.min(ttCPU?0.68:1.5,window.devicePixelRatio||1))');
+      }
+    }
+    return html;
+  }
+
   function page(game, [html, script, three, map], key, origin, preview = false, staged = false) {
     if (preview && staged) ({html, script} = prepaint(game, html, script));
-    // Both titles adapt once enough slow frames have accumulated. On
-    // software rendering, start in their own fallback tier immediately.
-    // Never change the simulation, a manual setting or the hardware path.
-    if (preview && game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
-      html = html.replace('let o="high",l=null,c=0,u=0,f=[],N=',
-        'let o="high",l=e.software?"low":null,c=0,u=0,f=[],N=');
+    if (preview) html = machineLaunch(game, html, staged);
+    if (preview && game.credit === "madrid" && game.ref === "883c945be82dd6646456d1fab8532ccd1c35237f") {
+      // setStyle already paints the city. The embedded game has no web fonts.
+      // On CPU renderers avoid the six-face reflection bake and large shadow
+      // and street textures. Keep the native renderer on unknown hardware.
+      const ratio = "renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));";
+      if (html.includes(ratio)) {
+        html = html.replace(ratio, `
+          let ttSoftware = false;
+          try {
+            const gl=renderer.getContext(), ext=gl.getExtension("WEBGL_debug_renderer_info");
+            ttSoftware=!!ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+          } catch {}
+          renderer.setPixelRatio(ttSoftware ? 1 : Math.min(window.devicePixelRatio, 2));`)
+          .replace("(function env() {", "(function env() { if (ttSoftware) return;")
+          .replace("sun.shadow.mapSize.set(2048, 2048);", "sun.shadow.mapSize.setScalar(ttSoftware ? 512 : 2048);")
+          .replaceAll("maxT >= 4096 ? 4096 : 2048", "!ttSoftware && maxT >= 4096 ? 4096 : 2048")
+          .replace("Math.min(8, renderer.capabilities.getMaxAnisotropy())", "ttSoftware ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy())")
+          .replace("if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintPlan);", "");
+        // Stage the actual chase view once before the relay's fence. No
+        // animation loop, simulated inputs, or gameplay advance in standby.
+        if (staged) html = html.replace("setStyle(true);", `setStyle(true);
+          camExt.position.set(S.pos.x - Math.sin(S.yaw)*8, 2.6, S.pos.z - Math.cos(S.yaw)*8);
+          updateCamera(0,0);
+          renderer.render(scene,camExt);`);
+      }
     }
     if (preview && game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {
-      script = script.replace('loadCity().then(()=>{', `
+      // The 118 lamp sites share a single glow. Text, tint and orientation
+      // fully specify each neon texture. Neither cache outlives this game.
+      script = script.replace("function glowSprite(", "let ttHalo; function glowSprite(")
+        .replace("const tex=canvasTex(128,128,", "const tex=ttHalo ??= canvasTex(128,128,")
+        .replace("function signTex(text,color,vertical){", `
+          const ttSigns=new Map();
+          function signTex(text,color,vertical){
+            const id=text+":"+color+":"+vertical;
+            if(!ttSigns.has(id))ttSigns.set(id,ttPaintSign(text,color,vertical));
+            return ttSigns.get(id);
+          }
+          function ttPaintSign(text,color,vertical){`)
+        // Avoid compiling the empty menu's shaders before the map resolves.
+        .replace("updateHUD();\nframe();", "updateHUD();\nrequestAnimationFrame(frame);")
+        .replace('loadCity().then(()=>{', `
         if(!FORCE_HQ){
           let software=false;
           try {
@@ -591,7 +775,18 @@ const LiveTour = (() => {
             renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
           }
         }
-        loadCity().then(()=>{`);
+        loadCity().then(()=>{`)
+        // On software WebGL keep signs, glow and character lighting but avoid
+        // unrolling a shader loop over every sign across the entire district.
+        .replace("scene.add(l);neonLights.push(l);", "if(!degraded){scene.add(l);neonLights.push(l);}");
+      // The first teammate adds a spotlight on activation. Match that shader
+      // layout without spawning an actor or starting its timers early.
+      if (staged) script = script.replace("post.draw(renderer,scene,camera,0,0);", `
+        const ttFill=playerModel.light.clone();
+        ttFill.intensity=0;
+        scene.add(ttFill);
+        post.draw(renderer,scene,camera,0,0);
+        scene.remove(ttFill);`);
     }
     // Use pinned scripts instead of remote dependencies. Map data is read
     // locally. The Hong Kong score lasts only until you leave the stop.
@@ -635,9 +830,9 @@ const LiveTour = (() => {
     // The host already owns loading. Drop duplicate progress paints and
     // splash screens, preserving each game's loading checks and control path.
     if (preview && game.credit === "harbin") {
+      if (game.ref === "a82d82b9c3828b111ec33c560c84d3c1a4b4d946") html = prepareCampus(html, staged);
       html = html
         .replace("this.hud.setProgress(h,d),await Rc(),await Rc()", "this.hud.setProgress(h,d),await Rc()")
-        .replace("this.intro={t:0,dur:1.9,", "this.intro={t:0,dur:.18,")
         .replace("</head>", "<style>#loading.fade-out{display:none!important}</style></head>");
     }
     if (game.credit === "hong-kong") {
@@ -793,8 +988,12 @@ const LiveTour = (() => {
     }
     function fastDesktop() {
       const nav = window.navigator;
+      // Some browsers omit the memory hint. Only consider those desktops
+      // after a fast first launch. Always honor an explicit low-memory hint.
+      const memoryOK = nav?.deviceMemory >= 8 ||
+        (nav?.deviceMemory == null && active?.timing?.total < 1500);
       return preview && options.prepare === true && !document.hidden && canFocus() &&
-        nav?.hardwareConcurrency >= 8 && nav.deviceMemory >= 8 &&
+        nav?.hardwareConcurrency >= 8 && memoryOK &&
         !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) &&
         window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches;
     }
@@ -815,7 +1014,7 @@ const LiveTour = (() => {
             if (job === upcoming) dropScene(job);
           }, 90000);
         } catch { dropScene(job); }
-      }, 650);
+      }, active.timing?.total < 1500 ? 220 : 650);
     }
     function warm() {
       if (
@@ -903,7 +1102,6 @@ const LiveTour = (() => {
       finish(outcome);
       release(active);
       clearTimeout(active.timer);
-      if (active.snapshot) clearTimeout(active.snapshot);
       active.controller.abort();
       if (keepSlot) post(active, "retire");
       active = null;
@@ -1148,7 +1346,8 @@ const LiveTour = (() => {
           if (document.activeElement === next || document.activeElement === active.frame)
             focus();
           if (preview) options.onReady?.(byId.get(gameAt(position).id), active.timing);
-          if (preview && options.onScene) active.snapshot = setTimeout(capture, 1100);
+          // The directory requests a current image when it opens. Reading
+          // back the GPU and encoding a cover on every launch stalls play.
           break;
       }
     });
