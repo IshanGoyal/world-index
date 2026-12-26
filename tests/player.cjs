@@ -1217,6 +1217,7 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     const t=this.renderer, qc=1, oa=0, e=async()=>{}, Xp=()=>null;
     class Ja {fromEquirectangular(){return {texture:"environment"}} dispose(){}}
     t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc;
+    this.intro={t:0,dur:1.9,fromPos:{}};
     const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),await e(0);
     this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,"done");
     this.loop=()=>{this.update(t),this.renderer.render(this.scene,this.camera)};
@@ -1238,6 +1239,8 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     await vm.runInNewContext(source,{window:{innerWidth:1000,innerHeight:960}}).call(world);
     world.scale();
     const cpu = gpu==="SwiftShader";
+    assert.equal(world.save.quality,cpu ? "standard" : undefined);
+    assert.equal(world.intro?.dur,cpu ? undefined : .18);
     assert.equal(renderer.scale,cpu ? .5 : 1.75);
     assert.equal(room.visible,!cpu);
     assert.equal(light.visible,!cpu);
@@ -1265,6 +1268,34 @@ test("campus renders only standby titles, preserving lighting on hardware and re
   }
   assert(!build(false,fixture.replace("type=qc","type=1")).includes("let tourCPU"));
   assert(!build(false,fixture,{...game,ref:"0".repeat(40)}).includes("let tourCPU"));
+});
+
+test("campus obstacle bounds preserve padded boundary tests and avoid distant polygon work", () => {
+  const game = lineup.find(g => g.credit === "harbin");
+  const input=`<head></head><script id="bounds">(()=>{
+    const f=[{x:0,y:0,w:8,d:6}],u=[[[20,20],[30,30]]],m=[{poly:[[40,40],[50,50]]}];
+    let checks=0;
+    function K(F){let V=1/0,se=-1/0;return {minX:F[0][0],minY:F[0][1],maxX:F[1][0],maxY:F[1][1]}}
+    function ta(x,y,k,pad){ checks++; return Math.abs(x-k.x)<=k.w/2+pad && Math.abs(y-k.y)<=k.d/2+pad }
+    function Ui(x,y,k){checks++;return x>=k[0][0]&&x<=k[1][0]&&y>=k[0][1]&&y<=k[1][1]}
+    function zc(x,y,k){return Math.hypot(Math.max(k[0][0]-x,0,x-k[1][0]),Math.max(k[0][1]-y,0,y-k[1][1]))}
+    function M(F,V,se={}){const{allowOutside:ve=0,roadPad:me=2.25,buildPad:Be=2.4,treeRadius:De=0}=se;
+      for(const ke of f)if(ta(F,V,ke,Be+De))return false;
+      for(const ke of u)if(Ui(F,V,ke)||zc(F,V,ke)<2.6+De)return false;
+      for(const ke of m)if(Ui(F,V,ke.poly)||zc(F,V,ke.poly)<2+De)return false;
+      return true;
+    }
+    return {M,count:()=>checks};
+  })()</script>
+  t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc
+  const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),
+  this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,
+  this.update(t),this.renderer.render(this.scene,this.camera)`;
+  const run = html=>vm.runInNewContext(html.split('<script id="bounds">')[1].split('</script>')[0]);
+  const a=run(input), b=run(page(game,[input],"key",origin,true,false));
+  for(let x=-12;x<=64;x+=1) for(let y=-5;y<=60;y+=2) for(const treeRadius of [0,.75,1.2])
+    assert.equal(a.M(x,y,{treeRadius}),b.M(x,y,{treeRadius}));
+  assert(b.count()<a.count()/3);
 });
 
 test("Oakland skips only redundant title work, keeping the real job draw and staged cab", () => {

@@ -605,7 +605,12 @@ const LiveTour = (() => {
         tourCPU = !!ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
       } catch {}
       this.tourAutoscale = tourCPU;
+      // The standard preset uses the game's own lighter vegetation layout.
+      if (tourCPU) this.save.quality = "standard";
       t.shadowMap.enabled = !tourCPU, t.shadowMap.type=qc`)
+      // Land at the player's camera on software WebGL. The native flyover
+      // caps animation time per frame and otherwise stalls even short intros.
+      .replace("this.intro={t:0,dur:1.9,", "this.intro=this.tourAutoscale?null:{t:0,dur:.18,")
       // Keep CSS sizing and the HUD sharp. Explicit quality selection takes
       // precedence over the automatic software-renderer pixel budget.
       .replace("this.renderer.setPixelRatio(Math.min(t,e?1.75:1.15))",
@@ -637,6 +642,27 @@ const LiveTour = (() => {
         this.tourDrawn = false;
         await e(1,`)
       .replace(frame, 'this.update(t),this.tourRooms?.(),this.renderer.render(this.scene,this.camera),this.state==="playing"&&(this.tourDrawn=true)');
+
+    // Vegetation scatters thousands of candidates. Reject distant obstacles by
+    // bounds before testing oriented buildings, lake edges and sports fields.
+    // Reuse this build's local polygon bounds helper K, then keep the exact
+    // original predicates for nearby candidates. No random draws change.
+    const clearance = "function M(F,V,se={}){const{allowOutside:ve=0,roadPad:me=2.25,buildPad:Be=2.4,treeRadius:De=0}";
+    const water = "Ui(F,V,ke)||zc(F,V,ke)<2.6+De";
+    const sport = "Ui(F,V,ke.poly)||zc(F,V,ke.poly)<2+De";
+    const building = "ta(F,V,ke,Be+De)";
+    if ([clearance,water,sport,building,"function K(F){let V=1/0,se=-1/0"].every(token => html.includes(token))) {
+      html = html.replace(clearance, `
+        const tourBounds = new Map([...u,...m.map(item => item.poly)].map(poly => [poly,K(poly)]));
+        function tourNear(x,y,poly,pad) {
+          const box = tourBounds.get(poly);
+          return x >= box.minX-pad && x <= box.maxX+pad && y >= box.minY-pad && y <= box.maxY+pad;
+        }
+        ${clearance}`)
+        .replace(water, `tourNear(F,V,ke,2.6+De)&&(${water})`)
+        .replace(sport, `tourNear(F,V,ke.poly,2+De)&&(${sport})`)
+        .replace(building, `Math.max(Math.abs(F-ke.x),Math.abs(V-ke.y))<=(ke.w+ke.d)/2+2*(Be+De)+1&&${building}`);
+    }
     return html;
   }
 
@@ -807,7 +833,6 @@ const LiveTour = (() => {
       if (game.ref === "a82d82b9c3828b111ec33c560c84d3c1a4b4d946") html = prepareCampus(html, staged);
       html = html
         .replace("this.hud.setProgress(h,d),await Rc(),await Rc()", "this.hud.setProgress(h,d),await Rc()")
-        .replace("this.intro={t:0,dur:1.9,", "this.intro={t:0,dur:.18,")
         .replace("</head>", "<style>#loading.fade-out{display:none!important}</style></head>");
     }
     if (game.credit === "hong-kong") {
