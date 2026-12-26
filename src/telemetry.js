@@ -48,6 +48,7 @@
     "ready", "skipped", "download_error", "startup_error", "download_timeout", "graphics_timeout",
   ]);
   let budget = 100;
+  let firstReady, reachedSecond = false;
   function track(name, data) {
     if (!budget) return;
     budget--;
@@ -79,6 +80,15 @@
           n<2000?"1-2s":n<5000?"2-5s":"5s+";
         Object.assign(metrics, {action:timing.action, path:timing.path,
           transfer:bucket(timing.download), graphics:bucket(timing.graphics), switchTime:bucket(ms)});
+        // Count the first two distinct playable arrivals once per document.
+        // No visit identifier, passport or previous destination is sent.
+        if (outcome === "ready" && !firstReady) {
+          firstReady = world;
+          metrics.arrival = "first";
+        } else if (outcome === "ready" && !reachedSecond && world !== firstReady) {
+          reachedSecond = true;
+          metrics.arrival = "second";
+        }
       }
       track("world_result", metrics);
     },

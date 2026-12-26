@@ -104,6 +104,16 @@ const LiveTour = (() => {
     // A primed scene stops at its own Start control. Never simulate a click,
     // start its audio or leave its render loop spinning before it is selected.
     let promote;
+    if (preview) {
+      window.addEventListener("message", e => {
+        if (e.source !== parent || (origin !== "*" && e.origin !== origin) ||
+            e.data?.key !== key || e.data.action !== "retire") return;
+        // The old frame will never be reactivated. Stop queuing render work
+        // while the new frame takes focus and the host schedules removal.
+        window.requestAnimationFrame = () => 0;
+        for (const media of document.querySelectorAll("audio,video")) media.pause();
+      });
+    }
     if (staged) {
       const raf = window.requestAnimationFrame.bind(window);
       const cancel = window.cancelAnimationFrame.bind(window);
@@ -632,7 +642,11 @@ const LiveTour = (() => {
       // Reparenting a live iframe reloads it. Change the slot identity in
       // place, keeping the verified document and its unique message key.
       clearTimeout(job.limit);
-      screen.remove();
+      const old = screen;
+      old.id = "retiring";
+      old.inert = true;
+      old.setAttribute("aria-hidden","true");
+      session.retired = old;
       screen = job.stage;
       screen.id = "screen";
       screen.inert = false;
@@ -642,6 +656,12 @@ const LiveTour = (() => {
       session.key = job.key;
       session.staged = true;
       if (job.primed) post(session, "activate");
+    }
+    function release(session) {
+      if (!session?.retired) return;
+      clearTimeout(session.retireTimer);
+      session.retired.remove();
+      session.retired = null;
     }
     function report(event) {
       try {
@@ -658,7 +678,8 @@ const LiveTour = (() => {
       const total = now() - active.started;
       const timing = {
         path: active.path, action: active.navigation,
-        download: (active.mounted ?? now()) - active.started,
+        handoff: (active.requested ?? active.started) - active.started,
+        download: (active.mounted ?? now()) - (active.requested ?? active.started),
         graphics: active.mounted == null ? 0 : now() - active.mounted,
         total,
       };
@@ -667,14 +688,16 @@ const LiveTour = (() => {
         ? window.TourStats?.result(active.id, outcome, total, timing)
         : window.TourStats?.result(active.id, outcome, total));
     }
-    function clear(outcome = "skipped") {
+    function clear(outcome = "skipped", keepSlot = false) {
       if (!active) return;
       finish(outcome);
+      release(active);
       clearTimeout(active.timer);
       if (active.snapshot) clearTimeout(active.snapshot);
       active.controller.abort();
+      if (keepSlot) post(active, "retire");
       active = null;
-      screen.replaceChildren();
+      if (!keepSlot) screen.replaceChildren();
     }
     function leave() {
       cancelWarmup();
@@ -713,10 +736,12 @@ const LiveTour = (() => {
     async function load(at, navigation = "start", explicit = false) {
       if (!modal.open) return;
       const started = now();
-      clear();
-      position = (at + games.length) % games.length;
-      const game = gameAt(position),
+      const destination = (at + games.length) % games.length;
+      const game = gameAt(destination),
         w = byId.get(game.id);
+      const reuse = upcoming?.game === game && !!upcoming.stage && (explicit || !paused(game));
+      clear("skipped", reuse);
+      position = destination;
       $("liveTitle").textContent = w.name;
       $("liveMaker").textContent = `${w.place} · ${w.maker}`;
       $("liveHint").textContent = preview && game.start === "free"
@@ -739,7 +764,7 @@ const LiveTour = (() => {
       $("loading").classList.add("waiting");
       $("loadText").textContent = `Loading ${w.name}…`;
       $("retry").hidden = true;
-      focus();
+      if (!reuse) focus();
       if (upcoming?.game !== game) cancelWarmup();
       const cached = upcoming;
       upcoming = null;
@@ -756,9 +781,10 @@ const LiveTour = (() => {
       });
       report(() => window.TourStats?.load(game.id, navigation));
       try {
-        let files = cached && (await cached.files);
+        session.requested = now();
+        let files = reuse ? null : cached && (await cached.files);
         if (active !== session) return;
-        if (!files) {
+        if (!reuse && !files) {
           if (cached) session.path = "cold";
           files = await read(game, session.controller);
         }
@@ -772,8 +798,12 @@ const LiveTour = (() => {
           if (active === session && !session.outcome)
             fail("graphics_timeout", "Graphics took too long to start.");
         }, 90000);
-        if (cached?.stage) activate(session, cached);
-        else screen.replaceChildren(makeFrame(session, game, files, false));
+        if (reuse) {
+          activate(session, cached);
+          // A slow GPU can block JS for seconds on context destruction.
+          // Keep it off the input path. No third frame can be queued here.
+          session.retireTimer = setTimeout(() => release(session), 1500);
+        } else screen.replaceChildren(makeFrame(session, game, files, false));
         focus();
       } catch {
         if (active === session) fail(session.frame ? "startup_error" : "download_error");
@@ -881,7 +911,14 @@ const LiveTour = (() => {
           clearTimeout(active.timer);
           active.ready = true;
           $("loading").hidden = true;
-          warm();
+          if (active.retired) {
+            const selected = active;
+            clearTimeout(selected.retireTimer);
+            selected.retireTimer = setTimeout(() => {
+              release(selected);
+              if (selected === active && !upcoming) warm();
+            }, 150);
+          } else warm();
           if (document.activeElement === next || document.activeElement === active.frame)
             focus();
           if (preview) options.onReady?.(byId.get(gameAt(position).id), active.timing);

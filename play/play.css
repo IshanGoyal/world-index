@@ -90,9 +90,9 @@ header {
 kbd { border: 1px solid #ffffff3d; border-radius: 6px; padding: 2px 5px; font-family: inherit; }
 #liveNext kbd, #close kbd { font: 600 12px/1.25 system-ui,sans-serif; border-color: #3519395c; }
 main { position: relative; min-width: 0; min-height: 0; }
-#screen, #standby, #loading { position: absolute; inset: 0; }
-#standby { opacity: 0; pointer-events: none; }
-#screen iframe, #standby iframe { display: block; border: 0; width: 100%; height: 100%; }
+#screen, #standby, #retiring, #loading { position: absolute; inset: 0; }
+#standby, #retiring { opacity: 0; pointer-events: none; }
+#screen iframe, #standby iframe, #retiring iframe { display: block; border: 0; width: 100%; height: 100%; }
 #loading {
   display: flex;
   flex-direction: column;
