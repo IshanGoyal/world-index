@@ -1,63 +1,31 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const { sortTypes, labels, norm, neon, vibe, value, prepare, find } = IndexEngine;
+const { sortTypes, neon, vibe, value, prepare, find } = IndexEngine;
 const { worlds, featured, date } = catalog;
 prepare(worlds);
 const byId = new Map(worlds.map((w) => [w.id, w]));
 const defaults = {
-  q: "",
-  activity: "",
-  device: "",
-  country: "",
-  measured: false,
-  multiple: false,
-  saved: false,
-  map: false,
-  placeId: "",
-  openSource: false,
-  sort: "visits",
-  dir: -1,
-  view: "list",
+  q: "", model: "", map: false, placeId: "", openSource: false,
+  sort: "visits", dir: -1, view: "list",
 };
-let state = { ...defaults },
-  limit = 30,
-  current,
-  saved = new Set(),
-  timer;
-// Persist IDs only. A removed entry should disappear from Saved on the next visit.
-const storeKey = "worldindex.saved.1";
-try {
-  const stored = JSON.parse(localStorage.getItem(storeKey) || "[]");
-  if (Array.isArray(stored)) saved = new Set(stored.filter((id) => byId.has(id)));
-} catch {}
+let state = { ...defaults }, current;
 const icons = {
   plus: '<path d="M4 12h16M12 4v16"/>',
   minus: '<path d="M4 12h16"/>',
   frame: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
   next: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   prev: '<path d="M19 12H5m6 6-6-6 6-6"/>',
-  bars: '<path d="M5 19v-5m7 5V5m7 14v-9" stroke-width="3.4"/>',
-  trend: '<path d="m2 17 7-7 5 4 8-9m-7 0h7v7" stroke-width="2.25"/>',
+  spark: '<path d="M10 3c1.1 6.7 2.4 8 9 9-6.6 1-7.9 2.3-9 9-1-6.7-2.3-8-9-9 6.7-1 8-2.3 9-9Z"/><path d="M19 2v6m-3-3h6"/>',
   out: '<path d="M5 19 19 5M7 5h12v12" stroke-width="2.4"/>',
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/>',
-  bookmark: '<path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4-6 4z"/>',
   shuffle:
     '<path d="M3 6h2.4C11 6 13 18 18 18h3m-3-3 3 3-3 3M3 18h2.5c1.7 0 3-1.4 4.1-3M14.5 8.5C15.8 6.9 17 6 18.6 6H21m-3-3 3 3-3 3"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
-  sliders:
-    '<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/>',
   grid: '<rect x="3.5" y="3.5" width="6.4" height="6.4" rx="1"/><rect x="14" y="3.5" width="6.4" height="6.4" rx="1"/><rect x="3.5" y="14" width="6.4" height="6.4" rx="1"/><rect x="14" y="14" width="6.4" height="6.4" rx="1"/>',
   list: '<path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" stroke-width="2"/>',
-  sort: '<path d="M3 5h18M3 12h13M3 19h7"/>',
-  chevron: '<path d="m6 9 6 6 6-6" stroke-width="2"/>',
   pin: '<path d="M19.5 10c0 5.5-7.5 11.2-7.5 11.2S4.5 15.5 4.5 10a7.5 7.5 0 1 1 15 0z"/><circle cx="12" cy="10" r="2.6"/>',
-  info: '<circle cx="12" cy="12" r="9.2"/><path d="M12 11v5M12 7.5v.1" stroke-width="2.2"/>',
   play: '<path d="M7.4 4.9a1 1 0 0 1 1.5-.9l11.2 7.1a1 1 0 0 1 0 1.8L8.9 20a1 1 0 0 1-1.5-.9z" fill="currentColor" stroke="none"/>',
-  phone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/>',
-  desktop: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3.5M8 20.5h8"/>',
-  star: '<path d="m12 2.8 3 6.1 6.7 1-4.9 4.7 1.2 6.7-6-3.2-6 3.2 1.2-6.7L2.3 9.9l6.7-1z" fill="currentColor" stroke="none"/>',
-  check: '<path d="m4 12 5 5L20 6"/>',
   link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
   globe:
     '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18M5 6.5c5 2 9 2 14 0M5 17.5c5-2 9-2 14 0"/>',
@@ -116,20 +84,6 @@ const sourceName = (url) => {
     }[h] || h
   );
 };
-function showNote(msg) {
-  clearTimeout(timer);
-  // A modal makes everything outside it inert, including live regions.
-  const parent = $("dialog").open ? $("dialog") : document.body;
-  parent.append($("notice"));
-  $("notice").textContent = msg;
-  $("notice").classList.add("show");
-  timer = setTimeout(() => $("notice").classList.remove("show"), 2250);
-}
-function bookmark(w, extra = "") {
-  const on = saved.has(w.id),
-    label = (on ? "Remove from saved" : "Save world") + " · " + w.name;
-  return `<button class="mark ${extra}" data-save="${w.id}" aria-pressed="${on}" title="${esc(label)}" aria-label="${esc(label)}">${icon("bookmark", 18)}</button>`;
-}
 function play(w, style = "round launch", text = "") {
   const label =
     (w.interstitial || w.unconfirmed ? "Open link for " : "Play ") + w.name + " in a new tab";
@@ -147,26 +101,23 @@ function worldLink(w) {
     `class="worldLink" aria-label="Open ${esc(w.name)} in a new tab" title="${esc(w.name)} · Opens in a new tab"`,
   );
 }
-function details(w, overlay = false) {
-  return `<button class="details${overlay ? " heroSave" : ""}" data-open="${w.id}" aria-label="${detailsLabel(w)}" title="Details and sources">${icon("info", 19)}</button>`;
+function maker(w) {
+  return `<button class="creator" data-open="${w.id}" title="Credits and sources for ${esc(w.name)}" aria-label="${esc(w.maker)} · Details for ${esc(w.name)}">${esc(w.maker)}</button>`;
 }
 function artwork(w) {
-  if (w.imageSource)
-    return `<img src="assets/${w.id}.webp" alt="" loading="${featured.includes(w.id) ? "eager" : "lazy"}" decoding="async">`;
-  // A marker for worlds without a screenshot.
-  const pos = w.center
-    ? w.center
-        .map((n, i) => Math.abs(n).toFixed(2) + "°" + (i ? (n < 0 ? "W" : "E") : n < 0 ? "S" : "N"))
-        .join("  ")
-    : "";
-  return `<span class="placeholder v${parseInt(w.id.slice(0, 2), 16) % 6}" aria-hidden="true">${icon("globe", 28)}<span class="mapref">${esc(pos || w.modes[0])}</span></span>`;
+  const src = TourArt.path(w, featured);
+  return src ? `<img class="preview" src="${src}" alt="" loading="lazy" decoding="async">` : "";
 }
+document.addEventListener("error", e => {
+  if (e.target?.matches?.("img.preview")) e.target.remove();
+}, true);
 const tour = WorldTour.create(worlds, featured);
 const stage = $("featured");
 const player = LiveTour.create(byId, $, {
+  preview: true,
   onRoster() {
     updateRoster();
-    if (state.map) render(false);
+    if (state.map) render();
     const button = $("dialog").querySelector("[data-live]");
     if (button && !player.has(button.dataset.live)) button.remove();
   }
@@ -212,7 +163,7 @@ function toggleMap() {
   state.map = !state.map;
   state.placeId = "";
   mapView?.reset();
-  render(false);
+  render();
   window.scrollTo(0, 0);
   if (!state.map) $("mapToggle").focus({ preventScroll: true });
 }
@@ -241,10 +192,9 @@ function paintStop({ world: w, index, total, next, caption }) {
     <div class="stop">
       <div class="where">${icon("pin", 16)}${meta}</div>
       <h2 class="${w.name.length > 22 ? "longTitle" : ""}">${worldLink(w)}</h2>
-      <p class="credit">by ${esc(w.maker)}</p>
+      <p class="credit">by ${maker(w)}</p>
       <p class="blurb">${esc(caption || w.summary)}</p>
     </div>`;
-  $("tourActions").innerHTML = details(w) + bookmark(w);
   $("enter").href = w.url;
   $("enter").setAttribute("aria-label", `Enter ${w.name} in a new tab`);
   $("announce").textContent =
@@ -267,7 +217,6 @@ function tourShortcut(e) {
   const onArrival =
     e.target === document.body &&
     (window.scrollY || 0) < 40 &&
-    $("filterArea").hidden &&
     !window.getSelection?.()?.toString();
   if (player.available && e.key === "Tab" && (locked || onArrival)) {
     e.preventDefault();
@@ -327,164 +276,68 @@ stage.addEventListener(
   { passive: true },
 );
 
-function metric(w, k) {
-  const n = neon(w),
-    m = value(w, k);
-  if (m == null) return '<span class="na" aria-label="Unreported">—</span>';
-  if (k === "load")
-    return `<span title="${esc(n.loadNote || "Reported load time")}">${load(n)}</span>`;
-  if (k === "rating")
-    return `<span class="rating">${icon("star", 14)}${m.toFixed(1)} <small>(${n.votes})</small></span>`;
-  if (k === "phone")
-    return `<span class="device ${w.phone}" title="${{ touch: "Touch supported", desktop: "Desktop only", limited: "Limited touch support" }[w.phone]}">${icon(w.phone === "desktop" ? "desktop" : "phone", 15)}${labels[w.phone]}</span>`;
-  if (k === "weight") return number(m) + " MB";
-  if (k === "name" || k === "place") return esc(m);
-  return number(m);
+
+function sortedHead(key) {
+  const title = sortTypes[key][1];
+  const active = state.sort === key;
+  const direction = state.dir === 1 ? "ascending" : "descending";
+  const aria = active ? ` aria-sort="${direction}"` : "";
+  return `<th class="${key}" scope="col"${aria}><button type="button" data-sort="${key}" aria-label="Sort by ${title}">
+    ${title}<svg class="carets" width="12" height="16" viewBox="0 0 12 16" aria-hidden="true">
+      <path d="m3 6 3-3 3 3"/><path d="m3 10 3 3 3-3"/>
+    </svg></button></th>`;
 }
-const detailsLabel = (w) =>
-  `View details for ${esc(w.name)}${w.maker ? " by " + esc(w.maker) : ""}`;
-function sortedHead(k, c, title = sortTypes[k][1]) {
-  const active = state.sort === k,
-    d = state.dir === 1 ? "ascending" : "descending";
-  return `<th class="${c}${active ? " selected" : ""}" scope="col" ${active ? `aria-sort="${d}"` : ""}><button data-sort="${k}" aria-label="Sort by ${esc(title)}">${esc(title)}${active ? `<span class="caret ${d}"></span>` : ""}</button></th>`;
+function identity(w) {
+  return `<div class="world">${artwork(w)}<div class="lines">${worldLink(w)}${maker(w)}</div></div>`;
 }
-// Phones have room for one metric. Keep the active sort visible even when
-// the desktop layout would hide the corresponding column at this width.
-function listing(rows, ranks) {
-  const k = state.sort;
-  let [primary, secondary] = ["visits", "daily"];
-  if (["plays", "players"].includes(k)) [primary, secondary] = ["plays", "players"];
-  if (["weight", "load"].includes(k)) [primary, secondary] = ["visits", "weight"];
-  const cols = [primary, secondary, "rating", "load", "phone"];
-  const mobileMetric = ["name", "place", "relevance"].includes(k) ? primary : k;
-  const cellClass = (idx) =>
-    `metric col-${idx}${cols[idx] === mobileMetric ? " activeMobile" : ""}`;
-  const heads = cols.map((key, i) => sortedHead(key, cellClass(i))).join("");
-  const markup = rows
-    .map((w, i) => {
-      const rank = ranks[i];
-      const vals = cols
-        .map(
-          (key, j) =>
-            `<td class="${cellClass(j)}${key === k ? " highlighted" : ""}">${metric(w, key)}</td>`,
-        )
-        .join("");
-      return `<tr data-row="${w.id}"><td class="rank">${rank ?? ""}</td><td class="titlecell"><div class="world"><div class="thumb">${artwork(w)}</div><div class="lines">${worldLink(w)}<span class="creator">${esc(w.maker || "Creator unconfirmed")}</span><span class="mobilePlace">${esc(shorter(w))}</span></div></div></td><td class="place"><div class="lines"><span class="placeName">${esc(w.place)}</span><span class="activity">${esc(w.modes.slice(0, 2).join(" · "))}</span></div></td>${vals}<td class="actions"><div>${details(w)}${bookmark(w)}</div></td></tr>`;
-    })
-    .join("");
-  return `<table><caption class="sr">World rankings sorted by ${esc(sortTypes[k][0])}</caption><thead><tr><th class="rank" scope="col">#</th>${sortedHead("name", "titlecell")}${sortedHead("place", "place")}${heads}<th class="actions" scope="col"><span class="sr">Details and save</span></th></tr></thead><tbody>${markup}</tbody></table>`;
+function listing(rows) {
+  const metric = state.sort === "daily" ? "daily" : "visits";
+  const heads = ["name", "place", "model", metric].map(sortedHead).join("");
+  const missing = '<span class="na" aria-label="Not reported">—</span>';
+  const body = rows.map(w => {
+    const count = value(w, metric);
+    return `<tr data-row="${w.id}">
+      <td>${identity(w)}</td>
+      <td class="place"><span title="${esc(locationText(w))}">${esc(w.place)}</span><small>${esc(w.modes.join(" · "))}</small></td>
+      <td class="model">${esc(WorldModels.label(w)) || missing}</td>
+      <td class="number">${count == null ? missing : number(count)}</td>
+    </tr>`;
+  }).join("");
+  return `<table><caption class="sr">Worlds sorted by ${esc(sortTypes[state.sort][0])}</caption><thead><tr>${heads}</tr></thead><tbody>${body}</tbody></table>`;
 }
-function gallery(rows, ranks) {
-  const key = ["name", "place", "relevance"].includes(state.sort) ? "visits" : state.sort;
-  return `<div class="gallery">${rows.map((w, i) => `<article class="tile" data-row="${w.id}"><div class="photo">${artwork(w)}${details(w, true)}${bookmark(w, "heroSave")}${play(w)}${ranks[i] ? `<span class="tileRank">#${ranks[i]}</span>` : ""}</div>${worldLink(w)}<p>${esc(shorter(w))}</p><div class="tileMetric"><span>${esc(sortTypes[key][1])}</span><span>${metric(w, key)}</span></div></article>`).join("")}</div>`;
+function gallery(rows) {
+  return `<div class="gallery">${rows.map(w =>
+    `<article class="tile" data-row="${w.id}">${artwork(w)}
+      <div class="tileText">${worldLink(w)}${maker(w)}<p>${esc([w.place, WorldModels.label(w)].filter(Boolean).join(" · "))}</p></div>
+    </article>`).join("")}</div>`;
 }
-function updateNav() {
-  $("saved").setAttribute("aria-pressed", String(state.saved));
-  $("nSaved").textContent = saved.size ? String(saved.size) : "";
-  for (const el of document.querySelectorAll("[data-save]")) {
-    const id = el.dataset.save,
-      on = saved.has(id),
-      w = byId.get(id);
-    el.setAttribute("aria-pressed", String(on));
-    el.title = (on ? "Remove from saved" : "Save world") + " · " + w.name;
-    el.setAttribute("aria-label", el.title);
-  }
-}
-// New queries and filters start on page one. Changing the layout or
-// removing a bookmark should leave already loaded results within reach.
-function render(reset = true) {
-  if (reset) limit = 30;
-  current = find(worlds, state, saved);
-  const { rows, ranked, ranks } = current;
+$("model").innerHTML = option("", "All models") +
+  WorldModels.filters.map(({key, label}) => option(key, label)).join("");
+function render() {
+  current = find(worlds, state);
+  const { rows } = current;
   renderMap(rows);
   writeSearchLink();
-  const q = state.q.trim(),
-    count = rows.length,
-    sorted = state.sort;
-  const filters = ["activity", "device", "country", "measured", "multiple"].filter((k) => state[k]);
+  const count = rows.length;
   const selection = tour.filter(rows);
-  const hide = !!(state.map || q || state.saved || !selection.total);
   $("openSource").setAttribute("aria-pressed", String(state.openSource));
-  $("openSource").classList.toggle("on", state.openSource);
+  $("model").value = state.model;
+  $("modelLabel").textContent = WorldModels.filters.find(f => f.key === state.model)?.label || "";
+  $("model").title = $("modelLabel").textContent || "Filter by model";
   $("correction").hidden = !current.correction;
   $("correction").textContent = current.correction ? `Matching “${current.correction}”` : "";
-  $("featured").hidden = hide;
+  $("featured").hidden = !!(state.map || state.q.trim() || !selection.total);
   paintStop(selection);
-  $("popular").setAttribute("aria-pressed", String(sorted === "visits"));
-  $("trending").setAttribute("aria-pressed", String(sorted === "daily"));
-  $("heading").textContent = state.saved
-    ? "Saved"
-    : q
-      ? "Results"
-      : filters.length || state.openSource
-        ? "Worlds"
-        : "All worlds";
   $("count").textContent = number(count);
   $("noun").textContent = count === 1 ? "world" : "worlds";
   $("clear").hidden = !state.q;
   $("shortcut").hidden = !!state.q;
   $("random").disabled = !count;
-  $("filterNum").textContent = filters.length ? String(filters.length) : "";
-  $("filters").classList.toggle("on", !!filters.length);
-  $("applied").hidden = !filters.length || !$("filterArea").hidden;
-  $("applied").innerHTML = filters
-    .map(
-      (key) =>
-        `<button data-drop="${key}">${esc({ multiple: "Multiplayer", measured: "Ranked only", device: labels[state.device] || "No device data" }[key] || state[key])}${icon("close", 15)}</button>`,
-    )
-    .join("");
-  $("sort").innerHTML = Object.entries(sortTypes)
-    .filter(([key]) => key !== "relevance" || q)
-    .map(([k, [title]]) => option(k, title))
-    .join("");
-  $("sort").value = sorted;
-  const rev = state.dir !== sortTypes[sorted][2];
-  $("sortLabel").textContent = rev
-    ? {
-        name: "Z to A",
-        place: "Place Z to A",
-        visits: "Fewest visits",
-        daily: "Fewest daily",
-        rating: "Lowest rated",
-        phone: "Desktop first",
-        weight: "Heaviest download",
-        load: "Slowest load",
-        plays: "Fewest plays",
-        players: "Fewest players",
-      }[sorted]
-    : sortTypes[sorted][0];
-  $("sortLabel").hidden = !rev && ["visits", "daily"].includes(sorted);
-  $("list").setAttribute("aria-pressed", state.view === "list");
-  $("grid").setAttribute("aria-pressed", state.view === "grid");
-  const source = {
-    visits: "arcade visits",
-    daily: "daily visits",
-    plays: "plays on VibeGameBox",
-    players: "players on VibeGameBox",
-    load: "load times",
-    phone: "device reports",
-    rating: "ratings",
-    weight: "download sizes",
-  };
-  $("coverage").textContent = ["visits", "daily"].includes(sorted)
-    ? `${number(ranked)} ranked · ${sorted === "daily" ? "Daily" : "Total"} clicks`
-    : source[sorted]
-      ? `${number(ranked)} with ${source[sorted]}`
-      : "How it works";
-  const shownRows = rows.slice(0, limit);
-  if (!count) {
-    const emptySaved = state.saved && !saved.size;
-    $("results").innerHTML =
-      `<div class="empty">${icon(emptySaved ? "bookmark" : "search", 28)}<h2>${emptySaved ? "No saved worlds yet" : "No matches"}</h2><p>${emptySaved ? "Use the bookmark on a world to keep it here." : "Try another city or clear your search and filters."}</p><button class="ctrl" id="recover">${emptySaved ? "Browse worlds" : "Clear search and filters"}</button></div>`;
-  } else
-    $("results").innerHTML =
-      state.view === "list" ? listing(shownRows, ranks) : gallery(shownRows, ranks);
-  $("more").hidden = count <= limit;
-  $("more").textContent = `Show ${Math.min(30, count - limit)} more`;
-  $("top").hidden = limit <= 30;
-  updateNav();
+  $("top").hidden = count <= 12;
+  for (const view of ["list", "grid"]) $(view).setAttribute("aria-pressed", String(state.view === view));
+  $("results").innerHTML = count ? (state.view === "grid" ? gallery(rows) : listing(rows))
+    : '<div class="empty"><h2>No matches</h2><button class="text-btn" id="recover">See all worlds</button></div>';
 }
-
 function openPanel(html) {
   setTourKeys(false);
   $("panel").innerHTML = html;
@@ -509,7 +362,7 @@ function detail(w) {
         "Neon Gamewall",
         fields([
           ["Arcade visits", n.visits == null ? null : number(n.visits)],
-          ["Visits on " + sortTypes.daily[1], n.visitsToday == null ? null : number(n.visitsToday)],
+          ["Visits on " + shown(date), n.visitsToday == null ? null : number(n.visitsToday)],
           [
             "Rating",
             n.rating
@@ -612,8 +465,9 @@ function detail(w) {
     ],
     ["Built with", w.model],
   ];
-  openPanel(`${w.imageSource ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${w.imageSource ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>
- <div class="cta">${play(w, "mainPlay", w.unconfirmed || w.interstitial ? "Open link" : "Play world")}${bookmark(w)}</div>
+  const hasCover = !!TourArt.path(w,featured);
+  openPanel(`${hasCover ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${hasCover ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>
+ <div class="cta">${play(w, "mainPlay", w.unconfirmed || w.interstitial ? "Open link" : "Play world")}</div>
  ${player.has(w.id) ? `<button type="button" data-live="${w.id}" class="launchLive">${icon("play", 15)} Play here in the tour</button>` : ""}
  <section class="proof"><h3>${w.license ? "Open source" : "Public source"}</h3><div class="linkList">${proofLinks}</div>${w.license ? '<p class="note">Applies to code. Assets and map data may have separate terms.</p>' : ""}</section>
  ${avail ? `<p class="warning">${avail}</p>` : ""}
@@ -626,69 +480,31 @@ function detail(w) {
 function methodology() {
   const coverage = (k) => worlds.filter((w) => value(w, k) != null).length;
   openPanel(`<div class="body noPic about"><h2 id="panelTitle">About the rankings</h2><p class="by">${worlds.length} worlds · ${shown(date)}</p>
- <section><h3>What gets listed</h3><p>Every world has a creator credit and a public project repository, creator post or project showcase. Use the info button to see the evidence. A directory listing alone doesn’t qualify.</p></section>
+ <section><h3>Credits</h3><p>Choose a creator’s name for project links, controls and sources. Model names come from the project credits in our index. A project can credit more than one model.</p></section>
+ <section><h3>Visits <span>${coverage("visits")} worlds</span></h3><p>${external("https://neongamewall.com/", "Neon Gamewall")} reports clicks on its arcade. Daily counts cover the snapshot date. A dash means no figure or model was reported. Missing values stay at the bottom in either sort direction.</p></section>
  <section><h3>Open source <span>${worlds.filter((w) => w.license).length} worlds</span></h3><p>This filter requires an explicit open-source license for the code. Each qualifying world links to its repository and license. Art, maps and other assets can have different terms.</p></section>
- <section><h3>Best match</h3><p>Search looks at titles, places, aliases, creators and activities. It matches partial words and tries spelling corrections when exact results run out. Choose a metric to order matches by that measure.</p></section>
- <section><h3>Most visited and Trending <span>${coverage("visits")} worlds</span></h3><p>Most visited sorts by total clicks from ${external("https://neongamewall.com/", "Neon Gamewall")}. Trending sorts by clicks on ${shown(date)} through collection time. Repeat clicks count. These figures describe activity on that arcade. They don’t measure unique players or growth.</p></section>
- <section><h3>Plays and players <span>${coverage("plays")} worlds</span></h3><p>${external("https://vibegamebox.com/", "VibeGameBox")} reports sessions and distinct players separately. Other platforms and creators use different measures and time periods. Their counts appear in individual world details. Social views and likes never affect rank.</p></section>
- <section><h3>Load time <span>${coverage("load")} worlds</span></h3><p>Neon Gamewall’s tests vary by device, connection and starting point. Some end at a menu and others at the first playable scene. We sort ranges by the slower result. Open a world for its test notes.</p></section>
- <section><h3>Device support <span>${coverage("phone")} worlds</span></h3><p>Touch first groups documented touch controls, limited touch, then desktop only. Within groups, higher visit counts come first. Device support is based on public listings and creator notes.</p></section>
- <section><h3>Ratings <span>${coverage("rating")} worlds</span></h3><p>Neon Gamewall scores are out of five. The number in parentheses is the vote count. More votes break ties.</p></section>
- <section><h3>Missing data</h3><p>A dash means the source didn’t report a value. Those worlds appear last without a rank. Zero is a reported result. Ranks update within your filters. This is a dated snapshot.</p></section>
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>
  <section><h3>World coverage</h3><p>The map counts worlds by setting. Nearby dots can overlap. Select a place for its exact count. City centers are approximate. Games without a clear location are listed separately. Map data from Natural Earth.</p></section>
- <section><h3>Privacy</h3><p>We use Vercel to measure visits, search result counts, world opens and game load outcomes. A sample of visits also measures page performance. Search text and saved lists stay in your browser. We skip these analytics when Global Privacy Control or Do Not Track is enabled.</p></section>
- <section><h3>Directory</h3><p>${player.available ? "Press Tab or tap Play tour to play here. Tab switches games. Escape takes you back. Leaving a game resets it." : "The live tour is paused. You can still visit the original sites."} Swipe or use the arrows to browse 32 featured previews. Open world and links in the index go to the original sites in new tabs. Creators and publishers retain rights to their screenshots. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
-}
-function persistSave(id) {
-  const on = !saved.has(id);
-  if (on) saved.add(id);
-  else saved.delete(id);
-  let persisted = true;
-  try {
-    localStorage.setItem(storeKey, JSON.stringify([...saved]));
-  } catch {
-    persisted = false;
-  }
-  if (state.saved) render(false);
-  else updateNav();
-  showNote(
-    persisted
-      ? on
-        ? "World saved"
-        : "Removed from saved"
-      : "Browser storage unavailable. Changes last until you close this page.",
-  );
+ <section><h3>Privacy</h3><p>We use Vercel to measure visits, search result counts, world opens and game load outcomes. A sample of visits also measures page performance. Search text stays in your browser. We skip these analytics when Global Privacy Control or Do Not Track is enabled.</p></section>
+ <section><h3>Directory</h3><p>${player.available ? "Press Tab or tap Play tour to play here. Tab goes forward. Shift + Tab goes back. Escape takes you back. Leaving a game resets it." : "The live tour is paused. You can still visit the original sites."} Swipe or use the arrows to browse 32 featured previews. Open world and links in the index go to the original sites in new tabs. Creators and publishers retain rights to their screenshots. Availability, cost and device support may change.</p></section></div>`);
 }
 function sync() {
   cancelSearchReport();
-  $("measured").disabled = ["name", "place", "relevance"].includes(state.sort);
-  for (const key of ["activity", "country", "device", "q"]) $(key).value = state[key];
-  for (const key of ["multiple", "measured"]) $(key).checked = state[key];
+  $("q").value = state.q;
   render();
-}
-function setFilterPanel(on) {
-  $("filters").setAttribute("aria-expanded", String(on));
-  $("filterArea").hidden = !on;
-  $("applied").hidden = on || !$("applied").childElementCount;
 }
 function resetAll() {
   state = { ...defaults, view: state.view };
-  setFilterPanel(false);
   sync();
   window.scrollTo({ top: 0, behavior: "instant" });
   paintStop(tour.filter(current.rows, true));
 }
 function selectSort(key, header = false) {
-  if (key === "relevance" && !state.q.trim()) key = "visits";
   if (state.sort === key && header) state.dir *= -1;
   else {
     state.sort = key;
     state.dir = sortTypes[key][2];
   }
-  if (["name", "place", "relevance"].includes(key)) state.measured = false;
-  $("measured").checked = state.measured;
-  $("measured").disabled = ["name", "place", "relevance"].includes(key);
   render();
 }
 function focusSearch() {
@@ -700,28 +516,6 @@ function clearQuery() {
   changeQuery("");
   focusSearch();
 }
-function choices() {
-  const choose = (key, title, values) => {
-    $(key).innerHTML =
-      option("", title) +
-      [...new Set(values)]
-        .filter(Boolean)
-        .sort((a, b) => a.localeCompare(b))
-        .map((v) => option(v, v))
-        .join("");
-  };
-  choose(
-    "activity",
-    "All activities",
-    worlds.flatMap((w) => w.modes),
-  );
-  choose(
-    "country",
-    "All regions",
-    worlds.flatMap((w) => w.country?.split(" / ") || []),
-  );
-}
-// Only report settled searches. Never pass text, saved items or the URL.
 let pendingSearch;
 function cancelSearchReport() {
   clearTimeout(pendingSearch);
@@ -730,18 +524,18 @@ function cancelSearchReport() {
 function reportSearch() {
   if (pendingSearch === undefined) return;
   cancelSearchReport();
-  if (state.q.trim() && !state.saved)
+  if (state.q.trim())
     window.TourStats?.search(current.rows.length, !!current.correction);
 }
 function changeQuery(text) {
   const wasSearching = !!state.q.trim();
   state.placeId = "";
   state.q = text;
-  if (!wasSearching && text.trim() && !state.measured) selectSort("relevance");
+  if (!wasSearching && text.trim()) selectSort("relevance");
   else if (!text.trim() && state.sort === "relevance") selectSort("visits");
   else render();
   cancelSearchReport();
-  if (window.TourStats && text.trim() && !state.saved)
+  if (window.TourStats && text.trim())
     pendingSearch = setTimeout(reportSearch, 800);
 }
 $("q").addEventListener("input", (e) => changeQuery(e.target.value));
@@ -765,48 +559,23 @@ $("q").addEventListener("keydown", (e) => {
 });
 $("clear").onclick = clearQuery;
 $("home").onclick = resetAll;
-$("saved").onclick = () => {
-  state.placeId = "";
-  state.saved = !state.saved;
-  state.q = "";
-  if (state.sort === "relevance") state.sort = "visits";
-  setFilterPanel(false);
-  sync();
-  window.scrollTo(0, 0);
-};
 $("random").onclick = () => {
   // Prefer direct launches, but keep Random useful if every match has a warning.
   const eligible = current.rows.filter((w) => !w.unconfirmed && !w.interstitial);
   const keys = eligible.length ? eligible : current.rows;
   if (keys.length) detail(keys[Math.floor(Math.random() * keys.length)]);
 };
-$("filters").onclick = () => setFilterPanel($("filterArea").hidden);
-$("popular").onclick = () => selectSort("visits");
-$("trending").onclick = () => selectSort("daily");
-$("sort").onchange = (e) => selectSort(e.target.value);
-$("resetFilters").onclick = () => {
-  for (const key of ["multiple", "measured", "activity", "device", "country", "openSource"])
-    state[key] = defaults[key];
-  sync();
+$("model").onchange = (event) => {
+  state.model = event.target.value;
+  render();
 };
-for (const key of ["multiple", "measured", "activity", "device", "country"])
-  $(key).onchange = (e) => {
-    state[key] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
-    render();
-  };
 for (const view of ["list", "grid"])
   $(view).onclick = () => {
     state.view = view;
-    render(false);
+    render();
   };
-$("more").onclick = () => {
-  const prev = limit;
-  limit += 30;
-  render(false);
-  document.querySelectorAll("#results .worldLink")[prev]?.focus({ preventScroll: true });
-};
 $("top").onclick = () => $("index").scrollIntoView({ block: "start" });
-$("method").onclick = $("about").onclick = methodology;
+$("method").onclick = methodology;
 $("dismiss").onclick = () => $("dialog").close();
 $("dialog").addEventListener("click", (e) => {
   if (e.target === $("dialog")) $("dialog").close();
@@ -822,7 +591,6 @@ document.addEventListener("click", (e) => {
         window.TourStats.open(world.id);
       }
     }
-    if (d.save) persistSave(d.save);
     if (d.open) detail(byId.get(d.open));
     if (d.live && player.has(d.live)) {
       $("dialog").close();
@@ -832,17 +600,9 @@ document.addEventListener("click", (e) => {
       selectSort(d.sort, true);
       document.querySelector(`[data-sort="${d.sort}"]`)?.focus({ preventScroll: true });
     }
-    if (d.drop) {
-      state[d.drop] = defaults[d.drop];
-      sync();
-    }
     if (trigger.id === "recover") {
-      if (!saved.size && state.saved) resetAll();
-      else {
-        state = { ...defaults, view: state.view, saved: state.saved };
-        sync();
-        focusSearch();
-      }
+      resetAll();
+      focusSearch();
     }
     return;
   }
@@ -852,21 +612,20 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (composing(e)) return;
   if ($("dialog").open || e.metaKey || e.ctrlKey || e.altKey) return;
-  if ($("player").open) return player.keydown(e);
+  if ($("player").open) {
+    if (e.key === "Tab" && e.target !== $("liveNext") && e.target.closest?.("button, a")) return;
+    return player.keydown(e);
+  }
   if (tourShortcut(e)) return;
   if (e.key === "Escape") {
     if (state.q) {
       e.preventDefault();
       clearQuery();
-    } else if (!$("filterArea").hidden) {
-      setFilterPanel(false);
-      $("filters").focus();
     } else if (state.map) {
       e.preventDefault();
       if (state.placeId) mapView.pick("");
       else toggleMap();
-    } else if (state.saved) resetAll();
-    else if (e.target === $("q")) $("q").blur();
+    } else if (e.target === $("q")) $("q").blur();
   }
   if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
     e.preventDefault();
@@ -875,34 +634,24 @@ document.addEventListener("keydown", (e) => {
   }
 });
 // Keep a shared query in the fragment so the host never receives it.
-// Saved items and searches within them stay in this browser.
+const searchRoute = /^#(?:(q|open|model|rank)=|map(?:=|&|$))/;
 function writeSearchLink() {
   if (location.protocol === "file:") return;
   const hash = location.hash;
-  if (
-    hash &&
-    !/^#(?:(q|open|rank)=|map(?:=|&|$))/.test(hash) &&
-    !(
-      hash === "#index" &&
-      (state.map ||
-        state.q ||
-        state.openSource ||
-        state.sort === "daily" ||
-        (state.sort === "visits" && state.dir === 1))
-    )
-  )
-    return;
+  if (hash && !searchRoute.test(hash) && hash !== "#index") return;
   const params = new URLSearchParams();
   if (state.q) params.set("q", state.q);
   if (state.openSource) params.set("open", "1");
-  if (state.sort === "daily" || ((state.q.trim() || state.dir === 1) && state.sort === "visits")) {
-    params.set("rank", state.sort === "daily" ? "trending" : "visits");
-    if (state.dir === 1) params.set("asc", "1");
+  if (state.model) params.set("model", state.model);
+  if (state.sort !== "relevance" && (state.sort !== "visits" || state.q.trim() || state.dir === 1)) {
+    params.set("rank", state.sort === "daily" ? "trending" : state.sort);
+    if (state.dir !== sortTypes[state.sort][2]) params.set("asc", state.dir === 1 ? "1" : "0");
   }
   const parts = [];
   if (state.map) parts.push("map" + (state.placeId ? "=" + encodeURIComponent(state.placeId) : ""));
   if (params.toString()) parts.push(params.toString());
-  const next = parts.length && !state.saved ? "#" + parts.join("&") : "";
+  const next = parts.length ? "#" + parts.join("&") : "";
+  if (hash === "#index" && !next) return;
   if (hash === next) return;
   // Some browsers throttle history updates while typing. Search still works.
   try {
@@ -911,9 +660,12 @@ function writeSearchLink() {
 }
 
 function readSearchLink() {
-  if (!/^#(?:(q|open|rank)=|map(?:=|&|$))/.test(location.hash) && location.hash) return;
+  if (location.hash && !searchRoute.test(location.hash)) return;
   const params = new URLSearchParams(location.hash.slice(1));
   const q = (params.get("q") || "").slice(0, 512);
+  const rank = params.get("rank");
+  const sort = rank === "trending" ? "daily"
+    : ["name", "place", "model", "visits"].includes(rank) ? rank : q.trim() ? "relevance" : "visits";
   state = {
     ...defaults,
     view: state.view,
@@ -921,26 +673,15 @@ function readSearchLink() {
     map: params.has("map"),
     placeId: params.get("map") || "",
     openSource: params.get("open") === "1",
-    sort:
-      params.get("rank") === "trending"
-        ? "daily"
-        : params.get("rank") === "visits"
-          ? "visits"
-          : q.trim()
-            ? "relevance"
-            : "visits",
+    model: WorldModels.filters.find(f => f.key === params.get("model"))?.key || "",
+    sort,
+    dir: params.has("asc") ? (params.get("asc") === "1" ? 1 : -1) : sortTypes[sort][2],
   };
-  if (["visits", "daily"].includes(state.sort) && params.get("asc") === "1") state.dir = 1;
   if ($("dialog").open) $("dialog").close();
-  setFilterPanel(false);
   sync();
   window.scrollTo(0, 0);
 }
 
-$("asOf").dateTime = date;
-$("asOf").textContent = shown(date);
-sortTypes.daily[1] = shown(date).split(",")[0];
-choices();
 function launchLink() {
   if (location.hash !== "#play") return false;
   history.replaceState(null, "", location.pathname + location.search);
@@ -951,7 +692,7 @@ function launchLink() {
 window.addEventListener("hashchange", () => {
   if (!launchLink()) readSearchLink();
 });
-if (/^#(?:(q|open|rank)=|map(?:=|&|$))/.test(location.hash)) readSearchLink();
+if (searchRoute.test(location.hash)) readSearchLink();
 else {
   sync();
   launchLink();

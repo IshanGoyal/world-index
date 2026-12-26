@@ -12,15 +12,14 @@
     <title>Tab Tourist</title>
     <link rel="stylesheet" href="src/style.css" />
     <link rel="stylesheet" href="src/map.css" />
-    <link rel="icon" href="world.svg" type="image/svg+xml" />
+    <link rel="icon" href="play/art/runner.png" type="image/png" />
   </head>
   <body>
     <a id="skip" class="skip" href="#index">Skip to worlds</a>
     <header>
       <div class="wrap nav">
         <button class="brand" id="home" aria-label="Tab Tourist home">
-          <img class="cap" src="world.svg" width="56" height="44" alt="Tab" />
-          <span class="word">tourist</span>
+          <img src="play/art/brand.webp" width="660" height="134" alt="Tab Tourist" />
         </button>
         <div class="search" role="search">
           <span data-icon="search"></span>
@@ -55,12 +54,6 @@
             <span data-icon="globe"></span>
             Map
           </button>
-          <button class="navbtn" id="saved" aria-label="Saved" aria-pressed="false">
-            <span data-icon="bookmark"></span>
-            <span>Saved</span>
-            <span id="nSaved"></span>
-          </button>
-          <span class="vr"></span>
           <button
             id="random"
             class="navbtn"
@@ -82,7 +75,6 @@
         aria-describedby="tourKeys"
       >
         <div id="scene"></div>
-        <div id="tourActions"></div>
         <div class="tourFoot">
           <button
             id="next"
@@ -91,7 +83,7 @@
             aria-label="Play live tour"
             title="Play five worlds here. Tab switches worlds."
           >
-            <kbd>TAB</kbd>
+            <kbd>Tab</kbd>
             Play tour
             <span data-icon="play"></span>
           </button>
@@ -173,118 +165,22 @@
       </section>
       <section id="index" aria-labelledby="heading">
         <div class="bar">
-          <h1 class="sr" id="heading">All worlds</h1>
-          <div class="ranking" role="group" aria-label="World rankings">
-            <button id="popular" aria-pressed="true">
-              <span data-icon="bars"></span>
-              Most visited
-            </button>
-            <button id="trending" aria-pressed="false">
-              <span data-icon="trend"></span>
-              Trending
-            </button>
-          </div>
+          <h1 id="heading" aria-live="polite" aria-atomic="true"><span id="count"></span> <span id="noun">worlds</span></h1>
           <div class="options">
-            <button
-              id="openSource"
-              class="ctrl"
-              aria-pressed="false"
-              title="Only worlds with an open-source code license"
-            >
-              <span data-icon="code"></span>
-              Open source
-            </button>
-            <button class="ctrl" id="filters" aria-expanded="false" aria-controls="filterArea">
-              <span data-icon="sliders"></span>
-              Filters
-              <span id="filterNum"></span>
-            </button>
+            <button id="openSource" aria-pressed="false" aria-label="Open source" title="Open source" data-icon="code"></button>
+            <label class="modelFilter" title="Filter by model">
+              <span data-icon="spark"></span><span id="modelLabel"></span>
+              <select id="model" aria-label="Filter by model"></select>
+            </label>
             <div class="views" role="group" aria-label="Layout">
-              <button
-                id="list"
-                aria-label="List view"
-                title="List view"
-                data-icon="list"
-                aria-pressed="true"
-              ></button>
-              <button
-                id="grid"
-                aria-label="Gallery view"
-                title="Gallery view"
-                data-icon="grid"
-                aria-pressed="false"
-              ></button>
+              <button id="list" title="List view" aria-label="List view" data-icon="list" aria-pressed="true"></button>
+              <button id="grid" title="Gallery view" aria-label="Gallery view" data-icon="grid" aria-pressed="false"></button>
             </div>
           </div>
         </div>
-        <div id="filterArea" hidden>
-          <label>
-            Activity
-            <div class="filter-select">
-              <select id="activity" aria-label="Activity"></select>
-              <span data-icon="chevron"></span>
-            </div>
-          </label>
-          <label>
-            Device
-            <div class="filter-select">
-              <select id="device" aria-label="Device">
-                <option value="">All devices</option>
-                <option value="touch">Touch supported</option>
-                <option value="limited">Limited touch</option>
-                <option value="desktop">Desktop only</option>
-                <option value="unknown">No device data</option>
-              </select>
-              <span data-icon="chevron"></span>
-            </div>
-          </label>
-          <label>
-            Country or region
-            <div class="filter-select">
-              <select id="country" aria-label="Country or region"></select>
-              <span data-icon="chevron"></span>
-            </div>
-          </label>
-          <label id="sortWrap">
-            Sort by
-            <div class="filter-select">
-              <select id="sort" aria-label="Rank worlds by"></select>
-              <span data-icon="chevron"></span>
-            </div>
-          </label>
-          <div class="checks">
-            <label>
-              <input id="measured" type="checkbox" />
-              Ranked only
-            </label>
-            <label>
-              <input id="multiple" type="checkbox" />
-              Multiplayer
-            </label>
-          </div>
-          <button class="text-btn" id="resetFilters">Reset filters</button>
-        </div>
-        <div id="applied" hidden></div>
         <button id="correction" class="text-btn" hidden></button>
-        <div class="meta">
-          <div class="numbers">
-            <span class="total">
-              <span id="count" aria-live="polite"></span>
-              <span id="noun">worlds</span>
-            </span>
-            <span id="sortLabel"></span>
-            <button id="about">
-              <span data-icon="info"></span>
-              <span id="coverage"></span>
-            </button>
-          </div>
-          <time id="asOf"></time>
-        </div>
         <div id="results"></div>
-        <div class="more">
-          <button id="more" class="ctrl" hidden>Show more</button>
-          <button class="text-btn" id="top" hidden>Back to top</button>
-        </div>
+        <button class="text-btn" id="top" hidden>Back to top</button>
       </section>
       <footer>
         <button id="method">Sources &amp; methodology</button>
@@ -325,7 +221,7 @@
           aria-label="Credits and licenses"
           title="Credits and licenses"
         >
-          <span data-icon="info"></span>
+          Credits
         </a>
         <a
           id="original"
@@ -336,8 +232,8 @@
           <span data-icon="out"></span>
         </a>
         <span id="liveCount"></span>
-        <button id="livePrev" type="button" aria-label="Previous game" title="Previous game">
-          <span data-icon="prev"></span>
+        <button id="livePrev" type="button" aria-label="Previous world" aria-keyshortcuts="Shift+Tab" title="Previous world (Shift + Tab)">
+          <span data-icon="prev"></span><kbd>Shift + Tab</kbd>
         </button>
         <button
           id="liveNext"
@@ -346,7 +242,7 @@
           aria-label="Next world"
           autofocus
         >
-          <kbd>TAB</kbd>
+          <kbd>Tab</kbd>
           Next
           <span data-icon="next"></span>
         </button>
@@ -354,22 +250,23 @@
       <div class="flightView">
         <div id="screen"></div>
         <div id="loading" class="waiting">
-          <img src="world.svg" width="68" height="54" alt="" />
+          <img src="play/art/runner.png" width="68" height="54" alt="" />
           <span id="loadText" role="status"></span>
           <button id="retry" type="button" hidden>Try again</button>
         </div>
       </div>
     </dialog>
-    <div id="notice" role="status" aria-live="polite"></div>
     <noscript>Enable JavaScript to search this catalog.</noscript>
     <script src="data/catalog.js"></script>
     <script src="src/search.js"></script>
+    <script src="src/models.js"></script>
     <script src="src/engine.js"></script>
     <script src="src/tour.js"></script>
     <script src="src/telemetry.js"></script>
     <script src="src/player.js"></script>
     <script src="src/places.js"></script>
     <script src="src/map.js"></script>
+    <script src="play/art.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>

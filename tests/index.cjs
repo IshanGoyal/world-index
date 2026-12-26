@@ -10,12 +10,14 @@ const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
 assert.deepEqual(scripts, [
   "data/catalog.js",
   "src/search.js",
+  "src/models.js",
   "src/engine.js",
   "src/tour.js",
   "src/telemetry.js",
   "src/player.js",
   "src/places.js",
   "src/map.js",
+  "play/art.js",
   "src/app.js",
 ]);
 
@@ -23,12 +25,14 @@ assert.deepEqual(scripts, [
 const [
   source,
   search,
+  modelSource,
   engine,
   tourSource,
   telemetrySource,
   playerSource,
   placesSource,
   mapSource,
+  artSource,
   app,
 ] = scripts.map(read);
 const data = JSON.parse(source.split("const catalog = ")[1].trim().replace(/;$/, ""));
@@ -65,6 +69,8 @@ for (const override of [
 require("./search.cjs");
 require("./rankings.cjs");
 const E = require("../src/engine.js");
+const models = require("../src/models.js");
+const art = require("../play/art.js");
 const worlds = E.prepare(orig),
   N = worlds.length;
 const basic = { q: "", sort: "visits", dir: -1 };
@@ -106,7 +112,7 @@ for (const w of worlds) {
   assert.equal(!!w.imageSource, !!pics[w.id], w.name);
 }
 
-// Every illustrated world gets one stop, including those beyond the first page.
+// Every illustrated world gets one stop, irrespective of its rank.
 const deck = require("../src/tour.js").create(worlds, data.featured);
 const illustrated = worlds.filter((w) => w.imageSource);
 const stops = [];
@@ -250,6 +256,7 @@ const bridge = run({ q: "Golden Gate Bridge" }).rows;
 assert.equal(bridge.find((w) => w.url === "https://sfroadzipper.com/").phone, "touch");
 assert.equal(bridge.find((w) => w.url === "https://cargoshipcaptain.com/").phone, "limited");
 let sorts = 0;
+const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 for (const key of Object.keys(E.sortTypes).filter((k) => k !== "relevance"))
   for (const dir of [1, -1])
     for (const filter of [
@@ -259,6 +266,8 @@ for (const key of Object.keys(E.sortTypes).filter((k) => k !== "relevance"))
       { device: "touch" },
       { multiple: true },
       { openSource: true },
+      { model: "unknown" },
+      { model: "claude", openSource: true },
       { activity: "Drive" },
       { country: "United States" },
       { measured: true },
@@ -279,6 +288,8 @@ for (const key of Object.keys(E.sortTypes).filter((k) => k !== "relevance"))
           assert((val - prev) * dir >= 0, key);
           if (val === prev) assert.equal(ranks[i], ranks[i - 1]);
         }
+        if (i > 0 && typeof val === "string")
+          assert(collator.compare(val, E.value(rows[i - 1], key)) * dir >= 0, key);
       }
       sorts++;
     }
@@ -330,12 +341,15 @@ const el = (id, tag = "body") => ({
 const elements = Object.fromEntries(
   [...html.matchAll(/<([\w-]+)\b[^>]*\sid="([\w-]+)"/g)].map(([, tag, key]) => [key, el(key, tag)]),
 );
-elements.filterArea.hidden = true;
-for (const k of ["measured", "multiple"]) elements[k].type = "checkbox";
+for (const id of [
+  "filterArea", "filters", "activity", "device", "country", "sort", "measured", "multiple",
+  "resetFilters", "saved", "nSaved", "asOf", "more", "popular", "trending",
+])
+  assert(!elements[id], `Obsolete control #${id}`);
 const tourLaunches = [];
 elements.enter.click = () => tourLaunches.push(elements.enter.href);
 let selection = "",
-  mem = new Map(),
+  mem = new Map([["worldindex.saved.1", JSON.stringify(data.featured)]]),
   launches = 0;
 const ctx = vm.createContext({
   document: {
@@ -389,16 +403,20 @@ ctx.document.activeElement = ctx.document.body;
 const evaluate = (code) => vm.runInContext(code, ctx);
 evaluate(source);
 evaluate(search);
+evaluate(modelSource);
 evaluate(engine);
 evaluate(tourSource);
 evaluate(telemetrySource);
 evaluate(playerSource);
 evaluate(placesSource);
 evaluate(mapSource);
+evaluate(artSource);
 evaluate(app);
 const results = () => elements.results.innerHTML;
-const itemCount = () => results().match(/data-row="/g)?.length || 0;
-assert.equal(itemCount(), 30);
+const rowIds = () => [...results().matchAll(/data-row="([^"]+)"/g)].map((m) => m[1]);
+const itemCount = () => rowIds().length;
+const expectedIds = (options) => run(options).rows.map((w) => w.id);
+assert.deepEqual(rowIds(), expectedIds({}));
 assert.equal(elements.count.textContent, String(N));
 assert(!elements.featured.hidden);
 assert.match(html, /<a\b[^>]*id="enter"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
@@ -410,8 +428,34 @@ function checkLinks(markup, count) {
   for (const link of links) assert.match(link, /target="_blank" rel="noopener noreferrer"/);
   assert.equal((markup.match(/data-open="/g) || []).length, count);
 }
-checkLinks(elements.scene.innerHTML + elements.tourActions.innerHTML, 1);
-checkLinks(results(), 30);
+function checkDirectory() {
+  checkLinks(results(), N);
+  const rows = run({}).rows;
+  assert.deepEqual(rowIds(), rows.map((w) => w.id));
+  assert(!/data-save=|class="placeholder|Show \d+ more|Load time|Rating|Device|Dec 25/i.test(results()));
+  const images = [...results().matchAll(/<img [^>]*src="([^"]+)"[^>]*>/g)];
+  assert.deepEqual(images.map((m) => m[1]), rows.map((w) => art.path(w, data.featured)).filter(Boolean));
+  for (const [img] of images) assert.match(img, /loading="lazy"/);
+  const credits = [...results().matchAll(/<button [^>]*data-open="([^"]+)"[^>]*>([^<]+)<\/button>/g)];
+  assert.deepEqual(credits.map((m) => m[1]), rowIds());
+}
+checkLinks(elements.scene.innerHTML, 1);
+checkDirectory();
+const modelCells = [...results().matchAll(/<td class="model">(.+?)<\/td>/g)];
+assert.equal(modelCells.length, N);
+for (const [i, w] of run({}).rows.entries()) {
+  const label = models.label(w);
+  if (label) assert.equal(modelCells[i][1], label, w.name);
+  else assert.match(modelCells[i][1], /aria-label="Not reported"/, w.name);
+}
+let removed = false;
+ctx.document.error({
+  target: {
+    matches: (selector) => selector === "img.preview",
+    remove() { removed = true; },
+  },
+});
+assert(removed, "A missing preview should leave only the world’s text");
 assert(!results().includes("undefined"));
 
 // Simulate keydown and focus changes, leaving native Tab traversal to browser checks.
@@ -441,8 +485,8 @@ function expectStop(index) {
   assert(elements.announce.textContent.includes(`${w.name} by ${w.maker}`));
   assert(elements.scene.innerHTML.includes(`src="${deck.photo(w)}"`));
   assert(elements.scene.innerHTML.includes(`href="${w.url.replaceAll("&", "&amp;")}"`));
-  assert(elements.tourActions.innerHTML.includes(`data-open="${w.id}"`));
-  assert(elements.tourActions.innerHTML.includes(`data-save="${w.id}"`));
+  assert(elements.scene.innerHTML.includes(`data-open="${w.id}"`));
+  assert(!elements.scene.innerHTML.includes("data-save="));
   assert(elements.preload.innerHTML.includes(`src="${deck.photo(next)}"`));
   assert.equal((elements.preload.innerHTML.match(/<img /g) || []).length, 1);
 }
@@ -457,6 +501,10 @@ const liveNames = enabled.map((game) => orig.find((w) => w.id === game.id).name)
 const totalLive = enabled.length;
 const hasLive = totalLive > 0;
 const firstLive = `1 / ${totalLive}`;
+const previousButton = html.match(/<button\b[^>]*id="livePrev"[\s\S]*?<\/button>/)?.[0];
+assert.match(previousButton, /aria-keyshortcuts="Shift\+Tab"/);
+assert.match(previousButton, /<kbd>Shift \+ Tab<\/kbd>/);
+assert.match(html, /id="liveNext"[^>]*aria-keyshortcuts="Tab"/);
 assert.equal(!elements.next.disabled, hasLive);
 assert.equal(key("Tab"), hasLive);
 if (hasLive) {
@@ -469,8 +517,12 @@ if (hasLive) {
   assert.equal(elements.liveCount.textContent, firstLive);
   assert(key("Tab"));
   assert.equal(elements.liveTitle.textContent, liveAt(1));
-  assert(!key("Tab", { shiftKey: true }));
-  elements.livePrev.onclick();
+  assert(!key("Tab", { shiftKey: true, target: { tagName: "A", closest: () => elements.credits } }));
+  for (const option of ["ctrlKey", "metaKey", "altKey", "isComposing", "defaultPrevented"])
+    assert(!key("Tab", { shiftKey: true, [option]: true }), option);
+  assert(key("Tab", { shiftKey: true, repeat: true }));
+  assert.equal(elements.liveTitle.textContent, liveAt(1));
+  assert(key("Tab", { shiftKey: true }));
   assert.equal(elements.liveTitle.textContent, liveAt(0));
   assert.equal(elements.liveCount.textContent, firstLive);
   elements.livePrev.onclick();
@@ -527,10 +579,7 @@ for (const option of [
 ])
   assert(!key("Tab", { [option]: true }), option);
 assert(!key("Tab", { keyCode: 229 }));
-elements.filters.onclick();
-assert(!key("Tab"));
-elements.filters.onclick();
-for (const control of [elements.q, elements.sort, elements.enter, elements.next]) {
+for (const control of [elements.q, elements.model, elements.openSource, elements.enter, elements.next]) {
   control.focus();
   assert(!key("Tab"), control.id);
 }
@@ -559,7 +608,7 @@ assert.equal(ctx.document.activeElement, elements.q);
 assert(!key("Tab"));
 stage.focus();
 assert(!key("Tab")); // Focusing the stage again does not re-arm a cancelled tour.
-elements.about.onclick();
+elements.method.onclick();
 assert(elements.dialog.open);
 assert(!key("Tab", { target: ctx.document.body }));
 assert(!key("Escape"));
@@ -587,108 +636,136 @@ expectStop(0);
 assert.deepEqual(tourLaunches, [stops[1].url]);
 console.log("Tour navigation, launch targets, focus, Escape and touch gestures passed.");
 
-// The tour follows eligibility, independent of the ranking or the page limit.
-elements.country.onchange({ target: { value: "Colombia" } });
+// Model and source filters apply to every view, including the preview carousel.
+function selectModel(model) {
+  elements.model.value = model;
+  elements.model.onchange({ target: elements.model });
+}
+function clickSort(sort) {
+  assert(results().includes(`data-sort="${sort}"`));
+  ctx.document.click({
+    target: { closest: () => ({ tagName: "BUTTON", dataset: { sort } }) },
+  });
+}
+function ranking(sort, dir, hash) {
+  assert.equal(evaluate("state.sort"), sort);
+  assert.equal(evaluate("state.dir"), dir);
+  assert.equal(ctx.location.hash, hash);
+  assert.deepEqual(rowIds(), expectedIds({
+    sort, dir, q: evaluate("state.q"), openSource: evaluate("state.openSource"),
+  }));
+}
+selectModel("gemini");
+assert.equal(itemCount(), 1);
 assert.equal(elements.step.textContent, "01 / 01");
-assert(elements.scene.innerHTML.includes("Bogotown"));
+assert(elements.scene.innerHTML.includes("Sete Colinas"));
 assert.equal(elements.preload.innerHTML, "");
 assert.equal(!elements.next.disabled, hasLive);
 assert(elements.previous.disabled && elements.forward.disabled);
 assert.equal(key("Tab", { target: ctx.document.body }), hasLive);
 if (hasLive) assert(key("Escape"));
-elements.country.onchange({ target: { value: "Austria" } });
-assert(stage.hidden && itemCount() > 0);
+elements.openSource.onclick();
+assert(stage.hidden && elements.random.disabled);
+assert.equal(itemCount(), 0);
 assert(!key("Tab", { target: ctx.document.body }));
-elements.resetFilters.onclick();
+elements.openSource.onclick();
+assert.deepEqual(
+  [...elements.model.innerHTML.matchAll(/value="([^"]*)"/g)].map((m) => m[1]),
+  ["", ...models.filters.map((f) => f.key)],
+);
+for (const { key: model, label } of models.filters) {
+  selectModel(model);
+  assert.equal(ctx.location.hash, "#model=" + model);
+  ctx.window.hashchange();
+  assert.equal(elements.modelLabel.textContent, label);
+  const matches = run({}).rows.filter((w) => models.matches(w, model));
+  assert.deepEqual(rowIds(), matches.map((w) => w.id));
+  assert.equal(elements.count.textContent, String(matches.length));
+  if (model === "claude" || model === "gpt") assert(results().includes("Sweet Roam"));
+  if (model === "claude" || model === "gemini") assert(results().includes("Sete Colinas"));
+  elements.openSource.onclick();
+  assert.equal(ctx.location.hash, "#open=1&model=" + model);
+  ctx.window.hashchange();
+  assert.deepEqual(rowIds(), matches.filter((w) => w.license).map((w) => w.id));
+  assert.equal(elements.model.value, model);
+  elements.openSource.onclick();
+}
+ctx.location.hash = "#model=made-up";
+ctx.window.hashchange();
+assert.equal(elements.model.value, "");
+assert.equal(itemCount(), N);
+elements.home.onclick();
 expectStop(0);
+assert.equal(elements.model.value, "");
 assert.equal(!elements.next.disabled, hasLive);
 assert(!elements.previous.disabled && !elements.forward.disabled);
 
-// Daily clicks and total clicks have distinct controls, date labels and shareable links.
-function ranking(sort, coverage, hash) {
-  assert.equal(elements.sort.value, sort);
-  assert.equal(elements.popular.attrs["aria-pressed"], String(sort === "visits"));
-  assert.equal(elements.trending.attrs["aria-pressed"], String(sort === "daily"));
-  assert.equal(elements.coverage.textContent, coverage);
-  assert.equal(ctx.location.hash, hash);
-}
-ranking("visits", "24 ranked · Total clicks", "");
-assert.equal(elements.asOf.dateTime, data.date);
-assert.equal(elements.asOf.textContent, "Dec 25, 2026");
+// Existing public ranking URLs still work without adding a second dated column.
+ranking("visits", -1, "");
 ctx.location.hash = "#index";
-evaluate('selectSort("visits", true)');
-ranking("visits", "24 ranked · Total clicks", "#rank=visits&asc=1");
+clickSort("visits");
+ranking("visits", 1, "#rank=visits&asc=1");
 ctx.window.hashchange();
 assert.equal(evaluate("state.dir"), 1);
-assert.equal(elements.sortLabel.textContent, "Fewest visits");
-elements.popular.onclick();
-ranking("visits", "24 ranked · Total clicks", "");
-elements.forward.onclick();
-elements.trending.onclick();
-ranking("daily", "24 ranked · Daily clicks", "#rank=trending");
-assert.equal(elements.sortLabel.textContent, "Trending");
-assert(elements.sortLabel.hidden);
-assert.match(results(), /data-sort="daily"[^>]*>Dec 25/);
-assert.match(results(), /class="metric col-1 activeMobile highlighted">1,190<\/td>/);
+clickSort("visits");
+ranking("visits", -1, "");
+ctx.location.hash = "#rank=trending";
+ctx.window.hashchange();
+ranking("daily", -1, "#rank=trending");
+assert.match(results(), /data-sort="daily"/);
+assert(results().includes("1,190") && !results().includes("Dec 25"));
 assert.match(results(), /Bike Around NYC[\s\S]+Muterin Jakarta/);
+elements.forward.onclick();
 expectStop(1);
 elements.grid.onclick();
-assert.match(results(), /<span>Dec 25<\/span><span>1,190<\/span>/);
+assert(!results().includes("Dec 25"));
 elements.list.onclick();
-evaluate('selectSort("daily", true)');
-ranking("daily", "24 ranked · Daily clicks", "#rank=trending&asc=1");
-assert(!elements.sortLabel.hidden);
-assert.equal(elements.sortLabel.textContent, "Fewest daily");
+clickSort("daily");
+ranking("daily", 1, "#rank=trending&asc=1");
 ctx.window.hashchange();
 assert.equal(evaluate("state.dir"), 1);
 assert.match(results(), /aria-sort="ascending"/);
-elements.trending.onclick();
-assert.equal(evaluate("state.dir"), -1);
+clickSort("daily");
 elements.openSource.onclick();
-ranking("daily", "9 ranked · Daily clicks", "#open=1&rank=trending");
+ranking("daily", -1, "#open=1&rank=trending");
 const licensedStops = stops.filter((w) => w.license);
+const position = licensedStops.findIndex((w) => w.url === elements.enter.href);
+assert(position >= 0);
 for (let i = 0; i < licensedStops.length; i++) {
-  assert.equal(elements.enter.href, licensedStops[(i + 1) % licensedStops.length].url);
+  assert.equal(elements.enter.href, licensedStops[(i + position) % licensedStops.length].url);
   elements.forward.onclick();
 }
 assert(key("Escape"));
-elements.q.input({ target: { value: "London" } });
-assert(stage.hidden);
-elements.trending.onclick();
-assert.equal(ctx.location.hash, "#q=London&open=1&rank=trending");
-ctx.window.hashchange();
-assert.equal(elements.q.value, "London");
-assert.equal(elements.openSource.attrs["aria-pressed"], "true");
-assert.equal(elements.sort.value, "daily");
-elements.popular.onclick();
-assert.equal(ctx.location.hash, "#q=London&open=1&rank=visits");
-ctx.window.hashchange();
-assert.equal(elements.sort.value, "visits");
+for (const [rank, sort] of [["trending", "daily"], ["visits", "visits"]]) {
+  const link = `#q=London&open=1&rank=${rank}`;
+  ctx.location.hash = link;
+  ctx.window.hashchange();
+  assert(stage.hidden);
+  assert.equal(elements.q.value, "London");
+  assert.equal(elements.openSource.attrs["aria-pressed"], "true");
+  ranking(sort, -1, link);
+}
 elements.clear.onclick();
-ranking("visits", "9 ranked · Total clicks", "#open=1");
-elements.saved.onclick();
-elements.trending.onclick();
-assert.equal(ctx.location.hash, "");
-assert(stage.hidden);
+ranking("visits", -1, "#open=1");
 elements.home.onclick();
-ranking("visits", "24 ranked · Total clicks", "");
+ranking("visits", -1, "");
 expectStop(0);
-console.log("Tour filters, Trending, click labels and shared sort direction passed.");
+console.log("Tour filters, model families, legacy rankings and shared sort direction passed.");
 
-elements.more.onclick();
-assert.equal(itemCount(), 60);
 checkLaunch(elements.next.onclick);
 expectStop(0);
 elements.forward.onclick();
 expectStop(1);
-assert.equal(itemCount(), 60);
+assert.equal(itemCount(), N);
 elements.grid.onclick();
 expectStop(1);
-checkLinks(results(), 60);
-assert(results().includes('class="gallery"'));
-assert.equal(itemCount(), 60);
+checkDirectory();
+assert.equal((results().match(/class="tile"/g) || []).length, N);
+selectModel("gpt");
+assert.deepEqual(new Set(rowIds()), new Set(expectedIds({ model: "gpt" })));
+selectModel("");
 elements.list.onclick();
-assert(results().includes("<table>"));
+assert(results().includes("<table"));
 elements.q.input({ target: { value: "Kōenji" } });
 assert(results().includes("Kōenji Station"));
 assert(elements.featured.hidden);
@@ -701,45 +778,41 @@ assert.equal(launches, 0);
 elements.clear.onclick();
 expectStop(0);
 assert(!elements.random.disabled);
-assert.equal(itemCount(), 30);
-elements.filters.onclick();
-assert(!elements.filterArea.hidden);
-elements.country.onchange({ target: { value: "Singapore" } });
-assert(results().includes("Fly Around SG"));
-elements.resetFilters.onclick();
-assert.equal(itemCount(), 30);
-elements.home.onclick();
-for (const key of Object.keys(E.sortTypes).filter((k) => k !== "relevance")) {
-  elements.sort.onchange({ target: { value: key } });
-  assert(!results().includes("undefined"));
-  assert.equal((results().match(/aria-sort=/g) || []).length, 1, key);
-  assert.equal((results().match(/class="metric col-\d activeMobile/g) || []).length, 31, key);
-  evaluate(`selectSort('${key}',true)`);
-  assert.equal(itemCount(), 30);
+assert.equal(itemCount(), N);
+
+const columns = ["name", "place", "model", "visits"];
+assert.deepEqual([...results().matchAll(/data-sort="([^"]+)"/g)].map((m) => m[1]), columns);
+assert.equal((results().match(/class="carets"/g) || []).length, columns.length);
+for (const sort of columns) {
+  const first = E.sortTypes[sort][2];
+  for (const dir of [first, -first]) {
+    clickSort(sort);
+    assert(!results().includes("undefined"));
+    assert.equal((results().match(/aria-sort="(?:ascending|descending)"/g) || []).length, 1, sort);
+    assert(results().includes(`aria-sort="${dir === 1 ? "ascending" : "descending"}"`));
+    assert.deepEqual(rowIds(), expectedIds({ sort, dir }), sort);
+    if (sort !== "visits") {
+      const link = "#rank=" + sort + (dir === 1 ? "" : "&asc=0");
+      assert.equal(ctx.location.hash, link);
+      ctx.window.hashchange();
+      ranking(sort, dir, link);
+    }
+  }
 }
 elements.home.onclick();
-elements.saved.onclick();
-assert(results().includes("No saved worlds yet"));
-assert(stage.hidden);
-evaluate("persistSave(featured[0])");
-assert(stage.hidden);
-assert.equal(itemCount(), 1);
-assert(results().includes("Ride Around SF"));
-assert.equal([...mem.values()][0], JSON.stringify([data.featured[0]]));
-evaluate("persistSave(featured[0])");
-assert.equal(itemCount(), 0);
-assert.equal([...mem.values()][0], "[]");
-elements.home.onclick();
-elements.about.onclick();
+elements.method.onclick();
 assert(elements.panel.innerHTML.includes("About the rankings"));
 elements.dismiss.onclick();
 assert(!elements.dialog.open);
-for (let i = 0; i < worlds.length; i++) {
-  const w = worlds[i];
-  evaluate("detail(worlds[" + i + "])");
+for (const w of worlds) {
+  ctx.document.click({
+    target: { closest: () => ({ tagName: "BUTTON", dataset: { open: w.id } }) },
+  });
+  assert(elements.dialog.open);
   const page = elements.panel.innerHTML;
   assert(!page.includes("undefined") && !page.includes("[object Object]"), w.name);
   assert(page.includes('id="panelTitle"'));
+  assert(!page.includes("data-save="), w.name);
   assert.equal(page.includes("Creator unconfirmed"), !w.maker);
   assert(page.includes(w.url.replaceAll("&", "&amp;")), w.name);
   assert(page.includes(w.evidence.url), w.name);
@@ -752,9 +825,10 @@ for (let i = 0; i < worlds.length; i++) {
   if (w.name === "Lagos Life") assert(page.includes("across 3 cities"));
   if (w.name === "Swingverse")
     assert(page.includes("Unique devices") && !page.includes("500,000 players"));
+  elements.dismiss.onclick();
 }
 console.log(
-  `Passed unit tests for the HTML of all ${N} detail panels, saving, filters, search, zero results, sort controls and both layouts.`,
+  `Passed unit tests for the HTML of all ${N} detail panels, source credits, search, zero results, sort controls and both layouts.`,
 );
 for (const [id, b] of Object.entries(pics)) {
   assert(worlds.some((w) => w.id === id));
@@ -768,8 +842,10 @@ evaluate("readSearchLink()");
 assert.equal(elements.q.value, "Golden Gate Bridge");
 assert(results().includes("Road Zipper"));
 assert(results().includes("Bay Pilot"));
-elements.device.onchange({ target: { value: "touch" } });
-assert(results().includes("Road Zipper") && !results().includes("Bay Pilot"));
+selectModel("claude");
+assert(!results().includes("Road Zipper") && !results().includes("Bay Pilot"));
+selectModel("gpt");
+assert(results().includes("Road Zipper") && results().includes("Bay Pilot"));
 elements.home.onclick();
 assert.equal(ctx.location.hash, "");
 // Keyboard navigation to the results must not prevent sharing the next search.
@@ -790,19 +866,10 @@ assert(!elements.dialog.open);
 elements.dismiss.onclick();
 elements.q.input({ target: { value: "Kōenji & 多摩" } });
 assert.equal(new URLSearchParams(ctx.location.hash.slice(1)).get("q"), "Kōenji & 多摩");
-elements.saved.onclick();
-elements.q.input({ target: { value: "private search" } });
-assert.equal(ctx.location.hash, "");
 elements.home.onclick();
-ctx.localStorage.setItem = () => {
-  throw Error("Storage unavailable");
-};
-evaluate("persistSave(featured[1])");
-assert.match(elements.notice.textContent, /unavailable/);
-assert(evaluate("saved.has(featured[1])"));
-console.log("Shared links, limited touch and in-memory bookmarks passed.");
-evaluate("detail(worlds[0]);persistSave(worlds[0].id)");
-assert.equal(elements.notice.parentElement, elements.dialog);
+assert.equal(ctx.location.hash, "");
+assert.equal(mem.get("worldindex.saved.1"), JSON.stringify(data.featured));
+console.log("Shared links, model filters and legacy storage preservation passed.");
 assert.deepEqual(run({ q: "multiplayer" }).rows, run({ multiple: true }).rows);
 const touchTokyo = run({ q: "Tokyo", sort: "phone", device: "touch" }).rows;
 assert(touchTokyo.length && touchTokyo.every((w) => w.phone === "touch"));
@@ -812,7 +879,7 @@ assert.equal(ctx.location.hash, "#open=1");
 assert.equal(elements.count.textContent, String(summary.openSource));
 elements.q.input({ target: { value: "london biek" } });
 assert.equal(ctx.location.hash, "#q=london+biek&open=1");
-assert.equal(elements.sort.value, "relevance");
+assert.equal(evaluate("state.sort"), "relevance");
 assert.match(elements.correction.textContent, /london bike/);
 elements.correction.onclick();
 assert.equal(elements.q.value, "london bike");
@@ -820,13 +887,13 @@ assert(elements.correction.hidden);
 evaluate("readSearchLink()");
 assert.equal(elements.openSource.attrs["aria-pressed"], "true");
 assert(results().includes("Boris Bikes"));
-elements.sort.onchange({ target: { value: "rating" } });
+clickSort("model");
 elements.q.input({ target: { value: "london" } });
-assert.equal(elements.sort.value, "rating");
-elements.resetFilters.onclick();
+assert.equal(evaluate("state.sort"), "model");
+elements.openSource.onclick();
 assert.equal(elements.openSource.attrs["aria-pressed"], "false");
-assert.equal(ctx.location.hash, "#q=london");
-console.log("Modal storage warning, multiplayer search and device ordering passed.");
+assert.equal(new URLSearchParams(ctx.location.hash.slice(1)).get("q"), "london");
+console.log("Search correction, active sort, multiplayer search and device ordering passed.");
 
 // The map counts settings, once per listing, without borrowing countries from
 // ambiguous names or treating matches in the search text as additional pins.
@@ -889,7 +956,12 @@ assert.match(elements.mapItems.innerHTML, /data-place="london"/);
 elements.openSource.onclick();
 assert.equal(ctx.location.hash, "#map&q=london&open=1");
 assert(elements.mapTotals.textContent.includes("of " + elements.count.textContent + " "));
-elements.saved.onclick();
+selectModel("claude");
+assert.equal(ctx.location.hash, "#map&q=london&open=1&model=claude");
+ctx.window.hashchange();
+assert(elements.mapItems.innerHTML.includes('data-place="london"'));
+assert(elements.mapTotals.textContent.includes("of " + elements.count.textContent + " "));
+elements.home.onclick();
 assert.equal(ctx.location.hash, "");
 ctx.location.hash = "#map=missing";
 ctx.window.hashchange();
@@ -910,7 +982,7 @@ checkLaunch(ctx.window.hashchange);
 assert.equal(ctx.location.hash, "");
 
 // Activity should describe a completed search once, without reporting input
-// strings, user bookmarks, source links or every keystroke.
+// strings, source links or every keystroke.
 elements.home.onclick();
 const reports = [],
   timers = new Map();
@@ -946,8 +1018,8 @@ assert.deepEqual(reports.pop(), ["search", 0, false]);
 typeSearch("private");
 typeSearch("");
 assert.equal(timers.size, 0);
-elements.saved.onclick();
 typeSearch("private");
+elements.home.onclick();
 assert.equal(timers.size, 0);
 assert.equal(reports.length, 2);
-console.log("Search debounce, early launch, saved search and outbound link attribution passed.");
+console.log("Search debounce, early launch, cancelled search and outbound link attribution passed.");

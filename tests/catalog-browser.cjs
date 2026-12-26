@@ -1,0 +1,111 @@
+"use strict";
+
+// Against the local built site. The separate gameplay suite starts real
+// games. This check needs only the catalog and the player's header.
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const { worlds } = require("../scripts/live-worlds.cjs").inputs();
+const models = require("../src/models.js");
+const root = "http://127.0.0.1:8023";
+
+async function check(browser, mobile) {
+  const viewport = mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 };
+  const context = await browser.newContext({ viewport, isMobile:mobile, hasTouch:mobile, serviceWorkers:"block" });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  const act = el => mobile ? el.tap() : el.click();
+  const rows = page.locator("#results [data-row]");
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route("**/*", route => {
+    const url = new URL(route.request().url());
+    return url.origin === root && !url.pathname.startsWith("/_worlds/") ? route.continue() : route.abort();
+  });
+  async function layout(view) {
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert(width <= viewport.width + 1, view + " overflowed at " + viewport.width + "px");
+    if (view !== "Player") {
+      assert.equal(await page.locator("#more, #saved, #filters, #results .placeholder, #results .mapref, #results [data-icon=globe]").count(), 0);
+    }
+  }
+  async function inventory(key = "", open = false) {
+    const expected = worlds.filter(w => models.matches(w,key) && (!open || w.license)).map(w => w.id);
+    const ids = await rows.evaluateAll(items => items.map(row => row.dataset.row));
+    assert.deepEqual(ids.sort(),expected.sort(),"wrong worlds for model " + (key || "all") + ", open source " + open);
+  }
+  try {
+    await page.goto(root + "/catalog.html", { waitUntil:"domcontentloaded" });
+    await rows.first().waitFor();
+    assert.equal(worlds.length,257);
+    await inventory();
+    await layout("List");
+    assert.equal(await rows.locator(".worldLink[href]").count(),worlds.length);
+    for (const field of ["name","place","model","visits"]) {
+      const button = page.locator('th [data-sort="' + field + '"]');
+      assert.equal(await button.count(),1);
+      if (mobile && !await button.isVisible()) continue;
+      const direction = () => button.evaluate(el => el.closest("th").getAttribute("aria-sort"));
+      await act(button);
+      const first = await direction();
+      assert.match(first,/^(ascending|descending)$/);
+      const top = await rows.first().getAttribute("data-row");
+      await act(button);
+      assert.equal(await direction(),first === "ascending" ? "descending" : "ascending");
+      assert.notEqual(await rows.first().getAttribute("data-row"),top,field + " did not reorder the table");
+    }
+    const select = page.locator("select#model");
+    const open = page.locator("#openSource");
+    for (const key of ["claude","gpt","gemini","unknown","known"]) {
+      await select.selectOption(key);
+      await inventory(key);
+    }
+    await act(open);
+    await inventory("known",true);
+    await select.selectOption("");
+    await inventory("",true);
+    await act(open);
+    await inventory();
+    await act(page.locator("#grid"));
+    await page.locator("#results .tile").first().waitFor();
+    await layout("Gallery");
+    await inventory();
+    await act(page.locator("#list"));
+    await page.locator("#results table").waitFor();
+    await page.locator("#q").fill("Swingverse");
+    await page.waitForFunction(() => document.querySelectorAll("#results [data-row]").length === 1);
+    const result = rows.first();
+    assert.equal((await result.locator(".worldLink").innerText()).trim(),"Swingverse");
+    await act(result.locator(".creator"));
+    await page.locator("#dialog[open]").waitFor();
+    assert.match(await page.locator("#dialog").innerText(),/Swingverse/);
+    assert.equal(context.pages().length,1);
+    await layout("Details");
+    await page.goto(root + "/index.html", { waitUntil:"domcontentloaded" });
+    const previous = page.locator("#livePrev");
+    await previous.waitFor();
+    assert.equal(await previous.getAttribute("aria-keyshortcuts"),"Shift+Tab");
+    if (!mobile) {
+      const keycap = previous.locator("kbd");
+      await keycap.waitFor();
+      assert.match(await keycap.innerText(),/shift\s*\+\s*tab/i);
+      const box = await keycap.boundingBox();
+      assert(box && box.x >= 0 && box.x + box.width <= viewport.width);
+    }
+    await layout("Player");
+    assert.deepEqual(errors,[]);
+    console.log(mobile ? "Touch" : "Desktop", "catalog and player header passed");
+  } finally {
+    await context.close();
+  }
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    const mode = process.argv[2];
+    for (const mobile of mode === "desktop" ? [false] : mode === "touch" ? [true] : [false,true])
+      await check(browser,mobile);
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

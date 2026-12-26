@@ -1,12 +1,15 @@
 name: Test the player preview
 on:
   push:
-    branches: [design/tab-tourist, perf/instant-tour]
+    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft]
     paths:
       - "index.html"
       - "catalog.html"
       - "play/**"
-      - "src/player.js"
+      - "src/**"
+      - "tests/catalog-browser.cjs"
+      - "tests/index.cjs"
+      - "tests/models.cjs"
       - "tests/play-browser.cjs"
       - "tests/art.cjs"
       - ".github/workflows/test-design.yml"
@@ -24,7 +27,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-      - run: node --test tests/index.cjs tests/player.cjs tests/travel.cjs tests/art.cjs
+      - run: node --test tests/index.cjs tests/player.cjs tests/travel.cjs tests/art.cjs tests/models.cjs
       - run: node scripts/build.cjs
       - name: Check real in-game navigation and the directory
         run: |
@@ -33,4 +36,5 @@ jobs:
           python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/catalog-browser.cjs "${{ matrix.device }}"
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/play-browser.cjs "${{ matrix.device }}"
