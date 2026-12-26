@@ -7,7 +7,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       name="description"
-      content="Press Tab to discover your next browser world. Explore by city, creator or activity, then enter in a new tab."
+      content="Press Tab to play a world, then Tab again to jump to the next. Explore the full index by city, creator or activity."
     />
     <title>Tab Tourist</title>
     <link rel="stylesheet" href="src/style.css" />
@@ -66,39 +66,45 @@
       <section
         id="featured"
         tabindex="-1"
-        aria-label="World tour"
+        aria-label="Featured worlds"
         aria-roledescription="carousel"
         aria-describedby="tourKeys"
       >
         <div id="scene"></div>
         <div id="tourActions"></div>
         <div class="tourFoot">
+          <button
+            id="next"
+            type="button"
+            aria-keyshortcuts="Tab"
+            aria-label="Play live tour"
+            title="Play five worlds here. Tab switches worlds."
+          >
+            <kbd>TAB</kbd>
+            Play tour
+            <span data-icon="play"></span>
+          </button>
           <a id="enter" class="enter" target="_blank" rel="noopener noreferrer">
-            Enter world
+            Open world
             <span data-icon="out"></span>
           </a>
-          <button id="next" type="button" aria-keyshortcuts="Tab" aria-label="Next world">
-            <kbd>TAB</kbd>
-            Next world
-            <span data-icon="next"></span>
-          </button>
-          <span id="tourKeys">
-            <kbd>Esc</kbd>
-            to exit tour
+          <span id="tourKeys" class="sr">
+            Tab starts a live tour of five worlds. Enter opens this featured world separately.
+            Arrows browse previews.
           </span>
         </div>
         <div class="tourStep">
           <button
             id="previous"
-            aria-label="Previous world"
-            title="Previous world"
+            aria-label="Previous preview"
+            title="Previous preview"
             data-icon="prev"
           ></button>
           <span id="step"></span>
           <button
             id="forward"
-            aria-label="Advance tour"
-            title="Next world"
+            aria-label="Next preview"
+            title="Next preview"
             data-icon="next"
           ></button>
         </div>
@@ -235,12 +241,72 @@
       <div id="panel"></div>
       <button class="round close" id="dismiss" aria-label="Close dialog" data-icon="close"></button>
     </dialog>
+    <dialog id="player" aria-label="Live tour">
+      <div class="flightBar">
+        <button
+          id="leave"
+          type="button"
+          aria-label="Exit tour"
+          aria-keyshortcuts="Escape"
+          title="Back to index (Esc)"
+        >
+          <span data-icon="close"></span>
+          <span>Esc</span>
+        </button>
+        <div class="now" aria-live="polite">
+          <strong id="liveTitle"></strong>
+          <span id="liveMaker"></span>
+        </div>
+        <span id="liveHint"></span>
+        <a
+          id="credits"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Credits and licenses"
+          title="Credits and licenses"
+        >
+          <span data-icon="info"></span>
+        </a>
+        <a
+          id="original"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open original in a new tab"
+        >
+          <span data-icon="out"></span>
+        </a>
+        <span id="liveCount"></span>
+        <button id="livePrev" type="button" aria-label="Previous game" title="Previous game">
+          <span data-icon="prev"></span>
+        </button>
+        <button
+          id="liveNext"
+          type="button"
+          aria-keyshortcuts="Tab"
+          aria-label="Next world"
+          autofocus
+        >
+          <kbd>TAB</kbd>
+          Next
+          <span data-icon="next"></span>
+        </button>
+      </div>
+      <div class="flightView">
+        <div id="screen"></div>
+        <div id="loading" class="waiting">
+          <img src="world.svg" width="68" height="54" alt="" />
+          <span id="loadText" role="status"></span>
+          <button id="retry" type="button" hidden>Try again</button>
+        </div>
+      </div>
+    </dialog>
     <div id="notice" role="status" aria-live="polite"></div>
     <noscript>Enable JavaScript to search this catalog.</noscript>
     <script src="data/catalog.js"></script>
     <script src="src/search.js"></script>
     <script src="src/engine.js"></script>
     <script src="src/tour.js"></script>
+    <script src="src/player.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>

@@ -1,0 +1,318 @@
+"use strict";
+
+// Only reviewed, versioned builds are eligible. A catalog URL or user input
+// can never become a script, a frame address or a message destination.
+const LiveTour = (() => {
+  const lineup = [
+    {
+      id: "578a079f09ec",
+      repo: "josemingorance/roadster-thrust",
+      ref: "883c945be82dd6646456d1fab8532ccd1c35237f",
+      files: [
+        ["index.html", "6fb25fae002d92324003d0fbf0304790a2542da2"],
+        [
+          "build/three.min.js",
+          "b14f47c0908bab15e890b468d53bb07db0be3a18",
+          "mrdoob/three.js",
+          "r128",
+        ],
+      ],
+      hint: "WASD to drive · X to flip · C for camera",
+      start: "go",
+      credit: "madrid",
+    },
+    {
+      id: "5c0c18eb5431",
+      repo: "snowmaker/cargo-crane-operator",
+      ref: "46200dbe5c43427e8b366e7fe9eacf3779ebcd76",
+      files: [["web/index.html", "ae14e20220ad016a850967923d6bced317cf811b"]],
+      hint: "Arrows to move · Space to lock · C for camera",
+      start: "playShift",
+      credit: "oakland",
+    },
+    {
+      id: "d732d04c8f02",
+      repo: "mwth666/nefu-campus-explorer",
+      ref: "a82d82b9c3828b111ec33c560c84d3c1a4b4d946",
+      files: [["dist/index.html", "cfc05273aabeb4a102dc03e83012914c0edd9a4c"]],
+      hint: "WASD to walk · Drag to look · E to interact",
+      start: "btn-start",
+      credit: "harbin",
+    },
+    {
+      id: "fadf3be5590b",
+      repo: "snowmaker/under-the-street",
+      ref: "a8bfd728ce18a61726455ac066bbdab09cd51c81",
+      files: [["web/index.html", "a7c952ba0cb660fa223d07dd6573a4d6a49d03b0"]],
+      hint: "Enter to start · I / K for arm · Shift + Tab for X-ray",
+      credit: "san-francisco",
+    },
+    {
+      id: "573e980c10b0",
+      repo: "linxichen/sdu-night-patrol",
+      ref: "c5b28da63e86dee634e307f328340d35e6268fd2",
+      files: [
+        ["index.html", "e552774166e498ad243af144d0fb48affd388c65"],
+        ["game.js", "5f337a8d3af4631d21632bdcfe0ed42888caf990"],
+        ["three.module.js", "d1ca4e03a9828b6210bdbb12d4725985746d4bb7"],
+        ["map.json", "c0a07ecf6409f9254404b75fea0a867515326885"],
+      ],
+      hint: "WASD to walk · Click to look · N for night vision",
+      start: "startBtn",
+      credit: "hong-kong",
+    },
+  ];
+
+  // Match the exact bytes in the reviewed Git tree, including line endings.
+  async function matches(bytes, id) {
+    const data = new Blob([`blob ${bytes.byteLength}\0`, bytes]);
+    const digest = await crypto.subtle.digest("SHA-1", await data.arrayBuffer());
+    return (
+      Array.from(new Uint8Array(digest), (v) => v.toString(16).padStart(2, "0")).join("") === id
+    );
+  }
+  async function source(game, [path, id, repo = game.repo, ref = game.ref], signal) {
+    const urls = [
+      `https://raw.githubusercontent.com/${repo}/${ref}/${path}`,
+      `https://cdn.jsdelivr.net/gh/${repo}@${ref}/${path}`,
+    ];
+    for (const url of urls) {
+      if (signal.aborted) break;
+      try {
+        const response = await fetch(url, {
+          signal,
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+        });
+        if (!response.ok) continue;
+        const data = await response.arrayBuffer();
+        if (await matches(data, id)) return new TextDecoder().decode(data);
+      } catch {
+        /* Try the same revision on the other host. */
+      }
+    }
+    throw new Error("Build unavailable");
+  }
+
+  // Runs *inside* an opaque frame. Tab cannot bubble out of a game. Install
+  // this before the first game script so it also works after canvas focus.
+  function relay(origin, key, start) {
+    const send = (action) => parent.postMessage({ key, action }, origin);
+    window.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229)
+          return;
+        if (e.key !== "Tab" && e.key !== "Escape") return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (e.isTrusted && !e.repeat) send(e.key === "Tab" ? "next" : "exit");
+      },
+      true,
+    );
+    let ready = false;
+    const failed = () => {
+      if (!ready) send("error");
+    };
+    window.addEventListener("error", failed);
+    document.addEventListener("webglcontextcreationerror", failed, true);
+    window.addEventListener(
+      "load",
+      () => {
+        // Where a game offers a single start button, jump straight into play.
+        // A delayed boot may expose it a few frames after window.load.
+        const began = performance.now();
+        function startWhenReady() {
+          const button = start && document.getElementById(start);
+          if (button && !button.disabled && button.getClientRects().length) button.click();
+          else if (start && performance.now() - began < 4500) {
+            requestAnimationFrame(startWhenReady);
+            return;
+          }
+          requestAnimationFrame(() => {
+            ready = true;
+            send("ready");
+          });
+        }
+        requestAnimationFrame(startWhenReady);
+      },
+      { once: true },
+    );
+  }
+
+  function page(game, [html, script, three, map], key, origin) {
+    // Use pinned scripts instead of remote dependencies. Map data is read
+    // locally. The Hong Kong score lasts only until you leave the stop.
+    if (game.credit === "madrid") {
+      html = html
+        .replace(/<link rel="stylesheet"[^>]*>/i, "")
+        .replace(
+          '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>',
+          () => `<script>${script}\n</script>`,
+        );
+    }
+    if (game.credit === "hong-kong") {
+      const moduleCode = script
+        .replace(
+          "import * as THREE from 'three';",
+          `import * as THREE from "data:text/javascript;base64,${btoa(unescape(encodeURIComponent(three)))}";\nconst best=new Map();const localStorage={getItem:k=>best.get(k),setItem:(k,v)=>best.set(k,v)};`,
+        )
+        .replace(
+          "const res=await fetch('./map.json',{cache:'force-cache'});",
+          () => `const res={json:()=> (${map})};`,
+        );
+      html = html.replace(
+        /<script type="importmap">[\s\S]*?<script type="module" src="\.\/game.js"><\/script>/,
+        () => `<script type="module">${moduleCode}\n</script>`,
+      );
+    }
+    const policy =
+      "default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; worker-src blob: data:; connect-src data: blob:";
+    const args = JSON.stringify([origin, key, game.start]);
+    return html.replace(
+      /<head>/i,
+      () =>
+        `<head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><script>(${relay})(...${args});</script>`,
+    );
+  }
+
+  function create(byId, $) {
+    const games = lineup.filter((g) => byId.get(g.id)?.repo === "https://github.com/" + g.repo);
+    const modal = $("player"),
+      screen = $("screen"),
+      next = $("liveNext");
+    let position = 0,
+      active,
+      returnTo;
+    function clear() {
+      if (!active) return;
+      clearTimeout(active.timer);
+      active.controller.abort();
+      active = null;
+      screen.replaceChildren();
+    }
+    function leave() {
+      clear();
+      modal.close();
+      returnTo?.focus({ preventScroll: true });
+    }
+    function fail() {
+      clear();
+      $("loading").hidden = false;
+      $("loadText").textContent = "Couldn’t load this world. Try again or skip ahead.";
+      $("retry").hidden = false;
+      $("loading").classList.remove("waiting");
+      next.focus({ preventScroll: true });
+    }
+    async function load(at) {
+      clear();
+      position = (at + games.length) % games.length;
+      const game = games[position],
+        w = byId.get(game.id);
+      $("liveTitle").textContent = w.name;
+      $("liveMaker").textContent = `${w.place} · ${w.maker}`;
+      $("liveHint").textContent = game.hint;
+      $("liveCount").textContent = `${position + 1} / ${games.length}`;
+      $("original").href = w.url;
+      $("original").setAttribute("aria-label", `Open ${w.name} in a new tab`);
+      $("credits").href =
+        "https://github.com/IshanGoyal/world-index/blob/main/TOUR.md#" + game.credit;
+      $("loading").hidden = false;
+      $("loading").classList.add("waiting");
+      $("loadText").textContent = `Loading ${w.name}…`;
+      $("retry").hidden = true;
+      next.focus({ preventScroll: true });
+      const session = (active = {
+        controller: new AbortController(),
+        timer: setTimeout(fail, 30000),
+      });
+      try {
+        const files = await Promise.all(
+          game.files.map((file) => source(game, file, session.controller.signal)),
+        );
+        if (active !== session) return;
+        const frame = (session.frame = document.createElement("iframe"));
+        session.key = crypto.randomUUID();
+        frame.setAttribute(
+          "sandbox",
+          game.credit === "hong-kong" ? "allow-scripts allow-pointer-lock" : "allow-scripts",
+        );
+        frame.referrerPolicy = "no-referrer";
+        frame.title = w.name;
+        frame.srcdoc = page(game, files, session.key, location.origin);
+        screen.replaceChildren(frame);
+        frame.focus({ preventScroll: true });
+      } catch {
+        if (active === session) fail();
+      }
+    }
+    function start(id) {
+      if (modal.open || !games.length) return;
+      returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
+      modal.showModal();
+      load(
+        Math.max(
+          0,
+          games.findIndex((g) => g.id === id),
+        ),
+      );
+    }
+    const advance = () => load(position + 1);
+    next.onclick = advance;
+    $("livePrev").onclick = () => load(position - 1);
+    $("retry").onclick = () => load(position);
+    $("leave").onclick = leave;
+    modal.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      leave();
+    });
+    window.addEventListener("message", (e) => {
+      if (
+        !active?.frame ||
+        !modal.open ||
+        e.origin !== "null" ||
+        e.source !== active.frame.contentWindow ||
+        e.data?.key !== active.key
+      )
+        return;
+      switch (e.data.action) {
+        case "next":
+          advance();
+          break;
+        case "exit":
+          leave();
+          break;
+        case "error":
+          fail();
+          break;
+        case "ready":
+          clearTimeout(active.timer);
+          $("loading").hidden = true;
+          if (document.activeElement === next || document.activeElement === active.frame)
+            active.frame.focus({ preventScroll: true });
+          break;
+      }
+    });
+    return {
+      start,
+      has: (id) => games.some((g) => g.id === id),
+      keydown(e) {
+        if (e.defaultPrevented || e.shiftKey) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          leave();
+        }
+        // During a download there is no frame to receive the next keystroke.
+        if (
+          e.key === "Tab" &&
+          (e.target === next || e.target === modal || e.target === document.body)
+        ) {
+          e.preventDefault();
+          if (!e.repeat) advance();
+        }
+      },
+    };
+  }
+  return { create, lineup, matches, page, relay };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = LiveTour;

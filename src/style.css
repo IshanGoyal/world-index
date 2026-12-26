@@ -1830,15 +1830,15 @@ dd {
     transform 0.16s,
     background 0.16s;
 }
-.enter {
+#next {
   color: #1f1734;
   background: #d3c3ff;
   box-shadow: inset 0 1px #fff8;
 }
-.enter:hover {
+#next:hover {
   background: #e3d9ff;
 }
-#next,
+.enter,
 #tourActions button,
 .tourStep {
   color: white;
@@ -1850,11 +1850,10 @@ dd {
   padding-inline: 13px 17px;
   gap: 10px;
 }
-#next:disabled,
 .tourStep:has(button:disabled) {
   display: none;
 }
-#next:hover,
+.enter:hover,
 #tourActions button:hover,
 .tourStep button:hover {
   background: #504565d9;
@@ -1880,23 +1879,7 @@ dd {
 #next [data-icon] {
   display: none;
 }
-#tourKeys {
-  display: none;
-  font-size: 0.82rem;
-  color: #f0eafc;
-  text-shadow: 0 1px 4px #000;
-  padding-inline: 6px;
-}
-#tourKeys kbd {
-  font: inherit;
-}
-.touring #tourKeys {
-  display: inline-flex;
-  gap: 4px;
-  padding: 6px 10px;
-  background: #0c0b17b3;
-  border-radius: 7px;
-}
+
 #tourActions {
   gap: 9px;
   position: absolute;
@@ -2038,14 +2021,6 @@ dd {
     display: flex;
     flex-wrap: wrap;
   }
-  .touring #tourKeys {
-    position: absolute;
-    left: var(--inset);
-    top: 12px;
-  }
-  #featured.touring {
-    padding-top: 44px;
-  }
   #scene {
     width: 70%;
   }
@@ -2144,9 +2119,6 @@ dd {
     font-size: 0.91rem;
     gap: 8px;
   }
-  .touring #tourKeys {
-    display: none;
-  }
   .bar {
     display: block;
   }
@@ -2184,9 +2156,6 @@ dd {
     min-height: 344px;
     padding-top: 89px;
   }
-  #featured.touring {
-    padding-top: 89px;
-  }
   .nav {
     padding-top: 9px;
     padding-bottom: 12px;
@@ -2201,10 +2170,8 @@ dd {
     padding-inline: 7px;
   }
   #next kbd {
-    display: none;
-  }
-  #next [data-icon] {
-    display: inline;
+    font-size: 0.63rem;
+    padding: 4px 5px;
   }
   .bar .options {
     gap: 8px;
@@ -2288,5 +2255,224 @@ dd {
   }
   .meta #about {
     padding: 2px 0;
+  }
+}
+
+/* The world owns all but a single row of the viewport. Keep the exit
+   outside the frame even when an upstream build is slow or out of reach. */
+#player {
+  background: var(--bg);
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  overflow: hidden;
+}
+#player[open] {
+  display: flex;
+  flex-direction: column;
+}
+.flightBar,
+.flightBar a,
+.flightBar button,
+.launchLive {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.flightBar {
+  padding: calc(9px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 9px
+    max(16px, env(safe-area-inset-left));
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.91rem;
+  background: #111015;
+}
+.flightBar a,
+.flightBar button {
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 40px;
+  min-height: 42px;
+  color: #dbd9e3;
+  border-radius: 10px;
+}
+.flightBar a:hover,
+.flightBar button:hover,
+.launchLive:hover {
+  background: #ffffff12;
+  color: white;
+}
+#leave {
+  gap: 4px;
+  font-size: 0.8rem;
+  padding-inline: 10px;
+  background: var(--line);
+}
+#leave:hover {
+  background: #403b4b;
+}
+.now {
+  min-width: 0;
+  line-height: 1.38;
+  margin-left: 8px;
+  margin-right: auto;
+}
+.now strong,
+.now span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.now span {
+  font-size: 0.76rem;
+  color: #b2acbe;
+}
+#liveHint {
+  color: #c4bed2;
+  font-size: 0.84rem;
+  margin-right: auto;
+}
+#liveCount {
+  font: 0.8rem var(--mono);
+  color: #c3bfce;
+  border-left: 1px solid #494452;
+  padding: 5px 4px 5px 20px;
+  margin-left: 5px;
+  white-space: nowrap;
+}
+#liveNext,
+#retry {
+  padding-inline: 14px;
+  color: #23193a;
+  background: #d5c6fc;
+  font-weight: 650;
+}
+#liveNext kbd {
+  font: 700 0.71rem system-ui;
+  border: 1px solid #aa96d0;
+  border-bottom-width: 3px;
+  background: #f3edff;
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+#liveNext:hover,
+#retry:hover {
+  background: #eee6ff;
+}
+#liveNext:active {
+  transform: translateY(1px);
+}
+.flightView {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+#screen,
+#loading {
+  position: absolute;
+  inset: 0;
+}
+#screen iframe {
+  border: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #101016;
+}
+#loading {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  background: radial-gradient(ellipse at top, #211c32, transparent 80%), var(--bg);
+  color: #ece8f6;
+  text-align: center;
+  padding: 18px;
+}
+#retry {
+  min-height: 44px;
+  border-radius: 10px;
+}
+.launchLive {
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  background: var(--accentDim);
+  border-radius: 12px;
+  color: var(--accent);
+  margin-top: 10px;
+  font-weight: 600;
+}
+@keyframes pressKey {
+  to {
+    transform: translateY(5px) rotate(-3deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waiting img {
+    animation: pressKey 0.6s ease-in-out infinite alternate;
+  }
+}
+@media (max-width: 1020px) {
+  #liveHint {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .flightBar {
+    padding: calc(5px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 5px
+      max(8px, env(safe-area-inset-left));
+    gap: 2px;
+  }
+  .flightBar a,
+  .flightBar button {
+    min-width: 38px;
+    min-height: 44px;
+  }
+  #leave span:last-child,
+  #liveCount,
+  #liveNext kbd {
+    display: none;
+  }
+  #leave {
+    padding: 0;
+    background: none;
+  }
+  .now {
+    margin-left: 4px;
+    font-size: 0.85rem;
+  }
+  .now span {
+    font-size: 0.68rem;
+  }
+  #liveNext {
+    padding-inline: 12px;
+    gap: 5px;
+    margin-left: 3px;
+  }
+}
+@media (max-width: 480px) {
+  #livePrev {
+    display: none;
+  }
+  #liveNext {
+    font-size: 0.85rem;
+  }
+  .flightBar a {
+    min-width: 34px;
+  }
+}
+@media (max-width: 359px) {
+  #liveNext [data-icon] {
+    display: none;
+  }
+  .flightBar {
+    padding-inline: 4px;
   }
 }

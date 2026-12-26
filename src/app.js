@@ -158,6 +158,7 @@ function artwork(w) {
 }
 const tour = WorldTour.create(worlds, featured);
 const stage = $("featured");
+const player = LiveTour.create(byId, $);
 let touring = false,
   lastStop = null;
 function setTourKeys(on) {
@@ -171,7 +172,7 @@ function paintStop({ world: w, index, total, next, caption }) {
     lastStop = null;
     return;
   }
-  $("next").disabled = $("previous").disabled = $("forward").disabled = total < 2;
+  $("previous").disabled = $("forward").disabled = total < 2;
   $("step").textContent =
     `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
   const stamp = [w.id, index, total].join("/");
@@ -202,7 +203,7 @@ function moveTour(delta, keyboard = false) {
   if (keyboard) setTourKeys(true);
 }
 function tourShortcut(e) {
-  if (stage.hidden || e.defaultPrevented || e.shiftKey || tour.current().total < 2) return false;
+  if (stage.hidden || e.defaultPrevented || e.shiftKey || window.scrollY > 40) return false;
   const locked = touring && e.target === stage;
   // Tab works on arrival or in the tour. Search, dialogs, list buttons and
   // focused links keep their native Tab order. Escape leads to the skip link.
@@ -213,7 +214,7 @@ function tourShortcut(e) {
     !window.getSelection?.()?.toString();
   if (e.key === "Tab" && (locked || onArrival)) {
     e.preventDefault();
-    if (!e.repeat) moveTour(1, true);
+    if (!e.repeat) player.start();
     return true;
   }
   if (onArrival && e.key === "Enter") {
@@ -241,7 +242,8 @@ function tourShortcut(e) {
   return false;
 }
 stage.addEventListener("blur", () => setTourKeys(false));
-$("next").onclick = $("forward").onclick = () => moveTour(1, true);
+$("next").onclick = () => player.start();
+$("forward").onclick = () => moveTour(1, true);
 $("previous").onclick = () => moveTour(-1, true);
 let start;
 stage.addEventListener(
@@ -554,6 +556,7 @@ function detail(w) {
   ];
   openPanel(`${w.imageSource ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${w.imageSource ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>
  <div class="cta">${play(w, "mainPlay", w.unconfirmed || w.interstitial ? "Open link" : "Play world")}${bookmark(w)}</div>
+ ${player.has(w.id) ? `<button type="button" data-live="${w.id}" class="launchLive">${icon("play", 15)} Play here in the tour</button>` : ""}
  <section class="proof"><h3>${w.license ? "Open source" : "Public source"}</h3><div class="linkList">${proofLinks}</div>${w.license ? '<p class="note">Applies to code. Assets and map data may have separate terms.</p>' : ""}</section>
  ${avail ? `<p class="warning">${avail}</p>` : ""}
  ${w.summary ? `<p class="summary">${esc(w.summary)}</p>` : ""}
@@ -575,7 +578,7 @@ function methodology() {
  <section><h3>Ratings <span>${coverage("rating")} worlds</span></h3><p>Neon Gamewall scores are out of five. The number in parentheses is the vote count. More votes break ties.</p></section>
  <section><h3>Missing data</h3><p>A dash means the source didn’t report a value. Those worlds appear last without a rank. Zero is a reported result. Ranks update within your filters. This is a dated snapshot.</p></section>
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>
- <section><h3>Directory</h3><p>The tour cycles through worlds with screenshots. Press Tab to move, Enter to open and Escape to return to normal keyboard navigation. On touchscreens, swipe the picture or tap Next world. Creators and publishers retain rights to their screenshots. Games open on external sites in new tabs. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
+ <section><h3>Directory</h3><p>Press Tab or tap Play tour to play five open-source worlds here. Tab switches games. Escape takes you back. Leaving a game resets it. Swipe or use the arrows to browse 32 featured previews. Open world and links in the index go to the original sites in new tabs. Creators and publishers retain rights to their screenshots. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
 }
 function persistSave(id) {
   const on = !saved.has(id);
@@ -736,6 +739,10 @@ document.addEventListener("click", (e) => {
     const d = trigger.dataset;
     if (d.save) persistSave(d.save);
     if (d.open) detail(byId.get(d.open));
+    if (d.live && player.has(d.live)) {
+      $("dialog").close();
+      player.start(d.live);
+    }
     if (d.sort) {
       selectSort(d.sort, true);
       document.querySelector(`[data-sort="${d.sort}"]`)?.focus({ preventScroll: true });
@@ -760,6 +767,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (composing(e)) return;
   if ($("dialog").open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ($("player").open) return player.keydown(e);
   if (tourShortcut(e)) return;
   if (e.key === "Escape") {
     if (state.q) {

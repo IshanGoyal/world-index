@@ -12,11 +12,12 @@ assert.deepEqual(scripts, [
   "src/search.js",
   "src/engine.js",
   "src/tour.js",
+  "src/player.js",
   "src/app.js",
 ]);
 
 // Validate the data as JSON before evaluating any of the browser scripts.
-const [source, search, engine, tourSource, app] = scripts.map(read);
+const [source, search, engine, tourSource, playerSource, app] = scripts.map(read);
 const data = JSON.parse(source.split("const catalog = ")[1].trim().replace(/;$/, ""));
 const pics = Object.fromEntries(
   fs
@@ -275,6 +276,9 @@ console.log(
 const el = (id, tag = "body") => ({
   id,
   tagName: tag.toUpperCase(),
+  replaceChildren(...children) {
+    this.children = children;
+  },
   append(child) {
     child.parentElement = this;
   },
@@ -355,6 +359,8 @@ const ctx = vm.createContext({
     },
   },
   console,
+  AbortController,
+  fetch: () => new Promise(() => {}),
   URL,
   URLSearchParams,
   location: new URL("https://example.org/world-index/"),
@@ -372,6 +378,7 @@ evaluate(source);
 evaluate(search);
 evaluate(engine);
 evaluate(tourSource);
+evaluate(playerSource);
 evaluate(app);
 const results = () => elements.results.innerHTML;
 const itemCount = () => results().match(/data-row="/g)?.length || 0;
@@ -424,16 +431,33 @@ function expectStop(index) {
   assert.equal((elements.preload.innerHTML.match(/<img /g) || []).length, 1);
 }
 
-// A fresh page takes Tab immediately. Enter activates only the current external link.
+// Real downloads are covered separately. Here a slow request never resolves.
+// Even while loading, Tab must advance the player and leave the previews alone.
 const initialResults = results();
 expectStop(0);
 assert.equal(ctx.document.activeElement, ctx.document.body);
 assert(key("Tab"));
-assert.equal(ctx.document.activeElement, stage);
-expectStop(1);
+assert(elements.player.open);
+assert.equal(ctx.document.activeElement, elements.liveNext);
+assert.equal(elements.liveTitle.textContent, "Roadster Thrust");
 assert(key("Tab", { repeat: true }));
-expectStop(1);
+assert.equal(elements.liveCount.textContent, "1 / 5");
+assert(key("Tab"));
+assert.equal(elements.liveTitle.textContent, "Cargo Ship Crane Operator");
+assert(!key("Tab", { shiftKey: true }));
+elements.livePrev.onclick();
+assert.equal(elements.liveCount.textContent, "1 / 5");
+elements.livePrev.onclick();
+assert.equal(elements.liveCount.textContent, "5 / 5");
+assert(key("Tab"));
+assert.equal(elements.liveCount.textContent, "1 / 5");
+assert(key("Escape"));
+assert(!elements.player.open);
+assert.equal(ctx.document.activeElement, elements.skip);
 assert.equal(tourLaunches.length, 0);
+expectStop(0);
+elements.forward.onclick();
+expectStop(1);
 assert(key("Enter"));
 assert(key("Enter", { repeat: true }));
 assert.deepEqual(tourLaunches, [stops[1].url]);
@@ -444,7 +468,7 @@ expectStop(stops.length - 1);
 assert(key("ArrowRight"));
 expectStop(0);
 for (let i = 1; i <= stops.length; i++) {
-  assert(key("Tab"));
+  assert(key("ArrowRight"));
   expectStop(i % stops.length);
 }
 assert.equal(results(), initialResults);
@@ -483,6 +507,10 @@ for (const control of [elements.q, elements.sort, elements.enter, elements.next]
 }
 expectStop(0);
 elements.next.onclick();
+assert(elements.player.open);
+elements.leave.onclick();
+expectStop(0);
+elements.forward.onclick();
 expectStop(1);
 elements.forward.onclick();
 expectStop(2);
@@ -526,8 +554,9 @@ elements.country.onchange({ target: { value: "Colombia" } });
 assert.equal(elements.step.textContent, "01 / 01");
 assert(elements.scene.innerHTML.includes("Bogotown"));
 assert.equal(elements.preload.innerHTML, "");
-assert(elements.next.disabled && elements.previous.disabled && elements.forward.disabled);
-assert(!key("Tab", { target: ctx.document.body }));
+assert(!elements.next.disabled && elements.previous.disabled && elements.forward.disabled);
+assert(key("Tab", { target: ctx.document.body }));
+assert(key("Escape"));
 elements.country.onchange({ target: { value: "Austria" } });
 assert(stage.hidden && itemCount() > 0);
 assert(!key("Tab", { target: ctx.document.body }));
@@ -554,7 +583,7 @@ assert.equal(evaluate("state.dir"), 1);
 assert.equal(elements.sortLabel.textContent, "Fewest visits");
 elements.popular.onclick();
 ranking("visits", "24 ranked · Total clicks", "");
-elements.next.onclick();
+elements.forward.onclick();
 elements.trending.onclick();
 ranking("daily", "24 ranked · Daily clicks", "#rank=trending");
 assert.equal(elements.sortLabel.textContent, "Trending");
@@ -580,7 +609,7 @@ ranking("daily", "9 ranked · Daily clicks", "#open=1&rank=trending");
 const licensedStops = stops.filter((w) => w.license);
 for (let i = 0; i < licensedStops.length; i++) {
   assert.equal(elements.enter.href, licensedStops[(i + 1) % licensedStops.length].url);
-  elements.next.onclick();
+  elements.forward.onclick();
 }
 assert(key("Escape"));
 elements.q.input({ target: { value: "London" } });
@@ -609,6 +638,10 @@ console.log("Tour filters, Trending, click labels and shared sort direction pass
 elements.more.onclick();
 assert.equal(itemCount(), 60);
 elements.next.onclick();
+assert(elements.player.open);
+elements.leave.onclick();
+expectStop(0);
+elements.forward.onclick();
 expectStop(1);
 assert.equal(itemCount(), 60);
 elements.grid.onclick();
@@ -672,6 +705,7 @@ for (let i = 0; i < worlds.length; i++) {
   assert.equal(page.includes("Creator unconfirmed"), !w.maker);
   assert(page.includes(w.url.replaceAll("&", "&amp;")), w.name);
   assert(page.includes(w.evidence.url), w.name);
+  assert.equal(page.includes(`data-live="${w.id}"`), evaluate(`player.has("${w.id}")`));
   if (w.license) assert(page.includes(w.license.url) && page.includes(w.license.spdx + " license"));
   assert.equal(page.includes("<h3>Open source</h3>"), !!w.license);
   assert.equal(page.includes("could not be verified"), !!w.unconfirmed);

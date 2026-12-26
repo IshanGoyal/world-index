@@ -1,6 +1,6 @@
 "use strict";
 
-// A tour uses real, local screenshots. No third-party runtime starts until Enter.
+// Featured previews are local. The separate live player loads only on request.
 const WorldTour = (() => {
   const opening = [
     "Swingverse",
