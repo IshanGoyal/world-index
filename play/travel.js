@@ -10,6 +10,15 @@ const Travel = (() => {
     "fadf3be5590b": "under-the-street",
     "573e980c10b0": "night-patrol",
   });
+  // Only compact labels change. Keep the creator's full title in the UI.
+  function tabTitle(world) {
+    switch (world.id) {
+      case "5c0c18eb5431": return "Cargo Crane";
+      case "d732d04c8f02": return "NEFU Campus";
+      default: return world.name;
+    }
+  }
+
   const destinations = new Map(Object.entries(slugs).map(([id, slug]) => [slug, id]));
   function catalogRoute(hash) {
     return /^#(?:(?:q|rank|open|model)=|map(?:=|&|$)|index$)/.test(hash);
@@ -115,6 +124,6 @@ const Travel = (() => {
     };
   }
 
-  return { slugs, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

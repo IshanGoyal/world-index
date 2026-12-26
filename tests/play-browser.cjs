@@ -7,6 +7,7 @@ const { chromium } = require("playwright");
 const madrid = "Roadster Thrust";
 const oakland = "Cargo Ship Crane Operator";
 const harbin = "NEFU Campus Explorer";
+const tabNames = new Map([[madrid, "Roadster Thrust"], [oakland, "Cargo Crane"], [harbin, "NEFU Campus"]]);
 const firstId = "578a079f09ec";
 const url = "http://127.0.0.1:8023/#world=" + firstId;
 
@@ -17,6 +18,14 @@ async function check(browser, mobile) {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(45000);
+  // Keep the native share sheet closed, even when the test host supports it.
+  if (mobile) await page.addInitScript(() => {
+    if (window !== window.top) return;
+    const shares = window.testShares = [];
+    Object.defineProperty(navigator, "share", {
+      value: async data => { shares.push(structuredClone(data)); },
+    });
+  });
   const label = mobile ? "Touch" : "Desktop";
   const title = page.locator("#liveTitle");
   const next = page.locator("#liveNext");
@@ -59,6 +68,14 @@ async function check(browser, mobile) {
   async function selected(name) {
     await title.filter({ hasText: name }).waitFor({ state: "attached" });
     assert.equal(await title.textContent(), name, "incorrect selected world");
+    assert.equal(await page.title(), tabNames.get(name), "unexpected tab for " + name);
+  }
+  async function share(path) {
+    if (!mobile) return;
+    step = "share " + path;
+    await act(page.locator("#share"));
+    const calls = await page.evaluate(() => window.testShares.splice(0));
+    assert.deepEqual(calls, [{ url: new URL(path, url).href }], "expected just the selected world URL");
   }
   async function withinViewport(locator, description) {
     const r = await locator.boundingBox();
@@ -96,6 +113,7 @@ async function check(browser, mobile) {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     await page.locator("#player[open]").waitFor();
     await playing(madrid, started);
+    await share("/roadster-thrust");
 
     step = "directory, autocomplete and passport";
     const original = await screen.elementHandle();
@@ -165,6 +183,7 @@ async function check(browser, mobile) {
     else await page.keyboard.press("Tab");
     await playing(oakland, started);
     assert.equal(new URL(page.url()).pathname, "/cargo-crane");
+    await share("/cargo-crane");
 
     step = "return to Madrid from the focused crane";
     if (mobile) {
@@ -179,6 +198,7 @@ async function check(browser, mobile) {
     else await page.keyboard.press("Shift+Tab");
     await playing(madrid, started);
     assert.equal(new URL(page.url()).pathname, "/roadster-thrust");
+    await share("/roadster-thrust");
 
     step = "rapid skips through a pending download";
     started = clock();
@@ -229,6 +249,7 @@ async function check(browser, mobile) {
       await failure.goto(base+"/play/#world="+firstId,{waitUntil:"commit"});
       await failure.waitForURL(url);
       await failure.locator("#liveTitle").filter({hasText:madrid}).waitFor({state:"attached"});
+      assert.equal(await failure.title(), "Roadster Thrust");
       console.log(label,"catalog queries and direct play URLs preserved");
     } finally { await failure.close(); }
   } catch (error) {

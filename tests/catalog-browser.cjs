@@ -88,9 +88,20 @@ async function check(browser, mobile) {
     assert.match(await page.locator("#dialog").innerText(),/Swingverse/);
     assert.equal(context.pages().length,1);
     await layout("Details");
-    await page.goto(root + "/index.html", { waitUntil:"domcontentloaded" });
+    await page.goto(root + "/", { waitUntil:"domcontentloaded" });
     const previous = page.locator("#livePrev");
     await previous.waitFor();
+    const current = page.locator("#liveTitle");
+    const opening = await current.textContent();
+    assert(opening, "missing random opening world");
+    assert.equal(await page.title(), "Tab Tourist");
+    await act(page.locator("#liveNext"));
+    assert.notEqual(await current.textContent(), opening);
+    assert.equal(page.url(), root + "/");
+    assert.equal(await page.title(), "Tab Tourist", "random trips should keep a stable tab title");
+    await act(previous);
+    assert.equal(await current.textContent(), opening);
+    assert.equal(await page.title(), "Tab Tourist");
     assert.equal(await previous.getAttribute("aria-keyshortcuts"),"Shift+Tab");
     if (!mobile) {
       const keycap = previous.locator("kbd");
@@ -102,10 +113,19 @@ async function check(browser, mobile) {
     await layout("Player");
     // A plain static server redirects directory links to a trailing slash.
     // The first selection should canonicalize it before gameplay is ready.
-    await page.goto(root + "/night-patrol/", { waitUntil:"domcontentloaded" });
-    await page.waitForURL(root + "/night-patrol");
-    assert.equal(await page.locator("#liveTitle").textContent(), "Night Patrol");
-    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), "https://tabtourist.com/night-patrol");
+    for (const [slug, tab, full = tab] of [
+      ["night-patrol", "Night Patrol"],
+      ["roadster-thrust", "Roadster Thrust"],
+      ["nefu-campus", "NEFU Campus", "NEFU Campus Explorer"],
+      ["cargo-crane", "Cargo Crane", "Cargo Ship Crane Operator"],
+      ["under-the-street", "Under the Street"],
+    ]) {
+      await page.goto(root + "/" + slug + "/", { waitUntil:"domcontentloaded" });
+      await page.waitForURL(root + "/" + slug);
+      assert.equal(await page.title(), tab, "unexpected tab for " + slug);
+      assert.equal(await current.textContent(), full, "shortened in-game title for " + slug);
+      assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), "https://tabtourist.com/" + slug);
+    }
     assert.deepEqual(errors,[]);
     console.log(mobile ? "Touch" : "Desktop", "catalog and player header passed");
   } finally {
