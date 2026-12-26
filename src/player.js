@@ -131,6 +131,17 @@ const LiveTour = (() => {
     if (staged) {
       const raf = window.requestAnimationFrame.bind(window);
       const cancel = window.cancelAnimationFrame.bind(window);
+      // Remember only contexts created by the game itself. Calling getContext
+      // on untouched canvases here would reserve them for the wrong renderer.
+      const canvas = window.HTMLCanvasElement?.prototype;
+      const getContext = canvas?.getContext;
+      const contexts = new Set();
+      function observe(...args) {
+        const ctx = getContext.apply(this, args);
+        if (ctx?.fenceSync) contexts.add(ctx);
+        return ctx;
+      }
+      if (getContext) canvas.getContext = observe;
       const queued = new Map();
       let paused = false, id = 0;
       const schedule = (ticket, fn) => {
@@ -151,17 +162,40 @@ const LiveTour = (() => {
       promote = begin => {
         paused = true;
         for (const task of queued.values()) if (task.handle != null) cancel(task.handle);
+        if (canvas?.getContext === observe) canvas.getContext = getContext;
+        // Drawing can just enqueue shader compilation and rasterization.
+        // Poll WebGL2 fences without blocking the current game's renderer.
+        const pending = new Map();
+        for (const gl of contexts) {
+          const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+          if (sync) { pending.set(gl, sync); gl.flush(); }
+        }
+        contexts.clear();
+        function prepared() {
+          if (!paused) return;
+          for (const [gl, sync] of pending) {
+            const result = gl.clientWaitSync(sync, 0, 0);
+            if (result === gl.TIMEOUT_EXPIRED) continue;
+            gl.deleteSync(sync);
+            pending.delete(gl);
+            if (result === gl.WAIT_FAILED || gl.isContextLost()) return send("error");
+          }
+          if (pending.size) raf(prepared);
+          else send("primed");
+        }
         function activate(e) {
           if (e.source !== parent || (origin !== "*" && e.origin !== origin) ||
               e.data?.key !== key || e.data.action !== "activate") return;
           window.removeEventListener("message", activate);
           paused = false;
           staged = false;
+          for (const [gl, sync] of pending) gl.deleteSync(sync);
+          pending.clear();
           for (const [ticket, task] of queued) schedule(ticket, task.fn);
           begin();
         }
         window.addEventListener("message", activate);
-        send("primed");
+        prepared();
       };
     }
     const editing = (target) =>
@@ -509,6 +543,9 @@ const LiveTour = (() => {
       if (preview)
         html = html.replace("</head>", "<style>#boot{display:none!important}</style></head>");
       const moduleCode = script
+        // Keyboard activation can grant transient user activation. Only a
+        // deliberate click on the game's canvas should capture the mouse.
+        .replace("if(!isTouch){try{renderer.domElement.requestPointerLock();}catch(e){}}", "")
         .replace("navigator.maxTouchPoints>0", staged ? "false" : "navigator.maxTouchPoints>0||innerWidth<=600")
         .replace(
           "import * as THREE from 'three';",
@@ -725,7 +762,9 @@ const LiveTour = (() => {
       session.frame = job.frame;
       session.key = job.key;
       session.staged = true;
-      if (job.primed) post(session, "activate");
+      // A user who arrives during a pending GPU fence can start immediately.
+      // If the title has not mounted, its later primed event repeats this.
+      post(session, "activate");
     }
     function release(session) {
       if (!session?.retired) return;

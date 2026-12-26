@@ -1,0 +1,13 @@
+"use strict";
+// Keep the exact same offline test selection on GitHub and Vercel. Browser
+// sweeps and live-site checks run separately, outside the deployment build.
+const {execFileSync} = require("node:child_process");
+const {resolve} = require("node:path");
+const suites = [
+  "index", "player", "telemetry", "tour-target.test", "live-worlds",
+  "availability.test", "art", "travel", "eligibility", "capture", "capture-delta",
+];
+execFileSync(process.execPath, ["--test", ...suites.map(name => "tests/" + name + ".cjs")], {
+  cwd:resolve(__dirname, ".."),
+  stdio:"inherit",
+});

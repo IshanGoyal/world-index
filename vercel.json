@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node --test tests/index.cjs tests/player.cjs tests/telemetry.cjs tests/tour-target.test.cjs tests/live-worlds.cjs tests/availability.test.cjs tests/art.cjs tests/travel.cjs tests/eligibility.cjs tests/capture.cjs tests/capture-delta.cjs && node scripts/build.cjs",
+  "buildCommand": "node scripts/check.cjs && node scripts/build.cjs",
   "outputDirectory": "dist",
   "routes": [
     {

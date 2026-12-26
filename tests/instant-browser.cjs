@@ -144,7 +144,10 @@ async function check(browser, budget) {
     if (large) {
       phase = "session cover";
       const last = stops.at(-1);
+      assert.equal(await page.evaluate(() => !!document.pointerLockElement), false,
+        "arriving by keyboard captured the mouse");
       await page.locator("#leave").click();
+      await page.locator("#directory").waitFor({state:"visible",timeout:10000});
       const card = page.locator('.tile[data-world="' + last.id + '"] img');
       await card.waitFor();
       await page.locator('.tile[data-world="' + last.id + '"] img[data-session]')
@@ -182,6 +185,8 @@ async function check(browser, budget) {
     }
     console.error("Failed while", phase, await page.evaluate(() => ({
       world: document.getElementById("liveTitle")?.textContent,
+      directory: !document.getElementById("directory")?.hidden,
+      locked: !!document.pointerLockElement,
       status: document.getElementById("loadText")?.textContent,
       sample:window.tourTest,
     })).catch(() => null));

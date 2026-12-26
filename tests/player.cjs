@@ -1063,7 +1063,8 @@ test("unsupported renderer does not get a stamp", () => {
   assert.deepEqual(sent,["error"]);
 });
 
-test("a primed document cannot start early, steal focus or tick until a matching activation", () => {
+for (const mode of ["no fence","gpu complete","travel during compilation"])
+test("a primed document only plays after matching activation, " + mode, () => {
   const html = page({start:"go"}, [documentHTML], "secret", origin, true, true);
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   const raf = new Map(), messages = [], events = new Map();
@@ -1084,13 +1085,39 @@ test("a primed document cannot start early, steal focus or tick until a matching
   };
   window.window = window;
   const send = (name, e) => { for (const f of [...events.get(name)]) f(e); };
+  let waiting = true, deleted = 0, flushed = 0;
+  const gl = {
+    fenceSync:()=>({}), TIMEOUT_EXPIRED:1, WAIT_FAILED:2,
+    clientWaitSync(sync, flags, timeout) {
+      assert.equal(timeout,0);
+      return waiting ? 1 : 3;
+    },
+    flush(){flushed++;}, deleteSync(){deleted++;}, isContextLost:()=>false,
+  };
+  const proto = { getContext:()=>gl };
+  if(mode!=="no fence")window.HTMLCanvasElement = {prototype:proto};
+  const original = proto.getContext;
   vm.runInNewContext(script,window);
+  proto.getContext("webgl2");
   window.requestAnimationFrame(()=>ticks++);
   send("load");
+  assert.equal(proto.getContext,original);
+  if(mode!=="no fence"){
+    assert.equal(flushed,1);
+    assert.deepEqual(messages,[]);
+    assert.equal(raf.size,1);
+    if(mode==="gpu complete"){
+      waiting=false;
+      const [ticket,notify]=[...raf.entries()][0];
+      raf.delete(ticket);
+      notify(10);
+    }
+  }
   const ignored = window.requestAnimationFrame(()=>ticks+=100);
   window.cancelAnimationFrame(ignored);
-  assert.equal(raf.size,0);
-  assert.deepEqual(messages,["primed"]);
+  const early=mode==="travel during compilation";
+  assert.equal(raf.size,early?1:0);
+  assert.deepEqual(messages,early?[]:["primed"]);
   const good={source:parent,origin,data:{action:"activate",key:"secret"}};
   for(const bad of [{source:{}},{origin:"https://other.example"},{data:{action:"activate",key:"stale"}}])
     send("message",{...good,...bad});
@@ -1100,5 +1127,6 @@ test("a primed document cannot start early, steal focus or tick until a matching
   assert.equal(clicks,1);
   for(const f of [...raf.values()])f(100);
   assert.equal(ticks,1);
-  assert.deepEqual(messages,["primed","ready"]);
+  assert.equal(deleted,mode==="no fence"?0:1);
+  assert.deepEqual(messages,early?["ready"]:["primed","ready"]);
 });

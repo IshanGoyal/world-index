@@ -16,11 +16,5 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
-      - run: node tests/index.cjs
-      - run: node tests/player.cjs
-      - run: node tests/telemetry.cjs
-      - run: node tests/tour-target.test.cjs
-      - run: node tests/live-worlds.cjs
-      - run: node tests/availability.test.cjs
-      - run: node --test tests/art.cjs tests/travel.cjs tests/eligibility.cjs tests/capture.cjs tests/capture-delta.cjs
+      - run: node scripts/check.cjs
       - run: node scripts/build.cjs
