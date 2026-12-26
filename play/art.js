@@ -1,0 +1,31 @@
+"use strict";
+
+// Only reviewed files may appear here. Never use a remote URL in a tile.
+const TourArt = (() => {
+  const covers=new Set([
+    "578a079f09ec",
+    "5c0c18eb5431",
+    "573e980c10b0",
+    "fadf3be5590b",
+    "bf17b66f68ad",
+    "ceb28d1b8f51",
+    "14886de2390d",
+    "965f971ca369",
+    "ff759acc25cf",
+    "dcd5e1c8caad",
+    "1972c896e01a",
+    "0492c39504b9",
+    "d732d04c8f02",
+    "030e8a7e2812",
+    "63c4c1227933",
+    "55d410e92aac",
+  ]);
+  function path(world,featured) {
+    if(covers.has(world.id))return "art/"+world.id+".webp";
+    if(world.imageSource)return "../assets/"+(featured.includes(world.id)?"":"tour/")+world.id+".webp";
+    return "";
+  }
+  return {path};
+})();
+if(typeof module!=="undefined" && module.exports)module.exports=TourArt;
+

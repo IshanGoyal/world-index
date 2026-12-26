@@ -38,28 +38,69 @@
   const scopes = {
     live, touch: w => w.phone === "touch", multi: w => !!w.multi,
   };
-  const picks = ["fadf3be5590b","578a079f09ec","d3286bef41ff","5a7bf1eb690e","a68536ab70a0","5c0c18eb5431","573e980c10b0","d732d04c8f02"];
-  const rank = w => picks.includes(w.id) ? picks.indexOf(w.id) : w.imageSource ? 10 : 20;
-  const directory = worlds.slice().sort((a,b) => rank(a)-rank(b));
-  let active, timer, suggestion="", selected=-1, pass=false, limit=24, rows=[], measure=0;
-  let confirmClear=false;
+  // All playable covers come first in their filter. Mix bright and dark scenes
+  // in the default view to make each destination recognisable at a glance.
+  const picks = [
+    "5a7bf1eb690e","a68536ab70a0","578a079f09ec","d3286bef41ff",
+    "fadf3be5590b","d732d04c8f02","965f971ca369","573e980c10b0",
+    "5c0c18eb5431","29773e3b3cd1","14886de2390d","a11f99943077",
+  ];
+  const order = new Map(picks.map((id,i)=>[id,i]));
+  const directory=worlds.slice().sort((a,b)=>(order.get(a.id)??100)-(order.get(b.id)??100));
+  const photos = new Map(), failed = new Set();
+  const scroll = $("scroll");
+  let active, timer, suggestion="", selected=-1, pass=false, rows=[], measure=0;
+  let confirmClear=false, rendered=false, savedTop=0;
   function worldImage(w) {
-    if (live(w) && w.id !== "d732d04c8f02") return "art/"+w.id+".webp";
-    if (w.imageSource) return "../assets/"+(featured.includes(w.id)?"":"tour/")+w.id+".webp";
-    return "";
+    if(failed.has(w.id)) return "";
+    return TourArt.path(w, featured);
   }
-  function tile(w,i,list) {
-    const src=worldImage(w);
-    const [symbol,color] = badges[w.id] || ["world","#c9b3e6"];
-    const img=src ? `<img src="${window.tourInlineAssets?.[src] || src}" loading="${i<8?"eager":"lazy"}" alt="">`
-      : `<span class="placeholder" style="--stamp:${color}">${svg(symbol)}</span>`;
+  // Only an already decoded image gets space in the gallery. Broken files
+  // become regular links, with their identity and keyboard action intact.
+  function attach(node, w) {
+    const img=photos.get(w.id);
+    if(!img || !node || node.classList.contains("card"))return;
+    node.prepend(img);
+    node.classList.add("card");
+  }
+  const waiting=new Set();
+  function hydrate(w, index) {
+    const id=w.id;
+    const node=$("result-"+index);
+    if(photos.has(id)){attach(node,w);return;}
+    if(waiting.has(id))return;
+    const path=worldImage(w);
+    if(!path)return;
+    const img=new Image();
+    waiting.add(id);
+    img.alt="";
+    img.fetchPriority=index<8?"high":"low";
+    img.src=window.tourInlineAssets?.[path] || path;
+    img.decode().then(()=>{
+      if(img.naturalWidth<200 || img.naturalHeight<100)throw Error("invalid cover");
+      photos.set(id,img);
+      const item=results.querySelector('.tile[data-world="'+id+'"]');
+      if(item)attach(item,w);
+    }).catch(()=>{
+      failed.add(id);
+      if(!pass && rows.includes(w)){
+        const top=scroll.scrollTop;
+        const focused=document.activeElement?.dataset?.world;
+        const previous=rows[selected]?.id;
+        showRows(previous);
+        scroll.scrollTop=top;
+        if(focused)results.querySelector('[data-world="'+focused+'"]')?.focus({preventScroll:true});
+      }
+    }).finally(()=>waiting.delete(id));
+  }
+  function tile(w,i) {
     const internal=live(w);
-    const icon=svg(internal?"play":"out");
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
+    const caption=plain(w.place+(input.value.trim() || !worldImage(w) ? " · "+w.maker : ""));
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="tile" role="option" aria-label="${plain(w.name+", "+w.place+(internal?", play here":", opens creator site in a new tab"))}" title="${plain(w.name+" by "+w.maker+(internal?" · Play here":" · Opens in new tab"))}">
-      <span class="thumb">${img}${list?"":`<b class="${internal?"live":""}">${icon}</b>`}</span>
-      <span class="meta"><strong>${plain(w.name)}</strong><small>${plain(w.place+(list?" · "+w.maker:""))}</small></span>${list?icon:""}
+      <span class="meta"><strong>${plain(w.name)}</strong><small>${caption}</small></span>
+      <span class="route">${svg(internal?"play":"out")}</span>
     </${tag}>`;
   }
   function stamp(w,i) {
@@ -94,19 +135,27 @@
     input.setAttribute("aria-activedescendant",current.id);
     current.scrollIntoView({block:"nearest"});
   }
-  function showRows(more=false) {
+  function showRows(previous) {
+    const count=rows.length;
     const list=!!input.value.trim() && !pass;
-    if(!more){limit=24;results.scrollTop=0;}
-    results.classList.toggle("list",list);
-    const count=rows.length, end=Math.min(count,limit);
-    const start=more ? results.childElementCount : 0;
-    const html=rows.slice(start,end).map((w,i)=>pass?stamp(w,i+start):tile(w,i+start,list)).join("");
-    if(more)results.insertAdjacentHTML("beforeend",html);
-    else results.innerHTML=html;
+    const pictured=pass?[]:rows.filter(worldImage);
+    const textOnly=pass?[]:rows.filter(w=>!worldImage(w));
+    // An exact result without artwork still belongs at the top.
+    const first=rows[0] && !worldImage(rows[0]) && !pass && list;
+    if(!pass)rows=first?[...textOnly,...pictured]:[...pictured,...textOnly];
+    const section=(group,kind,offset)=>group.length
+      ? '<div role="group" class="'+kind+'">'+group.map((w,i)=>tile(w,i+offset)).join("")+"</div>" : "";
+    const gallery=section(pictured,"gallery",first?textOnly.length:0);
+    const links=section(textOnly,"links",first?0:pictured.length);
+    results.innerHTML=pass?'<div class="stamps">'+rows.map(stamp).join("")+'</div>'
+      : first ? links+gallery : gallery+links;
+    results.setAttribute("aria-label",pass?"Passport stamps":"Worlds");
+    if(!pass)pictured.forEach((w,i)=>hydrate(w,i+(first?textOnly.length:0)));
     if(!count)results.innerHTML=`<div class="empty">${pass?"Play a world to collect its stamp.":"No matching worlds."}<button id="again">${pass?"Explore worlds":"Clear search and filters"}</button></div>`;
     $("status").textContent=pass?count+" of "+ids.length+" stamps":count+(count===1?" world":" worlds");
     $("clearPass").hidden=!pass || !count;
-    if(!more) choose(list && count?0:-1);
+    choose(previous?rows.findIndex(w=>w.id===previous):list && count?0:-1);
+    rendered=true;
   }
   function render() {
     const enabled=filters.filter(b=>b.getAttribute("aria-pressed")==="true");
@@ -114,17 +163,20 @@
     const filtered=directory.filter(w=>enabled.every(b=>scopes[b.dataset.scope](w)));
     rows=pass?passport.visited().map(id=>byId.get(id)):search(input.value,filtered);
     if(input.value.trim() && !pass) {
-      // Give matching in-player worlds and actual captures the first slots.
       const term=WorldSearch.norm(input.value);
-      const priority=w=>WorldSearch.norm(w.name)===term ? -1 : live(w)?0:w.imageSource?1:2;
+      const exact=w=>WorldSearch.norm(w.name)===term;
+      const priority=w=>exact(w)?-1:live(w)?0:1;
       const prefix=rows.filter(w=>[w.name,w.place,w.maker].some(s=>WorldSearch.norm(s).startsWith(term)));
-      if(prefix.length && !rows.some(w=>WorldSearch.norm(w.name)===term)) rows=prefix;
+      if(prefix.length && !rows.some(exact))rows=prefix;
       rows.sort((a,b)=>priority(a)-priority(b));
     }
-    updateGhost();
+    scroll.scrollTop=0;
     showRows();
+    updateGhost();
   }
   function switchTab(book) {
+    if(book && !pass)savedTop=scroll.scrollTop;
+    const returning=pass && !book;
     pass=book;
     $("worldsTab").setAttribute("aria-pressed",String(!pass));
     $("passportTab").setAttribute("aria-pressed",String(pass));
@@ -133,16 +185,26 @@
     confirmClear=false;
     $("clearPass").textContent="Clear stamps";
     render();
+    if(returning)scroll.scrollTop=savedTop;
   }
   function setMenu(open) {
     $("copy").hidden=true;
     $("leave").setAttribute("aria-expanded",String(open));
-    dir.hidden=$("shade").hidden=!open;
+    $("leave").setAttribute("aria-label",open?"Resume current world":"Search worlds and open passport");
+    $("leave").title=open?"Resume (Esc)":"Explore worlds (Esc)";
+    $("close").hidden=!open;
+    document.querySelector(".controls").hidden=open;
     $("about").hidden=true;
+    if(!open && !pass && !dir.hidden)savedTop=scroll.scrollTop;
+    $("player").classList.toggle("browsing",open);
+    dir.hidden=!open;
     document.querySelector("main").inert=open;
-    if(!open){player.focus();return;}
+    if(!open){
+      player.focus();return;
+    }
     if(document.pointerLockElement)document.exitPointerLock?.();
-    switchTab(false);
+    if(!rendered || pass)switchTab(false);
+    scroll.scrollTop=savedTop;
     (matchMedia("(pointer: fine)").matches ? input : $("worldsTab")).focus({preventScroll:true});
   }
   function notice(message) {
@@ -173,7 +235,7 @@
     }
   });
   $("leave").onclick=()=>setMenu(dir.hidden);
-  $("shade").onclick=$("close").onclick=()=>setMenu(false);
+  $("close").onclick=()=>setMenu(false);
   for(const id of ["liveNext","livePrev"]) $(id).addEventListener("click",()=>{
     if(!dir.hidden)setMenu(false);
     $("copy").hidden=true;
@@ -213,16 +275,10 @@
     if(["ArrowUp","ArrowDown"].includes(e.key) && rows.length){
       e.preventDefault();
       const next=Math.max(0,Math.min(rows.length-1,selected+(e.key==="ArrowDown"?1:-1)));
-      if(next>=limit){limit+=24;showRows(true);}
       choose(next);return;
     }
     if(e.key==="Enter" && rows.length && !e.repeat){
       e.preventDefault();$("result-"+Math.max(0,selected))?.click();
-    }
-  };
-  results.onscroll=()=>{
-    if(rows.length>limit && results.scrollTop+results.clientHeight>results.scrollHeight-90){
-      const top=results.scrollTop;limit+=24;showRows(true);results.scrollTop=top;
     }
   };
   results.onclick=e=>{

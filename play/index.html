@@ -24,6 +24,7 @@
         <button id="share" class="icon" aria-label="Share this world" title="Share this world" data-icon="share"></button>
         <button id="liveNext" aria-keyshortcuts="Tab" aria-label="Next world">Next world <kbd>Tab</kbd></button>
       </div>
+      <button id="close" aria-keyshortcuts="Escape" title="Return to your world (Esc)" hidden><span data-icon="play"></span>Resume <kbd>Esc</kbd></button>
     </header>
     <main>
       <div id="screen"></div>
@@ -33,37 +34,38 @@
         <button id="retry" hidden>Retry</button><span id="liveCount" hidden></span>
       </section>
     </main>
-    <div id="shade" hidden></div>
     <section id="directory" aria-label="World directory" hidden>
-      <div class="handle"></div>
-      <div id="finder">
-        <div class="field">
-          <span data-icon="search"></span>
-          <div class="input">
-            <div id="ghost" aria-hidden="true"><span></span><em></em></div>
-            <input id="query" aria-label="World, city or creator" type="text" placeholder="Search worlds, cities, creators" role="combobox" autocomplete="off" aria-autocomplete="both" aria-controls="results" aria-expanded="true" autocorrect="off" spellcheck="false">
+      <div id="tools">
+        <nav>
+          <button id="worldsTab" aria-pressed="true"><span data-icon="world"></span>Worlds</button>
+          <button id="passportTab" aria-pressed="false"><span data-icon="book"></span>Passport</button>
+        </nav>
+        <div id="finder">
+          <div class="field">
+            <span data-icon="search"></span>
+            <div class="input">
+              <div id="ghost" aria-hidden="true"><span></span><em></em></div>
+              <input id="query" aria-label="World, city or creator" type="text" placeholder="Search worlds, cities, creators" role="combobox" autocomplete="off" aria-autocomplete="both" aria-controls="results" aria-expanded="true" autocorrect="off" spellcheck="false">
+            </div>
+            <button id="accept" aria-label="Accept suggestion" tabindex="-1" hidden><kbd>Tab</kbd></button>
+            <button id="reset" aria-label="Clear search" data-icon="x" hidden></button>
           </div>
-          <button id="accept" aria-label="Accept suggestion" tabindex="-1" hidden><kbd>Tab</kbd></button>
-          <button id="reset" aria-label="Clear search" data-icon="x" hidden></button>
+          <button class="icon" id="tune" data-icon="sliders" aria-expanded="false" aria-controls="filters" aria-label="Filters" title="Filters"></button>
         </div>
-        <button class="icon" id="tune" data-icon="sliders" aria-expanded="false" aria-controls="filters" aria-label="Filters" title="Filters"></button>
       </div>
       <div id="filters" hidden>
         <button data-scope="live" aria-pressed="false">Play here</button>
         <button data-scope="touch" aria-pressed="false">Touch</button>
         <button data-scope="multi" aria-pressed="false">Multiplayer</button>
       </div>
-      <nav>
-        <button id="worldsTab" aria-pressed="true"><span data-icon="world"></span>Worlds</button>
-        <button id="passportTab" aria-pressed="false"><span data-icon="book"></span>Passport</button>
-        <button id="close" data-icon="x" aria-label="Close directory" title="Close (Esc)"></button>
-      </nav>
-      <div id="results" role="listbox" aria-label="Worlds" tabindex="-1"></div>
-      <footer>
-        <span id="status" role="status"></span>
-        <button id="clearPass" hidden>Clear stamps</button>
-        <button id="info" aria-label="Controls and credits" title="Controls and credits" data-icon="info"></button>
-      </footer>
+      <div id="scroll">
+        <div id="results" role="listbox" aria-label="Worlds" tabindex="-1"></div>
+        <footer>
+          <span id="status" role="status"></span>
+          <button id="clearPass" hidden>Clear stamps</button>
+          <button id="info" aria-label="Controls and credits" title="Controls and credits" data-icon="info"></button>
+        </footer>
+      </div>
       <div id="about" hidden>
         <button id="back" class="icon" aria-label="Back to directory" data-icon="back"></button>
         <h2 id="gameName"></h2><p id="maker"></p><p id="liveHint"></p>
@@ -71,7 +73,7 @@
         <p>Your passport saves visits in this browser. A diagonal arrow opens a creator’s site separately.</p>
         <div><a id="original" target="_blank" rel="noopener noreferrer">Original world</a>
         <a id="credits" target="_blank" rel="noopener noreferrer">Credits</a></div>
-        <p>Under the Street and Cargo Ship Crane Operator by Jared Friedman, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Thumbnails cropped to fit. Map data © OpenStreetMap contributors.</p>
+        <p>Under the Street, Cargo Ship Crane Operator, Grip School (made with Astra), Road Zipper and Bay Pilot by Jared Friedman, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Thumbnails cropped to fit. Map data © OpenStreetMap contributors. <a href="https://github.com/IshanGoyal/world-index/tree/design/tab-tourist/play#artwork" target="_blank" rel="noopener noreferrer">Artwork credits</a></p>
       </div>
     </section>
     <div id="notice" role="status" hidden></div>
@@ -81,6 +83,7 @@
   <script src="../src/search.js"></script>
   <script src="../src/player.js"></script>
   <script src="travel.js"></script>
+  <script src="art.js"></script>
   <script src="play.js"></script>
 </body>
 </html>

@@ -33,10 +33,10 @@ async function check(browser, mobile) {
   // Small visual evidence for the preview's CI review. Only capture this test
   // page in a fresh context on the isolated runner. No user data or cookies.
   async function proof(name) {
-    if (!process.env.GITHUB_ACTIONS || (!mobile && !["directory","play"].includes(name))) return;
+    if (!process.env.GITHUB_ACTIONS || (!mobile && !["directory","search"].includes(name))) return;
     await page.evaluate(async () => {
       await document.fonts.ready;
-      const images = document.querySelectorAll('#results img[loading="eager"]');
+      const images = document.querySelectorAll('#results img');
       await Promise.all([...images].map(img => img.decode()));
     });
     const img = await page.screenshot({ type: "jpeg", quality: 91, animations: "disabled", timeout: 90000 });
@@ -102,17 +102,44 @@ async function check(browser, mobile) {
     await act(logo);
     await panel.waitFor();
     await withinViewport(query, "directory search");
+    await withinViewport(page.locator("#close"),"return to game");
+    assert(await screen.isHidden(),"game should have its own view");
+    assert(await next.isHidden(),"travel controls should leave with the game");
+    await page.waitForFunction(()=>!document.querySelector(".gallery .tile:not(.card)"));
+    const audit = await page.evaluate(()=>{
+      const entries=Array.from(document.querySelectorAll('#results [data-world]'));
+      const images=Array.from(document.querySelectorAll('#results img'));
+      const expected=catalog.worlds.filter(w=>TourArt.path(w,catalog.featured)).length;
+      return {
+        count:entries.length, unique:new Set(entries.map(n=>n.dataset.world)).size,
+        expected:catalog.worlds.length, photos:images.length, required:expected,
+        empty:images.filter(i=>!i.complete||i.naturalWidth<200).length,
+        placeholders:document.querySelectorAll(".placeholder, .thumb:empty, #shade").length,
+        fits:document.getElementById("scroll").scrollWidth<=innerWidth
+      };
+    });
+    assert.equal(audit.count,audit.expected);
+    assert.equal(audit.unique,audit.expected);
+    assert.equal(audit.photos,audit.required);
+    assert(audit.fits && !audit.empty && !audit.placeholders);
+    console.log(label,"verified",audit.photos,"decoded covers across",audit.count,"results");
     await proof("directory");
     await act(query);
     await query.fill("san f");
+    assert(await page.locator("#results .card img").count()>=14);
+    assert(await page.locator("#results [data-world]").count()>=14);
     await proof("search");
     await page.keyboard.press("Tab");
     assert.equal(await query.inputValue(), "San Francisco", "Tab did not accept autocomplete");
     assert(await panel.isVisible(), "search Tab closed the directory");
     await selected(madrid);
+    await act(page.locator("#close"));
+    await panel.waitFor({state:"hidden"});
+    assert(await screen.isVisible());
+    await act(logo);
+    assert.equal(await query.inputValue(),"San Francisco");
     await query.fill("");
     await closePanel(original);
-    await proof("play");
     await act(logo);
     await panel.waitFor();
     await act(page.locator("#passportTab"));
@@ -168,10 +195,30 @@ async function check(browser, mobile) {
     await act(page.locator('[data-scope="live"]'));
     await page.locator('#results [data-world]').first().waitFor();
     assert.equal(await page.locator('#results [data-world]').count(), 5);
+    assert.equal(await page.locator('#results .card img').count(), 5);
     await proof("filters");
     await act(page.locator('#passportTab'));
     assert.equal(await page.locator('#results [data-world]').count(), 2);
     await proof("passport");
+    step = "broken artwork recovery";
+    const failure = await browser.newPage({viewport, isMobile:mobile, hasTouch:mobile,serviceWorkers:"block"});
+    try {
+      await failure.route("**/*",route=>{
+        const uri = new URL(route.request().url());
+        if(uri.origin!==new URL(url).origin)return route.abort();
+        if(uri.pathname.endsWith(firstId+".webp"))return route.fulfill({status:404,body:""});
+        return route.continue();
+      });
+      await failure.goto(url);
+      await act(failure.locator("#leave"));
+      const recovered=failure.locator('.links [data-world="'+firstId+'"]');
+      await recovered.waitFor();
+      assert.equal(await recovered.locator("img, .thumb, .placeholder").count(),0);
+      assert.equal(await failure.locator('#results [data-world]').count(),audit.count);
+      assert.equal(await recovered.locator("strong").textContent(),madrid);
+      assert(await recovered.isEnabled());
+      console.log(label,"recovered a missing cover without dropping the world");
+    } finally { await failure.close(); }
   } catch (error) {
     const status = await page.evaluate(() => ["liveTitle", "loadText"].map((id) =>
       document.getElementById(id)?.textContent ?? "missing").join(" | ")).catch(() => "page unavailable");
