@@ -1,8 +1,10 @@
 name: Test the player preview
 on:
   push:
-    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft]
+    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews]
     paths:
+      - "scripts/link-cards.cjs"
+      - "tests/link-cards.cjs"
       - "index.html"
       - "catalog.html"
       - "play/**"
