@@ -74,24 +74,98 @@ const LiveTour = (() => {
       Array.from(new Uint8Array(digest), (v) => v.toString(16).padStart(2, "0")).join("") === id
     );
   }
+  // Delivery configuration can only remove reviewed games. Start the request
+  // alongside game downloads. An unavailable status service never blocks play.
+  const production = globalThis.location?.origin === "https://tabtourist.com";
+  const localMirror = production || globalThis.location?.hostname === "127.0.0.1" ||
+    globalThis.location?.hostname?.endsWith(".vercel.app");
+  let remote = new Set(), manual = [], refreshed = 0, updating;
+  const changes = new Set();
+  function replacePauses(ids) {
+    const next = new Set(lineup.filter(g => !g.disabled && ids.includes(g.id)).map(g => g.id));
+    if (next.size === remote.size && [...next].every(id => remote.has(id))) return;
+    remote = next;
+    for (const listener of changes) listener();
+  }
+  async function refreshHealth() {
+    if (!production || document.hidden || updating) return updating;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2400);
+    updating = (async () => {
+      try {
+        const res = await fetch("/api/world-health", {credentials:"omit", redirect:"error",
+          referrerPolicy:"no-referrer", signal:controller.signal});
+        if (!res.ok) throw Error();
+        const body = await res.json();
+        if (!Array.isArray(body?.paused) || !body.paused.every(id => typeof id === "string") ||
+            !Array.isArray(body.manual) || !body.manual.every(id => body.paused.includes(id))) throw Error();
+        manual = body.manual.filter(id => lineup.some(g => g.id === id));
+        refreshed = Date.now();
+        replacePauses(body.paused);
+      } catch {
+        // A temporary outage is not a recovery. Fall back to the static roster
+        // only after ten minutes without a fresh answer.
+        if (Date.now() - refreshed > 600000) replacePauses(manual);
+      } finally { clearTimeout(timeout); }
+    })();
+    try { await updating; } finally { updating = null; }
+  }
+  const healthReady = refreshHealth();
+  // Never run an unconfirmed opener while waiting for a normal fast response.
+  // Downloads already overlap this window. A slow control plane cannot stall
+  // a warmed transition or hold the entire tour hostage.
+  const gate = production ? Promise.race([healthReady,
+    new Promise(resolve => setTimeout(resolve, 600))]) : null;
+  if (production) {
+    setInterval(refreshHealth, 20000);
+    document.addEventListener("visibilitychange", refreshHealth);
+    window.addEventListener("pageshow", e => { if (e.persisted) refreshHealth(); });
+  }
+
   async function source(game, [path, id, repo = game.repo, ref = game.ref], signal) {
     const urls = [
+      ...(localMirror ? ["/_worlds/" + id + ".bin"] : []),
       `https://raw.githubusercontent.com/${repo}/${ref}/${path}`,
       `https://cdn.jsdelivr.net/gh/${repo}@${ref}/${path}`,
     ];
     for (const url of urls) {
       if (signal.aborted) break;
+      // Give a stalled host a bounded share of the overall 30-second budget.
+      // Reset on progress so a large transfer on a slow link can finish.
+      const controller = new AbortController();
+      const abort = () => { clearTimeout(alarm); controller.abort(); };
+      signal.addEventListener("abort", abort, {once:true});
+      let alarm = setTimeout(abort, 5000);
       try {
         const response = await fetch(url, {
-          signal,
-          credentials: "omit",
-          referrerPolicy: "no-referrer",
+          signal: controller.signal, credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
         });
-        if (!response.ok) continue;
-        const data = await response.arrayBuffer();
-        if (await matches(data, id)) return new TextDecoder().decode(data);
+        if (!response.ok || controller.signal.aborted) continue;
+        const max = 24 * 1024 * 1024;
+        if (+response.headers?.get("content-length") > max) continue;
+        let data;
+        if (response.body?.getReader) {
+          const reader = response.body.getReader(), chunks = [];
+          let size = 0;
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            size += value.byteLength;
+            if (size > max) throw Error("Oversized game file");
+            clearTimeout(alarm);
+            alarm = setTimeout(abort, 5000);
+            chunks.push(value);
+          }
+          data = await new Blob(chunks).arrayBuffer();
+        } else data = await response.arrayBuffer();
+        if (!controller.signal.aborted && data.byteLength <= max && await matches(data, id))
+          return new TextDecoder().decode(data);
       } catch {
-        /* Try the same revision on the other host. */
+        // Try the same revision on the next host, never unverified content.
+      } finally {
+        clearTimeout(alarm);
+        signal.removeEventListener("abort", abort);
+        controller.abort();
       }
     }
     throw new Error("Build unavailable");
@@ -604,7 +678,7 @@ const LiveTour = (() => {
       const fault = faults.get(id);
       return fault && now() < fault.until ? fault.count : 0;
     }
-    const paused = (game) => failures(game.id) >= 2;
+    const paused = (game) => remote.has(game.id) || failures(game.id) >= 2;
 
     // Rotate the reviewed order once per tour. The counter, Back and warmup
     // all use the same starting point, even when the tour wraps around.
@@ -865,6 +939,11 @@ const LiveTour = (() => {
       $("credits").href =
         "https://github.com/IshanGoyal/world-index/blob/main/TOUR.md#" + game.credit;
       if (preview) options.onChange?.(w, navigation, upcoming?.game === game && !!upcoming.primed);
+      if (remote.has(game.id)) {
+        showRetry("This world is paused. Open the original or skip ahead.");
+        $("retry").hidden = true;
+        return;
+      }
       if (!explicit && paused(game)) return showRetry(pausedMessage);
       lastId = game.id;
       try {
@@ -884,7 +963,7 @@ const LiveTour = (() => {
       const session = (active = {
         controller: cached?.controller ?? new AbortController(),
         id: game.id,
-        started, navigation,
+        started, navigation, explicit,
         path: cached?.stage ? (cached.primed ? "primed" : "preparing")
           : cache.has(game) ? "cached" : cached ? "prefetch" : "cold",
         timer: setTimeout(() => {
@@ -900,6 +979,8 @@ const LiveTour = (() => {
           if (cached) session.path = "cold";
           files = await read(game, session.controller);
         }
+        if (active !== session) return;
+        if (gate) await gate;
         if (active !== session) return;
         // Large scenes can spend longer compiling shaders in software than
         // fetching the game. The player stays responsive during both phases.
@@ -1038,16 +1119,37 @@ const LiveTour = (() => {
           break;
       }
     });
+    const available = () => games.some(g => !remote.has(g.id));
+    if (production) changes.add(() => {
+      if (upcoming && remote.has(upcoming.game.id)) cancelWarmup();
+      if (modal.open && !available()) {
+        leave();
+        if (preview) location.replace("/catalog.html");
+      } else if (active && remote.has(active.id)) {
+        // Rebase a paused initial choice, keeping the visible counter and
+        // the next prefetch aligned with the actual opening game.
+        if (active.explicit) {
+          load(position, "retry", true);
+        } else if (!position && !history.length) {
+          offset = randomStart();
+          load(0, "start");
+        } else advance();
+      } else if (modal.open && !active && !remote.has(gameAt(position).id)) {
+        $("retry").hidden = false;
+        $("loadText").textContent = "Try this world again or skip ahead.";
+      }
+      options.onRoster?.();
+    });
     return {
       start,
-      available: games.length > 0,
+      get available() { return available(); },
       open,
       previous,
       advance,
       capture,
       focus,
       isPlaying: () => !!active?.ready && modal.open,
-      has: (id) => games.some((g) => g.id === id),
+      has: (id) => !remote.has(id) && games.some((g) => g.id === id),
       keydown(e) {
         if (e.defaultPrevented || !modal.open || !canFocus()) return;
         if (e.shiftKey && (!preview || e.key !== "Tab")) return;
@@ -1070,6 +1172,6 @@ const LiveTour = (() => {
       },
     };
   }
-  return { create, lineup, matches, page, relay };
+  return { create, lineup, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = LiveTour;

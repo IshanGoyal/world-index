@@ -64,6 +64,7 @@ async function mount(record) {
   const screen = get("screen");
   screen.replaceChildren = frame => { screen.frame = frame; };
   const document = {
+    ...element(),
     body: {},
     createElement(tag) {
       assert.equal(tag, "iframe");
@@ -73,8 +74,9 @@ async function mount(record) {
   document.activeElement = document.body;
   const api = vm.runInNewContext(player + "\nLiveTour", {
     window, document, crypto, btoa, AbortController, Blob, TextDecoder, location: { origin },
-    setTimeout() {}, clearTimeout() {},
+    setInterval() {}, setTimeout() {}, clearTimeout() {},
     async fetch(url, opts) {
+      if (url === "/api/world-health") return {ok:true,json:async()=>({paused:[],manual:[]})};
       requests.push({ url, opts });
       // A bad primary response must force a verified retry on the other host.
       const bytes = new TextEncoder().encode(url.startsWith("https://cdn.jsdelivr.net/") ? html : "");
@@ -90,6 +92,7 @@ async function mount(record) {
   while (!screen.frame && ui.retry?.hidden && Date.now() < deadline) await tick();
   assert(screen.frame, "fixture did not mount");
   const expected = record.files.flatMap(([path, , repo = record.repo, ref = record.ref]) => [
+    "/_worlds/" + fixtureId + ".bin",
     `https://raw.githubusercontent.com/${repo}/${ref}/${path}`,
     `https://cdn.jsdelivr.net/gh/${repo}@${ref}/${path}`,
   ]);

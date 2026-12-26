@@ -17,6 +17,59 @@ function checkStatus(response, expected, label) {
   if (code !== expected) throw new CheckFailure(`${label}: expected ${expected}, got ${code}`);
 }
 
+// Optional acceleration only. Inspect metadata, never download or execute
+// game files here. A missing mirror falls back to the verified upstreams.
+async function checkMirror(context, page) {
+  const options = { maxRedirects: 0, timeout: 5000 };
+  try {
+    const response = await context.request.get(origin + "/_worlds/manifest.json", options);
+    checkStatus(response, 200, "Mirror manifest");
+    const body = await response.body();
+    if (body.length > 65536 || !/^application\/json\b/i.test(response.headers()["content-type"]))
+      throw new Error();
+    const { worlds } = JSON.parse(body);
+    if (!worlds || typeof worlds !== "object" || Array.isArray(worlds)) throw new Error();
+    const roster = await page.evaluate(() => LiveTour.lineup.filter(g => !g.disabled)
+      .map(g => [g.id, g.files.map(file => file[1])]));
+    const expected = new Map(roster);
+    const files = new Map();
+    const ids = Object.keys(worlds);
+    for (const id of ids) {
+      if (!/^[0-9a-f]{12}$/.test(id) || !expected.has(id) || !Array.isArray(worlds[id])) throw new Error();
+      const missing = new Set(expected.get(id));
+      for (const { hash, bytes } of worlds[id]) {
+        if (typeof hash !== "string" || !/^[0-9a-f]{40}$/.test(hash) || !missing.delete(hash) ||
+            !Number.isSafeInteger(bytes) || bytes < 1 || bytes > 24 * 1024 * 1024 ||
+            (files.has(hash) && files.get(hash) !== bytes)) throw new Error();
+        files.set(hash, bytes);
+      }
+      if (missing.size || !worlds[id].length) throw new Error();
+    }
+    const total = [...files.values()].reduce((sum, size) => sum + size, 0);
+    console.log(`CDN manifest: ${ids.length}/${expected.size} worlds, ${files.size} files, ${total} bytes.`);
+    if (ids.length < expected.size) console.warn("::warning::Incomplete CDN mirror. Some games need upstream downloads.");
+    // Bound the request count as the catalog grows. Never use a URL from
+    // the manifest. Each hash must also occur in the deployed player.
+    const checks = await Promise.allSettled([...files].slice(0, 12).map(async ([hash, bytes]) => {
+      const head = await context.request.head(origin + "/_worlds/" + hash + ".bin", options);
+      checkStatus(head, 200, "Mirror file");
+      const h = head.headers();
+      if (!/^application\/octet-stream\b/i.test(h["content-type"]) ||
+          !/^attachment\b/i.test(h["content-disposition"]) ||
+          h["x-content-type-options"] !== "nosniff" || h["cross-origin-resource-policy"] !== "same-origin" ||
+          !/\bsandbox\s*(?:$|[;,])/i.test(h["content-security-policy"]) ||
+          !/\bimmutable\b/i.test(h["cache-control"]) ||
+          (!h["content-encoding"] && h["content-length"] != null && Number(h["content-length"]) !== bytes))
+        throw new Error();
+    }));
+    const failures = checks.filter(check => check.status === "rejected").length;
+    if (failures) console.warn(`::warning::${failures}/${checks.length} CDN files missing or serving unexpected headers.`);
+    else console.log(`CDN headers verified for ${checks.length} files.`);
+  } catch {
+    console.warn("::warning::CDN manifest unavailable or invalid. Check the mirror build and upstream fallback.");
+  }
+}
+
 async function probe(browser) {
   const context = await browser.newContext({
     viewport: { width: 1280, height: 800 },
@@ -31,7 +84,8 @@ async function probe(browser) {
       const req = route.request();
       const url = new URL(req.url());
       const publicSite = url.origin === origin &&
-        ["document", "stylesheet", "script"].includes(req.resourceType()) &&
+        (["document", "stylesheet", "script"].includes(req.resourceType()) ||
+         url.pathname === "/api/world-health") &&
         !url.pathname.startsWith("/_vercel/");
       const allowed = req.method() === "GET" &&
         (publicSite || (url.href === www && req.isNavigationRequest()));
@@ -66,7 +120,12 @@ async function probe(browser) {
     if (headers["x-content-type-options"] !== "nosniff" || headers["referrer-policy"] !== "no-referrer")
       throw new CheckFailure("Missing protection against content sniffing or referrer disclosure");
     stage = "live directory";
-    const enabled = await page.evaluate(() => LiveTour.lineup.some(game=>!game.disabled));
+    const status = await context.request.get(origin + "/api/world-health", requestOptions);
+    checkStatus(status, 200, "world health");
+    const { paused, manual } = await status.json();
+    if (![paused,manual].every(ids => Array.isArray(ids) && ids.every(id => /^[0-9a-f]{12}$/.test(id))) ||
+        !manual.every(id=>paused.includes(id))) throw new CheckFailure("Invalid world health response");
+    const enabled = await page.evaluate(ids => LiveTour.lineup.some(game=>!game.disabled && !ids.includes(game.id)), paused);
     if (enabled) {
       await page.locator("#leave").click();
       await page.locator("#directory").waitFor();
@@ -115,6 +174,7 @@ async function probe(browser) {
       if (!/(?:java|ecma)script/i.test(script.headers()["content-type"]) || !(await script.body()).length)
         throw new CheckFailure(`Expected a nonempty JavaScript response: ${path}`);
     }
+    await checkMirror(context, page);
     console.log("Passed HTTPS, www redirect, core assets, catalog, map, search and analytics scripts.");
   } catch (error) {
     if (error instanceof CheckFailure) throw error;

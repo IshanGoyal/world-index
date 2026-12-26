@@ -1,6 +1,7 @@
 "use strict";
 const assert = require("node:assert/strict");
-const { tourTarget, productionRequest, activeStops, rotation } = require("./tour-target.cjs");
+const { tourTarget, productionRequest, activeStops, tourPlan, recoveryState, rotation } = require("./tour-target.cjs");
+const { sample, report } = require("./monitor.cjs");
 assert.deepEqual(tourTarget(), { base: "http://127.0.0.1:8023/", production: false });
 assert.deepEqual(tourTarget("production"), { base: "https://tabtourist.com/", production: true });
 assert.throws(() => tourTarget("https://example.org"));
@@ -8,6 +9,7 @@ for (const path of [
   "/", "/src/player.js", "/data/catalog.js", "/assets/game.webp", "/world.svg",
   "/catalog.html#map", "/play/play.css", "/play/play.js", "/play/travel.js", "/play/art.js",
   "/play/art/runner.png", "/play/art/brand.webp", "/play/art/578a079f09ec.webp",
+  "/api/world-health", "/_worlds/6fb25fae002d92324003d0fbf0304790a2542da2.bin",
 ]) {
   assert(productionRequest("https://tabtourist.com" + path, "GET"));
   assert(!productionRequest("https://tabtourist.com" + path, "POST"));
@@ -24,6 +26,9 @@ for (const url of [
   "https://tabtourist.com/catalog.html/anything", "https://tabtourist.com/play/README.md",
   "https://tabtourist.com/play/art/unknown.webp", "https://tabtourist.com/play/other.js",
   "https://tabtourist.com/play/../_vercel/insights/script.js",
+  "https://tabtourist.com/api/world-health?test=1", "https://tabtourist.com/api/world-health/reset",
+  "https://tabtourist.com/_worlds/unknown.bin", "https://tabtourist.com/_worlds/" + "f".repeat(40) + ".js",
+  "https://tabtourist.com/_worlds/" + "g".repeat(40) + ".bin",
 ]) {
   assert(!productionRequest(url, "GET"));
   assert(!productionRequest(url, "POST"));
@@ -50,3 +55,45 @@ assert.throws(() => activeStops([lineup[0], lineup[0]], controls));
 assert.throws(() => activeStops([{ id: "unknown" }], controls));
 assert.throws(() => rotation(controls, "unreviewed"));
 console.log("Tour order and paused-world coverage passed.");
+
+const roster = [{ id: "first" }, { id: "second" }, { id: "retired", disabled: true }];
+const tests = [{ id: "first", name: "One" }, { id: "second", name: "Two" }];
+assert.deepEqual(tourPlan(roster, tests, ["retired", "second", "unknown", "second"]), {
+  reviewed: tests, stops: tests.slice(0, 1), excluded: ["second"], recovery: ["second"],
+});
+assert.deepEqual(tourPlan(roster, tests, ["second", "first"]), {
+  reviewed: tests, stops: [], excluded: ["first", "second"], recovery: ["first", "second"],
+});
+assert.throws(() => tourPlan(roster, tests, "first"));
+assert.throws(() => tourPlan(roster, [], ["first", "second"]));
+assert.deepEqual(tourPlan(roster, tests, ["first", "second"], ["first"]).recovery, ["second"]);
+assert.throws(() => tourPlan(roster, tests, [], ["second"]));
+const health = { paused: ["first", "second"], manual: ["first"] };
+assert.deepEqual(recoveryState(health, "second"), { paused: ["first"], manual: ["first"] });
+assert.deepEqual(health.paused, ["first", "second"]);
+assert.throws(() => recoveryState(health, "first"));
+assert.throws(() => recoveryState({ paused: health.paused }, "second"));
+
+const timing = { id: "first", path: "primed", total: 2000, graphics: -1, download: 3.2, secret: "private" };
+const fast = sample(tests[0], "next", 3800, timing, "passed");
+assert.equal(fast.slow, false);
+assert.equal(fast.graphicsMs, null);
+assert.equal(fast.downloadMs, 3);
+const slow = sample(tests[0], "next", 4000, { ...timing, total: 2001 }, "passed");
+assert.equal(slow.slow, true);
+const stale = sample(tests[1], "recovery", 16001, timing, "input_failed");
+assert.equal(stale.playerMs, null);
+assert.equal(stale.slow, true);
+const invalid = sample(tests[0], "first", null, { ...timing, path: "::error::unexpected" }, "launch_failed");
+assert.equal(invalid.path, "unknown");
+assert.equal(invalid.controlsMs, null);
+const output = report("touch", [invalid, slow, stale], false, ["second"]);
+assert.doesNotMatch(JSON.stringify(output), /private|unexpected/);
+assert.match(output.markdown, /One \| next \| primed/);
+assert.match(output.markdown, /Tour failed/);
+assert.match(output.markdown, /input_failed/);
+assert.equal(output.data.rows.length, 3);
+assert.equal(output.data.passed, false);
+assert.equal(output.data.current, false);
+assert.equal(report("desktop", [fast], true, [], true).data.current, true);
+console.log("Synthetic launch timing, recovery and summary checks passed.");

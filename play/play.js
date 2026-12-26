@@ -28,7 +28,7 @@
     location.replace("catalog.html" + (Travel.catalogRoute(location.hash) ? location.hash : ""));
     return;
   }
-  const live = w => ids.includes(w.id);
+  const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
   const badges = {
     "578a079f09ec": ["car","#efb1fc",-8], "5c0c18eb5431":["ship","#95d9ff",8],
     d732d04c8f02:["hall","#ffb693",-6], fadf3be5590b:["bridge","#a4edc1",7],
@@ -142,6 +142,7 @@
     </${tag}>`;
   }
   function stamp(w,i) {
+    if (!live(w)) return tile(w,i);
     const [symbol,color,angle]=badges[w.id]||["world","#eebcff",5];
     return `<button class="stamp" data-world="${w.id}" id="result-${i}" role="option" style="--stamp:${color};--angle:${angle}deg">
       <span>${svg(symbol)}<b>${plain(w.place)}</b></span><small>${plain(w.name)}</small></button>`;
@@ -255,6 +256,10 @@
   const player=LiveTour.create(byId,$,{
     preview:true,prepare:true,order:ids,canFocus:()=>dir.hidden && $("copy").hidden,
     onScene:showScene,
+    onRoster(){
+      if(!dir.hidden)render();
+      else rendered=false;
+    },
     onMenu:()=>setMenu(true),
     onChange(w,action,primed){
       active=w;

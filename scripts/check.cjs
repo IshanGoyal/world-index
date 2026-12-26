@@ -6,6 +6,7 @@ const {resolve} = require("node:path");
 const suites = [
   "index", "player", "telemetry", "tour-target.test", "live-worlds",
   "availability.test", "art", "travel", "eligibility", "capture", "capture-delta",
+  "mirror.test", "delivery.test", "tour-health.test",
 ];
 execFileSync(process.execPath, ["--test", ...suites.map(name => "tests/" + name + ".cjs")], {
   cwd:resolve(__dirname, ".."),
