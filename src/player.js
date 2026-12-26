@@ -111,9 +111,11 @@ const LiveTour = (() => {
       },
       true,
     );
-    let ready = false;
+    let reported = false;
     const failed = () => {
-      if (!ready) send("error");
+      if (reported) return;
+      reported = true;
+      send("error");
     };
     window.addEventListener("error", failed);
     document.addEventListener("webglcontextcreationerror", failed, true);
@@ -140,7 +142,6 @@ const LiveTour = (() => {
             if (canvas && !canvas.hasAttribute("tabindex")) canvas.tabIndex = -1;
             if (canvas && document.activeElement === document.body)
               canvas.focus({ preventScroll: true });
-            ready = true;
             send("ready");
           });
         }
@@ -311,8 +312,23 @@ const LiveTour = (() => {
       const controller = new AbortController();
       upcoming = { game, controller, files: read(game, controller).catch(() => null) };
     }
-    function clear() {
+    const now = () => globalThis.performance?.now() ?? Date.now();
+    function report(event) {
+      try {
+        event();
+      } catch {
+        // A blocked or broken analytics client must never interrupt the tour.
+      }
+    }
+    // A warmed build has no session until the visitor asks to play it.
+    function finish(outcome) {
+      if (active.outcome) return;
+      active.outcome = outcome;
+      report(() => window.TourStats?.result(active.id, outcome, now() - active.started));
+    }
+    function clear(outcome = "skipped") {
       if (!active) return;
+      finish(outcome);
       clearTimeout(active.timer);
       active.controller.abort();
       active = null;
@@ -324,16 +340,16 @@ const LiveTour = (() => {
       modal.close();
       returnTo?.focus({ preventScroll: true });
     }
-    function fail(reason = "Couldn’t load this world.") {
+    function fail(outcome, reason = "Couldn’t load this world.") {
       cancelWarmup();
-      clear();
+      clear(outcome);
       $("loading").hidden = false;
       $("loadText").textContent = reason + " Try again or skip ahead.";
       $("retry").hidden = false;
       $("loading").classList.remove("waiting");
       next.focus({ preventScroll: true });
     }
-    async function load(at) {
+    async function load(at, navigation = "start") {
       clear();
       position = (at + games.length) % games.length;
       const game = games[position],
@@ -356,8 +372,13 @@ const LiveTour = (() => {
       upcoming = null;
       const session = (active = {
         controller: cached?.controller ?? new AbortController(),
-        timer: setTimeout(() => fail("Download timed out."), 30000),
+        id: game.id,
+        started: now(),
+        timer: setTimeout(() => {
+          if (active === session) fail("download_timeout", "Download timed out.");
+        }, 30000),
       });
+      report(() => window.TourStats?.load(game.id, navigation));
       try {
         let files = cached && (await cached.files);
         if (active !== session) return;
@@ -367,7 +388,10 @@ const LiveTour = (() => {
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
         $("loadText").textContent = "Starting " + w.name + "…";
-        session.timer = setTimeout(() => fail("Graphics took too long to start."), 90000);
+        session.timer = setTimeout(() => {
+          if (active === session && !session.outcome)
+            fail("graphics_timeout", "Graphics took too long to start.");
+        }, 90000);
         const frame = (session.frame = document.createElement("iframe"));
         session.key = crypto.randomUUID();
         frame.setAttribute(
@@ -380,7 +404,7 @@ const LiveTour = (() => {
         screen.replaceChildren(frame);
         frame.focus({ preventScroll: true });
       } catch {
-        if (active === session) fail();
+        if (active === session) fail(session.frame ? "startup_error" : "download_error");
       }
     }
     function start(id) {
@@ -394,10 +418,10 @@ const LiveTour = (() => {
         ),
       );
     }
-    const advance = () => load(position + 1);
+    const advance = () => load(position + 1, "next");
     next.onclick = advance;
-    $("livePrev").onclick = () => load(position - 1);
-    $("retry").onclick = () => load(position);
+    $("livePrev").onclick = () => load(position - 1, "previous");
+    $("retry").onclick = () => load(position, "retry");
     $("leave").onclick = leave;
     modal.addEventListener("cancel", (e) => {
       e.preventDefault();
@@ -420,10 +444,15 @@ const LiveTour = (() => {
           leave();
           break;
         case "error":
-          fail("This game couldn’t start in your browser.");
+          if (active.outcome === "ready") {
+            // Report a late frame error once. A recoverable error needn't end play.
+            if (!active.crashed) report(() => window.TourStats?.crash(active.id));
+            active.crashed = true;
+          } else fail("startup_error", "This game couldn’t start in your browser.");
           break;
         case "ready":
           if ($("loading").hidden) return;
+          finish("ready");
           clearTimeout(active.timer);
           $("loading").hidden = true;
           warm();

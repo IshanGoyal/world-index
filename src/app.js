@@ -577,6 +577,7 @@ function methodology() {
  <section><h3>Ratings <span>${coverage("rating")} worlds</span></h3><p>Neon Gamewall scores are out of five. The number in parentheses is the vote count. More votes break ties.</p></section>
  <section><h3>Missing data</h3><p>A dash means the source didn’t report a value. Those worlds appear last without a rank. Zero is a reported result. Ranks update within your filters. This is a dated snapshot.</p></section>
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>
+ <section><h3>Privacy</h3><p>We use Vercel to measure visits, search result counts, world opens and game load outcomes. A sample of visits also measures page performance. Search text and saved lists stay in your browser. We skip these analytics when Global Privacy Control or Do Not Track is enabled.</p></section>
  <section><h3>Directory</h3><p>Press Tab or tap Play tour to play five open-source worlds here. Tab switches games. Escape takes you back. Leaving a game resets it. Swipe or use the arrows to browse 32 featured previews. Open world and links in the index go to the original sites in new tabs. Creators and publishers retain rights to their screenshots. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
 }
 function persistSave(id) {
@@ -600,6 +601,7 @@ function persistSave(id) {
   );
 }
 function sync() {
+  cancelSearchReport();
   $("measured").disabled = ["name", "place", "relevance"].includes(state.sort);
   for (const key of ["activity", "country", "device", "q"]) $(key).value = state[key];
   for (const key of ["multiple", "measured"]) $(key).checked = state[key];
@@ -659,12 +661,27 @@ function choices() {
     worlds.flatMap((w) => w.country?.split(" / ") || []),
   );
 }
+// Only report settled searches. Never pass text, saved items or the URL.
+let pendingSearch;
+function cancelSearchReport() {
+  clearTimeout(pendingSearch);
+  pendingSearch = undefined;
+}
+function reportSearch() {
+  if (pendingSearch === undefined) return;
+  cancelSearchReport();
+  if (state.q.trim() && !state.saved)
+    window.TourStats?.search(current.rows.length, !!current.correction);
+}
 function changeQuery(text) {
   const wasSearching = !!state.q.trim();
   state.q = text;
   if (!wasSearching && text.trim() && !state.measured) selectSort("relevance");
   else if (!text.trim() && state.sort === "relevance") selectSort("visits");
   else render();
+  cancelSearchReport();
+  if (window.TourStats && text.trim() && !state.saved)
+    pendingSearch = setTimeout(reportSearch, 800);
 }
 $("q").addEventListener("input", (e) => changeQuery(e.target.value));
 $("correction").onclick = () => {
@@ -736,6 +753,13 @@ document.addEventListener("click", (e) => {
   const trigger = e.target.closest("button,a,input,select");
   if (trigger) {
     const d = trigger.dataset;
+    if (trigger.tagName === "A" && window.TourStats) {
+      const world = worlds.find((w) => w.url === trigger.getAttribute("href"));
+      if (world) {
+        reportSearch();
+        window.TourStats.open(world.id);
+      }
+    }
     if (d.save) persistSave(d.save);
     if (d.open) detail(byId.get(d.open));
     if (d.live && player.has(d.live)) {

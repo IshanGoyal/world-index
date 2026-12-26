@@ -1,0 +1,76 @@
+"use strict";
+// Restrict collection to the public site. Preview builds, automated tests and
+// browsers with tracking disabled should never load either collector.
+(() => {
+  if (location.origin !== "https://tabtourist.com" || window.TourStats) return;
+  if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === "1" ||
+      window.doNotTrack === "1") return;
+
+  // Shared searches live in the fragment. Never send the actual browser URL
+  // or let a search/filter change count as a new page view.
+  const clean = (event) => ({ ...event, url: location.origin + "/" });
+  function install(key, path, options) {
+    const queue = (window[key + "q"] = []);
+    window[key] = (...args) => queue.push(args);
+    window[key]("beforeSend", clean);
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "/_vercel/" + path + "/script.js";
+    script.referrerPolicy = "no-referrer";
+    Object.assign(script.dataset, { route: "/", path: "/" }, options);
+    script.onerror = () => {
+      queue.length = 0;
+      window[key] = () => {};
+    };
+    document.head.appendChild(script);
+  }
+
+  try {
+    install("va", "insights", { disableAutoTrack: "1" });
+    window.va("pageview", { route: "/", path: "/" });
+  } catch {
+    return;
+  }
+  // Avoid even downloading the second script on unsampled visits.
+  if (Math.random() < 0.1) {
+    try {
+      install("si", "speed-insights", { softNavs: "false" });
+    } catch {}
+  }
+
+  // Keep traffic bounded, including when a content blocker stalls the SDK.
+  const ids = new Set(catalog.worlds.map((w) => w.id));
+  const actions = new Set(["start", "next", "previous", "retry"]);
+  const outcomes = new Set([
+    "ready", "skipped", "download_error", "startup_error", "download_timeout", "graphics_timeout",
+  ]);
+  let budget = 100;
+  function track(name, data) {
+    if (!budget) return;
+    budget--;
+    try {
+      window.va("event", { name, data });
+    } catch {}
+  }
+  window.TourStats = Object.freeze({
+    search(count, correction) {
+      if (!Number.isSafeInteger(count) || count < 0) return;
+      const results = count === 0 ? "0" : count === 1 ? "1" : count <= 10 ? "2-10" : "11+";
+      track("search", { results, corrected: Boolean(correction) });
+    },
+    open(world) {
+      if (ids.has(world)) track("world_open", { world });
+    },
+    load(world, action) {
+      if (ids.has(world) && actions.has(action)) track("world_load", { world, action });
+    },
+    result(world, outcome, ms) {
+      if (!ids.has(world) || !outcomes.has(outcome) || !Number.isFinite(ms)) return;
+      const elapsed = ms < 2000 ? "under_2s" : ms < 5000 ? "2-5s" : ms < 15000 ? "5-15s" : "15s+";
+      track("world_result", { world, outcome, elapsed });
+    },
+    crash(world) {
+      if (ids.has(world)) track("world_crash", { world });
+    },
+  });
+})();

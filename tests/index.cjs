@@ -12,12 +12,13 @@ assert.deepEqual(scripts, [
   "src/search.js",
   "src/engine.js",
   "src/tour.js",
+  "src/telemetry.js",
   "src/player.js",
   "src/app.js",
 ]);
 
 // Validate the data as JSON before evaluating any of the browser scripts.
-const [source, search, engine, tourSource, playerSource, app] = scripts.map(read);
+const [source, search, engine, tourSource, telemetrySource, playerSource, app] = scripts.map(read);
 const data = JSON.parse(source.split("const catalog = ")[1].trim().replace(/;$/, ""));
 const pics = Object.fromEntries(
   fs
@@ -378,6 +379,7 @@ evaluate(source);
 evaluate(search);
 evaluate(engine);
 evaluate(tourSource);
+evaluate(telemetrySource);
 evaluate(playerSource);
 evaluate(app);
 const results = () => elements.results.innerHTML;
@@ -798,3 +800,41 @@ assert.equal(elements.liveCount.textContent, "1 / 5");
 assert.equal(ctx.location.hash, "");
 elements.leave.onclick();
 assert(!elements.player.open);
+
+// Activity should describe a completed search once, without reporting input
+// strings, user bookmarks, source links or every keystroke.
+elements.home.onclick();
+const reports = [], timers = new Map();
+let clock = 0;
+ctx.setTimeout = (callback) => {
+  timers.set(++clock, callback);
+  return clock;
+};
+ctx.clearTimeout = (id) => timers.delete(id);
+ctx.window.TourStats = {
+  search: (...args) => reports.push(["search", ...args]),
+  open: (id) => reports.push(["open", id]),
+};
+const follow = (url) => ctx.document.click({
+  target: { closest: () => ({ tagName: "A", dataset: {}, getAttribute: () => url }) },
+});
+const typeSearch = (value) => elements.q.input({ target: { value } });
+typeSearch("Boris");
+typeSearch("Boris Bikes");
+assert.equal(timers.size, 1);
+const bike = orig.find((w) => w.name === "Boris Bikes");
+follow(bike.url);
+assert.deepEqual(reports, [["search", Number(elements.count.textContent), false], ["open", bike.id]]);
+assert.equal(timers.size, 0);
+follow("https://example.org/?s=private");
+typeSearch("unfindablebeepboopxyz");
+for (const timer of timers.values()) timer();
+assert.deepEqual(reports.pop(), ["search", 0, false]);
+typeSearch("private");
+typeSearch("");
+assert.equal(timers.size, 0);
+elements.saved.onclick();
+typeSearch("private");
+assert.equal(timers.size, 0);
+assert.equal(reports.length, 2);
+console.log("Search debounce, early launch, saved search and outbound link attribution passed.");

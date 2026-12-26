@@ -169,6 +169,7 @@ function host() {
   const context = {
     window,
     document,
+    performance: { now: () => window.now ?? 0 },
     crypto,
     Blob,
     AbortController,
@@ -387,4 +388,109 @@ test("the crane starts its smaller touch edition on a phone", () => {
   frame.window.load();
   frame.step();
   assert.equal(frame.button.clicks, 1);
+});
+
+function observedHost() {
+  const h = host();
+  h.events = [];
+  h.window.TourStats = {
+    load: (...args) => h.events.push(["load", ...args]),
+    result: (...args) => h.events.push(["result", ...args]),
+    crash: (...args) => h.events.push(["crash", ...args]),
+  };
+  return h;
+}
+
+test("telemetry counts each deliberate request once and excludes prefetch", async () => {
+  const h = observedHost();
+  h.window.matchMedia = () => ({ matches: true });
+  h.window.now = 200;
+  h.player.start();
+  h.player.start();
+  const first = await mount(h);
+  h.window.now = 290;
+  first("ready");
+  first("ready");
+  assert.equal(h.requests.length, 2);
+  assert.deepEqual(h.events, [
+    ["load", "one", "start"],
+    ["result", "one", "ready", 90],
+  ]);
+  h.window.now = 900;
+  first("next");
+  const second = await mount(h);
+  first("error");
+  second("ready", { source: {} });
+  h.window.now = 920;
+  h.ui.livePrev.onclick();
+  second("ready");
+  h.window.now = 955;
+  h.press("Escape");
+  assert.deepEqual(h.events.slice(2), [
+    ["load", "two", "next"],
+    ["result", "two", "skipped", 20],
+    ["load", "one", "previous"],
+    ["result", "one", "skipped", 35],
+  ]);
+});
+
+test("metrics distinguish both timeout phases, failures, retries and runtime errors", async () => {
+  const h = observedHost();
+  h.player.start();
+  const [timeout] = h.timers;
+  timeout();
+  h.ui.retry.onclick();
+  timeout(); // Old timeout cannot terminate this retry.
+  h.requests.at(-1).reject(new Error("offline"));
+  await until(() => h.requests.length === 3, "mirror was not tried");
+  h.requests.at(-1).reject(new Error("offline"));
+  await until(() => !h.ui.retry.hidden, "retry did not appear");
+  h.ui.retry.onclick();
+  const delayed = await mount(h);
+  [...h.timers][0]();
+  delayed("ready");
+  h.ui.retry.onclick();
+  const failed = await mount(h);
+  failed("error");
+  failed("error");
+  h.ui.retry.onclick();
+  const running = await mount(h);
+  running("ready");
+  running("error");
+  running("error");
+  running("exit");
+  assert.deepEqual(h.events, [
+    ["load", "one", "start"],
+    ["result", "one", "download_timeout", 0],
+    ["load", "one", "retry"],
+    ["result", "one", "download_error", 0],
+    ["load", "one", "retry"],
+    ["result", "one", "graphics_timeout", 0],
+    ["load", "one", "retry"],
+    ["result", "one", "startup_error", 0],
+    ["load", "one", "retry"],
+    ["result", "one", "ready", 0],
+    ["crash", "one"],
+  ]);
+});
+
+test("the child forwards only the first late error and metrics failures do not block play", async () => {
+  const actions = [];
+  const frame = child(page({}, [documentHTML], "key", origin), (d) => actions.push(d.action));
+  frame.window.load();
+  frame.step();
+  frame.step();
+  frame.window.error();
+  frame.window.error();
+  assert.deepEqual(actions, ["ready", "error"]);
+  const h = host();
+  const broken = () => { throw new Error("unavailable"); };
+  h.window.TourStats = { load: broken, result: broken, crash: broken };
+  h.player.start();
+  const send = await mount(h);
+  send("ready");
+  send("error");
+  assert(h.ui.loading.hidden && h.screen.frame);
+  send("exit");
+  assert(!h.dialog.open && !h.screen.frame);
 });

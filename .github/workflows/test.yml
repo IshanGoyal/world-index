@@ -18,3 +18,4 @@ jobs:
           persist-credentials: false
       - run: node tests/index.cjs
       - run: node tests/player.cjs
+      - run: node tests/telemetry.cjs
