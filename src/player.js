@@ -980,7 +980,7 @@ const LiveTour = (() => {
       }
       $("loading").hidden = false;
       $("loading").classList.add("waiting");
-      $("loadText").textContent = preview ? "Loading world…" : `Loading ${w.name}…`;
+      $("loadText").textContent = navigation === "previous" ? "Retracing our steps…" : "Packing our tiny bags…";
       $("retry").hidden = true;
       if (!reuse) focus();
       if (upcoming?.game !== game) cancelWarmup();
@@ -1013,7 +1013,13 @@ const LiveTour = (() => {
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
         session.mounted = now();
-        $("loadText").textContent = preview ? "Starting scene…" : "Starting " + w.name + "…";
+        $("loadText").textContent = {
+          madrid: "Buckling up…",
+          oakland: "Calling the tugboats…",
+          harbin: "Tying our shoelaces…",
+          "san-francisco": "Hard hats on…",
+          "hong-kong": "Lighting the neon…",
+        }[game.credit] || "Off we go…";
         session.timer = setTimeout(() => {
           if (active === session && !session.outcome)
             fail("graphics_timeout", "Graphics took too long to start.");

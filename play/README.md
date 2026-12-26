@@ -2,11 +2,25 @@
 
 Serve the repository root with a static HTTP server and open `/`. The detailed catalog and map are at `/catalog.html`. Links to `/play/` redirect to the homepage.
 
-The player chooses one of five [reviewed builds](../TOUR.md) at random. A shared link like [Madrid](./#world=578a079f09ec) starts at that world. Once inside a game, press Tab to advance or Shift+Tab to retrace your visits. In Under the Street, X toggles X-ray. Changing worlds restarts the game.
+The player chooses one of five [reviewed builds](../TOUR.md) at random. A shared link like [Madrid](https://tabtourist.com/roadster-thrust) starts at that world. Once inside a game, press Tab to advance or Shift+Tab to retrace your visits. In Under the Street, X toggles X-ray. Changing worlds restarts the game.
 
 Click the running tab or press Escape to browse the full directory. The current game stays mounted in its own view. Resume, Escape and the logo take you back. Games can continue running while you browse. In search, Tab accepts the gray completion. Up and Down move between matches, Enter opens the selection and Escape returns to the world. The pink play symbol launches here. A diagonal arrow opens the original. **Play here** filters the directory to the in-page rotation.
 
 The passport records successful starts on this browser only. Clear stamps from the passport. Share uses a link to the selected world on HTTP(S). When running a downloaded HTML file it shares the creator’s URL so a local path stays private.
+
+## Shared links
+
+Random trips stay at the root. Starting with a shared link makes the address bar follow the current game without adding a history entry on every switch. Old links such as #world=578a079f09ec keep working. The share button strips tracking parameters and links straight to the current world.
+
+| Destination | Address |
+| --- | --- |
+| Roadster Thrust | [Madrid](https://tabtourist.com/roadster-thrust) |
+| Cargo Ship Crane Operator | [Oakland](https://tabtourist.com/cargo-crane) |
+| NEFU Campus Explorer | [Harbin](https://tabtourist.com/nefu-campus) |
+| Under the Street | [San Francisco](https://tabtourist.com/under-the-street) |
+| Night Patrol | [Hong Kong](https://tabtourist.com/night-patrol) |
+
+Build with Node using scripts/build.cjs and serve the resulting dist directory to test the individual addresses locally. Each page includes the game title, creator, place and a reviewed local image for link previews. Keep new paths in play/travel.js and the route allowlists in vercel.json in sync with the verified lineup. Only the public preview image can appear on a shared card. Session images remain in memory on the visitor’s device.
 
 ## Switching worlds
 

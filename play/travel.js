@@ -1,15 +1,30 @@
 "use strict";
 
 const Travel = (() => {
+  // Keep these public routes stable across title or creator changes. Only
+  // IDs in the current player lineup may be used to start a world.
+  const slugs = Object.freeze({
+    "578a079f09ec": "roadster-thrust",
+    "5c0c18eb5431": "cargo-crane",
+    "d732d04c8f02": "nefu-campus",
+    "fadf3be5590b": "under-the-street",
+    "573e980c10b0": "night-patrol",
+  });
+  const destinations = new Map(Object.entries(slugs).map(([id, slug]) => [slug, id]));
   function catalogRoute(hash) {
-    return /^#(?:(?:q|rank|open)=|map(?:=|&|$)|index$)/.test(hash);
+    return /^#(?:(?:q|rank|open|model)=|map(?:=|&|$)|index$)/.test(hash);
   }
-  function sharedId(ids,hash) {
+  function pathId(pathname) {
+    const match = /^\/([a-z0-9-]+)(?:\/(?:index\.html)?)?$/.exec(pathname);
+    return match ? destinations.get(match[1]) : undefined;
+  }
+  function sharedId(ids, hash, pathname = "") {
     if (/^#world=[^&]+$/.test(hash)) {
       const id = new URLSearchParams(hash.slice(1)).get("world");
       if (ids.includes(id)) return id;
     }
-    return undefined;
+    const id = pathId(pathname);
+    return id && ids.includes(id) ? id : undefined;
   }
   function startId(ids, hash, random = Math.random) {
     if (!ids.length) return null;
@@ -19,8 +34,24 @@ const Travel = (() => {
   function link(href, id) {
     const url = new URL(href, globalThis.location?.href);
     url.username = url.password = url.search = "";
-    url.hash = new URLSearchParams({ world: id }).toString();
+    if (Object.hasOwn(slugs, id)) {
+      url.pathname = "/" + slugs[id];
+      url.hash = "";
+    } else {
+      url.hash = new URLSearchParams({ world: id }).toString();
+    }
     return url.href;
+  }
+
+  // Random tours stay at /. Shared tours follow the selected world without
+  // adding a browser history entry for every Tab. An old fragment is valid
+  // on first open and becomes a clean path as soon as the visitor travels.
+  function address(href, id, opening) {
+    const url = new URL(href);
+    if (!/^https?:$/.test(url.protocol) || !Object.hasOwn(slugs, id)) return;
+    if (!pathId(url.pathname) && (opening || !sharedId(Object.keys(slugs), url.hash))) return;
+    const next = link(href, id);
+    if (next !== url.href) return next;
   }
 
   function passport(ids, storage) {
@@ -82,6 +113,6 @@ const Travel = (() => {
     };
   }
 
-  return { catalogRoute, sharedId, startId, link, passport, search };
+  return { slugs, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;
