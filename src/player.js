@@ -120,15 +120,13 @@ const LiveTour = (() => {
     window.addEventListener(
       "load",
       () => {
-        // Where a game offers a single start button, jump straight into play.
-        // A delayed boot may expose it a few frames after window.load.
         // Wait for the actual title control, including on slower GPUs. The
         // outer timeout remains cancellable until the first playable frame.
         function startWhenReady() {
-          const button =
-            start === "free"
-              ? document.querySelector('button[data-action="free"]')
-              : start && document.getElementById(start);
+          let button = start && document.getElementById(start);
+          if (start === "free") button = document.querySelector('button[data-action="free"]');
+          if (start === "playShift" && document.documentElement.classList.contains("touch"))
+            button = document.getElementById("startTouch");
           if (button && !button.disabled && button.getClientRects().length) button.click();
           else if (start) {
             requestAnimationFrame(startWhenReady);
@@ -136,7 +134,9 @@ const LiveTour = (() => {
           }
           requestAnimationFrame(() => {
             // Some games blur the start button without focusing their canvas.
-            const canvas = document.querySelector("canvas");
+            const canvas = [...document.querySelectorAll("canvas")].find(
+              (c) => c.getClientRects().length,
+            );
             if (canvas && !canvas.hasAttribute("tabindex")) canvas.tabIndex = -1;
             if (canvas && document.activeElement === document.body)
               canvas.focus({ preventScroll: true });
@@ -153,7 +153,7 @@ const LiveTour = (() => {
   // Harbin ships keyboard and drag controls. Translate a phone's taps into
   // its existing movement keys without handling input outside this frame.
   function campusTouch() {
-    if (!matchMedia("(pointer: coarse)").matches) return;
+    if (!matchMedia("(pointer: coarse), (max-width: 600px)").matches) return;
     window.addEventListener("load", () => {
       const pad = document.createElement("div");
       pad.style.cssText =
@@ -224,12 +224,39 @@ const LiveTour = (() => {
       html = html
         .replace(/<link rel="stylesheet"[^>]*>/i, "")
         .replace(
+          "</head>",
+          `<style>
+          @media(max-width:620px) {
+            #touch.live{display:block}
+            .hud-br,.legend,#btnFlip,#btnStyle,.hud-tr .fc,.hud-tl .where{display:none}
+            .hud-tl{left:8px;top:8px;padding:8px}
+            .hud-tl .speed{font-size:32px}
+            .hud-tl .data{font-size:10px;gap:5px}
+            .hud-tr{right:8px;top:8px;max-width:43vw}
+            .hud-tr .sheet{padding:8px}
+            .hud-tr .gauge{width:34vw}
+            .hud-tr .row{max-width:43vw;gap:4px}
+            .hud-tr .chip{font-size:10px;min-height:30px}
+          }
+          @media(max-width:359px){.tbtn{width:52px;height:52px}}
+          </style></head>`,
+        )
+        .replace(
           '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>',
           () => `<script>${script}\n</script>`,
         );
     }
+    // Preserve each game's own touch controls for narrow in-app browsers,
+    // including those that report a mouse as the primary pointer.
+    if (game.credit === "oakland") {
+      html = html.replace(
+        "matchMedia('(pointer: coarse)')",
+        "matchMedia('(pointer: coarse), (max-width: 600px)')",
+      );
+    }
     if (game.credit === "hong-kong") {
       const moduleCode = script
+        .replace("navigator.maxTouchPoints>0", "navigator.maxTouchPoints>0||innerWidth<=600")
         .replace(
           "import * as THREE from 'three';",
           `import * as THREE from "data:text/javascript;base64,${btoa(unescape(encodeURIComponent(three)))}";\nconst best=new Map();const localStorage={getItem:k=>best.get(k),setItem:(k,v)=>best.set(k,v)};`,

@@ -2,7 +2,7 @@
 
 Run `node tests/index.cjs` and `node tests/player.cjs` first. The offline suite checks the catalog, ranking rules and generated markup. A passing run cannot confirm that a page fits on a phone or that a creator's site still works.
 
-Use a clean browser profile on a laptop and a phone. For responsive checks, start at 1440 × 900 and 390 × 844, then check 320, 768 and 1024 pixels wide. Record the viewport and browser. Report physical device tests separately.
+Use a clean browser profile on a laptop and a phone. For responsive checks, start at 1440 × 900 and 390 × 844, then check 320, 768 and 1024 pixels wide. Record the viewport and browser. Report physical device tests separately. [Viewport checks](viewport.html) embeds the same app at fixed CSS widths. It is useful for testing an inner game when browser emulation scales the outer page alone. Test arrival shortcuts in a top-level tab.
 
 | Task | Expected result |
 | --- | --- |

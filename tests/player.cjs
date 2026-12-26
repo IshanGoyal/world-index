@@ -59,6 +59,7 @@ function child(html, postMessage) {
       this.clicks++;
     },
   };
+  document.querySelectorAll = () => [];
   document.querySelector = () => null;
   document.getElementById = (id) => (id === "start" ? button : null);
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
@@ -376,4 +377,14 @@ test("desktop prefetch never mounts another game and is reused or cancelled", as
   second("exit");
   assert(h.requests[2].signal.aborted);
   assert(!h.screen.frame);
+});
+
+test("the crane starts its smaller touch edition on a phone", () => {
+  const frame = child(page({ start: "playShift" }, [documentHTML], "session", origin), () => {});
+  frame.document.documentElement = { classList: { contains: (name) => name === "touch" } };
+  frame.document.getElementById = (id) => (id === "startTouch" ? frame.button : null);
+  frame.button.disabled = false;
+  frame.window.load();
+  frame.step();
+  assert.equal(frame.button.clicks, 1);
 });

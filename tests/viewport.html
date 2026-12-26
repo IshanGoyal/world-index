@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Tab Tourist viewport checks</title>
+    <style>
+      body {
+        color-scheme: dark;
+        background: #211e2a;
+        color: #fff;
+        font: 14px system-ui;
+        margin: 0;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+      }
+      button {
+        padding: 5px 9px;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        margin: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Test dimensions">
+      <button>320 × 568</button>
+      <button>390 × 660</button>
+      <button>390 × 844</button>
+      <button>844 × 390</button>
+      <button>1024 × 660</button>
+    </nav>
+    <iframe title="Tab Tourist test viewport" src="../index.html" width="390" height="660"></iframe>
+    <script>
+      const frame = document.querySelector("iframe");
+      for (const button of document.querySelectorAll("button")) {
+        button.onclick = () => {
+          [frame.width, frame.height] = button.textContent.split(" × ");
+        };
+      }
+    </script>
+  </body>
+</html>
