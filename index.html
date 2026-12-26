@@ -27,11 +27,14 @@
   <dialog id="player" aria-label="Tab Tourist player">
     <header>
       <button id="leave" aria-controls="directory" aria-expanded="false" aria-label="Search worlds and open passport" title="Explore worlds (Esc)">
-        <img src="play/art/brand.webp" alt="Tab Tourist" width="660" height="134">
+        <picture>
+          <source media="(max-width: 359px)" srcset="play/art/runner.png">
+          <img src="play/art/brand.webp" alt="Tab Tourist" width="660" height="134">
+        </picture>
         <span data-icon="down"></span>
       </button>
       <div class="controls">
-        <button id="playHere" type="button" aria-controls="directory">Play here <span id="playHereCount"></span></button>
+        <button id="playHere" type="button" aria-controls="directory" title="Play here"><span class="label">Play here</span><span data-icon="play"></span><span id="playHereCount"></span></button>
         <button id="share" class="icon" aria-label="Share this world" title="Share this world" data-icon="share"></button>
         <button id="livePrev" class="icon" aria-label="Previous world" aria-keyshortcuts="Shift+Tab" title="Previous world (Shift+Tab)">
           <span data-icon="back"></span><kbd aria-hidden="true">Shift + Tab</kbd>
@@ -47,7 +50,9 @@
         <h1 id="liveTitle"></h1>
         <p id="liveMaker"></p>
         <p id="loadText"></p>
-        <button id="retry" hidden>Retry</button><span id="liveCount" hidden></span>
+        <button id="retry" hidden>Retry</button>
+        <a id="loadOriginal" target="_blank" rel="noopener noreferrer">Open original <span data-icon="out"></span></a>
+        <span id="liveCount" hidden></span>
       </section>
     </main>
     <section id="directory" aria-label="World directory" hidden>
@@ -55,7 +60,8 @@
         <nav>
           <button id="worldsTab" aria-pressed="true"><span data-icon="world"></span>Worlds</button>
           <button id="passportTab" aria-pressed="false"><span data-icon="book"></span>Passport</button>
-          <a id="atlas" href="catalog.html#map" aria-label="World map" title="World map" data-icon="map"></a>
+          <a id="atlas" href="catalog.html#map" target="_blank" rel="noopener noreferrer" aria-label="World map (opens in a new tab)" title="World map (opens in a new tab)" data-icon="map"></a>
+          <button id="info" aria-label="Controls and credits" aria-controls="about" title="Controls and credits" data-icon="info"></button>
         </nav>
         <div id="finder">
           <div class="field">
@@ -80,14 +86,14 @@
         <footer>
           <span id="status" role="status"></span>
           <button id="clearPass" hidden>Clear stamps</button>
-          <button id="info" aria-label="Controls and credits" title="Controls and credits" data-icon="info"></button>
         </footer>
       </div>
       <div id="about" hidden>
         <button id="back" class="icon" aria-label="Back to directory" data-icon="back"></button>
         <h2 id="gameName"></h2><p id="maker"></p><p id="liveHint"></p>
-        <p>Tab goes forward. Shift+Tab goes back. Esc opens the directory. Changing worlds restarts the game.</p>
-        <p>Your passport saves tour stamps in this browser. Blue play buttons open creator games here. Choose Back to worlds to return. A diagonal arrow opens a creator’s site separately.</p>
+        <p class="keyboard">Tab goes forward. Shift+Tab goes back. Esc opens the directory.</p>
+        <p>Resume keeps your place. Changing worlds restarts the game.</p>
+        <p>Pink play buttons start tour worlds and earn passport stamps in this browser. Blue opens a creator’s game here. A diagonal arrow opens a new tab.</p>
         <div><a id="original" target="_blank" rel="noopener noreferrer">Original world</a>
         <a id="credits" target="_blank" rel="noopener noreferrer">Credits</a></div>
         <p>Under the Street, Cargo Ship Crane Operator, Grip School (made with Astra), Road Zipper and Bay Pilot by Jared Friedman, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Thumbnails cropped to fit. Map data © OpenStreetMap contributors. <a href="https://github.com/IshanGoyal/world-index/tree/main/play#artwork" target="_blank" rel="noopener noreferrer">Artwork credits</a></p>
@@ -98,15 +104,15 @@
   </dialog>
   <dialog id="hosted" aria-labelledby="hostedTitle">
     <div class="hostedHead">
-      <button id="hostedExit" type="button">Back to worlds</button>
+      <button id="hostedExit" type="button" aria-label="Back to worlds" title="Back to worlds"><span data-icon="back"></span><span class="label">Back to worlds</span></button>
       <div><strong id="hostedTitle"></strong><small id="hostedProvider"></small></div>
-      <button id="hostedRetry" type="button">Retry</button>
-      <a id="hostedOriginal" target="_blank" rel="noopener noreferrer">Open original</a>
+      <button id="hostedRetry" type="button" aria-label="Retry" title="Retry"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span class="label">Retry</span></button>
+      <a id="hostedOriginal" target="_blank" rel="noopener noreferrer" aria-label="Open original" title="Open original"><span class="label">Open original</span><span data-icon="out"></span></a>
     </div>
     <div id="hostedScreen"></div>
     <div class="hostedFoot">
-      <button id="hostedExitAfter" type="button">Exit</button>
       <div><span id="hostedHint"></span><small id="hostedStatus" role="status"></small></div>
+      <button id="hostedExitAfter" type="button">Exit</button>
     </div>
   </dialog>
 </body>

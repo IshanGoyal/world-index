@@ -2,7 +2,7 @@
 
 [Browse 257 worlds](https://tabtourist.com/catalog.html) · [Open source](https://tabtourist.com/catalog.html#open=1) · [How we check sources](SOURCES.md)
 
-[Play the tour](https://tabtourist.com/#play). Your first stop is random. If you just left a world, the next tour in this tab starts somewhere else.
+[Play the tour](https://tabtourist.com/#play). Each visit starts at a random stop. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
 
 [Explore the map](https://tabtourist.com/#map). The two biggest clusters are [San Francisco](https://tabtourist.com/#map=san-francisco) with 14 worlds and [New York City](https://tabtourist.com/#map=new-york-city) with 9. Pick any dot or place to see its games. Search and filters update the map too.
 

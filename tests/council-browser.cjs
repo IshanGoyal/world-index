@@ -1,0 +1,171 @@
+"use strict";
+
+// Run with `node tests/council-browser.cjs touch` or `desktop`. The shell
+// can select an opening world without downloading it. tests/browser.cjs
+// separately verifies a real interaction with each of these five games.
+const assert = require("node:assert/strict");
+const { join } = require("node:path");
+const { chromium } = require("playwright");
+const { pages } = require("../scripts/link-cards.cjs");
+const { worlds, lineup } = require("../scripts/live-worlds.cjs").inputs();
+const Hosted = require("../src/hosted.js");
+const Travel = require("../play/travel.js");
+const WorldSearch = require("../src/search.js");
+const origin = "http://127.0.0.1:8023";
+const documents = new Map(pages().map(({ file, html }) => ["/" + file, html]));
+const tour = lineup.filter(g => !g.disabled).map(g => worlds.find(w => w.id === g.id));
+const openings = tour.map(w => w.name).sort();
+const reviewTime = Math.max(...Hosted.approvals.map(a => Hosted.validity(a).checked));
+const directory = worlds.slice();
+Hosted.extend(directory, reviewTime);
+const campus = Travel.search(directory, WorldSearch)("campus").map(w => w.id).sort();
+const nefu = tour.find(w => w.name === "NEFU Campus Explorer");
+assert.equal(tour.length, 5);
+assert(campus.includes(nefu.id) && campus.length > 1, "Campus must match multiple worlds including NEFU");
+
+// Serve the built HTML and public files from this checkout, including clean
+// links. No HTTP request leaves the context, even for the local mirror.
+async function offline(route) {
+  const url = new URL(route.request().url());
+  if (url.origin !== origin || route.request().method() !== "GET") return route.abort();
+  const path = url.pathname;
+  const body = documents.get(path) ?? documents.get(path.replace(/\/?$/, "/index.html"));
+  if (body) return route.fulfill({ contentType: "text/html; charset=utf-8", body });
+  if (/^\/(?:src|data|play|assets)\/(?:[\w-]+\/)*[\w-]+\.(?:js|css|png|webp|svg|woff2)$/.test(path))
+    return route.fulfill({ path: join(__dirname, "..", path) });
+  return route.abort();
+}
+
+async function arrival(context, path = "/") {
+  const page = await context.newPage();
+  try {
+    await page.goto(origin + path);
+    const title = await page.locator("#liveTitle").textContent();
+    assert(openings.includes(title), "Unrecognized arrival at " + path + " " + title);
+    return title;
+  } finally {
+    await page.close();
+  }
+}
+
+async function checkOpeners(context) {
+  // Each new page gets fresh sessionStorage. Only shared browser storage
+  // can prevent repeats across these independent opens.
+  let previous;
+  for (let round = 1; round <= 2; round++) {
+    const cycle = [];
+    for (let i = 0; i < tour.length; i++) {
+      const name = await arrival(context);
+      assert.notEqual(name, previous, "Consecutive opening " + name);
+      cycle.push(name);
+      previous = name;
+    }
+    assert.deepEqual(cycle.sort(), openings, "Repeated or missing opener in round " + round);
+  }
+  for (const w of tour) assert.equal(await arrival(context, "/" + Travel.slugs[w.id]), w.name);
+  assert.equal(await arrival(context, "/#world=" + nefu.id), nefu.name);
+}
+
+async function header(page, touch, browsing) {
+  const { width, height } = page.viewportSize();
+  const label = [width, height, browsing ? "browse" : "play"].join(" ");
+  const controls = await page.locator("#player header button:visible").evaluateAll(buttons =>
+    buttons.map(b => {
+      const { left, top, right, bottom, width, height } = b.getBoundingClientRect();
+      return { id: b.id, text: b.innerText, left, top, right, bottom, width, height };
+    }));
+  const byId = new Map(controls.map(c => [c.id, c]));
+  for (const id of browsing ? ["leave", "close"] : ["leave", "playHere", "share", "livePrev", "liveNext"])
+    assert(byId.has(id), label + " missing " + id);
+  if (!browsing) {
+    assert.match(byId.get("liveNext").text, /Next\s+world/i, label + " Next world label");
+    assert.match(byId.get("playHere").text, /\d+/, label + " missing play count");
+  }
+  for (const [i, c] of controls.entries()) {
+    const key = label + " #" + c.id;
+    assert(c.left >= 0 && c.top >= 0 && c.right <= width && c.bottom <= height, key + " outside viewport");
+    if (touch) assert(c.width >= 44 && c.height >= 44, key + " target " + c.width + "×" + c.height);
+    for (const other of controls.slice(0, i)) {
+      assert(c.left >= other.right || c.right <= other.left || c.top >= other.bottom || c.bottom <= other.top,
+        key + " overlaps #" + other.id);
+    }
+  }
+}
+
+async function directoryTools(page) {
+  assert.equal(await page.locator("#atlas").getAttribute("target"), "_blank", "Map replaced the live tour");
+  // A Playwright tap auto-scrolls. Check the actual hit target at the top
+  // of the full directory before tapping anything.
+  const reachable = await page.locator("#info").evaluate(button => {
+    const { left, top, width, height } = button.getBoundingClientRect();
+    const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+    return document.getElementById("scroll").scrollTop === 0 && hit && button.contains(hit);
+  });
+  assert(reachable, "Credits require scrolling at " + JSON.stringify(page.viewportSize()));
+}
+
+async function checkDirectory(context, touch) {
+  const page = await context.newPage();
+  await page.clock.setFixedTime(new Date(reviewTime));
+  await page.goto(origin + "/");
+  // Offline routes reject every game source. The visitor must have a way
+  // to reach that specific creator directly from the failed loading state.
+  await page.locator("#retry").waitFor({ state: "visible" });
+  const original = page.locator("#loadOriginal");
+  await original.waitFor({ state: "visible" });
+  const selected = await page.locator("#liveTitle").textContent();
+  assert.equal(await original.getAttribute("href"), tour.find(w => w.name === selected).url);
+  const act = selector => touch ? page.locator(selector).tap() : page.locator(selector).click();
+  const sizes = touch ? [[320,568],[360,780],[375,667],[430,932],[667,375],[768,1024],[844,390],[390,844]] : [[1024,768],[1280,800],[1440,900]];
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await header(page, touch, false);
+    await act("#leave");
+    await page.locator("#directory").waitFor();
+    await header(page, touch, true);
+    await directoryTools(page);
+    await act("#close");
+    await page.locator("#directory").waitFor({ state: "hidden" });
+  }
+  await act("#leave");
+  const query = page.locator("#query");
+  const results = page.locator("#results [data-world]");
+  const ids = () => results.evaluateAll(nodes => nodes.map(n => n.dataset.world).sort());
+  await query.fill("campus");
+  assert.deepEqual(await ids(), campus, "A prefix match hid other campus results");
+  await query.fill("ro");
+  await query.press("Tab");
+  assert.equal(await query.inputValue(), "Roadster Thrust");
+  assert(await page.locator("#directory").isVisible(), "Completing a name left the directory");
+  await query.fill("");
+  if (await page.locator("#filters").isHidden()) await act("#tune");
+  await act('[data-scope="live"]');
+  await act('[data-scope="touch"]');
+  const matches = await ids();
+  for (const w of tour) assert(matches.includes(w.id), "Touch filter excluded " + w.name);
+  assert.equal(await page.locator("#results a[data-world]").count(), 0, "Play here exposed an external link");
+}
+
+async function check(mode) {
+  assert(["touch", "desktop"].includes(mode), "Expected touch or desktop");
+  const touch = mode === "touch";
+  const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH });
+  try {
+    const context = await browser.newContext({
+      isMobile: touch, hasTouch: touch, serviceWorkers: "block", reducedMotion: "reduce",
+      viewport: touch ? { width: 390, height: 844 } : { width: 1280, height: 800 },
+    });
+    context.setDefaultTimeout(7500);
+    const errors = [];
+    context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
+    await context.route("**/*", offline);
+    await checkOpeners(context);
+    await checkDirectory(context, touch);
+    assert.deepEqual(errors, []);
+    console.log(mode, "header, opening cycles, shared links,", campus.length, "campus results, completion and touch filter passed");
+  } finally {
+    await browser.close();
+  }
+}
+
+check(process.argv[2]).catch(error => { console.error(error); process.exitCode = 1; });

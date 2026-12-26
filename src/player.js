@@ -879,6 +879,8 @@ const LiveTour = (() => {
     const modal = $("player"), next = $("liveNext");
     let screen = $("screen");
     const lastKey = "tab-tourist.last-world";
+    const openerKey = "tab-tourist.openers.v1";
+    let openerMemory = "", pendingOpener;
     const history = [];
     const canFocus = () => !preview || options.canFocus?.() !== false;
     const focus = () => {
@@ -902,22 +904,68 @@ const LiveTour = (() => {
     }
     const paused = (game) => remote.has(game.id) || failures(game.id) >= 2;
 
-    // Rotate the reviewed order once per tour. The counter, Back and warmup
-    // all use the same starting point, even when the tour wraps around.
+    // Shuffle only the entry point. The counter, Back and warmup continue to
+    // follow the same reviewed order, even when the tour wraps around.
     const gameAt = (at) => games[(offset + at) % games.length];
-    function randomStart() {
-      if (games.length === 1) return 0;
-      if (lastId == null) {
-        try {
-          lastId = window.sessionStorage?.getItem(lastKey);
-        } catch {
-          // Storage may be blocked. The current page still remembers its last stop.
-        }
+    function rememberVisit(id) {
+      lastId = id;
+      try { window.sessionStorage?.setItem(lastKey, id); } catch {}
+    }
+    function drawOpener(raw, available, sample) {
+      let prior;
+      try { prior = JSON.parse(raw || "null"); } catch {}
+      // The saved IDs only subtract from the approved pool. A new game is
+      // unseen, and storage can never introduce a new game or change its order.
+      const valid = typeof prior?.last === "string" && Array.isArray(prior.seen) &&
+        prior.seen.includes(prior.last) && prior.seen.every(id => typeof id === "string");
+      const seen = new Set(valid ? games.filter(g => prior.seen.includes(g.id)).map(g => g.id) : []);
+      const last = valid ? prior.last : null;
+      const allowed = available.filter(g => available.length === 1 || g.id !== last);
+      let pool = allowed.filter(g => !seen.has(g.id));
+      if (!pool.length) {
+        seen.clear();
+        pool = allowed;
       }
-      const available = games.filter((game) => !paused(game));
-      const choices = available.filter((game) => game.id !== lastId);
-      if (!choices.length) return games.indexOf(available[0] ?? games[0]);
-      return games.indexOf(choices[Math.floor(Math.random() * choices.length)]);
+      // Manual travel is a preference only. Never skip the final unseen
+      // opener or repeat the last opener just because somebody pressed Tab.
+      if (pool.length > 1) pool = pool.filter(g => g.id !== lastId);
+      const game = pool[Math.floor(sample * pool.length)];
+      seen.add(game.id);
+      return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };
+    }
+    function randomStart() {
+      const available = games.filter(g => !paused(g));
+      if (!available.length) return 0;
+      if (lastId == null) {
+        try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
+      }
+      const sample = available.length === 1 ? 0 : Math.random();
+      // Read on every draw so a new tab shares the current cycle. A readable
+      // but unwritable store must not shadow the session or memory fallback.
+      for (const name of ["localStorage", "sessionStorage", null]) {
+        let store, before;
+        try {
+          store = name && window[name];
+          if (name && !store) continue;
+          before = store?.getItem(openerKey) ?? openerMemory;
+        } catch { continue; }
+        const { game, saved } = drawOpener(before, available, sample);
+        try { store?.setItem(openerKey, saved); } catch { continue; }
+        openerMemory = saved;
+        pendingOpener = { store, before, saved, lastId };
+        return games.indexOf(game);
+      }
+    }
+    function undoPendingOpener() {
+      // Health may answer after the first download began. Reuse that draw's
+      // slot, unless a different tab has already moved the cycle forward.
+      const { store, before, saved, lastId: priorVisit } = pendingOpener;
+      pendingOpener = null;
+      openerMemory = before;
+      rememberVisit(priorVisit ?? "");
+      try {
+        if (store?.getItem(openerKey) === saved) store.setItem(openerKey, before);
+      } catch {}
     }
     function neighbor(direction) {
       for (let step = 1; step <= games.length; step++) {
@@ -1170,12 +1218,7 @@ const LiveTour = (() => {
         return;
       }
       if (!explicit && paused(game)) return showRetry(pausedMessage);
-      lastId = game.id;
-      try {
-        window.sessionStorage?.setItem(lastKey, lastId);
-      } catch {
-        // A failed write only affects the next reload.
-      }
+      rememberVisit(game.id);
       $("loading").hidden = false;
       $("loading").classList.add("waiting");
       $("loadText").textContent = navigation === "previous" ? "Retracing our steps…" : "Packing our tiny bags…";
@@ -1354,6 +1397,9 @@ const LiveTour = (() => {
     const available = () => games.some(g => !remote.has(g.id));
     if (production) changes.add(() => {
       if (upcoming && remote.has(upcoming.game.id)) cancelWarmup();
+      const rebase = pendingOpener && active?.navigation === "start" && !active.explicit &&
+        !active.ready && remote.has(active.id);
+      if (rebase) undoPendingOpener();
       if (modal.open && !available()) {
         leave();
         if (preview) location.replace("/catalog.html");
@@ -1362,7 +1408,7 @@ const LiveTour = (() => {
         // the next prefetch aligned with the actual opening game.
         if (active.explicit) {
           load(position, "retry", true);
-        } else if (!position && !history.length) {
+        } else if (rebase) {
           offset = randomStart();
           load(0, "start");
         } else advance();
