@@ -53,7 +53,10 @@ async function play(browser, mobile) {
     assert(!collectorRequested, "Automated visit attempted to load telemetry");
   }
   const game = page.frameLocator("#screen iframe");
-  const action = async (el) => (mobile ? el.tap() : el.click());
+  // SwiftShader on shared runners can take several frames to dispatch a tap
+  // while tearing down a large scene. Keep the original input timeout for
+  // real interactions only. Do not retry taps or change player deadlines.
+  const action = async (el) => (mobile ? el.tap({ timeout: 60000 }) : el.click({ timeout: 60000 }));
   const prefix = mobile ? "Touch" : "Desktop";
   const title = page.locator("#liveTitle");
   const count = page.locator("#liveCount");
