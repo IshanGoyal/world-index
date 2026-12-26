@@ -3,39 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b0d0e" />
+    <meta name="theme-color" content="#0c0c10" />
     <meta name="referrer" content="no-referrer" />
     <meta
       name="description"
-      content="Find playable browser worlds by city, landmark or creator. Compare arcade visits, load times and touch support."
+      content="Press Tab to discover your next browser world. Explore by city, creator or activity, then enter in a new tab."
     />
-    <title>World Index</title>
+    <title>Tab Tourist</title>
     <link rel="stylesheet" href="src/style.css" />
     <link rel="icon" href="world.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a class="skip" href="#index">Skip to worlds</a>
+    <a id="skip" class="skip" href="#index">Skip to worlds</a>
     <header>
       <div class="wrap nav">
-        <button class="brand" id="home" aria-label="World Index home">
-          <svg
-            viewBox="0 0 40 40"
-            width="37"
-            height="37"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.85"
-            aria-hidden="true"
-          >
-            <g transform="rotate(-24 20 20)">
-              <circle cx="20" cy="20" r="17.7" />
-              <ellipse cx="20" cy="20" rx="9.5" ry="17.7" />
-              <path
-                d="M20 2.3v35.4M2.3 20h35.4M5.1 10.5c8 3.6 21.8 3.6 29.8 0M5.1 29.5c8-3.6 21.8-3.6 29.8 0"
-              />
-            </g>
-          </svg>
-          <span>World Index</span>
+        <button class="brand" id="home" aria-label="Tab Tourist home">
+          <img class="cap" src="world.svg" width="56" height="44" alt="Tab" />
+          <span class="word">tourist</span>
         </button>
         <div class="search" role="search">
           <span data-icon="search"></span>
@@ -79,35 +63,76 @@
       </div>
     </header>
     <main class="wrap">
-      <section id="featured" aria-label="Featured worlds"></section>
-      <div id="pips" aria-hidden="true"></div>
+      <section
+        id="featured"
+        tabindex="-1"
+        aria-label="World tour"
+        aria-roledescription="carousel"
+        aria-describedby="tourKeys"
+      >
+        <div id="scene"></div>
+        <div id="tourActions"></div>
+        <div class="tourFoot">
+          <a id="enter" class="enter" target="_blank" rel="noopener noreferrer">
+            Enter world
+            <span data-icon="out"></span>
+          </a>
+          <button id="next" type="button" aria-keyshortcuts="Tab" aria-label="Next world">
+            <kbd>TAB</kbd>
+            Next world
+            <span data-icon="next"></span>
+          </button>
+          <span id="tourKeys">
+            <kbd>Esc</kbd>
+            to exit tour
+          </span>
+        </div>
+        <div class="tourStep">
+          <button
+            id="previous"
+            aria-label="Previous world"
+            title="Previous world"
+            data-icon="prev"
+          ></button>
+          <span id="step"></span>
+          <button
+            id="forward"
+            aria-label="Advance tour"
+            title="Next world"
+            data-icon="next"
+          ></button>
+        </div>
+        <div class="sr" id="announce" role="status" aria-atomic="true"></div>
+        <div id="preload" aria-hidden="true" hidden></div>
+      </section>
       <section id="index" aria-labelledby="heading">
         <div class="bar">
-          <div class="heading">
-            <h1 id="heading">All worlds</h1>
-            <span class="count" id="count" aria-live="polite"></span>
+          <h1 class="sr" id="heading">All worlds</h1>
+          <div class="ranking" role="group" aria-label="World rankings">
+            <button id="popular" aria-pressed="true">
+              <span data-icon="bars"></span>
+              Most visited
+            </button>
+            <button id="trending" aria-pressed="false">
+              <span data-icon="trend"></span>
+              Trending
+            </button>
           </div>
-          <button
-            id="openSource"
-            class="ctrl"
-            aria-pressed="false"
-            title="Only worlds with an open-source code license"
-          >
-            <span data-icon="code"></span>
-            Open source
-          </button>
           <div class="options">
+            <button
+              id="openSource"
+              class="ctrl"
+              aria-pressed="false"
+              title="Only worlds with an open-source code license"
+            >
+              <span data-icon="code"></span>
+              Open source
+            </button>
             <button class="ctrl" id="filters" aria-expanded="false" aria-controls="filterArea">
               <span data-icon="sliders"></span>
               Filters
               <span id="filterNum"></span>
             </button>
-            <div class="ctrl sel" id="sortWrap">
-              <span data-icon="sort"></span>
-              <span id="sortLabel">Most visited</span>
-              <span data-icon="chevron"></span>
-              <select id="sort" aria-label="Rank worlds by"></select>
-            </div>
             <div class="views" role="group" aria-label="Layout">
               <button
                 id="list"
@@ -154,6 +179,13 @@
               <span data-icon="chevron"></span>
             </div>
           </label>
+          <label id="sortWrap">
+            Sort by
+            <div class="filter-select">
+              <select id="sort" aria-label="Rank worlds by"></select>
+              <span data-icon="chevron"></span>
+            </div>
+          </label>
           <div class="checks">
             <label>
               <input id="measured" type="checkbox" />
@@ -169,10 +201,17 @@
         <div id="applied" hidden></div>
         <button id="correction" class="text-btn" hidden></button>
         <div class="meta">
-          <button id="about">
-            <span data-icon="info"></span>
-            <span id="coverage"></span>
-          </button>
+          <div class="numbers">
+            <span class="total">
+              <span id="count" aria-live="polite"></span>
+              <span id="noun">worlds</span>
+            </span>
+            <span id="sortLabel"></span>
+            <button id="about">
+              <span data-icon="info"></span>
+              <span id="coverage"></span>
+            </button>
+          </div>
           <time id="asOf"></time>
         </div>
         <div id="results"></div>
@@ -201,6 +240,7 @@
     <script src="data/catalog.js"></script>
     <script src="src/search.js"></script>
     <script src="src/engine.js"></script>
+    <script src="src/tour.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>

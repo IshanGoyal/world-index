@@ -7,10 +7,16 @@ process.chdir(path.resolve(__dirname, ".."));
 const read = (file) => fs.readFileSync(file, "utf8");
 const html = read("index.html");
 const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-assert.deepEqual(scripts, ["data/catalog.js", "src/search.js", "src/engine.js", "src/app.js"]);
+assert.deepEqual(scripts, [
+  "data/catalog.js",
+  "src/search.js",
+  "src/engine.js",
+  "src/tour.js",
+  "src/app.js",
+]);
 
 // Validate the data as JSON before evaluating any of the browser scripts.
-const [source, search, engine, app] = scripts.map(read);
+const [source, search, engine, tourSource, app] = scripts.map(read);
 const data = JSON.parse(source.split("const catalog = ")[1].trim().replace(/;$/, ""));
 const pics = Object.fromEntries(
   fs
@@ -43,6 +49,7 @@ for (const override of [
 ])
   assert.throws(() => evidence({ ...licensed, ...override }));
 require("./search.cjs");
+require("./rankings.cjs");
 const E = require("../src/engine.js");
 const worlds = E.prepare(orig),
   N = worlds.length;
@@ -54,6 +61,11 @@ unique("id");
 assert.equal(data.featured.length, 3);
 assert.equal(new Set(data.featured).size, 3);
 for (const id of data.featured) assert(pics[id]);
+const checkWebP = (bytes, file) => {
+  assert.equal(bytes.toString("ascii", 0, 4), "RIFF", file);
+  assert.equal(bytes.toString("ascii", 8, 12), "WEBP", file);
+  assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, file);
+};
 for (const w of worlds) {
   assert(w.name && w.place && w.modes.length && (w.sources?.length || w.post), w.name);
   assert.match(w.id, /^[a-f0-9]{12}$/);
@@ -79,6 +91,40 @@ for (const w of worlds) {
   if (w.center) assert(Math.abs(w.center[0]) <= 90 && Math.abs(w.center[1]) <= 180, w.name);
   assert.equal(!!w.imageSource, !!pics[w.id], w.name);
 }
+
+// Every illustrated world gets one stop, including those beyond the first page.
+const deck = require("../src/tour.js").create(worlds, data.featured);
+const illustrated = worlds.filter((w) => w.imageSource);
+const stops = [];
+assert.equal(illustrated.length, 32);
+deck.filter(worlds);
+for (const [i] of illustrated.entries()) {
+  const stop = deck.current();
+  assert.equal(stop.index, i);
+  assert.equal(stop.total, illustrated.length);
+  assert(stop.caption?.trim(), stop.world.name);
+  const file = deck.photo(stop.world);
+  const folder = data.featured.includes(stop.world.id) ? "assets" : "assets/tour";
+  assert.equal(file, `${folder}/${stop.world.id}.webp`);
+  checkWebP(fs.readFileSync(file), file);
+  stops.push(stop.world);
+  assert.equal(deck.step(1).world, stop.next);
+}
+assert.deepEqual(new Set(stops), new Set(illustrated));
+assert.deepEqual(
+  stops.slice(0, 3).map((w) => w.id),
+  data.featured,
+);
+assert.equal(deck.current().world, stops[0]);
+assert.equal(deck.step(-1).world, stops.at(-1));
+assert.equal(deck.filter([...worlds].reverse()).world, stops.at(-1));
+assert.equal(deck.filter(worlds, true).world, stops[0]);
+assert.equal(deck.filter([stops[2], stops[2]]).total, 1);
+assert.equal(deck.step(-1).world, stops[2]);
+assert.equal(deck.filter(worlds.filter((w) => !w.imageSource)).total, 0);
+assert.equal(deck.step(1).world, undefined);
+assert.equal(deck.filter(worlds).world, stops[0]);
+console.log(stops.length, "distinct tour stops, captions and local images validated.");
 // Check every public evidence link, including those shared with tracking parameters.
 let references = 0;
 for (const w of worlds) {
@@ -226,8 +272,9 @@ console.log(
   `${N} worlds, ${probes} exact lookups, ${sorts} sort/filter combinations, special searches, tie and null handling passed`,
 );
 // Exercise the pure HTML renderers in a unit harness with detached element stubs.
-const el = (id) => ({
+const el = (id, tag = "body") => ({
   id,
+  tagName: tag.toUpperCase(),
   append(child) {
     child.parentElement = this;
   },
@@ -241,12 +288,19 @@ const el = (id) => ({
   classList: { add() {}, toggle() {}, remove() {} },
   attrs: {},
   addEventListener(name, fn) {
-    this[name] = fn;
+    this[name === "blur" ? "onBlur" : name] = fn;
   },
   setAttribute(k, v) {
     this.attrs[k] = v;
   },
-  focus() {},
+  focus() {
+    const old = ctx.document.activeElement;
+    if (old !== this) old?.onBlur?.();
+    ctx.document.activeElement = this;
+  },
+  blur() {
+    if (this === ctx.document.activeElement) ctx.document.body.focus();
+  },
   select() {},
   scrollIntoView() {},
   showModal() {
@@ -257,11 +311,14 @@ const el = (id) => ({
   },
 });
 const elements = Object.fromEntries(
-  [...html.matchAll(/\sid="([\w-]+)"/g)].map(([, key]) => [key, el(key)]),
+  [...html.matchAll(/<([\w-]+)\b[^>]*\sid="([\w-]+)"/g)].map(([, tag, key]) => [key, el(key, tag)]),
 );
 elements.filterArea.hidden = true;
 for (const k of ["measured", "multiple"]) elements[k].type = "checkbox";
-let mem = new Map(),
+const tourLaunches = [];
+elements.enter.click = () => tourLaunches.push(elements.enter.href);
+let selection = "",
+  mem = new Map(),
   launches = 0;
 const ctx = vm.createContext({
   document: {
@@ -287,7 +344,16 @@ const ctx = vm.createContext({
     },
   },
   localStorage: { getItem: (k) => mem.get(k), setItem: (k, v) => mem.set(k, v) },
-  window: { scrollTo() {}, addEventListener() {} },
+  window: {
+    scrollY: 0,
+    scrollTo(x, y) {
+      this.scrollY = typeof x === "object" ? x.top : y;
+    },
+    getSelection: () => selection,
+    addEventListener(name, fn) {
+      this[name] = fn;
+    },
+  },
   console,
   URL,
   URLSearchParams,
@@ -300,16 +366,19 @@ const ctx = vm.createContext({
   setTimeout() {},
   clearTimeout() {},
 });
+ctx.document.activeElement = ctx.document.body;
 const evaluate = (code) => vm.runInContext(code, ctx);
 evaluate(source);
 evaluate(search);
 evaluate(engine);
+evaluate(tourSource);
 evaluate(app);
 const results = () => elements.results.innerHTML;
 const itemCount = () => results().match(/data-row="/g)?.length || 0;
 assert.equal(itemCount(), 30);
 assert.equal(elements.count.textContent, String(N));
-assert.equal(elements.featured.innerHTML.match(/<article/g).length, 3);
+assert(!elements.featured.hidden);
+assert.match(html, /<a\b[^>]*id="enter"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
 assert(results().includes("7,850"));
 assert(results().includes("Swingverse"));
 function checkLinks(markup, count) {
@@ -318,12 +387,232 @@ function checkLinks(markup, count) {
   for (const link of links) assert.match(link, /target="_blank" rel="noopener noreferrer"/);
   assert.equal((markup.match(/data-open="/g) || []).length, count);
 }
-checkLinks(elements.featured.innerHTML, 3);
+checkLinks(elements.scene.innerHTML + elements.tourActions.innerHTML, 1);
 checkLinks(results(), 30);
 assert(!results().includes("undefined"));
+
+// Simulate keydown and focus changes, leaving native Tab traversal to browser checks.
+function key(key, options = {}) {
+  let intercepted = false;
+  ctx.document.keydown({
+    key,
+    target: ctx.document.activeElement,
+    ...options,
+    preventDefault() {
+      intercepted = true;
+    },
+  });
+  return intercepted;
+}
+const stage = elements.featured;
+function expectStop(index) {
+  const w = stops[index];
+  const next = stops[(index + 1) % stops.length];
+  assert(!stage.hidden);
+  assert.equal(elements.enter.href, w.url);
+  assert.equal(elements.enter.attrs["aria-label"], `Enter ${w.name} in a new tab`);
+  assert.equal(
+    elements.step.textContent,
+    `${String(index + 1).padStart(2, "0")} / ${stops.length}`,
+  );
+  assert(elements.announce.textContent.includes(`${w.name} by ${w.maker}`));
+  assert(elements.scene.innerHTML.includes(`src="${deck.photo(w)}"`));
+  assert(elements.scene.innerHTML.includes(`href="${w.url.replaceAll("&", "&amp;")}"`));
+  assert(elements.tourActions.innerHTML.includes(`data-open="${w.id}"`));
+  assert(elements.tourActions.innerHTML.includes(`data-save="${w.id}"`));
+  assert(elements.preload.innerHTML.includes(`src="${deck.photo(next)}"`));
+  assert.equal((elements.preload.innerHTML.match(/<img /g) || []).length, 1);
+}
+
+// A fresh page takes Tab immediately. Enter activates only the current external link.
+const initialResults = results();
+expectStop(0);
+assert.equal(ctx.document.activeElement, ctx.document.body);
+assert(key("Tab"));
+assert.equal(ctx.document.activeElement, stage);
+expectStop(1);
+assert(key("Tab", { repeat: true }));
+expectStop(1);
+assert.equal(tourLaunches.length, 0);
+assert(key("Enter"));
+assert(key("Enter", { repeat: true }));
+assert.deepEqual(tourLaunches, [stops[1].url]);
+assert(key("ArrowLeft"));
+expectStop(0);
+assert(key("ArrowLeft"));
+expectStop(stops.length - 1);
+assert(key("ArrowRight"));
+expectStop(0);
+for (let i = 1; i <= stops.length; i++) {
+  assert(key("Tab"));
+  expectStop(i % stops.length);
+}
+assert.equal(results(), initialResults);
+assert.equal(ctx.location.hash, "");
+assert(!key("Tab", { shiftKey: true }));
+assert(key("Escape"));
+assert.equal(ctx.document.activeElement, elements.skip);
+assert(!key("Tab"));
+assert(!key("Enter"));
+assert.equal(tourLaunches.length, 1);
+
+// Preserve native keyboard handling away from the top or inside other controls.
+ctx.document.body.focus();
+ctx.window.scrollY = 500;
+assert(!key("Tab"));
+ctx.window.scrollY = 0;
+selection = "highlighted text";
+assert(!key("Tab"));
+selection = "";
+for (const option of [
+  "shiftKey",
+  "metaKey",
+  "altKey",
+  "ctrlKey",
+  "isComposing",
+  "defaultPrevented",
+])
+  assert(!key("Tab", { [option]: true }), option);
+assert(!key("Tab", { keyCode: 229 }));
+elements.filters.onclick();
+assert(!key("Tab"));
+elements.filters.onclick();
+for (const control of [elements.q, elements.sort, elements.enter, elements.next]) {
+  control.focus();
+  assert(!key("Tab"), control.id);
+}
+expectStop(0);
+elements.next.onclick();
+expectStop(1);
+elements.forward.onclick();
+expectStop(2);
+elements.previous.onclick();
+expectStop(1);
+assert(key("/"));
+assert.equal(ctx.document.activeElement, elements.q);
+assert(!key("Tab"));
+stage.focus();
+assert(!key("Tab")); // Focusing the stage again does not re-arm a cancelled tour.
+elements.about.onclick();
+assert(elements.dialog.open);
+assert(!key("Tab", { target: ctx.document.body }));
+assert(!key("Escape"));
+elements.dismiss.onclick();
+elements.home.onclick();
+expectStop(0);
+
+// Swipes should leave vertical scrolling, small movements and controls alone.
+function swipe(dx, dy, control = false, cancel = false) {
+  stage.touchstart({
+    target: { closest: () => control },
+    touches: [{ clientX: 100, clientY: 100 }],
+  });
+  if (cancel) stage.touchcancel();
+  stage.touchend({ touches: [], changedTouches: [{ clientX: 100 + dx, clientY: 100 + dy }] });
+}
+swipe(-90, 4);
+expectStop(1);
+swipe(90, 5);
+swipe(8, 0);
+swipe(70, 90);
+swipe(-90, 0, true);
+swipe(-90, 0, false, true);
+expectStop(0);
+assert.deepEqual(tourLaunches, [stops[1].url]);
+console.log("Tour navigation, launch targets, focus, Escape and touch gestures passed.");
+
+// The tour follows eligibility, independent of the ranking or the page limit.
+elements.country.onchange({ target: { value: "Colombia" } });
+assert.equal(elements.step.textContent, "01 / 01");
+assert(elements.scene.innerHTML.includes("Bogotown"));
+assert.equal(elements.preload.innerHTML, "");
+assert(elements.next.disabled && elements.previous.disabled && elements.forward.disabled);
+assert(!key("Tab", { target: ctx.document.body }));
+elements.country.onchange({ target: { value: "Austria" } });
+assert(stage.hidden && itemCount() > 0);
+assert(!key("Tab", { target: ctx.document.body }));
+elements.resetFilters.onclick();
+expectStop(0);
+assert(!elements.next.disabled && !elements.previous.disabled && !elements.forward.disabled);
+
+// Daily clicks and total clicks have distinct controls, date labels and shareable links.
+function ranking(sort, coverage, hash) {
+  assert.equal(elements.sort.value, sort);
+  assert.equal(elements.popular.attrs["aria-pressed"], String(sort === "visits"));
+  assert.equal(elements.trending.attrs["aria-pressed"], String(sort === "daily"));
+  assert.equal(elements.coverage.textContent, coverage);
+  assert.equal(ctx.location.hash, hash);
+}
+ranking("visits", "24 ranked · Total clicks", "");
+assert.equal(elements.asOf.dateTime, data.date);
+assert.equal(elements.asOf.textContent, "Dec 25, 2026");
+ctx.location.hash = "#index";
+evaluate('selectSort("visits", true)');
+ranking("visits", "24 ranked · Total clicks", "#rank=visits&asc=1");
+ctx.window.hashchange();
+assert.equal(evaluate("state.dir"), 1);
+assert.equal(elements.sortLabel.textContent, "Fewest visits");
+elements.popular.onclick();
+ranking("visits", "24 ranked · Total clicks", "");
+elements.next.onclick();
+elements.trending.onclick();
+ranking("daily", "24 ranked · Daily clicks", "#rank=trending");
+assert.equal(elements.sortLabel.textContent, "Trending");
+assert(elements.sortLabel.hidden);
+assert.match(results(), /data-sort="daily"[^>]*>Dec 25/);
+assert.match(results(), /class="metric col-1 activeMobile highlighted">1,190<\/td>/);
+assert.match(results(), /Bike Around NYC[\s\S]+Muterin Jakarta/);
+expectStop(1);
+elements.grid.onclick();
+assert.match(results(), /<span>Dec 25<\/span><span>1,190<\/span>/);
+elements.list.onclick();
+evaluate('selectSort("daily", true)');
+ranking("daily", "24 ranked · Daily clicks", "#rank=trending&asc=1");
+assert(!elements.sortLabel.hidden);
+assert.equal(elements.sortLabel.textContent, "Fewest daily");
+ctx.window.hashchange();
+assert.equal(evaluate("state.dir"), 1);
+assert.match(results(), /aria-sort="ascending"/);
+elements.trending.onclick();
+assert.equal(evaluate("state.dir"), -1);
+elements.openSource.onclick();
+ranking("daily", "9 ranked · Daily clicks", "#open=1&rank=trending");
+const licensedStops = stops.filter((w) => w.license);
+for (let i = 0; i < licensedStops.length; i++) {
+  assert.equal(elements.enter.href, licensedStops[(i + 1) % licensedStops.length].url);
+  elements.next.onclick();
+}
+assert(key("Escape"));
+elements.q.input({ target: { value: "London" } });
+assert(stage.hidden);
+elements.trending.onclick();
+assert.equal(ctx.location.hash, "#q=London&open=1&rank=trending");
+ctx.window.hashchange();
+assert.equal(elements.q.value, "London");
+assert.equal(elements.openSource.attrs["aria-pressed"], "true");
+assert.equal(elements.sort.value, "daily");
+elements.popular.onclick();
+assert.equal(ctx.location.hash, "#q=London&open=1&rank=visits");
+ctx.window.hashchange();
+assert.equal(elements.sort.value, "visits");
+elements.clear.onclick();
+ranking("visits", "9 ranked · Total clicks", "#open=1");
+elements.saved.onclick();
+elements.trending.onclick();
+assert.equal(ctx.location.hash, "");
+assert(stage.hidden);
+elements.home.onclick();
+ranking("visits", "24 ranked · Total clicks", "");
+expectStop(0);
+console.log("Tour filters, Trending, click labels and shared sort direction passed.");
+
 elements.more.onclick();
 assert.equal(itemCount(), 60);
+elements.next.onclick();
+expectStop(1);
+assert.equal(itemCount(), 60);
 elements.grid.onclick();
+expectStop(1);
 checkLinks(results(), 60);
 assert(results().includes('class="gallery"'));
 assert.equal(itemCount(), 60);
@@ -332,9 +621,15 @@ assert(results().includes("<table>"));
 elements.q.input({ target: { value: "Kōenji" } });
 assert(results().includes("Kōenji Station"));
 assert(elements.featured.hidden);
+assert(!key("Tab", { target: ctx.document.body }));
 elements.q.input({ target: { value: "unfindablebeepboopxyz" } });
 assert(results().includes("No matches"));
+assert(stage.hidden && elements.random.disabled);
+elements.q.keydown({ key: "Enter" });
+assert.equal(launches, 0);
 elements.clear.onclick();
+expectStop(0);
+assert(!elements.random.disabled);
 assert.equal(itemCount(), 30);
 elements.filters.onclick();
 assert(!elements.filterArea.hidden);
@@ -354,7 +649,9 @@ for (const key of Object.keys(E.sortTypes).filter((k) => k !== "relevance")) {
 elements.home.onclick();
 elements.saved.onclick();
 assert(results().includes("No saved worlds yet"));
+assert(stage.hidden);
 evaluate("persistSave(featured[0])");
+assert(stage.hidden);
 assert.equal(itemCount(), 1);
 assert(results().includes("Ride Around SF"));
 assert.equal([...mem.values()][0], JSON.stringify([data.featured[0]]));
@@ -389,10 +686,7 @@ console.log(
 );
 for (const [id, b] of Object.entries(pics)) {
   assert(worlds.some((w) => w.id === id));
-
-  assert.equal(b.toString("ascii", 0, 4), "RIFF");
-  assert.equal(b.toString("ascii", 8, 12), "WEBP");
-  assert.equal(b.readUInt32LE(4) + 8, b.length);
+  checkWebP(b, id);
 }
 console.log(Object.keys(pics).length, "preview image headers and lengths validated");
 

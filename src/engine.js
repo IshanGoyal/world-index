@@ -6,7 +6,7 @@ const IndexEngine = (() => {
   const sortTypes = {
     relevance: ["Best match", "Match", -1],
     visits: ["Most visited", "Visits", -1],
-    daily: ["Daily visits", "Dec 25", -1],
+    daily: ["Trending", "Daily", -1],
     load: ["Fastest load", "Load time", 1],
     phone: ["Touch first", "Device", -1],
     rating: ["Top rated", "Rating", -1],

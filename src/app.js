@@ -29,6 +29,11 @@ try {
   if (Array.isArray(stored)) saved = new Set(stored.filter((id) => byId.has(id)));
 } catch {}
 const icons = {
+  next: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  prev: '<path d="M19 12H5m6 6-6-6 6-6"/>',
+  bars: '<path d="M5 19v-5m7 5V5m7 14v-9" stroke-width="3.4"/>',
+  trend: '<path d="m2 17 7-7 5 4 8-9m-7 0h7v7" stroke-width="2.25"/>',
+  out: '<path d="M5 19 19 5M7 5h12v12" stroke-width="2.4"/>',
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/>',
   bookmark: '<path d="M6 4a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 18 4v17l-6-4-6 4z"/>',
@@ -151,17 +156,118 @@ function artwork(w) {
     : "";
   return `<span class="placeholder v${parseInt(w.id.slice(0, 2), 16) % 6}" aria-hidden="true">${icon("globe", 28)}<span class="mapref">${esc(pos || w.modes[0])}</span></span>`;
 }
-function buildFeatures() {
-  $("featured").innerHTML = featured
-    .map((id) => {
-      const w = byId.get(id);
-      return `<article class="feature" data-row="${id}">${artwork(w)}<div class="featureText">${worldLink(w)}<span>${icon("pin", 15)}${esc(shorter(w))}</span></div>${play(w)}${details(w, true)}${bookmark(w, "heroSave")}</article>`;
-    })
-    .join("");
-  $("pips").innerHTML = featured
-    .map((_, i) => `<i class="${i === 0 ? "active" : ""}"></i>`)
-    .join("");
+const tour = WorldTour.create(worlds, featured);
+const stage = $("featured");
+let touring = false,
+  lastStop = null;
+function setTourKeys(on) {
+  touring = on;
+  stage.classList.toggle("touring", on);
+  if (on) stage.focus({ preventScroll: true });
 }
+function paintStop({ world: w, index, total, next, caption }) {
+  if (!w || stage.hidden) {
+    setTourKeys(false);
+    lastStop = null;
+    return;
+  }
+  $("next").disabled = $("previous").disabled = $("forward").disabled = total < 2;
+  $("step").textContent =
+    `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  const stamp = [w.id, index, total].join("/");
+  if (lastStop === stamp) return;
+  lastStop = stamp;
+  const meta = [shorter(w), w.modes[0]].filter(Boolean).map(esc).join("<i></i>");
+  $("scene").innerHTML =
+    `<div class="landscape"><img src="${tour.photo(w)}" alt="" fetchpriority="high"></div>
+    <div class="stop">
+      <div class="where">${icon("pin", 16)}${meta}</div>
+      <h2 class="${w.name.length > 22 ? "longTitle" : ""}">${worldLink(w)}</h2>
+      <p class="credit">by ${esc(w.maker)}</p>
+      <p class="blurb">${esc(caption || w.summary)}</p>
+    </div>`;
+  $("tourActions").innerHTML = details(w) + bookmark(w);
+  $("enter").href = w.url;
+  $("enter").setAttribute("aria-label", `Enter ${w.name} in a new tab`);
+  $("announce").textContent =
+    `${index + 1} of ${total}. ${w.name} by ${w.maker}. ${shorter(w)}. ${caption || ""}`;
+  // Only preload the next local screenshot. Navigating stays instant without
+  // contacting the creator's site or downloading the entire collection.
+  $("preload").innerHTML =
+    total > 1 ? `<img src="${tour.photo(next)}" alt="" fetchpriority="low">` : "";
+}
+function moveTour(delta, keyboard = false) {
+  if (stage.hidden || tour.current().total < 2) return;
+  paintStop(tour.step(delta));
+  if (keyboard) setTourKeys(true);
+}
+function tourShortcut(e) {
+  if (stage.hidden || e.defaultPrevented || e.shiftKey || tour.current().total < 2) return false;
+  const locked = touring && e.target === stage;
+  // Tab works on arrival or in the tour. Search, dialogs, list buttons and
+  // focused links keep their native Tab order. Escape leads to the skip link.
+  const onArrival =
+    e.target === document.body &&
+    (window.scrollY || 0) < 40 &&
+    $("filterArea").hidden &&
+    !window.getSelection?.()?.toString();
+  if (e.key === "Tab" && (locked || onArrival)) {
+    e.preventDefault();
+    if (!e.repeat) moveTour(1, true);
+    return true;
+  }
+  if (onArrival && e.key === "Enter") {
+    e.preventDefault();
+    if (!e.repeat) $("enter").click();
+    return true;
+  }
+  if (!locked) return false;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    setTourKeys(false);
+    $("skip").focus({ preventScroll: true });
+    return true;
+  }
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (!e.repeat) $("enter").click();
+    return true;
+  }
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    if (!e.repeat) moveTour(e.key === "ArrowLeft" ? -1 : 1, true);
+    return true;
+  }
+  return false;
+}
+stage.addEventListener("blur", () => setTourKeys(false));
+$("next").onclick = $("forward").onclick = () => moveTour(1, true);
+$("previous").onclick = () => moveTour(-1, true);
+let start;
+stage.addEventListener(
+  "touchstart",
+  (e) => {
+    start = e.touches.length === 1 && !e.target.closest("button,a") ? e.touches[0] : null;
+  },
+  { passive: true },
+);
+stage.addEventListener("touchcancel", () => {
+  start = null;
+});
+stage.addEventListener(
+  "touchend",
+  (e) => {
+    const first = start;
+    start = null;
+    if (!first || e.touches.length || !e.changedTouches.length) return;
+    const end = e.changedTouches[0],
+      dx = end.clientX - first.clientX,
+      dy = end.clientY - first.clientY;
+    if (Math.abs(dx) >= 44 && Math.abs(dx) > 1.5 * Math.abs(dy)) moveTour(dx < 0 ? 1 : -1);
+  },
+  { passive: true },
+);
+
 function metric(w, k) {
   const n = neon(w),
     m = value(w, k);
@@ -236,13 +342,16 @@ function render(reset = true) {
     count = rows.length,
     sorted = state.sort;
   const filters = ["activity", "device", "country", "measured", "multiple"].filter((k) => state[k]);
-  const hide = !!(q || state.saved || state.openSource || filters.length);
+  const selection = tour.filter(rows);
+  const hide = !!(q || state.saved || !selection.total);
   $("openSource").setAttribute("aria-pressed", String(state.openSource));
   $("openSource").classList.toggle("on", state.openSource);
   $("correction").hidden = !current.correction;
   $("correction").textContent = current.correction ? `Matching “${current.correction}”` : "";
   $("featured").hidden = hide;
-  $("pips").hidden = hide;
+  paintStop(selection);
+  $("popular").setAttribute("aria-pressed", String(sorted === "visits"));
+  $("trending").setAttribute("aria-pressed", String(sorted === "daily"));
   $("heading").textContent = state.saved
     ? "Saved"
     : q
@@ -251,6 +360,7 @@ function render(reset = true) {
         ? "Worlds"
         : "All worlds";
   $("count").textContent = number(count);
+  $("noun").textContent = count === 1 ? "world" : "worlds";
   $("clear").hidden = !state.q;
   $("shortcut").hidden = !!state.q;
   $("random").disabled = !count;
@@ -283,6 +393,7 @@ function render(reset = true) {
         players: "Fewest players",
       }[sorted]
     : sortTypes[sorted][0];
+  $("sortLabel").hidden = !rev && ["visits", "daily"].includes(sorted);
   $("list").setAttribute("aria-pressed", state.view === "list");
   $("grid").setAttribute("aria-pressed", state.view === "grid");
   const source = {
@@ -295,9 +406,11 @@ function render(reset = true) {
     rating: "ratings",
     weight: "download sizes",
   };
-  $("coverage").textContent = source[sorted]
-    ? `${number(ranked)} with ${source[sorted]}`
-    : "Sources & methodology";
+  $("coverage").textContent = ["visits", "daily"].includes(sorted)
+    ? `${number(ranked)} ranked · ${sorted === "daily" ? "Daily" : "Total"} clicks`
+    : source[sorted]
+      ? `${number(ranked)} with ${source[sorted]}`
+      : "How it works";
   const shownRows = rows.slice(0, limit);
   if (!count) {
     const emptySaved = state.saved && !saved.size;
@@ -313,6 +426,7 @@ function render(reset = true) {
 }
 
 function openPanel(html) {
+  setTourKeys(false);
   $("panel").innerHTML = html;
   if (!$("dialog").open) $("dialog").showModal();
   $("dialog").scrollTop = 0;
@@ -454,14 +568,14 @@ function methodology() {
  <section><h3>What gets listed</h3><p>Every world has a creator credit and a public project repository, creator post or project showcase. Use the info button to see the evidence. A directory listing alone doesn’t qualify.</p></section>
  <section><h3>Open source <span>${worlds.filter((w) => w.license).length} worlds</span></h3><p>This filter requires an explicit open-source license for the code. Each qualifying world links to its repository and license. Art, maps and other assets can have different terms.</p></section>
  <section><h3>Best match</h3><p>Search looks at titles, places, aliases, creators and activities. It matches partial words and tries spelling corrections when exact results run out. Choose a metric to order matches by that measure.</p></section>
- <section><h3>Arcade visits <span>${coverage("visits")} worlds</span></h3><p>${external("https://neongamewall.com/", "Neon Gamewall")} counts clicks from its arcade. Visits can include repeat clicks. The ${sortTypes.daily[1]} column shows clicks on the snapshot date, up to collection time.</p></section>
+ <section><h3>Most visited and Trending <span>${coverage("visits")} worlds</span></h3><p>Most visited sorts by total clicks from ${external("https://neongamewall.com/", "Neon Gamewall")}. Trending sorts by clicks on ${shown(date)} through collection time. Repeat clicks count. These figures describe activity on that arcade. They don’t measure unique players or growth.</p></section>
  <section><h3>Plays and players <span>${coverage("plays")} worlds</span></h3><p>${external("https://vibegamebox.com/", "VibeGameBox")} reports sessions and distinct players separately. Other platforms and creators use different measures and time periods. Their counts appear in individual world details. Social views and likes never affect rank.</p></section>
  <section><h3>Load time <span>${coverage("load")} worlds</span></h3><p>Neon Gamewall’s tests vary by device, connection and starting point. Some end at a menu and others at the first playable scene. We sort ranges by the slower result. Open a world for its test notes.</p></section>
  <section><h3>Device support <span>${coverage("phone")} worlds</span></h3><p>Touch first groups documented touch controls, limited touch, then desktop only. Within groups, higher visit counts come first. Device support is based on public listings and creator notes.</p></section>
  <section><h3>Ratings <span>${coverage("rating")} worlds</span></h3><p>Neon Gamewall scores are out of five. The number in parentheses is the vote count. More votes break ties.</p></section>
  <section><h3>Missing data</h3><p>A dash means the source didn’t report a value. Those worlds appear last without a rank. Zero is a reported result. Ranks update within your filters. This is a dated snapshot.</p></section>
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>
- <section><h3>Directory</h3><p>Three featured worlds are editorial picks. Creators and publishers retain rights to their screenshots. Games open on external sites in new tabs. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
+ <section><h3>Directory</h3><p>The tour cycles through worlds with screenshots. Press Tab to move, Enter to open and Escape to return to normal keyboard navigation. On touchscreens, swipe the picture or tap Next world. Creators and publishers retain rights to their screenshots. Games open on external sites in new tabs. Availability, cost and device support may change. Saved worlds stay in this browser.</p></section></div>`);
 }
 function persistSave(id) {
   const on = !saved.has(id);
@@ -499,7 +613,7 @@ function resetAll() {
   setFilterPanel(false);
   sync();
   window.scrollTo({ top: 0, behavior: "instant" });
-  $("featured").scrollLeft = 0;
+  paintStop(tour.filter(current.rows, true));
 }
 function selectSort(key, header = false) {
   if (key === "relevance" && !state.q.trim()) key = "visits";
@@ -586,6 +700,8 @@ $("random").onclick = () => {
   if (keys.length) detail(keys[Math.floor(Math.random() * keys.length)]);
 };
 $("filters").onclick = () => setFilterPanel($("filterArea").hidden);
+$("popular").onclick = () => selectSort("visits");
+$("trending").onclick = () => selectSort("daily");
 $("sort").onchange = (e) => selectSort(e.target.value);
 $("resetFilters").onclick = () => {
   for (const key of ["multiple", "measured", "activity", "device", "country", "openSource"])
@@ -614,21 +730,6 @@ $("dismiss").onclick = () => $("dialog").close();
 $("dialog").addEventListener("click", (e) => {
   if (e.target === $("dialog")) $("dialog").close();
 });
-$("featured").addEventListener(
-  "scroll",
-  () => {
-    const strip = $("featured");
-    const span = strip.scrollWidth - strip.clientWidth;
-    // On a wide phone the final card stops short of a full card's travel.
-    const starts = [...strip.children].map((card) =>
-      Math.min(span, card.offsetLeft - strip.firstElementChild.offsetLeft),
-    );
-    const distances = starts.map((x) => Math.abs(x - strip.scrollLeft));
-    const j = distances.indexOf(Math.min(...distances));
-    [...$("pips").children].forEach((el, i) => el.classList.toggle("active", i === j));
-  },
-  { passive: true },
-);
 document.addEventListener("click", (e) => {
   const trigger = e.target.closest("button,a,input,select");
   if (trigger) {
@@ -659,6 +760,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (composing(e)) return;
   if ($("dialog").open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (tourShortcut(e)) return;
   if (e.key === "Escape") {
     if (state.q) {
       e.preventDefault();
@@ -680,11 +782,25 @@ document.addEventListener("keydown", (e) => {
 function writeSearchLink() {
   if (location.protocol === "file:") return;
   const hash = location.hash;
-  if (hash && !/^#(q|open)=/.test(hash) && !(hash === "#index" && (state.q || state.openSource)))
+  if (
+    hash &&
+    !/^#(q|open|rank)=/.test(hash) &&
+    !(
+      hash === "#index" &&
+      (state.q ||
+        state.openSource ||
+        state.sort === "daily" ||
+        (state.sort === "visits" && state.dir === 1))
+    )
+  )
     return;
   const params = new URLSearchParams();
   if (state.q) params.set("q", state.q);
   if (state.openSource) params.set("open", "1");
+  if (state.sort === "daily" || ((state.q.trim() || state.dir === 1) && state.sort === "visits")) {
+    params.set("rank", state.sort === "daily" ? "trending" : "visits");
+    if (state.dir === 1) params.set("asc", "1");
+  }
   const next = params.toString() && !state.saved ? "#" + params : "";
   if (hash === next) return;
   // Some browsers throttle history updates while typing. Search still works.
@@ -694,7 +810,7 @@ function writeSearchLink() {
 }
 
 function readSearchLink() {
-  if (!/^#(q|open)=/.test(location.hash) && location.hash) return;
+  if (!/^#(q|open|rank)=/.test(location.hash) && location.hash) return;
   const params = new URLSearchParams(location.hash.slice(1));
   const q = (params.get("q") || "").slice(0, 512);
   state = {
@@ -702,8 +818,16 @@ function readSearchLink() {
     view: state.view,
     q,
     openSource: params.get("open") === "1",
-    sort: q.trim() ? "relevance" : "visits",
+    sort:
+      params.get("rank") === "trending"
+        ? "daily"
+        : params.get("rank") === "visits"
+          ? "visits"
+          : q.trim()
+            ? "relevance"
+            : "visits",
   };
+  if (["visits", "daily"].includes(state.sort) && params.get("asc") === "1") state.dir = 1;
   if ($("dialog").open) $("dialog").close();
   setFilterPanel(false);
   sync();
@@ -714,7 +838,6 @@ $("asOf").dateTime = date;
 $("asOf").textContent = shown(date);
 sortTypes.daily[1] = shown(date).split(",")[0];
 choices();
-buildFeatures();
 window.addEventListener("hashchange", readSearchLink);
-if (/^#(q|open)=/.test(location.hash)) readSearchLink();
+if (/^#(q|open|rank)=/.test(location.hash)) readSearchLink();
 else sync();
