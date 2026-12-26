@@ -1,0 +1,119 @@
+[
+  {
+    "id": "578a079f09ec",
+    "credit": "madrid",
+    "name": "Roadster Thrust",
+    "maker": "josemingorance",
+    "url": "https://josemingorance.github.io/roadster-thrust/",
+    "repo": "josemingorance/roadster-thrust",
+    "ref": "883c945be82dd6646456d1fab8532ccd1c35237f",
+    "files": [
+      ["index.html", "6fb25fae002d92324003d0fbf0304790a2542da2"],
+      ["build/three.min.js", "b14f47c0908bab15e890b468d53bb07db0be3a18", "mrdoob/three.js", "r128"]
+    ],
+    "start": "go",
+    "spdx": "MIT",
+    "notice": "Copyright (c) 2026 The Roadster Thrust contributors",
+    "assetEvidence": [
+      "README.md#credits-and-licences",
+      "https://github.com/mrdoob/three.js/blob/r128/LICENSE",
+      "data/city-data.js",
+      "https://www.openstreetmap.org/copyright",
+      "https://opendatacommons.org/licenses/odbl/1-0/"
+    ],
+    "sandbox": ["allow-scripts"]
+  },
+  {
+    "id": "5c0c18eb5431",
+    "credit": "oakland",
+    "name": "Cargo Ship Crane Operator",
+    "maker": "Jared Friedman",
+    "url": "https://cargocraneoperator.com/",
+    "repo": "snowmaker/cargo-crane-operator",
+    "ref": "46200dbe5c43427e8b366e7fe9eacf3779ebcd76",
+    "files": [
+      ["web/index.html", "ae14e20220ad016a850967923d6bced317cf811b"]
+    ],
+    "start": "playShift",
+    "spdx": "MIT",
+    "notice": "Copyright (c) 2026 Jared Friedman",
+    "assetEvidence": [
+      "CREDITS.md",
+      "LICENSE-ASSETS.md",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "src/vendor/THREE-LICENSE.txt",
+      "src/vendor/LATO-LICENSE.txt"
+    ],
+    "sandbox": ["allow-scripts"]
+  },
+  {
+    "id": "d732d04c8f02",
+    "credit": "harbin",
+    "name": "NEFU Campus Explorer",
+    "maker": "mwth666",
+    "url": "https://mwth666.github.io/nefu-campus-explorer/",
+    "repo": "mwth666/nefu-campus-explorer",
+    "ref": "a82d82b9c3828b111ec33c560c84d3c1a4b4d946",
+    "files": [
+      ["dist/index.html", "cfc05273aabeb4a102dc03e83012914c0edd9a4c"]
+    ],
+    "start": "btn-start",
+    "spdx": "MIT",
+    "notice": "Copyright (c) 2026 mwth666",
+    "assetEvidence": [
+      "README.md",
+      "https://github.com/mrdoob/three.js/blob/r180/LICENSE",
+      "data/nefu_osm.json",
+      "https://www.openstreetmap.org/copyright",
+      "https://opendatacommons.org/licenses/odbl/1-0/"
+    ],
+    "sandbox": ["allow-scripts"]
+  },
+  {
+    "id": "fadf3be5590b",
+    "credit": "san-francisco",
+    "name": "Under the Street",
+    "maker": "Jared Friedman",
+    "url": "https://underthestreetsf.com/",
+    "repo": "snowmaker/under-the-street",
+    "ref": "a8bfd728ce18a61726455ac066bbdab09cd51c81",
+    "files": [
+      ["web/index.html", "a7c952ba0cb660fa223d07dd6573a4d6a49d03b0"]
+    ],
+    "start": "free",
+    "spdx": "MIT",
+    "notice": "Copyright (c) 2026 Jared Friedman",
+    "assetEvidence": [
+      "CREDITS.md",
+      "LICENSE-ASSETS.md",
+      "https://creativecommons.org/licenses/by/4.0/",
+      "https://github.com/mrdoob/three.js/blob/r180/LICENSE"
+    ],
+    "sandbox": ["allow-scripts"]
+  },
+  {
+    "id": "573e980c10b0",
+    "credit": "hong-kong",
+    "name": "Night Patrol",
+    "maker": "linxichen",
+    "url": "https://hkpolice.9chives.com/",
+    "repo": "linxichen/sdu-night-patrol",
+    "ref": "c5b28da63e86dee634e307f328340d35e6268fd2",
+    "files": [
+      ["index.html", "e552774166e498ad243af144d0fb48affd388c65"],
+      ["game.js", "5f337a8d3af4631d21632bdcfe0ed42888caf990"],
+      ["three.module.js", "d1ca4e03a9828b6210bdbb12d4725985746d4bb7"],
+      ["map.json", "c0a07ecf6409f9254404b75fea0a867515326885"]
+    ],
+    "start": "startBtn",
+    "spdx": "MIT",
+    "notice": "Copyright (c) 2026 Linxi Chen",
+    "assetEvidence": [
+      "README.md#credits--licences",
+      "https://github.com/mrdoob/three.js/blob/r161/LICENSE",
+      "https://www.openstreetmap.org/copyright",
+      "https://opendatacommons.org/licenses/odbl/1-0/"
+    ],
+    "sandbox": ["allow-scripts", "allow-pointer-lock"]
+  }
+]

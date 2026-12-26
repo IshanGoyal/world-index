@@ -452,32 +452,37 @@ function expectStop(index) {
 const initialResults = results();
 expectStop(0);
 assert.equal(ctx.document.activeElement, ctx.document.body);
-assert(key("Tab"));
-assert(elements.player.open);
-assert.equal(ctx.document.activeElement, elements.liveNext);
-const liveNames = require("../src/player.js").lineup.map(
-  (game) => orig.find((w) => w.id === game.id).name,
-);
-const opening = liveNames.indexOf(elements.liveTitle.textContent);
-assert(opening >= 0);
-const liveAt = (offset) => liveNames[(opening + offset + liveNames.length) % liveNames.length];
-assert(key("Tab", { repeat: true }));
-assert.equal(elements.liveCount.textContent, "1 / 5");
-assert(key("Tab"));
-assert.equal(elements.liveTitle.textContent, liveAt(1));
-assert(!key("Tab", { shiftKey: true }));
-elements.livePrev.onclick();
-assert.equal(elements.liveTitle.textContent, liveAt(0));
-assert.equal(elements.liveCount.textContent, "1 / 5");
-elements.livePrev.onclick();
-assert.equal(elements.liveTitle.textContent, liveAt(-1));
-assert.equal(elements.liveCount.textContent, "5 / 5");
-assert(key("Tab"));
-assert.equal(elements.liveTitle.textContent, liveAt(0));
-assert.equal(elements.liveCount.textContent, "1 / 5");
-assert(key("Escape"));
+const enabled = require("../src/player.js").lineup.filter((game) => !game.disabled);
+const liveNames = enabled.map((game) => orig.find((w) => w.id === game.id).name);
+const totalLive = enabled.length;
+const hasLive = totalLive > 0;
+const firstLive = `1 / ${totalLive}`;
+assert.equal(!elements.next.disabled, hasLive);
+assert.equal(key("Tab"), hasLive);
+if (hasLive) {
+  assert(elements.player.open);
+  assert.equal(ctx.document.activeElement, elements.liveNext);
+  const opening = liveNames.indexOf(elements.liveTitle.textContent);
+  assert(opening >= 0);
+  const liveAt = (offset) => liveNames[(opening + offset + totalLive) % totalLive];
+  assert(key("Tab", { repeat: true }));
+  assert.equal(elements.liveCount.textContent, firstLive);
+  assert(key("Tab"));
+  assert.equal(elements.liveTitle.textContent, liveAt(1));
+  assert(!key("Tab", { shiftKey: true }));
+  elements.livePrev.onclick();
+  assert.equal(elements.liveTitle.textContent, liveAt(0));
+  assert.equal(elements.liveCount.textContent, firstLive);
+  elements.livePrev.onclick();
+  assert.equal(elements.liveTitle.textContent, liveAt(-1));
+  assert.equal(elements.liveCount.textContent, `${totalLive} / ${totalLive}`);
+  assert(key("Tab"));
+  assert.equal(elements.liveTitle.textContent, liveAt(0));
+  assert.equal(elements.liveCount.textContent, firstLive);
+  assert(key("Escape"));
+  assert.equal(ctx.document.activeElement, elements.skip);
+}
 assert(!elements.player.open);
-assert.equal(ctx.document.activeElement, elements.skip);
 assert.equal(tourLaunches.length, 0);
 expectStop(0);
 elements.forward.onclick();
@@ -530,11 +535,18 @@ for (const control of [elements.q, elements.sort, elements.enter, elements.next]
   assert(!key("Tab"), control.id);
 }
 expectStop(0);
-elements.next.onclick();
-assert(elements.player.open);
-assert.notEqual(elements.liveTitle.textContent, liveAt(0));
-assert.equal(elements.liveCount.textContent, "1 / 5");
-elements.leave.onclick();
+function checkLaunch(launch) {
+  const prior = elements.liveTitle.textContent;
+  launch();
+  assert.equal(!!elements.player.open, hasLive);
+  if (!hasLive) return;
+  assert(liveNames.includes(elements.liveTitle.textContent));
+  if (totalLive > 1) assert.notEqual(elements.liveTitle.textContent, prior);
+  assert.equal(elements.liveCount.textContent, firstLive);
+  elements.leave.onclick();
+  assert(!elements.player.open);
+}
+checkLaunch(elements.next.onclick);
 expectStop(0);
 elements.forward.onclick();
 expectStop(1);
@@ -580,15 +592,17 @@ elements.country.onchange({ target: { value: "Colombia" } });
 assert.equal(elements.step.textContent, "01 / 01");
 assert(elements.scene.innerHTML.includes("Bogotown"));
 assert.equal(elements.preload.innerHTML, "");
-assert(!elements.next.disabled && elements.previous.disabled && elements.forward.disabled);
-assert(key("Tab", { target: ctx.document.body }));
-assert(key("Escape"));
+assert.equal(!elements.next.disabled, hasLive);
+assert(elements.previous.disabled && elements.forward.disabled);
+assert.equal(key("Tab", { target: ctx.document.body }), hasLive);
+if (hasLive) assert(key("Escape"));
 elements.country.onchange({ target: { value: "Austria" } });
 assert(stage.hidden && itemCount() > 0);
 assert(!key("Tab", { target: ctx.document.body }));
 elements.resetFilters.onclick();
 expectStop(0);
-assert(!elements.next.disabled && !elements.previous.disabled && !elements.forward.disabled);
+assert.equal(!elements.next.disabled, hasLive);
+assert(!elements.previous.disabled && !elements.forward.disabled);
 
 // Daily clicks and total clicks have distinct controls, date labels and shareable links.
 function ranking(sort, coverage, hash) {
@@ -663,9 +677,7 @@ console.log("Tour filters, Trending, click labels and shared sort direction pass
 
 elements.more.onclick();
 assert.equal(itemCount(), 60);
-elements.next.onclick();
-assert(elements.player.open);
-elements.leave.onclick();
+checkLaunch(elements.next.onclick);
 expectStop(0);
 elements.forward.onclick();
 expectStop(1);
@@ -731,7 +743,7 @@ for (let i = 0; i < worlds.length; i++) {
   assert.equal(page.includes("Creator unconfirmed"), !w.maker);
   assert(page.includes(w.url.replaceAll("&", "&amp;")), w.name);
   assert(page.includes(w.evidence.url), w.name);
-  assert.equal(page.includes(`data-live="${w.id}"`), evaluate(`player.has("${w.id}")`));
+  assert.equal(page.includes(`data-live="${w.id}"`), enabled.some((game) => game.id === w.id));
   if (w.license) assert(page.includes(w.license.url) && page.includes(w.license.spdx + " license"));
   assert.equal(page.includes("<h3>Open source</h3>"), !!w.license);
   assert.equal(page.includes("could not be verified"), !!w.unconfirmed);
@@ -857,7 +869,11 @@ const choosePlace = (place) =>
 choosePlace("san-francisco");
 assert.equal(ctx.location.hash, "#map=san-francisco");
 assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 14);
-assert.match(elements.mapItems.innerHTML, /data-live=/);
+for (const w of geo.places.find((p) => p.id === "san-francisco").worlds) {
+  const playable = enabled.some((game) => game.id === w.id);
+  assert.equal(elements.mapItems.innerHTML.includes(`data-live="${w.id}"`), playable);
+  if (!playable) assert(elements.mapItems.innerHTML.includes(w.url.replaceAll("&", "&amp;")));
+}
 assert.match(elements.mapItems.innerHTML, /target="_blank" rel="noopener noreferrer"/);
 ctx.location.hash = "#map=new-york-city";
 ctx.window.hashchange();
@@ -889,16 +905,9 @@ assert(!elements.featured.hidden && elements.worldMap.hidden);
 console.log("Map settings, pins, filters, shared places and Escape passed.");
 
 // Opening a shared tour must not leave a fragment that breaks later queries.
-const priorWorld = elements.liveTitle.textContent;
 ctx.location.hash = "#play";
-ctx.window.hashchange();
-assert(elements.player.open);
-assert(liveNames.includes(elements.liveTitle.textContent));
-assert.notEqual(elements.liveTitle.textContent, priorWorld);
-assert.equal(elements.liveCount.textContent, "1 / 5");
+checkLaunch(ctx.window.hashchange);
 assert.equal(ctx.location.hash, "");
-elements.leave.onclick();
-assert(!elements.player.open);
 
 // Activity should describe a completed search once, without reporting input
 // strings, user bookmarks, source links or every keystroke.

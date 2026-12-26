@@ -5,7 +5,6 @@ const { chromium } = require("playwright");
 const { setTimeout: delay } = require("node:timers/promises");
 const origin = "https://tabtourist.com";
 const www = "https://www.tabtourist.com/";
-const analytics = "/_vercel/insights/script.js";
 const requestOptions = { maxRedirects: 0, timeout: 12000 };
 
 class CheckFailure extends Error {}
@@ -68,12 +67,15 @@ async function probe(browser) {
       throw new CheckFailure("Missing protection against content sniffing or referrer disclosure");
     for (const path of [
       "/src/app.js", "/src/style.css", "/data/catalog.js", "/src/player.js", "/src/telemetry.js",
+      "/src/map.css", "/src/map.js", "/src/places.js", "/src/engine.js", "/src/search.js", "/src/tour.js",
     ]) {
       const asset = assets.get(origin + path);
       if (!asset) throw new CheckFailure(`Missing asset: ${path}`);
       checkStatus(asset, 200, path);
       if (path.endsWith(".js") && !/(?:java|ecma)script/i.test(asset.headers()["content-type"]))
         throw new CheckFailure(`Expected JavaScript: ${path}`);
+      if (path.endsWith(".css") && !/^text\/css\b/i.test(asset.headers()["content-type"]))
+        throw new CheckFailure(`Expected stylesheet: ${path}`);
     }
 
     stage = "catalog render";
@@ -81,19 +83,25 @@ async function probe(browser) {
     await links.first().waitFor();
     const total = await links.count();
     if (total < 2) throw new CheckFailure("Expected multiple worlds on the homepage");
+    stage = "map directory";
+    await page.locator("#mapToggle").click();
+    await page.locator("#mapItems .mapCity").first().waitFor();
+    await page.locator("#closeMap").click();
     stage = "local search";
     await page.locator("#q").fill("Boris Bikes");
     await links.filter({ hasText: /^Boris Bikes$/ }).first().waitFor();
     if ((await links.count()) >= total) throw new CheckFailure("Search failed to narrow results");
-    if (pageError) throw new CheckFailure("Uncaught browser error during catalog or search");
+    if (pageError) throw new CheckFailure("Uncaught browser error during catalog, map or search");
 
-    // Check the hosted analytics asset separately, without executing it.
-    stage = "analytics script";
-    const script = await context.request.get(origin + analytics, requestOptions);
-    checkStatus(script, 200, stage);
-    if (!/(?:java|ecma)script/i.test(script.headers()["content-type"]) || !(await script.body()).length)
-      throw new CheckFailure("Analytics endpoint did not return JavaScript");
-    console.log("Passed HTTPS, www redirect, core assets, catalog, search and analytics script.");
+    // Fetch the SDKs without executing them or sending synthetic visits.
+    for (const path of ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]) {
+      stage = path;
+      const script = await context.request.get(origin + path, requestOptions);
+      checkStatus(script, 200, path);
+      if (!/(?:java|ecma)script/i.test(script.headers()["content-type"]) || !(await script.body()).length)
+        throw new CheckFailure(`Expected a nonempty JavaScript response: ${path}`);
+    }
+    console.log("Passed HTTPS, www redirect, core assets, catalog, map, search and analytics scripts.");
   } catch (error) {
     if (error instanceof CheckFailure) throw error;
     // Never print remote response bodies, request headers, URLs or page text.
