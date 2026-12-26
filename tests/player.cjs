@@ -137,8 +137,9 @@ test("a failed WebGL setup reports an error before the game starts", () => {
 
 // Each host gets a private module instance and three one-file fixtures.
 // A fetch stays pending until the test responds, even after cancellation.
-function host({ random = Math.random, storage, eligible = 3, disabled = [], ...options } = {}) {
+function host({ random = Math.random, storage, eligible = 3, disabled = [], site = origin, ...options } = {}) {
   const window = target(),
+    deadlines = new Set(),
     requests = [],
     timers = new Set();
   window.sessionStorage = storage;
@@ -185,20 +186,22 @@ function host({ random = Math.random, storage, eligible = 3, disabled = [], ...o
     Blob,
     AbortController,
     TextDecoder,
-    location: { origin },
-    setTimeout(fn) {
-      timers.add(fn);
+    location: { origin: site, hostname: new URL(site).hostname, replace(url){window.redirect = url;} },
+    setInterval(fn) { window.refresh = fn; },
+    setTimeout(fn, ms) {
+      (ms === 5000 ? deadlines : timers).add(fn);
       return fn;
     },
     clearTimeout(fn) {
       timers.delete(fn);
+      deadlines.delete(fn);
     },
     fetch(url, opts) {
       const { promise, resolve, reject } = Promise.withResolvers();
       requests.push({
         url,
         ...opts,
-        reject,
+        reject, resolve,
         respond(body = documentHTML) {
           resolve({ ok: true, arrayBuffer: () => bytes(body) });
         },
@@ -245,7 +248,7 @@ function host({ random = Math.random, storage, eligible = 3, disabled = [], ...o
     });
     return cancelled;
   }
-  return { ui, dialog, screen, document, window, player, requests, timers, press };
+  return { ui, dialog, screen, document, window, player, requests, timers, deadlines, press, api, context };
 }
 
 async function until(predicate, label) {
@@ -1129,4 +1132,80 @@ test("a primed document only plays after matching activation, " + mode, () => {
   assert.equal(ticks,1);
   assert.equal(deleted,mode==="no fence"?0:1);
   assert.deepEqual(messages,early?["ready"]:["primed","ready"]);
+});
+
+test("mirror corruption, stalls and cancellation do not run unverified code or leak deadlines", async () => {
+  const h = host({site: "http://127.0.0.1:8023"});
+  h.player.start("one");
+  assert.equal(h.requests[0].url, "/_worlds/" + blobId + ".bin");
+  h.requests[0].respond("corrupt");
+  await until(() => h.requests.length === 2);
+  assert.match(h.requests[1].url, /^https:\/\/raw\.github/);
+  const primary = h.requests[1];
+  primary.signal.addEventListener("abort", () => primary.reject(Error("timeout")));
+  [...h.deadlines][0]();
+  await until(()=>h.requests.length === 3);
+  assert.match(h.requests[2].url, /^https:\/\/cdn\.jsdelivr/);
+  assert.equal(h.screen.frame, undefined);
+  h.ui.leave.onclick();
+  assert(h.requests[2].signal.aborted);
+  assert.equal(h.deadlines.size, 0);
+});
+
+test("remote pauses cannot add titles, bypass a manual hold or mount a paused deep link", async () => {
+  const h = host({site:"https://tabtourist.com", preview:true, random:()=>0});
+  assert.equal(h.requests[0].url,"/api/world-health");
+  h.player.start("one");
+  h.requests[1].respond();
+  await tick();
+  assert(!h.screen.frame);
+  const reply=(paused,manual=[])=>({ok:true,json:async()=>({paused,manual})});
+  h.requests[0].resolve(reply(["one","extra"],["one"]));
+  await h.api.healthReady;
+  assert.deepEqual([...h.api.paused()],["one"]);
+  assert.deepEqual([...h.api.manual()],["one"]);
+  for (const data of [{paused:[]},{paused:[],manual:["one"]}]) {
+    const invalid=h.window.refresh();
+    h.requests.at(-1).resolve({ok:true,json:async()=>data});
+    await invalid;
+    assert.deepEqual([...h.api.manual()],["one"]);
+    assert.deepEqual([...h.api.paused()],["one"]);
+  }
+  assert.equal(h.player.has("one"),false);
+  assert(!h.screen.frame && h.ui.retry.hidden);
+  assert.equal(h.ui.original.href, "https://world.example/one");
+  h.ui.retry.onclick();
+  assert.equal(h.requests.length,4);
+  h.player.advance();
+  assert.equal(h.ui.liveTitle.textContent,"two");
+  const check=h.window.refresh();
+  h.requests.at(-1).resolve(reply(["one","two","three"]));
+  await check;
+  assert(!h.player.available);
+  assert.equal(h.window.redirect, "/catalog.html");
+  assert(!h.dialog.open);
+  const stale=h.window.refresh();
+  h.requests.at(-1).reject(Error("network"));
+  await stale;
+  assert(!h.player.available);
+  const recovery=h.window.refresh();
+  h.requests.at(-1).resolve(reply([]));
+  await recovery;
+  assert(h.player.available && h.player.has("one"));
+});
+
+test("a paused random opener rotates, and an unreachable health service leaves the tour usable", async () => {
+  for (const valid of [true,false]) {
+    const h=host({site:"https://tabtourist.com",random:()=>0});
+    h.player.start();
+    if(valid) h.requests[0].resolve({ok:true,json:async()=>({paused:["one"],manual:[]})});
+    else h.requests[0].reject(Error("offline"));
+    await h.api.healthReady;
+    assert.equal(h.ui.liveTitle.textContent,valid?"two":"one");
+    assert.equal(h.ui.liveCount.textContent,"1 / 3");
+    h.requests.at(-1).resolve(new Response(documentHTML));
+    await until(()=>h.screen.frame,"mirror did not mount");
+    assert.equal(h.screen.frame.sandbox,"allow-scripts");
+    h.ui.leave.onclick();
+  }
 });
