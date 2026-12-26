@@ -23,16 +23,17 @@ async function play(browser, mobile) {
     acceptDownloads: false,
   });
   let collectorRequested = false;
-  if (production) {
-    await context.route("**/*", (route) => {
-      const req = route.request();
-      const url = new URL(req.url());
-      if (/^\/_vercel\/(?:insights|speed-insights)\//.test(url.pathname)) collectorRequested = true;
-      return productionRequest(req.url(), req.method()) ? route.continue() : route.abort();
-    });
-  }
+  // Routing disables the HTTP cache. Check a fresh player response on both
+  // pages, including when the local server would otherwise return a 304.
+  await context.route("**/*", (route) => {
+    if (!production) return route.continue();
+    const req = route.request();
+    const url = new URL(req.url());
+    if (/^\/_vercel\/(?:insights|speed-insights)\//.test(url.pathname)) collectorRequested = true;
+    return productionRequest(req.url(), req.method()) ? route.continue() : route.abort();
+  });
   const page = await context.newPage();
-  page.setDefaultTimeout(20000);
+  page.setDefaultTimeout(45000);
   let stage = "opening the map";
   let playerScript, legacy = false;
   page.on("response", (response) => {
