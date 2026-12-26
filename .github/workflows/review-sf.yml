@@ -1,0 +1,20 @@
+name: Review San Francisco preview candidates
+on:
+  push:
+    branches: [design/tab-tourist]
+    paths: ["tests/review-sf.cjs"]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Check the public launch screens in fresh browser contexts
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/review-sf.cjs
