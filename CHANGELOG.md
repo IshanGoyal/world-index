@@ -1,5 +1,14 @@
 # Release history
 
+## 0.3.0 · December 25, 2026
+
+World Index is now **Tab Tourist**. Your bookmarks still work on the same site.
+
+- Tour 32 worlds with real screenshots. Press Tab to advance and Enter to open one in a separate tab. Press Escape to resume keyboard navigation. On mobile, swipe or use Next world.
+- Compare [Most visited](https://world-index-seven.vercel.app/) and [Trending](https://world-index-seven.vercel.app/#rank=trending). Both use Neon Gamewall clicks, cumulative and on the snapshot date respectively. Other sorts are under Filters.
+- Keep all 257 listings searchable. The tour includes only entries with screenshots. The rankings cover 24 entries with comparable click data.
+
+
 ## 0.2.0 · December 25, 2026
 
 - Show the public record for every world. The current index keeps 257 of the original 577 listings. [Review the criteria](SOURCES.md).

@@ -1,8 +1,12 @@
-# World Index
+# Tab Tourist
 
 [Browse 257 worlds](https://world-index-seven.vercel.app/) · [Open source](https://world-index-seven.vercel.app/#open=1) · [How we check sources](SOURCES.md)
 
-Find a browser world from the part you remember.
+Press **Tab** to visit the next world. Press **Enter** to open it in a new browser tab. Come back and keep going.
+
+The tour starts in San Francisco, Tokyo and London. All 32 stops use screenshots from the projects. On a phone, swipe or tap Next world. Use the arrow keys to go back and forth. Escape returns Tab to normal keyboard navigation. Search and form controls keep their usual shortcuts.
+
+## Find a world from the part you remember
 
 Try [Golden Gate Bridge](https://world-index-seven.vercel.app/#q=Golden+Gate+Bridge). Road Zipper puts you in a truck on the bridge. Bay Pilot puts you in a cargo ship underneath it. Ride Around SF gives you a scooter and the rest of the city.
 
@@ -22,7 +26,9 @@ Click a title to open the world in another tab. Click the info button to inspect
 
 ## Compare like with like
 
-Neon Gamewall reports arcade clicks for 24 entries. VibeGameBox reports plays for seven. Only two have both. Choose a measure to sort by. A dash means the source supplied no measurement. Zero means it reported zero. The three featured worlds are editorial picks.
+[Most visited](https://world-index-seven.vercel.app/) ranks total arcade clicks. [Trending](https://world-index-seven.vercel.app/#rank=trending) ranks clicks on December 25 through the time of collection. Both use a dated snapshot. The two measures can show different things. Sete Colinas had 5,739 total clicks and 62 that day. Muterin Jakarta had 358 total and 181 that day.
+
+Neon Gamewall reports arcade clicks for 24 entries. VibeGameBox reports plays for seven. Only two have both. Open Filters for other sorts. A dash means the source supplied no measurement. Zero means it reported zero.
 
 ## Run it
 

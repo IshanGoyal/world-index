@@ -6,8 +6,8 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 
 | Task | Expected result |
 | --- | --- |
-| Start on the home page | Three featured worlds, 30 rows and a count of 257. No horizontal page scroll. |
-| Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | Cards stay separate in the three-column layout. At 900 pixels the third Play button sits entirely inside the page. |
+| Start on the home page | Ride Around SF, 32 tour stops, 30 rows and a count of 257. No horizontal page scroll. |
+| Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | The wordmark, preview controls and both ranking buttons stay usable. Check long titles. |
 | Search `Jared Friedman` at 1241, 1280, 1440 and 1500 pixels | The Device column shows the whole word Limited. Compare each metric cell’s scroll width and visible width. |
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
 | Choose Touch supported | Road Zipper stays and Bay Pilot drops out. Open Road Zipper’s info panel. Check controls, sources and the launch destination. |
@@ -15,11 +15,15 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
 | Combine Japan, Walk and Touch supported | Each result matches all three filters. Ranked only removes worlds with no observation for this sort. |
 | Switch between list and gallery | Keep the same query, order, filters and loaded rows. Random draws from current results. |
+| Press Tab immediately on arrival | Kōenji Station replaces Ride Around SF. Tab again goes to Boris Bikes. Enter opens the current game in a separate tab. |
+| Leave the tour | Escape focuses the skip link. Tab navigates normally. A focused search box, an open dialog and modified shortcuts keep native keyboard navigation. |
+| Test the touch controls | Swipe in each direction or tap Next world. Vertical scrolling does not advance the tour. |
+| Switch rankings | The second row switches from Sete Colinas to Bike Around NYC. Trending survives reload. Filtered rankings never count missing readings as zero. |
 | Compare metrics | Try every sort. Check the active metric, source, date and missing values. Reverse a visible column. |
 | Load more | Show 60 rows. Back to top returns to the results header. |
 | Use the keyboard | Slash focuses search. Enter opens the first match. Escape dismisses the panel before clearing search. |
 | Select Open source | 102 results. Reload and confirm the switch stays on. Check the repository and code license in the info panel. |
 | Type `london biek` | Best match shows Boris Bikes first. Accepting the correction preserves the filter. |
-| Follow a world from the list, gallery or featured strip | A separate tab opens. The original tab keeps the results. The bookmark and info buttons do not launch a world. |
+| Follow a world from the list, gallery or tour | A separate tab opens. The original tab keeps the results. The bookmark and info buttons do not launch a world. |
 
 Record a site failure separately from a blocked external host or a browser permission prompt. Include steps and the observed result. Never report a blocked check as a pass.
