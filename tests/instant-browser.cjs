@@ -174,7 +174,7 @@ async function check(browser, budget) {
     for(const child of page.frames().slice(1)){
       console.log("Frame",await child.evaluate(()=>({
         focus: document.hasFocus(), mode: document.body?.dataset?.mode, hud:document.querySelector("#hud")?.hidden,
-        viewport:[innerWidth,innerHeight], game:window.__game?.screen, camera:window.__game?.camera,
+        viewport:[innerWidth,innerHeight], game:window.__game?.screen, camera:typeof window.__game?.camera==="string"?window.__game.camera:undefined,
         state:typeof window.__game?.state==="string"?window.__game.state:undefined,
         touch:document.documentElement.classList.contains("touch"),
         canvas:document.querySelectorAll("canvas").length

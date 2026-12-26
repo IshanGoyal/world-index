@@ -102,12 +102,11 @@ main { position: relative; min-width: 0; min-height: 0; }
   padding: 24px 26px calc(24px + var(--bottom));
   text-align: center;
   overflow: auto;
+  overflow-x: hidden;
 }
 #loading.waiting img { animation: jog .46s ease-in-out infinite alternate; }
 #loading.waiting.backward img { scale: -1 1; }
-#loading.waiting #loadText {
-  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
-}
+#loading.waiting #loadText { animation: arrive .14s 1.2s backwards; }
 #loading.waiting::before {
   content:""; position:absolute; top:0; left:0; width:100%; height:2px;
   background:linear-gradient(90deg,transparent 0%,var(--pink) 50%,transparent 100%);

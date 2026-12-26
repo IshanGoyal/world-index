@@ -488,7 +488,10 @@ const LiveTour = (() => {
     }
     // Preserve each game's own touch controls for narrow in-app browsers,
     // including those that report a mouse as the primary pointer.
-    if (game.credit === "oakland") {
+    // Chromium may expose the default 300px iframe width while first parsing
+    // a hidden slot. The host already confirmed a full-width, fine pointer
+    // desktop before creating a standby. Keep its real desktop controls.
+    if (game.credit === "oakland" && !staged) {
       html = html.replace(
         "matchMedia('(pointer: coarse)')",
         "matchMedia('(pointer: coarse), (max-width: 600px)')",
@@ -506,7 +509,7 @@ const LiveTour = (() => {
       if (preview)
         html = html.replace("</head>", "<style>#boot{display:none!important}</style></head>");
       const moduleCode = script
-        .replace("navigator.maxTouchPoints>0", "navigator.maxTouchPoints>0||innerWidth<=600")
+        .replace("navigator.maxTouchPoints>0", staged ? "false" : "navigator.maxTouchPoints>0||innerWidth<=600")
         .replace(
           "import * as THREE from 'three';",
           `import * as THREE from "data:text/javascript;base64,${btoa(unescape(encodeURIComponent(three)))}";\nconst best=new Map();const localStorage={getItem:k=>best.get(k),setItem:(k,v)=>best.set(k,v)};`,
@@ -523,7 +526,7 @@ const LiveTour = (() => {
     const policy =
       "default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; worker-src blob: data:; connect-src data: blob:";
     const args = JSON.stringify([origin === "null" ? "*" : origin, key, game.start, preview, staged]);
-    const touch = game.credit === "harbin" ? `(${campusTouch})();` : "";
+    const touch = game.credit === "harbin" && !staged ? `(${campusTouch})();` : "";
     return html.replace(
       /<head>/i,
       () =>
@@ -628,6 +631,10 @@ const LiveTour = (() => {
         game.credit === "hong-kong" ? "allow-scripts allow-pointer-lock" : "allow-scripts",
       );
       frame.referrerPolicy = "no-referrer";
+      if (staged) {
+        frame.width = screen.clientWidth;
+        frame.height = screen.clientHeight;
+      }
       frame.title = byId.get(game.id).name;
       frame.srcdoc = page(game, files, target.key, location.origin, preview, staged);
       return frame;
@@ -823,7 +830,7 @@ const LiveTour = (() => {
       }
       $("loading").hidden = false;
       $("loading").classList.add("waiting");
-      $("loadText").textContent = `Loading ${w.name}…`;
+      $("loadText").textContent = preview ? "Loading world…" : `Loading ${w.name}…`;
       $("retry").hidden = true;
       if (!reuse) focus();
       if (upcoming?.game !== game) cancelWarmup();
@@ -854,7 +861,7 @@ const LiveTour = (() => {
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
         session.mounted = now();
-        $("loadText").textContent = "Starting " + w.name + "…";
+        $("loadText").textContent = preview ? "Starting scene…" : "Starting " + w.name + "…";
         session.timer = setTimeout(() => {
           if (active === session && !session.outcome)
             fail("graphics_timeout", "Graphics took too long to start.");
