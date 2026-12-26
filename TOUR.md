@@ -1,8 +1,8 @@
 # Tab Tourist live tour
 
-Choose **Play tour** to play these five games in sequence. Inside a game, **Tab** moves to the next stop and **Escape** exits. **Open world** takes you to the creator’s version.
+Choose [Play tour](https://world-index-seven.vercel.app/#play) to play these five games in sequence. Inside a game, **Tab** moves to the next stop and **Escape** exits. **Open world** takes you to the creator’s version.
 
-The [player](src/player.js) downloads the files listed below at launch, checks their Git blob IDs and opens each game in a separate sandboxed frame. It adds a keyboard handler and a content security policy, and clicks the start button where configured. Leaving a stop discards the frame. The [MIT notices](#mit-notices) cover code. Each stop lists separate terms for its assets and data.
+The [player](src/player.js) downloads the files listed below at launch, checks their Git blob IDs and opens each game in a separate sandboxed frame. It adds a keyboard handler and a content security policy, and clicks the start button where configured. Leaving a stop discards the frame. After a game starts, a desktop browser may fetch the next game’s files in advance. The player skips this step on coarse pointers and connections reporting data saver or 3G and slower. The [MIT notices](#mit-notices) cover code. Each stop lists separate terms for its assets and data.
 
 ## Madrid
 
@@ -20,13 +20,13 @@ The [original assets](https://github.com/snowmaker/cargo-crane-operator/blob/462
 
 **[NEFU Campus Explorer](https://mwth666.github.io/nefu-campus-explorer/)** by mwth666. [Game file](https://github.com/mwth666/nefu-campus-explorer/blob/a82d82b9c3828b111ec33c560c84d3c1a4b4d946/dist/index.html) · [Code license](https://github.com/mwth666/nefu-campus-explorer/blob/a82d82b9c3828b111ec33c560c84d3c1a4b4d946/LICENSE) · [Project notes](https://github.com/mwth666/nefu-campus-explorer/blob/a82d82b9c3828b111ec33c560c84d3c1a4b4d946/README.md)
 
-The standalone build includes [Three.js r180 under MIT](https://github.com/mrdoob/three.js/blob/r180/LICENSE). The [campus map data](https://github.com/mwth666/nefu-campus-explorer/blob/a82d82b9c3828b111ec33c560c84d3c1a4b4d946/data/nefu_osm.json) are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Drag to look around without locking the pointer.
+The standalone build includes [Three.js r180 under MIT](https://github.com/mrdoob/three.js/blob/r180/LICENSE). The [campus map data](https://github.com/mwth666/nefu-campus-explorer/blob/a82d82b9c3828b111ec33c560c84d3c1a4b4d946/data/nefu_osm.json) are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Drag to look around without locking the pointer. The player adds movement, jump and interaction buttons for touchscreens.
 
 ## San Francisco
 
 **[Under the Street](https://underthestreetsf.com/)** by Jared Friedman. [Game file](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/web/index.html) · [Code license](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/LICENSE) · [Credits](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/CREDITS.md)
 
-The [title art and Rodeo cards](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/LICENSE-ASSETS.md) are © 2026 Jared Friedman, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The tour leaves these images unchanged. The game bundles [Three.js r180 under MIT](https://github.com/mrdoob/three.js/blob/r180/LICENSE). Use **Shift + Tab** for the game’s X-ray view while plain Tab advances the tour.
+The [title art and Rodeo cards](https://github.com/snowmaker/under-the-street/blob/a8bfd728ce18a61726455ac066bbdab09cd51c81/LICENSE-ASSETS.md) are © 2026 Jared Friedman, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The tour leaves these images unchanged. The game bundles [Three.js r180 under MIT](https://github.com/mrdoob/three.js/blob/r180/LICENSE). The tour starts in Free dig. Use **Shift + Tab** for the game’s X-ray view while plain Tab advances the tour.
 
 ## Hong Kong
 

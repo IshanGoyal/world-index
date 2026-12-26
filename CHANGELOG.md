@@ -1,5 +1,14 @@
 # Release history
 
+## 0.4.0 · December 25, 2026
+
+[Play the tour](https://world-index-seven.vercel.app/#play). Press Tab after a jump in Madrid and land in the crane cab in Oakland.
+
+- Switch between five games in one tab. Press Escape to return to the index or use the buttons on a phone. Leaving a world resets the game.
+- Start in Madrid, Oakland, Harbin, San Francisco or Hong Kong from a game’s info panel. [See sources, credits and changes](TOUR.md).
+- Use the arrows or swipe to browse 32 previews. All 257 listings still link to the original sites.
+- Stop old games and downloads on a skip. Check each file against the reviewed Git revision before opening it. If a world won’t load, retry, skip or open the original.
+
 ## 0.3.0 · December 25, 2026
 
 World Index is now **Tab Tourist**. Your bookmarks still work on the same site.

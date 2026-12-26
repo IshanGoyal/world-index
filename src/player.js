@@ -44,7 +44,8 @@ const LiveTour = (() => {
       repo: "snowmaker/under-the-street",
       ref: "a8bfd728ce18a61726455ac066bbdab09cd51c81",
       files: [["web/index.html", "a7c952ba0cb660fa223d07dd6573a4d6a49d03b0"]],
-      hint: "Enter to start · I / K for arm · Shift + Tab for X-ray",
+      hint: "WASD to dig · I / K for arm · Shift + Tab for X-ray",
+      start: "free",
       credit: "san-francisco",
     },
     {
@@ -121,15 +122,24 @@ const LiveTour = (() => {
       () => {
         // Where a game offers a single start button, jump straight into play.
         // A delayed boot may expose it a few frames after window.load.
-        const began = performance.now();
+        // Wait for the actual title control, including on slower GPUs. The
+        // outer timeout remains cancellable until the first playable frame.
         function startWhenReady() {
-          const button = start && document.getElementById(start);
+          const button =
+            start === "free"
+              ? document.querySelector('button[data-action="free"]')
+              : start && document.getElementById(start);
           if (button && !button.disabled && button.getClientRects().length) button.click();
-          else if (start && performance.now() - began < 4500) {
+          else if (start) {
             requestAnimationFrame(startWhenReady);
             return;
           }
           requestAnimationFrame(() => {
+            // Some games blur the start button without focusing their canvas.
+            const canvas = document.querySelector("canvas");
+            if (canvas && !canvas.hasAttribute("tabindex")) canvas.tabIndex = -1;
+            if (canvas && document.activeElement === document.body)
+              canvas.focus({ preventScroll: true });
             ready = true;
             send("ready");
           });
@@ -138,6 +148,73 @@ const LiveTour = (() => {
       },
       { once: true },
     );
+  }
+
+  // Harbin ships keyboard and drag controls. Translate a phone's taps into
+  // its existing movement keys without handling input outside this frame.
+  function campusTouch() {
+    if (!matchMedia("(pointer: coarse)").matches) return;
+    window.addEventListener("load", () => {
+      const pad = document.createElement("div");
+      pad.style.cssText =
+        "position:fixed;z-index:100;bottom:max(18px,env(safe-area-inset-bottom));left:16px;display:grid;grid-template-columns:repeat(3,46px);gap:5px;touch-action:none";
+      const release = new Map();
+      for (const [label, key] of [
+        ["Jump", "Space"],
+        ["↑", "KeyW"],
+        ["Use", "KeyE"],
+        ["←", "KeyA"],
+        ["↓", "KeyS"],
+        ["→", "KeyD"],
+      ]) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.style.cssText =
+          "height:46px;border:1px solid #fffa;background:#101723bb;border-radius:13px;color:white;font:600 14px system-ui;touch-action:none;user-select:none";
+        const press = (type) =>
+          window.dispatchEvent(
+            new KeyboardEvent(type, {
+              code: key,
+              key: key === "Space" ? " " : key.slice(-1).toLowerCase(),
+            }),
+          );
+        b.onpointerdown = (e) => {
+          e.preventDefault();
+          b.setPointerCapture(e.pointerId);
+          press("keydown");
+          b.style.background = "#635393";
+          release.set(e.pointerId, () => {
+            press("keyup");
+            b.style.background = "#101723bb";
+          });
+        };
+        b.onlostpointercapture = (e) => {
+          release.get(e.pointerId)?.();
+          release.delete(e.pointerId);
+        };
+        pad.append(b);
+      }
+      document.body.append(pad);
+      window.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "touch" || e.target.tagName !== "CANVAS") return;
+        const canvas = e.target;
+        canvas.style.touchAction = "none";
+        canvas.setPointerCapture(e.pointerId);
+        const drag = (type, p) =>
+          canvas.dispatchEvent(
+            new MouseEvent(type, { bubbles: true, clientX: p.clientX, clientY: p.clientY }),
+          );
+        drag("mousedown", e);
+        canvas.onpointermove = (p) => {
+          if (p.pointerId === e.pointerId) drag("mousemove", p);
+        };
+        canvas.onlostpointercapture = (p) => {
+          canvas.onpointermove = null;
+          drag("mouseup", p);
+        };
+      });
+    });
   }
 
   function page(game, [html, script, three, map], key, origin) {
@@ -168,11 +245,12 @@ const LiveTour = (() => {
     }
     const policy =
       "default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; worker-src blob: data:; connect-src data: blob:";
-    const args = JSON.stringify([origin, key, game.start]);
+    const args = JSON.stringify([origin === "null" ? "*" : origin, key, game.start]);
+    const touch = game.credit === "harbin" ? `(${campusTouch})();` : "";
     return html.replace(
       /<head>/i,
       () =>
-        `<head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><script>(${relay})(...${args});</script>`,
+        `<head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><script>(${relay})(...${args});${touch}</script>`,
     );
   }
 
@@ -183,7 +261,29 @@ const LiveTour = (() => {
       next = $("liveNext");
     let position = 0,
       active,
-      returnTo;
+      returnTo,
+      upcoming;
+
+    // Warm at most one stop. Never instantiate a second game or prefetch
+    // before a tour starts. Avoid spending a phone's data on a 10 MB shift.
+    const read = (game, controller) =>
+      Promise.all(game.files.map((file) => source(game, file, controller.signal)));
+    function cancelWarmup() {
+      upcoming?.controller.abort();
+      upcoming = null;
+    }
+    function warm() {
+      if (
+        !window.matchMedia?.("(pointer: fine)").matches ||
+        document.hidden ||
+        window.navigator?.connection?.saveData ||
+        /^(slow-2g|2g|3g)$/.test(window.navigator?.connection?.effectiveType)
+      )
+        return;
+      const game = games[(position + 1) % games.length];
+      const controller = new AbortController();
+      upcoming = { game, controller, files: read(game, controller).catch(() => null) };
+    }
     function clear() {
       if (!active) return;
       clearTimeout(active.timer);
@@ -192,11 +292,13 @@ const LiveTour = (() => {
       screen.replaceChildren();
     }
     function leave() {
+      cancelWarmup();
       clear();
       modal.close();
       returnTo?.focus({ preventScroll: true });
     }
     function fail() {
+      cancelWarmup();
       clear();
       $("loading").hidden = false;
       $("loadText").textContent = "Couldn’t load this world. Try again or skip ahead.";
@@ -222,14 +324,17 @@ const LiveTour = (() => {
       $("loadText").textContent = `Loading ${w.name}…`;
       $("retry").hidden = true;
       next.focus({ preventScroll: true });
+      if (upcoming?.game !== game) cancelWarmup();
+      const cached = upcoming;
+      upcoming = null;
       const session = (active = {
-        controller: new AbortController(),
+        controller: cached?.controller ?? new AbortController(),
         timer: setTimeout(fail, 30000),
       });
       try {
-        const files = await Promise.all(
-          game.files.map((file) => source(game, file, session.controller.signal)),
-        );
+        let files = cached && (await cached.files);
+        if (active !== session) return;
+        if (!files) files = await read(game, session.controller);
         if (active !== session) return;
         const frame = (session.frame = document.createElement("iframe"));
         session.key = crypto.randomUUID();
@@ -286,8 +391,10 @@ const LiveTour = (() => {
           fail();
           break;
         case "ready":
+          if ($("loading").hidden) return;
           clearTimeout(active.timer);
           $("loading").hidden = true;
+          warm();
           if (document.activeElement === next || document.activeElement === active.frame)
             active.frame.focus({ preventScroll: true });
           break;

@@ -2,9 +2,11 @@
 
 [Browse 257 worlds](https://world-index-seven.vercel.app/) · [Open source](https://world-index-seven.vercel.app/#open=1) · [How we check sources](SOURCES.md)
 
-Press **Tab** to visit the next world. Press **Enter** to open it in a new browser tab. Come back and keep going.
+[Play the tour](https://world-index-seven.vercel.app/#play). Drive down Gran Vía in Madrid. Press **Tab** and you’re in the cab of a container crane in Oakland.
 
-The tour starts in San Francisco, Tokyo and London. All 32 stops use screenshots from the projects. On a phone, swipe or tap Next world. Use the arrow keys to go back and forth. Escape returns Tab to normal keyboard navigation. Search and form controls keep their usual shortcuts.
+Press **Tab** on arrival or tap **Play tour**. Each press takes you to the next game in the same browser tab. **Esc** returns to the index. Leaving a game resets it. On a phone, tap **Next**. A keyboard works best for the simulators.
+
+Five worlds support live play. [See the games, creators and licenses](TOUR.md). The arrows and swipes on the front page browse 32 previews. **Open world** and the index links open the creator’s site in a separate tab.
 
 ## Find a world from the part you remember
 
@@ -32,8 +34,8 @@ Neon Gamewall reports arcade clicks for 24 entries. VibeGameBox reports plays fo
 
 ## Run it
 
-Open [index.html](index.html) in a browser. Search works offline. Launches go to external sites.
+Open [index.html](index.html) to search offline. For live play, serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://localhost:8000/). You need WebGL and an internet connection to fetch the games.
 
-Run `node tests/index.cjs` with Node 22 or later for the catalog, search and interface tests. Use the [browser walkthrough](tests/README.md) to check the live site.
+Run `node tests/index.cjs` and `node tests/player.cjs` with Node 22 or later for the catalog, search, interface and player tests. Use the [browser walkthrough](tests/README.md) to check the live site.
 
 [Add a world or correct a listing](CONTRIBUTING.md). Creators and publishers retain rights to their worlds and screenshots.

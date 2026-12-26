@@ -789,3 +789,12 @@ elements.resetFilters.onclick();
 assert.equal(elements.openSource.attrs["aria-pressed"], "false");
 assert.equal(ctx.location.hash, "#q=london");
 console.log("Modal storage warning, multiplayer search and device ordering passed.");
+
+// Opening a shared tour must not leave a fragment that breaks later queries.
+ctx.location.hash = "#play";
+ctx.window.hashchange();
+assert(elements.player.open);
+assert.equal(elements.liveCount.textContent, "1 / 5");
+assert.equal(ctx.location.hash, "");
+elements.leave.onclick();
+assert(!elements.player.open);

@@ -1,12 +1,12 @@
 # Browser walkthrough
 
-Run `node tests/index.cjs` first. It checks the catalog, ranking rules and generated markup. A passing run cannot confirm that a page fits on a phone or that a creator's site still works.
+Run `node tests/index.cjs` and `node tests/player.cjs` first. The offline suite checks the catalog, ranking rules and generated markup. A passing run cannot confirm that a page fits on a phone or that a creator's site still works.
 
 Use a clean browser profile on a laptop and a phone. For responsive checks, start at 1440 × 900 and 390 × 844, then check 320, 768 and 1024 pixels wide. Record the viewport and browser. Report physical device tests separately.
 
 | Task | Expected result |
 | --- | --- |
-| Start on the home page | Ride Around SF, 32 tour stops, 30 rows and a count of 257. No horizontal page scroll. |
+| Start on the home page | Ride Around SF, 32 featured previews, 30 rows and a count of 257. No horizontal page scroll. |
 | Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | The wordmark, preview controls and both ranking buttons stay usable. Check long titles. |
 | Search `Jared Friedman` at 1241, 1280, 1440 and 1500 pixels | The Device column shows the whole word Limited. Compare each metric cell’s scroll width and visible width. |
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
@@ -15,9 +15,13 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
 | Combine Japan, Walk and Touch supported | Each result matches all three filters. Ranked only removes worlds with no observation for this sort. |
 | Switch between list and gallery | Keep the same query, order, filters and loaded rows. Random draws from current results. |
-| Press Tab immediately on arrival | Kōenji Station replaces Ride Around SF. Tab again goes to Boris Bikes. Enter opens the current game in a separate tab. |
+| Press Tab immediately on arrival | Madrid starts in the player. Click Kickflip. The altitude changes. Press Tab while the game has focus. The same browser tab switches to the crane in Oakland. |
+| Verify the [direct play link](https://world-index-seven.vercel.app/#play) | Madrid is playable. Use Next through all five worlds. Confirm each has a working game and one frame, then check wraparound. |
+| Switch while loading | Press Tab twice quickly. No earlier request can replace the last game. Exit while loading and confirm it stays closed. |
+| Launch from the info panel | Search for Under the Street. Choose Play here in the tour. Check the Free dig controls. Exit and check the original query and row. |
+| Turn the network off after loading the index | An uncached build offers retry. Next and Exit remain available. Reconnect and retry. |
 | Leave the tour | Escape focuses the skip link. Tab navigates normally. A focused search box, an open dialog and modified shortcuts keep native keyboard navigation. |
-| Test the touch controls | Swipe in each direction or tap Next world. Vertical scrolling does not advance the tour. |
+| Test the touch controls | Swipe the featured image in each direction. Vertical scrolling does not advance previews. Tap Play tour, Next and the close button. Test the Harbin movement pad and camera drag on a touch device. |
 | Switch rankings | The second row switches from Sete Colinas to Bike Around NYC. Trending survives reload. Filtered rankings never count missing readings as zero. |
 | Compare metrics | Try every sort. Check the active metric, source, date and missing values. Reverse a visible column. |
 | Load more | Show 60 rows. Back to top returns to the results header. |

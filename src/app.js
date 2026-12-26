@@ -163,7 +163,6 @@ let touring = false,
   lastStop = null;
 function setTourKeys(on) {
   touring = on;
-  stage.classList.toggle("touring", on);
   if (on) stage.focus({ preventScroll: true });
 }
 function paintStop({ world: w, index, total, next, caption }) {
@@ -846,6 +845,18 @@ $("asOf").dateTime = date;
 $("asOf").textContent = shown(date);
 sortTypes.daily[1] = shown(date).split(",")[0];
 choices();
-window.addEventListener("hashchange", readSearchLink);
+function launchLink() {
+  if (location.hash !== "#play") return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  if ($("dialog").open) $("dialog").close();
+  player.start();
+  return true;
+}
+window.addEventListener("hashchange", () => {
+  if (!launchLink()) readSearchLink();
+});
 if (/^#(q|open|rank)=/.test(location.hash)) readSearchLink();
-else sync();
+else {
+  sync();
+  launchLink();
+}
