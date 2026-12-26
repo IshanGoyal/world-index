@@ -177,8 +177,12 @@ const LiveTour = (() => {
     const send = (action) => parent.postMessage({ key, action }, origin);
     // A primed scene stops at its own Start control. Never simulate a click,
     // start its audio or leave its render loop spinning before it is selected.
-    let promote;
+    let promote, retired = false;
     if (preview) {
+      if (!staged && window.requestAnimationFrame) {
+        const raf = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = fn => raf(t => { if (!retired) fn(t); });
+      }
       const audio = new Set();
       if (window.AudioContext) {
         const Original = window.AudioContext;
@@ -197,6 +201,7 @@ const LiveTour = (() => {
             e.data?.key !== key || e.data.action !== "retire") return;
         // The old frame will never be reactivated. Stop queuing render work
         // while the new frame takes focus and the host schedules removal.
+        retired = true;
         window.requestAnimationFrame = () => 0;
         for (const ctx of audio) ctx.close().catch(() => {});
         for (const media of document.querySelectorAll("audio,video")) media.pause();
@@ -222,7 +227,7 @@ const LiveTour = (() => {
         const task = {fn};
         queued.set(ticket, task);
         if (!paused) task.handle = raf(t => {
-          if (paused) return;
+          if (paused || retired) return;
           queued.delete(ticket);
           fn(t);
         });
@@ -537,7 +542,7 @@ const LiveTour = (() => {
       // The title remains active. No playForTools(), focus, dispatch or audio.
       const first = ',ae(),We("loading").remove(),requestAnimationFrame(Xe)';
       if (!html.includes(first)) return original;
-      html = html.replace(first, ',(()=>{const F=n.telemetry();F.bank=_t(n.state.D,n.state.t);q.setCamera("cab");q.draw(F,0,0,null);Ne()})(),We("loading").remove(),requestAnimationFrame(Xe)');
+      html = html.replace(first, ',(()=>{const F=n.telemetry();F.bank=_t(n.state.D,n.state.t);q.setCamera("cab");q.draw(F,0,0,he.update("cab",F));We("hud").hidden=true;Ne()})(),We("loading").remove(),requestAnimationFrame(Xe)');
     } else if (game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {
       const first = 'loadCity().then(()=>{';
       const loop = 'function frame(){\n  requestAnimationFrame(frame);';
@@ -566,6 +571,28 @@ const LiveTour = (() => {
 
   function page(game, [html, script, three, map], key, origin, preview = false, staged = false) {
     if (preview && staged) ({html, script} = prepaint(game, html, script));
+    // Both titles adapt once enough slow frames have accumulated. On
+    // software rendering, start in their own fallback tier immediately.
+    // Never change the simulation, a manual setting or the hardware path.
+    if (preview && game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
+      html = html.replace('let o="high",l=null,c=0,u=0,f=[],N=',
+        'let o="high",l=e.software?"low":null,c=0,u=0,f=[],N=');
+    }
+    if (preview && game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {
+      script = script.replace('loadCity().then(()=>{', `
+        if(!FORCE_HQ){
+          let software=false;
+          try {
+            const gl=renderer.getContext(), ext=gl.getExtension("WEBGL_debug_renderer_info");
+            software=ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+          } catch {}
+          if(software){
+            degraded=true;usePost=false;
+            renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
+          }
+        }
+        loadCity().then(()=>{`);
+    }
     // Use pinned scripts instead of remote dependencies. Map data is read
     // locally. The Hong Kong score lasts only until you leave the stop.
     if (game.credit === "madrid") {
@@ -925,7 +952,7 @@ const LiveTour = (() => {
       // A phone layout, reduced data mode or loss of a fine pointer can
       // invalidate desktop controls while a game waits. Keep verified bytes.
       if (upcoming?.stage && !fastDesktop()) dropScene(upcoming);
-      const reuse = upcoming?.game === game && !!upcoming.stage && (explicit || !paused(game));
+      const reuse = upcoming?.game === game && !!upcoming.stage && !remote.has(game.id) && (explicit || !paused(game));
       clear("skipped", reuse);
       position = destination;
       $("liveTitle").textContent = w.name;

@@ -71,7 +71,9 @@ async function check(browser, budget) {
   let phase = "navigation";
   try {
     assert(worlds.length >= 3, "Need two consecutive switches to verify staging");
-    const stops = large ? worlds : worlds.slice(0, 1);
+    // Include the wraparound. The opener must work both cold and as a
+    // prepared destination without creating a duplicate passport stamp.
+    const stops = large ? [...worlds, worlds[0]] : worlds.slice(0, 1);
     let keyAt = performance.now();
     await page.goto(root + "#world=" + stops[0].id, {waitUntil:"domcontentloaded"});
     const screen = page.locator("#screen iframe");
@@ -133,6 +135,7 @@ async function check(browser, budget) {
         await doc.dispose();
         await staged.dispose();
       }
+      if (stamps.includes(world.id)) stamps.splice(stamps.indexOf(world.id),1);
       stamps.unshift(world.id);
       assert.deepEqual(await passport(), stamps);
       phase = "using controls in " + world.credit;
@@ -160,6 +163,7 @@ async function check(browser, budget) {
       assert(cover.width >= 200 && cover.height >= 100, "empty cover");
       console.log("Directory cover", last.credit, JSON.stringify(cover));
       const warm = report.slice(1).sort((a,b) => a-b);
+      console.log("Original four switches (ms)", report.slice(1,5).join(", "));
       console.log("SwiftShader warm switches", warm.length, "under 2s", warm.filter(ms => ms < 2000).length,
         "times (ms)", warm.join(", "));
     } else {
