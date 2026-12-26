@@ -90,8 +90,9 @@ header {
 kbd { border: 1px solid #ffffff3d; border-radius: 6px; padding: 2px 5px; font-family: inherit; }
 #liveNext kbd, #close kbd { font: 600 12px/1.25 system-ui,sans-serif; border-color: #3519395c; }
 main { position: relative; min-width: 0; min-height: 0; }
-#screen, #loading { position: absolute; inset: 0; }
-#screen iframe { display: block; border: 0; width: 100%; height: 100%; }
+#screen, #standby, #retiring, #loading { position: absolute; inset: 0; }
+#standby, #retiring { opacity: 0; pointer-events: none; }
+#screen iframe, #standby iframe, #retiring iframe { display: block; border: 0; width: 100%; height: 100%; }
 #loading {
   display: flex;
   flex-direction: column;
@@ -101,8 +102,29 @@ main { position: relative; min-width: 0; min-height: 0; }
   padding: 24px 26px calc(24px + var(--bottom));
   text-align: center;
   overflow: auto;
+  overflow-x: hidden;
 }
 #loading.waiting img { animation: jog .46s ease-in-out infinite alternate; }
+#loading.waiting.backward img { scale: -1 1; }
+#loading.waiting #loadText { animation: arrive .14s 1.2s backwards; }
+#loading.waiting::before {
+  content:""; position:absolute; top:0; left:0; width:100%; height:2px;
+  background:linear-gradient(90deg,transparent 0%,var(--pink) 50%,transparent 100%);
+  animation:travel 1.2s ease-in-out infinite;
+}
+#loading.waiting.backward::before { animation-direction: reverse; }
+/* Keep the outgoing game's own last frame behind the travel line. A fast
+   arrival swaps directly to play, with no intervening dark title card. */
+#retiring:has(~ #loading.quick.waiting) { opacity:1; }
+#loading.quick.waiting { animation:reveal-loader .10s .24s backwards; }
+#loading.quick.waiting > :is(img,h1,#liveMaker) { animation:arrive .12s .31s backwards; }
+@keyframes reveal-loader { from { background-color:transparent; } }
+@keyframes travel { from { transform:translateX(-95%); } to { transform:translateX(95%); } }
+@keyframes arrive { from {opacity:0;} }
+@media (prefers-reduced-motion: reduce) {
+  #loading.waiting::before, #loading.waiting img, #loading.quick.waiting,
+  #loading.quick.waiting > :is(img,h1,#liveMaker) { animation:none; }
+}
 @keyframes jog {
   from { transform: translateY(2px) rotate(-4deg); }
   to { transform: translateY(-6px) rotate(4deg); }

@@ -1006,6 +1006,134 @@ test("history skips paused worlds while explicit retries can recover them and di
   assert(!h.requests.some((request) => request.url.includes("/sample/one/")));
 });
 
+test("a smaller viewport drops the staged desktop but reuses verified files", async () => {
+  const changes = [];
+  const h = host({preview:true, prepare:true, onChange:(w,action,primed)=>changes.push([w.id,primed])});
+  h.window.navigator = {hardwareConcurrency:8,deviceMemory:8};
+  h.window.matchMedia = () => ({matches:true});
+  const create = h.document.createElement;
+  let slot, removed = false;
+  h.screen.before = node => {slot = node;};
+  h.document.createElement = tag => tag === "div" ? {
+    setAttribute(){}, append(frame){this.frame = frame;}, remove(){removed = true;},
+  } : create(tag);
+  h.player.open("one");
+  const send = await mount(h);
+  send("ready");
+  h.requests[1].respond();
+  await until(() => h.timers.size === 1, "expected delayed standby");
+  const delay = [...h.timers][0];
+  h.timers.delete(delay);
+  delay();
+  assert.equal(slot.id, "standby");
+  h.window.matchMedia = () => ({matches:false});
+  h.player.advance();
+  await until(() => h.screen.frame?.title === "two", "expected a responsive frame");
+  assert(removed);
+  assert.notEqual(slot.frame, h.screen.frame);
+  assert.deepEqual(changes.at(-1), ["two",false]);
+  assert.equal(h.requests.length,2);
+});
+
+test("Oakland on touch waits for the active bay, then reports ready once", () => {
+  const sent = [];
+  const frame = child(page({start:"playShift"}, [documentHTML], "s", origin, true),
+    d=>sent.push(d.action));
+  frame.document.documentElement = { classList: { contains: name=>name==="touch" } };
+  frame.document.getElementById = id => id==="startTouch" ? frame.button : null;
+  frame.button.disabled = false;
+  frame.window.load();
+  frame.step();
+  frame.window.__touch = { ready:true };
+  frame.window.__game = { screen:"home" };
+  frame.step();
+  assert.deepEqual(sent,[]);
+  frame.window.__game.screen = "play";
+  frame.step();
+  assert.deepEqual(sent,["ready"]);
+  assert.equal(frame.button.clicks,1);
+});
+
+test("unsupported renderer does not get a stamp", () => {
+  const sent = [];
+  const frame = child(page({start:"free"}, [documentHTML], "s", origin, true),
+    d=>sent.push(d.action));
+  frame.document.querySelector = ()=>frame.button;
+  frame.button.disabled=false;
+  frame.document.body={dataset:{mode:"unsupported"}};
+  frame.window.load();
+  frame.step();
+  assert.deepEqual(sent,["error"]);
+});
+
+for (const mode of ["no fence","gpu complete","travel during compilation"])
+test("a primed document only plays after matching activation, " + mode, () => {
+  const html = page({start:"go"}, [documentHTML], "secret", origin, true, true);
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const raf = new Map(), messages = [], events = new Map();
+  let id = 0, clicks = 0, ticks = 0;
+  const parent = {postMessage(msg, dest) { assert.equal(dest,origin); messages.push(msg.action); }};
+  const window = {
+    document:{ addEventListener(){}, querySelectorAll(){return [];}, getElementById(id) {
+      return id === "go" ? {disabled:false, getClientRects:()=>[1], click(){clicks++;}} : {hidden:true};
+    }},
+    parent,
+    requestAnimationFrame(fn) { raf.set(++id,fn); return id; },
+    cancelAnimationFrame(i) { raf.delete(i); },
+    addEventListener(type, fn) {
+      if(!events.has(type))events.set(type,new Set());
+      events.get(type).add(fn);
+    },
+    removeEventListener(type, fn) {events.get(type)?.delete(fn);},
+  };
+  window.window = window;
+  const send = (name, e) => { for (const f of [...events.get(name)]) f(e); };
+  let waiting = true, deleted = 0, flushed = 0;
+  const gl = {
+    fenceSync:()=>({}), TIMEOUT_EXPIRED:1, WAIT_FAILED:2,
+    clientWaitSync(sync, flags, timeout) {
+      assert.equal(timeout,0);
+      return waiting ? 1 : 3;
+    },
+    flush(){flushed++;}, deleteSync(){deleted++;}, isContextLost:()=>false,
+  };
+  const proto = { getContext:()=>gl };
+  if(mode!=="no fence")window.HTMLCanvasElement = {prototype:proto};
+  const original = proto.getContext;
+  vm.runInNewContext(script,window);
+  proto.getContext("webgl2");
+  window.requestAnimationFrame(()=>ticks++);
+  send("load");
+  assert.equal(proto.getContext,original);
+  if(mode!=="no fence"){
+    assert.equal(flushed,1);
+    assert.deepEqual(messages,[]);
+    assert.equal(raf.size,1);
+    if(mode==="gpu complete"){
+      waiting=false;
+      const [ticket,notify]=[...raf.entries()][0];
+      raf.delete(ticket);
+      notify(10);
+    }
+  }
+  const ignored = window.requestAnimationFrame(()=>ticks+=100);
+  window.cancelAnimationFrame(ignored);
+  const early=mode==="travel during compilation";
+  assert.equal(raf.size,early?1:0);
+  assert.deepEqual(messages,early?[]:["primed"]);
+  const good={source:parent,origin,data:{action:"activate",key:"secret"}};
+  for(const bad of [{source:{}},{origin:"https://other.example"},{data:{action:"activate",key:"stale"}}])
+    send("message",{...good,...bad});
+  assert.equal(clicks,0);
+  send("message",good);
+  send("message",good);
+  assert.equal(clicks,1);
+  for(const f of [...raf.values()])f(100);
+  assert.equal(ticks,1);
+  assert.equal(deleted,mode==="no fence"?0:1);
+  assert.deepEqual(messages,early?["ready"]:["primed","ready"]);
+});
+
 test("mirror corruption, stalls and cancellation do not run unverified code or leak deadlines", async () => {
   const h = host({site: "http://127.0.0.1:8023"});
   h.player.start("one");

@@ -1,0 +1,42 @@
+name: Review newly indexed worlds
+on:
+  push:
+    branches: [main]
+    paths: [data/catalog.js]
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.event.before != '0000000000000000000000000000000000000000'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Read the previous catalog for the entire push
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          ref: ${{ github.event.before }}
+          path: test-results/baseline
+          persist-credentials: false
+          sparse-checkout: data/catalog.js
+          sparse-checkout-cone-mode: false
+      - name: Select new and changed launch URLs
+        id: delta
+        run: |
+          node --test tests/capture.cjs tests/capture-delta.cjs
+          node scripts/capture-delta.cjs --count >> "$GITHUB_OUTPUT"
+      - name: Capture only the changed worlds
+        if: steps.delta.outputs.count != '0'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/capture-delta.cjs
+      - name: Save unpublished covers and review evidence
+        if: always() && steps.delta.outputs.count != '0' && steps.delta.outputs.count != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: new-world-cover-review
+          path: test-results/covers/
+          retention-days: 7
+          if-no-files-found: warn

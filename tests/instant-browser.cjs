@@ -1,0 +1,211 @@
+"use strict";
+
+// Run against the local release bundle with the real pinned worlds. The
+// browser emulates hardware eligibility, not GPU speed. Timings are diagnostic.
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const { lineup } = require("../src/player.js");
+const root = "http://127.0.0.1:8023/";
+const worlds = lineup.filter(g => !g.disabled);
+const controls = {
+  madrid: "#btnWing",
+  oakland: "#hud",
+  harbin: "#hud",
+  "san-francisco": 'canvas[aria-label="Excavator operator view"]',
+  "hong-kong": "#waveN",
+};
+const timeout = 145000;
+
+async function exercise(page, credit) {
+  const game = page.frameLocator("#screen iframe");
+  const control = game.locator(controls[credit]);
+  await control.waitFor();
+  switch (credit) {
+    case "madrid":
+      await control.click();
+      await game.locator('#btnWing[aria-pressed="true"]').waitFor();
+      break;
+    case "oakland":
+      await game.getByRole("button", {name:"C Planning"}).click();
+      await game.getByRole("button", {name:"C Cab view"}).waitFor();
+      break;
+    case "harbin":
+      await game.getByLabel("东林漫游游戏画面").click();
+      await page.keyboard.press("t");
+      await game.getByText("17:35", {exact:true}).waitFor();
+      break;
+    case "san-francisco":
+      await game.getByRole("button", {name:"Change camera"}).click();
+      break;
+    case "hong-kong":
+      await page.keyboard.press("n");
+      await game.locator("#nvg.on").waitFor({state:"attached"});
+      break;
+  }
+}
+
+async function check(browser, budget) {
+  const context = await browser.newContext({
+    viewport: {width:960, height:600}, serviceWorkers:"block", acceptDownloads:false,
+  });
+  const large = budget === 8;
+  await context.addInitScript(value => {
+    if (self !== top) return;
+    Object.defineProperties(navigator, {
+      hardwareConcurrency: {get: () => value},
+      deviceMemory: {get: () => value},
+      connection: {get: () => ({saveData:false, effectiveType:"4g"})},
+    });
+    const sample = window.tourTest = {peak:0, stoleFocus:false};
+    new MutationObserver(() => {
+      sample.peak = Math.max(sample.peak, document.querySelectorAll("iframe").length);
+    }).observe(document, {childList:true, subtree:true});
+    window.addEventListener("blur", () => {
+      if (document.activeElement?.closest("#standby")) sample.stoleFocus = true;
+    });
+  }, budget);
+  const page = await context.newPage();
+  page.setDefaultTimeout(60000);
+  const passport = () => page.evaluate(() => JSON.parse(localStorage.getItem("tabtourist.passport.v1") || "[]"));
+  const stamps = [];
+  let phase = "navigation";
+  try {
+    assert(worlds.length >= 3, "Need two consecutive switches to verify staging");
+    // Include the wraparound. The opener must work both cold and as a
+    // prepared destination without creating a duplicate passport stamp.
+    const stops = large ? [...worlds, worlds[0]] : worlds.slice(0, 1);
+    let keyAt = performance.now();
+    await page.goto(root + "#world=" + stops[0].id, {waitUntil:"domcontentloaded"});
+    const screen = page.locator("#screen iframe");
+    const report = [];
+    page.on("pageerror",e=>console.log("Browser error",e.name,e.message.slice(0,100)));
+    page.on("console",msg=>{
+      if (msg.type()==="error")console.log("Render error",msg.text().slice(0,115));
+    });
+    for (const [i, world] of stops.entries()) {
+      let staged, doc;
+      if (i) {
+        phase = "priming " + world.credit;
+        const standby = page.locator("#standby[data-primed] iframe");
+        await standby.waitFor({state:"attached", timeout});
+        staged = await standby.elementHandle();
+        const child = await staged.contentFrame();
+        assert(child, "primed frame has no window");
+        doc = await child.evaluateHandle(() => document);
+        assert(await staged.evaluate(el => el.parentElement.inert &&
+          el.parentElement.getAttribute("aria-hidden") === "true"),
+        "a background game entered the keyboard or accessibility tree");
+        // Queue a harmless callback in the paused renderer. It must survive
+        // promotion but cannot run in the background.
+        await child.evaluate(() => {
+          window.tourTestFrames = 0;
+          requestAnimationFrame(() => window.tourTestFrames++);
+        });
+        assert.equal(await page.locator("iframe").count(), 2);
+        assert(await screen.evaluate(el => document.activeElement === el), "standby stole game focus");
+        assert.equal(await child.evaluate(() => document.hasFocus()), false);
+        assert.deepEqual(await passport(), stamps, "a hidden world earned a stamp");
+        assert.equal(await child.evaluate(() => window.tourTestFrames), 0);
+        phase = "Tab to " + world.credit;
+        keyAt = performance.now();
+        await page.keyboard.press("Tab");
+      }
+      // Wait for the new world's own mark, never the preceding visible frame.
+      await page.waitForFunction(id => !document.querySelector("#retry").hidden ||
+        (document.querySelector("#loading").hidden &&
+         performance.getEntriesByName("world-ready").at(-1)?.detail?.id === id),
+      world.id, {timeout, polling:100});
+      assert(await page.locator("#retry").isHidden(), "game failed to start");
+      const observedMs = Math.round(performance.now() - keyAt);
+      const result = await page.evaluate(() => {
+        const mark = performance.getEntriesByName("world-ready").at(-1);
+        return {browserMs: Math.round(mark.duration), ...mark.detail};
+      });
+      assert.equal(result.id, world.id);
+      console.log("Arrival",world.credit,Math.round(result.handoff),Math.round(result.download),Math.round(result.graphics));
+      assert.equal(result.path, i ? "primed" : "cold");
+      assert(Number.isFinite(result.download) && result.download >= 0);
+      assert(Number.isFinite(result.graphics) && result.graphics >= 0);
+      assert.equal(await screen.count(), 1);
+      if (staged) {
+        assert(await staged.evaluate(el => el === document.querySelector("#screen iframe")),
+          "Tab rebuilt the prepared iframe");
+        assert(await doc.evaluate(old => old === document), "Tab reloaded the prepared document");
+        assert.equal(await doc.evaluate(() => window.tourTestFrames), 1, "staged rAF failed to resume");
+        await doc.dispose();
+        await staged.dispose();
+      }
+      if (stamps.includes(world.id)) stamps.splice(stamps.indexOf(world.id),1);
+      stamps.unshift(world.id);
+      assert.deepEqual(await passport(), stamps);
+      phase = "using controls in " + world.credit;
+      await exercise(page, world.credit);
+      report.push(result.browserMs);
+      console.log("World", world.credit, budget + "GB", JSON.stringify({...result, observedMs,
+        peakFrames: await page.evaluate(() => tourTest.peak), control: controls[world.credit]}));
+    }
+    if (large) {
+      phase = "session cover";
+      const last = stops.at(-1);
+      assert.equal(await page.evaluate(() => !!document.pointerLockElement), false,
+        "arriving by keyboard captured the mouse");
+      await page.locator("#leave").click();
+      await page.locator("#directory").waitFor({state:"visible",timeout:10000});
+      const card = page.locator('.tile[data-world="' + last.id + '"] img');
+      await card.waitFor();
+      await page.locator('.tile[data-world="' + last.id + '"] img[data-session]')
+        .waitFor({state:"attached", timeout:3000}).catch(() => {});
+      // A renderer may discard its framebuffer before capture. In that case
+      // the approved local cover must remain populated.
+      const cover = await card.evaluate(img => ({
+        session:img.hasAttribute("data-session"), width:img.naturalWidth, height:img.naturalHeight,
+      }));
+      assert(cover.width >= 200 && cover.height >= 100, "empty cover");
+      console.log("Directory cover", last.credit, JSON.stringify(cover));
+      const warm = report.slice(1).sort((a,b) => a-b);
+      console.log("Original four switches (ms)", report.slice(1,5).join(", "));
+      console.log("SwiftShader warm switches", warm.length, "under 2s", warm.filter(ms => ms < 2000).length,
+        "times (ms)", warm.join(", "));
+    } else {
+      phase = "low memory guard";
+      // Also observe the idle window following first play. A byte-only
+      // prefetch is allowed, but no speculative game may mount.
+      await page.waitForTimeout(3000);
+    }
+    const sample = await page.evaluate(() => window.tourTest);
+    assert.equal(sample.peak, large ? 2 : 1, "unexpected number of simultaneous frames");
+    assert(!sample.stoleFocus, "standby stole focus");
+    assert.equal(context.pages().length, 1);
+    console.log("Hardware profile", budget, "cores and GB", JSON.stringify(sample));
+  } catch (error) {
+    for(const child of page.frames().slice(1)){
+      console.log("Frame",await child.evaluate(()=>({
+        focus: document.hasFocus(), mode: document.body?.dataset?.mode, hud:document.querySelector("#hud")?.hidden,
+        viewport:[innerWidth,innerHeight], game:window.__game?.screen, camera:typeof window.__game?.camera==="string"?window.__game.camera:undefined,
+        state:typeof window.__game?.state==="string"?window.__game.state:undefined,
+        touch:document.documentElement.classList.contains("touch"),
+        canvas:document.querySelectorAll("canvas").length
+      })).catch(()=>"unloaded"));
+    }
+    console.error("Failed while", phase, await page.evaluate(() => ({
+      world: document.getElementById("liveTitle")?.textContent,
+      directory: !document.getElementById("directory")?.hidden,
+      locked: !!document.pointerLockElement,
+      status: document.getElementById("loadText")?.textContent,
+      sample:window.tourTest,
+    })).catch(() => null));
+    throw error;
+  } finally {
+    await context.close();
+  }
+}
+
+(async () => {
+  const browser = await chromium.launch({args:["--use-angle=swiftshader"]});
+  try {
+    for (const budget of [8,4]) {
+      try { await check(browser,budget); }
+      catch (error) { console.error(error); process.exitCode=1; }
+    }
+  } finally { await browser.close(); }
+})().catch(error => {console.error(error);process.exitCode=1;});

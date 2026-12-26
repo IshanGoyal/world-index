@@ -8,9 +8,19 @@ Click the running tab or press Escape to browse the full directory. The current 
 
 The passport records successful starts on this browser only. Clear stamps from the passport. Share uses a link to the selected world on HTTP(S). When running a downloaded HTML file it shares the creator’s URL so a local path stays private.
 
+## Switching worlds
+
+Desktop browsers with a fine pointer, viewport at least 960 pixels wide, eight reported logical processors and at least 8 GB of reported device memory can prepare one extra scene. Missing hardware information keeps the single-frame path. Data saver and slow connections disable prefetch. Hiding the tab cancels unused preparation. Returning to an earlier world can reuse its verified files from the bounded memory cache. It always starts a fresh game.
+
+A prepared frame keeps its opaque origin and its own session key. No input, autoplayed game action, telemetry result or passport stamp is allowed before promotion. Preparation pauses the game's animation callbacks at its own start screen. Travel promotes the same document and a single start click releases the game loop. Switching elsewhere cancels preparation. Background errors are isolated from the active game's retry and failure counters.
+
+When a local game provides readable pixels, the directory shows a 400 × 225 crop of the player's own game canvas. Only the latest decoded frame per world is kept in page memory. It is never uploaded, persisted or shared. Failed or empty reads preserve the reviewed local image. External sites never run in the directory. The [capture review](../docs/capture.md) covers external launch checks.
+
 ## Verification
 
 Run `node --test tests/index.cjs tests/player.cjs tests/travel.cjs`. With Playwright and Chromium installed, serve the repository root on 127.0.0.1 port 8023 and run `node tests/play-browser.cjs`. The browser check requires internet access for the pinned game files. `performance.getEntriesByName("world-ready")` reports the latest time to ready for this page, including download and initialization. Production sends coarse event counts and startup duration buckets to the [existing telemetry collector](../OPERATIONS.md). Searches and passport history stay local.
+
+Run `node tests/instant-browser.cjs` against a fresh local build on port 8023 for the browser benchmark. It emulates eligibility, checks frame identity, animation suspension, keyboard focus and stamp isolation, then exercises real controls. Report its software-renderer timings separately from visitor devices. The [eligibility checks](../docs/eligibility.md) keep source review and runtime approval separate.
 
 ## Artwork
 
@@ -39,6 +49,19 @@ The directory uses small crops of creator screenshots, game captures and promoti
 - [Last Human Driver](https://majilesh.github.io/last-human-driver/) by Majiilessh M P.
 - [Sweep SF](https://github.com/aigameshq/awesome-astra-games/blob/81add0e0325396849a9c572b5b1b6cc704074787/docs/shots/sweep-sf.webp) by Nicolas Grenié. Opening view via Awesome Astra Games.
 - [San Francisco: The Game](https://zadely.com/covers/san-francisco-the-game.webp) by Thijs Simonian. Cover from Zadely.
+
+### December 26 scene captures
+
+These four 480 × 270 captures retain the games' original frames and on-screen credits. All four use map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+
+- [Slop New York Lite](https://denzy7.github.io/slop-newyork/) by Denzy7. The [project](https://github.com/Denzy7/slop-newyork#license-and-data) is a fork of Slop New York © 2026 Mr.doob. Geographic data also comes from NYC Open Data.
+- [Block Shanghai](https://shanghai.renyijiu.com/) © 2026 renyijiu. [Source and map notices](https://github.com/renyijiu/block-shanghai/tree/main/src/cities/shanghai/data).
+- [Drive Thru MNL](https://drive-thru-mnl.vercel.app/) © 2026 ajs0905 and Drive Thru MNL contributors. [Source and credits](https://github.com/ajs0905/drive-thru-mnl#license-and-credits). Vehicles by IceMaan and Rgsdev, props by Kenney (CC0). Overpass by The Overpass Project Authors (SIL OFL 1.1).
+- [Islamabad Open World](https://anoushahwasif.github.io/islamabad-open-world/) by AnoushahWasif, © 2026 Anoushah. [Source](https://github.com/AnoushahWasif/islamabad-open-world#license) and [data notices](https://github.com/AnoushahWasif/islamabad-open-world/blob/main/public/map/LICENSE.md).
+
+Islamabad terrain attribution from the creator
+
+> produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. This game is not endorsed by them.
 
 ### Coverage checks
 

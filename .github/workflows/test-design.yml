@@ -1,7 +1,7 @@
 name: Test the player preview
 on:
   push:
-    branches: [design/tab-tourist]
+    branches: [design/tab-tourist, perf/instant-tour]
     paths:
       - "index.html"
       - "catalog.html"

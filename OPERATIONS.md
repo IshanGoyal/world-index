@@ -53,7 +53,7 @@ Use [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/anal
 | world_result | One outcome per observed attempt. Group by world, outcome and elapsed time. Ready marks the player's startup signal. Skipped means the visitor moved on or exited during startup. |
 | world_crash | First error reported by a game after ready. Some are recoverable. |
 
-For the homepage, group `world_result` by `action` and `path`. Compare the share of `next` arrivals under two seconds for cached, prefetched and cold worlds. `transfer`, `graphics` and `switchTime` are latency buckets. The local `world-ready` measurement includes precise timings and handoff time. GitHub's `TOUR_RESULT` rows measure synthetic Chromium runs. Keep them separate from visitor metrics.
+For the homepage, group `world_result` by `action` and `path`. Compare the share of `next` arrivals under two seconds for `primed` worlds with the share of all `next` requests that were primed. `transfer`, `graphics` and `switchTime` are latency buckets. The local `world-ready` measurement includes precise timings and handoff time. GitHub's `TOUR_RESULT` rows measure synthetic Chromium runs. Keep them separate from visitor metrics.
 
 **Second-world rate** is the number of ready events with `arrival=second` divided by those with `arrival=first`. A document records each milestone once. A second distinct world must become ready. Reloading starts a new observation. This metric cannot establish unique visitors, input or time spent playing.
 
