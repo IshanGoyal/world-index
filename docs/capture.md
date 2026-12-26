@@ -6,9 +6,15 @@ A push to main that changes `data/catalog.js` compares the new inventory with th
 
 For a backlog sweep, dispatch **Review missing world covers**. Each dispatch covers up to 240 entries across twelve disposable runners. Start with wave 0, then use the page count in the logs to run additional waves against the same revision. Each runner starts at most 20 destinations, stops starting new visits after 330 seconds and has a seven-minute hard job timeout. The optional `review/probes.json` inventory also includes priority worlds for compatibility checks. It can include worlds with covers. Each ID is attempted once per sweep. Capturing a third-party page loads public assets on the origin's servers, so reserve a full sweep for inventory reviews.
 
+## Optional slow retry
+
+Use **Review selected world scenes** only when the ordinary pass misses a slow scene or a priority destination needs a second check. Review the fixed IDs in `review/retry.json` before dispatch. Each ID resolves to the current public catalog URL. The retry list cannot supply another destination. Six workers accept up to nine unique IDs each. Each opens a 640 × 360 viewport with a 35-second visit limit, a longer settling period and the same privacy and visual checks. Existing covers receive a compatibility check only. A candidate can be produced only for a missing cover.
+
+Each worker has an eight-minute time limit. Inspect the `recheck` artifacts and review candidate rights and scene quality before promotion. A second timeout alone cannot establish whether a world is unavailable on a visitor's device.
+
 ## How to read the result
 
-The seven-day review artifact includes `results.json` and, if there are candidates, a labeled `sheet.jpg` with one 480 × 270 WebP per surviving scene. Job logs record `probe-result` with the ID and observations. The `review-list` line matches the contact sheet from left to right. Future runs keep the images in the review artifact only. The initial inventory run also used image proofs in the logs.
+The seven-day review artifact includes `results.json` and, if there are candidates, a labeled `sheet.jpg` with one 480 × 270 WebP per surviving scene. Job logs record `probe-result` with the ID and observations. The `review-list` line matches the contact sheet from left to right. Future runs keep the images in the review artifact only. The initial inventory and supervised retry runs also used image proofs in the logs.
 
 | Observation | Interpretation |
 | --- | --- |

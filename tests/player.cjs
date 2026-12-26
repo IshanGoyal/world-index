@@ -1032,3 +1032,43 @@ test("unsupported renderer does not get a stamp", () => {
   frame.step();
   assert.deepEqual(sent,["error"]);
 });
+
+test("a primed document cannot start early, steal focus or tick until a matching activation", () => {
+  const html = page({start:"go"}, [documentHTML], "secret", origin, true, true);
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const raf = new Map(), messages = [], events = new Map();
+  let id = 0, clicks = 0, ticks = 0;
+  const parent = {postMessage(msg, dest) { assert.equal(dest,origin); messages.push(msg.action); }};
+  const window = {
+    document:{ addEventListener(){}, querySelectorAll(){return [];}, getElementById(id) {
+      return id === "go" ? {disabled:false, getClientRects:()=>[1], click(){clicks++;}} : {hidden:true};
+    }},
+    parent,
+    requestAnimationFrame(fn) { raf.set(++id,fn); return id; },
+    cancelAnimationFrame(i) { raf.delete(i); },
+    addEventListener(type, fn) {
+      if(!events.has(type))events.set(type,new Set());
+      events.get(type).add(fn);
+    },
+    removeEventListener(type, fn) {events.get(type)?.delete(fn);},
+  };
+  window.window = window;
+  const send = (name, e) => { for (const f of [...events.get(name)]) f(e); };
+  vm.runInNewContext(script,window);
+  window.requestAnimationFrame(()=>ticks++);
+  send("load");
+  const ignored = window.requestAnimationFrame(()=>ticks+=100);
+  window.cancelAnimationFrame(ignored);
+  assert.equal(raf.size,0);
+  assert.deepEqual(messages,["primed"]);
+  const good={source:parent,origin,data:{action:"activate",key:"secret"}};
+  for(const bad of [{source:{}},{origin:"https://other.example"},{data:{action:"activate",key:"stale"}}])
+    send("message",{...good,...bad});
+  assert.equal(clicks,0);
+  send("message",good);
+  send("message",good);
+  assert.equal(clicks,1);
+  for(const f of [...raf.values()])f(100);
+  assert.equal(ticks,1);
+  assert.deepEqual(messages,["primed","ready"]);
+});

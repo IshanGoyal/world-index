@@ -105,12 +105,26 @@ const LiveTour = (() => {
     // start its audio or leave its render loop spinning before it is selected.
     let promote;
     if (preview) {
+      const audio = new Set();
+      if (window.AudioContext) {
+        const Original = window.AudioContext;
+        window.AudioContext = class extends Original {
+          constructor(...args) {
+            super(...args);
+            audio.add(this);
+            this.addEventListener("statechange", () => {
+              if (this.state === "closed") audio.delete(this);
+            });
+          }
+        };
+      }
       window.addEventListener("message", e => {
         if (e.source !== parent || (origin !== "*" && e.origin !== origin) ||
             e.data?.key !== key || e.data.action !== "retire") return;
         // The old frame will never be reactivated. Stop queuing render work
         // while the new frame takes focus and the host schedules removal.
         window.requestAnimationFrame = () => 0;
+        for (const ctx of audio) ctx.close().catch(() => {});
         for (const media of document.querySelectorAll("audio,video")) media.pause();
       });
     }
@@ -252,7 +266,8 @@ const LiveTour = (() => {
             if (start === "playShift") {
               if (document.documentElement.classList.contains("touch")) {
                 playable = window.__touch?.ready && window.__game?.screen === "play";
-              } else playable = window.__game?.screen === "game";
+              } else playable = window.__game?.screen === "game" &&
+                !!document.getElementById("hud")?.getClientRects().length;
             } else if (start === "go") {
               playable = document.getElementById("start")?.hidden;
             } else if (start === "btn-start") {
@@ -396,7 +411,53 @@ const LiveTour = (() => {
     });
   }
 
+  // Prepare GPU resources using the exact, pinned desktop builds.
+  // Unmatched builds take the normal title-screen path.
+  function prepaint(game, html, script) {
+    const original = {html, script};
+    if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
+      const load = "s=re.load(i,";
+      const first = "ys(wf,{";
+      if (!html.includes(load) || !html.includes(first)) return original;
+      // Load the real Free Dig level directly into the title state. c1 loads
+      // the renderer; draw does no simulation. Reuse that exact level on the
+      // first Free click, retaining the native start, HUD and clock reset.
+      html = html.replace(load, 's=e==="free"&&ttPrepared&&ttPrepared===re.state?(ttPrepared=null,re.state):re.load(i,')
+        .replace(first, 'var ttPrepared;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});if(c1()){Ee.draw();ttPrepared=re.state}}else ys(wf,{');
+    } else if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
+      // Replace the first desktop title draw with the real cab lens at t=0.
+      // The title remains active. No playForTools(), focus, dispatch or audio.
+      const first = ',ae(),We("loading").remove(),requestAnimationFrame(Xe)';
+      if (!html.includes(first)) return original;
+      html = html.replace(first, ',(()=>{const F=n.telemetry();F.bank=_t(n.state.D,n.state.t);q.setCamera("cab");q.draw(F,0,0,null);Ne()})(),We("loading").remove(),requestAnimationFrame(Xe)');
+    } else if (game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {
+      const first = 'loadCity().then(()=>{';
+      const loop = 'function frame(){\n  requestAnimationFrame(frame);';
+      const start = 'function startGame(){\n  if(!city.ready)return;';
+      if (!script?.includes(first) || !script.includes(loop) || !script.includes(start)) return original;
+      // Wait for the actual map, then set the camera at the spawn without
+      // running AI, firing a wave, spawning teammates or arming their timers.
+      script = script.replace(loop, 'let ttHeld=true;'+loop+'if(ttHeld)return;')
+        .replace(start, start+'ttHeld=false;')
+        .replace(first, first+`
+        const yaw=city.spawnYaw||0, pitch=-0.04;
+        const forward=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
+        const aim=city.spawn.clone().add(new THREE.Vector3(0,1.32,0));
+        const back=forward.clone().negate(), wall=wallDist(aim,back,CAM_DIST+0.6);
+        camera.position.copy(aim).addScaledVector(back,wall<CAM_DIST?Math.max(0.9,wall-0.25):CAM_DIST)
+          .addScaledVector(new THREE.Vector3(-Math.cos(yaw),0,Math.sin(yaw)),1.45);
+        camera.position.y=Math.max(0.6,camera.position.y+0.55);
+        camera.lookAt(aim.addScaledVector(forward,6));
+        playerModel.root.position.set(city.spawn.x,0,city.spawn.z);
+        playerModel.root.rotation.y=yaw;
+        camFill.position.copy(camera.position).y+=0.5;
+        post.draw(renderer,scene,camera,0,0);`);
+    }
+    return {html, script};
+  }
+
   function page(game, [html, script, three, map], key, origin, preview = false, staged = false) {
+    if (preview && staged) ({html, script} = prepaint(game, html, script));
     // Use pinned scripts instead of remote dependencies. Map data is read
     // locally. The Hong Kong score lasts only until you leave the stop.
     if (game.credit === "madrid") {
@@ -802,7 +863,7 @@ const LiveTour = (() => {
           activate(session, cached);
           // A slow GPU can block JS for seconds on context destruction.
           // Keep it off the input path. No third frame can be queued here.
-          session.retireTimer = setTimeout(() => release(session), 1500);
+          session.retireTimer = setTimeout(() => release(session), 15000);
         } else screen.replaceChildren(makeFrame(session, game, files, false));
         focus();
       } catch {

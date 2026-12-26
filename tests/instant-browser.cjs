@@ -76,6 +76,10 @@ async function check(browser, budget) {
     await page.goto(root + "#world=" + stops[0].id, {waitUntil:"domcontentloaded"});
     const screen = page.locator("#screen iframe");
     const report = [];
+    page.on("pageerror",e=>console.log("Browser error",e.name,e.message.slice(0,100)));
+    page.on("console",msg=>{
+      if (msg.type()==="error")console.log("Render error",msg.text().slice(0,115));
+    });
     for (const [i, world] of stops.entries()) {
       let staged, doc;
       if (i) {
@@ -116,6 +120,7 @@ async function check(browser, budget) {
         return {browserMs: Math.round(mark.duration), ...mark.detail};
       });
       assert.equal(result.id, world.id);
+      console.log("Arrival",world.credit,Math.round(result.handoff),Math.round(result.download),Math.round(result.graphics));
       assert.equal(result.path, i ? "primed" : "cold");
       assert(Number.isFinite(result.download) && result.download >= 0);
       assert(Number.isFinite(result.graphics) && result.graphics >= 0);
@@ -166,6 +171,15 @@ async function check(browser, budget) {
     assert.equal(context.pages().length, 1);
     console.log("Hardware profile", budget, "cores and GB", JSON.stringify(sample));
   } catch (error) {
+    for(const child of page.frames().slice(1)){
+      console.log("Frame",await child.evaluate(()=>({
+        focus: document.hasFocus(), mode: document.body?.dataset?.mode, hud:document.querySelector("#hud")?.hidden,
+        viewport:[innerWidth,innerHeight], game:window.__game?.screen, camera:window.__game?.camera,
+        state:typeof window.__game?.state==="string"?window.__game.state:undefined,
+        touch:document.documentElement.classList.contains("touch"),
+        canvas:document.querySelectorAll("canvas").length
+      })).catch(()=>"unloaded"));
+    }
     console.error("Failed while", phase, await page.evaluate(() => ({
       world: document.getElementById("liveTitle")?.textContent,
       status: document.getElementById("loadText")?.textContent,

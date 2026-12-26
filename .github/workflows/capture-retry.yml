@@ -1,10 +1,11 @@
 name: Review selected world scenes
 on:
-  push:
-    branches: [perf/instant-tour]
-    paths: [review/retry.json, scripts/capture-retry.cjs, .github/workflows/capture-retry.yml]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: slow-cover-review-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   retry:
     runs-on: ubuntu-latest
