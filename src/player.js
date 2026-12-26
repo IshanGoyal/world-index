@@ -134,8 +134,19 @@ const LiveTour = (() => {
     window.addEventListener("pageshow", e => { if (e.persisted) refreshHealth(); });
   }
 
-  async function source(game, [path, id, repo = game.repo, ref = game.ref], signal) {
+  // The optional Cargo entry files omit unseen assets from one exact build.
+  // Pin their bytes separately. Neither the manifest nor a URL chooses code.
+  const cargo = Object.freeze({
+    original: "ae14e20220ad016a850967923d6bced317cf811b",
+    desktop: "62e3ecd758db855740f3f190bdc59e291e50b04d",
+    phone: "ea0ce10fb448807821c5af1a928e5b9b8fff9fec",
+  });
+  const smallScreen = () => !!globalThis.matchMedia?.("(pointer: coarse), (max-width: 600px)").matches;
+
+  async function source(game, [path, id, repo = game.repo, ref = game.ref], signal, entry) {
+    const smaller = localMirror && entry && id === cargo.original ? "/_worlds/" + entry + ".bin" : null;
     const urls = [
+      ...(smaller ? [smaller] : []),
       ...(localMirror ? ["/_worlds/" + id + ".bin"] : []),
       `https://raw.githubusercontent.com/${repo}/${ref}/${path}`,
       `https://cdn.jsdelivr.net/gh/${repo}@${ref}/${path}`,
@@ -174,7 +185,7 @@ const LiveTour = (() => {
           chunks.push(bytes);
         }
         if (controller.signal.aborted || size > max) continue;
-        const data = await verified(chunks, size, id);
+        const data = await verified(chunks, size, url === smaller ? entry : id);
         if (data && !controller.signal.aborted) return new TextDecoder().decode(data);
       } catch {
         // Try the same revision on the next host, never unverified content.
@@ -750,7 +761,7 @@ const LiveTour = (() => {
       const start = html.indexOf(desktop), stop = html.indexOf(marker, start);
       const choose = "if(override==='1'||media.matches)return useTouch();";
       if (!staged && start >= 0 && stop > start && html.includes(choose) &&
-          globalThis.matchMedia?.("(pointer: coarse), (max-width: 600px)").matches) {
+          smallScreen()) {
         html = (html.slice(0,start) + html.slice(stop)).replace(choose, "return useTouch();");
       }
       // The native play button already draws the cab. On cold entry, avoid a
@@ -1108,7 +1119,9 @@ const LiveTour = (() => {
     if (!game || remote.has(game.id)) return;
     const controller = new AbortController();
     const started = performance.now();
-    const files = Promise.all(game.files.map(file => source(game, file, controller.signal)))
+    const entry = game.credit === "oakland" && game.files[0][1] === cargo.original
+      ? (smallScreen() ? cargo.phone : cargo.desktop) : undefined;
+    const files = Promise.all(game.files.map(file => source(game, file, controller.signal, entry)))
       .catch(() => null);
     const timer = setTimeout(() => {
       if (opening?.controller === controller) {
@@ -1116,7 +1129,7 @@ const LiveTour = (() => {
         controller.abort();
       }
     }, 30000);
-    return {game, files, controller, started, timer, id, sample};
+    return {game, files, controller, started, timer, id, sample, entry};
   }
   let opening = globalThis.document?.currentScript?.hasAttribute?.("data-launch") &&
     typeof Travel !== "undefined" ? begin(Travel) : undefined;
@@ -1220,7 +1233,9 @@ const LiveTour = (() => {
       }
       const files = await (first?.files ?? Promise.all(game.files.map(file => source(game, file, controller.signal))));
       if (!files) throw Error("Build unavailable");
-      if (preview && !controller.signal.aborted) {
+      // A phone-only file cannot be a future desktop standby. Recheck
+      // responsive layout before use, including after a slow pause feed.
+      if (preview && first?.entry !== cargo.phone && !controller.signal.aborted) {
         const size = files.reduce((sum, s) => sum + 2 * s.length, 0);
         const limit = 32 * 1024 * 1024;
         if (size <= limit) {
@@ -1482,6 +1497,10 @@ const LiveTour = (() => {
         if (active !== session) return;
         if (gate) await gate;
         if (active !== session) return;
+        if (first?.entry === cargo.phone && !smallScreen()) {
+          files = await read(game, session.controller);
+          if (active !== session) return;
+        }
         // Large scenes can spend longer compiling shaders in software than
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
@@ -1695,6 +1714,6 @@ const LiveTour = (() => {
       },
     };
   }
-  return { create, lineup, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
+  return { create, lineup, cargo, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = LiveTour;

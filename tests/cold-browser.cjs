@@ -5,7 +5,7 @@
 const { chromium } = require("playwright");
 const { readFileSync, appendFileSync } = require("node:fs");
 const assert = require("node:assert/strict");
-const { lineup } = require("../src/player.js");
+const { lineup, cargo } = require("../src/player.js");
 const old = readFileSync(process.argv[3]);
 const oldHTML = process.argv[4] ? readFileSync(process.argv[4]) :
   process.env.GITHUB_ACTIONS ? require("node:child_process").execFileSync("git", ["show","HEAD^1:index.html"]) : null;
@@ -27,7 +27,7 @@ async function launch(game, build) {
       isMobile:touch, hasTouch:touch, serviceWorkers:"block", acceptDownloads:false
     });
     page.setDefaultTimeout(125000);
-    const errors = [];
+    const errors = [], cargoRequests = [];
     page.on("pageerror", error => errors.push(error.name + " " + error.message.slice(0,140)));
     page.on("console", msg => {
       if (msg.type() === "error" && /shader error|program not valid|INVALID_OPERATION|failed to compile/i.test(msg.text()))
@@ -36,6 +36,8 @@ async function launch(game, build) {
     await page.route("**/*", route => {
       const url = new URL(route.request().url());
       if (url.origin !== base) return route.abort();
+      if (Object.values(cargo).some(hash => url.pathname === "/_worlds/"+hash+".bin"))
+        cargoRequests.push(url.pathname);
       if (build === "base" && oldHTML && url.pathname === "/")
         return route.fulfill({contentType:"text/html; charset=utf-8", body:oldHTML});
       if (build === "base" && url.pathname === "/src/player.js")
@@ -85,6 +87,11 @@ async function launch(game, build) {
       return values.size;
     }, shot.toString("base64"));
     console.log("SCENE",game.credit,build,colors,"sampled colors");
+    if (game.credit === "oakland" && game.files[0][1] === cargo.original) {
+      const expected=build==="base" ? cargo.original : touch ? cargo.phone : cargo.desktop;
+      assert.deepEqual(cargoRequests,["/_worlds/"+expected+".bin"]);
+      console.log("CARGO_BYTES",build,readFileSync("dist/_worlds/"+expected+".bin").length);
+    }
     assert.deepEqual(errors.slice(0,3),[]);
     assert(colors>4,"empty central viewport");
     return {...data,controls};

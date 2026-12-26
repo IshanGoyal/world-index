@@ -224,6 +224,11 @@ function host({ random = Math.random, storage, localStorage, eligible = 3, disab
     document.currentScript = {hasAttribute: key=>key==="data-launch"};
     context.Travel = require("../play/travel.js");
     Object.assign(context.location, {hash:boot.hash||"", pathname:"/"});
+    if (boot.cargo) {
+      games[0].credit = "oakland";
+      context.matchMedia = () => ({matches:boot.phone});
+      playerCode = playerCode.replaceAll(require(playerFile).cargo.original, blobId);
+    }
     context.fixtures = games;
     playerCode = playerCode.replace("let opening =", "lineup.splice(0,lineup.length,...fixtures); let opening =");
   }
@@ -1775,4 +1780,20 @@ test("preparing an opener preserves the shuffle cycle and honors last-minute cha
   assert.equal(next.ui.liveTitle.textContent,"three");
   assert(next.requests[0].signal.aborted);
   assert.deepEqual(JSON.parse(localStorage.getItem(key)).seen,["one","two","three"]);
+});
+
+test("a missing or corrupt small Cargo file falls back to the pinned full mirror", async () => {
+  for (const phone of [false,true]) {
+    const h=host({site:"http://127.0.0.1:8023",preview:true,boot:{cargo:true,phone,hash:"#world=one"}});
+    const expected=phone?h.api.cargo.phone:h.api.cargo.desktop;
+    assert.equal(h.requests[0].url,"/_worlds/"+expected+".bin");
+    h.player.start("one");
+    if (phone) h.requests[0].resolve({ok:false});
+    else h.requests[0].respond("modified bytes");
+    await until(()=>h.requests.length===2,"expected the original verified Cargo file");
+    assert.equal(h.requests[1].url,"/_worlds/"+blobId+".bin");
+    assert.equal(h.screen.frame,undefined);
+    await mount(h);
+    assert.equal(h.requests.length,2);
+  }
 });

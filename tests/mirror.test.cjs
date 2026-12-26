@@ -149,3 +149,16 @@ test("the total deadline bounds stalled bodies across all workers", { timeout: 3
   assert(signals.length > 0 && signals.every(s => s.aborted));
   assert.deepEqual(manifest(), { worlds: {} });
 });
+
+test("Cargo entry copies remove only omitted media and keep notices and code", () => {
+  const {cargoEntries} = require("../scripts/mirror.cjs");
+  const desktop = 'if(!document.documentElement.classList.contains("touch")){const {bakes,cabLines,...maps}=';
+  const apply = ';Object.assign(window.__berthAssets.bakes,bakes);';
+  const fixture = '<picture id="hero" hidden aria-hidden="true"><img src="title"></picture>© notice\n' +
+    desktop + 'desktopMaps' + apply + '}delete window.__berthAssets;';
+  const small=cargoEntries(fixture);
+  assert.equal(small.desktop,fixture.replace('<img src="title">',''));
+  assert.equal(small.phone,small.desktop.replace('desktopMaps','{bakes:{},cabLines:{}}'));
+  assert.throws(()=>cargoEntries(fixture.replace('id="hero"','id="unsupported"')));
+  assert.throws(()=>cargoEntries(fixture.replace(apply,'unknown')));
+});
