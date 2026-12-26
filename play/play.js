@@ -66,7 +66,7 @@
   const directory=worlds.slice().sort((a,b)=>(order.get(a.id)??100)-(order.get(b.id)??100));
   const photos = new Map(), failed = new Set();
   const scroll = $("scroll");
-  let active, timer, suggestion="", selected=-1, pass=false, rows=[], measure=0;
+  let active, timer, suggestion="", selected=-1, pass=false, rows=[];
   let confirmClear=false, rendered=false, savedTop=0;
   function worldImage(w) {
     if(failed.has(w.id)) return "";
@@ -95,7 +95,7 @@
     img.src=window.tourInlineAssets?.[path] || path;
     img.decode().then(()=>{
       if(img.naturalWidth<200 || img.naturalHeight<100)throw Error("invalid cover");
-      photos.set(id,img);
+      if(!photos.get(id)?.hasAttribute("data-session"))photos.set(id,img);
       const item=results.querySelector('.tile[data-world="'+id+'"]');
       if(item)attach(item,w);
     }).catch(()=>{
@@ -109,6 +109,27 @@
         if(focused)results.querySelector('[data-world="'+focused+'"]')?.focus({preventScroll:true});
       }
     }).finally(()=>waiting.delete(id));
+  }
+  // The current trip can supply its own covers. Keep them in memory and
+  // only replace an existing shot after the new one has decoded.
+  const captures=new Map();
+  async function showScene(id,photo) {
+    if(!ids.includes(id))return;
+    const img=new Image();
+    captures.set(id,img);
+    img.alt="";
+    img.dataset.session="";
+    img.src=photo;
+    try {
+      await img.decode();
+      if(img.naturalWidth!==400 || img.naturalHeight!==225 || captures.get(id)!==img)return;
+      photos.set(id,img);
+      if(failed.delete(id) && !pass && !dir.hidden)showRows(rows[selected]?.id);
+      const item=results.querySelector('.tile[data-world="'+id+'"]');
+      if(item?.classList.contains("card"))item.querySelector("img")?.replaceWith(img);
+      else if(item)attach(item,byId.get(id));
+    } catch { /* Existing, reviewed art stays in place. */ }
+    finally { if(captures.get(id)===img)captures.delete(id); }
   }
   function tile(w,i) {
     const internal=live(w);
@@ -205,6 +226,7 @@
     if(returning)scroll.scrollTop=savedTop;
   }
   function setMenu(open) {
+    if(open)player.capture();
     $("copy").hidden=true;
     $("leave").setAttribute("aria-expanded",String(open));
     $("leave").setAttribute("aria-label",open?"Resume current world":"Search worlds and open passport");
@@ -231,10 +253,13 @@
     timer=setTimeout(()=>$("notice").hidden=true,1800);
   }
   const player=LiveTour.create(byId,$,{
-    preview:true,order:ids,canFocus:()=>dir.hidden && $("copy").hidden,
+    preview:true,prepare:true,order:ids,canFocus:()=>dir.hidden && $("copy").hidden,
+    onScene:showScene,
     onMenu:()=>setMenu(true),
-    onChange(w){
-      active=w;measure=performance.now();
+    onChange(w,action,primed){
+      active=w;
+      $("loading").classList.toggle("quick",primed);
+      $("loading").classList.toggle("backward",action==="previous");
       document.title=w.name+" · Tab Tourist";
       $("maker").textContent=w.place+" · "+w.maker;
       $("gameName").textContent=w.name;
@@ -244,11 +269,11 @@
         $("leave").querySelector("img").animate?.([{transform:"translateY(0)"},{transform:"translateY(-2px)"},{transform:"translateY(0)"}],{duration:180});
       }
     },
-    onReady(w){
+    onReady(w,timing){
       passport.stamp(w.id);
       if(!dir.hidden && pass)render();
       performance.clearMeasures?.("world-ready");
-      try {performance.measure("world-ready",{start:measure,detail:{id:w.id}});} catch {}
+      try {performance.measure("world-ready",{start:Math.max(0,performance.now()-timing.total),detail:{id:w.id,...timing}});} catch {}
     }
   });
   $("leave").onclick=()=>setMenu(dir.hidden);

@@ -1001,3 +1001,34 @@ test("history skips paused worlds while explicit retries can recover them and di
   assert.equal(h.ui.liveCount.textContent, "2 / 2");
   assert(!h.requests.some((request) => request.url.includes("/sample/one/")));
 });
+
+test("Oakland on touch waits for the active bay, then reports ready once", () => {
+  const sent = [];
+  const frame = child(page({start:"playShift"}, [documentHTML], "s", origin, true),
+    d=>sent.push(d.action));
+  frame.document.documentElement = { classList: { contains: name=>name==="touch" } };
+  frame.document.getElementById = id => id==="startTouch" ? frame.button : null;
+  frame.button.disabled = false;
+  frame.window.load();
+  frame.step();
+  frame.window.__touch = { ready:true };
+  frame.window.__game = { screen:"home" };
+  frame.step();
+  assert.deepEqual(sent,[]);
+  frame.window.__game.screen = "play";
+  frame.step();
+  assert.deepEqual(sent,["ready"]);
+  assert.equal(frame.button.clicks,1);
+});
+
+test("unsupported renderer does not get a stamp", () => {
+  const sent = [];
+  const frame = child(page({start:"free"}, [documentHTML], "s", origin, true),
+    d=>sent.push(d.action));
+  frame.document.querySelector = ()=>frame.button;
+  frame.button.disabled=false;
+  frame.document.body={dataset:{mode:"unsupported"}};
+  frame.window.load();
+  frame.step();
+  assert.deepEqual(sent,["error"]);
+});

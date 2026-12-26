@@ -99,8 +99,47 @@ const LiveTour = (() => {
 
   // Runs *inside* an opaque frame. Tab cannot bubble out of a game. Install
   // this before the first game script so it also works after canvas focus.
-  function relay(origin, key, start, preview) {
+  function relay(origin, key, start, preview, staged = false) {
     const send = (action) => parent.postMessage({ key, action }, origin);
+    // A primed scene stops at its own Start control. Never simulate a click,
+    // start its audio or leave its render loop spinning before it is selected.
+    let promote;
+    if (staged) {
+      const raf = window.requestAnimationFrame.bind(window);
+      const cancel = window.cancelAnimationFrame.bind(window);
+      const queued = new Map();
+      let paused = false, id = 0;
+      const schedule = (ticket, fn) => {
+        const task = {fn};
+        queued.set(ticket, task);
+        if (!paused) task.handle = raf(t => {
+          if (paused) return;
+          queued.delete(ticket);
+          fn(t);
+        });
+      };
+      window.requestAnimationFrame = fn => { schedule(++id, fn); return id; };
+      window.cancelAnimationFrame = ticket => {
+        const task = queued.get(ticket);
+        if (task?.handle != null) cancel(task.handle);
+        queued.delete(ticket);
+      };
+      promote = begin => {
+        paused = true;
+        for (const task of queued.values()) if (task.handle != null) cancel(task.handle);
+        function activate(e) {
+          if (e.source !== parent || (origin !== "*" && e.origin !== origin) ||
+              e.data?.key !== key || e.data.action !== "activate") return;
+          window.removeEventListener("message", activate);
+          paused = false;
+          staged = false;
+          for (const [ticket, task] of queued) schedule(ticket, task.fn);
+          begin();
+        }
+        window.addEventListener("message", activate);
+        send("primed");
+      };
+    }
     const editing = (target) =>
       target?.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(target?.tagName);
     // Under the Street listens for Tab to toggle X-ray. Let its existing
@@ -182,16 +221,40 @@ const LiveTour = (() => {
         // Wait for the actual title control, including on slower GPUs. The
         // outer timeout remains cancellable until the first playable frame.
         function startWhenReady() {
+          if (reported) return;
           let button = start && document.getElementById(start);
           if (start === "free") button = document.querySelector('button[data-action="free"]');
           if (start === "playShift" && document.documentElement.classList.contains("touch"))
             button = document.getElementById("startTouch");
-          if (button && !button.disabled && button.getClientRects().length) button.click();
+          if (button && !button.disabled && button.getClientRects().length) {
+            if (staged) return promote(startWhenReady);
+            button.click();
+          }
           else if (start) {
             requestAnimationFrame(startWhenReady);
             return;
           }
-          requestAnimationFrame(() => {
+          requestAnimationFrame(function awaitControl() {
+            if (reported) return;
+            // Starting is asynchronous in the phone edition of Oakland. Poll
+            // game-owned state after one click, never a timer or a title image.
+            let playable = true;
+            if (start === "playShift") {
+              if (document.documentElement.classList.contains("touch")) {
+                playable = window.__touch?.ready && window.__game?.screen === "play";
+              } else playable = window.__game?.screen === "game";
+            } else if (start === "go") {
+              playable = document.getElementById("start")?.hidden;
+            } else if (start === "btn-start") {
+              playable = window.__game?.state === "playing";
+            } else if (start === "startBtn") {
+              playable = window.__game?.state === "play";
+            } else if (start === "free") {
+              const mode = document.body?.dataset?.mode;
+              if (mode === "unsupported") return failed();
+              playable = mode === "play";
+            }
+            if (!playable) return requestAnimationFrame(awaitControl);
             // Some games blur the start button without focusing their canvas.
             const canvas = [...document.querySelectorAll("canvas")].find(
               (c) => c.getClientRects().length,
@@ -200,12 +263,60 @@ const LiveTour = (() => {
             if (canvas && document.activeElement === document.body && (!preview || document.hasFocus()))
               canvas.focus({ preventScroll: true });
             send("ready");
+            if (preview && canvas && canvas.width >= 200) watchScene();
           });
         }
-        requestAnimationFrame(startWhenReady);
+        if (preview && ["playShift", "go", "btn-start", "startBtn", "free"].includes(start))
+          startWhenReady();
+        else requestAnimationFrame(startWhenReady);
       },
       { once: true },
     );
+
+    // Only our five local sandbox builds receive this request. Sample the
+    // actual game canvas, never DOM text, other tabs, a camera or the screen.
+    function watchScene() {
+      let pending = false;
+      function capture(attempt = 0) {
+        pending = false;
+        try {
+          const source = [...document.querySelectorAll("canvas")].filter(c =>
+            c.width >= 200 && c.height >= 100 && c.getClientRects().length)
+            .sort((a,b) => b.clientWidth*b.clientHeight - a.clientWidth*a.clientHeight)[0];
+          if (!source) return;
+          const out = document.createElement("canvas");
+          out.width = 400;
+          out.height = 225;
+          const ctx = out.getContext("2d", {willReadFrequently:true});
+          const scale = Math.max(400/source.width, 225/source.height);
+          const w = source.width*scale, h = source.height*scale;
+          ctx.drawImage(source, (400-w)/2, (225-h)/2, w, h);
+          // A WebGL buffer may already be cleared. Keep the reviewed image.
+          const pixels = ctx.getImageData(0,0,400,225).data;
+          let dark=0, light=0, filled=0;
+          for (let i=0;i<pixels.length;i+=4*83) {
+            if (pixels[i+3]<220) continue;
+            filled++;
+            const value=pixels[i]+pixels[i+1]+pixels[i+2];
+            if (value<350) dark++;
+            if (value>125) light++;
+          }
+          if (filled<950 || dark<25 || light<50) {
+            if (attempt<1) requestAnimationFrame(()=>capture(attempt+1));
+            return;
+          }
+          const photo=out.toDataURL("image/webp",.82);
+          if (photo.length>1800 && photo.length<140000 && photo.startsWith("data:image/webp;base64,"))
+            parent.postMessage({key,action:"scene",photo},origin);
+        } catch { /* Optional, including when readable WebGL pixels are unavailable. */ }
+      }
+      window.addEventListener("message",e=>{
+        if (pending || e.source!==parent || (origin!=="*" && e.origin!==origin) ||
+            e.data?.key!==key || e.data.action!=="capture") return;
+        pending=true;
+        requestAnimationFrame(()=>capture());
+      });
+    }
   }
 
   // Harbin ships keyboard and drag controls. Translate a phone's taps into
@@ -275,7 +386,7 @@ const LiveTour = (() => {
     });
   }
 
-  function page(game, [html, script, three, map], key, origin, preview = false) {
+  function page(game, [html, script, three, map], key, origin, preview = false, staged = false) {
     // Use pinned scripts instead of remote dependencies. Map data is read
     // locally. The Hong Kong score lasts only until you leave the stop.
     if (game.credit === "madrid") {
@@ -312,7 +423,17 @@ const LiveTour = (() => {
         "matchMedia('(pointer: coarse), (max-width: 600px)')",
       );
     }
+    // The host already owns loading. Drop duplicate progress paints and
+    // splash screens, preserving each game's loading checks and control path.
+    if (preview && game.credit === "harbin") {
+      html = html
+        .replace("this.hud.setProgress(h,d),await Rc(),await Rc()", "this.hud.setProgress(h,d),await Rc()")
+        .replace("this.intro={t:0,dur:1.9,", "this.intro={t:0,dur:.18,")
+        .replace("</head>", "<style>#loading.fade-out{display:none!important}</style></head>");
+    }
     if (game.credit === "hong-kong") {
+      if (preview)
+        html = html.replace("</head>", "<style>#boot{display:none!important}</style></head>");
       const moduleCode = script
         .replace("navigator.maxTouchPoints>0", "navigator.maxTouchPoints>0||innerWidth<=600")
         .replace(
@@ -330,7 +451,7 @@ const LiveTour = (() => {
     }
     const policy =
       "default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; worker-src blob: data:; connect-src data: blob:";
-    const args = JSON.stringify([origin === "null" ? "*" : origin, key, game.start, preview]);
+    const args = JSON.stringify([origin === "null" ? "*" : origin, key, game.start, preview, staged]);
     const touch = game.credit === "harbin" ? `(${campusTouch})();` : "";
     return html.replace(
       /<head>/i,
@@ -348,9 +469,8 @@ const LiveTour = (() => {
       ? [...new Set(options.order)].map((id) => eligible.find((g) => g.id === id)).filter(Boolean)
       : [];
     const games = ordered.length ? ordered : eligible;
-    const modal = $("player"),
-      screen = $("screen"),
-      next = $("liveNext");
+    const modal = $("player"), next = $("liveNext");
+    let screen = $("screen");
     const lastKey = "tab-tourist.last-world";
     const history = [];
     const canFocus = () => !preview || options.canFocus?.() !== false;
@@ -402,10 +522,8 @@ const LiveTour = (() => {
       return (position + direction + games.length) % games.length;
     }
 
-    // Warm at most one stop. Never instantiate a second game or prefetch
-    // before a tour starts. Avoid spending a phone's data on a 10 MB shift.
-    // A short, bounded LRU for verified source strings only. Always build a
-    // fresh frame, session key and relay, even when revisiting a warm stop.
+    // Only verified source strings can survive a visit. At most one upcoming
+    // stop can be prepared, and a previous session is never re-used.
     const cache = new Map();
     let cacheSize = 0;
     async function read(game, controller) {
@@ -431,9 +549,56 @@ const LiveTour = (() => {
       }
       return files;
     }
+    function makeFrame(target, game, files, staged) {
+      const frame = target.frame = document.createElement("iframe");
+      target.key = crypto.randomUUID();
+      frame.setAttribute(
+        "sandbox",
+        game.credit === "hong-kong" ? "allow-scripts allow-pointer-lock" : "allow-scripts",
+      );
+      frame.referrerPolicy = "no-referrer";
+      frame.title = byId.get(game.id).name;
+      frame.srcdoc = page(game, files, target.key, location.origin, preview, staged);
+      return frame;
+    }
+    function dropScene(job) {
+      if (!job) return;
+      if (job.delay) clearTimeout(job.delay);
+      if (job.limit) clearTimeout(job.limit);
+      job.stage?.remove();
+      job.stage = job.frame = null;
+    }
     function cancelWarmup() {
-      upcoming?.controller.abort();
+      const job = upcoming;
       upcoming = null;
+      job?.controller.abort();
+      dropScene(job);
+    }
+    function fastDesktop() {
+      const nav = window.navigator;
+      return preview && options.prepare === true && !document.hidden && canFocus() &&
+        nav?.hardwareConcurrency >= 8 && nav.deviceMemory >= 8 &&
+        !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) &&
+        window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches;
+    }
+    function prepareScene(job, files) {
+      if (!files || job !== upcoming || !fastDesktop()) return;
+      // Yield the first few frames to the current game. The title screen gets
+      // its final dimensions before parsing, but cannot receive input.
+      job.delay = setTimeout(() => {
+        if (job !== upcoming || !active?.ready || active.crashed || !fastDesktop()) return;
+        try {
+          const stage = job.stage = document.createElement("div");
+          stage.id = "standby";
+          stage.inert = true;
+          stage.setAttribute("aria-hidden", "true");
+          stage.append(makeFrame(job, job.game, files, true));
+          screen.before(stage);
+          job.limit = setTimeout(() => {
+            if (job === upcoming) dropScene(job);
+          }, 90000);
+        } catch { dropScene(job); }
+      }, 650);
     }
     function warm() {
       if (
@@ -444,9 +609,39 @@ const LiveTour = (() => {
       )
         return;
       const game = gameAt(neighbor(1));
-      if (game === gameAt(position) || paused(game) || cache.has(game)) return;
+      if (game === gameAt(position) || paused(game) || (cache.has(game) && !fastDesktop())) return;
       const controller = new AbortController();
-      upcoming = { game, controller, files: read(game, controller).catch(() => null) };
+      const job = upcoming = { game, controller };
+      job.files = read(game, controller).catch(() => null);
+      if (fastDesktop()) job.files.then(files => prepareScene(job, files));
+    }
+    if (preview && options.prepare) {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) cancelWarmup();
+        else if (active?.ready && !upcoming && canFocus()) warm();
+      });
+      window.addEventListener("pagehide", cancelWarmup);
+    }
+    function post(session, action) {
+      session.frame?.contentWindow?.postMessage?.({ key: session.key, action }, "*");
+    }
+    function capture() {
+      if (preview && active?.ready && options.onScene) post(active, "capture");
+    }
+    function activate(session, job) {
+      // Reparenting a live iframe reloads it. Change the slot identity in
+      // place, keeping the verified document and its unique message key.
+      clearTimeout(job.limit);
+      screen.remove();
+      screen = job.stage;
+      screen.id = "screen";
+      screen.inert = false;
+      screen.removeAttribute("aria-hidden");
+      screen.removeAttribute("data-primed");
+      session.frame = job.frame;
+      session.key = job.key;
+      session.staged = true;
+      if (job.primed) post(session, "activate");
     }
     function report(event) {
       try {
@@ -460,12 +655,23 @@ const LiveTour = (() => {
       if (active.outcome) return;
       active.outcome = outcome;
       if (outcome === "ready") faults.delete(active.id);
-      report(() => window.TourStats?.result(active.id, outcome, now() - active.started));
+      const total = now() - active.started;
+      const timing = {
+        path: active.path, action: active.navigation,
+        download: (active.mounted ?? now()) - active.started,
+        graphics: active.mounted == null ? 0 : now() - active.mounted,
+        total,
+      };
+      active.timing = timing;
+      report(() => preview && options.prepare
+        ? window.TourStats?.result(active.id, outcome, total, timing)
+        : window.TourStats?.result(active.id, outcome, total));
     }
     function clear(outcome = "skipped") {
       if (!active) return;
       finish(outcome);
       clearTimeout(active.timer);
+      if (active.snapshot) clearTimeout(active.snapshot);
       active.controller.abort();
       active = null;
       screen.replaceChildren();
@@ -506,6 +712,7 @@ const LiveTour = (() => {
     }
     async function load(at, navigation = "start", explicit = false) {
       if (!modal.open) return;
+      const started = now();
       clear();
       position = (at + games.length) % games.length;
       const game = gameAt(position),
@@ -520,7 +727,7 @@ const LiveTour = (() => {
       $("original").setAttribute("aria-label", `Open ${w.name} in a new tab`);
       $("credits").href =
         "https://github.com/IshanGoyal/world-index/blob/main/TOUR.md#" + game.credit;
-      if (preview) options.onChange?.(w);
+      if (preview) options.onChange?.(w, navigation, upcoming?.game === game && !!upcoming.primed);
       if (!explicit && paused(game)) return showRetry(pausedMessage);
       lastId = game.id;
       try {
@@ -536,10 +743,13 @@ const LiveTour = (() => {
       if (upcoming?.game !== game) cancelWarmup();
       const cached = upcoming;
       upcoming = null;
+      if (cached?.delay) clearTimeout(cached.delay);
       const session = (active = {
         controller: cached?.controller ?? new AbortController(),
         id: game.id,
-        started: now(),
+        started, navigation,
+        path: cached?.stage ? (cached.primed ? "primed" : "preparing")
+          : cache.has(game) ? "cached" : cached ? "prefetch" : "cold",
         timer: setTimeout(() => {
           if (active === session) fail("download_timeout", "Download timed out.");
         }, 30000),
@@ -548,26 +758,22 @@ const LiveTour = (() => {
       try {
         let files = cached && (await cached.files);
         if (active !== session) return;
-        if (!files) files = await read(game, session.controller);
+        if (!files) {
+          if (cached) session.path = "cold";
+          files = await read(game, session.controller);
+        }
         if (active !== session) return;
         // Large scenes can spend longer compiling shaders in software than
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
+        session.mounted = now();
         $("loadText").textContent = "Starting " + w.name + "…";
         session.timer = setTimeout(() => {
           if (active === session && !session.outcome)
             fail("graphics_timeout", "Graphics took too long to start.");
         }, 90000);
-        const frame = (session.frame = document.createElement("iframe"));
-        session.key = crypto.randomUUID();
-        frame.setAttribute(
-          "sandbox",
-          game.credit === "hong-kong" ? "allow-scripts allow-pointer-lock" : "allow-scripts",
-        );
-        frame.referrerPolicy = "no-referrer";
-        frame.title = w.name;
-        frame.srcdoc = page(game, files, session.key, location.origin, preview);
-        screen.replaceChildren(frame);
+        if (cached?.stage) activate(session, cached);
+        else screen.replaceChildren(makeFrame(session, game, files, false));
         focus();
       } catch {
         if (active === session) fail(session.frame ? "startup_error" : "download_error");
@@ -620,6 +826,20 @@ const LiveTour = (() => {
       menu();
     });
     window.addEventListener("message", (e) => {
+      if (upcoming?.frame && e.origin === "null" && e.source === upcoming.frame.contentWindow &&
+          e.data?.key === upcoming.key) {
+        if (e.data.action === "primed") {
+          if (upcoming.primed) return;
+          upcoming.primed = true;
+          const job = upcoming;
+          clearTimeout(job.limit);
+          job.limit = setTimeout(() => {
+            if (job === upcoming) dropScene(job);
+          }, 120000);
+          upcoming.stage.setAttribute("data-primed", "");
+        } else if (e.data.action === "error") dropScene(upcoming);
+        return;
+      }
       if (
         !active?.frame ||
         !modal.open ||
@@ -629,6 +849,16 @@ const LiveTour = (() => {
       )
         return;
       switch (e.data.action) {
+        case "primed":
+          if (active.staged && !active.ready) post(active, "activate");
+          break;
+        case "scene": {
+          const photo = e.data.photo;
+          if (preview && active.ready && typeof photo === "string" && photo.length < 140000 &&
+              /^data:image\/webp;base64,[A-Za-z0-9+/]+=*$/.test(photo))
+            options.onScene?.(active.id, photo);
+          break;
+        }
         case "next":
           if (canFocus()) advance();
           break;
@@ -654,7 +884,8 @@ const LiveTour = (() => {
           warm();
           if (document.activeElement === next || document.activeElement === active.frame)
             focus();
-          if (preview) options.onReady?.(byId.get(gameAt(position).id));
+          if (preview) options.onReady?.(byId.get(gameAt(position).id), active.timing);
+          if (preview && options.onScene) active.snapshot = setTimeout(capture, 1100);
           break;
       }
     });
@@ -664,6 +895,7 @@ const LiveTour = (() => {
       open,
       previous,
       advance,
+      capture,
       focus,
       isPlaying: () => !!active?.ready && modal.open,
       has: (id) => games.some((g) => g.id === id),
