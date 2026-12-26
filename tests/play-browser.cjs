@@ -1,0 +1,197 @@
+"use strict";
+
+// Isolated CI worker only. Real keyboard/touch input exercises the sandbox
+// relay. Synthetic events from the host page cannot test game focus.
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const madrid = "Roadster Thrust";
+const oakland = "Cargo Ship Crane Operator";
+const harbin = "NEFU Campus Explorer";
+const firstId = "578a079f09ec";
+const url = "http://127.0.0.1:8023/play/#world=" + firstId;
+
+async function check(browser, mobile) {
+  const viewport = mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 };
+  const context = await browser.newContext({
+    viewport, isMobile: mobile, hasTouch: mobile, serviceWorkers: "block",
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(20000);
+  const label = mobile ? "Touch" : "Desktop";
+  const title = page.locator("#liveTitle");
+  const next = page.locator("#liveNext");
+  const previous = page.locator("#livePrev");
+  const logo = page.locator("#leave");
+  const panel = page.locator("#directory");
+  const query = page.locator("#query");
+  const screen = page.locator("#screen iframe");
+  const game = page.frameLocator("#screen iframe");
+  const act = (element) => mobile ? element.tap() : element.click();
+  const clock = () => Math.round(performance.now());
+  let step = "initial navigation";
+
+  // Small visual evidence for the preview's CI review. Only capture this test
+  // page in a fresh context on the isolated runner. No user data or cookies.
+  async function proof(name) {
+    if (!process.env.GITHUB_ACTIONS) return;
+    await page.evaluate(() => document.fonts.ready);
+    const img = await page.screenshot({ type: "jpeg", quality: 91, animations: "disabled", timeout: 10000 });
+    console.log("::group::" + label + " " + name + " screenshot (JPEG)");
+    const data = img.toString("base64");
+    for (let i = 0; i < data.length; i += 6000) console.log("proof-" + name + " " + data.slice(i, i+6000));
+    console.log("::endgroup::");
+  }
+
+  // Hold the third stop, including any prefetch. The rapid-skip check
+  // therefore never depends on the latency of either download mirror.
+  let release;
+  const hold = new Promise((resolve) => { release = resolve; });
+  await page.route(/\/mwth666\/nefu-campus-explorer[\/@]/, async (route) => {
+    await hold;
+    // The player normally already cancelled this request on previous().
+    await route.abort("aborted").catch(() => {});
+  });
+
+  async function selected(name) {
+    await title.filter({ hasText: name }).waitFor({ state: "attached" });
+    assert.equal(await title.textContent(), name, "incorrect selected world");
+  }
+  async function withinViewport(locator, description) {
+    const r = await locator.boundingBox();
+    assert(r && r.width > 0 && r.height > 0 && r.x >= -1 && r.y >= -1 &&
+      r.x + r.width <= viewport.width + 1 && r.y + r.height <= viewport.height + 1,
+      description + " is missing or outside the viewport");
+  }
+  async function playing(name, started) {
+    step = "start " + name;
+    await selected(name);
+    // The player has separate download and GPU initialization deadlines.
+    await page.waitForFunction(() => document.querySelector("#loading").hidden ||
+      !document.querySelector("#retry").hidden, null, { timeout: 130000 });
+    assert(await page.locator("#retry").isHidden(), name + " displayed Retry");
+    assert.equal(await screen.count(), 1, name + " must have exactly one frame");
+    assert.equal(await screen.getAttribute("title"), name, "stale game won the load race");
+    assert.equal(context.pages().length, 1, "travel opened another tab");
+    const control = name === madrid ? (mobile ? "#tFlip" : "#btnWing") : (mobile ? "#touchAct" : "#hud");
+    await game.locator(control).waitFor();
+    for (const [el, what] of [[logo, "logo"], [next, "next"], [previous, "previous"]])
+      await withinViewport(el, what);
+    console.log(label, name, clock() - started + "ms");
+  }
+  async function closePanel(frame) {
+    await page.keyboard.press("Escape");
+    await panel.waitFor({ state: "hidden" });
+    assert(await frame.evaluate((el) => el === document.querySelector("#screen iframe")),
+      "closing the directory restarted the game");
+    assert.equal(await screen.count(), 1, "closing the directory duplicated a world");
+    await selected(madrid);
+  }
+
+  try {
+    let started = clock();
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    await page.locator("#player[open]").waitFor();
+    await playing(madrid, started);
+
+    step = "directory, autocomplete and passport";
+    const original = await screen.elementHandle();
+    await act(logo);
+    await panel.waitFor();
+    await withinViewport(query, "directory search");
+    await proof("directory");
+    await act(query);
+    await query.fill("san f");
+    await proof("search");
+    await page.keyboard.press("Tab");
+    assert.equal(await query.inputValue(), "San Francisco", "Tab did not accept autocomplete");
+    assert(await panel.isVisible(), "search Tab closed the directory");
+    await selected(madrid);
+    await query.fill("");
+    await closePanel(original);
+    await act(logo);
+    await panel.waitFor();
+    await act(page.locator("#passportTab"));
+    await page.locator('#results [data-world="' + firstId + '"]').waitFor();
+    await closePanel(original);
+    console.log(label, "autocomplete and passport preserved Madrid");
+
+    step = "focus Madrid, then go to Oakland";
+    if (mobile) {
+      await act(game.locator("#tFlip"));
+    } else {
+      await act(game.locator("#btnWing"));
+      await game.locator('#btnWing[aria-pressed="true"]').waitFor();
+      assert(await screen.evaluate((el) => document.activeElement === el), "Madrid lost game focus");
+      await page.keyboard.press("Escape");
+      await panel.waitFor();
+      await closePanel(original);
+      await game.locator('#btnWing[aria-pressed="true"]').waitFor();
+      assert(await screen.evaluate((el) => document.activeElement === el), "Escape did not restore focus");
+    }
+    started = clock();
+    if (mobile) await act(next);
+    else await page.keyboard.press("Tab");
+    await playing(oakland, started);
+
+    step = "return to Madrid from the focused crane";
+    if (mobile) {
+      await act(game.locator("#touchAct"));
+    } else {
+      await act(game.getByRole("button", { name: "C Planning" }));
+      await game.getByRole("button", { name: "C Cab view" }).waitFor();
+      assert(await screen.evaluate((el) => document.activeElement === el), "Oakland lost game focus");
+    }
+    started = clock();
+    if (mobile) await act(previous);
+    else await page.keyboard.press("Shift+Tab");
+    await playing(madrid, started);
+
+    step = "rapid skips through a pending download";
+    started = clock();
+    await act(next);
+    await selected(oakland);
+    await act(next);
+    await selected(harbin);
+    assert.equal(await screen.count(), 0, "previous frame survived a pending switch");
+    await act(previous);
+    await selected(oakland);
+    release();
+    await playing(oakland, started);
+    console.log(label, "rapid skips retained a single Oakland frame");
+    await act(logo);
+    await act(page.locator("#tune"));
+    await act(page.locator('[data-scope="live"]'));
+    await page.locator('#results [data-world]').first().waitFor();
+    assert.equal(await page.locator('#results [data-world]').count(), 5);
+    await proof("filters");
+    await act(page.locator('#passportTab'));
+    assert.equal(await page.locator('#results [data-world]').count(), 2);
+    await proof("passport");
+  } catch (error) {
+    const status = await page.evaluate(() => ["liveTitle", "loadText"].map((id) =>
+      document.getElementById(id)?.textContent ?? "missing").join(" | ")).catch(() => "page unavailable");
+    console.error(label, step, status);
+    throw error;
+  } finally {
+    release();
+    await context.close();
+  }
+}
+
+(async () => {
+  const browser = await chromium.launch({ args: ["--use-angle=swiftshader"] });
+  try {
+    const mode = process.argv[2];
+    for (const mobile of mode === "desktop" ? [false] : mode === "touch" ? [true] : [true, false]) {
+      try {
+        await check(browser, mobile);
+      } catch (error) {
+        console.error(error);
+        process.exitCode = 1;
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+})();
+

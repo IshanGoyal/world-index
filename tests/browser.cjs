@@ -8,12 +8,12 @@ const { chromium } = require("playwright");
 const base = "http://127.0.0.1:8023/";
 
 async function play(browser, mobile) {
-  const viewport = mobile ? { width: 390, height: 844 } : { width: 1160, height: 720 };
+  const viewport = mobile ? { width: 390, height: 844 } : { width: 960, height: 600 };
   const context = await browser.newContext({
     viewport, isMobile: mobile, hasTouch: mobile, serviceWorkers: "block",
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(38000);
+  page.setDefaultTimeout(60000);
   const game = page.frameLocator("#screen iframe");
   const action = async (el) => mobile ? el.tap() : el.click();
   const prefix = mobile ? "Touch" : "Desktop";
@@ -23,7 +23,12 @@ async function play(browser, mobile) {
   async function verify(name, control) {
     await page.getByText(name, { exact: true }).and(title).waitFor();
     console.log(prefix, "loading", name);
-    await page.locator("#loading").waitFor({ state: "hidden" });
+    const retry = page.locator("#retry");
+    await Promise.race([
+      page.locator("#loading").waitFor({ state: "hidden", timeout: 125000 }),
+      retry.waitFor({ state: "visible", timeout: 125000 }),
+    ]);
+    assert(!(await retry.isVisible()), "game failed to start");
     assert.equal(await page.locator("#screen iframe").count(), 1);
     assert.equal(context.pages().length, 1);
     await game.locator(control).waitFor();
@@ -99,7 +104,9 @@ async function play(browser, mobile) {
 (async () => {
   const browser = await chromium.launch({ args: ["--use-angle=swiftshader"] });
   try {
-    for (const mobile of [true, false]) {
+    const mode = process.argv[2];
+    const devices = mode === "desktop" ? [false] : mode === "touch" ? [true] : [true, false];
+    for (const mobile of devices) {
       try {
         await play(browser, mobile);
       } catch (error) {

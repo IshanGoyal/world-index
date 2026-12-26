@@ -97,17 +97,72 @@ const LiveTour = (() => {
 
   // Runs *inside* an opaque frame. Tab cannot bubble out of a game. Install
   // this before the first game script so it also works after canvas focus.
-  function relay(origin, key, start) {
+  function relay(origin, key, start, preview) {
     const send = (action) => parent.postMessage({ key, action }, origin);
+    const editing = (target) =>
+      target?.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(target?.tagName);
+    // Under the Street listens for Tab to toggle X-ray. Let its existing
+    // handlers see a local Shift+Tab on X, leaving both travel keys free.
+    let forwarding = false;
+    function xray(e) {
+      if (
+        !e.isTrusted || e.code !== "KeyX" || e.ctrlKey || e.altKey || e.metaKey ||
+        e.shiftKey || e.isComposing || e.keyCode === 229 || editing(e.target)
+      ) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (e.repeat) return;
+      forwarding = true;
+      try {
+        e.target.dispatchEvent(new KeyboardEvent(e.type, {
+          key: "Tab", code: "Tab", keyCode: 9, which: 9, shiftKey: true,
+          bubbles: true, cancelable: true,
+        }));
+      } finally {
+        forwarding = false;
+      }
+    }
+    // Opening the directory transfers focus out of the frame. The physical
+    // keyup then lands in the parent, leaving the game's movement latched.
+    const held = new Map();
+    if (preview) {
+      window.addEventListener("keyup", (e) => {
+        held.delete(e.code);
+        if (start === "free") xray(e);
+      }, true);
+      // Listen only for window blur, not focus changes between game elements.
+      window.addEventListener("blur", () => {
+        const releases = [...held.values()];
+        held.clear();
+        for (const { target, key, code, keyCode, location } of releases) {
+          const receiver = target?.isConnected ? target : document;
+          receiver.dispatchEvent(new KeyboardEvent("keyup", {
+            key, code, keyCode, which: keyCode, location, bubbles: true, cancelable: true,
+          }));
+        }
+      });
+    }
     window.addEventListener(
       "keydown",
       (e) => {
-        if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229)
+        if (forwarding || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.keyCode === 229)
           return;
+        if (preview && e.isTrusted && !document.hasFocus()) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
+        }
+        if (preview && start === "free" && e.code === "KeyX") return xray(e);
+        if (preview && !editing(e.target) &&
+            /^(Key[A-Z]|Arrow(Up|Down|Left|Right)|Space|ShiftLeft|ShiftRight)$/.test(e.code)) {
+          held.set(e.code, e);
+        }
+        if (e.shiftKey && (!preview || e.key !== "Tab")) return;
+        if (preview && e.key === "Tab" && editing(e.target)) return;
         if (e.key !== "Tab" && e.key !== "Escape") return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (e.isTrusted && !e.repeat) send(e.key === "Tab" ? "next" : "exit");
+        if (e.isTrusted && !e.repeat) send(e.key === "Escape" ? "exit" : e.shiftKey ? "previous" : "next");
       },
       true,
     );
@@ -138,7 +193,7 @@ const LiveTour = (() => {
               (c) => c.getClientRects().length,
             );
             if (canvas && !canvas.hasAttribute("tabindex")) canvas.tabIndex = -1;
-            if (canvas && document.activeElement === document.body)
+            if (canvas && document.activeElement === document.body && (!preview || document.hasFocus()))
               canvas.focus({ preventScroll: true });
             ready = true;
             send("ready");
@@ -217,7 +272,7 @@ const LiveTour = (() => {
     });
   }
 
-  function page(game, [html, script, three, map], key, origin) {
+  function page(game, [html, script, three, map], key, origin, preview = false) {
     // Use pinned scripts instead of remote dependencies. Map data is read
     // locally. The Hong Kong score lasts only until you leave the stop.
     if (game.credit === "madrid") {
@@ -272,7 +327,7 @@ const LiveTour = (() => {
     }
     const policy =
       "default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; worker-src blob: data:; connect-src data: blob:";
-    const args = JSON.stringify([origin === "null" ? "*" : origin, key, game.start]);
+    const args = JSON.stringify([origin === "null" ? "*" : origin, key, game.start, preview]);
     const touch = game.credit === "harbin" ? `(${campusTouch})();` : "";
     return html.replace(
       /<head>/i,
@@ -281,11 +336,21 @@ const LiveTour = (() => {
     );
   }
 
-  function create(byId, $) {
-    const games = lineup.filter((g) => byId.get(g.id)?.repo === "https://github.com/" + g.repo);
+  function create(byId, $, options = {}) {
+    const preview = options.preview === true;
+    const eligible = lineup.filter((g) => byId.get(g.id)?.repo === "https://github.com/" + g.repo);
+    const ordered = preview && Array.isArray(options.order)
+      ? [...new Set(options.order)].map((id) => eligible.find((g) => g.id === id)).filter(Boolean)
+      : [];
+    const games = ordered.length ? ordered : eligible;
     const modal = $("player"),
       screen = $("screen"),
       next = $("liveNext");
+    const history = [];
+    const canFocus = () => !preview || options.canFocus?.() !== false;
+    const focus = () => {
+      if (modal.open && canFocus()) (active?.frame ?? next).focus({ preventScroll: true });
+    };
     let position = 0,
       active,
       returnTo,
@@ -293,8 +358,33 @@ const LiveTour = (() => {
 
     // Warm at most one stop. Never instantiate a second game or prefetch
     // before a tour starts. Avoid spending a phone's data on a 10 MB shift.
-    const read = (game, controller) =>
-      Promise.all(game.files.map((file) => source(game, file, controller.signal)));
+    // A short, bounded LRU for verified source strings only. Always build a
+    // fresh frame, session key and relay, even when revisiting a warm stop.
+    const cache = new Map();
+    let cacheSize = 0;
+    async function read(game, controller) {
+      if (cache.has(game)) {
+        const entry = cache.get(game);
+        cache.delete(game);
+        cache.set(game, entry);
+        return entry.files;
+      }
+      const files = await Promise.all(game.files.map((file) => source(game, file, controller.signal)));
+      if (preview && !controller.signal.aborted) {
+        const size = files.reduce((sum, s) => sum + 2 * s.length, 0);
+        const limit = 32 * 1024 * 1024;
+        if (size <= limit) {
+          while (cache.size >= 3 || cacheSize + size > limit) {
+            const oldest = cache.keys().next().value;
+            cacheSize -= cache.get(oldest).size;
+            cache.delete(oldest);
+          }
+          cache.set(game, { files, size });
+          cacheSize += size;
+        }
+      }
+      return files;
+    }
     function cancelWarmup() {
       upcoming?.controller.abort();
       upcoming = null;
@@ -308,6 +398,7 @@ const LiveTour = (() => {
       )
         return;
       const game = games[(position + 1) % games.length];
+      if (cache.has(game) || games.length < 2) return;
       const controller = new AbortController();
       upcoming = { game, controller, files: read(game, controller).catch(() => null) };
     }
@@ -321,17 +412,26 @@ const LiveTour = (() => {
     function leave() {
       cancelWarmup();
       clear();
+      history.length = 0;
+      cache.clear();
+      cacheSize = 0;
       modal.close();
       returnTo?.focus({ preventScroll: true });
     }
-    function fail() {
+    function menu() {
+      if (preview && options.onMenu) {
+        if (canFocus()) options.onMenu();
+      } else leave();
+    }
+    function fail(reason = "Couldn’t load this world.") {
       cancelWarmup();
       clear();
       $("loading").hidden = false;
-      $("loadText").textContent = "Couldn’t load this world. Try again or skip ahead.";
+      $("loadText").textContent = reason + " Try again or skip ahead.";
       $("retry").hidden = false;
       $("loading").classList.remove("waiting");
-      next.focus({ preventScroll: true });
+      focus();
+      if (preview) options.onFail?.(byId.get(games[position].id));
     }
     async function load(at) {
       clear();
@@ -340,7 +440,9 @@ const LiveTour = (() => {
         w = byId.get(game.id);
       $("liveTitle").textContent = w.name;
       $("liveMaker").textContent = `${w.place} · ${w.maker}`;
-      $("liveHint").textContent = game.hint;
+      $("liveHint").textContent = preview && game.start === "free"
+        ? game.hint.replace("Shift + Tab", "X")
+        : game.hint;
       $("liveCount").textContent = `${position + 1} / ${games.length}`;
       $("original").href = w.url;
       $("original").setAttribute("aria-label", `Open ${w.name} in a new tab`);
@@ -350,19 +452,25 @@ const LiveTour = (() => {
       $("loading").classList.add("waiting");
       $("loadText").textContent = `Loading ${w.name}…`;
       $("retry").hidden = true;
-      next.focus({ preventScroll: true });
+      focus();
       if (upcoming?.game !== game) cancelWarmup();
       const cached = upcoming;
       upcoming = null;
       const session = (active = {
         controller: cached?.controller ?? new AbortController(),
-        timer: setTimeout(fail, 30000),
+        timer: setTimeout(() => fail("Download timed out."), 30000),
       });
+      if (preview) options.onChange?.(w);
       try {
         let files = cached && (await cached.files);
         if (active !== session) return;
         if (!files) files = await read(game, session.controller);
         if (active !== session) return;
+        // Large scenes can spend longer compiling shaders in software than
+        // fetching the game. The player stays responsive during both phases.
+        clearTimeout(session.timer);
+        $("loadText").textContent = "Starting " + w.name + "…";
+        session.timer = setTimeout(() => fail("Graphics took too long to start."), 90000);
         const frame = (session.frame = document.createElement("iframe"));
         session.key = crypto.randomUUID();
         frame.setAttribute(
@@ -371,9 +479,9 @@ const LiveTour = (() => {
         );
         frame.referrerPolicy = "no-referrer";
         frame.title = w.name;
-        frame.srcdoc = page(game, files, session.key, location.origin);
+        frame.srcdoc = page(game, files, session.key, location.origin, preview);
         screen.replaceChildren(frame);
-        frame.focus({ preventScroll: true });
+        focus();
       } catch {
         if (active === session) fail();
       }
@@ -382,21 +490,39 @@ const LiveTour = (() => {
       if (modal.open || !games.length) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
       modal.showModal();
-      load(
+      return load(
         Math.max(
           0,
           games.findIndex((g) => g.id === id),
         ),
       );
     }
-    const advance = () => load(position + 1);
+    function travel(at) {
+      if (!modal.open) return;
+      if (preview) {
+        if (history.length === 100) history.shift();
+        history.push(position);
+      }
+      return load(at);
+    }
+    function open(id) {
+      const at = games.findIndex((g) => g.id === id);
+      if (at < 0) return;
+      if (!modal.open) return start(id);
+      if (at === position) return active ? focus() : load(at);
+      return travel(at);
+    }
+    const advance = () => travel(position + 1);
+    const previous = () => {
+      if (modal.open) return load(history.pop() ?? position - 1);
+    };
     next.onclick = advance;
-    $("livePrev").onclick = () => load(position - 1);
+    $("livePrev").onclick = previous;
     $("retry").onclick = () => load(position);
-    $("leave").onclick = leave;
+    $("leave").onclick = menu;
     modal.addEventListener("cancel", (e) => {
       e.preventDefault();
-      leave();
+      menu();
     });
     window.addEventListener("message", (e) => {
       if (
@@ -409,40 +535,55 @@ const LiveTour = (() => {
         return;
       switch (e.data.action) {
         case "next":
-          advance();
+          if (canFocus()) advance();
+          break;
+        case "previous":
+          if (preview && canFocus()) previous();
           break;
         case "exit":
-          leave();
+          menu();
           break;
         case "error":
-          fail();
+          fail("This game couldn’t start in your browser.");
           break;
         case "ready":
           if ($("loading").hidden) return;
           clearTimeout(active.timer);
+          active.ready = true;
           $("loading").hidden = true;
           warm();
           if (document.activeElement === next || document.activeElement === active.frame)
-            active.frame.focus({ preventScroll: true });
+            focus();
+          if (preview) options.onReady?.(byId.get(games[position].id));
           break;
       }
     });
     return {
       start,
+      open,
+      previous,
+      advance,
+      focus,
+      isPlaying: () => !!active?.ready && modal.open,
       has: (id) => games.some((g) => g.id === id),
       keydown(e) {
-        if (e.defaultPrevented || e.shiftKey) return;
+        if (e.defaultPrevented || !modal.open || !canFocus()) return;
+        if (e.shiftKey && (!preview || e.key !== "Tab")) return;
+        if (preview && (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || e.keyCode === 229))
+          return;
         if (e.key === "Escape") {
           e.preventDefault();
-          leave();
+          if (!preview || !e.repeat) menu();
         }
         // During a download there is no frame to receive the next keystroke.
         if (
           e.key === "Tab" &&
-          (e.target === next || e.target === modal || e.target === document.body)
+          (preview
+            ? !e.target?.isContentEditable && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName)
+            : e.target === next || e.target === modal || e.target === document.body)
         ) {
           e.preventDefault();
-          if (!e.repeat) advance();
+          if (!e.repeat) e.shiftKey ? previous() : advance();
         }
       },
     };

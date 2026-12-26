@@ -61,12 +61,19 @@ function child(html, postMessage) {
   };
   document.querySelectorAll = () => [];
   document.querySelector = () => null;
+  document.hasFocus = () => true;
   document.getElementById = (id) => (id === "start" ? button : null);
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(script, {
     window,
     document,
     parent: { postMessage },
+    KeyboardEvent: class {
+      constructor(type, options) {
+        this.type = type;
+        Object.assign(this, options);
+      }
+    },
     performance: { now: () => 0 },
     requestAnimationFrame: (fn) => frames.push(fn),
   });
@@ -74,6 +81,7 @@ function child(html, postMessage) {
     let cancelled = false,
       stopped = false;
     window.keydown({
+      type: "keydown",
       key,
       isTrusted: true,
       ...options,
@@ -129,7 +137,7 @@ test("a failed WebGL setup reports an error before the game starts", () => {
 
 // Each host gets a private module instance and three one-file fixtures.
 // A fetch stays pending until the test responds, even after cancellation.
-function host() {
+function host(options) {
   const window = target(),
     requests = [],
     timers = new Set();
@@ -217,7 +225,7 @@ function host() {
     ]),
   );
   catalog.get("mismatch").repo = "https://github.com/example/different-project";
-  const player = api.create(catalog, get);
+  const player = api.create(catalog, get, options);
   assert(!player.has("mismatch"));
   function press(key, options = {}) {
     let cancelled = false;
@@ -387,4 +395,175 @@ test("the crane starts its smaller touch edition on a phone", () => {
   frame.window.load();
   frame.step();
   assert.equal(frame.button.clicks, 1);
+});
+
+test("preview relay uses Shift+Tab for history, leaves inputs alone and remaps X-ray locally", () => {
+  const sent = [];
+  const frame = child(page({ start: "free" }, [documentHTML], "session", origin, true),
+    (d) => sent.push(d.action));
+  for (const target of [{ tagName: "INPUT" }, { tagName: "TEXTAREA" }, { tagName: "SELECT" },
+    { isContentEditable: true }]) {
+    assert(!frame.press("Tab", { target }));
+    assert(!frame.press("Tab", { target, shiftKey: true }));
+  }
+  assert(frame.press("Tab"));
+  assert(frame.press("Tab", { shiftKey: true }));
+  assert(frame.press("Tab", { shiftKey: true, repeat: true }));
+  assert(frame.press("Escape"));
+  assert(!frame.press("Tab", { ctrlKey: true }));
+  assert(!frame.press("Tab", { keyCode: 229 }));
+  const gameKeys = [];
+  const target = {
+    dispatchEvent(e) {
+      assert.equal(e.key, "Tab");
+      assert(e.shiftKey && e.bubbles);
+      // The relayed X-ray key must only reach the game.
+      frame.window[e.type](e);
+      gameKeys.push(e.type);
+    },
+  };
+  assert(frame.press("x", { target, code: "KeyX" }));
+  frame.window.keyup({
+    target, type: "keyup", code: "KeyX", isTrusted: true,
+    preventDefault() {}, stopImmediatePropagation() {},
+  });
+  assert.deepEqual(gameKeys, ["keydown", "keyup"]);
+  assert.deepEqual(sent, ["next", "previous", "exit"]);
+});
+
+test("directory blur releases held game keys once and focus restores Tab", () => {
+  const sent = [], released = [];
+  const frame = child(page({}, [documentHTML], "session", origin, true), (d) => sent.push(d.action));
+  const target = {
+    tagName: "CANVAS",
+    isConnected: true,
+    dispatchEvent(e) {
+      assert(e.bubbles && e.type === "keyup");
+      released.push([e.key, e.code, e.keyCode]);
+    },
+  };
+  frame.press("w", { target, code: "KeyW", keyCode: 87 });
+  frame.press("w", { target, code: "KeyW", keyCode: 87, repeat: true });
+  frame.press("ArrowUp", { target, code: "ArrowUp", keyCode: 38 });
+  frame.press("d", { target, code: "KeyD" });
+  frame.window.keyup({ code: "KeyD" });
+  frame.press("s", { target: { tagName: "INPUT" }, code: "KeyS" });
+  frame.press("Escape", { target });
+  frame.document.hasFocus = () => false;
+  frame.window.blur();
+  frame.press("Tab", { target });
+  frame.press("w", { target, code: "KeyW", keyCode: 87 });
+  frame.window.blur();
+  assert.deepEqual(released, [["w", "KeyW", 87], ["ArrowUp", "ArrowUp", 38]]);
+  assert.deepEqual(sent, ["exit"]);
+  frame.document.hasFocus = () => true;
+  frame.press("Tab", { target });
+  assert.deepEqual(sent, ["exit", "next"]);
+  const legacy = child(page({}, [documentHTML], "s", origin), () => {});
+  assert.equal(legacy.window.blur, undefined);
+});
+
+test("preview honors explicit order, real visit history, fast skips and stale messages", async () => {
+  const changes = [];
+  const h = host({
+    preview: true,
+    order: ["three", "mismatch", "one", "one", "two", "invalid"],
+    onChange: (w) => changes.push(w.id),
+  });
+  h.player.start("one");
+  assert.equal(h.ui.liveCount.textContent, "2 / 3");
+  assert.equal(h.document.activeElement, h.ui.liveNext);
+  assert.equal(h.player.isPlaying(), false);
+  const send = await mount(h);
+  send("ready");
+  assert.equal(h.player.isPlaying(), true);
+  h.player.open("mismatch");
+  assert.equal(h.player.isPlaying(), true);
+  h.player.open("three");
+  assert.equal(h.player.isPlaying(), false);
+  assert(h.press("Tab", { shiftKey: true }));
+  assert(h.requests[1].signal.aborted);
+  assert(h.press("Tab", { repeat: true }));
+  assert(!h.press("Tab", { target: { tagName: "INPUT" } }));
+  assert(!h.press("Tab", { target: { isContentEditable: true } }));
+  assert(!h.press("Tab", { metaKey: true }));
+  assert.deepEqual(changes, ["one", "three", "one"]);
+  assert.equal(h.requests.length, 2, "previous must reuse verified bytes");
+  assert(h.press("Tab"));
+  h.requests[1].respond();
+  const latest = await mount(h);
+  latest("ready");
+  send("previous");
+  send("exit");
+  assert.equal(h.screen.frame.title, "two");
+  latest("next");
+  assert.equal(h.ui.liveTitle.textContent, "three");
+  h.player.previous();
+  await until(() => h.screen.frame?.title === "two", "cached world not mounted");
+  assert.deepEqual(changes, ["one", "three", "one", "two", "three", "two"]);
+  h.player.advance();
+  assert.equal(h.ui.liveTitle.textContent, "three");
+});
+
+test("preview menu keeps its focus on mount, ready and failure, and the world survives Escape", async () => {
+  const events = [];
+  let inMenu = false;
+  const h = host({
+    preview: true,
+    canFocus: () => !inMenu,
+    onMenu() {
+      inMenu = true;
+      h.ui.leave.focus();
+      events.push("menu");
+    },
+    onReady: (w) => events.push("ready " + w.id),
+    onFail: (w) => events.push("failed " + w.id),
+  });
+  h.player.open("three");
+  assert(h.press("Escape", { repeat: true }));
+  assert(!inMenu);
+  assert(h.press("Escape"));
+  assert(inMenu);
+  const send = await mount(h);
+  assert.equal(h.document.activeElement, h.ui.leave);
+  send("ready");
+  send("ready");
+  send("next");
+  h.player.focus();
+  assert(!h.press("Tab"));
+  assert.equal(h.document.activeElement, h.ui.leave);
+  assert(h.player.isPlaying());
+  inMenu = false;
+  h.player.focus();
+  assert.equal(h.document.activeElement, h.screen.frame);
+  send("exit");
+  assert(inMenu && h.dialog.open && h.player.isPlaying());
+  assert.equal(h.screen.frame.title, "three");
+  h.player.advance();
+  const [expire] = h.timers;
+  expire();
+  assert.equal(h.document.activeElement, h.ui.leave);
+  assert(!h.player.isPlaying());
+  assert.deepEqual(events, ["menu", "ready three", "menu", "failed one"]);
+});
+
+test("preview frame history follows jumps, keeps one frame and respects data saver", async () => {
+  const h = host({ preview: true });
+  h.window.matchMedia = () => ({ matches: true });
+  h.window.navigator = { connection: { saveData: true } };
+  h.player.open("two");
+  const first = await mount(h);
+  first("ready");
+  const original = h.screen.frame;
+  assert.equal(h.requests.length, 1);
+  h.player.open("one");
+  assert.equal(h.screen.frame, undefined);
+  const second = await mount(h);
+  second("ready");
+  second("previous");
+  await until(() => h.screen.frame, "cached previous failed to load");
+  assert.equal(h.screen.frame.title, "two");
+  assert.notEqual(h.screen.frame, original);
+  assert.notEqual(h.screen.frame.srcdoc, original.srcdoc);
+  assert.equal(h.requests.length, 2);
 });
