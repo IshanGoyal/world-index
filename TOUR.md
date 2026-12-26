@@ -1,6 +1,6 @@
 # Tab Tourist live tour
 
-Choose [Play tour](https://world-index-seven.vercel.app/#play) to play these five games in sequence. Inside a game, **Tab** moves to the next stop and **Escape** exits. **Open world** takes you to the creator’s version.
+Choose [Play tour](https://tabtourist.com/#play) to start at a random stop on this five-game loop. The player remembers the last world ID in session storage for this tab so it can start elsewhere next time. Choosing a specific game always opens it. Inside a game, **Tab** moves to the next stop and **Escape** exits. **Open world** takes you to the creator’s version.
 
 The [player](src/player.js) downloads the files listed below at launch, checks their Git blob IDs and opens each game in a separate sandboxed frame. It adds a keyboard handler and a content security policy, and clicks the start button where configured. Leaving a stop discards the frame. After a game starts, a desktop browser may fetch the next game’s files in advance. The player skips this step on coarse pointers and connections reporting data saver or 3G and slower. The [MIT notices](#mit-notices) cover code. Each stop lists separate terms for its assets and data.
 

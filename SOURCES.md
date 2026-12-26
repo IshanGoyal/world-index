@@ -37,3 +37,11 @@ We haven't played every world. The source check and usage snapshot are dated. A 
 [Neon Gamewall](https://neongamewall.com/) counts arcade clicks. [VibeGameBox](https://vibegamebox.com/) counts plays and players separately. For each figure, follow the provider link in the details panel. Tab Tourist has no visitor tracking or server-side bookmark storage.
 
 [Send a correction](https://github.com/IshanGoyal/world-index/issues/new) with the listing, the change and a public source.
+
+## What the map counts
+
+Each listing counts once at its primary setting. We use [catalog coordinates](data/catalog.js) and [approximate place centers](src/places.js) for named locations. Multiple neighborhoods in one city share a pin. Oakland and San Francisco have separate counts. Aliases such as New York and New York City count together. We leave fictional, ambiguous and broadly regional settings in the unmapped list.
+
+Warmer dots indicate more worlds in a place. Glows overlap when places are close. Select a dot or check the list for an exact count. The map uses no visitor locations, geocoding service or external tile requests.
+
+The [outline](assets/continents.svg) uses the public domain [Natural Earth 1:110 million country polygons](https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_110m_admin_0_countries.geojson). Coordinates are rounded to a tenth of a degree on an equirectangular map from 84° N to 62° S.

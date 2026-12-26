@@ -11,6 +11,7 @@
     />
     <title>Tab Tourist</title>
     <link rel="stylesheet" href="src/style.css" />
+    <link rel="stylesheet" href="src/map.css" />
     <link rel="icon" href="world.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -44,7 +45,17 @@
           <kbd id="shortcut">/</kbd>
         </div>
         <div class="navtools">
-          <button class="navbtn" id="saved" aria-pressed="false">
+          <button
+            class="navbtn"
+            id="mapToggle"
+            aria-pressed="false"
+            aria-controls="worldMap"
+            title="Explore world coverage"
+          >
+            <span data-icon="globe"></span>
+            Map
+          </button>
+          <button class="navbtn" id="saved" aria-label="Saved" aria-pressed="false">
             <span data-icon="bookmark"></span>
             <span>Saved</span>
             <span id="nSaved"></span>
@@ -110,6 +121,55 @@
         </div>
         <div class="sr" id="announce" role="status" aria-atomic="true"></div>
         <div id="preload" aria-hidden="true" hidden></div>
+      </section>
+      <section hidden id="worldMap" aria-labelledby="mapHeading">
+        <div class="mapTop">
+          <div>
+            <h2 id="mapHeading">World coverage</h2>
+            <p id="mapTotals"></p>
+          </div>
+          <div class="mapScale" aria-label="Color represents the number of worlds per place">
+            <span>1</span>
+            <span class="ramp"></span>
+            <span>9+ worlds</span>
+          </div>
+          <button
+            id="closeMap"
+            class="round"
+            title="Close map"
+            aria-label="Close map"
+            data-icon="close"
+          ></button>
+        </div>
+        <div class="mapBody">
+          <div class="mapOcean">
+            <canvas
+              id="planet"
+              aria-label="Heatmap of indexed worlds. Choose a place in the list to explore."
+              role="img"
+            ></canvas>
+            <div id="mapControls">
+              <button id="zoomIn" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button>
+              <button
+                id="zoomOut"
+                aria-label="Zoom out"
+                title="Zoom out"
+                data-icon="minus"
+              ></button>
+              <button
+                id="zoomHome"
+                aria-label="Reset map"
+                title="Reset map"
+                data-icon="frame"
+              ></button>
+            </div>
+            <button id="unplaced" hidden></button>
+          </div>
+          <section class="mapSide" aria-label="Locations">
+            <div id="mapFocus" aria-live="polite"></div>
+            <div id="mapItems"></div>
+          </section>
+        </div>
       </section>
       <section id="index" aria-labelledby="heading">
         <div class="bar">
@@ -308,6 +368,8 @@
     <script src="src/tour.js"></script>
     <script src="src/telemetry.js"></script>
     <script src="src/player.js"></script>
+    <script src="src/places.js"></script>
+    <script src="src/map.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>

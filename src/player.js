@@ -287,10 +287,29 @@ const LiveTour = (() => {
     const modal = $("player"),
       screen = $("screen"),
       next = $("liveNext");
+    const lastKey = "tab-tourist.last-world";
     let position = 0,
+      offset = 0,
+      lastId,
       active,
       returnTo,
       upcoming;
+
+    // Rotate the reviewed order once per tour. The counter, Back and warmup
+    // all use the same starting point, even when the tour wraps around.
+    const gameAt = (at) => games[(offset + at) % games.length];
+    function randomStart() {
+      if (games.length === 1) return 0;
+      if (lastId == null) {
+        try {
+          lastId = window.sessionStorage?.getItem(lastKey);
+        } catch {
+          // Storage may be blocked. The current page still remembers its last stop.
+        }
+      }
+      const choices = games.filter((game) => game.id !== lastId);
+      return games.indexOf(choices[Math.floor(Math.random() * choices.length)]);
+    }
 
     // Warm at most one stop. Never instantiate a second game or prefetch
     // before a tour starts. Avoid spending a phone's data on a 10 MB shift.
@@ -308,7 +327,7 @@ const LiveTour = (() => {
         /^(slow-2g|2g|3g)$/.test(window.navigator?.connection?.effectiveType)
       )
         return;
-      const game = games[(position + 1) % games.length];
+      const game = gameAt(position + 1);
       const controller = new AbortController();
       upcoming = { game, controller, files: read(game, controller).catch(() => null) };
     }
@@ -352,8 +371,14 @@ const LiveTour = (() => {
     async function load(at, navigation = "start") {
       clear();
       position = (at + games.length) % games.length;
-      const game = games[position],
+      const game = gameAt(position),
         w = byId.get(game.id);
+      lastId = game.id;
+      try {
+        window.sessionStorage?.setItem(lastKey, lastId);
+      } catch {
+        // A failed write only affects the next reload.
+      }
       $("liveTitle").textContent = w.name;
       $("liveMaker").textContent = `${w.place} · ${w.maker}`;
       $("liveHint").textContent = game.hint;
@@ -409,14 +434,12 @@ const LiveTour = (() => {
     }
     function start(id) {
       if (modal.open || !games.length) return;
+      const at = id == null ? 0 : games.findIndex((g) => g.id === id);
+      if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
       modal.showModal();
-      load(
-        Math.max(
-          0,
-          games.findIndex((g) => g.id === id),
-        ),
-      );
+      offset = id == null ? randomStart() : 0;
+      load(at);
     }
     const advance = () => load(position + 1, "next");
     next.onclick = advance;

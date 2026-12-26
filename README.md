@@ -2,7 +2,9 @@
 
 [Browse 257 worlds](https://world-index-seven.vercel.app/) · [Open source](https://world-index-seven.vercel.app/#open=1) · [How we check sources](SOURCES.md)
 
-[Play the tour](https://world-index-seven.vercel.app/#play). Drive down Gran Vía in Madrid. Press **Tab** and you’re in the cab of a container crane in Oakland.
+[Play the tour](https://tabtourist.com/#play). Your first stop is random. If you just left a world, the next tour in this tab starts somewhere else.
+
+[Explore the map](https://tabtourist.com/#map). The two biggest clusters are [San Francisco](https://tabtourist.com/#map=san-francisco) with 14 worlds and [New York City](https://tabtourist.com/#map=new-york-city) with 9. Pick any dot or place to see its games. Search and filters update the map too.
 
 Press **Tab** on arrival or tap **Play tour**. Each press takes you to the next game in the same browser tab. **Esc** returns to the index. Leaving a game resets it. On a phone, tap **Next**. A keyboard works best for the simulators.
 

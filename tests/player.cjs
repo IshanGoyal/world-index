@@ -129,10 +129,11 @@ test("a failed WebGL setup reports an error before the game starts", () => {
 
 // Each host gets a private module instance and three one-file fixtures.
 // A fetch stays pending until the test responds, even after cancellation.
-function host() {
+function host({ random = Math.random, storage, eligible = 3 } = {}) {
   const window = target(),
     requests = [],
     timers = new Set();
+  window.sessionStorage = storage;
   const document = {
     body: {},
     createElement(tag) {
@@ -169,6 +170,7 @@ function host() {
   const context = {
     window,
     document,
+    Math: Object.assign(Object.create(Math), { random }),
     performance: { now: () => window.now ?? 0 },
     crypto,
     Blob,
@@ -218,6 +220,7 @@ function host() {
     ]),
   );
   catalog.get("mismatch").repo = "https://github.com/example/different-project";
+  for (const { id } of games.slice(eligible, -1)) catalog.delete(id);
   const player = api.create(catalog, get);
   assert(!player.has("mismatch"));
   function press(key, options = {}) {
@@ -267,6 +270,85 @@ async function mount(h) {
     });
 }
 
+test("a random entry rotates the entire reviewed order once and keeps retries in place", () => {
+  const names = ["one", "two", "three"];
+  for (const [offset, sample] of [0, 0.5, 0.999999].entries()) {
+    let draws = 0;
+    const h = host({ random: () => (draws++, sample) });
+    h.player.start();
+    h.player.start(); // Starting again while the modal is open must do nothing.
+    for (let i = 0; i <= names.length; i++) {
+      assert.equal(h.ui.liveTitle.textContent, names[(offset + i) % names.length]);
+      assert.equal(h.ui.liveCount.textContent, `${(i % names.length) + 1} / 3`);
+      if (i < names.length) h.ui.liveNext.onclick();
+    }
+    h.ui.livePrev.onclick();
+    h.ui.retry.onclick();
+    assert.equal(h.ui.liveTitle.textContent, names[(offset + 2) % names.length]);
+    assert.equal(h.ui.liveCount.textContent, "3 / 3");
+    h.ui.leave.onclick();
+    h.player.start("two");
+    assert.equal(h.ui.liveTitle.textContent, "two");
+    assert.equal(h.ui.liveCount.textContent, "2 / 3");
+    h.ui.liveNext.onclick();
+    assert.equal(h.ui.liveTitle.textContent, "three");
+    assert.equal(draws, 1);
+    h.ui.leave.onclick();
+  }
+});
+
+test("reload excludes the last visited world, even after advancing beyond the opener", () => {
+  const memory = new Map();
+  const storage = {
+    getItem: (key) => memory.get(key),
+    setItem: (key, value) => memory.set(key, value),
+  };
+  const initial = host({ storage, random: () => 0 });
+  initial.player.start();
+  initial.ui.liveNext.onclick();
+  assert.equal(initial.ui.liveTitle.textContent, "two");
+  initial.ui.leave.onclick();
+  const reload = host({ storage, random: () => 0.49 });
+  reload.player.start();
+  assert.equal(reload.ui.liveTitle.textContent, "one");
+  reload.ui.leave.onclick();
+  reload.player.start("one");
+  assert.equal(reload.ui.liveTitle.textContent, "one");
+  reload.ui.leave.onclick();
+  reload.player.start();
+  assert.equal(reload.ui.liveTitle.textContent, "two");
+  reload.ui.leave.onclick();
+});
+
+test("blocked storage still avoids consecutive starts on the same page", () => {
+  const blocked = () => {
+    throw new Error("storage disabled");
+  };
+  const h = host({ storage: { getItem: blocked, setItem: blocked }, random: () => 0 });
+  h.player.start();
+  assert.equal(h.ui.liveTitle.textContent, "one");
+  h.ui.leave.onclick();
+  h.player.start();
+  assert.equal(h.ui.liveTitle.textContent, "two");
+  h.ui.leave.onclick();
+});
+
+test("a single eligible game can repeat and an unavailable request never opens another", () => {
+  const h = host({ eligible: 1 });
+  h.player.start("mismatch");
+  assert(!h.dialog.open);
+  for (let i = 0; i < 2; i++) {
+    h.player.start();
+    assert.equal(h.ui.liveTitle.textContent, "one");
+    assert.equal(h.ui.liveCount.textContent, "1 / 1");
+    h.ui.leave.onclick();
+  }
+  const empty = host({ eligible: 0 });
+  empty.player.start();
+  assert(!empty.dialog.open);
+  assert.equal(empty.requests.length, 0);
+});
+
 test("only the active frame and current session can switch worlds or exit", async () => {
   const h = host();
   h.player.start("two");
@@ -296,7 +378,7 @@ test("only the active frame and current session can switch worlds or exit", asyn
 
 test("rapid skips abort pending downloads and ignore late responses", async () => {
   const h = host();
-  h.player.start();
+  h.player.start("one");
   assert(!h.press("Tab", { shiftKey: true }));
   assert(h.press("Tab", { repeat: true }));
   assert.equal(h.requests.length, 1);
@@ -320,7 +402,7 @@ test("rapid skips abort pending downloads and ignore late responses", async () =
 
 test("changed bytes and a failed mirror show retry, then reload the same stop", async () => {
   const h = host();
-  h.player.start();
+  h.player.start("one");
   const first = h.requests[0];
   assert.equal(first.credentials, "omit");
   assert.equal(first.referrerPolicy, "no-referrer");
@@ -361,18 +443,20 @@ test("timeout and cancellation restore keyboard access and release the frame", a
 });
 
 test("desktop prefetch never mounts another game and is reused or cancelled", async () => {
-  const h = host();
+  const h = host({ random: () => 0.99 });
   h.window.matchMedia = () => ({ matches: true });
   h.player.start();
   const first = await mount(h);
   assert.equal(h.requests.length, 1);
   first("ready");
   assert.equal(h.requests.length, 2);
-  assert.equal(h.screen.frame.title, "one");
+  assert.equal(h.screen.frame.title, "three");
+  assert.match(h.requests[1].url, /\/sample\/one\//);
   first("next");
   assert.equal(h.requests.length, 2);
   assert(!h.requests[1].signal.aborted);
   const second = await mount(h);
+  assert.equal(h.screen.frame.title, "one");
   second("ready");
   assert.equal(h.requests.length, 3);
   second("exit");
@@ -405,7 +489,7 @@ test("telemetry counts each deliberate request once and excludes prefetch", asyn
   const h = observedHost();
   h.window.matchMedia = () => ({ matches: true });
   h.window.now = 200;
-  h.player.start();
+  h.player.start("one");
   h.player.start();
   const first = await mount(h);
   h.window.now = 290;
@@ -436,7 +520,7 @@ test("telemetry counts each deliberate request once and excludes prefetch", asyn
 
 test("metrics distinguish both timeout phases, failures, retries and runtime errors", async () => {
   const h = observedHost();
-  h.player.start();
+  h.player.start("one");
   const [timeout] = h.timers;
   timeout();
   h.ui.retry.onclick();
@@ -484,7 +568,9 @@ test("the child forwards only the first late error and metrics failures do not b
   frame.window.error();
   assert.deepEqual(actions, ["ready", "error"]);
   const h = host();
-  const broken = () => { throw new Error("unavailable"); };
+  const broken = () => {
+    throw new Error("unavailable");
+  };
   h.window.TourStats = { load: broken, result: broken, crash: broken };
   h.player.start();
   const send = await mount(h);

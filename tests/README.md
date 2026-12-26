@@ -15,8 +15,10 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
 | Combine Japan, Walk and Touch supported | Each result matches all three filters. Ranked only removes worlds with no observation for this sort. |
 | Switch between list and gallery | Keep the same query, order, filters and loaded rows. Random draws from current results. |
-| Press Tab immediately on arrival | Madrid starts in the player. Click Kickflip. The altitude changes. Press Tab while the game has focus. The same browser tab switches to the crane in Oakland. |
-| Verify the [direct play link](https://world-index-seven.vercel.app/#play) | Madrid is playable. Use Next through all five worlds. Confirm each has a working game and one frame, then check wraparound. |
+| Press Tab immediately on arrival | A random game starts at 1 / 5. Play it. Press Tab while the game has focus. The same browser tab switches to the next stop. |
+| Verify the [direct play link](https://world-index-seven.vercel.app/#play) | Use Next through all five worlds. Confirm each has a working game and one frame. Check wraparound. Exit and start a new tour. It should skip the world you just left. |
+| Choose Map and select San Francisco | 14 worlds. Zoom, drag, reset, then try New York City from the list. Reload the link and verify 9 worlds. |
+| Search and filter on the map | Counts match the index. The unmapped list contains only results without a single reliable location. Clear the filters and close the map to return to previews. |
 | Switch while loading | Press Tab twice quickly. No earlier request can replace the last game. Exit while loading and confirm it stays closed. |
 | Launch from the info panel | Search for Under the Street. Choose Play here in the tour. Check the Free dig controls. Exit and check the original query and row. |
 | Turn the network off after loading the index | An uncached build offers retry. Next and Exit remain available. Reconnect and retry. |
