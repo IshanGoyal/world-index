@@ -163,14 +163,24 @@ function artwork(w) {
 }
 const tour = WorldTour.create(worlds, featured);
 const stage = $("featured");
-const player = LiveTour.create(byId, $);
-$("next").hidden = $("next").disabled = !player.available;
-if (!player.available) {
-  $("tourKeys").textContent = "Enter opens the featured world. Arrows browse previews.";
-} else {
-  $("next").title = "Play worlds here. Tab switches worlds.";
-  $("tourKeys").textContent = "Tab starts the live tour. Enter opens this featured world separately. Arrows browse previews.";
+const player = LiveTour.create(byId, $, {
+  onRoster() {
+    updateRoster();
+    if (state.map) render(false);
+    const button = $("dialog").querySelector("[data-live]");
+    if (button && !player.has(button.dataset.live)) button.remove();
+  }
+});
+function updateRoster() {
+  $("next").hidden = $("next").disabled = !player.available;
+  if (!player.available) {
+    $("tourKeys").textContent = "Enter opens the featured world. Arrows browse previews.";
+  } else {
+    $("next").title = "Play worlds here. Tab switches worlds.";
+    $("tourKeys").textContent = "Tab starts the live tour. Enter opens this featured world separately. Arrows browse previews.";
+  }
 }
+updateRoster();
 let mapView;
 function mapEntry(w) {
   const open = player.has(w.id)

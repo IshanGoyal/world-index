@@ -31,3 +31,11 @@ for (const [dir, allowed] of [
   }
 }
 console.log("Published the static site without tests, workflows or operations scripts.");
+
+// Local builds remain offline unless explicitly opted in. On Vercel, set
+// WORLD_MIRROR=0 to serve only the original, integrity-checked fallback.
+const { enabled, mirror } = require("./mirror.cjs");
+if (enabled(process.env)) {
+  mirror(output).then(report => console.log("Reviewed world mirror:", report))
+    .catch(error => { console.error(error); process.exitCode = 1; });
+}

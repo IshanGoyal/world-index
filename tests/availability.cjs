@@ -2,9 +2,13 @@
 
 const { setTimeout: delay } = require("node:timers/promises");
 const origin = "https://tabtourist.com";
+const html = /^text\/html(?:\s*;|$)/i;
+const script = /^(?:application|text)\/(?:java|ecma)script(?:\s*;|$)/i;
 const targets = [
-  ["/", /^text\/html\b/i, ["<title>Tab Tourist</title>", 'src="src/player.js"', 'src="play/play.js"', 'id="directory"', 'id="liveNext"']],
-  ["/src/player.js", /^(?:application|text)\/(?:java|ecma)script\b/i, ["const LiveTour =", "function create(", "lineup"]],
+  ["/", html, ["<title>Tab Tourist</title>", 'src="src/player.js"', 'src="play/play.js"', 'id="directory"', 'id="liveNext"']],
+  ["/src/player.js", script, ["const LiveTour =", "function create(", "lineup"]],
+  ["/catalog.html", html, ['id="q"', 'id="worldMap"', 'src="data/catalog.js"', 'src="src/app.js"']],
+  ["/play/play.js", script, ["LiveTour.create(", "Travel.sharedId(", "player.start("]],
 ];
 
 class Blocked extends Error {}
@@ -47,7 +51,7 @@ async function checkAvailability(request = fetch, sleep = delay) {
 module.exports = { checkAvailability };
 if (require.main === module) {
   checkAvailability().then(({ retried }) => {
-    console.log("Homepage and player available over HTTPS" + (retried ? " after one retry." : "."));
+    console.log("Homepage, catalog and player scripts available over HTTPS" + (retried ? " after one retry." : "."));
   }).catch((error) => {
     console.error("::error::" + error.message);
     process.exitCode = 1;

@@ -6,25 +6,42 @@ Production runs from main on Vercel. Each Vercel build runs the offline suites b
 
 | Check | Latest result | Scope |
 | --- | --- | --- |
-| [Availability](https://github.com/IshanGoyal/world-index/actions/workflows/availability.yml) | [![Availability](https://github.com/IshanGoyal/world-index/actions/workflows/availability.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/availability.yml) | Every five minutes as scheduled. HTTPS, homepage and player content with one retry. |
-| [Catalog](https://github.com/IshanGoyal/world-index/actions/workflows/health.yml) | [![Catalog](https://github.com/IshanGoyal/world-index/actions/workflows/health.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/health.yml) | Hourly at minute 17. Chromium checks www, map, catalog, search, security headers and telemetry scripts. |
-| [Production gameplay](https://github.com/IshanGoyal/world-index/actions/workflows/live-tour.yml) | [![Production gameplay](https://github.com/IshanGoyal/world-index/actions/workflows/live-tour.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/live-tour.yml) | Vercel success status for current main, daily at 16:43 UTC and manual. Game launches, controls, navigation and exit on desktop and touch. |
+| [Availability](https://github.com/IshanGoyal/world-index/actions/workflows/availability.yml) | [![Availability](https://github.com/IshanGoyal/world-index/actions/workflows/availability.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/availability.yml) | Scheduled every five minutes. Checks HTTPS responses and content markers for the homepage, catalog and both player scripts. One retry per run. |
+| [Catalog](https://github.com/IshanGoyal/world-index/actions/workflows/health.yml) | [![Catalog](https://github.com/IshanGoyal/world-index/actions/workflows/health.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/health.yml) | Hourly at minute 17. Chromium checks www, core assets, world health, map, directory, search, headers and telemetry scripts. |
+| [Production gameplay](https://github.com/IshanGoyal/world-index/actions/workflows/live-tour.yml) | [![Production gameplay](https://github.com/IshanGoyal/world-index/actions/workflows/live-tour.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/live-tour.yml) | On Vercel success for current main, every four hours at minute 43 UTC and on manual dispatch. Tests desktop and emulated touch gameplay, including recovery probes. |
 | [Build checks](https://github.com/IshanGoyal/world-index/actions/workflows/test.yml) | [![Build checks](https://github.com/IshanGoyal/world-index/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/test.yml) | Catalog integrity, review inventory, browser isolation, telemetry and monitor tests on pushes to main and pull requests. |
-| [Pre-release gameplay](https://github.com/IshanGoyal/world-index/actions/workflows/tour.yml) | [![Pre-release gameplay](https://github.com/IshanGoyal/world-index/actions/workflows/tour.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/tour.yml) | Desktop and touch exercise the candidate code and its reviewed game sources before promotion. |
+| [Pre-release gameplay](https://github.com/IshanGoyal/world-index/actions/workflows/tour.yml) | [![Pre-release gameplay](https://github.com/IshanGoyal/world-index/actions/workflows/tour.yml/badge.svg?branch=main)](https://github.com/IshanGoyal/world-index/actions/workflows/tour.yml) | Desktop and touch play the built site with external game hosts blocked. |
 
-## Responding to an alert
+An hourly incident watch and a daily 9 a.m. Pacific operations digest supplement these checks. GitHub can delay or skip scheduled runs. Check timestamps and investigate gaps. A green badge does not guarantee five-minute coverage. There is no independent Better Stack monitor yet.
 
-Scheduled Actions can be delayed or skipped. Check timestamps and investigate missing checks separately. A blocked synthetic client can reflect a firewall decision. Confirm in a regular browser before declaring an outage. GitHub notifications depend on the recipient’s Actions settings.
+## Pause or restore one world
 
-For a failed world, inspect the source mirrors and the last known good revision. After two visible online startup failures within five minutes, the affected browser tab skips that title for five minutes. A deliberate retry can restore it earlier. A single visitor cannot disable a title for everyone. For a confirmed outage, set `disabled: true` on that title in `src/player.js`, ship through a reviewed change and keep its original link available. Remove the flag in a tested change after recovery.
+1. Confirm the failure on the public site. Inspect the latest production gameplay summary, the [mirror manifest](https://tabtourist.com/_worlds/manifest.json) and the original source. Identify the 12-character ID in [the review inventory](scripts/live-worlds.json).
+2. Edit [state.json on tour-health](https://github.com/IshanGoyal/world-index/blob/tour-health/state.json) directly on that branch. Add the ID once to `manual` and preserve all other fields. Commit only the data change. If another edit wins, reload the latest file before trying again.
+3. Check [world health](https://tabtourist.com/api/world-health) for the ID in both `manual` and `paused`. Visible production tabs poll every 20 seconds. Allow for caching. Verify the tour skips that world and the original link still opens. With all titles paused, the homepage falls back to the catalog.
+4. After testing the fix, remove the ID from `manual`. If an automatic incident remains, let the recovery probes clear it or remove only that ID from `automatic` after verification. Preserve `lastRun`. Start a **new** production gameplay run on main and confirm the result.
+
+The health feed controls availability. A new visitor can still load the static roster if the feed is slow or unavailable. Existing tabs retain known manual pauses during outages and drop stale automatic pauses after ten minutes without a fresh answer. For a lasting removal set `disabled: true` in [the player](src/player.js) and release through a tested PR.
+
+### Automatic recovery
+
+Two visible online startup failures within five minutes cause a five-minute skip on that page alone. A successful retry clears it. Only the isolated `record-health` job can update shared state automatically.
+
+- A pause requires two distinct production runs within 12 hours. Desktop and touch must report the same launch or input failure for that world in each run, with another active world passing on both devices. A site-wide failure cannot pause every world.
+- Two paired recovery passes within 12 hours clear the automatic pause. Probes override only the affected automatic pause in a disposable browser session. They never reopen a manually paused world.
+- Reruns, stale player revisions, missing device samples and runs begun before a state edit do not qualify. Healthy runs with no state change make no commit. The state branch is separate from application deployments.
 
 ## Shipping a change
 
-Require a pull request to main, disallow force pushes and deletion, and require `catalog-and-interface`, `browser (desktop)` and `browser (touch)`. Verify the repository and project settings separately. The code alone cannot enforce branch protection. Use only checks that run on every candidate for promotion. Never make a test of the already-published site a prerequisite for publishing it. Following a rollback, manually rerun the public workflows. On the next successful Vercel status the live test will compare the deployed player with the pushed revision.
+[Main protection](https://github.com/IshanGoyal/world-index/settings/rules/30550540) requires an up-to-date pull request with `catalog-and-interface`, `browser (desktop)` and `browser (touch)` passing. Force pushes and deletions are blocked. Production probes run separately after deployment.
 
-A catalog listing alone cannot enable play. Review the source, dependencies and assets. Record license and attribution evidence in TOUR.md and the exact inventory in scripts/live-worlds.json. Add interaction coverage. Run `node scripts/live-worlds.cjs` to check the review record. Manual permission review remains necessary.
+Review source, dependencies, assets and redistribution rights before adding a playable build. Record credits in [TOUR.md](TOUR.md), pin the inventory in [live-worlds.json](scripts/live-worlds.json), add interaction tests and separately approve the exact revision in [mirror.cjs](scripts/mirror.cjs). Run `node scripts/live-worlds.cjs` to validate the records.
+
+The build verifies each Git blob before publishing a complete world as immutable `.bin` files. [The manifest](https://tabtourist.com/_worlds/manifest.json) lists IDs, hashes and byte counts. An upstream failure can leave a world out of the mirror. Compare the manifest with the build log and inventory. The player verifies bytes from the local mirror, then tries raw GitHub and jsDelivr if needed. Set `WORLD_MIRROR=0` for a new build to disable mirroring. This leaves the player dependent on upstream hosts.
 
 ## Reading the data
+
+Compare the current billing cycle in [Project usage](https://vercel.com/ishans-projects-1c32dd24/world-index/usage) with the $50 planning budget. Investigate crossings of $25, $37.50 and $50. Check transfer by path, function invocations and build usage before changing the player. Keep estimates before credits separate from billed amounts. Use alerts only. A spending spike should never automatically take the site offline.
 
 Use [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/analytics) for visitors, acquisition, device mix and these events. Treat visits and interactions as estimates. Content blockers, browser privacy signals and closed tabs can leave gaps. Web Analytics events are metered. The site limits custom events to 100 per document.
 
@@ -35,6 +52,10 @@ Use [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/anal
 | world_load | An in-page play request. Filter action to start for tour starts. Next, previous and retry are additional requests. Prefetch is excluded. |
 | world_result | One outcome per observed attempt. Group by world, outcome and elapsed time. Ready marks the player's startup signal. Skipped means the visitor moved on or exited during startup. |
 | world_crash | First error reported by a game after ready. Some are recoverable. |
+
+For the homepage, group `world_result` by `action` and `path`. Compare the share of `next` arrivals under two seconds for cached, prefetched and cold worlds. `transfer`, `graphics` and `switchTime` are latency buckets. The local `world-ready` measurement includes precise timings and handoff time. GitHub's `TOUR_RESULT` rows measure synthetic Chromium runs. Keep them separate from visitor metrics.
+
+**Second-world rate** is the number of ready events with `arrival=second` divided by those with `arrival=first`. A document records each milestone once. A second distinct world must become ready. Reloading starts a new observation. This metric cannot establish unique visitors, input or time spent playing.
 
 Calculate startup success as ready divided by ready plus errors and timeouts. Exclude skips. Check skips and missing results separately. A spike in download_error or download_timeout suggests source availability, a content mismatch or connectivity. Check the pinned files and mirrors before updating any hashes. For startup_error or graphics_timeout, compare browser and device groups and reproduce the game in a browser.
 
@@ -47,4 +68,4 @@ Calculate startup success as ready divided by ready plus errors and timeouts. Ex
 3. For a bad release, restore the last healthy production deployment in [Deployments](https://vercel.com/ishans-projects-1c32dd24/world-index/deployments) and revert the offending change on main. Rerun the checks. Dashboard firewall changes are independent of a deployment rollback.
 4. For scanner traffic or unusual load, compare request paths, response codes and firewall actions. The deployment rejects common secret and CMS probes and write methods to static resources. Preserve read access and the Vercel collection endpoints. Review any new routes before adding forms or APIs.
 
-Run `node --test tests/{index,player,telemetry,live-worlds,tour-target.test,availability.test}.cjs` in Bash or Zsh before publishing a change.
+See [the test walkthrough](tests/README.md) for offline checks and release rehearsal.

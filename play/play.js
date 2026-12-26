@@ -28,7 +28,7 @@
     location.replace("catalog.html" + (Travel.catalogRoute(location.hash) ? location.hash : ""));
     return;
   }
-  const live = w => ids.includes(w.id);
+  const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
   const badges = {
     "578a079f09ec": ["car","#efb1fc",-8], "5c0c18eb5431":["ship","#95d9ff",8],
     d732d04c8f02:["hall","#ffb693",-6], fadf3be5590b:["bridge","#a4edc1",7],
@@ -121,6 +121,7 @@
     </${tag}>`;
   }
   function stamp(w,i) {
+    if (!live(w)) return tile(w,i);
     const [symbol,color,angle]=badges[w.id]||["world","#eebcff",5];
     return `<button class="stamp" data-world="${w.id}" id="result-${i}" role="option" style="--stamp:${color};--angle:${angle}deg">
       <span>${svg(symbol)}<b>${plain(w.place)}</b></span><small>${plain(w.name)}</small></button>`;
@@ -231,7 +232,11 @@
     timer=setTimeout(()=>$("notice").hidden=true,1800);
   }
   const player=LiveTour.create(byId,$,{
-    preview:true,order:ids,canFocus:()=>dir.hidden && $("copy").hidden,
+    preview:true,measure:true,order:ids,canFocus:()=>dir.hidden && $("copy").hidden,
+    onRoster(){
+      if(!dir.hidden)render();
+      else rendered=false;
+    },
     onMenu:()=>setMenu(true),
     onChange(w){
       active=w;measure=performance.now();
@@ -244,11 +249,11 @@
         $("leave").querySelector("img").animate?.([{transform:"translateY(0)"},{transform:"translateY(-2px)"},{transform:"translateY(0)"}],{duration:180});
       }
     },
-    onReady(w){
+    onReady(w,timing){
       passport.stamp(w.id);
       if(!dir.hidden && pass)render();
       performance.clearMeasures?.("world-ready");
-      try {performance.measure("world-ready",{start:measure,detail:{id:w.id}});} catch {}
+      try {performance.measure("world-ready",{start:measure,detail:{id:w.id,...timing}});} catch {}
     }
   });
   $("leave").onclick=()=>setMenu(dir.hidden);

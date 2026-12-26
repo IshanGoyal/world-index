@@ -10,7 +10,7 @@ function visit({ url = root + "?key=private#q=private", preferences = {}, sample
   const window = {}, scripts = [];
   const context = vm.createContext({
     window, navigator: preferences, location: new URL(url), Math: { random: () => sample },
-    catalog: { worlds: [{ id: "demo", name: "Test World" }] },
+    catalog: { worlds: [{ id: "demo", name: "Test World" }, {id:"elsewhere", name:"Second"}] },
     document: {
       createElement: () => ({ dataset: {} }),
       head: { appendChild(script) {
@@ -39,6 +39,25 @@ test("one sanitized page view per document and sampled performance", () => {
   assert.equal(window.vaq[1][0], "pageview");
   assert.equal(window.vaq[1][1].path, "/");
   assert.equal(visit().scripts.length, 1);
+});
+
+test("prepared switches use bounded existing results, and only distinct arrivals count", () => {
+  const {stats, window} = visit();
+  const timing = {action:"next",path:"primed",download:0,graphics:211.25, url:"private"};
+  stats.result("demo","skipped",50,timing);
+  stats.result("demo","ready",211.25,timing);
+  stats.result("demo","ready",211.25,timing);
+  stats.result("elsewhere","ready",211.25,timing);
+  stats.result("demo","ready",211.25,timing);
+  stats.result("demo","ready",100,{...timing,path:"private"});
+  const events = window.vaq.slice(2).map(([,v])=>v.data);
+  assert.equal(events.length,6);
+  assert.deepEqual(Array.from(events,v=>v.arrival),[undefined,"first",undefined,"second",undefined,undefined]);
+  assert.equal(events[1].graphics,"100-500ms");
+  assert.equal(events[1].transfer,"under_100ms");
+  assert.equal(events[1].action,"next");
+  assert.equal(events[5].path,undefined);
+  assert(!/private|211\.25/.test(JSON.stringify(events)));
 });
 
 test("no script on previews, file copies, test browsers or opted-out visits", () => {

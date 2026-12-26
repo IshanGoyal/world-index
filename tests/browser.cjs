@@ -6,14 +6,16 @@
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { chromium } = require("playwright");
-const { tourTarget, productionRequest, activeStops, rotation } = require("./tour-target.cjs");
+const { tourTarget, productionRequest, tourPlan, recoveryState, rotation } = require("./tour-target.cjs");
+const { sample, publish } = require("./monitor.cjs");
 const { base, production } = tourTarget(process.argv[3]);
 const promoting = production && process.env.VERIFY_DEPLOYED_PLAYER === "true";
 
 class DeploymentMismatch extends Error {}
 class Blocked extends Error {}
+class LaunchFailure extends Error {}
 
-async function play(browser, mobile) {
+async function play(browser, mobile, results, probe = null) {
   const viewport = mobile ? { width: 390, height: 844 } : { width: 960, height: 600 };
   const context = await browser.newContext({
     viewport,
@@ -23,14 +25,22 @@ async function play(browser, mobile) {
     acceptDownloads: false,
   });
   let collectorRequested = false;
+  let isolatedHealth;
   // Routing disables the HTTP cache. Check a fresh player response on both
   // pages, including when the local server would otherwise return a 304.
   await context.route("**/*", (route) => {
-    if (!production) return route.continue();
     const req = route.request();
     const url = new URL(req.url());
+    if (!production) {
+      if (process.env.MIRROR_ONLY === "1" && url.origin !== new URL(base).origin) return route.abort();
+      return route.continue();
+    }
     if (/^\/_vercel\/(?:insights|speed-insights)\//.test(url.pathname)) collectorRequested = true;
-    return productionRequest(req.url(), req.method()) ? route.continue() : route.abort();
+    if (!productionRequest(req.url(), req.method())) return route.abort();
+    // Override only the selected automatic pause in an isolated recovery
+    // session. Requests for game files still use the real public network.
+    if (isolatedHealth && url.href === base + "api/world-health") return route.fulfill({ json: isolatedHealth });
+    return route.continue();
   });
   const page = await context.newPage();
   page.setDefaultTimeout(45000);
@@ -61,6 +71,7 @@ async function play(browser, mobile) {
     checkResponse(response);
     const expectedPage = base + (!legacy && (map || fallback) ? "catalog.html" : "");
     if (fallback) await page.waitForURL(expectedPage, { waitUntil: "domcontentloaded" });
+    if (production && !legacy) await page.evaluate(async () => { await LiveTour.healthReady; });
     const heading = await page.title();
     if (/security checkpoint|just a moment/i.test(heading)) throw new Blocked("Firewall checkpoint");
     if (map || fallback || legacy) assert.equal(heading, "Tab Tourist");
@@ -69,9 +80,11 @@ async function play(browser, mobile) {
     assert(await page.evaluate(() => navigator.webdriver), "Expected an automated browser");
     assert(!collectorRequested, "Automated visit attempted to load telemetry");
     checkResponse(playerScript);
-    if (promoting) {
+    if (production) {
       const expected = readFileSync(require.resolve("../src/player.js"));
-      if (!(await playerScript.body()).equals(expected))
+      const current = (await playerScript.body()).equals(expected);
+      results.current = results.current !== false && current;
+      if (promoting && !current)
         throw new DeploymentMismatch("Published player differs from main. Check the production alias or a newer promotion.");
     }
   }
@@ -136,9 +149,29 @@ async function play(browser, mobile) {
       control: 'canvas[aria-label="Excavator operator view"]',
       async play() {
         if (!mobile) await action(game.getByRole("button", { name: "Change camera" }));
+        // The live badge reflects the machine's control mode. Respect either
+        // starting preference and require a real change after the tap/click.
+        const badge = game.locator("#pilot-badge strong");
+        await badge.filter({ hasText: /^(Pro|Junior)$/ }).waitFor({ timeout: 6000 });
+        const expected = (await badge.textContent()) === "Pro" ? /^Junior$/ : /^Pro$/;
+        await action(game.locator('#shortcuts button[data-action="pilot"]'));
+        await badge.filter({ hasText: expected }).waitFor({ timeout: 6000 });
       },
     },
-    { id: "573e980c10b0", name: "Night Patrol", control: "#waveN" },
+    {
+      id: "573e980c10b0",
+      name: "Night Patrol",
+      control: "#waveN",
+      async play() {
+        // The overlay class changes synchronously. Its opacity and the
+        // animated status tag depend on frames from the software renderer.
+        const goggles = game.locator("#nvg.on");
+        assert.equal(await goggles.count(), 0);
+        if (mobile) await action(game.locator("#tNvg"));
+        else await game.locator("#app canvas").press("n", { timeout: 6000 });
+        await goggles.waitFor({ state: "attached", timeout: 6000 });
+      },
+    },
   ];
   async function verify(name, control) {
     stage = "loading " + name;
@@ -150,7 +183,7 @@ async function play(browser, mobile) {
       page.locator("#loading").waitFor({ state: "hidden", timeout: 125000 }),
       retry.waitFor({ state: "visible", timeout: 125000 }),
     ]);
-    assert(!(await retry.isVisible()), "game failed to start");
+    if (await retry.isVisible()) throw new LaunchFailure("game failed to start");
     assert.equal(await page.locator("#screen iframe").count(), 1);
     assert.equal(await page.locator("#screen iframe").getAttribute("title"), name);
     assert.equal(context.pages().length, 1);
@@ -165,6 +198,32 @@ async function play(browser, mobile) {
     }
     stage = "playing " + name;
     console.log(prefix, "playing", name);
+  }
+
+  async function observe(stop, entry, started, position) {
+    let controlsMs, timing, outcome = "probe_failed";
+    try {
+      await verify(stop.name, stop.control);
+      controlsMs = performance.now() - started;
+      // Older deployments may not emit the player measurement yet.
+      timing = await page.evaluate(() => {
+        const detail = performance.getEntriesByName("world-ready", "measure").at(-1)?.detail;
+        if (!detail) return null;
+        const {id, path, total, handoff, download, graphics} = detail;
+        return {id, path, total, handoff, download, graphics};
+      });
+      if (position) assert.equal(await count.textContent(), position);
+      outcome = "input_failed";
+      if (entry !== "direct") await stop.play?.();
+      outcome = "passed";
+    } catch (error) {
+      // Only a visible game retry message or failed game input is a world
+      // fault. Navigation, selectors, counters and deployment checks are not.
+      if (error instanceof LaunchFailure) outcome = "launch_failed";
+      throw error;
+    } finally {
+      results.rows.push(sample(stop, entry, controlsMs, timing, outcome));
+    }
   }
 
   async function browse(resume) {
@@ -192,6 +251,21 @@ async function play(browser, mobile) {
   }
 
   try {
+    if (probe) {
+      const stop = controlsByGame.find(candidate => candidate.id === probe.id);
+      assert(stop, "Unknown probe target");
+      stage = "rechecking " + stop.name;
+      const state = await context.request.get(base + "api/world-health", { maxRedirects: 0, timeout: 5000 });
+      checkResponse(state);
+      const health = await state.json();
+      if (probe.entry === "recovery") isolatedHealth = recoveryState(health, stop.id);
+      else assert(!health.paused.includes(stop.id));
+      const started = performance.now();
+      await open("#world=" + stop.id);
+      await observe(stop, probe.entry, started);
+      assert(!collectorRequested, "Probe attempted to load telemetry");
+      return;
+    }
     // Test a real pointer on the canvas, then reach a second city without it.
     await open("#map");
     stage = "checking the map";
@@ -237,8 +311,19 @@ async function play(browser, mobile) {
     console.log(prefix, "map selection, zoom, reset and city link passed");
     // Read the deployed inventory before going to the root, since the root
     // can send users straight back to the catalog during a full pause.
-    const roster = await page.evaluate(() => LiveTour.lineup.map(({ id, disabled }) => ({ id, disabled })));
-    const stops = activeStops(roster, controlsByGame);
+    const { roster, paused, manual } = await page.evaluate(async () => {
+      await LiveTour.healthReady;
+      return {
+        roster: LiveTour.lineup.map(({ id, disabled }) => ({ id, disabled })),
+        paused: LiveTour.paused?.() ?? [],
+        manual: LiveTour.manual?.() ?? [],
+      };
+    });
+    const { reviewed, stops, excluded, recovery } = tourPlan(roster, controlsByGame, paused, manual);
+    results.paused = excluded;
+    results.recovery = recovery;
+    results.active = stops.map(stop => stop.id);
+    const total = reviewed.length;
     const start = page.locator("#next");
     if (!stops.length) {
       assert(await start.isDisabled() || !(await start.isVisible()));
@@ -256,6 +341,7 @@ async function play(browser, mobile) {
     }
     stage = "starting the tour";
     await page.goto("about:blank");
+    let started = performance.now();
     await open();
     if (legacy) {
       assert.equal(await page.locator("iframe").count(), 0);
@@ -266,39 +352,43 @@ async function play(browser, mobile) {
     await page.locator("#player[open]").waitFor();
     await title.waitFor({ state: "attached" });
     const opening = await title.textContent();
+    // The counter preserves the original position of each reviewed title
+    // during temporary pauses. The actual tour must skip those positions.
+    const order = rotation(reviewed, opening);
     for (const [i, stop] of rotation(stops, opening).entries()) {
-      await verify(stop.name, stop.control);
-      assert.equal(await count.textContent(), `${i + 1} / ${stops.length}`);
-      await stop.play?.();
+      await observe(stop, i ? "next" : "first", started, `${order.indexOf(stop) + 1} / ${total}`);
       if (stops.length === 1) break;
+      started = performance.now();
       if (mobile) await action(next);
       else await page.keyboard.press("Tab");
     }
     stage = "checking wraparound and exit";
     await page.getByText(opening, { exact: true }).and(title).waitFor({ state: "attached" });
-    assert.equal(await count.textContent(), `1 / ${stops.length}`);
+    assert.equal(await count.textContent(), `1 / ${total}`);
     await browse(false);
 
     // Force a fresh document in the same tab. A fragment-only navigation
     // would keep the previous player's in-memory history alive.
     stage = "opening the direct play link";
     await page.goto("about:blank");
+    started = performance.now();
     await open("#play");
     await page.locator("#player[open]").waitFor();
     await title.waitFor({ state: "attached" });
     const direct = await title.textContent();
-    if (stops.length > 1) assert.notEqual(direct, opening);
+    if (stops.length > 1 && !excluded.length) assert.notEqual(direct, opening);
     const stop = stops.find((entry) => entry.name === direct);
     assert(stop, "unrecognized direct play world: " + direct);
-    await verify(stop.name, stop.control);
+    await observe(stop, "direct", started, `1 / ${total}`);
     stage = "returning to the catalog";
-    assert.equal(await count.textContent(), `1 / ${stops.length}`);
     assert.equal(new URL(page.url()).hash, "");
     await browse(true);
     assert.equal(context.pages().length, 1);
     assert(!collectorRequested, "Automated visit attempted to load telemetry");
     console.log(prefix, legacy ? "returned to index" : "opened the directory and resumed the same game");
   } catch (error) {
+    if (error instanceof DeploymentMismatch || error instanceof Blocked || collectorRequested)
+      results.current = false;
     // Never include remote text or headers in public logs. A missing page
     // should fail immediately instead of timing out again in the reporter.
     if (production && !(error instanceof DeploymentMismatch)) {
@@ -318,12 +408,32 @@ async function play(browser, mobile) {
     const mode = process.argv[2];
     const devices = mode === "desktop" ? [false] : mode === "touch" ? [true] : [true, false];
     for (const mobile of devices) {
+      const results = { rows: [], paused: [], recovery: [], active: [] };
+      let passed = false;
       try {
-        await play(browser, mobile);
+        await play(browser, mobile, results);
+        passed = true;
       } catch (error) {
         console.error(error);
         process.exitCode = 1;
       }
+      if (!production) continue;
+      // Isolate remaining titles after an interrupted run. Never replace
+      // a failed sample with a retry. The primary job still fails above.
+      const missing = results.active.filter(id => !results.rows.some(row => row.id === id));
+      for (const id of [...missing, ...results.recovery]) {
+        if (!results.current) break;
+        const entry = results.paused.includes(id) ? "recovery" : "check";
+        try {
+          await play(browser, mobile, results, { id, entry });
+        } catch {
+          const existing = results.rows.find(row => row.id === id && row.entry === entry);
+          if (!existing) results.rows.push(sample({ id, name: id }, entry, null, null, "probe_failed"));
+          else if (existing.outcome === "passed") existing.outcome = "probe_failed";
+          console.warn("Isolated probe did not pass for " + id);
+        }
+      }
+      publish(mobile ? "touch" : "desktop", results.rows, passed, results.paused, results.current);
     }
   } finally {
     await browser.close();
