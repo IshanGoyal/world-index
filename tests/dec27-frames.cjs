@@ -14,7 +14,7 @@ async function visit(i,rules) {
   let browser,timer;
   try {
     if(!target)throw Error("dns");
-    browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,timeout:9500,
+    browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,timeout:24000,
       env:{HOME:process.env.HOME,PATH:process.env.PATH,LANG:"en_US.UTF-8"},
       args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic","--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
         "--host-resolver-rules="+[target,...rules,"MAP * ~NOTFOUND"].join(", ")]});
@@ -27,7 +27,7 @@ async function visit(i,rules) {
       if(q.url()==="https://tabtourist.com/"&&q.isNavigationRequest()&&!q.frame().parentFrame())return route.fulfill({contentType:"text/html",body:'<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0">'});
       return ++count<=680&&bytes<124000000&&allowed(q,site)?route.continue():route.abort();
     });
-    const p=await ctx.newPage();p.setDefaultTimeout(11000);
+    const p=await ctx.newPage();p.setDefaultTimeout(16000);
     p.on("popup",q=>q.close().catch(()=>{}));
     p.on("response",s=>{
       const headers=s.headers();bytes+=Number(headers["content-length"])||0;
@@ -60,7 +60,7 @@ async function visit(i,rules) {
     const siteStill=()=>{const u=new URL(f.url());return u.origin===site.origin&&u.pathname===site.pathname&&u.search===site.search};
     row.before=await state(); if(row.before.blocked){await pause(4200);row.settled=await state();if(row.settled.blocked)return;}
     const shot=async(label)=>{
-      if(!siteStill()||(await state()).blocked)return; const frame=await p.screenshot({type:"jpeg",quality:42,timeout:12000}).catch(()=>null); if(!frame)return;
+      if(!siteStill()||(await state()).blocked)return; const frame=await p.screenshot({type:"jpeg",quality:34,timeout:20000}).catch(()=>null); if(!frame)return;
       const data=frame.toString('base64');
       for(let j=0;j<data.length;j+=6800)console.log("SCENE "+i+" "+label+" "+(j/6800)+" "+data.slice(j,j+6800));
     };
@@ -72,7 +72,7 @@ async function visit(i,rules) {
        if(dx||dy)for(let j=1;j<=8;j++){await pause(70);await send("touchMove",x+dx*j/8,y+dy*j/8)}
        await pause(duration);await send("touchEnd");
     };
-    const act=el=>touch?el.tap({timeout:10000}):el.click({timeout:10000});
+    const act=el=>touch?el.tap({timeout:13000}):el.click({timeout:13000});
     const holdButton=async(text,ms)=>{
       const button=f.getByText(text,{exact:true}).first();
       const b=await button.boundingBox();if(!b)return;
@@ -112,59 +112,31 @@ async function visit(i,rules) {
        }
        return true;
     };
-    if(i===1){
-       row.start=await interact(f.locator('#cover-explore'));
-       await pause(2100);if(!await okay())return;
-       row.active=await state();row.controls=await list();await shot("entered");
-       if(!row.start)return;
-       if(await choose(/^Harrison Boulevard\b/i))row.place="Harrison";
-       else if(await choose(/^(Kansas City|Kauffman Stadium|Harrison|Ewing.s home|Farmhouse|Kauffman Center|The farm|19[12]\d .{0,20}(?:Missouri|Kansas))/i))row.place="Landmark";
-       await pause(4600);
-       for(let j=0;j<10;j++){const s=await state();if(s.blocked)return;if(s.canvas&&!s.loading&&!s.text.includes("Opening the view"))break;await pause(1100)}
-       row.idle=await state();row.views=await list();await shot("idle");if(!await okay())return;
-       row.input=await look()?"drag":null;
-       await pause(1400);row.after=await state();await shot("after");if(!await okay())return;
-       if(touch)row.secondary=await choose(/^(?:All views|Show all views|Views|All places|Free walk|Walk freely)\b/i);
-       else {const el=await f.frameElement();await el.focus();await el.dispose();row.secondary="V";await p.keyboard.press("v")}
-       await pause(1600);row.more=await state();row.picks=await list();await shot("views");
-       if(!await okay())return;
-       if(await choose(/^(Kauffman Stadium|Harrison Boulevard|Kauffman Center|The farm|The ballpark|The barn|The front door)\b/i)){
-          await pause(3200);row.changed=await state();await shot("new");
-       }
-       return;
-    }
-
-    if(i===0){
-      const start=f.getByText(/^Free drive$/i).first();
-      for(let j=0;j<25;j++){
-        if(!await okay())return;
-        const status=await state();
-        if(!status.loading&&(!status.text.includes("Loading Kitwe")||await start.isVisible()))break;
-        await pause(1550);
-      }
-      row.mode=await state();row.options=await list();
-      await shot("ready");
-      row.start=await choose(/^Free drive\b/i);
-      await pause(3200);if(!await okay())return;
+    if(i===2){
+      row.start=await choose(/^Begin the siege\b/i);
+      if(!row.start)return;
+      await pause(3800);if(!await okay())return;
       row.active=await state();row.controls=await list();await shot("entered");
-      if(!row.active.canvas)return;
-      if(touch){
-         const go=f.getByText("↑",{exact:true}).first();
-         if(await safe(go)){
-           const b=await go.boundingBox();
-           if(b){row.input="up";await holdTouch(b.x+b.width/2,b.y+b.height/2,5000)}
-         }
-      }else{
-         const el=await f.frameElement();await el.focus();await el.dispose();row.input="W";await holdKey("w",5600)
-      }
-      await pause(250);row.after=await state();await shot("after");
       if(!await okay())return;
-      row.camera=await choose(/^Camera$/i);await pause(1000);row.next=await state();await shot("camera");
+      for(const [key,name] of [["tutorial",/^(?:Got it|Continue|Understood|Next|Begin|Build now|Defend the castle|Start building|Let's build)\b/i],["tower",/^(?:(?:Build )?(?:Archer|Arrow|Watch|Stone|Bow|Guard|Basic|Wooden|Crossbow) tower|Build a tower|Build tower|Tower|Archer|Archery|Towers|Build menu|Build)\b/i]]){
+        if(await choose(name)){row[key]=true;await pause(1450);if(!await okay())return;row[key+'State']=await state();row[key+'Options']=await list();await shot(key)}
+      }
+      if(await choose(/^(?:Sound (?:the )?horn|Call (?:the )?night|Blow (?:the )?horn|Begin night|Next wave|Start (?:the )?(?:night|wave|siege)|Fight|End day|Horn)\b/i)){
+        row.input="horn or start night";await pause(3500);
+      } else if(touch)row.input=await look()?"drag":null;
+      else{const el=await f.frameElement();await el.focus();await el.dispose();row.input="W";await holdKey("w",2200)}
+      await pause(1100);if(!await okay())return;
+      row.after=await state();row.moreControls=await list();await shot("after");
+      if(await choose(/^(?:Sound (?:the )?horn|Yes,? (?:begin|start)|Start wave|Start night|Confirm battle|Begin night|Call (?:the )?night|Fight|End day)\b/i))row.secondary="start";
+      else if(touch)row.secondary=await look()?"drag":null;
+      else{row.secondary="D";await holdKey("d",1600)}
+      await pause(2200);if(!await okay())return;
+      row.more=await state();await shot("more");
     }
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
 }
 (async()=>{
   const rules=(await Promise.all(["cdn.jsdelivr.net","unpkg.com","esm.sh","fonts.gstatic.com","fonts.googleapis.com","cdnjs.cloudflare.com","threejs.org"].map(hostRule))).filter(Boolean);
-  for (const i of [1,0])await visit(i,rules);
+  for (const i of [2])await visit(i,rules);
 })();

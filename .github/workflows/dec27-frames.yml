@@ -1,4 +1,4 @@
-name: Enter Kansas City 3D and check Kopala driving controls
+name: Confirm Castle Siege controls
 on:
   push:
     branches: [review/dec27-cities]
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         viewport: [desktop, touch]
-        group: [cityviews]
+        group: [castle]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
