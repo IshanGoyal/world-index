@@ -12,6 +12,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/tab.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/tab-180.png">
   <link rel="stylesheet" href="play/play.css">
+  <script src="src/tour-picks.js" defer fetchpriority="high"></script>
   <script src="play/travel.js" defer fetchpriority="high"></script>
   <script src="src/hosted-list.js" defer></script>
   <script src="src/device-passes.js" defer></script>
@@ -80,6 +81,7 @@
       <div id="tools">
         <nav>
           <button id="worldsTab" aria-pressed="true"><span data-icon="world"></span>Worlds</button>
+          <button id="arcadeTab" aria-pressed="false"><span data-icon="gamepad"></span>Arcade</button>
           <button id="passportTab" aria-pressed="false"><span data-icon="book"></span>Passport</button>
           <a id="atlas" href="catalog.html#map" target="_blank" rel="noopener noreferrer" aria-label="World map (opens in a new tab)" title="World map (opens in a new tab)" data-icon="map"></a>
           <button id="info" aria-label="Controls and credits" aria-controls="about" title="Controls and credits" data-icon="info"></button>
@@ -114,7 +116,8 @@
         <button id="back" class="icon" aria-label="Back to directory" data-icon="back"></button>
         <h2 id="gameName"></h2><p id="maker"></p><p id="liveHint"></p>
         <p class="keyboard">Hold Tab to keep jumping. Tap once for a random unvisited world. Shift+Tab goes back. Esc opens the directory.</p>
-        <p class="phoneNote">Next world shuffles touch games. You can still open any game from the directory.</p>
+        <p class="phoneNote">Tap Next world to shuffle through featured worlds with touch controls.</p>
+        <p>Find puzzles and quick games in Arcade. Search Worlds to find a game in either collection.</p>
         <p>Resume keeps your place. Changing worlds restarts the game. Skips, longer visits and returns shape your shuffle until you reload.</p>
         <p>If a game uses Tab, choose Next world. Random and diagonal arrows open original sites in a new tab. Only the five games that confirm startup can earn passport stamps.</p>
         <div><a id="original" target="_blank" rel="noopener noreferrer">Original world</a>

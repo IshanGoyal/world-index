@@ -1429,7 +1429,7 @@ const LiveTour = (() => {
     // Creator entries can influence the draw but can never supply an asset
     // URL. Only a selected, reviewed pin can start this early request.
     const phone=window.matchMedia?.("(pointer: coarse)").matches===true;
-    const allowed=g=>!travel.qualified || travel.qualified(g.id,phone);
+    const allowed=g=>travel.isFeatured(g.id,phone);
     const pool = typeof HostedList === "undefined" ? available.filter(allowed) :
       homePool(available.filter(allowed),HostedList.filter(allowed).map(row=>row.id));
     if(!id && !pool.length)return;
@@ -1550,8 +1550,9 @@ const LiveTour = (() => {
     function neighbor(direction) {
       for (let step = 1; step <= games.length; step++) {
         const at = (position + direction * step + games.length) % games.length;
-        if (!paused(gameAt(at))) return at;
+        if (!paused(gameAt(at)) && options.automatic?.(gameAt(at).id)!==false) return at;
       }
+      if (options.automatic) return position;
       // Every stop is paused. Leave the original links and manual retries
       // browsable without starting another download.
       return (position + direction + games.length) % games.length;
@@ -1924,7 +1925,14 @@ const LiveTour = (() => {
       $("liveHint").textContent = preview && game.start === "free"
         ? game.hint.replace("Shift + Tab", "X")
         : game.hint;
-      $("liveCount").textContent = `${position + 1} / ${games.length}`;
+      // The catalog also supports explicit picks outside its smaller local
+      // tour. Do not count direct-only pins as unseen tour destinations.
+      const stops = options.automatic && !options.step
+        ? games.map((_,i)=>gameAt(i)).filter(g=>options.automatic(g.id))
+        : null;
+      $("liveCount").textContent = stops
+        ? stops.includes(game) ? `${stops.indexOf(game) + 1} / ${stops.length}` : "Direct"
+        : `${position + 1} / ${games.length}`;
       $("original").href = w.url;
       $("original").setAttribute("aria-label", `Open ${w.name} in a new tab`);
       $("credits").href =
@@ -2174,7 +2182,7 @@ const LiveTour = (() => {
           break;
       }
     });
-    const available = () => games.some(g => !remote.has(g.id));
+    const available = () => games.some(g => !remote.has(g.id) && (options.step || options.automatic?.(g.id)!==false));
     if (production) changes.add(() => {
       if (upcoming && remote.has(upcoming.game.id)) cancelWarmup();
       const rebase = pendingOpener && active?.navigation === "start" && !active.explicit &&

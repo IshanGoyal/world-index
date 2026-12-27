@@ -50,12 +50,22 @@ const Travel = (() => {
     /\b(office|gallery|museum|department store)\b/i,
   ];
   const campusId="d732d04c8f02";
-  // These are preferences, never approvals. The player supplies only the
-  // still-unseen, active pool after screen, device and expiry checks.
-  const starters = Object.freeze({
-    desktop: Object.freeze(["4839bf7f1714","56f98d549a44","6ebae4e10e97","efd8d69221a1","35b3b6dcfb42"]),
-    touch: Object.freeze(["4839bf7f1714","56f98d549a44","6ebae4e10e97","efd8d69221a1","35b3b6dcfb42"]),
+  // Missing scores must never expand the tour. Device checks, expiration
+  // and session failures still apply independently of editorial selection.
+  const picks = typeof TourPicks !== "undefined" ? TourPicks :
+    typeof module !== "undefined" && module.exports ? require("../src/tour-picks.js") : {};
+  const featured = Object.freeze({
+    desktop: Object.freeze(picks.desktop || []),
+    touch: Object.freeze(picks.touch || []),
   });
+  const arcade = new Set(picks.arcade);
+  const isArcade = id => arcade.has(id);
+  function isFeatured(id,touch) {
+    return (touch ? featured.touch : featured.desktop).includes(id) &&
+      !isArcade(id) && qualified(id,touch);
+  }
+  // Draw without replacement from the whole curated set, never a fixed five.
+  const starters = featured;
   // Short-lived preferences, never persisted or attached to analytics.
   // Keep only completed foreground visits. A remote frame load can include
   // startup time, so never infer a dislike from leaving that frame early.
@@ -399,6 +409,6 @@ const Travel = (() => {
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
-  return { preferences, gallery, qualified, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { preferences, gallery, qualified, featured, isFeatured, isArcade, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

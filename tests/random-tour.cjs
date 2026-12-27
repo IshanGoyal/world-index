@@ -117,7 +117,7 @@ test("seeded full tours vary activity and geography without saving repeated acti
   }
 });
 
-function shell(opener,storage,coarse=false,sample,evidence){
+function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,touch:touchPool}){
   const profile=typeof coarse==="object"?coarse:null;
   const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
   function node(){
@@ -155,7 +155,9 @@ function shell(opener,storage,coarse=false,sample,evidence){
   const html="<html><head></head><body>Test world</body></html>";
   const data=new TextEncoder().encode(html).buffer;
   const fixture=(list)=>Object.fromEntries(list.map(id=>[id,pins.includes(id)?"pin":"creator"]));
-  const context=vm.createContext({DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
+  // Full-roster stress tests deliberately visit every frame. Separate release
+  // tests below exercise the shipped scorecard and device lists together.
+  const context=vm.createContext({TourPicks:picks,DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
     matchMedia:window.matchMedia,crypto,Blob,AbortController,TextDecoder,btoa,unescape,
     Date:class extends Date {static now(){return now;}},
     ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
@@ -235,7 +237,7 @@ for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame
 test("pins and creator openings remain reachable on touch, with NEFU deferred at the low end of the draw",()=>{
   const {$}=shell(undefined,undefined,true,0);
   const campus="d732d04c8f02";
-  const preferred=require("../play/travel.js").starters.touch;
+  const preferred=touchPool;
   const active=touchPool.filter(id=>id!==campus && preferred.includes(id));
   const first=active[0] ?? touchPool[0];
   const order=[first,...touchPool.filter(id=>id!==campus && id!==first)];
@@ -407,8 +409,9 @@ test("touch opens and shuffles only marked worlds but preserves explicit starts 
 });
 
 test("touch random originals skip unverified and desktop entries",()=>{
-  const {$}=shell(pins[0],undefined,true);
-  const allowed=new Set(catalog.filter(w=>w.phone==="touch").map(w=>new URL(w.url).href));
+  const picks=require("../src/tour-picks.js");
+  const {$}=shell(pins[0],undefined,true,undefined,require("../src/device-passes.js"),picks);
+  const allowed=new Set([...catalog,...creators].filter(w=>picks.touch.includes(w.id)).map(w=>new URL(w.url).href));
   const link=$("randomOriginal"), count=+$("randomCount").textContent, seen=new Set();
   assert(count>0 && count<=allowed.size);
   for(let i=0;i<count;i++){
@@ -428,9 +431,11 @@ test("preferred homepage choices are active and covered by the right device revi
     assert.equal(new Set(first).size,first.length);
     for (const id of first) assert(eligible.includes(id),device+" opening "+id);
     const values=new Map(),store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
-    const visits=first.map(()=>shell(undefined,store,device==="touch").$("player").dataset.world);
+    const visit=()=>shell(undefined,store,device==="touch",undefined,require("../src/device-passes.js"),
+      require("../src/tour-picks.js")).$("player").dataset.world;
+    const visits=first.map(visit);
     assert.deepEqual(new Set(visits),new Set(first));
-    assert(!first.includes(shell(undefined,store,device==="touch").$("player").dataset.world));
+    assert.notEqual(visit(),visits.at(-1));
   }
 });
 

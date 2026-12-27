@@ -98,6 +98,9 @@ async function isolate(context, mirror) {
       return route.fulfill({contentType:"application/octet-stream", body:files.get(pathname)});
     // Full-list fixtures exercise every routing edge independently of which
     // real games passed. The live matrix uses the actual release gate.
+    if(pathname==="/src/tour-picks.js"){
+      return route.fulfill({contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:ids,touch:touchIds})+";"});
+    }
     if(pathname==="/src/device-passes.js"){
       const roster=values=>Object.fromEntries(values.map(id=>[id,creators.has(id)?"creator":"pin"]));
       return route.fulfill({contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:roster(ids),touch:roster(touchIds)})+";"});
@@ -239,9 +242,9 @@ async function run(browser, mobile, mirror) {
     await page.locator("#leave").click();
     const link=page.locator("#randomOriginal");
     assert(await link.isVisible());
-    assert(Number(await page.locator("#randomCount").textContent())>50);
+    assert(Number(await page.locator("#randomCount").textContent())>0);
     const entryURL=await link.getAttribute("href");
-    if(mobile)assert(catalog.some(w=>w.phone==="touch" && new URL(w.url).href===entryURL));
+    if(mobile)assert([...catalog,...hosted].some(w=>touchIds.includes(w.id) && new URL(w.url).href===entryURL));
     assert.match(await link.getAttribute("href"),/^https:\/\//);
     assert.equal(await link.getAttribute("target"),"_blank");
     assert.equal(await link.getAttribute("rel"),"noopener noreferrer");

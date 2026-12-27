@@ -24,6 +24,9 @@ const allowed=touch=>{
   const pass=touch?decisions.touch:decisions.desktop;
   return candidates.filter(w=>["pin","creator"].includes(pass[w.id]));
 };
+const featured=touch=>allowed(touch).filter(w=>Travel.featured[touch?"touch":"desktop"].includes(w.id));
+const arcade=candidates.filter(w=>Travel.isArcade(w.id));
+const worldNames=candidates.filter(w=>!Travel.isArcade(w.id)).map(w=>w.name).sort();
 const directory = worlds.slice();
 Hosted.extend(directory, reviewTime);
 const campus = Travel.search(directory, WorldSearch)("campus").map(w => w.id).sort();
@@ -58,7 +61,8 @@ async function arrival(context, path = "/") {
 }
 
 async function checkOpeners(context,touch) {
-  const pool=allowed(touch);
+  const pool=featured(touch);
+  assert(pool.every(w=>!Travel.isArcade(w.id)),"Arcade titles leaked into the automatic tour");
   const expected=pool.filter(w=>pool.length===1 || w.id!==nefu.id).map(w=>w.name).sort();
   assert(expected.length);
   // Each new page gets fresh sessionStorage. Only shared browser storage
@@ -106,6 +110,13 @@ async function header(page, touch, browsing) {
 
 async function directoryTools(page) {
   assert.equal(await page.locator("#atlas").getAttribute("target"), "_blank", "Map replaced the live tour");
+  const targets=await page.locator("#tools nav button,#tools nav a").evaluateAll(controls=>
+    controls.every(button=>{
+      const { left,top,width,height,right }=button.getBoundingClientRect();
+      return width>=44 && height>=44 && left>=0 && right<=innerWidth &&
+        button.contains(document.elementFromPoint(left+width/2,top+height/2));
+    }));
+  assert(targets,"Directory navigation inaccessible at "+JSON.stringify(page.viewportSize()));
   // A Playwright tap auto-scrolls. Check the actual hit target at the top
   // of the full directory before tapping anything.
   const reachable = await page.locator("#info").evaluate(button => {
@@ -145,7 +156,11 @@ async function checkDirectory(context, touch) {
     await directoryTools(page);
     const currentTop=await top();
     assert.equal(currentTop.length,5);
-    if(!touch || allowed(true).length>5)assert(!currentTop.includes(nefu.id));
+    if(!touch || featured(true).length>5)assert(!currentTop.includes(nefu.id));
+    const shelf=await page.locator(".shelf").first().locator("button").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort());
+    assert.deepEqual(shelf,featured(touch).map(w=>w.id).sort(),"The featured shelf and shuffle disagree");
+    const outbound=await page.locator("#randomOriginal").getAttribute("href");
+    assert(featured(touch).some(w=>new URL(w.url).href===outbound),"Random offered a title outside the featured tour");
     originalTop??=currentTop;
     assert.deepEqual(currentTop,originalTop,"opening the directory or resizing reshuffled it");
     assert.deepEqual(await page.locator("main").evaluate(e=>{
@@ -167,7 +182,7 @@ async function checkDirectory(context, touch) {
     assert(await page.locator("#scroll").evaluate(s=>s.scrollWidth<=s.clientWidth),"Horizontal scroll at "+width);
     const games=await page.locator(".gallery button.withCover, .links button").evaluateAll(
       nodes=>nodes.map(n=>n.querySelector("strong").textContent).sort());
-    assert.deepEqual(games,openings);
+    assert.deepEqual(games,worldNames,"The Worlds directory must keep all non-Arcade titles");
     assert.equal(await page.locator(".links img, .gallery img[src*='postcard-']").count(),0);
     assert(await page.locator(".gallery button").evaluateAll(nodes=>nodes.every(n=>{
       const b=n.getBoundingClientRect();
@@ -191,6 +206,20 @@ async function checkDirectory(context, touch) {
   const query = page.locator("#query");
   const results = page.locator("#results [data-world]");
   const ids = () => results.evaluateAll(nodes => nodes.map(n => n.dataset.world).sort());
+  assert(arcade.length);
+  await act("#arcadeTab");
+  assert.deepEqual(await ids(),arcade.map(w=>w.id).sort());
+  assert(await page.locator("#randomOriginal").isHidden());
+  await query.fill(arcade[0].name);
+  assert((await ids()).includes(arcade[0].id));
+  assert((await ids()).every(id=>Travel.isArcade(id)));
+  await act("#passportTab");
+  await act("#arcadeTab");
+  assert.equal(await query.inputValue(),arcade[0].name,"Passport must preserve the Arcade query");
+  await act("#worldsTab");
+  assert.equal(await query.inputValue(),"");
+  await query.fill(arcade[0].name);
+  assert.equal(await results.first().getAttribute("data-world"),arcade[0].id,"Global search hid an Arcade title");
   await query.fill("campus");
   assert.deepEqual(await ids(), campus, "A prefix match hid other campus results");
   await query.fill("ro");
@@ -202,8 +231,23 @@ async function checkDirectory(context, touch) {
   await act('[data-scope="live"]');
   await act('[data-scope="touch"]');
   const matches = await ids();
-  assert.deepEqual(matches,allowed(true).map(w=>w.id).sort(),"Touch filter must match verified routes");
+  assert.deepEqual(matches,allowed(true).filter(w=>!Travel.isArcade(w.id)).map(w=>w.id).sort(),"Touch filter must match verified world routes");
   assert.equal(await page.locator("#results a[data-world]").count(), 0, "Play here exposed an external link");
+  await act("#arcadeTab");
+  await act('[data-scope="live"]');
+  await act('[data-scope="touch"]');
+  assert.deepEqual(await ids(),allowed(true).filter(w=>Travel.isArcade(w.id)).map(w=>w.id).sort(),"Touch filter must match verified Arcade routes");
+  await act("#close");
+  await page.goto(origin+"/#arcade");
+  await page.locator('#arcadeTab[aria-pressed="true"]').waitFor();
+  assert.deepEqual(await ids(),arcade.map(w=>w.id).sort(),"Arcade deep link missed a title");
+  await query.fill(arcade[0].name);
+  await act('#results button[data-world="'+arcade[0].id+'"]');
+  assert.equal(await page.locator("#player").getAttribute("data-world"),arcade[0].id);
+  await act("#liveNext");
+  const nextId=await page.locator("#player").getAttribute("data-world");
+  assert(featured(touch).some(w=>w.id===nextId),"Leaving Arcade must return to the curated tour");
+  assert.equal(await arrival(context,"/#world="+arcade[0].id),arcade[0].name);
 }
 
 async function check(mode) {

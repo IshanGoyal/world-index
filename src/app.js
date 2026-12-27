@@ -116,7 +116,9 @@ document.addEventListener("error", e => {
 }, true);
 const tour = WorldTour.create(worlds, featured);
 const stage = $("featured");
+const eligibleForTour = id => Travel.isFeatured(id, window.matchMedia?.("(pointer: coarse)").matches === true);
 const player = LiveTour.create(byId, $, {
+  automatic: eligibleForTour,
   preview: true,
   prepare: true,
   onChange(_world, _action, primed) {
@@ -343,7 +345,7 @@ function render() {
   $("noun").textContent = count === 1 ? "world" : "worlds";
   $("clear").hidden = !state.q;
   $("shortcut").hidden = !!state.q;
-  $("random").disabled = !rows.some(w => !advisory(w));
+  $("random").disabled = !rows.some(w => !advisory(w) && eligibleForTour(w.id));
   $("top").hidden = count <= 12;
   for (const view of ["list", "grid"]) $(view).setAttribute("aria-pressed", String(state.view === view));
   // Keep the current DOM, decoded images and focus when map navigation
@@ -578,10 +580,7 @@ $("q").addEventListener("keydown", (e) => {
 $("clear").onclick = clearQuery;
 $("home").onclick = resetAll;
 $("random").onclick = () => {
-  // Prefer direct launches, but keep Random useful if every match has a warning.
-  const available = current.rows.filter((w) => !advisory(w));
-  const eligible = available.filter((w) => !w.unconfirmed && !w.interstitial);
-  const keys = eligible.length ? eligible : available;
+  const keys = current.rows.filter(w => !advisory(w) && eligibleForTour(w.id));
   if (keys.length) detail(keys[Math.floor(Math.random() * keys.length)]);
 };
 $("model").onchange = (event) => {
