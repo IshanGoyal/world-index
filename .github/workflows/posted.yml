@@ -1,0 +1,32 @@
+name: Verify posted game metadata
+on:
+  push:
+    branches: [review/dec27-ten-sources]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Compare public creator and game metadata
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request as u,concurrent.futures as cf,urllib.parse as p
+          rows=[["2135100233923354740","pcmachona","https://kopala.city/drive"],["2134804701053100490","dgrreen","https://emk.daniel-green.chatgpt.site/"],["2137168091691823320","askKlaus","https://castle-siege-ochre.vercel.app/"],["2137193914981372226","vib3coded","https://steel-crawlers.pages.dev/"],["2135345529324466661","code_kartik","https://honksaigon.fun/"],["2136831453707305115","chetaslua","https://chetaslua.github.io/super-mario-realism/"],["2137197920810086766","tomreilly_ai","https://tomreilly.dev/break-the-dam/"],["2137204191105777756","rameerez","https://noflyzonegame.com/"],["2134989356381405451","RichardLindhout","https://map.racing/"],["2137194634405421152","snktcodes","https://games.snktcodes.com/junk-car/"]]
+          def check(row):
+            post,author,game=row
+            for provider in ["api.fxtwitter.com","api.vxtwitter.com","cdn.syndication.twimg.com"]:
+              try:
+                url="https://"+provider+("/"+author+"/status/"+post if "twitter.com" in provider else "/tweet-result?id="+post+"&lang=en")
+                obj=json.loads(u.urlopen(url,timeout=12).read(1000000))
+                data=obj.get("tweet",obj)
+                wh=data.get('author',data.get('user',{})).get('screen_name',data.get('user_screen_name',''))
+                match=str(data.get('id',data.get('id_str',data.get('tweetID',''))))==post
+                links=[i.get('expanded_url','') for i in data.get('entities',{}).get('urls',[])][:3]
+                msg=str(data.get('text','')).replace("::"," ").replace("\n"," ")[:255]
+                report=[post,provider,match,str(wh).lower()==author.lower(),p.urlsplit(game).netloc in json.dumps(data),int(data.get('likes',data.get('favorite_count',-1))),int(data.get('retweets',data.get('retweet_count',-1))),msg,links]
+                print("POST",json.dumps(report,ensure_ascii=False).replace("::","--"),flush=True)
+              except Exception as e: print("SKIP",post,provider,getattr(e,'code',0),flush=True)
+          with cf.ThreadPoolExecutor(max_workers=4) as pool: list(pool.map(check,rows))
+          PY
