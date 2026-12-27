@@ -32,6 +32,8 @@ const TourArt = (() => {
   // Editorial illustrations are separate from the screenshot inventory.
   // The capture queue should still look for real gameplay for every one.
   const postcards = new Set([
+    "578a079f09ec", "fadf3be5590b", "d732d04c8f02", "573e980c10b0",
+    "5c0c18eb5431", "a16ee7a62ec1", "dcd5e1c8caad",
     "437cab632505", "19db5f93604c", "a823bd2c501a", "0edb36d819f1",
     "521b762c406f", "ad68fceb7beb", "8d4664dc526e", "757edc90a387",
     "40d23613bf27", "e3a013f0e138", "ec06ea8e9719", "34ff8537d734",

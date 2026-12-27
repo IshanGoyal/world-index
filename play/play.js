@@ -108,7 +108,7 @@
   // All playable covers come first in their filter. Mix bright and dark scenes
   // in the default view to make each destination recognisable at a glance.
   const picks = [
-    "5a7bf1eb690e","a68536ab70a0","578a079f09ec","d3286bef41ff",
+    "5a7bf1eb690e","a68536ab70a0","578a079f09ec","ad68fceb7beb","d3286bef41ff",
     "fadf3be5590b","d732d04c8f02","965f971ca369","573e980c10b0",
     "5c0c18eb5431","29773e3b3cd1","14886de2390d","a11f99943077",
   ];
@@ -119,7 +119,10 @@
   let active, timer, suggestion="", selected=-1, pass=false, rows=[];
   let confirmClear=false, rendered=false, savedTop=0;
   function worldImage(w) {
-    return TourArt.path(w, featured);
+    // Keep the seven dual-source covers on the existing decode path so
+    // locally captured scenes can still replace them during a visit.
+    const photo=TourArt.path(w,featured);
+    return photo && (TourArt.postcard(w.id) || photo);
   }
   // Cover slots are sized before the request. Only decoded images enter
   // the DOM, so a slow or missing image cannot displace another result.
@@ -193,15 +196,15 @@
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const desktop=!live(w) && w.phone==="desktop";
-    const screenshot=worldImage(w);
-    const poster=!screenshot && TourArt.postcard(w.id);
+    const cover=worldImage(w);
+    const poster=!cover && TourArt.postcard(w.id);
     const illustrated=poster && !failed.has(w.id);
     const device=desktop?"Desktop only":coarse.matches && creator && !scopes.touch(w)?"Touch unverified":"";
     const place=w.place===w.name?"":w.place;
-    const caption=plain([place,device || (input.value.trim() || !place || !(poster||screenshot) ? w.maker : "")]
+    const caption=plain([place,device || (input.value.trim() || !place || !(poster||cover) ? w.maker : "")]
       .filter((value,index,all)=>value && value!==w.name && all.indexOf(value)===index).join(" · "));
     const label=[w.name,place,w.maker,device,creator?"play here, hosted by creator":internal?"play here":"opens creator site in a new tab"];
-    const classes=["tile",screenshot||poster?"withCover":"",illustrated?"card":"",failed.has(w.id)?"noCover":""].filter(Boolean).join(" ");
+    const classes=["tile",cover||poster?"withCover":"",illustrated?"card":"",failed.has(w.id)?"noCover":""].filter(Boolean).join(" ");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="${classes}" role="option" aria-label="${plain([...new Set(label.filter(Boolean))].join(", "))}">
       ${illustrated?`<img class="postcard" src="${location.protocol==="file:"?"":"/"}${poster}" loading="lazy" decoding="async" alt="" width="416" height="234">`:""}
       <span class="meta"><strong>${plain(w.name)}</strong>${caption?`<small>${caption}</small>`:""}</span>

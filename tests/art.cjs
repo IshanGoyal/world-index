@@ -29,12 +29,11 @@ test("every playable build has a reviewed cover and all covers resolve locally",
   console.log(approved.size+" covers, "+lineup.length+" playable, "+catalog.worlds.length+" searchable");
 });
 
-test("each approved creator has a local screenshot or unique directory illustration",()=>{
+test("every current playable has a unique, lightweight illustrated cover",()=>{
   const hosted=require("../src/hosted-list.js");
   const used=new Set();
-  for(const game of hosted){
-    const w=game.supplement||catalog.worlds.find(w=>w.id===game.id);
-    const file=art.path(w,catalog.featured)||art.postcard(w.id);
+  for(const game of [...lineup,...hosted]){
+    const file=art.postcard(game.id);
     assert(file && !used.has(file),game.name+" needs a cover");
     used.add(file);
     const bytes=readFileSync(path.resolve(__dirname,"..",file));
@@ -42,5 +41,8 @@ test("each approved creator has a local screenshot or unique directory illustrat
     assert.equal(bytes.readUInt32LE(4)+8,bytes.length);
     if(file.startsWith("play/art/postcard-"))assert(bytes.length<48000);
   }
+  const banner=readFileSync(path.join(__dirname,"../play/art/bay-evening.webp"));
+  assert.equal(banner.toString("ascii",8,12),"WEBP");
+  assert(banner.length<100000);
   assert.equal(art.postcard("../bad"),"");
 });
