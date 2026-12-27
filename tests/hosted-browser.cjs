@@ -8,10 +8,14 @@ const {join}=require("node:path");
 const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? "playwright-core" : "playwright");
 const {approvals,validity}=require("../src/hosted.js");
 const {lineup}=require("../src/player.js");
+const {worlds}=require("../scripts/live-worlds.cjs").inputs();
 const origin="https://tour.test";
 const pins=lineup.filter(g=>!g.disabled);
 const now=Math.max(0,...approvals.map(a=>validity(a).checked));
 const active=approvals.filter(a=>validity(a).expires>now);
+const available=[...worlds,...active.map(a=>a.supplement).filter(Boolean)];
+const phone=id=>available.find(w=>w.id===id)?.phone;
+const touchIds=pins.concat(active.filter(a=>phone(a.id)==="touch")).map(a=>a.id).sort();
 const targets=new Set(active.map(a=>new URL(a.hostedUrl).href));
 const fixture='<!doctype html><button onclick="this.textContent=1;window.open(location.href)">Play</button>';
 async function smoke(browser,mobile) {
@@ -66,6 +70,7 @@ async function smoke(browser,mobile) {
     const saved=await stamps();
     const game=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").locator("button");
     const query=page.locator("#query");
+    let checkedShortcut=false;
     for(const [i,a] of active.entries()) {
       await query.fill(a.name);
       await checkCount(await page.locator("#results button[data-world]").count());
@@ -75,6 +80,8 @@ async function smoke(browser,mobile) {
       await game.waitFor();
       assert.equal(calls.at(-1),new URL(a.hostedUrl).href);
       assert.equal(await page.locator("#hostedTitle").textContent(),a.name);
+      const controlName="Controls for "+a.name+(phone(a.id)==="desktop"?", desktop only":"");
+      assert(await page.getByRole("button",{name:controlName,exact:true}).isVisible());
       assert.equal(await page.locator("#hostedOriginal").getAttribute("href"),a.url);
       assert(await page.locator("#liveNext").evaluate(e=>document.activeElement===e));
       assert.equal(await page.locator("#liveTitle").textContent(),a.name);
@@ -83,6 +90,33 @@ async function smoke(browser,mobile) {
       await act(game);
       assert.equal(await game.textContent(),"1");
       assert.equal(context.pages().length,1);
+      const shortcut=page.locator("#touchGames");
+      const showShortcut=mobile && phone(a.id)==="desktop";
+      assert.equal(await shortcut.isVisible(),showShortcut);
+      if(showShortcut && !checkedShortcut){
+        checkedShortcut=true;
+        const before=calls.length;
+        await page.setViewportSize({width:320,height:568});
+        assert(await shortcut.evaluate(b=>{
+          const rect=b.getBoundingClientRect();
+          const other=document.getElementById("hostedDetails").getBoundingClientRect();
+          return rect.height>=44 && rect.right<=innerWidth && other.right<=rect.left &&
+            b.parentElement.scrollWidth<=b.parentElement.clientWidth;
+        }),"shortcut must fit beside Controls");
+        await act(shortcut);
+        assert.equal(await query.inputValue(),"");
+        assert.deepEqual(await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort()),touchIds);
+        await checkCount(touchIds.length);
+        await act(page.locator("#close"));
+        assert.equal(calls.length,before);
+        assert.equal(await game.textContent(),"1");
+        await act(page.locator("#leave"));
+        assert.equal(await query.inputValue(),a.name);
+        assert.equal(await page.locator('[data-scope="touch"]').getAttribute("aria-pressed"),"false");
+        assert.equal(await page.locator('[data-scope="live"]').getAttribute("aria-pressed"),"true");
+        await act(page.locator("#close"));
+        await page.setViewportSize({width:360,height:780});
+      }
       if(i===0){
         const frameRect=await page.locator("#hostedScreen").boundingBox();
         assert(await page.locator("#hostedPanel").isHidden());
@@ -110,6 +144,7 @@ async function smoke(browser,mobile) {
       await act(page.locator("#leave"));
       assert.equal(await stamps(),saved);
     }
+    assert.equal(checkedShortcut,mobile && active.some(a=>phone(a.id)==="desktop"));
     const end=Math.max(now,...active.map(a=>validity(a).expires));
     await page.clock.setFixedTime(new Date(end));
     await query.fill("");

@@ -81,6 +81,41 @@ function element() {
   };
 }
 
+test("slow creator frames stay unobstructed and never override manual controls", t=>{
+  const game=approvals[0];
+  t.mock.method(Date,"now",()=>validity(game).checked);
+  const nodes={}, get=id=>nodes[id]??=element();
+  const doc=()=>({...element(),body:element(),createElement:element});
+  Object.assign(global,{location:{hostname:own},window:element(),
+    document:{...doc(),getElementById:get,createElement:()=>({...element(),contentDocument:doc()})}});
+  t.after(()=>{delete global.location;delete global.window;delete global.document;});
+  const delays=[];
+  t.mock.method(global,"setTimeout",(fn,ms)=>{if(ms===1900)delays.push(fn);});
+  const events=[],ui=create(worlds,pins,{status:(id,status)=>events.push(status)});
+  const screen=get("hostedScreen"), panel=get("hostedPanel"), more=get("hostedMore");
+  assert(ui.start(game.id));
+  for(const manual of [false,true]){
+    const box=screen.child;
+    box.events.load();
+    assert.equal(screen["aria-busy"],"true");
+    if(manual)get("hostedDetails").onclick();
+    const delayed=delays.shift();
+    delayed();
+    assert.equal(panel.hidden,!manual);
+    assert.equal(more.textContent,"Still loading");
+    box.contentDocument.body.child.events.load();
+    assert.equal(screen["aria-busy"],"false");
+    assert.equal(more.textContent,"Controls");
+    assert.equal(panel.hidden,!manual);
+    get("hostedRetry").onclick();
+    delayed();
+    assert.equal(more.textContent,"Controls","stale timer changed the new game");
+  }
+  assert.deepEqual(events,["slow","retry","slow","retry"]);
+  ui.close();
+  assert.equal(screen["aria-busy"],"false");
+});
+
 test("only a fresh reviewed target can open, retry or remain mounted", t=>{
   let now=0;
   t.mock.method(Date,"now",()=>now);

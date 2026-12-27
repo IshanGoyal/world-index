@@ -335,6 +335,27 @@
   }
   randomLink.addEventListener("click",launchOriginal);
   randomLink.addEventListener("auxclick",launchOriginal);
+  // The phone shortcut borrows the two existing filters for one visit.
+  // Keep the regular directory's query, filters and scroll position intact.
+  let returnToDirectory;
+  $("touchGames").onclick=()=>{
+    reportSearch();
+    const query=input.value, top=savedTop, expanded=$("tune").getAttribute("aria-expanded");
+    const pressed=filters.map(b=>b.getAttribute("aria-pressed"));
+    returnToDirectory=()=>{
+      input.value=query;
+      savedTop=top;
+      $("tune").setAttribute("aria-expanded",expanded);
+      filters.forEach((b,i)=>b.setAttribute("aria-pressed",pressed[i]));
+      rendered=false;
+    };
+    input.value="";
+    savedTop=0;
+    $("tune").setAttribute("aria-expanded","true");
+    for(const b of filters)b.setAttribute("aria-pressed",String(["live","touch"].includes(b.dataset.scope)));
+    rendered=false;
+    setMenu(true);
+  };
   function setMenu(open) {
     window.TourStats?.browse?.(open);
     randomLink.hidden=!open || !originals.size;
@@ -355,6 +376,11 @@
     dir.hidden=!open;
     document.querySelector("main").inert=open;
     if(!open){
+      if(returnToDirectory){
+        reportSearch();
+        returnToDirectory();
+        returnToDirectory=undefined;
+      }
       if(hosted.open) $("liveNext").focus({preventScroll:true});
       else player.focus();
       return;
