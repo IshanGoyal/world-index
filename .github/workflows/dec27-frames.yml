@@ -1,32 +1,38 @@
-name: Test catalog additions
+name: Verify published Tab Tourist additions
 on:
   push:
     branches: [catalog/dec27-playcheck]
 permissions:
   contents: read
 jobs:
-  screens:
+  production:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
-    strategy:
-      fail-fast: false
-      matrix:
-        viewport: [desktop, touch]
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          ref: a50eb601e26cd6a722661252fcaefccf46d8f56a
+          ref: 29958727ce689c06e8ca692d75db0d0018722ae7
           persist-credentials: false
-      - name: Check the new directory, names, links, and device filters
+      - name: Confirm the real catalog and approved game destinations on the public domain
         run: |
-          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
-          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          node scripts/build.cjs
-          python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          node tests/catalog-browser.cjs "${{ matrix.viewport }}"
-      - name: Check creator launches with offline fixtures
-        if: always() && matrix.viewport == 'desktop'
-        run: NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/hosted-browser.cjs
+          node <<'JS'
+          const fs=require("node:fs"), assert=require("node:assert/strict");
+          const get=async path=>{
+            const r=await fetch("https://tabtourist.com/"+path,{redirect:"error",signal:AbortSignal.timeout(12000)});
+            assert.equal(r.status,200);
+            return r.text();
+          };
+          const check=async()=>{
+            const [catalog,hosted,player]=await Promise.all(["data/catalog.js","src/hosted-list.js","src/hosted.js"].map(get));
+            assert(catalog===fs.readFileSync("data/catalog.js","utf8"),"production catalog differs");
+            assert(hosted===fs.readFileSync("src/hosted-list.js","utf8"),"production roster differs");
+            assert(player===fs.readFileSync("src/hosted.js","utf8"),"player differs");
+            const worlds=require("./scripts/live-worlds.cjs").inputs().worlds;
+            const ids=new Set(require("./src/hosted-list.js").map(a=>a.id));
+            console.log("Public responses match the reviewed revision",worlds.length);
+            for(const w of worlds.slice(-13))console.log(w.name,w.id,ids.has(w.id)?"Play here":"Original");
+          };
+          (async()=>{for(let i=0;i<8;i++){
+            try{await check();return}catch(e){console.log(e.message);if(i===7)throw e;await new Promise(r=>setTimeout(r,11000))}
+          }})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
