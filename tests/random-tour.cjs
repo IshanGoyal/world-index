@@ -589,3 +589,27 @@ test("shipping tour keeps Arcade and direct-only choices out of Next and restore
     }
   }
 });
+
+test("Next visits the complete reviewed shuffle once per lap on each device",async()=>{
+  const picks=require("../src/tour-picks.js");
+  const passes=require("../src/device-passes.js");
+  for(const device of ["desktop","touch"]){
+    const allowed=new Set(picks[device].filter(id=>ids.includes(id) && passes[device][id]));
+    assert(allowed.size>1);
+    const tour=shell(undefined,undefined,device==="touch",undefined,passes,picks);
+    let previous;
+    for(let lap=0;lap<2;lap++){
+      const visited=new Set();
+      for(let i=0;i<allowed.size;i++){
+        const id=tour.$("player").dataset.world;
+        assert.notEqual(id,previous,device+" repeated consecutive destination");
+        assert(!visited.has(id),device+" repeated "+id+" before completing the lap");
+        visited.add(id);
+        previous=id;
+        await tour.mounted();
+        tour.$("liveNext").onclick();
+      }
+      assert.deepEqual(visited,allowed);
+    }
+  }
+});
