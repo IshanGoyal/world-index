@@ -1,155 +1,79 @@
 [
  [
   [
-   402,
-   "https://anzoldeestrelas.com/",
-   "w:7200 m:320:565 w:3500 # m:230:295 w:1400 # w:2200 # m:214:301 w:1000 #",
-   450,
-   730,
-   0.6
-  ],
-  [
-   912,
-   "https://adarkroom.doublespeakgames.com/",
-   "w:5400 txt:^disable_audio w:800 # txt:^light_fire w:1900 # w:5400 m:270:72 w:1300 #"
-  ],
-  [
-   905,
-   "https://ncase.me/crowds/",
-   "w:4800 m:470:356 w:8400 # drag:224:230:440:238 w:1500 # m:436:365 #"
-  ],
-  [
    1011,
    "https://quinten.github.io/black-hole-square/",
-   "w:4400 # drag:568:250:230:250 w:1600 # drag:410:390:410:80 w:1500 # drag:560:250:165:250 w:1250 #"
-  ]
- ],
- [
-  [
-   602,
-   "https://bridge-e-oo.vercel.app/",
-   "w:31600 m:72:470 w:6200 doc drag:302:233:546:233 w:3500 doc m:799:475 w:2900 doc"
-  ],
-  [
-   811,
-   "https://cuberun.adamkarlsten.com",
-   "w:5000 m:416:214 w:650 # k:d:300 # k:a:380 #"
-  ],
-  [
-   804,
-   "https://pillarvalley.expo.app/",
-   "w:5500 m:424:254 w:3200 # m:424:254 w:500 # w:1400 # m:424:254 w:400 #"
-  ]
- ],
- [
-  [
-   616,
-   "https://dead-current.frieslover49.chatgpt.site/",
-   "w:18000 m:220:259 w:6500 btn:Dive_with_free_cursor w:8000 # k:w:4600 # k:e:4300 # k:Space #"
+   "w:4200 drag:568:250:230:250 w:1600 drag:560:250:165:250 w:1600 # m:395:164 w:1000 # m:454:342 w:1400 #"
   ],
   [
    1007,
    "https://norman-the-necromancer.netlify.app/",
-   "w:4700 f k:Space w:7200 # k:Space w:1400 # k:ArrowRight:3100 # k:Space w:1800 #"
-  ],
-  [
-   1113,
-   "https://evan-moon.github.io/solarsystemts/",
-   "w:6600 # m:749:480 w:1600 # drag:205:295:561:61 w:2500 #"
-  ]
- ],
- [
-  [
-   742,
-   "https://speedflipple.com/",
-   "w:13600 m:157:204 w:10000 f k:Space w:1600 doc k:w:4800 doc k:w+a:2900 doc"
-  ],
-  [
-   1620,
-   "https://beachybeachyball.michaelkolesidis.com/",
-   "w:8400 txt:^Play w:6800 # k:Space w:700 # k:w:2200 # k:d:1400 #"
-  ],
-  [
-   1226,
-   "https://mrbid.github.io/snowboarder/",
-   "w:4000 f # k:d:500 k:ArrowRight:640 # k:a:600 k:ArrowLeft:600 #"
+   "w:20900 m:421:246 w:2400 # k:Space w:1500 # k:ArrowRight:1800 # k:d:1700 #"
   ]
  ],
  [
   [
    833,
    "https://winchxyz.github.io/moon-rover/",
-   "w:21000 btn:BEGIN_DESCENT w:11000 doc k:t w:4300 doc k:w:5300 doc k:Space:900 k:g w:2700 doc"
-  ],
-  [
-   1019,
-   "https://killedbyapixel.github.io/SP13KTRA/",
-   "w:5500 m:420:240 w:2000 m:119:460 w:7900 # k:ArrowUp:4900 # k:ArrowUp+ArrowRight:1150 # k:ArrowUp+ArrowLeft:990 #"
-  ],
-  [
-   1505,
-   "https://www.joelstrait.com/citytour/",
-   "w:5100 m:685:488 w:4300 # w:2600 # m:687:489 w:1700 #"
-  ]
- ],
- [
-  [
-   901,
-   "https://bruno-simon.com/",
-   "w:31000 m:582:179 w:28000 f # k:w:4200 # k:w+a:3300 #"
-  ],
-  [
-   1246,
-   "https://mrbid.github.io/snowling/",
-   "w:5000 f # k:ArrowRight:820 # k:ArrowLeft:720 # k:Space:610 #"
-  ],
-  [
-   1412,
-   "https://harag.cz/app/sand-game-js",
-   "w:7300 # drag:371:553:827:623 w:1600 # m:515:422 drag:740:501:956:505 w:1400 #",
-   1200,
-   835,
-   0.42
-  ]
- ],
- [
-  [
-   1109,
-   "https://ashfolk.com/",
-   "w:9100 btn:Random_Name w:300 txt:Grow_the_Island w:8000 # k:w:3300 # drag:460:333:611:107 w:1600 #",
-   1100,
-   800,
-   0.4
-  ],
-  [
-   1444,
-   "https://bridge-mind.github.io/turbo-kart-rally/",
-   "w:9200 m:426:408 w:2600 # k:Enter w:2300 # k:Enter w:3200 # k:Enter w:4400 k:ArrowUp:3900 #"
-  ],
-  [
-   1232,
-   "https://mrbid.github.io/spaceminer/",
-   "w:5100 f # k:d:1700 # k:a:3300 # m:624:111:1100 #"
+   "w:21000 btn:BEGIN_DESCENT w:11800 m:182:388 w:2600 doc k:t w:5400 doc k:w:7100 doc k:Space:800 k:g w:2700 doc"
   ]
  ],
  [
   [
    1501,
    "https://cube-city.vercel.app/",
-   "w:6800 m:1280:92 w:1300 # k:w:2400 # drag:490:360:782:429 w:1200 #",
+   "w:8200 m:1116:102 w:1300 # k:w:3100 # drag:490:360:782:429 w:1200 #",
    1390,
    840,
    0.36
   ],
   [
-   818,
-   "https://enari-engine.vercel.app",
-   "w:10600 f # k:w:3100 # k:d:3300 # k:Tab #"
+   1109,
+   "https://ashfolk.com/",
+   "w:9800 m:550:535 w:7300 # k:w:2800 # drag:484:441:775:142 w:1200 #",
+   1100,
+   800,
+   0.4
+  ]
+ ],
+ [
+  [
+   1444,
+   "https://bridge-mind.github.io/turbo-kart-rally/",
+   "w:8100 m:426:408 w:3200 k:Enter w:3100 k:Enter w:4200 k:Enter w:18800 doc k:w+ArrowUp:8700 doc k:w+ArrowRight:5500 doc"
+  ]
+ ],
+ [
+  [
+   43,
+   "https://walkaroundhcm.vercel.app/",
+   "w:35200 m:120:377 w:8100 # k:Shift+w:5600 # k:d:3100 #"
+  ]
+ ],
+ [
+  [
+   901,
+   "https://bruno-simon.com/",
+   "w:35000 m:582:179 w:18400 m:426:282 w:13000 # k:ArrowUp:5200 # k:ArrowUp+ArrowLeft:3200 #"
+  ]
+ ],
+ [
+  [
+   1113,
+   "https://evan-moon.github.io/solarsystemts/",
+   "w:5300 # m:406:484 w:1500 # k:ArrowDown k:ArrowDown k:ArrowDown k:Enter w:3300 # drag:130:240:567:124 w:1800 #"
   ],
   [
-   1023,
-   "https://killedbyapixel.github.io/JS13K2025/",
-   "w:4500 f # k:Space:240 # k:Space:1500 # k:Space:650 #"
+   905,
+   "https://ncase.me/crowds/",
+   "w:4800 m:470:356 w:8800 m:436:367 w:4200 # m:456:374 w:4500 # drag:99:123:442:154 w:1500 #"
+  ]
+ ],
+ [
+  [
+   616,
+   "https://dead-current.frieslover49.chatgpt.site/",
+   "w:20800 m:220:259 w:7900 btn:Dive_with_free_cursor w:9300 # k:q:5700 # k:e:5900 # k:Space:950 #"
   ]
  ]
 ]
