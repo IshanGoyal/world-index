@@ -12,11 +12,9 @@ const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
 // Retry only confirmed in-page controls. LA and Akwa navigate via links,
 // while UCLA requires a form. None of those paths is part of this check.
 const targets = [
-  ["e1430a32a099", "https://3700.goncaloteixeira.eu/", /^Explore on foot$/i, "w", "3"],
-  ["437cab632505", "https://www.umasssimulator.com/", /^Explore Solo$/i, "w", "v"],
-  ["757edc90a387", "https://georgetownsimulator.netlify.app/", /^Play$/i, "w"],
-  ["ec06ea8e9719", "https://skywing.dbilotti.chatgpt.site/", /^Free flight$/i, null, "v"],
-  ["71b55df338bc", "https://3d-maze-mainak.netlify.app/", null, "ArrowUp", "ArrowRight"],
+  ["e1430a32a099", "https://3700.goncaloteixeira.eu/", /\bExplore on foot\b/i, "w", "3"],
+  ["437cab632505", "https://www.umasssimulator.com/", /\bExplore Solo\b/i, "w", "v"],
+  ["ec06ea8e9719", "https://skywing.dbilotti.chatgpt.site/", /\bFree flight\b/i, null, "v"],
   ["35b3b6dcfb42", "https://adarkroom.doublespeakgames.com/", "#lightButton.button"]
 ];
 
@@ -73,7 +71,7 @@ async function textTile(jpeg) {
     if (data[i]>232) light++;
     if (data[i]<140) ink[(i/4)%480<250?0:1]++;
   }
-  if (light<100000 || Math.min(...ink)<200) return null;
+  if (light<100000 || Math.min(...ink)<80) return null;
   const image=tile.toDataURL("image/webp",.93);
   return image.startsWith("data:image/webp;base64,")?image.split(",")[1]:null;
 }
@@ -142,8 +140,8 @@ async function scan({id,site,start,key,view},rules,blank,result) {
           result.state="scene";
       }
       if (result.started && room && result.state==="document" &&
-          await frame.locator("#stokeButton.button:visible").filter({hasText:/^stoke fire/i}).count() &&
-          await frame.locator("#notifications .notification:visible").count()>=2 &&
+          await frame.getByText(/stoke fire/i).first().isVisible() &&
+          await frame.locator("#notifications:visible").count() &&
           !await frame.locator(".eventPanel:visible, .menu:visible a:focus").count())
         result.state="scene";
       return !["changed","nested","account","blocked"].includes(result.state);
@@ -151,7 +149,7 @@ async function scan({id,site,start,key,view},rules,blank,result) {
     await wait(1800);
     if (!await check()) return;
     if (start) {
-      const target=room ? frame.locator(start).filter({hasText:/^light fire/i}) : frame.getByRole("button",{name:start}).first();
+      const target=room ? frame.locator(start).filter({hasText:/^light fire/i}) : frame.getByRole("button",{name:start}).or(frame.locator("button:visible").filter({hasText:start})).first();
       await target.waitFor({state:"visible",timeout:47000}).catch(()=>{});
       if (!await check()) return;
       if (!await target.isVisible()) { result.state="no-start"; return; }
@@ -181,13 +179,20 @@ async function scan({id,site,start,key,view},rules,blank,result) {
         if (!await check()) return;
         if (result.state!=="scene") continue;
       }
-      const clip=room?{x:0,y:0,width:400,height:225}:undefined;
+      const clip=room?{x:0,y:0,width:440,height:247.5}:undefined;
       const image=await page.screenshot({type:"jpeg",quality:90,timeout:9000,clip});
       if (!await check()) return;
       if (result.state!=="scene") continue;
       const candidate=await blank.evaluate(room?textTile:thumbnail,image.toString("base64"));
       if (candidate && candidate!==last) {
         save(id,++result.saved,candidate);
+        const proof=await blank.evaluate(async data=>{
+          const im=new Image();im.src="data:image/webp;base64,"+data;await im.decode();
+          const c=document.createElement("canvas");c.width=480;c.height=270;
+          c.getContext("2d").drawImage(im,0,0);
+          return c.toDataURL("image/jpeg",.85).split(",")[1];
+        },candidate);
+        proof.match(/.{1,3000}/g).forEach((p,i)=>console.log("PROOF "+id+"-"+result.saved+" "+i+" "+p));
         last=candidate;
       } else if (last) break;
     }
