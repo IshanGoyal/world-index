@@ -1,0 +1,37 @@
+name: Refresh X views
+
+on:
+  schedule:
+    # Later passes retry missing posts only. Keep the first near the seed readings.
+    - cron: '47 19 * * *'
+    - cron: '11,34 20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/x-views.yml'
+      - 'scripts/x-*.cjs'
+      - 'tracking/verified-posts.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-x-views
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'IshanGoyal/world-index' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Collect public measurements and update the rankings branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/x-daily.cjs

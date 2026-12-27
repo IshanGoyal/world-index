@@ -5,3 +5,7 @@ node_modules/
 coverage/
 test-results/
 dist/
+tracking/inbox/
+tracking/worlds.json
+tracking/missing.json
+.visits.sqlite*

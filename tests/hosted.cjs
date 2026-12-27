@@ -598,3 +598,26 @@ test("only the selected local transfer is reused, with no speculative frame",asy
   assert.match(get("hostedStatus").textContent,/unavailable/);
   ui.close();
 });
+
+
+test("in-page receipts are tied to a reviewed identity, device, source and controls",()=>{
+  const reviews=require("../review/embedded-controls.json");
+  const matches=approvals.filter(a=>a.proof.provider==="Tab Tourist");
+  assert(matches.length);
+  for(const game of matches){
+    const receipt=reviews.worlds[game.id];
+    assert(receipt);
+    const devices=["desktop","touch"].filter(device=>receipt[device]);
+    const checks=require("../data/interaction-checks.json").find(r=>r.id===game.id);
+    assert.deepEqual(checks.devices,devices);
+    for(const device of devices){
+      const card=require("../review/tour-quality.json").find(w=>w.id===game.id)[device];
+      assert.equal(card.run,reviews.run);
+      assert.equal(card.route,"creator");
+      assert.equal(card.ms,receipt[device].ms);
+    }
+    for(const delta of [{controls:"Different tested action"}, {checked:"2026-12-25"},
+      ...[{value:0},{date:"2026-12-25"},{source:game.creatorSource},{kind:"likes"}].map(p=>({proof:{...game.proof,...p}}))])
+      assert.throws(()=>checkEntry({...game,...delta}));
+  }
+});

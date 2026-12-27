@@ -1,0 +1,26 @@
+# Daily X rankings
+
+Each directory row uses the public view count of one verified X post. Two worlds can share a post. Missing posts and unreadable counts do not count as zero.
+
+## Production
+
+[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 19:47 UTC. Recovery passes at 20:11 and 20:34 UTC skip recent samples. The workflow also runs after the collector or verified mappings change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. Public post lookups through FxTwitter need no account cookies. A rate limit stops collection and a partial run retains previously known totals.
+
+The writer updates only [views.json](https://github.com/IshanGoyal/world-index/blob/x-views/views.json) on the x-views branch. Its Git history preserves previous readings. The branch is excluded from Vercel deployments. [The public endpoint](https://tabtourist.com/api/x-views) validates and caches the file. The directory polls for updates and keeps its last readings during outages. New visitors can fall back to the snapshot bundled with the release.
+
+Trending uses the increase between two observations of the same post 24 hours apart, with a 30-minute tolerance for scheduling and batch timing. Repeated counts give a measured zero. A decrease, missed comparison, or latest observation older than 24.5 hours leaves the daily field empty. The first reading for a new post establishes its baseline.
+
+## Adding coverage
+
+For a missing link, verify the original creator and the playable URL or the creator's project announcement against the official project page. Add the world ID and canonical X status URL to verified-posts.json via review. A different post ID starts a new comparison. A profile, repost, or third-party roundup cannot establish a count.
+
+For a local preview, run the following from the repository root. Keep the local inbox between runs. Back up a checked-in snapshot before replacing it with local results.
+
+```sh
+node scripts/x-snapshot.cjs
+python3 scripts/refresh-x.py
+node scripts/x-snapshot.cjs
+node --test tests/x-snapshot.cjs
+```
+
+Local Grok or FxTwitter exports in tracking/inbox/*.jsonl can supply world_id, post_url, observed_at (ISO 8601 with a time zone), and views (nonnegative integer). The December 26 export in baseline.json has no observation timestamps and never contributes to a 24-hour difference. The local export files are excluded from version control. Only public post IDs, timestamps, totals and changes are needed in production.

@@ -13,7 +13,7 @@ function productionRequest(raw, method) {
   const url = new URL(raw);
   if (url.protocol !== "https:" || url.username || url.password) return false;
   if (url.origin === "https://tabtourist.com") {
-    if (url.pathname === "/api/world-health" || /^\/_worlds\/[0-9a-f]{40}\.bin$/.test(url.pathname))
+    if (url.pathname === "/api/world-health" || url.pathname === "/api/x-views" || /^\/_worlds\/[0-9a-f]{40}\.bin$/.test(url.pathname))
       return !url.search;
     if (/^\/(?:$|(?:src|data|assets)\/|world\.svg$|catalog\.html$)/.test(url.pathname)) return true;
     return /^\/play\/(?:(?:play|travel|art)\.js|play\.css|art\/(?:runner\.png|(?:brand|[0-9a-f]{12})\.webp))$/.test(url.pathname);

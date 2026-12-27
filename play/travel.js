@@ -40,33 +40,26 @@ const Travel = (() => {
     return sharedId(ids,hash) ?? ids[Math.floor(random() * ids.length)];
   }
 
-  // Use the catalog's own tags to separate similar settings, including
-  // campuses in different countries and places without a country code.
-  const settings = [
-    /\b(campus|college|university)\b/i,
-    /\b(moon|lunar|mars|planetary|solar system|orbital|asteroid|night sky|spacecraft)\b/i,
-    /\b(islands?|beach|coast|bay)\b/i,
-    /\b(freeway|highway|circuit)\b/i,
-    /\b(office|gallery|museum|department store)\b/i,
-  ];
+  // Gallery ordering is independent of the player shuffle.
+  const campus = /\b(campus|college|university)\b/i;
   const campusId="d732d04c8f02";
-  // Missing scores must never expand the tour. Device checks, expiration
-  // and session failures still apply independently of editorial selection.
+  // Match only the reviewed device list. Route, expiry and session checks
+  // can still remove destinations that become unavailable.
   const picks = typeof TourPicks !== "undefined" ? TourPicks :
     typeof module !== "undefined" && module.exports ? require("../src/tour-picks.js") : {};
   const featured = Object.freeze({
     desktop: Object.freeze(picks.desktop || []),
     touch: Object.freeze(picks.touch || []),
   });
+  const desktopIds = new Set(featured.desktop), touchIds = new Set(featured.touch);
   const arcade = new Set(picks.arcade);
   const isArcade = id => arcade.has(id);
   function isFeatured(id,touch) {
-    return (touch ? featured.touch : featured.desktop).includes(id) &&
+    return (touch ? touchIds : desktopIds).has(id) &&
       !isArcade(id) && qualified(id,touch);
   }
-  // Draw without replacement from the whole curated set, never a fixed five.
+  // The preconnect hint must consider the same full set as the player.
   const starters = featured;
-  const highlights = Object.freeze([...new Set([...featured.desktop,...featured.touch])]);
 
   // A listing can match multiple activities. Count it once per group,
   // even when its tags include both Drive and Race.
@@ -134,124 +127,49 @@ const Travel = (() => {
     return list;
   }
 
-  // Prefer a distinct place to explore in the first three stops.
-  const destinations3D = new Set([
-    "5c0c18eb5431", "fadf3be5590b", "91d6ec148314", "a7597db7f759",
-    "9da46753e5fd", "a16ee7a62ec1", "6c67e2ca5074", "d968ef881ffb",
-    "3541ecddd2fd", "ea7dbffeecda"
-  ]);
-  function mixer(byId, {pins=[], canPrime=()=>false, startersForDevice=()=>[]}={}) {
-    const local = new Set(pins), profiles = new Map(), launches = new Map();
-    function profile(id) {
-      if (!profiles.has(id)) {
-        const w = byId.get(id);
-        if (!w) return;
-        const text = [w.name, w.place, ...(w.terms || [])].join(" ");
-        profiles.set(id, { ...w, modes:w.modes || [], setting:settings.find(re=>re.test(text)) });
+  // Every eligible stop gets the same chance, including the first one.
+  // A prefetch reserves a draw, but only arriving consumes it. Reloads and
+  // other tabs share the current lap. Back history belongs to this page.
+  function deck(eligible, random = Math.random, backEligible = eligible,
+                {storage, device = () => "desktop"} = {}) {
+    const laps = new Map(), past = [];
+    let current, planned, key;
+    function lap() {
+      const nextKey = "tab-tourist.shuffle.v1." + device();
+      if (key !== nextKey) {
+        key = nextKey;
+        planned = undefined;
       }
-      return profiles.get(id);
+      if (!laps.has(key)) laps.set(key, {seen:new Set()});
+      const state = laps.get(key);
+      if (!storage) return state;
+      let raw;
+      try { raw = storage.getItem(key); }
+      catch { storage = undefined; return state; }
+      if (raw === state.raw) return state;
+      let saved;
+      try { saved = JSON.parse(raw); } catch {}
+      // Storage can only exclude a stop, never add one to the live roster.
+      const valid = typeof saved?.last === "string" && Array.isArray(saved.seen) &&
+        saved.seen.includes(saved.last) && saved.seen.every(id=>typeof id === "string");
+      state.seen = new Set(valid ? saved.seen : []);
+      state.last = valid ? saved.last : undefined;
+      state.raw = raw;
+      return state;
     }
-    // A single shared feature is enough. Don't count the same similarity
-    // several times just because two campus walks also share a country.
-    function overlap(a, b) {
-      if (a.place && a.place === b.place) return 0.96;
-      if (a.modes.length && a.modes[0] === b.modes[0]) return 0.92;
-      if ((a.setting && a.setting === b.setting) || (a.maker && a.maker === b.maker)) return 0.85;
-      if ((a.country && a.country === b.country) || a.modes.some(m=>b.modes.includes(m))) return 0.70;
-      return 0;
-    }
-    function draw(pool, sample, trail, position, opening) {
-      const early = position < 5;
-      // Defer NEFU during the first five draws of each cycle. Never skip
-      // the last eligible world, including when the device changes.
-      if(early && position+pool.length>5 && pool.length>1 && pool.includes(campusId))pool=pool.filter(id=>id!==campusId);
-      if (opening) {
-        const preferred = new Set(startersForDevice());
-        const fast = pool.filter(id => preferred.has(id));
-        // Rotate through reviewed starters first, then continue the same
-        // no-repeat cycle. Tab, Back and shared links never use this list.
-        if (fast.length) return fast[Math.floor(sample * fast.length)] ?? fast.at(-1);
-      }
-      const recent = trail.slice(0,4).map(profile).filter(Boolean);
-      if (!opening && early && position+pool.length>5) {
-        const picks=pool.filter(id=>highlights.includes(id));
-        if (picks.length) {
-          // During the first five, avoid repeating a place, primary activity,
-          // creator or setting. Secondary modes and countries can overlap.
-          const distinct=picks.filter(id=>{
-            const w=profile(id);
-            return w && recent.every(other=>overlap(w,other)<0.85);
-          });
-          const scene=position===2 && !trail.some(id=>destinations3D.has(id))
-            ? distinct.filter(id=>destinations3D.has(id)) : [];
-          const choices=scene.length ? scene : distinct.length ? distinct : picks;
-          return choices[Math.floor(sample*choices.length)] ?? choices.at(-1);
-        }
-      }
-      // Suppress a third similar activity anywhere in the lap. Keep
-      // intervals positive so a specialized pool still draws fairly.
-      const family=category.get(recent[0]?.modes[0]);
-      const repeated=family && family===category.get(recent[1]?.modes[0]);
-      const decay = [1, 0.6, 0.3];
-      const prepare = !opening && canPrime();
-      // Otherwise the rare activities disappear first, leaving a long run
-      // of similar stops. Boost a group once there are fewer than two
-      // alternatives per member. Blanks are not a shared location.
-      const threshold = Math.max(1,pool.length/3);
-      const activities = new Map(), countries = new Map();
-      for (const id of pool) {
-        const w = profile(id);
-        const mode = w?.modes[0], country = w?.country;
-        if (mode) activities.set(mode, (activities.get(mode) || 0) + 1);
-        if (country) countries.set(country, (countries.get(country) || 0) + 1);
-      }
-      let total = 0;
-      const ends = pool.map(id=>{
-        const w = profile(id);
-        let weight = 1;
-        if (w) {
-          if (activities.get(w.modes[0]) > threshold || countries.get(w.country) > threshold)
-            weight *= 4;
-          // A frame load is never a readiness signal. Only the pinned
-          // player reports ready, and only eligible devices can prime it.
-          weight *= launches.get(id) ?? (prepare && local.has(id) ? (early ? 4 : 1.5) : 1);
-          if(repeated && category.get(w.modes[0])===family)weight*=0.08;
-          if(recent[0] && ((w.place && w.place===recent[0].place) || (w.maker && w.maker===recent[0].maker)))weight*=0.1;
-          for (let i=0; i<Math.min(decay.length,recent.length); i++) weight *= 1 - decay[i]*overlap(w,recent[i]);
-        }
-        return total += weight;
-      });
-      // Keep every interval positive and preserve the original pool order.
-      const target = sample * total;
-      return pool[ends.findIndex(end=>target<end)] ?? pool.at(-1);
-    }
-    return {
-      opener: (pool,sample,last,position=0) => draw(pool,sample,[last],position,true),
-      next: (pool,sample,recent,position) => draw(pool,sample,recent,position,false),
-      ready(id, ms) {
-        if (local.has(id) && Number.isFinite(ms) && ms >= 0) launches.set(id,ms < 2000 ? 2 : 0.5);
-      },
-      failed(id) {
-        if (byId.has(id)) launches.set(id,0.15);
-      },
-    };
-  }
-
-  // Draw lazily from the remaining stops. Peeking for preparation reserves
-  // exactly the next jump, without advancing the trip or stamping a visit.
-  function deck(eligible, random = Math.random, backEligible = eligible, choose) {
-    const seen = new Set(), past = [];
-    let current, planned;
-    function peek() {
+    function peek(sample) {
+      const {seen,last} = lap();
       const choices = [...new Set(eligible())].filter(id => id !== current);
-      if (!choices.length) return undefined;
       const fresh = choices.filter(id => !seen.has(id));
-      const pool = fresh.length ? fresh : choices;
-      if (!pool.includes(planned)) {
-        const sample = random();
-        const pick = choose?.(pool,sample,[current,past.at(-1),past.at(-2),past.at(-3)],fresh.length ? seen.size : 0);
-        planned = pool.includes(pick) ? pick : pool[Math.floor(sample * pool.length)];
+      // At a lap boundary the last visit may have been in a different
+      // tab or before a reload. Avoid it whenever another choice exists.
+      const pool = fresh.length ? fresh : choices.length > 1
+        ? choices.filter(id => id !== last) : choices;
+      if (!pool.length) {
+        planned = undefined;
+        return;
       }
+      if (!pool.includes(planned)) planned = pool[Math.floor((sample ?? random()) * pool.length)];
       return planned;
     }
     function arrive(id, action) {
@@ -262,11 +180,17 @@ const Travel = (() => {
         if (past.length >= depth) past.splice(0, past.length - depth + 1);
         past.push(current);
       }
-      if (action !== "previous" && seen.has(id) && !eligible().some(v => !seen.has(v)))
-        seen.clear();
-      seen.add(id);
-      current = id;
+      const state = lap();
+      if (action !== "previous" && state.seen.has(id) &&
+          !eligible().some(v => v !== current && !state.seen.has(v))) state.seen.clear();
+      state.seen.add(id);
+      state.last = current = id;
       planned = undefined;
+      if (storage) {
+        state.raw = JSON.stringify({seen:[...state.seen],last:id});
+        try { storage.setItem(key,state.raw); }
+        catch { storage = undefined; } // Keep the lap in memory if the write failed.
+      }
     }
     function previous(consume) {
       // An explicit selection may be outside the random pool. Back still retraces it.
@@ -390,11 +314,11 @@ const Travel = (() => {
         // A small shelf or explicit search can still show every world.
         const held=[];
         // Keep the same rule as the gallery grows new campus previews.
-        const campus=pool.findIndex(w=>w.id===campusId);
-        if(campus>=0 && pool.length>5)held.push(...pool.splice(campus,1));
+        const campusIndex=pool.findIndex(w=>w.id===campusId);
+        if(campusIndex>=0 && pool.length>5)held.push(...pool.splice(campusIndex,1));
         for(let i=pool.length-1;i>=0 && pool.length>5;i--){
           const w=pool[i];
-          if(settings[0].test([w.name,...(w.terms||[])].join(" ")))held.push(...pool.splice(i,1));
+          if(campus.test([w.name,...(w.terms||[])].join(" ")))held.push(...pool.splice(i,1));
         }
         const fresh=pool.filter(w=>!last.includes(w.id));
         const repeat=pool.filter(w=>last.includes(w.id));
@@ -454,6 +378,6 @@ const Travel = (() => {
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
-  return { modeLabel, byActivity, sections, highlights, gallery, qualified, featured, isFeatured, isArcade, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { modeLabel, byActivity, sections, gallery, qualified, featured, isFeatured, isArcade, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

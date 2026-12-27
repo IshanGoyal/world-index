@@ -2,9 +2,7 @@
 const fs=require("node:fs"), path=require("node:path");
 const targets=require("./x-targets.cjs");
 const root=path.resolve(__dirname,"..");
-const day=86400000;
-const post=url=>/^https:\/\/(?:www\.)?(?:x|twitter)\.com\/\w+\/status\/(\d{14,21})$/.exec(url)?.[1];
-
+const {day,post,gain}=require("./x-data.cjs");
 function summarize(rows,seed,observations,now=Date.now()){
   const mapping=new Map(rows.map(w=>[w.world_id,post(w.post_url)]));
   const history=new Map();
@@ -25,8 +23,8 @@ function summarize(rows,seed,observations,now=Date.now()){
     // Import timestamps and post publication times are not observation times.
     // Compare two actual readings within 30 minutes of one day apart.
     const error=s=>Math.abs(latest.at-s.at-day);
-    const prior=samples.filter(s=>error(s)<=1800000).sort((a,b)=>error(a)-error(b))[0];
-    const delta=prior && now-latest.at<day+1800000 && total>=prior.views ? total-prior.views : null;
+    const prior=samples.slice().sort((a,b)=>error(a)-error(b))[0];
+    const delta=gain({at:latest?.at,total},{at:prior?.at,total:prior?.views},now);
     output[world]={post:id,total,day:delta,at:latest?.at??null};
   }
   return output;
