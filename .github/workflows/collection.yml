@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "35 12 * * 1"
   push:
-    branches: [design/full-collection]
+    branches: [review/directory-links]
     paths: [scripts/collection.cjs, .github/workflows/collection.yml]
 permissions:
   contents: read

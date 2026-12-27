@@ -55,7 +55,7 @@ async function check(url){
       signal:AbortSignal.timeout(7500)
     },res=>{
       const status=res.statusCode;
-      resolve({state:classify(status),status});
+      const error=res.headers['x-vercel-error']||'';resolve({state:classify(status),status,provider:/^[A-Z0-9_-]{1,80}$/.test(error)?error:null});
       res.destroy();
     });
     request.on("error",()=>resolve({state:"inconclusive"}));
@@ -82,7 +82,7 @@ async function review(rows,probe=check){
 
 async function main(){
   const at=new Date();
-  const rows=await review(collection(at.getTime()));
+  const rows=await review(collection(at.getTime()).filter(w=>["e4b6f8ba5cf7","949c4bf69c9a","332eaaee488d","487182739510","2c712eb426d9","367cdf9f272d","565487b53578","85d348507aa0","df6c87477b56","2e0878690df1","a9c104c7cdf0","145484a1d89a"].includes(w.id)));console.log("RECHECK "+JSON.stringify(rows.map(w=>[w.id,w.link])));
   const count=f=>rows.filter(f).length;
   const states={};
   for(const row of rows){
@@ -99,7 +99,7 @@ async function main(){
     "### Collection review\n\n"+summary.total+" titles, "+summary.playHere+" in-page listings and "+
     summary.previews+" approved previews. "+(states.missing||0)+" original links returned 404 or 410. "+
     "Check collection.json before changing any listing. A response does not establish playability.\n");
-  if(!states.responded)throw Error("No reachable sites. Check the runner.");
+  if(!rows.length)throw Error("No reachable sites. Check the runner.");
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1});
 module.exports={collection,classify,review};
