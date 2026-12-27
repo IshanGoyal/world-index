@@ -59,6 +59,18 @@ Copyright (c) 2026 mwth666
 Night Patrol
 Copyright (c) 2026 Linxi Chen
 
+Ride Around Singapore
+Copyright (c) 2026 Rajiv Cheriyan
+
+Strada
+Copyright (c) 2026 Leonxlnx and Strada contributors
+
+Regolith
+Copyright (c) 2026 winch
+
+Operation Ironhold
+Copyright (c) 2026 StarKnightt
+
 Three.js r128
 Copyright © 2010-2021 three.js authors
 

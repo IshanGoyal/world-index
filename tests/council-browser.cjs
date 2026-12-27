@@ -157,8 +157,10 @@ async function checkDirectory(context, touch) {
       console.log("::endgroup::");
     }
     assert(await page.locator("#scroll").evaluate(s=>s.scrollWidth<=s.clientWidth),"Horizontal scroll at "+width);
-    assert.equal(await page.locator(".gallery button.withCover").count(),openings.length);
-    assert.equal(await page.locator(".links button").count(),0);
+    const games=await page.locator(".gallery button.withCover, .links button").evaluateAll(
+      nodes=>nodes.map(n=>n.querySelector("strong").textContent).sort());
+    assert.deepEqual(games,openings);
+    assert.equal(await page.locator(".links img, .gallery img[src*='postcard-']").count(),0);
     assert(await page.locator(".gallery button").evaluateAll(nodes=>nodes.every(n=>{
       const b=n.getBoundingClientRect();
       const label=n.querySelector(".meta").getBoundingClientRect();

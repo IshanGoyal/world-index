@@ -114,9 +114,9 @@
   // All playable covers come first in their filter. Mix bright and dark scenes
   // in the default view to make each destination recognisable at a glance.
   const picks = [
-    "5a7bf1eb690e","a68536ab70a0","578a079f09ec","ad68fceb7beb","d3286bef41ff",
+    "5a7bf1eb690e","a68536ab70a0","ad68fceb7beb","5c0c18eb5431","91d6ec148314","578a079f09ec","d3286bef41ff",
     "fadf3be5590b","d732d04c8f02","965f971ca369","573e980c10b0",
-    "5c0c18eb5431","29773e3b3cd1","14886de2390d","a11f99943077",
+    "ea7dbffeecda","29773e3b3cd1","14886de2390d","a11f99943077",
   ];
   const order = new Map(picks.map((id,i)=>[id,i]));
   const directory=worlds.slice().sort((a,b)=>(order.get(a.id)??100)-(order.get(b.id)??100));
@@ -125,10 +125,7 @@
   let active, timer, suggestion="", selected=-1, pass=false, rows=[];
   let confirmClear=false, rendered=false, savedTop=0;
   function worldImage(w) {
-    // Keep the seven dual-source covers on the existing decode path so
-    // locally captured scenes can still replace them during a visit.
-    const photo=TourArt.path(w,featured);
-    return photo && (TourArt.postcard(w.id) || photo);
+    return TourArt.path(w,featured);
   }
   // Cover slots are sized before the request. Only decoded images enter
   // the DOM, so a slow or missing image cannot displace another result.
@@ -185,21 +182,9 @@
       failed.delete(id);
       const item=results.querySelector('.tile[data-world="'+id+'"]');
       attach(item,byId.get(id));
-    } catch { /* Existing, reviewed art stays in place. */ }
+    } catch { /* Existing, reviewed preview stays in place. */ }
     finally { if(captures.get(id)===img)captures.delete(id); }
   }
-  // Use native lazy loading for the illustrated covers. No directory art
-  // is requested during game startup, and a failed file keeps its slot.
-  results.addEventListener("error",event=>{
-    const image=event.target;
-    if(!image.matches?.("img.postcard"))return;
-    const tile=image.closest(".tile");
-    if(!tile)return;
-    failed.add(tile.dataset.world);
-    tile.classList.remove("card");
-    tile.classList.add("noCover");
-    image.remove();
-  },true);
   function tile(w,i) {
     const creator=hosted.has(w.id);
     const internal=live(w)||creator;
@@ -207,18 +192,15 @@
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const desktop=!live(w) && w.phone==="desktop" && !scopes.touch(w);
     const cover=worldImage(w);
-    const poster=!cover && TourArt.postcard(w.id);
-    const illustrated=poster && !failed.has(w.id);
     const device=w.status==="paused"?"Temporarily unavailable":w.contentAdvisory ||
       (desktop?"Desktop only":coarse.matches && creator && !scopes.touch(w)?"Touch unverified":"");
     const place=w.place===w.name?"":w.place;
-    const caption=plain([place,device || (input.value.trim() || !place || !(poster||cover) ? w.maker : "")]
+    const caption=plain([place,device || (input.value.trim() || !place || !cover ? w.maker : "")]
       .filter((value,index,all)=>value && value!==w.name && all.indexOf(value)===index).join(" · "));
     const externalHost=creator && !(typeof CreatorMirror!=="undefined" && CreatorMirror.has(w.id));
     const label=[w.name,place,w.maker,device,externalHost?"play here, hosted by creator":internal?"play here":"opens creator site in a new tab"];
-    const classes=["tile",cover||poster?"withCover":"",illustrated?"card":"",failed.has(w.id)?"noCover":""].filter(Boolean).join(" ");
+    const classes=["tile",cover?"withCover":"",failed.has(w.id)?"noCover":""].filter(Boolean).join(" ");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="${classes}" role="option" aria-label="${plain([...new Set(label.filter(Boolean))].join(", "))}">
-      ${illustrated?`<img class="postcard" src="${location.protocol==="file:"?"":"/"}${poster}" loading="lazy" decoding="async" alt="" width="416" height="234">`:""}
       <span class="meta"><strong>${plain(w.name)}</strong>${caption?`<small>${caption}</small>`:""}</span>
       <span class="route${creator?" creator":""}">${svg(internal?"play":"out")}</span>
     </${tag}>`;
@@ -236,6 +218,8 @@
     if(!active || pass || !resumable())return;
     const item=results.querySelector('button[data-world="'+active.id+'"]');
     if(!item)return;
+    const group=item.closest("details");
+    if(group)group.open=true;
     item.setAttribute("aria-current","true");
     item.setAttribute("aria-description","Resume current game");
     item.querySelector(".meta").insertAdjacentHTML("beforeend",'<span class="resumeLabel">Resume</span>');
@@ -295,12 +279,12 @@
       const group=(items,title)=>{
         if(!items.length)return "";
         const offset=rows.length;
-        const covered=w=>worldImage(w) || TourArt.postcard(w.id);
-        const pictured=items.filter(covered), textOnly=items.filter(w=>!covered(w));
+        const pictured=items.filter(worldImage), textOnly=items.filter(w=>!worldImage(w));
         rows.push(...pictured,...textOnly);
         const links=section(textOnly,"links",offset+pictured.length);
-        const extra=pictured.length && textOnly.length && !items.some(playable) && !filters.some(b=>b.getAttribute("aria-pressed")==="true")
-          ? '<details class="more"><summary>Browse '+textOnly.length+' more sites</summary>'+links+'</details>' : links;
+        const noun=playable(items[0])?"games":"sites";
+        const extra=pictured.length && textOnly.length>8 && !filters.some(b=>b.getAttribute("aria-pressed")==="true")
+          ? '<details class="more"><summary>Browse '+textOnly.length+' more '+noun+'</summary>'+links+'</details>' : links;
         return '<section class="shelf" role="group" aria-label="'+title+'"><h2>'+title+
           ' <span>'+items.length+'</span></h2>'+section(pictured,"gallery",offset)+extra+'</section>';
       };

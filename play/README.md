@@ -64,6 +64,18 @@ The logo and runner come from the [approved design](../docs/design/). The browse
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The [tour credits](../TOUR.md) include code licenses and asset notices.
 
+### Gameplay previews
+
+The gallery uses frames captured in the running [pinned builds](../TOUR.md) of Roadster Thrust, Cargo Ship Crane Operator and Under the Street. The original posters above remain the sources for their share cards. The following game scenes are cropped and resized for the gallery.
+
+- [Ride Around Singapore](https://github.com/rajivjc/singaride/blob/main/docs/images/2026-12-23-morning-dusk-night.jpg) by Rajiv Cheriyan. First row, middle frame, Marina Bay at dusk. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Map and asset credits](https://github.com/rajivjc/singaride#credits).
+- [Strada](https://github.com/Leonxlnx/Strada/blob/main/media/Strada.png) by Leonxlnx and Strada contributors.
+- [Regolith](https://github.com/winchxyz/moon-rover/blob/main/docs/hud.jpg) by winch.
+- [Operation Ironhold](https://github.com/StarKnightt/operation-ironhold/blob/main/screenshots/gameplay.jpg) by StarKnightt.
+- [Presort](https://github.com/snowmaker/recycling-sorter/blob/main/media/screenshot.jpg) by Jared Friedman, © 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+See [license notices](../TOUR.md) for the MIT projects.
+
 ### Additional directory credits
 
 The directory uses small crops of creator screenshots, game captures and promotional artwork. These are still images, distinct from authorization to run a game. The game links, original credits and artwork terms remain with their authors.
@@ -96,7 +108,7 @@ Islamabad terrain attribution from the creator
 
 ### Coverage checks
 
-The playable gallery uses original AI-illustrated travel posters. Singapore inspired the blue-hour palette and the panoramic bay header. Posters stay out of the screenshot inventory, gameplay and capture evidence. The full catalog retains the reviewed images. In the directory, a live capture can replace the corresponding poster for the current session. The banner loads only while browsing. Failed images keep their slot. External entries without a cover remain searchable and expand below the gallery. External launches retain their diagonal arrow.
+The directory shows a reviewed preview for the exact world or a compact text entry. Only a frame captured from that same game can replace its preview during a visit. The bay header is decorative and loads only when browsing. Long lists of titles without screenshots expand below the gallery. Search includes every title.
 
 For an in-player addition, use Node with Playwright and a local server on port 8023. Run `node tests/capture-playable.cjs` to produce candidates for the missing games. Inspect the actual scene and attribution before adding its WebP to `play/art/` and its ID to `play/art.js`. Reject loading screens, unrelated art, errors and blank renders.
 
