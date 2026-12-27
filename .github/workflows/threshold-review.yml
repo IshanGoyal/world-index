@@ -1,4 +1,4 @@
-name: Inspect the district and flight controls at full screen
+name: Exercise waterfront start prompts and the curb inspection button
 on:
   push:
     branches: [review/threshold-worlds-dec27]
@@ -10,8 +10,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [desktop, touch]
-    timeout-minutes: 17
+        include:
+          - {device: desktop, game: 'ad68fceb7beb'}
+          - {device: touch, game: 'ad68fceb7beb'}
+          - {device: desktop, game: 'dcd5e1c8caad'}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -29,6 +32,6 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          export MATRIX_IDS="c81cd424aab1,34ff8537d734"
+          export MATRIX_IDS="${{ matrix.game }}"
           test -n "$MATRIX_IDS"
           node tests/threshold-review.cjs "$DEVICE"

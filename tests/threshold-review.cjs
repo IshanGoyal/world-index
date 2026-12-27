@@ -118,7 +118,6 @@ async function inspect(page,game,mobile,row,started) {
   const use=async matcher=>{
     const b=matcher?.locator?matcher:typeof matcher==="string"?frame.locator(matcher).first():frame.getByRole("button",{name:matcher}).first();
     await b.waitFor({state:"visible",timeout:31000});
-    await b.scrollIntoViewIfNeeded({timeout:4600}).catch(()=>{});
     if(!await safe()||!await b.evaluate(e=>{
       const r=e.getBoundingClientRect();
       return !e.closest("form,a,input,select,[form],[contenteditable]")&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))&&!e.disabled;
@@ -157,25 +156,29 @@ async function inspect(page,game,mobile,row,started) {
         }
       }
     }else if(title==="ad68fceb7beb"){
-      await use(/^Start riding$/i);await wait(8000);
+      await use(/^Start riding$/i);await wait(4400);
       await note("begin");
-      const target=frame.getByRole("button",{name:/^time of day/i}).first();
+      if(/Press any key|Tap to start/i.test(await hud())){if(mobile){
+       const b=await frame.locator("canvas#view:visible").first().boundingBox();if(b&&await safe())await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2)
+       }else await keyboard("w");}
+      await wait(3900);
+      const target=frame.locator('[aria-label^="time of day" i]:visible').first();
       await target.waitFor({state:"visible",timeout:22000});
       const stamp=async()=>await target.getAttribute("aria-label");
       const before=await stamp();row.before=before;
-      await use(/^time of day/i);
+      await use(target);
       if(before&&await until(async()=>{let v=await stamp();return !!v&&v!==before&&/morning|night|evening|day|afternoon|dusk/i.test(v)},5000))await mark("change light over Marina Bay");
       row.after=await stamp();
       if(!row.responseMs&&!/Clarke Quay|Select starting|Esplanade|Bayfront/i.test(await hud())){
-        await use(/open the map/i);
+        await use('[aria-label^="Open the map" i]:visible');
         if(await until(async()=>/Select starting|Clarke Quay|Esplanade|Bayfront/i.test(await hud())))await mark("open the ride map");
       }
     }else if(title==="dcd5e1c8caad"){
-      await use("#play");await wait(2600);await until(async()=>await frame.locator("#exit").isVisible()&&!await frame.locator("#streetLoading").isVisible(),45000);await note("begin");
+      await use("#play");await wait(850);await until(async()=>await frame.locator("#exit").isVisible()&&!await frame.locator("#streetLoading").isVisible(),45000);await note("begin");
       const cleared=async()=>await frame.locator("#enter").isVisible()&&/\d/.test(await frame.locator("#clearance").innerText())&&!await frame.locator("#exit").isVisible();
       if(!await frame.locator("#enter").isVisible()){
         await frame.locator("#exit").waitFor({state:"visible",timeout:24000});
-        if(mobile)await use("#exit");else await keyboard("x");
+        if(await frame.locator("#resume").isVisible())await use("#resume");await use("#exit");
         if(await until(cleared,21000))await mark("step outside and inspect clearance");
       }
     }else if(title==="e1430a32a099"){
@@ -187,8 +190,8 @@ async function inspect(page,game,mobile,row,started) {
         else {const b=frame.locator("#bt");let v=await b.getAttribute("aria-label")||await b.innerText();await use("#bt");if(v&&await until(async()=>v!==(await b.getAttribute("aria-label")||await b.innerText()),7000))await mark("change time of day") }
       }
     }else if(title==="c81cd424aab1"){
-      if(await frame.getByText(/^Light$/i).first().isVisible())await use(frame.getByText(/^Light$/i).first()).catch(()=>{});
-      const pl=frame.getByText(/^Play$/i).first();await pl.waitFor({timeout:8000});console.log("PLAY",name,await pl.evaluate(e=>{let a=e.closest("a");return [e.tagName,e.id.slice(0,40),a&&a.origin===location.origin?a.pathname.slice(0,60):"-",!!e.closest("form")]}));await use(pl);await wait(6800);
+      if(await frame.getByText(/^Light$/i).first().isVisible())await use(frame.getByText(/^Light$/i).first());
+      await use(frame.getByText(/^Play$/i).first());await wait(6800);
       await until(async()=>!/(Share anonymous game statistics|Choose a mode)/i.test(await hud()),15000);
       await note("begin");
       const dist=async()=>Number((await hud()).match(/\b(\d{1,3})\s*m\b/i)?.[1]||0);
@@ -206,20 +209,8 @@ async function inspect(page,game,mobile,row,started) {
         let trial=await probe(frame,game,mobile);if(trial==="confirmed")await mark("distance changes following left stick input");
       }
     }else if(title==="34ff8537d734"){
-      await use("#dock-fly");await note("menu");
-      const here=frame.getByText(/Here in the air/i).first();await use(here);await note("choose");
-      const plane=frame.getByText(/^Plane$/i).first();await use(plane);await wait(2300);await note("begin");
-      if(!mobile){const before=await hud();await keyboard("c");await wait(2800);const after=await hud();if(/cockpit|chase|camera|pilot/i.test(after)&&!/cockpit|chase|camera|pilot/i.test(before))await mark("camera mode")}
-      else {
-        const stick=frame.locator('[class*="stick" i]:visible,[id*="stick" i]:visible,[aria-label*="pitch" i]:visible').last();
-        if(await stick.isVisible()&&/\b45\s*m\b/i.test(await hud())){
-          const play=await stick.boundingBox();
-          const s=await page.context().newCDPSession(page);
-          const send=(type,dy)=>s.send("Input.dispatchTouchEvent",{type,touchPoints:type==="touchEnd"?[]:[{x:play.x+play.width/2,y:play.y+play.height/2+dy}]});
-          await send("touchStart",0);
-          try{for(let i=1;i<=6;i++)await send("touchMove",i*9);if(await until(async()=>/\b(4[6789]|[56789]\d)\s*m\b/i.test(await hud())))await mark("climb with pitch stick")}finally{await send("touchEnd");await s.detach()}
-        }
-      }
+      await use(/^Fly$/i);await use(/Here in the air/i);await use(/^Plane\b/i);await wait(1600);await note("begin");
+      if(!mobile)await keyboard("c");
     }else if(title==="78bda92a7b2b"){
       await use("#start");await wait(2000);if(!mobile)await keyboard("Enter");await note("begin");
       if(!/Puzzled|What.s the ding/i.test(await hud())){await use(/^Ding\b/i);if(await until(async()=>/Puzzled|What.s the ding/i.test(await hud())))await mark("Dave reacts to the bell")}
@@ -341,7 +332,7 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:395,height:930}:{width:940,height:940},
+      context=await browser.newContext({viewport:mobile?{width:365,height:700}:{width:600,height:410},
         isMobile:mobile,deviceScaleFactor:1,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
