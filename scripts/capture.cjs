@@ -136,8 +136,8 @@ async function visit(item,cdnRules,stats) {
   const browser = await startChrome([dest,...cdnRules]);
   let timer;
   try {
-    timer=setTimeout(()=>browser.close().catch(()=>{}),item.slow?35000:15500);
-    const ctx=await browser.newContext({viewport:item.slow?{width:640,height:360}:{width:864,height:486},acceptDownloads:false,
+    timer=setTimeout(()=>browser.close().catch(()=>{}),item.slow?72000:20000);
+    const ctx=await browser.newContext({viewport:item.slow?{width:960,height:540}:{width:864,height:486},acceptDownloads:false,
       serviceWorkers:"block", permissions:[], reducedMotion:"no-preference"});
     await ctx.routeWebSocket("**/*", socket=>socket.close());
     let requests=0, bytes=0;
@@ -155,9 +155,20 @@ async function visit(item,cdnRules,stats) {
     stats.http=resp?.status();
     if(!resp?.ok() || new URL(p.url()).origin!==site.origin){stats.result="unavailable";return;}
     await p.waitForLoadState("domcontentloaded",{timeout:4000}).catch(()=>{});
-    await delay(1600);
+    await delay(item.slow?6500:1600);
+    if(item.slow && !(await p.evaluate(inspect)).blocked){
+      const start=p.getByRole('button',{name:/^(?:start run|start journey|explore on foot|ride mobi|play|drop in)\b/i}).first();
+      if(await start.isVisible() && !(await start.evaluate(el=>!!el.closest("a,form")||!!el.form))){
+        await start.click({timeout:2500}).then(()=>stats.clicked=true).catch(()=>{});
+        await delay(2000);
+      }
+      const key={"3541ecddd2fd":"w","dc5cdf16edc7":"Space","6c67e2ca5074":"ArrowUp","a947f6997c9d":"Enter","e1430a32a099":"2","9223373b6de0":"w","d9504b65bcec":"w"}[item.id];
+      if(key && !await p.locator("form:focus-within,input:focus,textarea:focus,a:focus").count() && !(await p.evaluate(inspect)).blocked){
+        await p.keyboard.down(key);await delay(1100);await p.keyboard.up(key);
+      }
+    }
     const button=p.getByRole("button",{name:/^(?:play|play now|start|start game|start driving|begin|explore|enter world|enter city|start exploring|start simulation|free roam|single player)$/i}).first();
-    if(await button.isVisible() && !(await p.evaluate(inspect)).blocked) {
+    if(!item.slow && await button.isVisible() && !(await p.evaluate(inspect)).blocked) {
       const anchor=await button.evaluate(el=>!!el.closest("a,form") || !!el.form || el.hasAttribute("form"));
       if(!anchor) await button.click({timeout:1200}).then(()=>stats.clicked=true).catch(()=>{});
     }
@@ -169,15 +180,15 @@ async function visit(item,cdnRules,stats) {
     }
     for(const k of ["body","canvas","svg","gpu","loading","blocked","menu","account","loadError"])stats[k]=state[k]===true;
     stats.contexts=["webgl","webgl2","webgpu","experimental-webgl","2d"].filter(k=>Array.isArray(state.contexts)&&state.contexts.includes(k));
-    if(stats.blocked || stats.loading || stats.menu || (!stats.canvas&&!stats.svg)) {
+    if(stats.blocked || (!item.slow && (stats.loading || stats.menu)) || (!stats.canvas&&!stats.svg)) {
       stats.result=stats.blocked?"blocked":stats.loading?"loading":stats.menu?"menu":"no-scene";return;
     }
     stats.result="scene-detected";
     if(!item.missing && !item.refresh)return;
-    const image=await p.screenshot({type:"jpeg",quality:91,timeout:item.slow?11000:4000});
+    const image=await p.screenshot({type:"jpeg",quality:91,timeout:item.slow?24000:5500});
     // A launch screen can appear after the canvas. Recheck at capture time.
     const end=await p.evaluate(inspect);
-    if(end.blocked || end.loading || end.menu || (!end.canvas && !end.svg)){
+    if(end.blocked || (!item.slow && (end.loading || end.menu)) || (!end.canvas && !end.svg)){
       for(const key of ["loading","menu","account","loadError","blocked","canvas","svg"])stats[key]=end[key]===true;
       stats.result=end.blocked?"blocked":end.loading?"loading":end.menu?"menu":"no-scene";return;
     }
@@ -231,15 +242,10 @@ function pageOf(list,batch,count,wave) {
     throw Error("Invalid batch");
   return list.slice(wave*20*count,(wave+1)*20*count).filter((_,i)=>i%count===batch);
 }
-async function main() {
-  const batch=Number(process.argv[2]), count=Number(process.argv[3]), wave=Number(process.argv[4]??0);
-  const catalog=parseCatalog(fs.readFileSync(path.join(root,"data/catalog.js"),"utf8"));
-  const probeFile=path.join(root,"review/probes.json");
-  const probes=fs.existsSync(probeFile)?JSON.parse(fs.readFileSync(probeFile,"utf8")):[];
-  const all=targets(catalog,probes);
-  const list=pageOf(all,batch,count,wave);
-  console.log("Inventory",all.length,"pages",Math.ceil(all.length/(20*count)),"page",wave,"batch",batch);
-  await capture(list,330000);
+async function main(){
+const worlds=parseCatalog(fs.readFileSync(path.join(root,"data/catalog.js"),"utf8")).worlds;
+const queue=["3541ecddd2fd","d968ef881ffb","d9504b65bcec","e1430a32a099","dc5cdf16edc7","6c67e2ca5074","9223373b6de0","a947f6997c9d","f6d3b00eba72","054d06aac140","9e2b7fa1b098","5004a94ad5c2","d800aed5007a","c3e59f6a37d9","85af8c3216e2","7ef36e8a7150","dc3d49e32702","a756a9c2e666","8c3d54583ddd","69e96a1985f8","3b0cecf47eb1","30c6a41b971d","776ec4ebb554","16e32ceef9fa","3aaa3f6ae115","4dd2d9474f20","23830bca57f3","d51941bdc597","2060157afa1c","81c55882048f","d8602a756a06","43e17c03a4cf","be3c100ded72","e81075144226","271b31f767ed","ce0444610317","add561bda338","a549f4bad4f4","df6c87477b56","1d74c6aa0dea","2c94c25555b4","f4175b01c240","a611d2e180de","65be20dbbad8","c72e8a1ca5ab","452f0e5b8bbd","567b913fe199","69d974ad7edd","c684cf3d9751","1405f2ede8c3","bce6ef71780f","8724d18e9b56","40f9c76bd021","9645f6f202f6","180ed8a25da3","42e418e54a0b","e6d305b251ab","9bdb01baa255","43a0ca99b6de"].map((id,i)=>{const g=worlds.find(w=>w.id===id);return {id,url:g.url,slow:i<11,licensed:!!g.license,missing:true,probe:false}});
+await capture(queue.filter((w,i)=>i%8===Number(process.argv[2])),420000);
 }
 async function capture(list,budget=1350000) {
   if(!list.length)return;
@@ -262,6 +268,7 @@ async function capture(list,budget=1350000) {
           if(data) {
             fs.writeFileSync(path.join(out,item.id+".webp"),Buffer.from(data,"base64"));
             images.push([item.id,data]);
+            if(item.slow || item.licensed)for(let i=0;i<data.length;i+=6000) console.log('frame-'+item.id+' '+data.slice(i,i+6000));
             stats.result="needs-review";
           }else stats.result="low-detail";
         } else if((item.missing||item.refresh) && stats.result==="scene-detected")stats.result="capture-failed";

@@ -1,6 +1,7 @@
 name: Review selected world scenes
 on:
-  workflow_dispatch:
+  push:
+    branches: [review/arrival-frames]
 permissions:
   contents: read
 concurrency:
@@ -9,11 +10,11 @@ concurrency:
 jobs:
   retry:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        batch: [0, 1, 2, 3, 4, 5]
+        batch: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -29,7 +30,7 @@ jobs:
       - name: Review preselected delayed scenes
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/capture-retry.cjs "${{ matrix.batch }}"
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/capture.cjs "${{ matrix.batch }}"
       - name: Hold for review
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
