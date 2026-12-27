@@ -2,7 +2,7 @@
 const {startChrome,cdns,inspect,allowed,resolveHost,urlFor}=require("./capture.cjs");
 const games=require("../src/hosted-list.js");
 const group=Number(process.argv[2]);
-const batches=[["0edb36d819f1"],["62bf2fd44375"],["62bf2fd44375"]];
+const batches=[["ec06ea8e9719"],["437cab632505"]];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function convert(jpeg){
   const img=new Image();img.src="data:image/jpeg;base64,"+jpeg;await img.decode();
@@ -19,7 +19,7 @@ async function scan(id,rules,blank){
  const timer=setTimeout(()=>browser.close().catch(()=>{}),173000);
  const text=id==="35b3b6dcfb42",maze=id==="71b55df338bc",bounce=id==="899763c321b2",akwa=id==="c81cd424aab1",city=id==="e1430a32a099",sky=id==="ec06ea8e9719";
  try{
- const width=id==="62bf2fd44375"?752:maze?640:bounce?992:city||id==="757edc90a387"?544:id==="a823bd2c501a"?960:text?992:768;
+ const width=id==="437cab632505"?1280:id==="62bf2fd44375"?752:maze?640:bounce?992:city||id==="757edc90a387"?544:id==="a823bd2c501a"?960:text?992:768;
  const ctx=await browser.newContext({viewport:{width,height:width*9/16},serviceWorkers:"block",acceptDownloads:false,permissions:[],locale:"en-US"});
  await ctx.routeWebSocket("**/*",s=>s.close());let reqs=0,bytes=0;
  await ctx.route("**/*",route=>{
@@ -101,6 +101,39 @@ async function scan(id,rules,blank){
  }
  
 
+ if(sky){
+    await wait(10800);
+    if(!await safe())return;
+    const sameFrame=f=>f===p.mainFrame()||f.url()==="about:srcdoc"||f.url()==="about:blank"||new URL(f.url()).origin===site.origin;
+    const tryButton=async label=>{
+      for(const f of p.frames()){
+        if(!sameFrame(f)||(await f.evaluate(inspect)).blocked)return false;
+        const buttons=f.getByText(label);
+        for(let i=0;i<Math.min(4,await buttons.count());i++){
+          const b=buttons.nth(i);
+          if(!await b.isVisible()||!await b.evaluate(e=>e.innerText.length<36))continue;
+          if(await click(b))return true;
+        }
+      }
+      return false;
+    };
+    let tookOff=await tryButton(/free\s*flight/i);
+    if(!tookOff&&await safe()){
+      const x=width*.9,y=width*9/16*.80;
+      const ok=await p.evaluate(([x,y])=>{
+        const el=document.elementFromPoint(x,y);
+        return el&&!el.closest("form,a")&&!el.form&&(el instanceof HTMLCanvasElement||/^free\s*flight$/i.test(el.innerText.trim()));
+      },[x,y]);
+      if(ok){await p.mouse.click(x,y);tookOff=true}
+    }
+    console.log("LAUNCH",id,tookOff,p.frames().length);
+    await wait(16000);await shot(0);
+    if(!tookOff||!await safe())return;
+    await p.keyboard.press("v");await wait(7000);await shot(1);
+    await tryButton(/^soar$/i);await wait(4500);await shot(2);
+    if(!await safe())return;
+    await p.keyboard.press("v");await wait(4500);await shot(3);return;
+ }
  if(id==="62bf2fd44375"){
     await wait(30000);if(!await safe())return;await shot(0);
     await wait(15000);if(!await safe())return;
@@ -162,7 +195,7 @@ async function scan(id,rules,blank){
    await wait(4500);await shot(1);
    if(id==="a823bd2c501a")await hold("ArrowLeft",550);
    
-   if(akwa||sky)await p.keyboard.press("v");
+   if(akwa||sky||id==="437cab632505")await p.keyboard.press("v");
    if(id==="757edc90a387")await click(p.getByText(/^Walk$/i).first());
    await wait(5000);await shot(2);
  }else{await wait(6000);await shot(1)}
