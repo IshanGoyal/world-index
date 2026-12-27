@@ -76,8 +76,8 @@
     $("leave").setAttribute("aria-description",count+" playable worlds");
     $("playHereCount").textContent=count;
   }
-  let corrected=false, searchTimer;
-  const search = Travel.search(worlds,WorldSearch,value=>{corrected=value;});
+  let corrected=false, searchTimer, lastCorrection;
+  const search = Travel.search(worlds,WorldSearch,value=>{lastCorrection=value;});
   function reportSearch(){
     if(searchTimer===undefined)return;
     clearTimeout(searchTimer);
@@ -114,6 +114,15 @@
   const model=$("model"), source=$("source");
   const picker=$("modelPicker"), menu=$("modelMenu");
   const options=[...menu.querySelectorAll("button")];
+  let modelCount;
+  function updateModelCounts(){
+    for(const option of options){
+      const n=modelCount(option.value);
+      option.dataset.count=String(n);
+      option.setAttribute("aria-label",option.textContent+", "+n+(n===1?" world":" worlds"));
+      option.setAttribute("aria-disabled",String(!!option.value && !n));
+    }
+  }
   function syncModel(){
     for(const option of options){
       const selected=option.value===model.value;
@@ -130,6 +139,7 @@
     model.setAttribute("aria-expanded","false");
   }
   function openPicker(option){
+    if(menu.hidden)updateModelCounts();
     menu.hidden=false;
     model.setAttribute("aria-expanded","true");
     option.focus();
@@ -139,6 +149,7 @@
     else closePicker();
   };
   for(const option of options)option.onclick=()=>{
+    if(option.getAttribute("aria-disabled")==="true")return;
     model.value=option.value;
     closePicker();
     render();
@@ -196,21 +207,20 @@
       button.setAttribute("aria-label",label);
     }
   }
-  function tile(w,i) {
+  function tile(w,i,n,rank) {
     const internal=playable(w);
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const city=w.country && w.place!==w.name ? w.place : "";
     const caption=[city,w.maker].filter(Boolean).map(plain).join('<span class="separator">·</span>');
-    const n=visits.count(w,ranking);
-    const metric=n==null?"":(ranking==="day" && n>0?"+":"")+n.toLocaleString();
+    const metric=n==null?(visits.ready()?"—":""):(ranking==="day" && n>0?"+":"")+n.toLocaleString();
     const measurement=visits.description(w,ranking);
     const hint=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
       (coarse.matches && !scopes.touch(w) ? w.phone==="desktop"?"Desktop only":"Touch unverified":"");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="entry" role="option" ${hint?`title="${plain(hint)}"`:""}>
-      <span class="rank">${i+1}.</span>
+      <span class="rank">${rank}</span>
       <span class="meta"><strong>${plain(w.name)}</strong><small>${caption}</small></span>
-      <span class="metric" title="${plain(measurement)}">${metric}</span>
+      <span class="metric" title="${plain(measurement)}"${n==null?' aria-label="X views unavailable"':""}>${metric}</span>
       <span class="action" aria-label="${internal?"Play here":"Open in new tab"}">${svg(internal?"play":"out")}</span>
     </${tag}>`;
   }
@@ -263,14 +273,20 @@
   function showRows(){
     const count=rows.length;
     showingSearch=!!input.value.trim();
-    if(count)results.innerHTML=rows.map(tile).join("");
+    let rank="", previous;
+    if(count)results.innerHTML=rows.map((w,i)=>{
+      const n=visits.count(w,ranking);
+      if(n!==previous)rank=n==null || ranking==="match"?"":(i+1)+".";
+      previous=n;
+      return tile(w,i,n,rank);
+    }).join("");
     else if(awaitingViews)results.innerHTML=visits.ready()
       ? '<div class="empty">No 24h data for these worlds yet.<button id="showViews">Show X views</button></div>'
       : '<div class="empty">Checking 24h views…</div>';
     else results.innerHTML='<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
     markCurrent();
     globe.update(rows.filter(w=>!unavailable(w) && !w.interstitial && !w.contentAdvisory));
-    $("status").textContent=awaitingViews?"":count+(count===1?" world":" worlds")+" · "+visits.note(ranking);
+    $("status").textContent=awaitingViews?"":count+(count===1?" world":" worlds")+" · "+visits.note(ranking,rows);
     const matches=$("playHereMatches");
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
     $("playHereCount").hidden=!matches.hidden;
@@ -294,20 +310,30 @@
       catalogById.get(Travel.sharedId([...catalogById.keys()],originalRoute));
     const explicit=linked && input.value===linked.name && !enabled.length;
     const filtered=worlds.filter(w=>(explicit ? w===linked : arcade ? inArcade(w) : inTour(w)) &&
-      WorldModels.matches(w,model.value) &&
       (source.getAttribute("aria-pressed")!=="true" || !!w.license?.spdx) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
     if(arcadeFilter){
       arcadeFilter.textContent=arcade?"Back to worlds":"Arcade";
       arcadeFilter.hidden=!arcade && !worlds.some(inArcade);
     }
-    const groups=Travel.byActivity(explicit?filtered:search(input.value,filtered));
+    // Spelling recovery depends on the model scope. Only calculate the other
+    // scopes while the picker is open, keeping typing and first paint cheap.
+    const query=input.value;
+    function groupsFor(key){
+      const scope=key?filtered.filter(w=>WorldModels.matches(w,key)):filtered;
+      return Travel.byActivity(explicit?scope:search(query,scope));
+    }
+    const groups=groupsFor(model.value);
+    corrected=!explicit && lastCorrection;
     activity.innerHTML=[...groups].map(([label,items])=>{
       const state=label===selectedActivity?" selected":label && !items.length?" disabled":"";
       return '<option value="'+plain(label)+'"'+state+'>'+plain(label || "All activities")+' ('+items.length+')</option>';
     }).join("");
+    const ranked=items=>ranking==="day"?items.filter(w=>visits.count(w,"day")!=null):items;
     const matches=groups.get(selectedActivity);
-    rows=ranking==="day"?matches.filter(w=>visits.count(w,"day")!=null):matches;
+    rows=ranked(matches);
+    modelCount=key=>key===model.value?rows.length:ranked(groupsFor(key).get(selectedActivity)).length;
+    if(!menu.hidden)updateModelCounts();
     awaitingViews=!!matches.length && !rows.length;
     if(ranking!=="match")visits.sort(rows,ranking,!!input.value.trim());
     if(ranking==="match") {
@@ -325,7 +351,7 @@
     }
     scroll.scrollTop=0;
     // Avoid rewriting identical results as the query narrows.
-    if(refining && showingSearch && input.value.trim() && rows.length && rows.length===before.length &&
+    if(rendered && refining && showingSearch && input.value.trim() && rows.length && rows.length===before.length &&
         rows.every((w,i)=>w===before[i])) {
       choose(rows.length?0:-1);
       return;
@@ -790,6 +816,13 @@
     const id=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
     if(id)visit(id);
   });
+  // Defer a reorder while someone is browsing or focused on a result.
+  // A changed snapshot only triggers one callback, even on subsequent polls.
+  function applyReadings(){
+    if(!rendered && !dir.hidden && scroll.scrollTop<=0 && !results.contains?.(document.activeElement))render();
+  }
+  scroll.addEventListener("scroll",applyReadings,{passive:true});
+  results.addEventListener("focusout",()=>queueMicrotask(applyReadings));
   // Start readings even when a direct directory link returns early.
   refreshVisits();
   setInterval(refreshVisits,60000);
@@ -804,8 +837,8 @@
   function refreshVisits(){
     if(document.hidden)return;
     visits.refresh(()=>{
-      if(dir.hidden){rendered=false;return;}
-      if(!scroll.scrollTop && !results.contains?.(document.activeElement))render();
+      rendered=false;
+      applyReadings();
     });
   }
 })();

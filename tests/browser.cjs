@@ -407,11 +407,17 @@ async function play(browser, mobile, results, probe = null) {
         stage = "checking directory controls";
         const picker=page.locator("#model"), menu=page.locator("#modelMenu");
         await action(picker);
-        await action(menu.getByText("Claude",{exact:true}));
-        assert.equal(await page.locator("#modelLabel").textContent(),"Claude");
+        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(stops.length));
+        const gpt=menu.locator('[value="gpt"]');
+        const matches=Number(await gpt.getAttribute("data-count"));
+        assert(matches>0);
+        await action(gpt);
+        assert.equal(await page.locator("#modelLabel").textContent(),"GPT");
+        assert.equal(await page.locator("#results [data-world]").count(),matches);
         assert(await menu.isHidden());
         await action(picker);
-        assert.equal(await menu.locator('[aria-checked="true"]').innerText(),"Claude");
+        assert.equal(await menu.locator('[aria-checked="true"]').innerText(),"GPT");
+        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(stops.length));
         await page.keyboard.press("Escape");
         assert(await menu.isHidden() && await page.locator("#directory").isVisible());
         await picker.press("ArrowDown");
@@ -422,6 +428,10 @@ async function play(browser, mobile, results, probe = null) {
         await page.locator("#results .metric").first().waitFor();
         assert.deepEqual(await page.locator("#results .metric").allTextContents(),
           stops.length>1?["+42","0"]:["0"]);
+        assert.match(await page.locator("#status").innerText(),/Updated/);
+        await action(picker);
+        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(Math.min(stops.length,2)));
+        await page.keyboard.press("Escape");
         await action(page.locator("#views"));
         assert(await page.locator("#results [data-world]").count()>1);
         console.log(prefix,"model selection, reset, Escape and 24h ranking passed");

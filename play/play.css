@@ -453,15 +453,19 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
   background:#131f30;box-shadow:0 10px 30px #0006;
 }
 #modelMenu button {
-  display:flex;width:100%;justify-content:space-between;padding:0 12px;
+  display:grid;grid-template-columns:12px 1fr auto;gap:9px;width:100%;padding:0 10px;text-align:left;
   min-height:38px;border-radius:7px;font:500 14px system-ui;outline-offset:-2px;
 }
-#modelMenu button:is(:hover,:focus-visible) {background:#203149}
+#modelMenu button:is(:hover,:focus-visible):not([aria-disabled=true]) {background:#203149}
+#modelMenu button[aria-disabled=true] {color:#8595ab;cursor:default}
 #modelMenu button[aria-checked=true] {color:var(--accent);background:#f8d7a412}
-#modelMenu button[aria-checked=true]::after {
-  content:"";width:5px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;
+#modelMenu button::before {content:""}
+#modelMenu button[aria-checked=true]::before {
+  width:5px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;
   transform:translateY(-1px) rotate(45deg);
 }
+#modelMenu button::after {content:attr(data-count);font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#modelMenu button:is([aria-checked=true],[aria-disabled=true])::after {color:inherit}
 @media(pointer:coarse) {#modelMenu button {min-height:44px}}
 #tools .field {cursor:text;color:var(--muted)}
 #tools .field:focus-within {border-color:#d7b889;box-shadow:none}
@@ -511,6 +515,7 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
 .rank,.metric {font-variant-numeric:tabular-nums;text-align:right;color:#93a4ba;font-size:13px}
 .rank {align-self:start;padding-top:2px;color:#8495ab;font-size:12px}
 .metric {white-space:nowrap;color:#b2bed0}
+.metric[aria-label] {color:#8495ab}
 .meta {min-width:0}
 .entry strong {font-weight:500;font-size:16px;letter-spacing:-.012em;line-height:1.35;overflow-wrap:anywhere}
 .entry small {display:block;font-size:13px;color:#a5b3c6;line-height:1.4;letter-spacing:.005em;overflow-wrap:anywhere}

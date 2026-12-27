@@ -29,7 +29,11 @@ const WorldRanking = {
       });
     }
     async function refresh(update){
-      if(typeof window.fetch!=="function" || pending)return;
+      if(typeof window.fetch!=="function"){
+        if(!loaded){loaded=true;update();}
+        return;
+      }
+      if(pending)return;
       const now=Date.now();
       const live=location.hostname==="tabtourist.com" || location.hostname.endsWith(".vercel.app");
       if(now<nextRead)return;
@@ -60,8 +64,13 @@ const WorldRanking = {
         update();
       }finally{pending=false;}
     }
-    function note(mode){
-      return mode==="day"?"New X views over 24h · updated daily":"X post views";
+    function note(mode,rows){
+      if(mode!=="day")return "X post views";
+      if(!rows.length)return "New X views over 24h";
+      const latest=rows.reduce((at,w)=>Math.max(at,data[w.id].at),0);
+      return "Updated "+new Date(latest).toLocaleString(undefined,{
+        month:"short",day:"numeric",hour:"numeric",minute:"2-digit"
+      });
     }
     function description(w,mode){
       const row=data[w.id];
