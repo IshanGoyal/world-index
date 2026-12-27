@@ -244,3 +244,127 @@ These directory thumbnails show in-game screens from the desktop interaction che
 
 - [Chicago Streets](https://github.com/nickjturner/ChicagoStreets) by nickjturner. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - [Slop Pardubice](https://github.com/selakavon/slop-pardubice) by selakavon. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+### Gameplay previews reviewed December 27, 2026
+
+Images are frames captured in play or gameplay screenshots published by the creators. Images are framed for this directory and converted to WebP. For worlds that use OpenStreetMap, map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+- [3700: São João da Madeira](https://3700.goncaloteixeira.eu/) by Gonçalo Teixeira. In-game capture. Map data © OpenStreetMap contributors. Terrain, heights and aerial photography by DGT.
+- [3D Maze Game](https://3d-maze-mainak.netlify.app/) by MainakRepositor. In-game capture. Game credits include Yannick Comte.
+- [A Dark Room](https://adarkroom.doublespeakgames.com/) by Doublespeak Games. In-game capture.
+- [Amsterdam Schaatsen](https://amsterdamschaatsen.com/) by Gijs. [Creator screenshot](https://amsterdamschaatsen.com/share.jpg).
+- [ASTRA XX: Black Hole](https://runtimeterror-dev.github.io/astra-11/) by runtimeTerror-dev and userpx1. [Creator screenshot](https://raw.githubusercontent.com/runtimeTerror-dev/astra-11/HEAD/preview.jpg).
+- [Atlas](https://atlas.subhajithait.com/) by subho004. [Creator screenshot](https://raw.githubusercontent.com/subho004/atlas/HEAD/assets/thumbnails/02.jpg).
+- [Ba Son 3D](https://vinhwin1810.github.io/ba-son-world/) by vinhwin1810. [Creator screenshot](https://raw.githubusercontent.com/vinhwin1810/ba-son-world/HEAD/shots/cau-ba-son-nang-chieu.jpg). © OpenStreetMap contributors (ODbL), Overture Maps, Google Open Buildings, Microsoft.
+- [Barev, Yerevan!](https://yerevanbarev.com/) by Vazgen Badalyan. [Creator screenshot](https://raw.githubusercontent.com/VazgenBadalyan/barev-yerevan-game/HEAD/docs/vardavar.jpg).
+- [Beam & Blade](https://www.spacyapps.com/games/beam-and-blade) by SpacyApps. [Creator screenshot](https://www.spacyapps.com/games/beam-and-blade/og.jpg).
+- [Beit Romano / Teder](https://beit-romano-teder.pages.dev/) by Jonathan Roizin, Rom Ashkenazi. [Creator screenshot](https://raw.githubusercontent.com/joroizin/beit-romano-teder/HEAD/docs/images/courtyard.jpg).
+- [Bike Lisbon](https://bike-lisbon.vercel.app/) by Dr Collect. [Creator screenshot](https://raw.githubusercontent.com/drcollect/bike-lisbon/HEAD/docs/centre.jpg).
+- [Black Ice](https://flxrnc.github.io/black-ice/) by flxrnc. [Creator screenshot](https://raw.githubusercontent.com/flxrnc/black-ice/HEAD/pictures/fox.jpg).
+- [Boss KO!](https://boss-ko.pages.dev/) by 李志博. In-game capture.
+- [Bounce Back](https://killedbyapixel.github.io/BounceBack/) by Frank Force. In-game capture.
+- [Brushy Creek Adventures](https://orzelig.github.io/brushy-creek-adventures/) by orzelig. [Creator screenshot](https://raw.githubusercontent.com/orzelig/brushy-creek-adventures/HEAD/docs/screenshot.jpg).
+- [Bus 17 simulator](https://skitourer.github.io/bus-17-simulator/) by Skitourer. [Creator screenshot](https://raw.githubusercontent.com/Skitourer/bus-17-simulator/HEAD/docs/screenshot-hd2d.png).
+- [Cadde2027](https://cadde2027.com/) by Melih Karakelle. [Creator screenshot](https://cadde2027.com/share-kadikoy.jpg).
+- [Caltech Explorer](https://robertboy18.github.io/caltech-explorer/) by Robertboy18. [Creator screenshot](https://raw.githubusercontent.com/Robertboy18/caltech-explorer/HEAD/docs/views/bike-ui.png).
+- [CDMX Roam](https://radar-normativo.com.mx/cdmx-roam/) by Quetzali Ramírez Guillen. [Creator screenshot](https://radar-normativo.com.mx/cdmx-roam/og-card.jpg?v=922c2c0ee13df935).
+- [ChronoRush](https://chronorush.fr/) by ChronoRush. [Creator screenshot](https://chronorush.fr/previews/apercu-elan-01.webp).
+- [Cinderwake](https://cinderwake.io/) by u/Affectionate_Bid6719. [Creator screenshot](https://cinderwake.io/og-image.jpg).
+- [Claude GTA (Port Solana)](https://silasedel.github.io/gta/) by silasedel. [Creator screenshot](https://raw.githubusercontent.com/silasedel/gta/HEAD/docs/v2/plan/feedback_nov17_am/shot_02.webp).
+- [Cold Smoke](https://moh4696.github.io/cold-smoke/) by Moh4696. [Creator screenshot](https://raw.githubusercontent.com/Moh4696/cold-smoke/HEAD/docs/ride.jpg).
+- [Cold Tires](https://coldtires.com/) by Tommaso. [Creator screenshot](https://coldtires.com/card.jpg).
+- [CosmoMap](https://cosmomap.org/app/) by Alexander Rulkens. [Creator screenshot](https://raw.githubusercontent.com/rulkens/cosmomap/HEAD/docs/screenshots/hero.gif).
+- [Curvelo 3D](https://dmoliveira.github.io/curvelo-3d-minas-gerais-brasil/) by dmoliveira. [Creator screenshot](https://raw.githubusercontent.com/dmoliveira/curvelo-3d-minas-gerais-brasil/HEAD/docs/images/direcao-livre.jpg).
+- [Dahod Drive](https://drivemycity.vercel.app/) by Dhruv2430. In-game capture.
+- [Dead Ronin](https://toltecs101.github.io/dead-ronin/play/) by VOIDMONKX. [Creator screenshot](https://raw.githubusercontent.com/Toltecs101/dead-ronin/HEAD/media/gameplay.gif).
+- [Dirtline](https://dirtline.pages.dev/) by Alex St. Louis. [Creator screenshot](https://dirtline.pages.dev/card.jpg).
+- [Docking Mission](https://docking-mission.pages.dev/) by Fathur Adli Fauzi. [Creator screenshot](https://docking-mission.pages.dev/img/share/preview.jpg).
+- [Dockside at Dawn](https://docksideatdawn.com/) by Chong-U. [Creator screenshot](https://docksideatdawn.com/media/trailer-poster.webp).
+- [Donostia 360](https://donostia360.com/) by Sergio Arregui. [Creator screenshot](https://donostia360.com/portada/compartir.jpg).
+- [Downhill](https://erenciracioglu-dotcom.github.io/downhill/) by erenciracioglu-dotcom. [Creator screenshot](https://raw.githubusercontent.com/erenciracioglu-dotcom/downhill/HEAD/docs/cover.jpg).
+- [Downtown St. Louis](https://earlsimms.github.io/stl-downtown-prototype/) by earlsimms. [Creator screenshot](https://raw.githubusercontent.com/earlsimms/stl-downtown-prototype/HEAD/preview-arch.png).
+- [DriveBoston](https://markleary.github.io/drive-boston/) by markleary. [Creator screenshot](https://raw.githubusercontent.com/markleary/drive-boston/HEAD/public/social-preview.jpg).
+- [Dumb Luck](https://dumbluck.pages.dev/) by Ivan. [Creator screenshot](https://dumbluck.pages.dev/ride.jpg).
+- [Ede in 3D](https://rolandsmeenk.github.io/ede-in-3d/) by rolandsmeenk. [Creator screenshot](https://raw.githubusercontent.com/rolandsmeenk/ede-in-3d/HEAD/assets/screenshots/oude-kerk.webp).
+- [Elysia III](https://jasonmichalas.github.io/agent-demos/prompts/elysia/scene/) by @JasonMichalas. [Creator screenshot](https://raw.githubusercontent.com/JasonMichalas/agent-demos/HEAD/prompts/elysia/scene/first.jpg).
+- [Explore Oxford, 1897-1914](https://katadelos.github.io/oxford.js/) by Alan Slater. [Creator screenshot](https://raw.githubusercontent.com/katadelos/oxford.js/HEAD/assets/preview.jpg).
+- [Fall Up](https://kerem-turhan.github.io/fall-up/) by kerem-turhan. [Creator screenshot](https://kerem-turhan.github.io/fall-up/poster.webp).
+- [Find the Zoo Keeper](https://djai32521.github.io/Find_The_Zoo_Keeper/) by DigitalJoyAI. [Creator screenshot](https://raw.githubusercontent.com/djai32521/Find_The_Zoo_Keeper/HEAD/og.png).
+- [Georgetown Simulator](https://georgetownsimulator.netlify.app/) by larper. In-game capture. Map data © OpenStreetMap contributors.
+- [Grand Theft Göteborg](https://mattias800.github.io/minigta/) by mattias800. [Creator screenshot](https://raw.githubusercontent.com/mattias800/minigta/HEAD/docs/screenshot.png).
+- [Groundswell](https://groundswell.tinycode.ai/) by Shuo Chang. [Creator screenshot](https://groundswell.tinycode.ai/preview.jpg).
+- [GTA Latur](https://aapla-latur.web.app) by abhishinde24. In-game capture.
+- [GTLDN](https://gtldn.uk/) by The Everything Studio. [Creator screenshot](https://gtldn.uk/og.jpg).
+- [Harare3D](https://simandebvu.github.io/harare/) by simandebvu. [Creator screenshot](https://raw.githubusercontent.com/simandebvu/harare/HEAD/assets/og.jpg).
+- [Hidden Dragon](https://ascend8.vercel.app/) by Ben Cheung. [Creator screenshot](https://ascend8.vercel.app/images/hidden-dragon-share.jpg).
+- [Higashiyama at Blue Hour](https://alive-einstein.github.io/higashiyama-blue-hour/) by Alive Einstein. [Creator screenshot](https://raw.githubusercontent.com/alive-einstein/higashiyama-blue-hour/HEAD/previews/scene-1.jpg).
+- [Hong Kong Card Simulator (港卡模拟器)](https://game.xbuding.com/) by 布丁. [Creator screenshot](https://game.xbuding.com/hong-kong-simulator.jpg?v=gangta-1).
+- [Hush, Bear](https://vaidikv.github.io/hush-bear/) by VaidikV. [Creator screenshot](https://raw.githubusercontent.com/VaidikV/hush-bear/HEAD/docs/media/gameplay.gif).
+- [Kentucky State University 3D Campus](https://nischalspk.github.io/ksu-3d-campus-map/) by nischalspk. [Creator screenshot](https://raw.githubusercontent.com/nischalspk/ksu-3d-campus-map/HEAD/docs/hunter-hall.jpg).
+- [Kereta Malam](https://kereta-malam-2336.airyoasis16384.chatgpt.site/) by gilang lubis. [Creator screenshot](https://kereta-malam-2336.airyoasis16384.chatgpt.site/social/kereta-malam.jpg).
+- [Khokana Village Atlas](https://khokana.live/) by Prensu. [Creator screenshot](https://raw.githubusercontent.com/Prensu/Khokana-3d-Atlas/HEAD/docs/walk.jpg).
+- [LA TwoPointFive](https://maxmbay.github.io/la2point5/) by @choice_fielder. [In-game capture](https://maxmbay.github.io/la2point5/play.html). © OpenStreetMap contributors, USGS 3DEP, USDA NAIP 2024, US Census TIGER.
+- [Larp Theft Auto: The 6](https://gta-the-6.onrender.com/explore.html) by @seifos & @ElkhoulyYouseph. [Creator screenshot](https://raw.githubusercontent.com/Youseph-Elkhouly/gta-the-6/HEAD/city/assets/site/clips/streetcar-504.webp).
+- [Lisboa](https://lisboa-walk-production.up.railway.app/) by RICARD0. [Creator screenshot](https://raw.githubusercontent.com/ricardosilva1998/lisboa-walk/HEAD/menu/landing/pic/hero-tram-1280.webp).
+- [Little Mississauga](https://sauga.mohameda.li) by moeealii. [Creator screenshot](https://raw.githubusercontent.com/moeealii/little-mississauga/HEAD/docs/images/hero-night.png).
+- [Little Planet 3D](https://juniorvazprof-lgtm.github.io/Miniplanet/mini-planet.html) by AIByteCrafter. In-game capture.
+- [Lone Star Run](https://lone-star-run.vercel.app) by rayha-m. [Creator screenshot](https://raw.githubusercontent.com/rayha-m/lone-star-run/HEAD/docs/screenshot-capitol.png).
+- [LUNE](https://dream.hello.cx/) by Hakimi Eiqbal. [Creator screenshot](https://dream.hello.cx/lune-share.jpg).
+- [Monster Climb](https://hectorvfx.itch.io/monster-climb) by hectorvfx. [Creator screenshot](https://img.itch.zone/aW1nLzM0NDk2MjIwLmpwZw==/original/xJ9h2m.jpg).
+- [Nacre](https://ainthropos.itch.io/nacre) by Ainthropos. [Creator screenshot](https://img.itch.zone/aW1hZ2UvNTQ3ODY0MS8zMzA5Mjk3NC5qcGc=/original/%2BS10xg.jpg).
+- [Neon Tennis](https://djai32521.github.io/Neon_Tennis/) by DigitalJoyAI. [Creator screenshot](https://raw.githubusercontent.com/djai32521/Neon_Tennis/HEAD/docs/game_ko.png).
+- [Next Stop, Lah!](https://busdriver.sg/) by Zayne Zhang. [Creator screenshot](https://busdriver.sg/card.jpg).
+- [NK GTA](https://nkgta.0sk.ar) by oskarrough. In-game capture.
+- [Noosa Heads in 3D](https://noosa.tongesy.com/) by Scott Tonges. [Creator screenshot](https://noosa.tongesy.com/f/602ec936529a5266.jpg).
+- [Notre Damn](https://cathedral-walk.openai.chatgpt.site/) by Thomas Ricouard, OpenAI. [Creator screenshot](https://developers.openai.com/showcase/notre-damn/first-nave.webp).
+- [OpenKFC](https://openkfc.com/) by Comedian1926. [Creator screenshot](https://raw.githubusercontent.com/Comedian1926/OpenKFC/HEAD/docs/views/zhou-aerial.webp).
+- [Paris Atlas](https://paris-atlas-street-explorer.openai.chatgpt.site/) by Thomas Ricouard, OpenAI. [Creator screenshot](https://developers.openai.com/showcase/paris-atlas/place-de-lopera-at-dusk.webp).
+- [Parkbound](https://play-parkbound.rameadows.chatgpt.site/) by Rusty Meadows. [Creator screenshot](https://cdn.openai.com/devhub/showcase/parkbound/courses-b5a0c51425d9.webp).
+- [Penn Simulator](https://upennsim.com/) by Vedh Ramesh. [Creator screenshot](https://upennsim.com/og.png).
+- [Play Kolkata](https://playkolkata.site/) by onirbanhere. [Creator screenshot](https://playkolkata.site/og.jpg).
+- [Porto Ride](https://porto-ride.vercel.app/) by talktorobson. [Creator screenshot](https://porto-ride.vercel.app/share.jpg).
+- [Quête d’Akwa](https://akwa.jiordiviera.me/) by Jiordi Kengne. [In-game capture](https://akwa.jiordiviera.me/jouer/?quality=light). Map data © OpenStreetMap contributors.
+- [Rain City](https://arrypandher.github.io/rain-city-vancouver/) by ArryPandher. [Creator screenshot](https://raw.githubusercontent.com/ArryPandher/rain-city-vancouver/HEAD/docs/screenshots/downtown-driving.webp).
+- [Ratikka](https://ratikka.emiliarepo.dev) by emiliarepo. [Creator screenshot](https://raw.githubusercontent.com/emiliarepo/ratikka/HEAD/docs/images/train.jpg).
+- [Real World: New York City](https://real-world-new-york-city.onrender.com/) by emaxsaun. [Creator screenshot](https://raw.githubusercontent.com/emaxsaun/real-world-new-york-city/HEAD/hero.jpg).
+- [Recife Antigo](https://eduardocruz.com/recife) by Eduardo Cruz. [Creator screenshot](https://eduardocruz.com/_games/recife/og.jpg).
+- [Rhyflitzer](https://rhyflitzer.ch) by Andreas Imboden. [Creator screenshot](https://raw.githubusercontent.com/freaxnx01/game-rhyflitzer/HEAD/docs/gallery/plattform-auto-1920.jpg).
+- [RIVE 37 GT](https://cdlm-driver.vercel.app/) by xLillium. [Creator screenshot](https://raw.githubusercontent.com/xLillium/cdlm-driver/HEAD/docs/images/clio-guinguette.jpg).
+- [Riyadh 360](https://aymn74.github.io/riyadh-360/) by Aymn74. [Creator screenshot](https://raw.githubusercontent.com/Aymn74/riyadh-360/HEAD/docs/hero.jpg).
+- [Salt Spring World](https://saltspring.world/) by Antoine Meunier. [Creator screenshot](https://saltspring.world/salt-spring-world.jpg).
+- [Second Melbourne](https://second.melbourne/) by Bryce Adams and Oomba. [Creator screenshot](https://second.melbourne/assets/second-melbourne-yarra.jpg).
+- [Shanghai Roam](https://shanghai.datiaomao.com/) by YakirLove. [Creator screenshot](https://raw.githubusercontent.com/YakirLove/ShangHai/HEAD/docs/acceptance/0.2.0/screenshots/V1-golden.png).
+- [Shibuya Three.js](https://shibuya.kumodeck.app/) by @sara_kumodeck. [Creator screenshot](https://shibuya.kumodeck.app/og.png).
+- [Singapore in 3D](https://sg3d.chazrt.com/) by Roy Tan. [Creator screenshot](https://sg3d.chazrt.com/share.jpg).
+- [Slop Glens Falls](https://strapcat.github.io/slop-glens-falls/?city=glensfalls) by strapcat. [Creator screenshot](https://raw.githubusercontent.com/strapcat/slop-glens-falls/HEAD/tools/gf/screenshots/cc-buckley-golden.png).
+- [SLOP HEAVEN: ASCENSION](https://slop-studios.itch.io/slop-heaven-ascension) by Slop Studios. [Creator screenshot](https://img.itch.zone/aW1hZ2UvNTYzODg5OC8zNDA3MTU3Mi5qcGc=/original/c1WIaJ.jpg).
+- [Slop Kazan](https://kazan.adelnz.com/) by meoyawn. [Creator screenshot](https://raw.githubusercontent.com/meoyawn/slop-kazan/HEAD/src/assets/kazan-preview.webp).
+- [Slop Nairobi](https://briankariuki.github.io/slop-nairobi/) by @briankariuki. [Creator screenshot](https://raw.githubusercontent.com/briankariuki/slop-nairobi/HEAD/screenshots/nairobi.jpg).
+- [Slop Niseko](https://dash122.github.io/ski_map/) by dash122. [Creator screenshot](https://dash122.github.io/ski_map/icons/og-image.jpg).
+- [Slop Shenzhen](https://slop.sztechsafari.com/) by skyh24. [Creator screenshot](https://raw.githubusercontent.com/skyh24/slop-shenzhen/HEAD/assets/13-chaoji.png).
+- [Space Force Z](https://chromagolem.itch.io/space-force-z) by Chroma Golem. [Creator screenshot](https://img.itch.zone/aW1hZ2UvNTcwMjA0MC8zNDQ3MDA3My5qcGVn/original/mGM6UQ.jpeg).
+- [Spellforge](https://spellforge.expo.app/) by Vano Peradze. [Creator screenshot](https://spellforge.expo.app/og.jpg).
+- [Starwright](https://jsmith0475.github.io/Starwright/) by Jerry Smith. [Creator screenshot](https://raw.githubusercontent.com/jsmith0475/Starwright/HEAD/media/trailer-preview.gif).
+- [Streetahari](https://streetahari.lowkeybuilds.dev/) by Aayush Budhathoki. [Creator screenshot](https://raw.githubusercontent.com/Aayush0966/Streetahari/HEAD/docs/screenshot.jpg).
+- [Streets of Prague](https://play.streetsofprague.com/) by Jonáš Jančařík. [Creator screenshot](https://raw.githubusercontent.com/jonasjancarik/streets-of-prague/HEAD/site/media/og.jpg).
+- [Subotica 3D Explorer](https://subotica.pavliukov.com/) by apavliukov. [Creator screenshot](https://subotica.pavliukov.com/social-preview.jpg).
+- [SuperSimulator](https://supersim.raviolelabs.com/) by LeRaviole. [Creator screenshot](https://supersim.raviolelabs.com/supersimulator.jpg).
+- [Svrljig Auto Theft](https://svrljig-auto-theft.comanjoni.workers.dev/) by Aleksandar Bogdanović. [Creator screenshot](https://svrljig-auto-theft.comanjoni.workers.dev/og.jpg).
+- [Sweet Roam](https://sweetroam.com/) by project7. [Creator screenshot](https://sweetroam.com/social.jpg).
+- [Terra Africana](https://ta.bomajosiah.com/) by @heyboma. [Creator screenshot](https://ta.bomajosiah.com/og.png).
+- [The Floor Is Lava](https://flxrnc.github.io/the-floor-is-lava/) by flxrnc. [Creator screenshot](https://raw.githubusercontent.com/flxrnc/the-floor-is-lava/HEAD/media/leap.webp).
+- [Tidemote](https://tidemote.com/) by Tyler Hallada. [Creator screenshot](https://raw.githubusercontent.com/thallada/tidemote/HEAD/docs/media/lab.jpg).
+- [Toshkent 3D](https://tashkent-3d.ulussolutions.uz) by DIY0R. [Creator screenshot](https://raw.githubusercontent.com/DIY0R/tashkent-3d/HEAD/docs/media/fly.jpg).
+- [Trapitos](https://www.trapitos.xyz/) by Tomás Cerdeira. [Creator screenshot](https://raw.githubusercontent.com/tomcerdeira/trapitos/HEAD/docs/la-boca.jpg).
+- [Trudering open world](https://marcelpetrick.github.io/trudering-open-world/) by marcelpetrick. [Creator screenshot](https://raw.githubusercontent.com/marcelpetrick/trudering-open-world/HEAD/docs/img/readme-car.png).
+- [UCSB Campus Simulator](https://ucsb-simulator.netlify.app/) by Joe Sabado. [Creator screenshot](https://ucsb-simulator.netlify.app/og.jpg).
+- [Vancouver in Code](https://vancouver.borodutch.com) by backmeupplz. [Creator screenshot](https://raw.githubusercontent.com/backmeupplz/vancouver/HEAD/public/og.jpg).
+- [Vapi Hustle](https://vapi-hustle.vercel.app) by EklavyaGoyal17. [Creator screenshot](https://raw.githubusercontent.com/EklavyaGoyal17/Vapi-Hustle/HEAD/docs/screenshots/vapi_gidc.jpg).
+- [Virtua City: New York](https://virtua.city/united-states/new-york-city) by Omar Skalli. [Creator screenshot](https://virtua.city/og/united-states/new-york-city.jpg).
+- [Virtual Waterloo](https://waterloo.hanzpo.com/) by hanz. [Creator screenshot](https://waterloo.hanzpo.com/og.jpg).
+- [web.bornheim](https://nixblick.github.io/web.bornheim/) by nixblick. [Creator screenshot](https://nixblick.github.io/web.bornheim/assets/site/hero.jpg).
+- [Wien Freifahrt](https://apptor.at/wien/) by Apptor. [Creator screenshot](https://apptor.at/spiele/wien.jpg).
+- [Windpost](https://sangcodex.github.io/Windpost/) by sangcodex. [Creator screenshot](https://raw.githubusercontent.com/sangcodex/Windpost/HEAD/docs/media/walk-interior.gif).
+- [worldhood](https://worldhood.org/) by Lasse Saari. [Creator screenshot](https://raw.githubusercontent.com/worldhood/worldhood/HEAD/docs/media/kauppatori-gulls.jpg).
+- [Wuhan Roam](https://lightyearzh.github.io/slop-wuhan/) by LightYearZh. [Creator screenshot](https://raw.githubusercontent.com/LightYearZh/slop-wuhan/HEAD/docs/screenshots/yellow-crane.png).
+- [Zhujiang New Town](https://blessxu.cn/project/zhujiang-city/) by dearfaint. [Creator screenshot](https://raw.githubusercontent.com/dearfaint/slop-guangzhou/HEAD/docs/screenshots/night-river.jpg).
