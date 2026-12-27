@@ -323,7 +323,6 @@ button .route svg { width:13px; height:13px; }
 .more summary { padding:14px 0; cursor:pointer; color:var(--text); font-weight:550; }
 .more summary::marker { color:var(--accent); }
 .gallery .tile img { background:#152334; }
-.tile img[src*="postcard-"] { filter:saturate(.66) brightness(.94); }
 .gallery .tile .meta { grid-column:1/-1; }
 .gallery .route {
   position:absolute; top:9px; right:9px; width:28px; height:28px;
@@ -336,7 +335,7 @@ button .route svg { width:13px; height:13px; }
 #scroll { scroll-padding-block:8px 20px; }
 @media (pointer:fine) { #about .phoneNote { display:none; } }
 @media (pointer:coarse) { #close kbd { display:none; } }
-@media (min-width:1180px) { .gallery { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+@media (min-width:1680px) { .gallery { grid-template-columns:repeat(6,minmax(0,1fr)); } }
 .gallery .tile { position:relative; }
 .gallery .tile:not(.card)::before {
   content:""; display:block; grid-column:1/-1; width:100%; aspect-ratio:16/9;
@@ -447,7 +446,6 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
 #directory:has(#about:not([hidden])) :is(#tools,#scroll,#filters) { visibility:hidden; }
 @media (hover:hover) {
   .tile:hover img { transform:translateY(-2px); filter:brightness(1.02); box-shadow:0 0 0 2px var(--accent),0 6px 16px #02091288; }
-  .tile:hover img[src*="postcard-"] { filter:saturate(.88); }
   nav button:hover { color:var(--text); }
 }
 @media (max-width:1050px){
