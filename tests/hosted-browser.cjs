@@ -17,6 +17,14 @@ const available=[...worlds,...active.map(a=>a.supplement).filter(Boolean)];
 const phone=id=>available.find(w=>w.id===id)?.phone;
 const touchIds=pins.concat(active.filter(a=>phone(a.id)==="touch")).map(a=>a.id).sort();
 const worldIds=pins.concat(active).map(a=>a.id).sort();
+// Exercise all mocked launch paths independently of actual review scores.
+// The separate release lap checks the real per-device passes and picks.
+const arcade=new Set(require("../src/tour-picks.js").arcade);
+const picks={
+  desktop:worldIds.filter(id=>!arcade.has(id)),
+  touch:touchIds.filter(id=>!arcade.has(id)),
+  arcade:[...arcade],
+};
 const targets=new Set(active.map(a=>new URL(a.hostedUrl).href));
 const fixture='<!doctype html><button onclick="this.textContent=1;window.open(location.href)">Play</button>';
 async function smoke(browser,mobile) {
@@ -25,8 +33,11 @@ async function smoke(browser,mobile) {
     hasTouch:mobile,isMobile:mobile,serviceWorkers:"block",acceptDownloads:false,
   });
   const calls=[],errors=[];
+  const pool=mobile?picks.touch:picks.desktop;
   await context.route("**/*",async route=>{
     const uri=new URL(route.request().url());
+    if(uri.origin===origin && uri.pathname==="/src/tour-picks.js")
+      return route.fulfill({contentType:"text/javascript",body:"const TourPicks="+JSON.stringify(picks)+";"});
     if(uri.origin===origin && uri.pathname==="/src/device-passes.js"){
       const desktop=Object.fromEntries([...pins,...active].map(g=>[g.id,g.credit?"pin":"creator"]));
       const touch=Object.fromEntries(touchIds.map(id=>[id,desktop[id]]));
@@ -50,13 +61,30 @@ async function smoke(browser,mobile) {
   page.setDefaultTimeout(7500);
   try {
     await page.clock.setFixedTime(new Date(now));
-    await page.goto(origin+"/#world="+pins[0].id,{waitUntil:"domcontentloaded"});
-    assert.equal(await page.locator("#playHereCount").textContent(),String(pins.length+active.length));
-    assert(await page.locator("#liveNext").evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
-    await act(page.locator("#leave"));
+    const query=page.locator("#query");
+    const rows=()=>page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort());
+    // Only an explicit old share may surface this unembeddable original.
+    const archived=worlds.find(w=>w.name==="Swingverse" && !worldIds.includes(w.id))
+      || worlds.find(w=>!worldIds.includes(w.id) && !w.status && !w.interstitial);
+    assert(archived);
+    await page.goto(origin+"/#world="+archived.id,{waitUntil:"domcontentloaded"});
+    assert.deepEqual(await rows(),[archived.id]);
+    const original=page.locator('#results a[data-world="'+archived.id+'"]');
+    assert.equal(await original.getAttribute("href"),archived.url);
+    assert.equal(await original.getAttribute("target"),"_blank");
+    assert.equal(await original.getAttribute("rel"),"noopener noreferrer");
+    assert(await page.locator("#continueTour").isVisible());
+    assert.equal(await page.locator("#screen iframe,#hostedScreen iframe").count(),0);
+    await query.fill("");
+    assert.deepEqual(await rows(),pool);
+    await query.fill(archived.name);
+    assert.equal(await original.count(),0);
+    await page.goto("about:blank");
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    assert.equal(await page.locator("#playHereCount").textContent(),String(pool.length));
     const playable=page.locator("#results button[data-world]");
-    assert.deepEqual(await playable.evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort()),worldIds);
-    assert(await page.locator("#results a[data-world]").count()>0);
+    assert.deepEqual(await rows(),pool);
+    assert.equal(await page.locator('#results a[data-world],[data-scope="external"]').count(),0);
     assert.equal(await page.locator("#results [data-world] img").count(),0);
     assert(await page.locator("#model").isVisible());
     assert(await page.locator("#source").isVisible());
@@ -65,21 +93,41 @@ async function smoke(browser,mobile) {
     const stamps=()=>page.evaluate(()=>localStorage.getItem("tabtourist.passport.v1"));
     const saved=await stamps();
     const game=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").locator("button");
-    const query=page.locator("#query");
+    const arcadeButton=page.locator('[data-scope="arcade"]');
+    const arcadePool=(mobile?touchIds:worldIds).filter(id=>arcade.has(id));
+    if(arcadePool.length){
+      await act(arcadeButton);
+      assert.deepEqual(await rows(),arcadePool);
+      await act(arcadeButton);
+      assert.deepEqual(await rows(),pool);
+    }
     let checkedShortcut=false;
     for(const [i,a] of active.entries()) {
+      const listed=pool.includes(a.id)||arcadePool.includes(a.id);
+      const browsingArcade=await arcadeButton.getAttribute("aria-pressed")==="true";
+      if(browsingArcade!==arcadePool.includes(a.id))
+        await act(arcadeButton);
       await query.fill(a.name);
-      assert(await playable.count()>0);
       const tile=page.locator('#results button[data-world="'+a.id+'"]');
-      if(mobile)await act(tile);
-      else await query.press("Enter");
+      if(listed){
+        assert(await playable.count()>0);
+        if(mobile)await act(tile);
+        else await query.press("Enter");
+      }else{
+        // A game lacking touch evidence can still open via a shared link.
+        assert(mobile && !touchIds.includes(a.id));
+        assert.equal(await tile.count(),0);
+        await page.goto(origin+"/#world="+a.id,{waitUntil:"domcontentloaded"});
+      }
+      await page.locator('#player[data-world="'+a.id+'"]').waitFor();
       await game.waitFor();
+      assert(await page.locator("#liveNext").evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
       assert.equal(calls.at(-1),new URL(a.hostedUrl).href);
       assert.equal(await page.locator("#hostedTitle").textContent(),a.name);
-      const hint=mobile && a.touchControls ? a.touchControls :
+      const hint=mobile && touchIds.includes(a.id) && a.touchControls ? a.touchControls :
         (phone(a.id)==="desktop"?"Desktop only. ":"")+a.controls;
       assert.equal(await page.locator("#hostedHint").textContent(),hint);
-      if(mobile && a.landscape){
+      if(mobile && touchIds.includes(a.id) && a.landscape){
         assert.equal(await page.locator("#deviceHint").textContent(),"Rotate phone");
         assert(await page.locator("#deviceHint").isVisible());
         await page.setViewportSize({width:780,height:360});
@@ -111,8 +159,7 @@ async function smoke(browser,mobile) {
         }),"shortcut must fit beside Controls");
         await act(shortcut);
         assert.equal(await query.inputValue(),"");
-        const scoped=touchIds;
-        assert.deepEqual(await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort()),scoped);
+        assert.deepEqual(await rows(),picks.touch);
 
         await act(page.locator("#close"));
         assert.equal(calls.length,before);
@@ -142,9 +189,10 @@ async function smoke(browser,mobile) {
       assert(await page.locator("#hostedScreen").isHidden());
       assert.equal(await page.locator("#liveTitle").textContent(),a.name);
       assert.equal(await query.inputValue(),a.name);
-      assert.equal(await tile.getAttribute("aria-current"),"true");
+      if(listed)assert.equal(await tile.getAttribute("aria-current"),"true");
+      else assert.equal(await tile.count(),0);
       const prior=calls.length;
-      await act(tile);
+      await act(listed?tile:page.locator("#close"));
       await game.waitFor();
       assert.equal(calls.length,prior,"Resume reloaded a creator");
       if(i>0)assert.equal(await game.textContent(),"1");
@@ -154,8 +202,9 @@ async function smoke(browser,mobile) {
     assert.equal(checkedShortcut,mobile && active.some(a=>phone(a.id)==="desktop"));
     const end=Math.max(now,...active.map(a=>validity(a).expires));
     await page.clock.setFixedTime(new Date(end));
+    if((await arcadeButton.getAttribute("aria-pressed"))==="true")await act(arcadeButton);
     await query.fill("");
-    assert.equal(await page.locator("#results button[data-world]").count(),pins.length);
+    assert.deepEqual(await rows(),pins.map(g=>g.id).sort(),"expired creators leaked into the directory");
 
     assert.deepEqual(errors,[]);
     console.log(mobile?"Touch":"Desktop","passed",active.length,"mocked creator launches");

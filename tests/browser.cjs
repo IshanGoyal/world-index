@@ -43,7 +43,7 @@ async function play(browser, mobile, results, probe = null) {
     // from shuffle. The separate release lap uses the real device policy.
     if (url.origin===new URL(base).origin && url.pathname==="/src/tour-picks.js") {
       const ids=require("../src/player.js").lineup.filter(p=>!p.disabled).map(p=>p.id);
-      return route.fulfill({contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:ids,touch:ids})+";"});
+      return route.fulfill({contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:ids,touch:ids,arcade:[]})+";"});
     }
     if (url.origin===new URL(base).origin && url.pathname==="/src/device-passes.js") {
       const policy=Object.fromEntries(require("../src/player.js").lineup.filter(p=>!p.disabled).map(p=>[p.id,"pin"]));
@@ -125,6 +125,17 @@ async function play(browser, mobile, results, probe = null) {
   const count = page.locator("#liveCount");
   const next = page.locator("#liveNext");
   const exit = page.locator("#leave");
+  const shuffleKey = "tab-tourist.shuffle.v1." + (mobile ? "touch" : "desktop");
+  const lap = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), shuffleKey);
+  // A scheduled monitor may also encounter a rolled-back deployment.
+  let persistent = false;
+  async function checkDirectory(){
+    const ids = await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
+    if(!persistent) return assert(ids.length>0);
+    assert.deepEqual(ids.sort(),results.active.slice().sort(),"the pin directory differs from the active device roster");
+    assert.equal(Number(await page.locator("#randomCount").textContent()),ids.length);
+    assert.equal(await page.locator('#results a[data-world],[data-scope="external"]').count(),0);
+  }
   const controlsByGame = [
     {
       id: "578a079f09ec",
@@ -270,7 +281,7 @@ async function play(browser, mobile, results, probe = null) {
     await page.locator("#directory").waitFor();
     await page.locator("#query").waitFor();
     assert(await next.isHidden() && await frame.isHidden());
-    assert(await page.locator("#results [data-world]").count() > 1);
+    await checkDirectory();
     if (resume) {
       await action(page.locator("#close"));
       await page.locator("#directory").waitFor({ state: "hidden" });
@@ -387,7 +398,10 @@ async function play(browser, mobile, results, probe = null) {
     await open();
     if (!legacy && await page.locator("#directory").isVisible()) {
       await page.locator("#query").waitFor();
-      assert(await page.locator("#results [data-world]").count() > 1);
+      persistent=await page.locator("button#randomOriginal").isVisible();
+      if(!production || promoting)assert(persistent,"missing in-page Random control");
+      await checkDirectory();
+      if(persistent)assert.equal(await lap(),null,"home consumed a shuffle draw");
       assert.equal(await page.locator("#screen iframe").count(), 0);
       if (!production && !comparison) {
         stage = "checking directory controls";
@@ -428,7 +442,8 @@ async function play(browser, mobile, results, probe = null) {
     // The counter preserves the original position of each reviewed title
     // during temporary pauses. The actual tour must skip those positions.
     const order = rotation(reviewed, opening);
-    for (const [i, stop] of rotation(stops, opening).entries()) {
+    const visited = rotation(stops, opening);
+    for (const [i, stop] of visited.entries()) {
       await observe(stop, i ? "next" : "first", started,
         excluded.length ? undefined : `${order.indexOf(stop) + 1} / ${total}`);
       if (!legacy && i === stops.length-1) break;
@@ -438,12 +453,13 @@ async function play(browser, mobile, results, probe = null) {
       else await page.keyboard.press("Tab");
     }
     if (comparison) return;
+    if(persistent)assert.deepEqual(await lap(),{seen:visited.map(s=>s.id),last:visited.at(-1).id});
     stage = "checking return and exit";
     if(!legacy && stops.length>1){
       // Return without launching any third-party game on the live watch.
       for(let i=stops.length-2;i>=0;i--){
         await action(page.locator("#livePrev"));
-        await title.filter({hasText:stops[i].name}).waitFor({state:"attached"});
+        await title.filter({hasText:visited[i].name}).waitFor({state:"attached"});
       }
     }
     await page.getByText(opening, { exact: true }).and(title).waitFor({ state: "attached" });
@@ -459,11 +475,12 @@ async function play(browser, mobile, results, probe = null) {
     await page.locator("#player[open]").waitFor();
     await title.waitFor({ state: "attached" });
     const direct = await title.textContent();
-    if (stops.length > 1 && !excluded.length) assert.notEqual(direct, opening);
+    if (stops.length > 1 && (persistent || !excluded.length)) assert.notEqual(direct, opening);
     const stop = stops.find((entry) => entry.name === direct);
     assert(stop, "unrecognized direct play world: " + direct);
     await observe(stop, "direct", started, `1 / ${total}`);
     stage = "returning to the catalog";
+    if(persistent)assert.deepEqual(await lap(),{seen:[stop.id],last:stop.id},"fresh lap after Back and reload");
     assert.equal(new URL(page.url()).hash, "");
     await browse(true);
     assert.equal(context.pages().length, 1);

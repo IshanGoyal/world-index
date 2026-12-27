@@ -1412,7 +1412,7 @@ const LiveTour = (() => {
 
   const lastKey = "tab-tourist.last-world";
   const openerKey = "tab-tourist.openers.v1";
-  function drawOpener(raw, available, sample, games, lastId, choose) {
+  function drawOpener(raw, available, sample, games, lastId) {
     let prior;
     try { prior = JSON.parse(raw || "null"); } catch {}
     // The saved IDs only subtract from the approved pool. A new game is
@@ -1430,37 +1430,13 @@ const LiveTour = (() => {
     // Manual travel is a preference only. Never skip the final unseen
     // opener or repeat the last opener just because somebody pressed Tab.
     if (pool.length > 1) pool = pool.filter(g => g.id !== lastId);
-    const choice=choose?.(pool.map(g=>g.id),sample,last,seen.size);
-    const game = pool.find(g=>g.id===choice) ?? pool[Math.floor(sample * pool.length)];
+    const game = pool[Math.floor(sample * pool.length)];
     seen.add(game.id);
     return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };
   }
 
-  // Predict the same draw without consuming a slot. The authoritative draw
-  // rereads storage at start in case another tab just advanced the cycle.
-  function predict(games, sample) {
-    let lastId;
-    try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
-    for (const name of ["localStorage", "sessionStorage", null]) {
-      try {
-        const store = name && window[name];
-        if (name && !store) continue;
-        return drawOpener(store?.getItem(openerKey), games, sample, games, lastId).game;
-      } catch {}
-    }
-  }
-
-  function homePool(pins, creatorIds, starters) {
-    const choices=pins.concat(creatorIds.map(id=>({id})));
-    // Intersect before reading the opener bag. This keeps every
-    // lap within the reviewed pool for the current device.
-    if(starters?.length) {
-      const fast=choices.filter(g=>starters.includes(g.id));
-      if(fast.length)return fast;
-      const local=pins.filter(g=>g.credit!=="harbin");
-      if(local.length)return local;
-    }
-    return choices.length>1 ? choices.filter(g=>g.credit!=="harbin") : choices;
+  function homePool(pins, creatorIds) {
+    return pins.concat(creatorIds.map(id=>({id})));
   }
 
   // Fetch the opener alongside the catalog and directory modules. This is
@@ -1475,12 +1451,16 @@ const LiveTour = (() => {
     const phone=window.matchMedia?.("(pointer: coarse)").matches===true;
     const allowed=g=>travel.isFeatured(g.id,phone);
     const pool = typeof HostedList === "undefined" ? available.filter(allowed) :
-      homePool(available.filter(allowed),HostedList.filter(allowed).map(row=>row.id),travel.starters?.[phone?"touch":"desktop"]);
+      homePool(available.filter(allowed),HostedList.filter(allowed).map(row=>row.id));
     if(!id && !pool.length)return;
     const hint = typeof TourOpening !== "undefined" ? TourOpening : undefined;
     hint?.link?.remove();
     const sample = id || pool.length === 1 ? 0 : (hint?.sample ?? Math.random());
-    const game = id ? available.find(g=>g.id===id) : predict(pool,sample);
+    let storage;
+    try {storage=window.localStorage;} catch {}
+    const chosen=id || travel.deck(()=>pool.map(g=>g.id),Math.random,undefined,
+      {storage,device:()=>phone?"touch":"desktop"}).peek(sample);
+    const game=(id?available:pool).find(g=>g.id===chosen);
     if (!game || remote.has(game.id)) return;
     // Preserve the draw even when it selects a creator. Redrawing only
     // those visits would systematically overrepresent the five local games.
@@ -1556,12 +1536,18 @@ const LiveTour = (() => {
     function randomStart(prediction, includeCreators = false) {
       const valid = games.filter(g => !paused(g) && options.automatic?.(g.id)!==false);
       const available = includeCreators && options.startCreator ?
-        homePool(valid,options.creatorIds(),options.starters?.()) : valid;
+        homePool(valid,options.creatorIds()) : valid;
       if (!available.length) return options.automatic ? -1 : 0;
       if (lastId == null) {
         try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
       }
       const sample = available.length === 1 ? 0 : (prediction ?? Math.random());
+      if(includeCreators && options.tourOpener) {
+        const id=options.tourOpener(sample);
+        const game=available.find(g=>g.id===id);
+        if(!game)return -1;
+        return games.includes(game)?games.indexOf(game):game.id;
+      }
       // Read on every draw so a new tab shares the current cycle. A readable
       // but unwritable store must not shadow the session or memory fallback.
       for (const name of ["localStorage", "sessionStorage", null]) {
@@ -1571,7 +1557,7 @@ const LiveTour = (() => {
           if (name && !store) continue;
           before = store?.getItem(openerKey) ?? openerMemory;
         } catch { continue; }
-        const { game, saved } = drawOpener(before, available, sample, games, lastId, options.chooseOpener);
+        const { game, saved } = drawOpener(before, available, sample, games, lastId);
         try { store?.setItem(openerKey, saved); } catch { continue; }
         openerMemory = saved;
         if (!games.includes(game)) {
@@ -2305,6 +2291,6 @@ const LiveTour = (() => {
       },
     };
   }
-  return { create, drawOpener, predict, lastKey, openerKey, lineup, cargo, harbin, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
+  return { create, drawOpener, lastKey, openerKey, lineup, cargo, harbin, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = LiveTour;

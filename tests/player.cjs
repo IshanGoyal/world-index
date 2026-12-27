@@ -376,21 +376,29 @@ test("sampling each equal-probability branch covers all six three-world permutat
   assert.equal(orders.size, 6);
 });
 
-test("the optional starter ranker sees only eligible unseen IDs and cannot add destinations", () => {
-  const localStorage=store(), draws=[], selected=[];
-  for(const value of ["three","three","unapproved"]){
-    const h=host({preview:true, localStorage, disabled:["two"], random:()=>.25,
-      chooseOpener(ids, sample, last) {
-        draws.push([[...ids],sample,last]);
-        ids.push("unapproved");
-        return value;
-      }});
+test("a shared tour draw must still match an eligible pin or creator", () => {
+  for(const choice of ["three","creator","unapproved","two","one","mismatch",undefined]){
+    const draws=[], launches=[];
+    const h=host({
+      preview:true, disabled:["two"], random:()=>0.25,
+      automatic:id=>id!=="one",
+      creatorIds:()=>["creator"],
+      startCreator(id){launches.push(id);return true;},
+      tourOpener(sample){draws.push(sample);return choice;},
+      onMenu(){launches.push("menu");}
+    });
     h.player.start();
-    selected.push(h.ui.liveTitle.textContent);
-    h.ui.leave.onclick();
+    assert.deepEqual(draws,[0.25]);
+    if(choice==="three"){
+      assert.equal(h.ui.liveTitle.textContent,choice);
+      assert.deepEqual(launches,[]);
+      h.ui.leave.onclick();
+    } else {
+      assert.deepEqual(launches,[choice==="creator"?"creator":"menu"]);
+      assert(!h.dialog.open);
+      assert.equal(h.requests.length,0);
+    }
   }
-  assert.deepEqual(draws,[[["one","three"],.25,null],[["one"],.25,"three"],[["three"],.25,"one"]]);
-  assert.deepEqual(selected,["three","one","three"]);
 });
 
 test("manual visits do not consume a draw or skip the last unseen opener", () => {

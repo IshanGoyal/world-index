@@ -140,9 +140,9 @@ async function rapid(context,mobile,roster) {
         if(r?.width && r.height)window.nextPoint=[r.x+r.width/2,r.y+r.height/2];
       });
     });
-    await page.goto(base+"/",{waitUntil:"domcontentloaded"});
+    await page.goto(base+"/#play",{waitUntil:"domcontentloaded"});
     let current=first=await selection("");
-    if(!roster.has(first) || (roster.size>1 && first===pins.find(p=>p.credit==="harbin")?.id))
+    if(!roster.has(first))
       throw Error("unapproved opener");
     seen.add(current);
     const point=mobile && await page.evaluate(()=>{
@@ -166,6 +166,7 @@ async function rapid(context,mobile,roster) {
         if(await selection("")!==current)throw Error("moved after release");
       }
       switches.push({from,to:current,ms});
+      if(seen.has(current) && seen.size<roster.size)throw Error("early repeat");
       seen.add(current);
     }
     if(seen.size!==roster.size)throw Error("incomplete lap");

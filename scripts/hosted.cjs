@@ -74,10 +74,34 @@ function sfProof(a) {
     value===7250 && date==="2026-12-26" && window==="Post snapshot";
 }
 
+// Existing catalog games may also qualify on reviewed in-frame gameplay.
+// Bind the receipt to the exact creator, launch, build identity and controls.
+// A successful workflow, an original-site visit or an input alone cannot add
+// an approval. The release still requires an explicit hosted-list entry.
+function embeddedReview(a,world) {
+  const review=require("../review/embedded-controls.json");
+  const entry=review.worlds[a.id];
+  if(!world || !entry || entry.subject!==subject(a) || a.hostedUrl!==world.url ||
+      entry.creator!==a.creatorSource || a.checked!==review.checked)return false;
+  const {kind,unit,value,date,source,window}=a.proof;
+  const profiles=["desktop","touch"].filter(device=>entry[device]);
+  const first=entry[profiles[0]];
+  if(!first || kind!=="interaction" || unit!=="device profiles" || value!==profiles.length ||
+    date!==review.checked || window!=="In-page controls" ||
+    source!=="https://github.com/IshanGoyal/world-index/actions/runs/"+review.run+"/job/"+first.job ||
+    a.controls!==first.controls || a.touchControls!==entry.touch?.controls)return false;
+  return profiles.every(device=>{
+    const r=entry[device];
+    return Number.isSafeInteger(r.job) && r.job>0 && r.colors>4 && r.ms>0 &&
+      text(r.action,5) && text(r.result,8) && text(r.controls,8);
+  });
+}
+
 // Do not add across sources or treat a rating or a page view as play.
 function qualifies(a, world) {
   const {kind,value,unit,provider,source,window}=a.proof;
   if (!Number.isSafeInteger(value) || !text(window) || !sourceURL(source)) return false;
+  if (provider==="Tab Tourist") return embeddedReview(a,world);
   if (provider==="GitHub") return kind==="stars" && unit==="GitHub stars" && value>=25 &&
     source===a.repo && repository.test(source);
   if (provider==="YC Astra Games") return ycProof(a);
@@ -119,7 +143,7 @@ function checkEntry(a) {
       new URL(v.url).href===new URL(url).href || (repo && repo===v.repo)),"Missing or duplicate extra world");
     assert.equal(subject(a),subject(a.supplement),"Extra world identity changed");
   }
-  assert(qualifies(a,w),"Missing qualifying social proof");
+  assert(qualifies(a,w),"Missing qualifying social proof or in-page review");
 }
 function extra(row) {
   const {id,name,maker,repo,url,checked,controls}=row;

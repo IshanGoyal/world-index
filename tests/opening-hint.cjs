@@ -6,7 +6,7 @@ const {readFileSync}=require("node:fs");
 const {runInNewContext}=require("node:vm");
 const {home,candidates}=require("../scripts/opening-hint.cjs");
 const {playerCatalog}=require("../scripts/player-catalog.cjs");
-const {drawOpener,openerKey}=require("../src/player.js");
+const {deck}=require("../play/travel.js");
 const slim=playerCatalog(readFileSync("data/catalog.js","utf8"));
 const rows=candidates(slim);
 const html=home(readFileSync("index.html","utf8"),slim);
@@ -15,6 +15,7 @@ const now=Math.max(...rows.filter(r=>r.origin).map(r=>r.checked));
 
 function run({touch=false,hidden=false,location={},nav={},time=now,saved=null,sample=0}={}) {
   const links=[],writes=[];
+  const openerKey="tab-tourist.shuffle.v1."+(touch?"touch":"desktop");
   const window={navigator:nav,matchMedia:()=>({matches:touch}),
     localStorage:{getItem:k=>k===openerKey?saved:null,setItem:(...args)=>writes.push(args)}};
   const document={hidden,head:{append:el=>links.push(el)},createElement:type=>({type})};
@@ -45,13 +46,16 @@ test("the homepage predicts exactly one reviewed origin in draw order without co
     const pool=rows.filter(r=>touch?r.touch:r.desktop);
     let saved=null;
     const observed=new Set();
+    const storage={getItem:()=>saved,setItem:(key,value)=>{saved=value;}};
+    const trip=deck(()=>pool.map(g=>g.id),Math.random,undefined,{storage,device:()=>touch?"touch":"desktop"});
     for(let i=0;i<pool.length;i++){
       const sample=(i+.5)/pool.length;
-      const expected=drawOpener(saved,pool,sample,pool,null);
+      const expected=pool.find(g=>g.id===trip.peek(sample));
       const url=run({touch,saved,sample});
-      assert.equal(url,expected.game.origin);
+      assert.equal(url,expected.origin);
+      assert.equal(run({touch,saved,sample,location:{hash:"#play"}}),expected.origin);
       observed.add(url);
-      saved=expected.saved;
+      trip.arrive(expected.id,"next");
     }
     assert.equal(observed.size,new Set(pool.map(r=>r.origin)).size);
   }
@@ -59,7 +63,7 @@ test("the homepage predicts exactly one reviewed origin in draw order without co
 
 test("skip early connections on direct links, privacy signals, constrained networks and stale reviews",()=>{
   for(const location of [{origin:"https://preview.example.com"},{pathname:"/night-patrol"},
-      {hash:"#world=123"},{hash:"#new"},{hash:"#index"}])assert.equal(run({location}),undefined);
+      {hash:"#world=123"},{hash:"#play&world=123"},{hash:"#new"},{hash:"#index"}])assert.equal(run({location}),undefined);
   for(const nav of [{webdriver:true},{doNotTrack:"1"},{globalPrivacyControl:true},{onLine:false},
       {connection:{saveData:true}},{connection:{effectiveType:"3g"}}])assert.equal(run({nav}),undefined);
   assert.equal(run({hidden:true}),undefined);

@@ -43,7 +43,7 @@
         </button>
         <button id="liveNext" title="Hold Tab to keep going" aria-keyshortcuts="Tab" aria-label="Next world"><span>Next world</span> <kbd>Tab</kbd><span data-icon="forward"></span></button>
       </div>
-      <a id="randomOriginal" hidden target="_blank" rel="noopener noreferrer" title="Open a random original on the creator’s site in a new tab">Random <span id="randomCount" hidden></span><span data-icon="out"></span></a>
+      <button id="randomOriginal" hidden title="Play a random world" aria-keyshortcuts="Tab">Random <span id="randomCount" hidden></span><span data-icon="play"></span></button>
       <button id="continueTour" hidden aria-keyshortcuts="Tab">Next world <kbd>Tab</kbd></button>
       <button id="close" aria-keyshortcuts="Escape" title="Return to your world (Esc)" hidden><span data-icon="play"></span>Resume <kbd>Esc</kbd></button>
     </header>
@@ -125,7 +125,6 @@
       </div>
       <div id="filters" hidden>
         <button data-scope="live" aria-pressed="false">Play here<span id="playHereCount"></span><span id="playHereMatches" hidden></span></button>
-        <button data-scope="external" aria-pressed="false">Creator sites</button>
         <button data-scope="touch" aria-pressed="false">Touch</button>
         <button data-scope="multi" aria-pressed="false">Multiplayer</button>
         <button data-scope="new" aria-pressed="false" title="Worlds in the latest catalog update">New</button>
@@ -135,6 +134,7 @@
         <div id="results" role="listbox" aria-label="Worlds" tabindex="-1"></div>
         <footer>
           <span id="status" role="status"></span>
+          <button data-scope="arcade" aria-pressed="false">Arcade</button>
           <a href="https://github.com/IshanGoyal/world-index/tree/main/play#artwork" target="_blank" rel="noopener noreferrer">Credits</a>
           <a id="original" hidden target="_blank" rel="noopener noreferrer">Original world</a>
           <a id="credits" hidden target="_blank" rel="noopener noreferrer">Game credits</a>
