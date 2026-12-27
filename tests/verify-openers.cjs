@@ -125,6 +125,8 @@ async function visit(sample){
          (req.isNavigationRequest()&&url.href!==origin+"/"&&!approved.has(url.href)))return route.abort();
       return route.continue();
     });
+    const finished=[];
+    page.on("requestfinished",req=>finished.push(req));
     const start=performance.now();
     const expected=[...games.keys()][sample-1];
     const response=await page.goto(origin+"/#world="+expected,{waitUntil:"domcontentloaded"});
@@ -145,6 +147,21 @@ async function visit(sample){
     assert.equal(await page.locator("#player").getAttribute("data-world"),row.id);
     assert.equal(context.pages().length,1);
     row.ms=Math.ceil(elapsed);
+    const net={id:row.id,device,shellKB:0,gameKB:0,shellCount:0,gameCount:0};
+    for (const req of finished) {
+      const u=new URL(req.url()), key=u.origin===origin ? "shell":"game";
+      const s=await req.sizes().catch(()=>null);
+      if(s)net[key+"KB"]+=s.responseBodySize/1024;
+      net[key+"Count"]++;
+      if(req.isNavigationRequest() && (u.origin===origin || u.href===url)){
+        const t=req.timing();
+        net[key+"Connect"]=Math.round(t.connectEnd-t.connectStart);
+        net[key+"FirstByte"]=Math.round(t.responseStart);
+        net[key+"Response"]=Math.round(t.responseEnd);
+      }
+    }
+    for (const key of ["gameKB","shellKB"])net[key]=Math.round(net[key]);
+    console.log("PROFILE "+JSON.stringify(net));
   }catch(error){row.failure=String(error.message).split("\n")[0].slice(0,100);}
   finally{clearTimeout(timeout);await browser.close();}
   return row;
