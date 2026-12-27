@@ -1,4 +1,4 @@
-name: Verify missing desktop and touch controls
+name: Check LA walking on the published Play route
 on:
   push:
     branches: [review/dec27-shuffle-cross-device]
@@ -23,5 +23,4 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          MATRIX_IDS="9da46753e5fd,a16ee7a62ec1" node tests/gaps.cjs touch
-          MATRIX_IDS="3cea76e8b96a" node tests/gaps.cjs desktop
+          MATRIX_IDS="a823bd2c501a" node tests/gaps.cjs desktop

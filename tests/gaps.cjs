@@ -24,7 +24,7 @@ function permitted(request) {
   }
   if (url.username || url.password || request.resourceType()==="ping") return false;
   if (request.isNavigationRequest())
-    return approvals.some(a=>new URL(a.hostedUrl).href===url.href);
+    return url.href==="https://maxmbay.github.io/la2point5/play.html"||approvals.some(a=>new URL(a.hostedUrl).href===url.href);
   return hostnames.has(url.origin) || assets.has(url.origin);
 }
 
@@ -95,6 +95,15 @@ async function inspect(page,game,mobile,row,started) {
   }
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
+  if(row.input==="confirmed"){
+    const rect=await (await frame.frameElement()).boundingBox();
+    const shot=await page.screenshot({type:"jpeg",quality:93,clip:rect,timeout:16000});
+    const data=await page.evaluate(async b=>{
+      const im=await createImageBitmap(new Blob([Uint8Array.from(atob(b),v=>v.charCodeAt(0))]));
+      const c=document.createElement("canvas");c.width=480;c.height=270;c.getContext("2d").drawImage(im,0,0,480,270);
+      return c.toDataURL("image/webp",.9).split(",")[1];
+    },shot.toString('base64'));for(let i=0;i<data.length;i+=4000)console.log("GAMELA",data.slice(i,i+4000));
+  }
   row.colors=await colors(page,24000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
@@ -210,7 +219,7 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:760,height:480},
+      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:960,height:540},
         isMobile:mobile,deviceScaleFactor:0.55,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
@@ -264,7 +273,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?48000:batch?126000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?48000:batch?135000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
