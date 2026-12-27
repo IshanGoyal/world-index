@@ -59,7 +59,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "tour-health": false
+      "tour-health": false,
+      "x-views": false
     }
   }
 }

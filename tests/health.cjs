@@ -85,7 +85,7 @@ async function probe(browser) {
       const url = new URL(req.url());
       const publicSite = url.origin === origin &&
         (["document", "stylesheet", "script"].includes(req.resourceType()) ||
-         url.pathname === "/api/world-health") &&
+         url.pathname === "/api/world-health" || url.pathname === "/api/x-views") &&
         !url.pathname.startsWith("/_vercel/");
       const allowed = req.method() === "GET" &&
         (publicSite || (url.href === www && req.isNavigationRequest()));
@@ -127,18 +127,25 @@ async function probe(browser) {
         !manual.every(id=>paused.includes(id))) throw new CheckFailure("Invalid world health response");
     const enabled = await page.evaluate(ids => LiveTour.lineup.some(game=>!game.disabled && !ids.includes(game.id)), paused);
     if (enabled) {
-      await page.locator("#leave").click();
       await page.locator("#directory").waitFor();
+      const rankings = await context.request.get(origin + "/api/x-views", requestOptions);
+      checkStatus(rankings, 200, "X views");
+      const rows = Object.values(await rankings.json());
+      if (!rows.length || !rows.some(row => row.at > Date.now() - 26*3600000))
+        throw new CheckFailure("No recent X views");
+      await page.locator("#results .metric").filter({hasText:/[0-9]/}).first().waitFor();
+      await page.locator("#trending").click();
+      if (await page.locator("#trending").getAttribute("aria-pressed") !== "true")
+        throw new CheckFailure("Trending unavailable");
+      await page.locator("#views").click();
       await page.locator("#query").fill("Boris Bikes");
-      await page.locator("#results .tile strong").filter({hasText:/^Boris Bikes$/}).first().waitFor();
-      await page.locator("#close").click();
-      await page.locator("#liveNext").waitFor();
+      await page.locator("#results .entry strong").filter({hasText:/^Boris Bikes$/}).first().waitFor();
       checkStatus(await page.goto(origin + "/catalog.html", {waitUntil:"domcontentloaded"}), 200, "catalog");
     } else {
       await page.waitForURL(origin + "/catalog.html");
     }
     for (const path of [
-      "/play/play.js", "/play/travel.js", "/play/art.js", "/play/play.css",
+      "/play/play.js", "/play/travel.js", "/src/ranking.js", "/src/globe.js", "/play/play.css",
       "/src/app.js", "/src/style.css", "/data/catalog.js", "/src/player.js", "/src/telemetry.js",
       "/src/map.css", "/src/map.js", "/src/places.js", "/src/engine.js", "/src/search.js", "/src/tour.js",
     ]) {
