@@ -36,7 +36,7 @@ async function check(browser, mobile) {
   try {
     await page.goto(root + "/catalog.html", { waitUntil:"domcontentloaded" });
     await rows.first().waitFor();
-    assert.equal(worlds.length,427);
+    assert.equal(worlds.length,440);
     await inventory();
     await layout("List");
     assert.equal(await rows.locator(".worldLink[href]").count(),worlds.length);
@@ -130,7 +130,9 @@ async function check(browser, mobile) {
       assert.equal(await current.textContent(), full, "shortened in-game title for " + slug);
       assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), "https://tabtourist.com/" + slug);
     }
-    const latest = worlds.filter(w => w.added === "2026-12-27");
+    const { latest: day } = require("../scripts/capture.cjs").parseCatalog(
+      require("node:fs").readFileSync(require.resolve("../data/catalog.js"),"utf8"));
+    const latest = worlds.filter(w => w.added === day);
     const hosted = require("../src/hosted-list.js");
     const { validity } = require("../src/hosted.js");
     const clock = Math.max(...hosted.map(a => validity(a).checked));
@@ -154,12 +156,8 @@ async function check(browser, mobile) {
     await act(page.locator('[data-scope="live"]'));
     assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id))));
     await act(page.locator('[data-scope="touch"]'));
-    const touchRoutes = await page.evaluate(() => Array.from(document.querySelectorAll("#results [data-world]"),
-      el => [el.dataset.world, Travel.qualified(el.dataset.world, true)]));
-    assert(touchRoutes.every(([, qualified])=>qualified), "Unverified route in the touch list");
-    const eligible = await page.evaluate(ids => ids.filter(id=>Travel.qualified(id,true)),
-      catalogIds(latest.filter(w=>approved.has(w.id))));
-    assert.deepEqual(await displayed(),eligible);
+    const { touch } = require("../src/device-passes.js");
+    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id) && touch[w.id])));
     await act(page.locator('[data-scope="new"]'));
     assert(!page.url().endsWith("#new"));
     assert(await results.count() > 0);

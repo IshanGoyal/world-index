@@ -45,9 +45,9 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 203, post: 192, showcase: 32 });
-assert.equal(summary.total, 427);
-assert.equal(summary.openSource, 118);
+assert.deepEqual(summary.byEvidence, { repo: 205, post: 203, showcase: 32 });
+assert.equal(summary.total, 440);
+assert.equal(summary.openSource, 120);
 const licensed = orig.find((w) => w.license);
 for (const override of [
   { maker: "" },
@@ -206,6 +206,20 @@ assert.deepEqual(run({ q: "open source" }).rows, run({ openSource: true }).rows)
 assert(run({ q: "LA walk" }).rows.every((w) => w.place === "Los Angeles"));
 for (const [q, first] of [
   ["london biek", "Boris Bikes"],
+  ["Sunwind Cycling (Aurelia)", "Sunwind"],
+  ["Egret Harbor", "Egret Pier 071"],
+  ["Manhattan", "Manhattan"],
+  ["Neon street shooter", "Blackout District"],
+  ["CDMX Roam", "CDMX Roam"],
+  ["SLOP HEAVEN", "SLOP HEAVEN: ASCENSION"],
+  ["GUTSTOMPER", "GUTSTOMPER"],
+  ["Soulgate", "Soulgate"],
+  ["Sorato", "Sorato"],
+  ["IRON MAW", "IRON MAW"],
+  ["Boston Drive", "Boston Drive"],
+  ["OpenKFC (KaiFeng City)", "OpenKFC"],
+  ["Cold Tires", "Cold Tires"],
+  ["https://iron-maw.vercel.app/?track=frost", "IRON MAW"],
   ["koenj", "Kōenji Station"],
   ["sf scooter", "Ride Around SF"],
   ["cargo ship simulator", "Bay Pilot"],
@@ -233,7 +247,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 144,
+  phone: 153,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -910,14 +924,14 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 172);
-assert.equal(geo.unmapped.length, 166);
+assert.equal(geo.places.length, 173);
+assert.equal(geo.unmapped.length, 175);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
   [
     ["san-francisco", 15],
-    ["new-york-city", 11],
+    ["new-york-city", 12],
     ["toronto", 7],
   ],
 );
@@ -944,9 +958,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "261 of 427 worlds mapped · 172 places");
+assert.equal(elements.mapTotals.textContent, "265 of 440 worlds mapped · 173 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "166 unmapped");
+assert.equal(elements.unplaced.textContent, "175 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -964,7 +978,7 @@ assert.match(elements.mapItems.innerHTML, /target="_blank" rel="noopener norefer
 ctx.location.hash = "#map=new-york-city";
 ctx.window.hashchange();
 assert.match(elements.mapFocus.innerHTML, /New York City/);
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 11);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 12);
 choosePlace("");
 elements.unplaced.onclick({ detail: 1 });
 assert.match(elements.mapItems.innerHTML, /CamWalk/);
@@ -1061,7 +1075,9 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 170);
+assert.equal(latest.length, 183);
+assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
+assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
 assert.equal(new Set(orig.map(w => new URL(w.url).href)).size, N);
 console.log("Latest catalog entries, scoped source checks and both Cambridge links passed.");

@@ -13,8 +13,10 @@ const HostedPlayer = (() => {
     ["https://bikearoundnyc.com/", "https://bikenyc.netlify.app/"],
     ["https://huggingface.co/spaces/mehmetkeremturkcan/valdrada", "https://mehmetkeremturkcan-valdrada.static.hf.space/"],
   ]);
-  function creatorURL(value, own) {
-    if (typeof value !== "string" || !/^https:\/\/[a-z0-9.-]+(?:\/[a-zA-Z0-9._~@/-]*)?$/.test(value)) return null;
+  function creatorURL(value, own, id) {
+    // The reviewed Frost track is the only creator launch with a query string.
+    const frost = id === "145484a1d89a" && value === "https://iron-maw.vercel.app/?track=frost";
+    if (typeof value !== "string" || (!frost && !/^https:\/\/[a-z0-9.-]+(?:\/[a-zA-Z0-9._~@/-]*)?$/.test(value))) return null;
     const url = new URL(value);
     const h = url.hostname;
     if ((url.href !== value && url.origin !== value) || h === own || h.endsWith("." + own) || own.endsWith("." + h) ||
@@ -47,7 +49,7 @@ const HostedPlayer = (() => {
     if (a.landscape !== undefined && (a.landscape!==true || !a.touchControls))
       throw Error("Invalid landscape hint");
     validity(a);
-    if (!creatorURL(a.url, own) || !creatorURL(a.hostedUrl, own)) throw Error("Unsafe creator address");
+    if (!creatorURL(a.url, own, a.id) || !creatorURL(a.hostedUrl, own, a.id)) throw Error("Unsafe creator address");
     if (a.hostedUrl !== a.url && a.hostedUrl !== aliases.get(a.url)) throw Error("Unapproved creator alias");
   }
 

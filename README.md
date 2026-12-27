@@ -1,14 +1,14 @@
 # Tab Tourist
 
-[Browse 427 worlds](https://tabtourist.com/catalog.html) · [Open source](https://tabtourist.com/catalog.html#open=1) · [How we check sources](SOURCES.md)
+[Browse 440 worlds](https://tabtourist.com/catalog.html) · [Open source](https://tabtourist.com/catalog.html#open=1) · [How we check sources](SOURCES.md)
 
-[See the 170 new worlds](https://tabtourist.com/#new) · [Play the tour](https://tabtourist.com/#play). The December 27 UTC release includes 61 in-page worlds, with five pinned games and 56 reviewed creator worlds. The live count changes as reviews expire or games become unavailable. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
+[See the 183 latest listings](https://tabtourist.com/#new) · [Play the tour](https://tabtourist.com/#play). The December 27 UTC release includes 63 in-page worlds, with five pinned games and 58 reviewed creator worlds. The live count changes as reviews expire or games become unavailable. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
 
-[Explore the map](https://tabtourist.com/#map). The two biggest clusters are [San Francisco](https://tabtourist.com/#map=san-francisco) with 15 worlds and [New York City](https://tabtourist.com/#map=new-york-city) with 11. Pick any dot or place to see its games. Search and filters update the map too.
+[Explore the map](https://tabtourist.com/#map). The two biggest clusters are [San Francisco](https://tabtourist.com/#map=san-francisco) with 15 worlds and [New York City](https://tabtourist.com/#map=new-york-city) with 12. Pick any dot or place to see its games. Search and filters update the map too.
 
 The homepage opens a game immediately. Press **Tab** or **Next world** to travel and **Shift+Tab** to retrace your visits. Switching games starts a fresh session. Press **Escape** or choose the mascot to search, filter and view your passport. **Resume** returns to the same running game.
 
-The directory lists games you can **Play here** first. Tab shuffles the [five local games](TOUR.md) and eligible creator games together. Creator games run in sandboxed frames and connect directly to their hosts. Choose **Controls** for instructions, retry and the original link. If a game captures Tab, use **Next world**. Only local games confirm startup and earn passport stamps. A diagonal arrow opens the original site separately. The directory’s **Random** link opens a catalog original in a new tab without repeating a pick until you cycle through the catalog.
+The directory lists games you can **Play here** first. Tab shuffles only the [local games](TOUR.md) and creator games that passed the device checks. You can still pick other reviewed games from the directory. Creator games run in sandboxed frames and connect directly to their hosts. Choose **Controls** for instructions, retry and the original link. If a game captures Tab, use **Next world**. Only local games confirm startup and earn passport stamps. A diagonal arrow opens the original site separately. The directory’s **Random** link opens a catalog original in a new tab without repeating a pick until you cycle through the catalog.
 
 [Map, source filters and rankings](https://tabtourist.com/catalog.html#map) remain available in the detailed index.
 
@@ -18,16 +18,16 @@ Try [Golden Gate Bridge](https://tabtourist.com/catalog.html#q=Golden+Gate+Bridg
 
 ## What gets listed
 
-Each world has a creator credit and a public link to the project. The December 27, 2026 UTC index includes 203 worlds with project repositories, 192 more with creator posts and 32 more with project showcases. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
+Each world has a creator credit and a public link to the project. The December 27, 2026 UTC index includes 205 worlds with project repositories, 203 more with creator posts and 32 more with project showcases. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
 
-In the detailed index, click a title to open the world in another tab. Select a creator’s name to inspect the source, controls and measurements. The **Open source** filter shows 118 worlds with a documented code license. The license may cover only the code.
+In the detailed index, click a title to open the world in another tab. Select a creator’s name to inspect the source, controls and measurements. The **Open source** filter shows 120 worlds with a documented code license. The license may cover only the code.
 
 ## Find a world
 
 - Type [london biek](https://tabtourist.com/catalog.html#q=london+biek). Best match finds Boris Bikes and shows the spelling correction.
 - Try [Koenji](https://tabtourist.com/catalog.html#q=Koenji), [東京](https://tabtourist.com/catalog.html#q=%E6%9D%B1%E4%BA%AC) or [Jared Friedman](https://tabtourist.com/catalog.html#q=Jared+Friedman). Paste the URL of a game, a project repository or a creator post to find the listing.
 - Press `/` to focus search. Press Enter to open the first result. Copy the address to share a query, sort order and filters. The player's Share button copies a direct link like [Night Patrol](https://tabtourist.com/night-patrol) or opens the device’s share sheet.
-- Choose the sparkle beside Open source to filter by model. The [157 credited worlds](https://tabtourist.com/catalog.html#model=known) name Claude, GPT, Gemini or a combination in the project records. A dash in Model means the model family is unknown.
+- Choose the sparkle beside Open source to filter by model. The [166 credited worlds](https://tabtourist.com/catalog.html#model=known) name Claude, GPT, Gemini or a combination in the project records. A dash in Model means the model family is unknown.
 
 [Search](src/search.js) builds a small inverted index in the browser. It gives more weight to names and places than descriptions, expands the last word as you type and tries bounded spelling corrections when nothing matches. The design draws on [Boil the Ocean’s search](https://github.com/IshanGoyal/bto/blob/7bdbbcca9ced75926cba8143cda0891497e124b0/server/search.ts) and [turbopuffer’s full-text search](https://turbopuffer.com/docs/fts). It needs no search server or model.
 
