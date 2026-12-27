@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-          ref: bad6d69d204d6feda1227a9d6aac7c39d3a9940d
+          ref: 841935bc48b74d57f50d9a55fc815960fa465769
       - if: matrix.suite == 'offline'
         run: node scripts/check.cjs
       - if: matrix.suite != 'offline'
