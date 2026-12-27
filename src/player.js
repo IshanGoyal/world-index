@@ -363,6 +363,17 @@ const LiveTour = (() => {
     }
     const editing = (target) =>
       target?.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(target?.tagName);
+    // Relay only a local pulse. Never send keys, pointer positions or text.
+    // A primed scene, automatic Start click and hover are not user input.
+    let nextPulse = Infinity;
+    function pulse(e) {
+      if (!preview || retired || !e.isTrusted || document.hidden ||
+          e.ctrlKey || e.metaKey || e.altKey || editing(e.target)) return;
+      const now = performance.now();
+      if (now < nextPulse) return;
+      nextPulse = now + 1000;
+      send("interact");
+    }
     // Under the Street listens for Tab to toggle X-ray. Let its existing
     // handlers see a local Shift+Tab on X, leaving both travel keys free.
     let forwarding = false;
@@ -388,6 +399,10 @@ const LiveTour = (() => {
     // keyup then lands in the parent, leaving the game's movement latched.
     const held = new Map();
     if (preview) {
+      window.addEventListener("pointerdown", pulse, {capture:true, passive:true});
+      window.addEventListener("pointermove", e => {
+        if (e.buttons) pulse(e);
+      }, {capture:true, passive:true});
       window.addEventListener("keyup", (e) => {
         held.delete(e.code);
         if (start === "free") xray(e);
@@ -414,6 +429,8 @@ const LiveTour = (() => {
           e.stopImmediatePropagation();
           return;
         }
+        if (preview && /^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Enter)$/.test(e.code))
+          pulse(e);
         if (preview && start === "free" && e.code === "KeyX") return xray(e);
         if (preview && !editing(e.target) &&
             /^(Key[A-Z]|Arrow(Up|Down|Left|Right)|Space|ShiftLeft|ShiftRight)$/.test(e.code)) {
@@ -495,6 +512,7 @@ const LiveTour = (() => {
               canvas.focus({ preventScroll: true });
             onPlayable?.();
             send("ready");
+            nextPulse = 0;
             if (preview && canvas && canvas.width >= 200) watchScene();
           });
         }
@@ -1414,8 +1432,16 @@ const LiveTour = (() => {
     }
   }
 
-  function homePool(pins, creatorIds) {
+  function homePool(pins, creatorIds, starters) {
     const choices=pins.concat(creatorIds.map(id=>({id})));
+    // Intersect before reading the opener bag. Otherwise the seventh visit
+    // silently falls through to an unmeasured cold start.
+    if(starters?.length) {
+      const fast=choices.filter(g=>starters.includes(g.id));
+      if(fast.length)return fast;
+      const local=pins.filter(g=>g.credit!=="harbin");
+      if(local.length)return local;
+    }
     return choices.length>1 ? choices.filter(g=>g.credit!=="harbin") : choices;
   }
 
@@ -1431,9 +1457,11 @@ const LiveTour = (() => {
     const phone=window.matchMedia?.("(pointer: coarse)").matches===true;
     const allowed=g=>!travel.qualified || travel.qualified(g.id,phone);
     const pool = typeof HostedList === "undefined" ? available.filter(allowed) :
-      homePool(available.filter(allowed),HostedList.filter(allowed).map(row=>row.id));
+      homePool(available.filter(allowed),HostedList.filter(allowed).map(row=>row.id),travel.starters?.[phone?"touch":"desktop"]);
     if(!id && !pool.length)return;
-    const sample = id || pool.length === 1 ? 0 : Math.random();
+    const hint = typeof TourOpening !== "undefined" ? TourOpening : undefined;
+    hint?.link.remove();
+    const sample = id || pool.length === 1 ? 0 : (hint?.sample ?? Math.random());
     const game = id ? available.find(g=>g.id===id) : predict(pool,sample);
     if (!game || remote.has(game.id)) return;
     // Preserve the draw even when it selects a creator. Redrawing only
@@ -1510,7 +1538,7 @@ const LiveTour = (() => {
     function randomStart(prediction, includeCreators = false) {
       const valid = games.filter(g => !paused(g) && options.automatic?.(g.id)!==false);
       const available = includeCreators && options.startCreator ?
-        homePool(valid,options.creatorIds()) : valid;
+        homePool(valid,options.creatorIds(),options.starters?.()) : valid;
       if (!available.length) return options.automatic ? -1 : 0;
       if (lastId == null) {
         try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
@@ -1759,7 +1787,7 @@ const LiveTour = (() => {
       else {
         // Network and verification time already gave the foreground its
         // head start. Only wait out the unused part of that grace period.
-        const grace = parked || active?.timing?.total < 1500 ? 120 : 350;
+        const grace = parked || active?.timing?.total < 1500 ? 64 : 300;
         job.delay = setTimeout(mount, Math.max(0, grace - (now() - prepareFrom)));
       }
     }
@@ -2113,6 +2141,10 @@ const LiveTour = (() => {
       )
         return;
       switch (e.data.action) {
+        case "interact":
+          if (preview && active.ready && !active.crashed && canFocus() && !document.hidden)
+            report(() => window.TourStats?.interact?.(active.id));
+          break;
         case "primed":
           if (active.staged && !active.ready) post(active, "activate");
           break;
@@ -2243,6 +2275,6 @@ const LiveTour = (() => {
       },
     };
   }
-  return { create, lineup, cargo, harbin, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
+  return { create, drawOpener, predict, lastKey, openerKey, lineup, cargo, harbin, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = LiveTour;
