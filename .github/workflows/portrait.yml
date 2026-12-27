@@ -1,0 +1,18 @@
+name: Measure visible tower targets in portrait on a phone
+on:
+  push:
+    branches: [review/castle-portrait]
+permissions:
+  contents: read
+jobs:
+  portrait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Confirm touch build options, tower placement and night start
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/landscape-check.cjs touch
