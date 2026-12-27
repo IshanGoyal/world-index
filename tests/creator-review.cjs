@@ -8,7 +8,7 @@ const short=e=>String(e.message||e).split('\n')[0].slice(0,130);
 const limit=async(p,ms)=>{let t;try{return await Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(Error("deadline")),ms)})])}finally{clearTimeout(t)}};
 async function trial(i,url,seq,width=848,height=510,scale=.43) {
  const started=Date.now(),time=()=>Math.round((Date.now()-started)/100)/10;
- const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-unsafe-webgpu','--enable-features=Vulkan','--use-vulkan=swiftshader','--ignore-gpu-blocklist','--mute-audio','--disable-background-networking','--no-pings']});
+ const browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--mute-audio','--disable-background-networking','--no-pings']});
  let bytes=0,errors=[],snap=0,blocked=0;
  let timer;
  try{
@@ -66,7 +66,7 @@ async function trial(i,url,seq,width=848,height=510,scale=.43) {
    }
    if(op==='#'||op==='doc'){
     snap++;
-    const state=await limit(f().evaluate(()=>({title:document.title.slice(0,90),body:document.body?.innerText.trim().replace(/\s+/g,' ').slice(0,680),
+    const state=await limit((f()||page.frames().at(-1)).evaluate(()=>({title:document.title.slice(0,90),body:document.body?.innerText.trim().replace(/\s+/g,' ').slice(0,680),
        buttons:[...document.querySelectorAll('button,[role=button]')].filter(e=>e.getClientRects().length).slice(0,14).map(e=>{const r=e.getBoundingClientRect();return [(e.innerText||e.ariaLabel||'').slice(0,32),Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]}),
        canvas:Array.from(document.querySelectorAll('canvas')).slice(0,4).map(e=>[e.width,e.height]),focus:document.hasFocus()})),4800).catch(e=>({error:short(e)}));
     out(i,"s"+snap,{time:time(),...state});

@@ -1,138 +1,122 @@
 [
  [
   [
-   707,
-   "https://play.blueprintbin.com/t-day/",
-   "w:18000 # btn:Solo|Single|Play|Start w:2600 f k:Space k:w:3500 # k:Shift+w:4100 #"
+   833,
+   "https://winchxyz.github.io/moon-rover/",
+   "w:11500 # btn:Enter|Play|Start|Begin|Deploy w:3700 f # k:w:4400 # k:a+w:3200 # k:c w:1600 #"
   ],
-  [
-   600,
-   "https://old-london-bridge-1600.denis-shiryaev.chatgpt.site/",
-   "w:20000 # btn:Explore|Enter|Walk w:5000 f # k:Shift+w:4200 # k:d:2900 #"
-  ],
-  [
-   85,
-   "https://mrdoob.github.io/slop-newyork/",
-   "w:22000 f # k:2 k:w:3100 # k:d:2900 #"
-  ]
- ],
- [
-  [
-   709,
-   "https://tesaguridesu.com/games/fiftieth-floor/",
-   "w:8000 # btn:English|EN$ w:900 btn:Play|Start|Enter w:3000 # btn:Close w:1200 #"
-  ],
-  [
-   606,
-   "https://the-human-atlas.openai.chatgpt.site/",
-   "w:15000 # drag:418:260:180:218 w:1800 # drag:207:260:600:218 w:1500 #"
-  ],
-  [
-   186,
-   "https://nim442.github.io/cdmx-eagle/",
-   "w:24000 # f k:Space w:3200 # k:a:4500 # k:d:3000 #"
-  ]
- ],
- [
-  [
-   721,
-   "https://zangeki-tofu.kumao.app/",
-   "w:8600 # btn:Start|Single|Solo|1P|Play w:1600 # f k:ArrowLeft:2600 # k:ArrowRight:2400 #"
-  ],
-  [
-   611,
-   "https://vesper-sunfall.lazypers.chatgpt.site/",
-   "w:19000 # btn:Play|Start|Enter w:5000 f # k:Shift+w:4200 # k:d:2900 #"
-  ],
-  [
-   189,
-   "https://norio.github.io/tokyo-platform/",
-   "w:26400 f # k:t w:3600 # k:w:3100 # k:t #"
-  ]
- ],
- [
-  [
-   730,
-   "https://hollow-wake.tokengremlin.chatgpt.site/",
-   "w:15700 # btn:Play|Start|Enter|New w:5000 f # k:Shift+w:4200 # k:d:2900 #"
-  ],
-  [
-   613,
-   "https://mt-baker.darrenthunder.chatgpt.site/",
-   "w:19000 # btn:Drive|Start w:2500 f # k:w:4400 # k:a+w:3200 #"
-  ],
-  [
-   147,
-   "https://afterlight-piscine-des-ormes.openai.chatgpt.site/",
-   "w:28600 # btn:Explore|Play w:5000 f # k:Shift+w:4200 # k:d:2900 #"
-  ]
- ],
- [
-  [
-   731,
-   "https://viperoneone.com/",
-   "w:15800 # btn:Free_Flight|Free_Fly|Quick w:2500 doc btn:Fly|Launch|Take_off w:4700 f # k:Shift:3100 # k:w:2500 #"
-  ],
-  [
-   616,
-   "https://dead-current.frieslover49.chatgpt.site/",
-   "w:18000 # btn:Play|Start|Enter|New w:5000 f # k:Shift+w:4200 # k:d:2900 #"
-  ],
-  [
-   230,
-   "https://yurtarmehmet.github.io/slop-valencia/",
-   "w:22000 # drag:360:250:180:190 w:2000 # drag:185:195:630:200 w:1900 #"
-  ]
- ],
- [
-  [
-   738,
-   "https://www.samaote.com/game/dental-clinic/",
-   "w:9100 # btn:Practice|Start|Play w:1700 # btn:Practice|Start w:900 #"
-  ],
-  [
-   617,
-   "https://d2q1xsqovv6k0b.cloudfront.net/a/angkor-equinox-v2-5395f2b80bbc/",
-   "w:21700 # btn:Explore|Enter|Walk|Start w:5000 f # k:Shift+w:4200 # k:d:2900 #"
-  ],
-  [
-   251,
-   "https://mehmetkeremturkcan-valdrada.static.hf.space/",
-   "w:10500 btn:Open_the_live_city w:28000 # f k:3 w:3700 # k:6 w:2900 #"
-  ]
- ],
- [
-  [
-   742,
-   "https://speedflipple.com/",
-   "w:13700 # btn:Drive|Play|Start w:2300 f # k:w:4400 # k:a+w:3200 # k:Space #"
-  ],
-  [
-   750,
-   "https://umpscount.com/",
-   "w:7000 # btn:Practice|How_to_play w:1900 #"
-  ],
-  [
-   265,
-   "https://tordam.pages.dev/bu7cxgtbff4g/",
-   "w:16500 # btn:Play|Start|Enter w:5000 f # k:Shift+w:4200 # k:d:2900 #"
-  ]
- ],
- [
   [
    754,
    "https://hardroad.xyz/",
-   "w:10700 # btn:Drive|Play|Start w:3200 f # k:w:4400 # k:a+w:3200 # k:c #"
+   "w:5400 btn:PLAY w:36300 f # k:w:4400 # k:a+w:3200 # k:c w:1500 #"
+  ]
+ ],
+ [
+  [
+   813,
+   "https://starknightt.github.io/jungle-trail/",
+   "w:17500 f # k:2 w:2700 # k:4 w:3100 # k:w:4300 #"
+  ],
+  [
+   166,
+   "https://vibeskate.lol/",
+   "w:17500 btn:Drop_In w:8700 f # k:w:3000 # k:Space:1200 w:1000 # k:ArrowLeft:1900 #"
+  ]
+ ],
+ [
+  [
+   848,
+   "https://starknightt.github.io/summer-cycle/",
+   "w:17800 # btn:Ride|Start|Begin w:2000 f # k:w:4400 # k:a+w:3200 # k:c #"
+  ],
+  [
+   64,
+   "https://borisbikes.terminum.ai/",
+   "w:12000 btn:Start_riding w:25000 # btn:Ride|Go! w:2300 f # k:w:4400 # k:a+w:3200 #",
+   900,
+   650,
+   0.4
+  ]
+ ],
+ [
+  [
+   830,
+   "https://ruben3d.github.io/retroflightsim/dist/",
+   "w:10700 f # k:x:4200 # k:d:1500 # k:w:1200 #"
   ],
   [
    756,
    "https://roadster.ubd.gg/",
-   "w:10700 # btn:Play|Start|Drive f k:Space w:2200 # k:ArrowLeft:1200 k:Space:1300 #"
+   "w:6000 btn:Start_engine w:9400 f # k:ArrowLeft:600 k:Space:1700 # k:ArrowRight:800 #"
   ],
   [
-   605,
-   "https://nightshift.curovana.com/",
-   "w:10400 # btn:Play|Start|Enter w:3600 #"
+   811,
+   "https://cuberun.adamkarlsten.com",
+   "w:6900 # btn:Play|Start f k:Space # k:ArrowRight:800 # k:ArrowLeft:900 #"
+  ]
+ ],
+ [
+  [
+   839,
+   "https://omw-game.kimaki.dev",
+   "w:14700 # btn:Play|Start|Enter w:5000 f # k:Shift+w:4200 # k:d:2900 #"
+  ],
+  [
+   304,
+   "https://meridian-drive.basicdough1.chatgpt.site/",
+   "w:10200 f k:Enter w:35500 f # k:w:4400 # k:a+w:3200 # k:c w:2000 #",
+   650,
+   400,
+   0.5
+  ]
+ ],
+ [
+  [
+   834,
+   "https://jbang2004.github.io/long-wind/",
+   "w:15000 # btn:\u8fdb\u5165|\u5f00\u59cb|Play|Enter w:5000 f # k:Shift+w:4200 # k:d:2900 # k:Space #"
+  ],
+  [
+   805,
+   "https://bridge-mind.github.io/leonida/",
+   "w:13500 # btn:Play|Start|Enter w:5000 f # k:Shift+w:4200 # k:d:2900 #"
+  ]
+ ],
+ [
+  [
+   800,
+   "https://pshenok.github.io/server-survival/",
+   "w:8500 # btn:Tutorial|Sandbox|Start w:2000 # btn:Skip|Sandbox|Start w:1900 #"
+  ],
+  [
+   804,
+   "https://pillarvalley.expo.app/",
+   "w:8700 # m:424:254 w:1400 # m:424:254 w:900 #"
+  ],
+  [
+   803,
+   "https://steve245270533.github.io/gallery/",
+   "w:12000 # btn:\u8fdb\u5165|\u5f00\u59cb|Play|Enter w:5000 f # k:Shift+w:4200 # k:d:2900 #"
+  ]
+ ],
+ [
+  [
+   818,
+   "https://enari-engine.vercel.app",
+   "w:12500 # btn:Play|Start|Enter w:5000 f # k:Shift+w:4200 # k:d:2900 #"
+  ],
+  [
+   835,
+   "https://starknightt.github.io/operation-ironhold/",
+   "w:12700 # btn:Enter|Play|Start w:5000 f # k:Shift+w:4200 # k:d:2900 #"
+  ],
+  [
+   402,
+   "https://anzoldeestrelas.com/",
+   "w:7500 # m:410:284 w:4000 # m:410:278:1000 w:1300 #",
+   450,
+   730,
+   0.6
   ]
  ]
 ]
