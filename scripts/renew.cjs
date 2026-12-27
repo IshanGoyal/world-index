@@ -173,7 +173,7 @@ async function update(env, request = fetch, games = roster(), now = Date.now()) 
     ["schedule","workflow_dispatch"].includes(event));
   if (env.GITHUB_RUN_ATTEMPT !== "1") return "Ignored rerun.";
   if(!env.DESKTOP_RESULT || !env.TOUCH_RESULT){
-    console.error("::error::Missing a device report. Check the two runner outputs. No dates were updated.");
+    if(require.main===module)console.error("::error::Missing a device report. Check the two runner outputs. No dates were updated.");
     throw Error("Missing device report");
   }
   const reports = {
