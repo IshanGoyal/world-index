@@ -1,0 +1,27 @@
+name: Discover world candidates
+on:
+  schedule:
+    - cron: "47 12 * * 2"
+  workflow_dispatch:
+  push:
+    branches: [main, review/weekly-intake]
+    paths: [data/catalog.js, scripts/discover.cjs, .github/workflows/discover.yml]
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - run: node scripts/discover.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: discovery
+          path: test-results/discovery.json
+          retention-days: 14
