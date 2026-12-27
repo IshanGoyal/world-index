@@ -15,38 +15,13 @@ jobs:
           GIT_LFS_SKIP_SMUDGE: '1'
         run: |
           set -eu
-          python3 - <<'PY'
-          from urllib.request import build_opener,HTTPRedirectHandler,Request
-          from html.parser import HTMLParser
-          from urllib.parse import urlsplit
-          import json,re
-          class NoRedirect(HTTPRedirectHandler):
-            def redirect_request(self, *args): return None
-          class Links(HTMLParser):
-            def handle_starttag(self,tag,attrs):
-              href=dict(attrs).get('href','')
-              if tag=='a' and re.match(r'https://(?:github.com|git.patch.gg|itch.io/embed|itch.io/embed-upload|patch.gg/[a-z]+/[^/?]+/[^/?]+/source)',href):
-                print('PUBLIC',urlsplit(href).hostname, urlsplit(href).path[:150])
-          for link in ["https://patch.gg/api/v1/repos/blendi/manhattan","https://patch.gg/api/v1/projects/blendi/manhattan","https://slop-studios.itch.io/slop-heaven-ascension","https://radar-normativo.com.mx/cdmx-roam/","https://aikautau.work/labs/sorato/play/","https://patch.gg/games/blendi/manhattan"]:
-            try:
-              stream=build_opener(NoRedirect).open(Request(link),timeout=10)
-              s=stream.read(2000000).decode('utf8','replace')
-              print('META',link,stream.status)
-              if s.lstrip().startswith('{'):
-                data=json.loads(s)
-                print('RELEASE',[(k,str(v)[:120]) for k,v in data.items() if k in ('name','slug','license','license_id','source_url','version','git_url','visibility','clone_url','head_commit','default_branch')])
-              else:Links().feed(s)
-            except Exception as e: print('META',link,type(e).__name__,getattr(e,"code",0))
-          PY
           remote="https://git.patch.gg/blendi/manhattan.git"
           if timeout 20 git ls-remote "$remote" HEAD; then
-            timeout 120 git clone --depth 1 --filter=blob:none --no-checkout "$remote" source
+            timeout 115 git clone --depth 1 --no-checkout "$remote" source
             cd source
             git rev-parse HEAD
-            git ls-tree --name-only HEAD | head -70
-            for path in LICENSE NOTICES.md ASSET_NOTICES.json credits.html patch.json; do
-              if git cat-file -e HEAD:"$path" 2>/dev/null; then
-                git show HEAD:"$path" | python3 -c 'import sys; text=sys.stdin.read(200000); print("NOTICE",len(text));print("\n".join("REVIEW "+s[:210] for s in text.splitlines() if any(t in s.lower() for t in ["license","redistribut","allowed","may not","noncommercial","excluded","restric","permission","rights","unclear","terms","requires","commercial","unknown","derivative","size","runtime"]))[:4300])'
-              fi
+            git ls-tree -lr HEAD | awk '{if ($4>1000000)print $4,$5;sum+=$4}END{print "total bytes",sum}' | tail -42
+            for path in README.md MISSING_ASSETS.md NOTICES.md patch.json; do
+              git show HEAD:"$path" | python3 -c 'import sys; text=sys.stdin.read(20000);print("\n".join("DOC "+s[:550] for s in text.splitlines() if s.strip())[:5700])'
             done
           fi
