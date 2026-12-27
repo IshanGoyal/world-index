@@ -55,10 +55,13 @@
         <div id="hostedScreen"></div>
         <div class="hostedFoot">
           <button id="hostedDetails" aria-controls="hostedPanel" aria-expanded="false">
-            <strong id="hostedTitle"></strong>
-            <span id="deviceHint" hidden>Desktop only</span>
-            <span id="hostedMore">Controls</span><span data-icon="down"></span>
+            <span class="hostedName">
+              <strong id="hostedTitle"></strong>
+              <span id="deviceHint" hidden>Desktop only</span>
+            </span>
+            <span id="hostedMore" aria-live="polite">Controls</span><span data-icon="down"></span>
           </button>
+          <button id="touchGames" aria-controls="directory" hidden>Touch games</button>
           <section id="hostedPanel" aria-label="Game controls" hidden>
             <strong id="hostedProvider"></strong>
             <p id="hostedHint"></p>
