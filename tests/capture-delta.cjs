@@ -56,3 +56,28 @@ test("weekly review rotates through recent missing images and skips ineligible t
   assert.deepEqual([...new Set(visits.flat().map(w=>w.id))],worlds.map(w=>w.id));
   assert.deepEqual(retry({...data,worlds:[]},0),[]);
 });
+
+test("discovery deduplicates projects and keeps new leads outside the active player",()=>{
+  const {select}=require("../scripts/discover.cjs");
+  const {rotate,sample}=require("../scripts/creator-review.cjs");
+  const r={homepage:"https://sample.example.org/play/",html_url:"https://github.com/sample/play",stargazers_count:41};
+  const rows=select([r,r,{...r,homepage:"https://127.0.0.1/"},{...r,stargazers_count:5}],[]);
+  assert.equal(rows.length,1);
+  assert.equal(select([r],[{url:r.homepage.slice(0,-1)}]).length,0);
+  assert.equal(select([r],[{repo:r.html_url}]).length,0);
+  assert.deepEqual(rotate(["a","b","c"],2,1),["c","a"]);
+  assert.deepEqual(rotate([],3,2),[]);
+  const batch=sample({observations:[],suggestions:rows},0);
+  assert(batch.length<=13);
+  assert.equal(batch.at(-1).lead,true);
+  assert(!batch.at(-1).known);
+  assert.equal(new Set(batch.map(w=>w.id)).size,batch.length);
+});
+
+test("weekly discovery flags expiring reviews without extending them",()=>{
+  const {expiring}=require("../scripts/discover.cjs");
+  const review={id:"sample",checked:"2026-12-26",proof:{date:"2026-12-26",provider:"X",source:"post"}};
+  assert.equal(expiring([review],Date.parse("2026-12-27"))[0].deadline,"2027-01-03T00:00:00.000Z");
+  assert.equal(expiring([review],Date.parse("2027-01-04")).length,1);
+  assert.equal(expiring([review],Date.parse("2026-12-01")).length,0);
+});

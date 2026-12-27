@@ -280,5 +280,5 @@ async function capture(list,budget=1350000) {
     }
   }finally{await compositor.close();}
 }
-module.exports={publicIP,urlFor,allowed,targets,parseCatalog,capture,thumbnail,inspect,pageOf};
+module.exports={publicIP,urlFor,allowed,targets,parseCatalog,capture,thumbnail,inspect,pageOf,startChrome,resolveHost,cdns};
 if(require.main===module)main().catch(()=>{console.error("Capture runner failed to initialize or compose review images.");process.exitCode=1;});

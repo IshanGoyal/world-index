@@ -38,12 +38,16 @@
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
   const failedHere=new Set();
+  const learn=Travel.preferences(byId,undefined,!window.navigator?.globalPrivacyControl &&
+    window.navigator?.doNotTrack!=="1" && window.doNotTrack!=="1");
   const mix=Travel.mixer(byId,{
+    affinity:learn.affinity,
     pins:ids,
     canPrime:()=>player.canPrime?.(),
     startersForDevice:()=>coarse.matches ? Travel.starters.touch : Travel.starters.desktop
   });
   function launchError(id){
+    learn.failed(id);
     if(!document.hidden && window.navigator?.onLine!==false && !LiveTour.paused().includes(id)) {
       failedHere.add(id);
       mix.failed(id);
@@ -56,11 +60,12 @@
         status:(id,status)=>{
           // Retrying an embed is a new foreground request. Discard a pin
           // still preparing behind it and retain the same reserved ID.
-          if(status==="retry" && hosted.open && active?.id===id)player.park();
+          if(status==="retry" && hosted.open && active?.id===id){learn.start(id,"retry");player.park();}
           if(status==="error")launchError(id);
           window.TourStats?.creatorStatus?.(id,status);
         },
         frame:(id,ms)=>{
+          learn.ready(id,true);
           // Yield to the newly visible frame. Its load event says nothing
           // about gameplay. A retry or another jump invalidates this work.
           const resume=()=>{if(active?.id===id && hosted.frameLoaded)prepareNext();};
@@ -112,7 +117,7 @@
   const coarse=matchMedia("(pointer: coarse)");
   const canDraw=w=>!!w && !failedHere.has(w.id) && Travel.qualified(w.id,coarse.matches);
   const creatorPool=()=>hosted.ids().filter(id=>canDraw(byId.get(id)));
-  const arrange=Travel.gallery(storage,catalog.latest);
+  const arrange=Travel.gallery(storage,catalog.latest,Math.random,learn.affinity);
   const photos = new Map(), failed = new Set();
   const scroll = $("scroll");
   let active, timer, suggestion="", selected=-1, pass=false, rows=[];
@@ -461,6 +466,7 @@
     if(!open && !pass && !dir.hidden)savedTop=scroll.scrollTop;
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
+    pauseLearning();
     if(open)offerOriginal();
     document.querySelector("main").inert=open;
     if(!open){
@@ -494,6 +500,8 @@
       const source=action==="next"?"shuffle":action==="previous"?"back":action==="retry"?"retry":
         !active ? (opening?"shared":"home") : "directory";
       window.TourStats?.stop?.(w.id,hosted.open?"creator":"pin",action,source);
+      pauseLearning();
+      learn.start(w.id,source);
       trip.arrive(w.id,action);
       // Pick once now. A later Tab uses this same reservation unless approval changes.
       reserve();
@@ -539,8 +547,12 @@
   function prepareNext(){
     if(!active || document.hidden || !dir.hidden || !$("copy").hidden)return;
     if(hosted.open && !hosted.frameLoaded)return;
-    if(ids.includes(reserve()))player.prepare();
+    const id=reserve();
+    if(ids.includes(id))player.prepare();
+    else hosted.warm?.(id);
   }
+  function pauseLearning(){learn.pause(document.hidden || !dir.hidden || !$("copy").hidden);}
+  document.addEventListener("visibilitychange",pauseLearning);
   document.addEventListener("visibilitychange",prepareNext);
   // The OS owns repeat and release. Never start a timer that could outlive
   // focus or a frame. All paths, including trusted in-game relays, share a
@@ -603,11 +615,12 @@
     hasAlternatives:()=>hosted.count>0,
     canPrepare:()=>hosted.frameLoaded && !document.hidden && dir.hidden && $("copy").hidden,
     onReady(w,timing){
+      learn.ready(w.id);
       failedHere.delete(w.id);
       if(!document.hidden)mix.ready(w.id,timing.total);
       // A connection hint for a creator doesn't require a second scene.
       // This also covers phones where pin prefetch is unavailable.
-      if(!document.hidden && dir.hidden && $("copy").hidden)reserve();
+      if(!document.hidden && dir.hidden && $("copy").hidden)hosted.warm?.(reserve());
       passport.stamp(w.id);
       if(!dir.hidden && !pass)markCurrent();
       if(!dir.hidden && pass)render();
@@ -620,6 +633,7 @@
   for(const id of ["liveNext","livePrev"]) $(id).addEventListener("click",()=>{
     if(!dir.hidden)setMenu(false);
     $("copy").hidden=true;
+    pauseLearning();
   },true);
   $("tune").onclick=()=>{
     $("filters").hidden=!$("filters").hidden;
@@ -714,7 +728,7 @@
       window.TourStats?.share?.(w.id,"copy");
       notice(location.protocol==="file:"?"Creator link copied":"World link copied");
     }catch{
-      $("copy").hidden=false;$("url").value=url;$("url").select();
+      $("copy").hidden=false;pauseLearning();$("url").value=url;$("url").select();
     }
     } finally {
       if (document.activeElement===$("share") && dir.hidden && $("copy").hidden)

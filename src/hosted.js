@@ -102,9 +102,32 @@ const HostedPlayer = (() => {
       else if(e.data.action==="exit")hooks.menu?.();
       else if(e.data.action==="next" || e.data.action==="previous")hooks.step?.(e.data.action);
     });
+    // Hold only verified local bytes. No speculative execution. An in-flight
+    // transfer can be claimed once by the matching foreground launch.
+    let staged;
+    function cancelWarm(){
+      staged?.controller.abort();
+      staged=null;
+    }
+    function warm(id){
+      const nav=window.navigator;
+      if(!nav || !has(id) || !mirrored(id) || id===active?.id || document.hidden ||
+        nav.onLine===false || nav.globalPrivacyControl || nav.doNotTrack==="1" || window.doNotTrack==="1" ||
+        nav.connection?.saveData || /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) ||
+        nav.deviceMemory<=2 || nav.hardwareConcurrency<=2)return cancelWarm();
+      if(staged?.id===id)return;
+      cancelWarm();
+      const controller=new AbortController();
+      const promise=CreatorMirror.document(id,controller.signal).catch(()=>{
+        if(staged?.controller===controller)staged=null;
+        return null;
+      });
+      staged={id,controller,promise};
+    }
     // Reserve one connection, never an executing hidden creator game.
     // No asset request, referrer, form submission or credentials.
     function prepare(id) {
+      if(staged && (id!==staged.id || !has(id)))cancelWarm();
       const nav = window.navigator;
       const allowed = nav && !document.hidden && nav.onLine !== false && !nav.webdriver &&
         !nav.globalPrivacyControl && nav.doNotTrack !== "1" && window.doNotTrack !== "1" &&
@@ -176,7 +199,9 @@ const HostedPlayer = (() => {
       const started = performance.now();
       if(mirrored(active.id)){
         const id=active.id;
-        const controller=fetching=new AbortController();
+        const reserved=staged?.id===id ? staged : null;
+        staged=null;
+        const controller=fetching=reserved?.controller || new AbortController();
         const current=()=>fetching===controller && modal.open && active?.id===id && has(id);
         // A successful local review cannot qualify an upstream build.
         const failed=()=>{
@@ -189,7 +214,9 @@ const HostedPlayer = (() => {
         };
         timer=setTimeout(failed,12000);
         status.textContent="Loading locally…";
-        CreatorMirror.document(id,controller.signal).then(html=>{
+        const content=reserved ? reserved.promise.then(html=>html ?? (current()?CreatorMirror.document(id,controller.signal):null))
+          : CreatorMirror.document(id,controller.signal);
+        content.then(html=>{
           if(!current())return;
           const marker='<meta name="tt-mirror">';
           if(!html.includes(marker))throw Error("No local frame policy");
@@ -301,6 +328,7 @@ const HostedPlayer = (() => {
       // Replace the isolated frame in place. Closing and reopening the
       // dialog forces a second focus and layout pass on every creator jump.
       if (!has(id) || (modal.open && active?.id === id)) return false;
+      if(staged && staged.id!==id)cancelWarm();
       active = games.get(id);
       $("hostedTitle").textContent = active.name;
       details.setAttribute("aria-label", "Controls for " + active.name + (active.desktop ? ", desktop only" : ""));
@@ -337,7 +365,7 @@ const HostedPlayer = (() => {
       if (document.hidden) prepare(null);
       guard();
     });
-    return {start, close:leave, collapse:()=>expand(false), prepare, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
+    return {start, close:leave, collapse:()=>expand(false), prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
       get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};
   }

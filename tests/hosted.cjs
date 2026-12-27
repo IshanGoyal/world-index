@@ -455,3 +455,30 @@ test("an unavailable local copy cannot silently load the untested remote route",
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(events.length,1,"a canceled load cannot quarantine the next game");
 });
+
+test("only the selected local transfer is reused, with no speculative frame",async t=>{
+  const id="973a4e308ee5";
+  t.mock.method(Date,"now",()=>validity(approvals.find(a=>a.id===id)).checked);
+  const nodes={},get=id=>nodes[id]??=element(),calls=[];
+  const navigator={connection:{saveData:true}};
+  Object.assign(global,{location:{hostname:own},window:{...element(),navigator},
+    CreatorMirror:{has:key=>key===id,document:async(key,signal)=>{calls.push(signal);return "unverified";}},
+    document:{...element(),getElementById:get,head:element(),createElement(){assert.fail("unexpected frame");}}});
+  t.after(()=>{for(const k of ["location","window","document","CreatorMirror"])delete global[k];});
+  const ui=create(worlds,pins,{});
+  ui.warm(id);
+  navigator.connection.saveData=false;
+  ui.warm("unknown");
+  assert.equal(calls.length,0);
+  ui.warm(id);ui.warm(id);
+  assert.equal(calls.length,1);
+  ui.prepare(null);
+  assert.equal(calls[0].aborted,true);
+  ui.warm(id);
+  assert(ui.start(id));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(calls.length,2);
+  assert.equal(ui.frameLoaded,false);
+  assert.match(get("hostedStatus").textContent,/unavailable/);
+  ui.close();
+});
