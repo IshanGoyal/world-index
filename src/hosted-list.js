@@ -378,8 +378,8 @@ const HostedList = [
     "url": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
     "hostedUrl": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
     "repo": null,
-    "checked": "2026-12-26",
-    "controls": "Hold W to pedal, use A and D to steer, and S to brake. Space toggles cruise.",
+    "checked": "2026-12-27",
+    "controls": "Hold W to pedal, A and D to steer and S to brake. Space toggles cruise. On touch, hold Pedal and steer with the arrows. If Tab opens the map, use Next world.",
     "creatorSource": "https://neongamewall.com/game/sunwind",
     "proof": {
       "kind": "visits",
@@ -389,31 +389,6 @@ const HostedList = [
       "source": "https://neongamewall.com/game/sunwind",
       "date": "2026-12-26",
       "window": "Total at snapshot"
-    },
-    "supplement": {
-      "id": "a7597db7f759",
-      "name": "Sunwind",
-      "maker": "Token Gremlin",
-      "repo": null,
-      "url": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
-      "place": "Aurelia Valley",
-      "country": "",
-      "modes": [
-        "Cycle"
-      ],
-      "terms": [
-        "bike",
-        "mountains",
-        "valley",
-        "cycling",
-        "trail"
-      ],
-      "phone": "desktop",
-      "summary": "Cycle a winding path through the fictional landscape of Aurelia Valley.",
-      "controls": "Hold W to pedal, use A and D to steer, and S to brake. Space toggles cruise.",
-      "checked": "2026-12-26",
-      "added": "2026-12-26",
-      "signals": {}
     }
   },
   {
@@ -1885,6 +1860,46 @@ const HostedList = [
       "unit": "likes",
       "provider": "X",
       "source": "https://x.com/exploraX_/status/2135033368773382263",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "a9c104c7cdf0",
+    "name": "GUTSTOMPER",
+    "maker": "vib3coded",
+    "url": "https://gutstomper.vercel.app/",
+    "hostedUrl": "https://gutstomper.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Start Engine. Move with WASD, turn with Q or E and click to fire. Right-click to saw, Space to stomp and V to switch views. On touch, drag the left stick and use the action buttons on the right.",
+    "creatorSource": "https://x.com/vib3coded/status/2134009024295117196",
+    "proof": {
+      "kind": "likes",
+      "value": 282,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/vib3coded/status/2134009024295117196",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "145484a1d89a",
+    "name": "IRON MAW",
+    "maker": "vib3coded",
+    "url": "https://iron-maw.vercel.app/?track=frost",
+    "hostedUrl": "https://iron-maw.vercel.app/?track=frost",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Start Race. Drive with WASD or the arrow keys, hold Shift for nitro and press E to fire. On touch, hold the up arrow to accelerate and tap the side arrows to steer.",
+    "creatorSource": "https://x.com/vib3coded/status/2136945531171577971",
+    "proof": {
+      "kind": "likes",
+      "value": 60,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/vib3coded/status/2136945531171577971",
       "date": "2026-12-27",
       "window": "Post snapshot"
     }

@@ -52,6 +52,19 @@ test("creator approvals are separate from the pinned player and match the catalo
   assert(!/postMessage|allow-popups|allow-top-navigation|allow-forms/.test(read("src/hosted.js")));
 });
 
+test("only the reviewed IRON MAW launch can carry its track selector",()=>{
+  const row=approvals.find(a=>a.id==="145484a1d89a");
+  const frost="https://iron-maw.vercel.app/?track=frost";
+  assert.equal(row.hostedUrl,frost);
+  validate(row,own);
+  for (const url of [frost+"&next=1",frost+"#extra",frost+"&track=frost",
+    frost.replace("frost","quarry"),frost.replace("iron-maw","other")]) {
+    assert.throws(()=>validate({...row,url,hostedUrl:url},own),/Unsafe creator/);
+  }
+  assert.throws(()=>validate({...row,id:"111111111111"},own),/Unsafe creator/);
+  assert.throws(()=>validate(row,"iron-maw.vercel.app"),/Unsafe creator/);
+});
+
 test("only exact, independent HTTPS locations are permitted",()=>{
   const row={id:"111111111111",url:"https://demo.dev/",hostedUrl:"https://demo.dev/",controls:"Select play",checked:"2026-12-26",proof:{provider:"GitHub",date:"2026-12-26"}};
   validate(row,own);
