@@ -50,14 +50,30 @@ Use [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/anal
 | search | After 800 ms idle or an earlier click to open a result. Group by results to see zero matches. Corrected means the engine suggested a correction. |
 | world_open | Click to open an original site. This cannot confirm that the external game ran. |
 | tour_stop | All stops by source, kind and action. Milestone counts unique destinations per document at 1, 2, 5, 10, 20, 30, 50, 75 and 100. Compare milestone 2 with 1 for continued exploration. |
-| tour_exit | Foreground duration buckets, excluding directory time and including loading. Compare exits under 2s by title and signal (none, frame or ready). Page exits can be lost. |
+| tour_exit | Foreground exposure including loading. Excludes hidden tabs, the directory and manual copy sheet. Signal distinguishes none, frame and ready. Only ready pins can report input. Page exits can be lost. |
 | creator_frame_load | A frame load event, possibly even a blocked response. No gameplay or readiness inference. |
 | creator_status | Slow at 1.9s, explicit frame error or retry. Slow can precede a successful load. |
 | random_original | A random catalog link click. This does not indicate an embedded stop or a successful external launch. |
-| world_share | Native share resolved or clipboard write succeeded. |
+| world_share | Native share resolved or clipboard write succeeded. Only the first success in a document has `first=true`. Cancellations and manual copy prompts do not count. |
 | world_load | A pinned play request. Filter action to start for tour starts. Next, previous and retry are additional requests. Prefetch is excluded. |
 | world_result | One outcome per observed attempt. Group by world, outcome and elapsed time. Ready marks the player's startup signal. Skipped means the visitor moved on or exited during startup. |
 | world_crash | First error reported by a game after ready. Some are recoverable. |
+
+### Engagement
+
+Use event counts from the same reporting period. A tour lasts one page document. Reloading starts a new observation. The 100-event limit reserves each distinct-stop milestone and the first successful share, so detailed exits and repeated shares can be undercounted on long tours.
+
+| Question | Calculation |
+| --- | --- |
+| How many tours reach a fifth world? | Divide `tour_stop` counts at `milestone=5` by counts at `milestone=1`. Retries and repeat stops add no depth. This measures navigation across both types of world. |
+| How often do people skip quickly? | Divide `tour_exit` with `quickSkip=true` by all observed exits. Only Next within four foreground seconds of entering a stop qualifies. Split by signal to separate skips during startup from exits after readiness. |
+| How soon do people interact? | For `tour_exit` with `signal=ready`, group `firstInput` by title. It measures foreground time from readiness to first trusted input. Count `active=none` separately as ready stops without observed input. |
+| How long does input continue? | Group those exits by `active`. It sums intervals up to 2.5 seconds between input signals in the same uninterrupted foreground period. A single tap falls in `under_2s`. Long holds and quiet exploration can be missed. |
+| How many tours share a world? | Divide `world_share` with `first=true` by `tour_stop` with `milestone=1`. A successful handoff cannot confirm delivery or a recipient opening the link. |
+
+The verified player relays at most one input signal per second locally. Only duration buckets accompany the existing exit event. No keys, coordinates, raw input timings, activity history or visitor identifiers are sent or stored. Creator frames have no input measurement.
+
+### Loading and reliability
 
 For the homepage, group `world_result` by `action` and `path`. Compare the share of `next` arrivals under two seconds for `primed` worlds with the share of all `next` requests that were primed. `transfer`, `graphics` and `switchTime` are latency buckets. The local `world-ready` measurement includes precise timings and handoff time. GitHub's `TOUR_RESULT` rows measure synthetic Chromium runs. Keep them separate from visitor metrics.
 

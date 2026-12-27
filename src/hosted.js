@@ -66,6 +66,14 @@ const HostedPlayer = (() => {
     }
   }
 
+  // The early homepage hint and later reservations share this check.
+  function allowHint(){
+    const nav=window.navigator;
+    return nav && !document.hidden && nav.onLine!==false && !nav.webdriver &&
+      !nav.globalPrivacyControl && nav.doNotTrack!=="1" && window.doNotTrack!=="1" &&
+      !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType);
+  }
+
   function create(worlds, pins, hooks = {}) {
     const games = new Map();
     const seen = new Set();
@@ -109,9 +117,84 @@ const HostedPlayer = (() => {
       staged?.controller.abort();
       staged=null;
     }
+    function externalBox(game){
+      // Scriptless, no child. The CSP permits only this approved address,
+      // never the parent's origin with allow-same-origin.
+      const box=document.createElement("iframe");
+      box.title=game.name+" player";
+      box.referrerPolicy="no-referrer";
+      box.setAttribute("allow","fullscreen 'none'; display-capture 'none'; clipboard-read 'none'; clipboard-write 'none'");
+      box.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="' +
+        "default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; frame-src " +
+        game.hostedUrl + '"><style>body,iframe{display:block;width:100vw;height:100vh;border:0;margin:0}</style><body>';
+      return box;
+    }
+    // Keep one empty document in its final slot. Moving a connected iframe,
+    // even within the same parent, would navigate it a second time.
+    const desktop=window.matchMedia?.("(pointer: fine) and (min-width: 960px)");
+    let reservedId, blank;
+    function canStage(id){
+      return id===reservedId && has(id) && !mirrored(id) && allowHint() && desktop?.matches &&
+        window.navigator.deviceMemory>=8 && window.navigator.hardwareConcurrency>=8 &&
+        window.requestIdleCallback && window.cancelIdleCallback &&
+        $("directory").hidden && $("copy").hidden;
+    }
+    function releaseBlank(claim){
+      const job=blank;
+      if(!job)return;
+      blank=null;
+      if(job.idle!=null)window.cancelIdleCallback(job.idle);
+      clearTimeout(job.timer);
+      job.observer?.disconnect();
+      const {box,doc}=job;
+      if(!box)return;
+      // Reject a detached, unfinished or navigated document. A cold launch
+      // still uses exactly the same constructor, CSP and sandbox.
+      if(claim===job.id && canStage(claim) && box.parentNode===screen && box.isConnected &&
+          doc && doc===box.contentDocument && doc.URL==="about:srcdoc" &&
+          doc.body && !doc.body.childNodes.length)return box;
+      box.remove();
+    }
+    function warmBlank(id){
+      const ready=()=>canStage(id) && (modal.open ? frameLoaded : $("loading").hidden);
+      if(!ready())return releaseBlank();
+      if(blank?.id===id)return;
+      releaseBlank();
+      const job=blank={id};
+      const discard=()=>{if(blank===job)releaseBlank();};
+      job.timer=setTimeout(discard,Math.min(30000,games.get(id).expires-Date.now()));
+      if(typeof MutationObserver!=="undefined"){
+        job.observer=new MutationObserver(()=>{if(!ready())discard();});
+        for(const node of [$("directory"),$("copy")])job.observer.observe(node,{attributeFilter:["hidden"]});
+      }
+      job.idle=window.requestIdleCallback(deadline=>{
+        if(blank!==job)return;
+        job.idle=null;
+        if(!ready() || deadline.timeRemaining()<6)return discard();
+        const box=job.box=externalBox(games.get(id));
+        box.hidden=box.inert=true;
+        box.tabIndex=-1;
+        box.addEventListener("error",discard,{once:true});
+        box.addEventListener("load",()=>{
+          if(blank!==job)return;
+          if(!ready())return discard();
+          job.doc=box.contentDocument;
+        },{once:true});
+        screen.append(box);
+      });
+    }
+    const recheck=()=>{if(blank && !canStage(blank.id))releaseBlank();};
+    desktop?.addEventListener?.("change",recheck);
+    window.navigator?.connection?.addEventListener?.("change",recheck);
+    window.addEventListener("offline",()=>prepare(null));
     function warm(id){
+      if(!mirrored(id)){
+        cancelWarm();
+        return warmBlank(id);
+      }
+      releaseBlank();
       const nav=window.navigator;
-      if(!nav || !has(id) || !mirrored(id) || id===active?.id || document.hidden ||
+      if(!nav || !has(id) || id===active?.id || document.hidden ||
         nav.onLine===false || nav.globalPrivacyControl || nav.doNotTrack==="1" || window.doNotTrack==="1" ||
         nav.connection?.saveData || /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) ||
         nav.deviceMemory<=2 || nav.hardwareConcurrency<=2)return cancelWarm();
@@ -128,11 +211,9 @@ const HostedPlayer = (() => {
     // No asset request, referrer, form submission or credentials.
     function prepare(id) {
       if(staged && (id!==staged.id || !has(id)))cancelWarm();
-      const nav = window.navigator;
-      const allowed = nav && !document.hidden && nav.onLine !== false && !nav.webdriver &&
-        !nav.globalPrivacyControl && nav.doNotTrack !== "1" && window.doNotTrack !== "1" &&
-        !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType);
-      const target = allowed && has(id) && !mirrored(id) ? new URL(games.get(id).hostedUrl).origin : "";
+      reservedId=allowHint() && has(id) && id!==active?.id && !mirrored(id) ? id : undefined;
+      recheck();
+      const target=reservedId ? new URL(games.get(reservedId).hostedUrl).origin : "";
       if (target && connection?.href === target + "/") return;
       connection?.remove();
       connection = null;
@@ -158,15 +239,18 @@ const HostedPlayer = (() => {
       screen.setAttribute("aria-busy", String(busy));
       $("hostedMore").textContent = "Controls";
     }
-    function clear() {
+    function clear(keep) {
+      releaseBlank();
       fetching?.abort();
       fetching=mirrorKey=null;
       frameLoaded=false;
       clearTimeout(timer);
       clearTimeout(expiry);
       loading(false);
+      const outgoing=wrapper;
       wrapper = null;
-      screen.replaceChildren();
+      if(keep)outgoing?.remove();
+      else screen.replaceChildren();
     }
     function leave() {
       if (!active) return;
@@ -190,7 +274,8 @@ const HostedPlayer = (() => {
     }
     function load() {
       if (!active || !modal.open) return;
-      clear();
+      const primed=releaseBlank(active.id);
+      clear(primed);
       guard();
       if (!has(active.id)) return;
       expand(false);
@@ -246,16 +331,7 @@ const HostedPlayer = (() => {
       }
       $("hostedProvider").textContent=active.maker+" · Hosted on "+active.host;
       status.textContent = "Loading from " + active.host + "…";
-      // One scriptless, local container per launch. Its CSP permits the
-      // selected external origin only, even after a redirect. In particular
-      // it can never load this site's own origin with allow-same-origin.
-      const box = wrapper = document.createElement("iframe");
-      box.title = active.name + " player";
-      box.referrerPolicy = "no-referrer";
-      box.setAttribute("allow","fullscreen 'none'; display-capture 'none'; clipboard-read 'none'; clipboard-write 'none'");
-      box.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="' +
-        "default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; frame-src " +
-        active.hostedUrl + '"><style>body,iframe{display:block;width:100vw;height:100vh;border:0;margin:0}</style><body>';
+      const box=wrapper=primed || externalBox(active);
       const failed = () => {
         if (wrapper !== box) return;
         clear();
@@ -266,7 +342,7 @@ const HostedPlayer = (() => {
         status.textContent = "Couldn’t load the game. Retry or open original.";
       };
       box.addEventListener("error", failed);
-      box.addEventListener("load", () => {
+      function mount(){
         if (wrapper !== box || !has(active.id)) return;
         const doc = box.contentDocument;
         if (!doc?.body) return failed();
@@ -292,7 +368,7 @@ const HostedPlayer = (() => {
           try {
             performance.clearMeasures("creator-frame-load");
             performance.measure("creator-frame-load", {start:started, detail:{
-              id:active.id, elapsed, underBudget:elapsed < 2000
+              id:active.id, elapsed, underBudget:elapsed < 2000, primed:!!primed
             }});
           } catch {}
           hooks.frame?.(active.id,elapsed);
@@ -312,7 +388,7 @@ const HostedPlayer = (() => {
         }
         child.src = active.hostedUrl;
         doc.body.append(boundary("previous"), child, boundary("next"));
-      }, {once:true});
+      }
       timer = setTimeout(() => {
         if (wrapper !== box) return;
         hooks.status?.(active.id,"slow");
@@ -322,12 +398,23 @@ const HostedPlayer = (() => {
         $("hostedMore").textContent = "Still loading";
         status.textContent = "Still loading. Retry, open the original or jump ahead.";
       }, 1900);
-      screen.replaceChildren(box);
+      if(primed){
+        box.hidden=box.inert=false;
+        box.removeAttribute("tabindex");
+        mount();
+      }else{
+        box.addEventListener("load",mount,{once:true});
+        screen.replaceChildren(box);
+      }
     }
     function start(id) {
       // Replace the isolated frame in place. Closing and reopening the
       // dialog forces a second focus and layout pass on every creator jump.
-      if (!has(id) || (modal.open && active?.id === id)) return false;
+      if (!has(id)) {
+        if(blank?.id===id)releaseBlank();
+        return false;
+      }
+      if (modal.open && active?.id === id) return false;
       if(staged && staged.id!==id)cancelWarm();
       active = games.get(id);
       $("hostedTitle").textContent = active.name;
@@ -370,6 +457,6 @@ const HostedPlayer = (() => {
       get open(){return modal.open;}};
   }
 
-  return {create, extend, validate, validity, approvals:approvals.map(a=>({...a}))};
+  return {create, extend, validate, validity, allowHint, approvals:approvals.map(a=>({...a}))};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = HostedPlayer;

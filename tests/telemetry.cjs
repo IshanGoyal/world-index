@@ -14,6 +14,8 @@ function visit({ url = root + "?key=private#q=private", preferences = {}, sample
     HostedList: hosted,
     catalog: { worlds: [{ id: "demo", name: "Test World" }, {id:"elsewhere", name:"Second"}] },
     document: {
+      hidden: false,
+      addEventListener: (key,fn) => listeners[key]=fn,
       createElement: () => ({ dataset: {} }),
       head: { appendChild(script) {
         if (blocked) throw new Error("blocked");
@@ -23,7 +25,9 @@ function visit({ url = root + "?key=private#q=private", preferences = {}, sample
   });
   const run = () => vm.runInContext(source, context);
   run();
-  return { clock, listeners, window, scripts, run, stats: window.TourStats };
+  const events = name => Array.from(window.vaq.slice(2), ([, e]) => e)
+    .filter(e => e.name === name).map(e => e.data);
+  return { clock, listeners, window, scripts, run, events, document:context.document, stats: window.TourStats };
 }
 
 test("creator frame events stay separate from ready, never count as gameplay", () => {
@@ -108,10 +112,11 @@ test("a blocked or broken SDK cannot interrupt the app or grow a queue forever",
   assert.equal(visit({ blocked: true }).stats, undefined);
   const { stats, scripts, window } = visit();
   for (let i = 0; i < 500; i++) stats.open("demo");
-  // The two valid worlds still have room for their first visits.
-  assert.equal(window.vaq.length, 100);
+  // Two first visits and the first share retain their reserved slots.
+  assert.equal(window.vaq.length, 99);
   stats.stop("demo", "creator", "start", "home");
   stats.stop("elsewhere", "creator", "next", "shuffle");
+  stats.share("elsewhere", "copy");
   assert.equal(window.vaq.length, 102);
   scripts[0].onerror();
   assert.equal(window.vaq.length, 0);
@@ -168,7 +173,183 @@ test("tour depth, visible time and outbound clicks stay separate from actual rea
   assert(!JSON.stringify(events).includes("private"));
 });
 
-test("a noisy tour still reports 100 unique stops once within the same 100-event limit", () => {
+test("the verified frame relays only trusted post-ready input at most once per second", () => {
+  const {relay} = require("../src/player.js");
+  let now = 0;
+  const queue = [], sent = [];
+  const target = () => ({addEventListener(type, listener) { this[type] = listener; }});
+  const window = target();
+  const document = {...target(), hasFocus:()=>true, querySelectorAll:()=>[]};
+  const parent = {postMessage(data,origin) {
+    assert.equal(origin, root);
+    assert.deepEqual(Object.keys(data).sort(),["action","key"]);
+    assert.equal(data.key,"session");
+    sent.push(data.action);
+  }};
+  vm.runInNewContext('(' + relay + ')(root,"session",null,true)', {
+    window,document,parent,root,performance:{now:()=>now},requestAnimationFrame:f=>queue.push(f),
+  });
+  const tap = {isTrusted:true, buttons:1, clientX:12345};
+  const key = {isTrusted:true, code:"KeyW", key:"w"};
+  window.pointerdown(tap);
+  window.keydown(key);
+  window.load();
+  queue.shift()();
+  queue.shift()();
+  assert.deepEqual(sent,["ready"]);
+  window.pointerdown({...tap,isTrusted:false});
+  window.pointermove({...tap,buttons:0});
+  window.keydown({...key,isTrusted:false});
+  window.keydown({...key,metaKey:true});
+  window.keydown({...key,target:{tagName:"INPUT"}});
+  window.keydown({...key,key:"Shift",code:"ShiftLeft"});
+  const travel = {isTrusted:true, key:"Tab", code:"Tab", preventDefault(){}, stopImmediatePropagation(){}};
+  window.keydown(travel);
+  window.keydown({...travel,shiftKey:true});
+  assert.deepEqual(sent,["ready","next","previous"]);
+  window.keydown(key);
+  now = 999;
+  window.pointerdown(tap);
+  assert.equal(sent.length,4);
+  now = 1000;
+  window.pointermove(tap);
+  now = 2000;
+  document.hidden = true;
+  window.pointerdown(tap);
+  document.hidden = false;
+  assert.equal(sent.length,5);
+  window.pointerdown(tap);
+  window.message({source:parent,origin:root,data:{key:"session",action:"retire"}});
+  now = 3000;
+  window.pointerdown(tap);
+  assert.deepEqual(sent,["ready","next","previous","interact","interact","interact"]);
+});
+
+test("only ready pins can report input, and activity adds no network events", () => {
+  const {clock,stats,window,events,listeners} = visit();
+  stats.interact("demo");
+  stats.stop("demo","creator","start","home");
+  stats.frame("demo",110);
+  stats.interact("demo");
+  stats.stop("elsewhere","pin","next","shuffle");
+  stats.interact("elsewhere");
+  stats.result("demo","ready",100);
+  stats.interact("elsewhere");
+  stats.stop("demo","pin","previous","back");
+  stats.result("demo","ready",0);
+  stats.interact("elsewhere");
+  stats.interact("private");
+  stats.stop("demo","pin","retry","retry");
+  stats.result("demo","ready",0);
+  const before = window.vaq.length;
+  for (let i=0; i<=1000; i++) {
+    clock.now = 1000*i;
+    stats.interact("demo", {key:"private", x:12345});
+  }
+  assert.equal(window.vaq.length, before);
+  listeners.pagehide({persisted:false});
+  const exits = events("tour_exit");
+  assert.deepEqual(exits.map(e=>[e.signal,e.active,e.firstInput]), [
+    ["frame",undefined,undefined], ["none",undefined,undefined],
+    ["ready","none",undefined], ["ready","60s+","under_2s"],
+  ]);
+  assert(!/private|12345|1000000/.test(JSON.stringify(window.vaq)));
+});
+
+test("input latency starts at ready and ignores hidden tabs and open sheets", () => {
+  const {clock,stats,document,events,listeners} = visit();
+  stats.stop("demo","pin","start","home");
+  clock.now = 15000;
+  document.hidden = true;
+  listeners.visibilitychange();
+  clock.now = 20000;
+  stats.result("demo","ready",20000);
+  stats.interact("demo");
+  clock.now = 60000;
+  document.hidden = false;
+  listeners.visibilitychange();
+  clock.now += 1800;
+  stats.browse(true);
+  stats.interact("demo");
+  clock.now += 50000;
+  stats.browse(false);
+  clock.now += 200;
+  stats.interact("demo");
+  clock.now += 1000;
+  stats.interact("demo");
+  clock.now += 1000;
+  stats.interact("demo");
+  clock.now += 60000;
+  listeners.pagehide({persisted:false});
+  const [exit] = events("tour_exit");
+  assert.equal(exit.firstInput,"2-5s");
+  assert.equal(exit.active,"2-10s");
+  assert.equal(exit.visible,"60s+");
+});
+
+test("idle gaps, paused time and back/forward cache restores never connect input bursts", () => {
+  const {clock,stats,document,events,listeners} = visit();
+  stats.stop("demo","pin","start","home");
+  stats.result("demo","ready",0);
+  stats.interact("demo");
+  for (const suspend of [
+    hidden=>{document.hidden=hidden;listeners.visibilitychange();},
+    open=>stats.browse(open),
+    hide=>hide ? listeners.pagehide({persisted:true}) : listeners.pageshow({persisted:true}),
+  ]) {
+    clock.now += 1000;
+    suspend(true);
+    clock.now += 60000;
+    stats.interact("demo");
+    suspend(false);
+    stats.interact("demo");
+  }
+  clock.now += 2501;
+  stats.interact("demo");
+  listeners.pagehide({persisted:false});
+  const exits = events("tour_exit");
+  assert.equal(exits.length,1);
+  assert.equal(exits[0].active,"under_2s");
+  assert.equal(exits[0].visible,"2-10s");
+});
+
+test("only an explicit Next within four foreground seconds is a quick skip", () => {
+  const {clock,stats,events,listeners} = visit();
+  stats.stop("demo","creator","start","home");
+  stats.frame("demo",100);
+  stats.browse(true);
+  clock.now += 30000;
+  stats.browse(false);
+  clock.now += 3999;
+  stats.stop("elsewhere","pin","next","shuffle");
+  stats.result("elsewhere","skipped",1);
+  stats.stop("demo","pin","previous","back");
+  stats.stop("demo","pin","retry","retry");
+  stats.stop("elsewhere","pin","start","directory");
+  stats.result("elsewhere","ready",100);
+  clock.now += 4000;
+  stats.stop("demo","pin","next","shuffle");
+  listeners.pagehide({persisted:false});
+  assert.deepEqual(events("tour_exit").map(e=>[e.reason,e.quickSkip]), [
+    ["shuffle",true], ["back",false], ["retry",false],
+    ["directory",false], ["shuffle",false], ["pagehide",false],
+  ]);
+});
+
+test("successful sharing counts once per document across worlds and methods", () => {
+  const {stats,events} = visit();
+  stats.stop("demo","pin","start","shared");
+  stats.share("unknown","native");
+  stats.share("demo","canceled");
+  stats.share("demo","native");
+  stats.stop("elsewhere","pin","next","shuffle");
+  stats.share("elsewhere","copy");
+  assert.deepEqual(events("world_share").map(e=>[e.world,e.method,e.first]), [
+    ["demo","native",true], ["elsewhere","copy",false],
+  ]);
+});
+
+test("a noisy tour still reports conversion and a late share within the same 100-event limit", () => {
   const hosted = Array.from({length: 101}, (_, i) => ({id:"guest"+i, name:"Guest "+i}));
   const {stats, window} = visit({hosted});
   for (const [i, {id}] of hosted.entries()) {
@@ -178,11 +359,15 @@ test("a noisy tour still reports 100 unique stops once within the same 100-event
     stats.creatorStatus(id, "slow");
     stats.frame(id, 2400);
   }
+  stats.share("guest100","copy");
+  stats.share("guest100","native");
   const events = Array.from(window.vaq.slice(2), ([,event])=>event);
   assert.equal(events.length, 100);
   const depth = events.filter(e=>e.name==="tour_stop" && e.data.milestone);
   assert.deepEqual(depth.map(e=>e.data.milestone), ["1","2","5","10","20","30","50","75","100"]);
   assert.equal(depth.at(-1).data.world, "guest99");
   assert.equal(depth.at(-1).data.title, "Guest 99");
+  assert.equal(events.at(-1).name,"world_share");
+  assert.equal(events.at(-1).data.first,true);
   assert(!events.some(e=>e.name==="world_result"));
 });
