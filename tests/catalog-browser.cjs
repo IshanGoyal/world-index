@@ -132,11 +132,14 @@ async function check(browser, mobile) {
     }
     const { latest: day } = require("../scripts/capture.cjs").parseCatalog(
       require("node:fs").readFileSync(require.resolve("../data/catalog.js"),"utf8"));
-    const latest = worlds.filter(w => w.added === day);
     const hosted = require("../src/hosted-list.js");
     const { validity } = require("../src/hosted.js");
     const clock = Math.max(...hosted.map(a => validity(a).checked));
     const approved = new Set(hosted.filter(a => validity(a).expires > clock).map(a => a.id));
+    // New includes the in-player supplements as well as the detailed catalog.
+    const directory=worlds.slice();
+    require("../src/hosted.js").extend(directory,clock);
+    const latest=directory.filter(w=>w.added===day);
     await page.clock.setFixedTime(new Date(clock));
     await page.goto(root + "/#new", { waitUntil:"domcontentloaded" });
     await page.locator('#directory [data-scope="new"][aria-pressed="true"]').waitFor();
@@ -157,7 +160,7 @@ async function check(browser, mobile) {
     assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id))));
     await act(page.locator('[data-scope="touch"]'));
     const { touch } = require("../src/device-passes.js");
-    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id) && touch[w.id])));
+    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id) && touch[w.id]==="creator")));
     await act(page.locator('[data-scope="new"]'));
     assert(!page.url().endsWith("#new"));
     assert(await results.count() > 0);
