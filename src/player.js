@@ -919,7 +919,7 @@ const LiveTour = (() => {
       // unseen, and storage can never introduce a new game or change its order.
       const valid = typeof prior?.last === "string" && Array.isArray(prior.seen) &&
         prior.seen.includes(prior.last) && prior.seen.every(id => typeof id === "string");
-      const seen = new Set(valid ? games.filter(g => prior.seen.includes(g.id)).map(g => g.id) : []);
+      const seen = new Set(valid ? games.concat(available).filter(g => prior.seen.includes(g.id)).map(g => g.id) : []);
       const last = valid ? prior.last : null;
       const allowed = available.filter(g => available.length === 1 || g.id !== last);
       let pool = allowed.filter(g => !seen.has(g.id));
@@ -934,8 +934,10 @@ const LiveTour = (() => {
       seen.add(game.id);
       return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };
     }
-    function randomStart() {
+    function randomStart(includeCreators = false) {
       const available = games.filter(g => !paused(g));
+      if (includeCreators && options.startCreator)
+        for (const id of options.creatorIds()) available.push({id});
       if (!available.length) return 0;
       if (lastId == null) {
         try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
@@ -953,6 +955,10 @@ const LiveTour = (() => {
         const { game, saved } = drawOpener(before, available, sample);
         try { store?.setItem(openerKey, saved); } catch { continue; }
         openerMemory = saved;
+        if (!games.includes(game)) {
+          rememberVisit(game.id);
+          return game.id;
+        }
         pendingOpener = { store, before, saved, lastId };
         return games.indexOf(game);
       }
@@ -1293,8 +1299,10 @@ const LiveTour = (() => {
       const at = id == null ? 0 : games.findIndex((g) => g.id === id);
       if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
-      modal.showModal();
-      offset = id == null ? randomStart() : 0;
+      const draw = id == null ? randomStart(true) : 0;
+      if (typeof draw === "string" && options.startCreator(draw)) return;
+      if (!modal.open) modal.showModal();
+      offset = typeof draw === "number" ? draw : 0;
       return load(at, "start", id != null);
     }
     function travel(at, navigation, explicit = false) {

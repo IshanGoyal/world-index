@@ -39,6 +39,7 @@
   const hosted = hasHosted
     ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
         step, menu:()=>setMenu(true),
+        status:(id,status)=>window.TourStats?.creatorStatus?.(id,status),
         frame:(id,ms)=>window.TourStats?.frame?.(id,ms)
       })
     : {count:0,has:()=>false,ids:()=>[],prepare(){},close(){},start:()=>false};
@@ -285,7 +286,32 @@
       (stamp || $("passportTab")).focus({preventScroll:true});
     }
   });
+  // Outbound discovery never grants permission to frame a catalog entry.
+  const originals = new Map(catalog.worlds.filter(w=>/^https:\/\//.test(w.url) &&
+    !w.interstitial && !w.unconfirmed && (!w.status || w.status==="published")).map(w=>[new URL(w.url).href,w]));
+  const outbound=Travel.deck(()=>[...originals.keys()]);
+  const randomLink=$("randomOriginal");
+  $("randomCount").textContent=originals.size;
+  randomLink.setAttribute("aria-label","Random original from "+originals.size+" worlds, opens creator site in a new tab");
+  function offerOriginal(){
+    const url=outbound.peek();
+    if(url)randomLink.href=url;
+  }
+  function launchOriginal(event){
+    if(event.type==="auxclick" && event.button!==1 || event.defaultPrevented)return;
+    const w=originals.get(randomLink.href);
+    if(!w)return;
+    outbound.arrive(randomLink.href,"next");
+    window.TourStats?.outbound?.(w.id);
+    // Preserve the actual link until the browser has followed it.
+    setTimeout(offerOriginal,0);
+  }
+  randomLink.addEventListener("click",launchOriginal);
+  randomLink.addEventListener("auxclick",launchOriginal);
   function setMenu(open) {
+    window.TourStats?.browse?.(open);
+    randomLink.hidden=!open || !originals.size;
+    if(open)offerOriginal();
     if(open)player.capture();
     $("copy").hidden=true;
     $("leave").setAttribute("aria-expanded",String(open));
@@ -315,6 +341,9 @@
     timer=setTimeout(()=>$("notice").hidden=true,1800);
   }
   function changed(w,action,primed){
+      const source=action==="next"?"shuffle":action==="previous"?"back":action==="retry"?"retry":
+        !active ? (opening?"shared":"home") : "directory";
+      window.TourStats?.stop?.(w.id,hosted.open?"creator":"pin",action,source);
       trip.arrive(w.id,action);
       $("player").dataset.world=w.id;
       $("credits").hidden=hosted.open;
@@ -340,7 +369,7 @@
   }
 
   // The directory and both player types share one shuffle and one history.
-  // The first page load remains first-party unless a creator link was shared.
+  // Opening draws also use all approved stops. Shared URLs keep their destination.
   const trip=Travel.deck(()=>[...ids.filter(id=>player.eligible(id)),...hosted.ids()]);
   function reserve(){
     const id=trip.peek();
@@ -379,6 +408,7 @@
   }
   const player=LiveTour.create(catalogById,$,{
     preview:true,prepare:true,order:ids,canFocus:()=>!hosted.open && dir.hidden && $("copy").hidden,
+    creatorIds:()=>hosted.ids(), startCreator:id=>visit(id),
     onScene:showScene,
     onRoster(){
       refreshCount();
@@ -478,17 +508,18 @@
       }
     }
   };
-  for(const link of [$("original"),$("loadOriginal")])link.addEventListener("click",()=>window.TourStats?.open(active.id));
+  for(const link of [$("original"),$("loadOriginal"),$("hostedOriginal")])link?.addEventListener("click",()=>window.TourStats?.open(active.id));
   $("share").onclick=async()=>{
     try {
     const w=active;
     const url=location.protocol==="file:" ? w.url : Travel.link(location.href,w.id);
     if(navigator.share && matchMedia("(pointer: coarse)").matches){
-      try{await navigator.share({url});return;}
+      try{await navigator.share({url});window.TourStats?.share?.(w.id,"native");return;}
       catch(error){if(error.name==="AbortError")return;}
     }
     try{
       await navigator.clipboard.writeText(url);
+      window.TourStats?.share?.(w.id,"copy");
       notice(location.protocol==="file:"?"Creator link copied":"World link copied");
     }catch{
       $("copy").hidden=false;$("url").value=url;$("url").select();

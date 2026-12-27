@@ -59,7 +59,56 @@
       window.va("event", { name, data });
     } catch {}
   }
+  // Only accumulate foreground time outside the directory. This measures
+  // exposure to the stop (including loading), never creator gameplay.
+  const seen = new Set();
+  let stop, browsing = false;
+  function updateClock() {
+    if (!stop) return;
+    const now = performance.now();
+    if (stop.since != null) stop.ms += Math.max(0, now - stop.since);
+    stop.since = browsing || document.hidden ? null : now;
+  }
+  function leave(reason) {
+    if (!stop) return;
+    updateClock();
+    const {world, kind, ms, signal} = stop;
+    stop = null;
+    const visible = ms < 2000 ? "under_2s" : ms < 10000 ? "2-10s" :
+      ms < 30000 ? "10-30s" : ms < 60000 ? "30-60s" : "60s+";
+    track("tour_exit", {world, kind, reason, visible, signal});
+  }
+  document.addEventListener?.("visibilitychange", updateClock);
+  window.addEventListener?.("pagehide", e => { if (!e.persisted) leave("pagehide"); });
   window.TourStats = Object.freeze({
+    stop(world, kind, action, source) {
+      if (!titles.has(world) || !actions.has(action) || !["pin","creator"].includes(kind) ||
+          !["home","shared","directory","shuffle","back","retry"].includes(source)) return;
+      leave(source);
+      const fresh = !seen.has(world);
+      seen.add(world);
+      stop = {world, kind, ms:0, signal:"none"};
+      updateClock();
+      const event = {world, kind, action, source, fresh};
+      if (fresh && [1,2,5,10,20,30,50].includes(seen.size)) event.milestone = String(seen.size);
+      track("tour_stop", event);
+    },
+    browse(open) {
+      browsing = !!open;
+      updateClock();
+    },
+    creatorStatus(world, status) {
+      if (stop?.kind !== "creator" || stop.world !== world ||
+          !["slow","error","retry"].includes(status)) return;
+      if (status === "retry") stop.signal = "none";
+      track("creator_status", {world, status});
+    },
+    outbound(world) {
+      if (titles.has(world)) track("random_original", {world});
+    },
+    share(world, method) {
+      if (titles.has(world) && ["native","copy"].includes(method)) track("world_share",{world,method});
+    },
     search(count, correction) {
       if (!Number.isSafeInteger(count) || count < 0) return;
       const results = count === 0 ? "0" : count === 1 ? "1" : count <= 10 ? "2-10" : "11+";
@@ -73,6 +122,7 @@
     },
     result(world, outcome, ms, timing) {
       if (!titles.has(world) || !outcomes.has(outcome) || !Number.isFinite(ms)) return;
+      if (stop?.kind === "pin" && stop.world === world && outcome === "ready") stop.signal = "ready";
       const elapsed = ms < 2000 ? "under_2s" : ms < 5000 ? "2-5s" : ms < 15000 ? "5-15s" : "15s+";
       const metrics = {world, outcome, elapsed};
       if (timing && actions.has(timing.action) &&
@@ -97,8 +147,9 @@
     // A frame event may even be a blocked response. Keep it out of
     // playable arrivals, passport stamps and the pinned readiness metric.
     frame(world, ms) {
-      if (titles.has(world) && Number.isFinite(ms) && ms>=0)
-        track("creator_frame_load",{world,elapsed:ms<2000?"under_2s":"2s+"});
+      if (!titles.has(world) || !Number.isFinite(ms) || ms < 0) return;
+      if (stop?.kind === "creator" && stop.world === world) stop.signal = "frame";
+      track("creator_frame_load",{world,elapsed:ms<2000?"under_2s":"2s+"});
     },
     crash(world) {
       if (titles.has(world)) track("world_crash", { world });

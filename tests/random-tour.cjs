@@ -6,7 +6,7 @@ const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const {readFileSync} = require("node:fs");
-const {setImmediate:tick} = require("node:timers/promises");
+const {setTimeout:tick} = require("node:timers/promises");
 const {deck,link,address} = require("../play/travel.js");
 const {approvals,validity} = require("../src/hosted.js");
 const {lineup} = require("../src/player.js");
@@ -66,11 +66,11 @@ test("shared trips travel between creator fragments and pinned paths without los
 });
 
 const source=file=>readFileSync(require.resolve("../"+file),"utf8");
-function shell(opener){
-  const location=new URL("https://test.example/#world="+opener);
+function shell(opener,storage){
+  const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
   function node(){
     return {
-      dataset:{},children:[],events:{},classList:{toggle(){},add(){},remove(){}},
+      value:"",removeAttribute(k){delete this[k];},firstElementChild:{},lastElementChild:{},dataset:{},children:[],events:{},classList:{toggle(){},add(){},remove(){}},
       setAttribute(k,v){this[k]=v;},getAttribute(k){return this[k];},
       addEventListener(k,fn){this.events[k]=fn;},
       querySelector(){return {};},querySelectorAll(){return [];},
@@ -85,13 +85,14 @@ function shell(opener){
     elements.set(id,{...node(),hidden:/\bhidden\b/.test(rest)});
   const document={...node(),getElementById:$,body:node(),head:node(),
     createElement(){return {...node(),contentWindow:{},contentDocument:{body:node(),createElement:node}};},
-    querySelector:()=>node()};
+    querySelectorAll:sel=>sel==="[data-scope]"?[{...node(),dataset:{scope:"live"}}]:[],querySelector:()=>node()};
   document.activeElement=document.body;
   const window={...node(),navigator:{webdriver:true},matchMedia:()=>({matches:false})};
+  window.localStorage=storage;
   const history={replaceState(_state,_title,value){location.href=value;}};
   const html="<html><head></head><body>Test world</body></html>";
   const data=new TextEncoder().encode(html).buffer;
-  const context=vm.createContext({document,window,history,location,URL,URLSearchParams,performance,
+  const context=vm.createContext({Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
     matchMedia:window.matchMedia,crypto,Blob,AbortController,TextDecoder,btoa,unescape,
     Date:class extends Date {static now(){return now;}},
     fetch:async()=>({ok:true,arrayBuffer:async()=>data}),
@@ -113,7 +114,8 @@ function shell(opener){
     assert.equal(!!$("hosted").open,!pin);
     assert.equal($("hostedScreen").children.length,Number(!pin));
     if(pin){
-      for(let i=0;i<100 && !$("screen").children.length;i++)await tick();
+      const end=performance.now()+5000;
+      while(performance.now()<end && !$("screen").children.length)await tick(2);
       assert.equal($("screen").children.length,1,"missing pin "+id);
       const frame=$("screen").children[0];
       const token=frame.srcdoc.match(/"https:\/\/test\.example","([a-f0-9-]+)"/)?.[1];
@@ -161,3 +163,27 @@ for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame
     for(let i=0;i<ids.length;i++)assert.equal(await move(true),path.pop());
   });
 }
+
+test("fresh home visits exhaust the approved opener pool and keep explicit links intact",()=>{
+  const values=new Map(), store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+  const opens=ids.map(()=>shell(undefined,store).$("player").dataset.world);
+  assert.deepEqual(new Set(opens),new Set(ids));
+  assert.notEqual(shell(undefined,store).$("player").dataset.world,opens.at(-1));
+  assert.equal(shell(opens[1],store).$("player").dataset.world,opens[1]);
+});
+
+test("outbound picks cycle across the catalog only on demand",()=>{
+  const {$}=shell(creators[0].id);
+  const link=$("randomOriginal"), seen=new Set(), count=+$("randomCount").textContent;
+  assert(count>50);
+  assert(link.hidden);
+  for(let i=0;i<count;i++){
+    $("leave").onclick();
+    assert.match(link.href,/^https:\/\//);
+    assert(!seen.has(link.href));
+    seen.add(link.href);
+    link.events.click({type:"click"});
+    $("close").onclick();
+  }
+  assert.equal($("player").dataset.world,creators[0].id);
+});

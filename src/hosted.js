@@ -148,6 +148,7 @@ const HostedPlayer = (() => {
         clear();
         guard();
         if (!has(active.id)) return;
+        hooks.status?.(active.id,"error");
         status.textContent = "Couldn’t load the game. Retry or open original.";
       };
       box.addEventListener("error", failed);
@@ -195,7 +196,9 @@ const HostedPlayer = (() => {
         doc.body.append(boundary("previous"), child, boundary("next"));
       }, {once:true});
       timer = setTimeout(() => {
-        if (wrapper === box) status.textContent = "Still loading. Retry, open the original or jump ahead.";
+        if (wrapper !== box) return;
+        hooks.status?.(active.id,"slow");
+        status.textContent = "Still loading. Retry, open the original or jump ahead.";
       }, 1900);
       screen.replaceChildren(box);
     }
@@ -213,7 +216,11 @@ const HostedPlayer = (() => {
       return true;
     }
     exit.onclick = () => hooks.menu ? hooks.menu() : leave();
-    $("hostedRetry").onclick = load;
+    $("hostedRetry").onclick = () => {
+      if (!active || !has(active.id)) return;
+      hooks.status?.(active.id,"retry");
+      load();
+    };
     modal.addEventListener("cancel", event => {event.preventDefault();exit.onclick();});
     modal.addEventListener("close", () => {if (!modal.open) leave();});
     window.addEventListener("pagehide", () => {

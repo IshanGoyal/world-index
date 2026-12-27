@@ -49,13 +49,19 @@ Use [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/anal
 | --- | --- |
 | search | After 800 ms idle or an earlier click to open a result. Group by results to see zero matches. Corrected means the engine suggested a correction. |
 | world_open | Click to open an original site. This cannot confirm that the external game ran. |
-| world_load | An in-page play request. Filter action to start for tour starts. Next, previous and retry are additional requests. Prefetch is excluded. |
+| tour_stop | All stops by source, kind and action. Milestone counts unique destinations per document at 1, 2, 5, 10, 20, 30 and 50. Compare milestone 2 with 1 for continued exploration. |
+| tour_exit | Foreground duration buckets, excluding directory time and including loading. Compare exits under 2s by title and signal (none, frame or ready). Page exits can be lost. |
+| creator_frame_load | A frame load event, possibly even a blocked response. No gameplay or readiness inference. |
+| creator_status | Slow at 1.9s, explicit frame error or retry. Slow can precede a successful load. |
+| random_original | A random catalog link click. This does not indicate an embedded stop or a successful external launch. |
+| world_share | Native share resolved or clipboard write succeeded. |
+| world_load | A pinned play request. Filter action to start for tour starts. Next, previous and retry are additional requests. Prefetch is excluded. |
 | world_result | One outcome per observed attempt. Group by world, outcome and elapsed time. Ready marks the player's startup signal. Skipped means the visitor moved on or exited during startup. |
 | world_crash | First error reported by a game after ready. Some are recoverable. |
 
 For the homepage, group `world_result` by `action` and `path`. Compare the share of `next` arrivals under two seconds for `primed` worlds with the share of all `next` requests that were primed. `transfer`, `graphics` and `switchTime` are latency buckets. The local `world-ready` measurement includes precise timings and handoff time. GitHub's `TOUR_RESULT` rows measure synthetic Chromium runs. Keep them separate from visitor metrics.
 
-**Second-world rate** is the number of ready events with `arrival=second` divided by those with `arrival=first`. A document records each milestone once. A second distinct world must become ready. Reloading starts a new observation. This metric cannot establish unique visitors, input or time spent playing.
+**Second pinned world ready rate** is the number of ready events with `arrival=second` divided by those with `arrival=first`. A document records each milestone once. A second distinct world must become ready. Reloading starts a new observation. This metric cannot establish unique visitors, input or time spent playing.
 
 Calculate startup success as ready divided by ready plus errors and timeouts. Exclude skips. Check skips and missing results separately. A spike in download_error or download_timeout suggests source availability, a content mismatch or connectivity. Check the pinned files and mirrors before updating any hashes. For startup_error or graphics_timeout, compare browser and device groups and reproduce the game in a browser.
 

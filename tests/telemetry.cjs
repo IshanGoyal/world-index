@@ -7,9 +7,10 @@ const source = fs.readFileSync(require.resolve("../src/telemetry.js"), "utf8");
 const root = "https://tabtourist.com/";
 function visit({ url = root + "?key=private#q=private", preferences = {}, sample = 1,
                  blocked = false } = {}) {
-  const window = {}, scripts = [];
+  const listeners = {}, clock = {now:0};
+  const window = {addEventListener:(key,fn)=>listeners[key]=fn}, scripts = [];
   const context = vm.createContext({
-    window, navigator: preferences, location: new URL(url), Math: { random: () => sample },
+    performance:{now:()=>clock.now}, window, navigator: preferences, location: new URL(url), Math: { max: Math.max, random: () => sample },
     catalog: { worlds: [{ id: "demo", name: "Test World" }, {id:"elsewhere", name:"Second"}] },
     document: {
       createElement: () => ({ dataset: {} }),
@@ -21,7 +22,7 @@ function visit({ url = root + "?key=private#q=private", preferences = {}, sample
   });
   const run = () => vm.runInContext(source, context);
   run();
-  return { window, scripts, run, stats: window.TourStats };
+  return { clock, listeners, window, scripts, run, stats: window.TourStats };
 }
 
 test("creator frame events stay separate from ready, never count as gameplay", () => {
@@ -129,4 +130,35 @@ test("edge rules leave site reads, well-known paths and Vercel collectors availa
   assert(!denied("/.well-known/acme-challenge/demo"));
   for (const path of ["/.git/config", "/.env.local", "/wp-login.php", "/xmlrpc.php"])
     assert(denied(path));
+});
+
+test("tour depth, visible time and outbound clicks stay separate from actual readiness",()=>{
+  const {window,stats,clock,listeners}=visit();
+  stats.stop("demo","creator","start","home");
+  stats.creatorStatus("demo","slow");
+  stats.creatorStatus("demo","retry");
+  stats.frame("demo",2000);
+  clock.now=1200;
+  stats.browse(true);
+  clock.now=31000;
+  stats.browse(false);
+  stats.stop("elsewhere","pin","next","shuffle");
+  stats.result("elsewhere","ready",2300);
+  clock.now+=4200;
+  stats.share("elsewhere","copy");
+  stats.outbound("demo");
+  stats.stop("demo","creator","previous","back");
+  stats.stop("elsewhere","pin","next","private");
+  stats.outbound("unknown");
+  stats.share("demo","private");
+  listeners.pagehide({persisted:false});
+  const events=Array.from(window.vaq.slice(2)).map(([,v])=>v);
+  const data=name=>events.filter(e=>e.name===name).map(e=>e.data);
+  assert.deepEqual(data("tour_stop").map(e=>e.milestone),["1","2",undefined]);
+  assert.deepEqual(data("tour_exit").map(e=>[e.signal,e.visible,e.reason]),
+    [["frame","under_2s","shuffle"],["ready","2-10s","back"],["none","under_2s","pagehide"]]);
+  assert.deepEqual(data("creator_status").map(e=>e.status),["slow","retry"]);
+  assert.equal(data("random_original").length,1);
+  assert.equal(data("world_share").length,1);
+  assert(!JSON.stringify(events).includes("private"));
 });

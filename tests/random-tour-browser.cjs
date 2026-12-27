@@ -200,6 +200,20 @@ async function run(browser, mobile, mirror) {
         maxMs:Math.max(...rows.map(r => r.ms)), creatorGameplay:"unverified"}));
     }
     results.forEach(checkDuration);
+    // Exercise a creator as the very first world on an unadorned homepage.
+    await page.addInitScript(()=>{ if(self===top)Math.random=()=>0.999999; });
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await creator.locator("button[data-fixture]").waitFor();
+    assert(creators.has(await selected.getAttribute("data-world")));
+    await page.locator("#leave").click();
+    const link=page.locator("#randomOriginal");
+    assert(await link.isVisible());
+    assert(Number(await page.locator("#randomCount").textContent())>50);
+    assert.match(await link.getAttribute("href"),/^https:\/\//);
+    assert.equal(await link.getAttribute("target"),"_blank");
+    assert.equal(await link.getAttribute("rel"),"noopener noreferrer");
+    assert(await page.evaluate(()=>document.querySelector("#close").getBoundingClientRect().right<=innerWidth));
+    assert.deepEqual(errors, []);
   } finally { await context.close(); }
 }
 
