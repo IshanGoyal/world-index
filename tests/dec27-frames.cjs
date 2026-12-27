@@ -35,7 +35,7 @@ async function visit(i,rules) {
       env:{HOME:process.env.HOME,PATH:process.env.PATH,LANG:"en_US.UTF-8"},
       args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic","--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
         "--host-resolver-rules="+[target,...rules,"MAP * ~NOTFOUND"].join(", ")]});
-    timer=setTimeout(()=>browser.close().catch(()=>{}),65000);
+    timer=setTimeout(()=>browser.close().catch(()=>{}),102000);
     const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:640,height:360},hasTouch:touch,isMobile:touch,acceptDownloads:false,serviceWorkers:"block",permissions:[]});
     await ctx.routeWebSocket("**/*",s=>s.close());
     let bytes=0,count=0;
@@ -44,7 +44,7 @@ async function visit(i,rules) {
       if(q.url()==="https://review.invalid/"&&q.isNavigationRequest()&&!q.frame().parentFrame())return route.fulfill({contentType:"text/html",body:'<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0">'});
       return ++count<=340&&bytes<78000000&&allowed(q,site)?route.continue():route.abort();
     });
-    const p=await ctx.newPage();p.setDefaultTimeout(2400);
+    const p=await ctx.newPage();p.setDefaultTimeout(11000);
     p.on("popup",q=>q.close().catch(()=>{}));
     p.on("response",s=>{
       const headers=s.headers();bytes+=Number(headers["content-length"])||0;
@@ -86,10 +86,10 @@ async function visit(i,rules) {
     if (i===6) {
       if(row.before.blocked||!row.before.canvas)return;
       await shot("title");
-      if(touch)await p.touchscreen.tap(195,510);
-      else {await p.mouse.click(320,224);await p.keyboard.press('Enter')}
+      if(touch)await p.touchscreen.tap(195,729);
+      else {await p.mouse.click(150,245);await p.keyboard.press('Enter')}
       await pause(2300);await shot("entered");
-      if(touch)await holdTouch(87,680,2400,25,-70);
+      if(touch)await holdTouch(73,728,3200,10,-75);
       else {await holdKey("w");await p.keyboard.press("v")}
       await pause(1300);await shot("moved");return;
     }
@@ -99,14 +99,14 @@ async function visit(i,rules) {
       return;
     }
     if(i===0)await pause(16000);
-    if(i===9)await pause(11000);
-    if(i===10)await pause(24000);
+    if(i===9)await pause(12000);
+    if(i===10)await pause(52000);
     row.ready=await state();
     if(row.ready.blocked)return;
     row.labels=await f.locator('button:visible').evaluateAll(els=>els.map(e=>e.innerText.trim().slice(0,40)).slice(0,20));
     if(i===9){
       const start=f.getByText(/^Start Race$/i).first();
-      if(await start.isVisible()){row.start="Start Race";await act(start);await pause(6500)}
+      if(await start.isVisible()){row.start="Start Race";const b=await start.boundingBox();if(b){if(touch)await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);else await p.mouse.click(b.x+b.width/2,b.y+b.height/2)}await pause(10000)}
     }
     if(i===10){
       const start=f.getByRole('button',{name:/^(Play|Drive|Start|Start Driving|Free Roam|Play Now|Explore|Enter Boston)$/i}).first();
@@ -120,15 +120,15 @@ async function visit(i,rules) {
     }else{
       await f.locator('canvas').first().focus({timeout:1000}).catch(()=>{});
       await p.mouse.move(300,182);row.input="W";
-      await holdKey("w",4500);
+      await holdKey("w",7700);
     }
     await pause(200);row.after=await state();
-    if(i===10&&!touch&&!row.after.blocked){await p.keyboard.press("l");await pause(800);row.places=await state()}
+    if(i===10&&!row.after.blocked)await shot("boston");if(i===10&&!touch&&!row.after.blocked){await p.keyboard.press("l");await pause(800);row.places=await state()}
     if(i===9&&!row.after.blocked)await shot("race");
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
 }
 (async()=>{
   const rules=(await Promise.all(["cdn.jsdelivr.net","unpkg.com","esm.sh","fonts.gstatic.com","fonts.googleapis.com","cdnjs.cloudflare.com","threejs.org"].map(hostRule))).filter(Boolean);
-  for(const i of [6,15,0,9,10])await visit(i,rules);
+  for(const i of [6,9,10])await visit(i,rules);
 })();
