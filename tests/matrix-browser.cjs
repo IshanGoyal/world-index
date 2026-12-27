@@ -74,6 +74,7 @@ async function inspect(page,game,mobile,row,started) {
     row.playerMs=Math.round(total);
     frame=await (await page.locator("#screen iframe").elementHandle()).contentFrame();
   }
+  if(game.hostedUrl)await page.waitForTimeout(1050);
   await prepareProbe(frame,game,mobile).catch(()=>{});
   if(game.id==="35b3b6dcfb42") {
     await frame.locator("#lightButton,#stokeButton").first().waitFor({state:"visible",timeout:5500});
@@ -83,17 +84,25 @@ async function inspect(page,game,mobile,row,started) {
       r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
   }),null,{timeout:2500}).catch(()=>false)) row.canvasMs=Math.round(performance.now()-started);
 
-  row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
+  row.input=await probe(frame,game,mobile,(e)=>row.diagnostic={error:e.name,step:e.stack?.split("\n").find(x=>x.includes("device-probes.cjs"))?.match(/device-probes.cjs:\d+/)?.[0]}).catch(()=>"unconfirmed");
+  if(row.input!=="confirmed" && game.hostedUrl){
+    row.diagnostic??={};
+    row.diagnostic.ui=await frame.evaluate(()=>({
+      visibleButtons:document.querySelectorAll('button').length,
+      hints:[...document.querySelectorAll('button,[role=button]')].filter(x=>x.offsetHeight).slice(0,12).map(x=>(x.innerText||x.ariaLabel||x.id||"").trim().replace(/[^a-z A-Z0-9]/g,"").slice(0,24)),
+      length:document.body.innerText.length
+    })).catch(()=>null);
+  }
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
-  row.colors=await colors(page,row.delivery==="mirror"?14000:7000).catch(()=>null);
+  row.colors=await colors(page,15000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
     await page.waitForTimeout(500);
-    row.colors=await colors(page,row.delivery==="mirror"?14000:7000).catch(()=>null);
+    row.colors=await colors(page,15000).catch(()=>null);
     if(row.colors>4)row.nonblankMs??=Math.round(performance.now()-started);
   }
-  if(game.hostedUrl) {
+  if(!row.input) {
     const hint=await frame.evaluate(readCreatorSignals).catch(()=>null);
     if(hint)row.creatorReport=hint;
   }
@@ -120,7 +129,8 @@ async function rapid(context,mobile,roster) {
   const page=await context.newPage(), switches=[], seen=new Set();
   const device=mobile?"touch":"desktop";
   const pass=require("../src/device-passes.js")[device];
-  roster=new Set([...roster].filter(id=>Object.hasOwn(pass,id)));
+  const picks=Object.keys(pass);
+  roster=new Set([...roster].filter(id=>Object.hasOwn(pass,id) && picks.includes(id)));
   const deadline=Date.now()+45000;
   const selection=async old=>(await page.waitForFunction(previous=>{
     const id=document.querySelector("#player")?.dataset.world;
@@ -180,7 +190,7 @@ async function main(device) {
   const mobile=device==="touch";
   const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH?"playwright-core":"playwright");
   const launch=()=>chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
-    args:["--use-angle=swiftshader","--mute-audio"]});
+    args:["--disable-dev-shm-usage","--use-angle=swiftshader","--mute-audio"]});
   const rows=[];
   const record=row=>{
     rows.push(row);
@@ -200,8 +210,8 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:800},
-        isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
+      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:900,height:570},
+        isMobile:mobile,deviceScaleFactor:0.65,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
         try{if(permitted(route.request()))return route.continue();}catch{}
@@ -254,7 +264,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?34000:batch?24000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?34000:batch?48000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";

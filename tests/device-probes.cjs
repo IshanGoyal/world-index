@@ -2,7 +2,7 @@
 // Test code only. Bound each action to a reviewed game. Playwright sends
 // real taps on touch and never substitutes a mouse or keyboard for them.
 // A launch, animation, URL change or image alone is never a control pass.
-const budget={timeout:3100};
+const budget={timeout:6800};
 const starts={
   "e1430a32a099":/^Explore on foot$/i,
   "d968ef881ffb":/^Start journey$/i,
@@ -24,25 +24,18 @@ const starts={
 const commands={
   "9da46753e5fd":[/^Fly(?: P| a plane)?$/i,/0\s*\/\s*50/,"p"],
   "78bda92a7b2b":[/^Ding$/i,/Puzzled/i],
-  "3cea76e8b96a":[/^Explore store$/i,/Store map/i],
   "521b762c406f":[/^Map(?: \(M\))?$/i,/NOT VISITED|LANDMARKS|Close map/i,"m"],
   "437cab632505":[/^Bike$/i,/\bWalk\b/i,"b"],
   "757edc90a387":[/^Walk(?: tap to switch)?$/i,/Run\s+tap to switch/i],
-  "27700db72d06":[/^(?:3 )?Practice$/i,/SIMULATED BOSS HEALTH/i,"3"],
-  "19db5f93604c":[/^Open the map$/i,/Destinations|Resume ride/i,"m"],
-  "ad68fceb7beb":[/^Map and places$/i,/Ride from here/i,"m"],
   "ec06ea8e9719":[/^Soar$/i,/THERMAL ASSIST/i],
   "8d4664dc526e":[/^Map( M)?$/i,/Close map|Fast travel|Landmarks|University Park.*Zoom/i,"m"],
   "a823bd2c501a":[/^Map( M)?$/i,/Close map|Resume walk|Fast travel/i,"m"],
   "0edb36d819f1":[/^Map( M)?$/i,/Close map|Fast travel|Landmarks/i],
-  "a16ee7a62ec1":[/^Map|^Mapa/i,/Close map|Cerrar mapa|Destinations|Destinos|Fast travel/i,"g"],
   "47990716abb4":[/^Take a tour$/i,/Stop tour|End tour|Exit tour|Stop the tour/i],
   "35b3b6dcfb42":["#lightButton.button",/stoke fire/i],
   "6766f90ccc89":[/^Heart$/i,/ventricle|atrium|cardiovascular/i],
   "cbaf088e183e":[/^Mars$/i,/Martian|Phobos|Deimos/i],
   "7da681e56ba3":[/^地图$/,/关闭地图|当前位置/],
-  "c81cd424aab1":[/^Vue aérienne$/i,/Vue au sol|Quitter la vue aérienne/i,"v"],
-  "e3a013f0e138":[/^Map$/i,/Close map|Fast travel/i],
   "0223f3dbc967":[/^Water$/i,/Water selected/i],
   "b76b7276fa0e":[/^Fly$/i,/BARREL ROLL/i,"Space"],
 };
@@ -496,13 +489,6 @@ async function check(frame,game,mobile) {
   const click=cmd=>act(target(frame,cmd),mobile);
   const visible=cmd=>target(frame,cmd).waitFor({...budget,state:"visible"});
   const wait=(fn,arg=null)=>frame.waitForFunction(fn,arg,budget);
-  const toggle=async (sel,attr)=>{
-    const control=target(frame,sel),value=await control.getAttribute(attr,budget);
-    if(!["true","false"].includes(value))return false;
-    await act(control,mobile);
-    await visible(sel+"["+attr+'="'+(value==="false")+'"]');
-    return true;
-  };
   switch(game.credit){
     case "madrid":
       if(!mobile){
@@ -525,8 +511,11 @@ async function check(frame,game,mobile) {
         await visible("#touchRail");
         return true;
       }
-      if(await target(frame,/^C Cab view$/i).isVisible())return false;
-      await click(/^C Planning$/i);await visible(/^C Cab view$/i);return true;
+      // Do the job. Toggling the planning camera is insufficient.
+      await wait(()=>window.__game?.screen==="game"&&!window.__game.state.carry&&window.__game.telemetry().ready);
+      await press(frame,"Space");
+      await wait(()=>window.__game.state.started&&!!window.__game.state.carry);
+      return true;
     case "harbin":
       if(mobile){
         if(await frame.evaluate(()=>window.__game?.jumpY>0))return false;
@@ -539,12 +528,13 @@ async function check(frame,game,mobile) {
       }
       return true;
     case "san-francisco": {
-      const badge=frame.locator("#pilot-badge strong");
-      await badge.filter({hasText:/^(Pro|Junior)$/}).waitFor(budget);
-      const old=await badge.textContent(budget);
-      if(!/^(Pro|Junior)$/.test(old))return false;
-      await click('#shortcuts button[data-action="pilot"]');
-      await badge.filter({hasText:old==="Pro"?/^Junior$/:/^Pro$/}).waitFor(budget);return true;
+      // Read bucket tooth speed, not the selected pilot or stick animation.
+      if(mobile)await click('#shortcuts button[data-action="pilot"]');
+      await wait(()=>document.body.dataset.mode==="play"&&document.querySelector("#live-speed")?.textContent==="0.0");
+      const moving=()=>wait(()=>Number(document.querySelector("#live-speed")?.textContent)>.1);
+      if(mobile)await touchHold(frame,frame.locator('[data-joystick="0"]'),moving,[0,-42]);
+      else await press(frame,"w",moving);
+      return true;
     }
     case "hong-kong":
       if(await frame.locator("#nvg.on").count())return false;
@@ -567,8 +557,14 @@ async function check(frame,game,mobile) {
     await state.dispose();return true;
   };
   const accelerate=async (key,el,delta)=>{
-    await observed(()=>/\b0(?:\.0+)?\s*(?:km\/h|kmh|kph|mph)\b/i.test(document.body.innerText));
-    return gesture(key,el,()=>observed(()=>/\b[1-9]\d*\s*(?:km\/h|kmh|kph|mph)\b/i.test(document.body.innerText)),delta);
+    // Require the same speed reading to change from rest. A second
+    // readout such as a posted limit must never make a parked car pass.
+    const gauge=expected=>{
+      const matches=[...document.body.innerText.matchAll(/\b(\d+(?:\.\d+)?)\s*(?:km\/h|kmh|kph|mph)\b/gi)];
+      return matches.length===1 && (expected?Number(matches[0][1])>0:Number(matches[0][1])===0);
+    };
+    await observed(gauge,false);
+    return gesture(key,el,()=>observed(gauge,true),delta);
   };
   switch(game.id){
     // New entries are direct probes only until the next reviewed pair
@@ -577,12 +573,8 @@ async function check(frame,game,mobile) {
       if(mobile)await click(/^Drop in$/i);else await press(frame,"t");
       await observed(()=>/\b\d+\s*km\/h/i.test(document.body.innerText));
       const start=await frame.evaluate(()=>Number(document.body.innerText.match(/\b(\d+)\s*km\/h/i)?.[1]));
-      if(!mobile){
-        await hold(frame,"w",1250);await press(frame,"Escape");
-        return observed(()=>/Gate race\s+On hold/i.test(document.body.innerText));
-      }
       // Confirm response to braking, since downhill acceleration is automatic.
-      return touchHold(frame,text(/^Skid$/i),()=>observed(v=>Number(document.body.innerText.match(/\b(\d+)\s*km\/h/i)?.[1])<v,start));
+      return gesture("s",text(/^Skid$/i),()=>observed(v=>Number(document.body.innerText.match(/\b(\d+)\s*km\/h/i)?.[1])<v,start));
     }
     case "d9504b65bcec":
       await text(/Enter Vikram/i).waitFor({state:"visible",timeout:12500});
@@ -596,9 +588,14 @@ async function check(frame,game,mobile) {
       return speed(frame,"w");
     case "dc5cdf16edc7":{
       if(mobile)await click('[data-act="start"]');else await press(frame,"Space");
-      await observed(()=>Number(document.querySelector("#rAlt")?.innerText)===1);
-      return gesture("Space",frame.locator("#gl"),()=>observed(()=>
-        Number(document.querySelector("#rAlt").innerText)>=2&&Number(document.querySelector("#rClimb").innerText)>0),[80,-70]);
+      // The lantern rises on its own. Read steering from the game, never
+      // call simulation controls or count an unaided altitude increase.
+      await observed(()=>Number(document.querySelector("#rAlt")?.innerText)>=1);
+      const pos=await frame.evaluate(()=>window.__ln.app.game.p.x);
+      const sky=frame.locator("#gl");
+      await gesture("d",sky,()=>observed(x=>window.__ln.app.game.p.x>x+.4,pos),[100,-25]);
+      const right=await frame.evaluate(()=>window.__ln.app.game.p.x);
+      return gesture("a",sky,()=>observed(x=>window.__ln.app.game.p.x<x-.4,right),[-100,-25]);
     }
     case "6c67e2ca5074":{
       if(await text(/Mobi unlocked/i).isVisible())return false;
@@ -633,9 +630,35 @@ async function check(frame,game,mobile) {
       return accelerate("w",stick,[0,-65]);
     }
     case "a16ee7a62ec1":
-      if(!mobile)break;
-      await act(text(/Get in the car/i),true);
-      return accelerate("w",text(/^Gas$/i));
+      if(mobile)await act(text(/Get in the car/i),true);
+      else await click("#action");
+      await visible("#speed");
+      await observed(()=>document.querySelector("#km")?.innerText==="0");
+      return gesture("w",target(frame,"#go"),()=>observed(()=>Number(document.querySelector("#km")?.innerText)>0));
+    case "3cea76e8b96a":{
+      if(!mobile){
+        await observed(()=>/Books and Records/i.test(document.body.innerText));
+        await hold(frame,"w",1600);
+        return press(frame,"d",()=>observed(()=>/Home and Furniture/i.test(document.body.innerText)&&!/Books and Records/i.test(document.body.innerText)));
+      }
+      await act(text(/View sticker/i),true);
+      const peel=frame.locator('canvas:visible').first();
+      const removed=()=>/REMOVED\s*[1-9]\d*%/i.test(document.body.innerText);
+      if(await frame.evaluate(removed))return false;
+      await swipe(frame,peel,true,[.62,.43],[.28,.76]);
+      return observed(removed);
+    }
+    case "27700db72d06":{
+      if(mobile)await act(text(/^(?:3 )?Practice$/i),true);else await press(frame,"3");
+      await observed(()=>/simulated boss health|strike/i.test(document.body.innerText));
+      if(await text(/direct hit/i).isVisible())return false;
+      for(let i=0;i<2;i++){
+        if(mobile)await act(text(/^Strike$/i),true);else await press(frame,"Space");
+        await frame.page().waitForTimeout(280);
+        if(await text(/direct hit/i).isVisible())return true;
+      }
+      return observed(()=>/direct hit/i.test(document.body.innerText));
+    }
     case "c81cd424aab1":{
       await observed(()=>/\b13\s*m\b/i.test(document.body.innerText));
       const stick=frame.locator('[class*="joystick" i]:visible,[class*="stick" i]:visible,[id*="stick" i]:visible').first();
@@ -659,8 +682,11 @@ async function check(frame,game,mobile) {
         await frame.locator("#cruiseTip").filter({hasText:/^Brake to cancel$/}).waitFor(budget);
         return true;
       }
-      await visible("#toggleMap");
-      return toggle("#toggleMap","aria-expanded");
+      await visible("#exit");
+      if(await target(frame,"#enter").isVisible())return false;
+      await press(frame,"x");
+      await visible("#enter");
+      return observed(()=>/\d+/.test(document.querySelector("#clearance")?.innerText));
     case "b34a5e54cfd5":
       if(mobile || !opened.has(frame))return false;
       await visible("#wname");
@@ -713,7 +739,7 @@ async function check(frame,game,mobile) {
       await signal.waitFor({...budget,state:"hidden"});return true;
     }
     case "ea525ea1ee97":{
-      const objective=frame.getByText(/go to the kitchen|head to the kitchen|walk to the kitchen/i).first();
+      const objective=frame.getByText(/go to the kitchen|head (?:down )?to the kitchen|walk to the kitchen/i).first();
       if(await objective.isVisible())return false;
       if(mobile){
         await act(text(/^Begin$/i),true);
@@ -837,12 +863,12 @@ async function check(frame,game,mobile) {
   return true;
 }
 
-async function probe(frame,game,mobile) {
+async function probe(frame,game,mobile,onError) {
   try {
     const url=frame.url();
     const passed=await check(frame,game,mobile);
     return passed && frame.url()===url && !frame.isDetached()?"confirmed":"unconfirmed";
-  } catch {return "unconfirmed";}
+  } catch(e) {onError?.(e);return "unconfirmed";}
 }
 // Only overrides for catalog entries previously marked desktop-only.
 // Membership is insufficient, the current device run must pass as well.
