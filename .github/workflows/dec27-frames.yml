@@ -1,4 +1,4 @@
-name: Review submitted game links
+name: Test catalog additions
 on:
   push:
     branches: [catalog/dec27-playcheck]
@@ -7,7 +7,7 @@ permissions:
 jobs:
   screens:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 7
     strategy:
       fail-fast: false
       matrix:
@@ -15,8 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
+          ref: 10d8698e38bb35d3f22a62e029ef8402d65d1ae1
           persist-credentials: false
-      - name: Observe public game frames with a fresh profile per origin
+      - name: Check the new directory, names, links, and device filters
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/dec27-frames.cjs "${{ matrix.viewport }}"
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          node scripts/build.cjs
+          python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node tests/catalog-browser.cjs "${{ matrix.viewport }}"
+      - name: Check creator launches with offline fixtures
+        if: always() && matrix.viewport == 'desktop'
+        run: NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/hosted-browser.cjs
