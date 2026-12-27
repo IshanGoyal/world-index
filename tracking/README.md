@@ -4,7 +4,7 @@ Each directory row uses the public view count of one verified X post. Two worlds
 
 ## Production
 
-[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 19:47 UTC. Recovery passes at 20:11 and 20:34 UTC skip recent samples. The workflow also runs after the collector or verified mappings change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. Public post lookups through FxTwitter need no account cookies. A rate limit stops collection and a partial run retains previously known totals.
+[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 19:47 UTC. Recovery passes at 20:11 and 20:42 UTC skip recent samples. The workflow also runs after the collector or verified mappings change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. Public post lookups through FxTwitter need no account cookies. A rate limit stops collection and a partial run retains previously known totals.
 
 The writer updates only [views.json](https://github.com/IshanGoyal/world-index/blob/x-views/views.json) on the x-views branch. Its Git history preserves previous readings. The branch is excluded from Vercel deployments. [The public endpoint](https://tabtourist.com/api/x-views) validates and caches the file. The directory polls for updates and keeps its last readings during outages. New visitors can fall back to the snapshot bundled with the release.
 
