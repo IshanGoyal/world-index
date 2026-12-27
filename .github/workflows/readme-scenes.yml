@@ -1,0 +1,17 @@
+name: Review public creator scenes
+on:
+  push:
+    branches: [review/sources-am]
+permissions:
+  contents: read
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/scenes" --ignore-scripts --no-audit --no-fund sharp@0.34.5
+          NODE_PATH="$RUNNER_TEMP/scenes/node_modules" node scripts/readme-scenes.cjs
