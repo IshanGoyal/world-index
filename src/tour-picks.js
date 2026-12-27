@@ -33,6 +33,7 @@ const TourPicks = {
     "5c0c18eb5431",
     "d732d04c8f02",
     "fadf3be5590b",
+    "573e980c10b0",
     "62bf2fd44375",
     "bf1a3bd6c89f",
     "07e0b6a6285e",

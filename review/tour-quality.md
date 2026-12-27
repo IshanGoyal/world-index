@@ -1,12 +1,14 @@
 # Tab Tourist quality review
 
-On December 27, 2026, **40 desktop worlds and 41 touch worlds** qualify for random travel. There are 37 shared worlds, three desktop-only and four touch-only. Each of the 44 has a device-specific input response on the approved delivery route. Home, search, the globe and rankings use that same device list. Arcade stays separate. Shared links can reach originals in the archive.
+On December 27, 2026, **41 desktop worlds and 41 touch worlds** qualify for random travel. There are 38 shared worlds, three desktop-only and three touch-only. Each of the 44 has a device-specific input response on the approved delivery route. Home, search, the globe and rankings use that same device list. Arcade stays separate. Shared links can reach originals in the archive.
 
 The [inventory by ID](coverage-20261227.csv) reconciles 532 records. It includes 44 tour worlds, 73 Arcade records and 415 worlds held outside both shuffles. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
 
 ## Device review
 
 We retained current control passes and [checked the gaps in one run](https://github.com/IshanGoyal/world-index/actions/runs/52168108193). Chromium used software graphics and touch emulation. The 843 results cover 412 remaining external candidates on each profile plus 19 missing player checks. Of the 412, 52 had a prior [creator-site control pass](../docs/gameplay-audit-20261227.csv) and received targeted in-frame probes where the page allowed them. The other 360 received frame screening, including host holds. A canvas, screenshot or original-site pass alone cannot promote a game. The batch job columns link evidence by job ID in the run. Existing approvals are recorded in the scorecards.
+
+Night Patrol initially timed out in job 161316531401. In the subsequent [desktop release test](https://github.com/IshanGoyal/world-index/actions/runs/52169306442/job/161320405267), the same pinned build rendered its HUD and pressing N activated the night vision overlay. That control check supersedes the timeout. Its score uses the earlier timed run.
 
 The new [control observations](embedded-controls.json) confirm Quête d’Akwa on desktop, Guerra del Centavo and Dahod Drive on both profiles, and GTA Latur on touch. A game with no audience metric can qualify through a reviewed in-frame control response bound to its exact creator and URL. The three new approvals also have gameplay captures and independent creator-site checks. No user counts, engagement numbers or editorial ratings were inferred from these checks.
 
@@ -65,7 +67,7 @@ Editorial scores are informational. Every approved world with a matching device 
 | [UCLA Campus World](https://tabtourist.com/#world=0edb36d819f1) | Worlds | 56 · Unverified | 72 · Tour | Powell Library has a recognizable brick entrance and a detailed campus map. The first walk gives little indication of what to do beyond following building markers. |
 | [Casablanca by bike](https://tabtourist.com/#world=19db5f93604c) | Worlds | 72 · Tour | 72 · Tour | Pedaling raised the speed on Rue de Tiznit. Ten stops provide a route, though even the moving view has large stretches of bare pavement and very little street detail. |
 | [Steel Crawlers](https://tabtourist.com/#world=e9f9dabc73c5) | Worlds | 72 · Tour | 72 · Tour | Driving through the foundry closes the distance to GRIT from 38 to 26 meters. The enclosed arena offers combat with little scope to explore. |
-| [Night Patrol](https://tabtourist.com/#world=573e980c10b0) | Worlds | 68 · Direct | 70 · Tour | Rain and night vision suit the patrol. Dark streets and large aiming controls obscure landmarks and make it hard to find a route. |
+| [Night Patrol](https://tabtourist.com/#world=573e980c10b0) | Worlds | 68 · Tour | 70 · Tour | Rain and night vision suit the patrol. Dark streets and large aiming controls obscure landmarks and make it hard to find a route. |
 | [UMass Simulator](https://tabtourist.com/#world=437cab632505) | Worlds | 52 · Unverified | 68 · Tour | Amherst’s chapel and autumn trees give the campus character. Switching between bike and foot works, but the high camera makes the rider tiny and foliage fills the foreground. |
 | [ER-6 Terrain Explorer](https://tabtourist.com/#world=40d23613bf27) | Worlds | 60 · Unverified | 60 · Unverified | The unfolding rover and its instrument panel reward curiosity. On the terrain itself, widely spaced rocks give little sense of where to drive. |
 | [City Tour](https://tabtourist.com/#world=47990716abb4) | Worlds | 54 · Tour | 54 · Tour | The tour starts on command. The camera follows a scripted path over a grid of near-identical blocks with little scope to explore independently. |
