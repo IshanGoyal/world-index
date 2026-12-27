@@ -80,6 +80,8 @@ async function smoke(browser,mobile) {
       await game.waitFor();
       assert.equal(calls.at(-1),new URL(a.hostedUrl).href);
       assert.equal(await page.locator("#hostedTitle").textContent(),a.name);
+      const controlName="Controls for "+a.name+(phone(a.id)==="desktop"?", desktop only":"");
+      assert(await page.getByRole("button",{name:controlName,exact:true}).isVisible());
       assert.equal(await page.locator("#hostedOriginal").getAttribute("href"),a.url);
       assert(await page.locator("#liveNext").evaluate(e=>document.activeElement===e));
       assert.equal(await page.locator("#liveTitle").textContent(),a.name);

@@ -228,6 +228,7 @@ const HostedPlayer = (() => {
       if (modal.open || !has(id)) return false;
       active = games.get(id);
       $("hostedTitle").textContent = active.name;
+      details.setAttribute("aria-label", "Controls for " + active.name + (active.desktop ? ", desktop only" : ""));
       $("deviceHint").hidden = !active.desktop;
       $("touchGames").hidden = !active.desktop;
       $("hostedProvider").textContent = active.maker + " · Hosted on " + active.host;
