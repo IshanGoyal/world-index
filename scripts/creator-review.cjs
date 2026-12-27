@@ -85,7 +85,7 @@ async function scan(game,mobile,rules,blank,r){
  const i=Number(process.argv[2]);
  const batch=i<8?games.filter((_,j)=>j%8===i):extra.filter((_,j)=>j%10===i-8);
  const rules=await Promise.all(cdns.map(resolveHost));
- const compositor=await startChrome();
+ const compositor=await startChrome().catch(async()=>{await wait(1200);return startChrome()});
  fs.mkdirSync("test-results",{recursive:true});
  try{
  const blank=await compositor.newPage();
