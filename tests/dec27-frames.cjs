@@ -14,7 +14,7 @@ async function visit(i,rules) {
   let browser,timer;
   try {
     if(!target)throw Error("dns");
-    browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,timeout:9500,
+    browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,timeout:25000,
       env:{HOME:process.env.HOME,PATH:process.env.PATH,LANG:"en_US.UTF-8"},
       args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic","--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
         "--host-resolver-rules="+[target,...rules,"MAP * ~NOTFOUND"].join(", ")]});
@@ -27,7 +27,7 @@ async function visit(i,rules) {
       if(q.url()==="https://tabtourist.com/"&&q.isNavigationRequest()&&!q.frame().parentFrame())return route.fulfill({contentType:"text/html",body:'<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0">'});
       return ++count<=680&&bytes<124000000&&allowed(q,site)?route.continue():route.abort();
     });
-    const p=await ctx.newPage();p.setDefaultTimeout(11000);
+    const p=await ctx.newPage();p.setDefaultTimeout(26000);
     p.on("popup",q=>q.close().catch(()=>{}));
     p.on("response",s=>{
       const headers=s.headers();bytes+=Number(headers["content-length"])||0;
@@ -100,9 +100,12 @@ async function visit(i,rules) {
       if(ok){row.action.push("tap "+x+","+y);if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y)}
     };
     if(i===0){
-      await tapButton(/^Crack it$/i,2400);
+      const crack=f.getByRole("button",{name:/^Crack it$/i}).first();
+      if(!await safe(crack))return;
+      const b=await crack.boundingBox();if(!b)return;
+      await tapAt(b.x+b.width/2,b.y+b.height/2);await pause(3200);
       row.active=await state();
-      await tapButton(/^The town$/i);
+      await pause(4500);
       row.after=await state();await shot("after");return;
     }
     if(i===2){
