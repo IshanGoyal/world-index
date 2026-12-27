@@ -31,6 +31,6 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          export MATRIX_IDS="$(node -e 'console.log([...require("./tests/matrix-browser.cjs").all.keys()].slice(0,61).filter((_,i)=>i%4==process.env.SHARD).join(","))')"
+          export MATRIX_IDS="$(node -e 'console.log([...require("./tests/matrix-browser.cjs").all.keys()].slice(61).filter((_,i)=>i%4==process.env.SHARD).join(","))')"
           test -n "$MATRIX_IDS"
           node tests/matrix-browser.cjs "$DEVICE"

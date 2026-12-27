@@ -194,6 +194,306 @@ async function speed(frame,key) {
   return true;
 }
 
+
+// Additional actions follow the recorded sandbox playthroughs. Games
+// without an independent result (e.g. camera-only 3D apps) still receive
+// input, but must be reviewed visually and cannot auto-qualify.
+async function touchHold(frame, el, until, delta=[0,0]) {
+  await el.tap({trial:true,...budget});
+  const r=await el.boundingBox(budget);
+  const p={x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};
+  const page=frame.page(),session=await page.context().newCDPSession(page);
+  const send=(type,touchPoints)=>session.send("Input.dispatchTouchEvent",{type,touchPoints});
+  try {
+    await send("touchStart",[p]);
+    if(delta.some(Boolean))for(let n=1;n<=6;n++)
+      await send("touchMove",[{x:p.x+n*delta[0]/6,y:p.y+n*delta[1]/6}]);
+    return await until();
+  } finally {
+    try{await send("touchEnd",[]);}finally{await session.detach();}
+  }
+}
+
+async function exercise(frame, game, mobile) {
+  const page=frame.page(),canvas=frame.locator("canvas:visible").first();
+  const pause=ms=>page.waitForTimeout(ms);
+  const choose=async selector=>{
+    const el=typeof selector==="string"?frame.locator(selector).first():frame.getByText(selector).first();
+    await el.waitFor({state:"visible",...budget});
+    if(!await el.evaluate(n=>!n.closest("form,a,[form]")))throw Error("Unexpected action target");
+    return act(el,mobile);
+  };
+  const confirm=async(fn,arg=null,timeout=3600)=>{
+    const handle=await frame.waitForFunction(fn,arg,{timeout});
+    await handle.dispose();return true;
+  };
+  const read=()=>frame.locator("body").innerText(budget);
+  const change=async(pattern,action)=>{
+    if(pattern.test(await read()))return false;
+    await action();
+    return confirm(re=>new RegExp(re,"i").test(document.body.innerText),pattern.source);
+  };
+  const fire=()=>act(canvas,mobile);
+  const attempts=async keys=>{
+    if(mobile){
+      if(await canvas.isVisible())await swipe(frame,canvas,true,[.43,.65],[.64,.36]);
+      return false;
+    }
+    for(const key of keys)await hold(frame,key,650);
+    return false;
+  };
+  switch(game.id){
+    case "a9c104c7cdf0": // GUTSTOMPER
+      await choose(/^Start Engine$/i);
+      if(mobile)await swipe(frame,canvas,true,[.2,.82],[.2,.66]);
+      else await attempts(["w","v"]);
+      return false;
+    case "145484a1d89a":{ // IRON MAW
+      await choose(/^Start Race$/i);
+      const movement=()=>confirm(()=>/\b[1-9]\d*\s*km\/h/i.test(document.body.innerText),null,9000);
+      await confirm(()=>/\b0\s*km\/h/i.test(document.body.innerText));
+      return mobile?touchHold(frame,frame.getByText(/^↑$/).first(),movement):press(frame,"w",movement);
+    }
+    case "f4bfda3a1cda": // Building sunlight
+    case "6cc673c536aa": // Hexapod
+      await swipe(frame,canvas,mobile,[.37,.43],[.71,.66]);
+      await swipe(frame,canvas,mobile,[.65,.61],[.24,.28]);
+      return false;
+    case "8fbed4a5c87d": // Rubik's Cube
+      await confirm(()=>document.body.innerText.includes("恭喜"));
+      return change(/加油/,()=>swipe(frame,canvas,mobile,[.44,.51],[.67,.48]));
+    case "d67aff657c44": // Minesweeper
+      await choose(/^New Game$/i);
+      if(await frame.locator(".cell.number").count())return false;
+      await act(frame.locator(".cell.unknown").nth(11),mobile);
+      return confirm(()=>document.querySelectorAll(".cell.number").length>0);
+    case "522a2ecb795d":
+      await confirm(()=>document.querySelector(".satoshiAmount")?.textContent==="0");
+      for(let i=0;i<3;i++)await choose("img.bitcoin");
+      return confirm(()=>document.querySelector(".satoshiAmount").textContent==="3");
+    case "e7f0b4066809":
+      for(const ms of [610,800,450,350]){await fire();await pause(ms);}
+      return confirm(()=>/\b[1-9]\d*\s+\d+\s+TAP TO RESTART/i.test(document.body.innerText));
+    case "6bb8c8a35650":
+      await fire();return attempts(["ArrowUp","ArrowLeft","ArrowDown"]);
+    case "cc0b834577d2":
+      await choose(/^Start game$/i);
+      return change(/Margin of error:\s*\d+/i,()=>choose(/^Confirm$/i));
+    case "34594e6bccd9":{
+      const view=frame.locator("#topo-canvas");
+      await confirm(()=>/SELECT TARGET/.test(document.body.innerText));
+      return change(/TARGET:\s*SOL-[IVX]+\b/i,async()=>{
+        if(!mobile)await swipe(frame,view,false,[.3,.55],[.83,.61]);
+        else{
+          const r=await view.boundingBox(budget);
+          await view.tap({position:{x:r.width*.71,y:r.height*.46},...budget});
+        }
+      });
+    }
+    case "13541391c27e":
+      await choose(/^gaearon$|^torvalds$/i);
+      await confirm(()=>/contributions.*all time/i.test(document.body.innerText));
+      await choose(/Bird.s Eye/i);
+      return change(/contributions\s*·\s*(this )?week/i,()=>choose(/^Week$/i));
+    case "9fb8210f2ab8":{
+      await confirm(()=>/add a planet in orbit/i.test(document.body.innerText));
+      const r=await canvas.boundingBox(budget),opts={position:{x:r.width*.3,y:r.height*.34},...budget};
+      return change(/add a planet in orbit\s*\(done\)/i,()=>mobile?canvas.tap(opts):canvas.click(opts));
+    }
+    case "65f5806f06a4":
+    case "ba0456bb789b":{
+      const r=await canvas.boundingBox(budget);
+      for(const x of [.28,.68]){
+        if(mobile)await swipe(frame,canvas,true,[x,.48],[x,.65]);
+        else await canvas.click({position:{x:x*r.width,y:r.height*.45},delay:1300,...budget});
+      }
+      return false;
+    }
+    case "b3d8f30579fb":
+      await choose(/^Random$/i);
+      return change(/Your first words/i,()=>choose(/^Age$/i));
+    case "dc2ddf2c50b4":
+      for(const re of [/^Workday$/i,/^Monday$/i,/Ignore procedure/i,/^Start the workday$/i])await choose(re);
+      return change(/COFFEE ROOM|coworker.*apple|coffee machine/i,()=>mobile?choose(/^Coffee\b/i):press(frame,"q"));
+    case "c0fed2a98fe8":
+    case "d28a430b315a":{
+      await fire();
+      const mine=game.id==="c0fed2a98fe8";
+      if(mobile)return attempts([]);
+      await attempts(mine?["a","d"]:["c"]);
+      const re=mine?/Speed 0\.00/:/\b0 MPH/;
+      if(!re.test(await frame.title()))return false;
+      return press(frame,"w",()=>confirm(m=>m?/Speed (?:0\.(?:0[1-9]|[1-9]\d)|[1-9])/.test(document.title):
+        /\b[1-9]\d* MPH/.test(document.title),mine));
+    }
+    case "ec2da7d06df2":{
+      await confirm(()=>/Foraging/i.test(document.body.innerText));
+      const ok=await change(/Following scent|Searching for scent/i,fire);
+      await choose(/^Clear food$/i);
+      return ok;
+    }
+    case "7d339ff561f3":
+      if(await frame.getByText(/^\[hide\]$/i).count())await choose(/^\[hide\]$/i);
+      await choose(/^Generate New City$/i);
+      await swipe(frame,canvas,mobile,[.28,.58],[.62,.35]);
+      return false;
+    case "173071c20943":
+      await fire();return attempts(["Space"]);
+    case "680e0f38ba56":
+      await fire();
+      if(mobile)return attempts([]);
+      await pause(3400);await hold(frame,"ArrowUp",2300);
+      return attempts(["ArrowRight","ArrowLeft"]);
+    case "4a569afa87e8":
+      await fire();return attempts(["7","r","ArrowUp"]);
+    case "9bbfe0fcdb62":{
+      await fire();
+      if(mobile)return attempts([]);
+      const input=frame.locator(".lil-gui input, .dg input").nth(2);
+      if(!await input.count())return attempts(["w","a"]);
+      const old=Number(await input.inputValue());
+      return press(frame,"w",()=>confirm(z=>Number(document.querySelectorAll(".lil-gui input, .dg input")[2]?.value)<z-.1,old));
+    }
+    case "bc498366182f":{
+      await fire();
+      if(mobile || !await frame.evaluate(()=>typeof game!=="undefined"&&!!game?.camera))return attempts(["ArrowDown"]);
+      const old=await frame.evaluate(()=>game.camera.y);
+      return press(frame,"ArrowDown",()=>confirm(y=>game.camera.y>y,old));
+    }
+    case "7ea2b5507c02":
+      await fire();return attempts(["Space","ArrowUp","ArrowLeft"]);
+    case "bf561ef3888d":{
+      await fire();if(mobile)return attempts([]);
+      await press(frame,"Space");
+      const old=await frame.evaluate(()=>player.x);
+      return press(frame,"ArrowRight",()=>confirm(x=>player.isMovingRight&&player.x>x,old));
+    }
+    case "4839bf7f1714":{
+      const tile=frame.locator("g.tile").nth(1);
+      const old=await tile.locator("g.pipe").evaluate(n=>n.style.transform);
+      await act(tile,mobile);
+      return confirm(previous=>{
+        const angle=document.querySelectorAll("g.tile")[1]?.querySelector("g.pipe")?.style.transform;
+        return angle&&angle!==previous;
+      },old);
+    }
+    case "56f98d549a44":{
+      await confirm(()=>!!window.game?.scene?.scenes?.some(s=>s.blocks&&s.cat));
+      const cell=await frame.evaluate(()=>{
+        const s=window.game.scene.scenes.find(s=>s.blocks&&s.cat);
+        const t=s.blocks.slice(3,7).flat().find(t=>t.j>=3&&t.j<7&&!t.isWall&&(t.i!==s.cat.i||t.j!==s.cat.j));
+        const c=document.querySelector("canvas");
+        return {i:t.i,j:t.j,x:t.x/c.width,y:t.y/c.height,walls:s.blocks.flat().filter(t=>t.isWall).length};
+      });
+      const r=await canvas.boundingBox(budget),opts={position:{x:cell.x*r.width,y:cell.y*r.height},...budget};
+      if(mobile)await canvas.tap(opts);else await canvas.click(opts);
+      return confirm(({i,j,walls})=>{
+        const s=window.game.scene.scenes.find(s=>s.blocks&&s.cat);
+        return s.blocks[i][j].isWall&&s.blocks.flat().filter(t=>t.isWall).length===walls+1;
+      },cell);
+    }
+    case "cb839dc659c0":{
+      await choose(/^Tutorial$/i);
+      const tile=frame.getByText(/^4$/).first();
+      const b=await tile.boundingBox(budget);
+      const body=frame.locator("body"),r=await body.boundingBox(budget);
+      const x=(b.x+b.width/2-r.x)/r.width,y=(b.y+b.height/2-r.y)/r.height;
+      await swipe(frame,body,mobile,[x,y],[x+150/r.width,y]);
+      return false;
+    }
+    case "bb0a32917f2d":{
+      await choose("#pause");
+      const old=await frame.evaluate(()=>player.x);
+      const moved=()=>confirm(x=>state==="playing"&&player.x>x,old);
+      return mobile?touchHold(frame,frame.locator("#right"),moved):press(frame,"ArrowRight",moved);
+    }
+    case "6ebae4e10e97":{
+      await frame.locator(".player").first().waitFor(budget);
+      const before=Number(await frame.locator(".bullets-counter .icon").first().innerText(budget));
+      await fire();await pause(105);await fire();
+      return confirm(n=>Number(document.querySelector(".bullets-counter .icon").textContent)<n,before);
+    }
+    case "09dcf8538fa0":
+      return attempts(["ArrowLeft","Space","ArrowRight","Space"]);
+    case "c00a148eecba":
+      await confirm(()=>/You have [1-9]\d* cand/i.test(document.body.innerText));
+      return change(/eaten [1-9]\d* cand/i,()=>choose("#eat"));
+    case "fc11d447604b":{
+      await choose(/^1$/);
+      const cell=frame.locator('[data-testid*="cell"],.cell,[role="gridcell"]').first();
+      await act(cell,mobile);await act(cell,mobile);
+      return false;
+    }
+    case "46dd5eb74fd7":
+    case "cc4457f7f0a2":
+      return attempts(["Enter","ArrowRight","ArrowDown"]);
+    case "9217c0dd7278":
+      return change(/\$\s*1\b/,()=>choose(/Prioritize objectives/i));
+    case "1208e1c1f36d":
+      await choose(/^Ant$/i);
+      return change(/\b1\s*(?:\/s|per second)/i,()=>choose(/^Hire\b/i));
+    case "179721a9d841":
+      await choose('[class*="present"]:visible,[class*="gift"]:visible,img[src*="gift"]');
+      return false;
+    case "3d51b479c5f2":
+      await choose(/^Start$/i);
+      if(mobile)return attempts([]);
+      return change(/Score\s*:?\s*[1-9]\d*/i,()=>attempts(["q","Space","Space"]));
+    case "0c41fe623d9c":{
+      const r=await canvas.boundingBox(budget),opts={position:{x:r.width*.22,y:r.height*.45},...budget};
+      for(let n=0;n<3;n++)if(mobile)await canvas.tap(opts);else await canvas.click(opts);
+      return false;
+    }
+    case "efd8d69221a1":{
+      await confirm(()=>!!window.game?.tether?.position?.x);
+      const old=await frame.evaluate(()=>({started:game.started,x:game.tether.position.x,y:game.tether.position.y}));
+      if(old.started!==false)return false;
+      const board=frame.locator("#game"),r=await board.boundingBox(budget);
+      await swipe(frame,board,mobile,[old.x/r.width,old.y/r.height],[(old.x-55)/r.width,(old.y-80)/r.height]);
+      return confirm(({x,y})=>game.started&&!game.tether.locked&&game.tether.position.x<x-30&&game.tether.position.y<y-40,old);
+    }
+    case "6d45e42a5b07":
+      return attempts(["Space","Space","ArrowLeft","ArrowDown"]);
+    case "66766ec3bff7":
+      await choose("#tool_2");await choose("#fg");
+      return confirm(()=>map.flat().some(([i,j])=>i!==0||j!==0));
+    case "ec29a4483ca8":
+      await choose(/^Shuffle$/i);
+      await choose(".tile:visible,.piece:visible");
+      return false;
+    case "4a950477897c":{
+      if(mobile)return false;
+      const word=(await frame.locator("#word").innerText(budget)).trim();
+      if(!/^[a-z]{1,20}$/i.test(word))return false;
+      await frame.locator("#input").pressSequentially(word,{delay:75,...budget});
+      return confirm(old=>Number(document.querySelector("#score").innerText)>0&&document.querySelector("#word").innerText!==old,word);
+    }
+    case "540df0761243":
+      if(await frame.locator("#board .cell").count()!==9)return false;
+      return change(/Move:\s*1\b/i,()=>choose('#board .cell[data-index="4"]'));
+    case "1b80f37552a0":{
+      const tiles=frame.locator(".grid-item");
+      const n=await tiles.evaluateAll(nodes=>nodes.findIndex((a,i)=>{
+        const b=nodes[i+1],img=a.querySelector("img");
+        return b&&img&&!a.classList.contains("hidden")&&!b.classList.contains("hidden")&&
+          img.src===b.querySelector("img")?.src&&Math.abs(a.getBoundingClientRect().y-b.getBoundingClientRect().y)<2;
+      }));
+      if(n<0)return false;
+      await act(tiles.nth(n),mobile);await act(tiles.nth(n+1),mobile);
+      return confirm(i=>[i,i+1].every(j=>document.querySelectorAll(".grid-item")[j]?.classList.contains("hidden")),n);
+    }
+    case "d8c6a3bd4e72":
+      await choose(/^Close$|^Skip$|^Got it$/i);
+      await choose(/^Building$/i);
+      return change(/Build Home\s*(?:Lv\.?|Level)\s*2/i,()=>choose(/^Build Home$/i));
+    case "221c941bad9f":
+      await choose("#newGameBtn");await choose("#tutPgStartGameBtn");
+      await confirm(()=>document.querySelector("#gmStatsScore")?.innerText==="0");
+      await choose(".tpbl-circle.c-blue:visible:not(#tutPgStartGameBtn)");
+      return confirm(()=>Number(document.querySelector("#gmStatsScore").innerText)>=3);
+  }
+}
+
 async function check(frame,game,mobile) {
   const click=cmd=>act(target(frame,cmd),mobile);
   const visible=cmd=>target(frame,cmd).waitFor({...budget,state:"visible"});
@@ -448,6 +748,8 @@ async function check(frame,game,mobile) {
   }
   const spec=commands[game.id];
   if(!spec) {
+    const extra=await exercise(frame,game,mobile);
+    if(extra!==undefined)return extra;
     if(!mobile&&opened.has(frame)){
       // Title-specific controls with no verified signal yet. Exercise
       // them in diagnostics without promoting on a sent-only input.
