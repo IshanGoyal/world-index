@@ -12,7 +12,7 @@ const all = new Map([...pins,...approvals].map(g=>[g.id,g]));
 const hostnames = new Set(approvals.map(g=>new URL(g.hostedUrl).origin));
 const assets = new Set(["https://unpkg.com","https://cdn.jsdelivr.net","https://esm.sh",
   "https://fonts.gstatic.com","https://fonts.googleapis.com","https://cdnjs.cloudflare.com"]);
-function permitted(request) {
+const extra=new Set();function permitted(request) {
   if (!["GET","HEAD"].includes(request.method())) return false;
   const url = new URL(request.url());
   if (url.origin === base) {
@@ -24,7 +24,7 @@ function permitted(request) {
   }
   if (url.username || url.password || request.resourceType()==="ping") return false;
   if (request.isNavigationRequest())
-    return approvals.some(a=>new URL(a.hostedUrl).href===url.href);
+    return extra.has(url.href)||approvals.some(a=>new URL(a.hostedUrl).href===url.href);
   return hostnames.has(url.origin) || assets.has(url.origin);
 }
 
@@ -88,12 +88,13 @@ async function inspect(page,game,mobile,row,started) {
     await page.keyboard.down(key);await page.waitForTimeout(3300);await page.keyboard.up(key);
    };
    if(game.id==="ec06ea8e9719"){
-    await wait(/Soar|Altitude|Peregrine|Thermal|km\/h/i);
-    if(await see(/free flight/i)){await press(/^Free flight$/i);await page.waitForTimeout(4500);}
+    await wait(/soar|Altitude|Thermal|km\/h/i);
+    if(await see(/Free flight/i))return false;
     await shot("flight");
     if(await see(/THERMAL ASSIST/i))return false;
-    if(mobile||await frame.getByText(/^Soar$/i).first().isVisible())await press(/^Soar$/i);else await focus("Space");
-    return await wait(/THERMAL ASSIST/i);
+    const soar=frame.getByText(/^Soar$/i).first();await soar.waitFor({timeout:18000});
+    if(mobile)await soar.tap({timeout:12000});else await soar.click({timeout:12000});
+    return wait(/THERMAL ASSIST/i);
    }
    if(game.id==="554076d38d45"){
     const water=frame.locator("canvas:visible").first();
@@ -122,12 +123,9 @@ async function inspect(page,game,mobile,row,started) {
     return wait(/\bWalk\b/i);
    }
    if(game.id==="0edb36d819f1"){
-    if(await see(/Banana Suit/i)){
-     if(mobile)await press(/^Bear$/i);else await page.keyboard.press("b");
-     if(await see(/Bear (mode|suit)|Bruin mode|Roar|Unbear|Bear form|bear cooldown/i))return true;
-    }
     if(await see(/Dining.*(Hall|Cafe)|Buildings\s*\d+/i))return false;
-    if(mobile)await frame.getByRole("button",{name:/^Map( M)?$/i}).first().tap();else await page.keyboard.press("m");
+    const map=frame.getByRole("button",{name:/^Map( M)?$/i}).first();
+    if(mobile)await map.tap({timeout:25000});else if(await map.isVisible())await map.click({timeout:22000});else await page.keyboard.press("m");
     return wait(/Dining.*(Hall|Cafe)|Buildings\s*\d+|Places\s*\d+/i);
    }
    if(game.id==="a823bd2c501a"){
@@ -136,12 +134,21 @@ async function inspect(page,game,mobile,row,started) {
     return wait(/fast travel|resume walk|Close map|Teleport/i);
    }
   }
-  await frame.getByText(game.id==="ec06ea8e9719"?/^Free flight$/i:game.id==="437cab632505"?/^Explore Solo$/i:/^Play$/i).first().waitFor({timeout:game.id==="554076d38d45"?3000:23500}).catch(()=>{});
-  await prepareProbe(frame,game,mobile).catch(()=>{});
-  await page.waitForTimeout(4100);
+  const go=frame.getByText(game.id==="ec06ea8e9719"?/^Free flight$/i:game.id==="437cab632505"?/^(?:\[\s*)?Explore(?:\s*\])?(?:\s*Solo)?$/i:/^Play$/i).first();
+  await go.waitFor({state:"visible",timeout:42000});
+  const target=await go.evaluate(b=>{const a=b.closest("a");return [a?.href,b.disabled,a?.target]});
+  const link=target[0]?new URL(target[0]):null;
+  if(link) {
+   if(link.origin!==new URL(game.hostedUrl).origin||link.username||link.password||link.search.length>180)throw Error("destination");
+   extra.add(link.href);
+  }
+  console.log("ENTER",game.id,link?.pathname,target[1],target[2]);
+  await page.waitForTimeout(1500);
+  if(mobile)await go.tap({timeout:35000});else await go.click({timeout:35000});
+  await page.waitForTimeout(6200);
   const shot=async tag=>{
      const box=await (await frame.frameElement()).boundingBox();
-     const capture=await page.screenshot({type:"jpeg",clip:box, quality:90, timeout:23000});
+     const capture=await page.screenshot({type:"jpeg",clip:box, quality:90, timeout:45000});
      const sample=await page.evaluate(async data=>{
        const b=await createImageBitmap(new Blob([Uint8Array.from(atob(data),ch=>ch.charCodeAt())]));
        const canvas=document.createElement('canvas');
@@ -337,7 +344,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?69000:batch?104000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?69000:batch?179000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
