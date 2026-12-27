@@ -15602,7 +15602,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/ChetasLua/super-mario-realism"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "18ba18bc42fe",

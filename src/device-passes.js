@@ -196,6 +196,7 @@ const DevicePasses = {
     "07e0b6a6285e": "creator",
     "e9f9dabc73c5": "creator",
     "04890dc6125d": "creator",
+    "5e8af6c9793b": "creator",
     "18ba18bc42fe": "creator"
   }
 };

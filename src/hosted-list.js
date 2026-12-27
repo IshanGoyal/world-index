@@ -4097,7 +4097,8 @@ const HostedList = [
       "date": "2026-12-27",
       "window": "Post snapshot"
     },
-    "touchControls": "Tap Begin the siege. Build by day, then tap Sound the horn. Turn sideways if the minimap covers building controls."
+    "touchControls": "Tap Begin the siege. Choose Mage Tower and tap an open spot to build. Tap Sound the horn to start the night. The minimap may cover Archer and Cannon.",
+    "landscape": true
   },
   {
     "id": "e9f9dabc73c5",
@@ -4159,7 +4160,8 @@ const HostedList = [
       "source": "https://github.com/ChetasLua/super-mario-realism",
       "date": "2026-12-27",
       "window": "Repository snapshot"
-    }
+    },
+    "touchControls": "Tap Start shift. Hold the right arrow to collect the first coin and tap Fire at the hoist. Use Far and Near to change depth."
   },
   {
     "id": "18ba18bc42fe",
