@@ -13,7 +13,7 @@ async function probe(f,g,mobile,onError){
   const state=()=>{
     const text=document.body.innerText;
     const distance=Number(text.match(/\b(\d+)\s*m\b/i)?.[1]);
-    const talk=/(?:^|\n)\s*(?:E\s*:\s*)?(?:talk|parler)\b/im.test(text);
+    const talk=/(?:^|\n)\s*(?:E\s*:\s*)?(?:talk|parler)[ \t]*$/im.test(text);
     return {distance,talk,taxi:/taxi/i.test(text),objective:document.querySelector('[aria-live=polite]')?.textContent?.replace(/[^a-zA-Z0-9 .]/g,' ').slice(0,90)}
   };
   await f.waitForFunction(()=>/\b13\s*m\b/i.test(document.body.innerText)&&document.querySelector('canvas')&&/(?:talk|parler)/i.test(document.body.innerText),null,{timeout:39000,polling:260});
@@ -21,7 +21,7 @@ async function probe(f,g,mobile,onError){
   if(!before.talk||before.distance!==13||!/jouer/.test(f.url()))return "unconfirmed";
   const check=async()=>{for(let i=0;i<42;i++){
     await p.waitForTimeout(350);const s=await f.evaluate(state);
-    if(Number.isFinite(s.distance)&&s.distance!==13&&!s.talk&&game(new URL(f.url()))){
+    if(Number.isFinite(s.distance)&&s.distance!==13&&!s.talk&&!s.taxi&&game(new URL(f.url()))){
      console.log("WALK",JSON.stringify(s));return "confirmed"
     }
   }return "unconfirmed"};
