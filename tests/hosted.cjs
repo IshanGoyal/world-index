@@ -302,6 +302,24 @@ function fixture(index=1) {
   row.subject=subject(row);
   return row;
 }
+test("phone controls require an interaction on the exact launch URL and keep evidence private",()=>{
+  const a=fixture(), now=Date.parse(a.checked);
+  const touch={verdict:"interactive",checked:a.checked,url:a.hostedUrl,device:"Touch Chromium",
+    orientation:"landscape",action:"Held the right pad.",result:"Speed increased to 15 mph.",
+    controls:"Rotate your phone and hold the right pad."};
+  a.touchReview=touch;
+  assert.throws(()=>compile([a],now),/matching phone review/);
+  a.supplement.phone="touch";
+  const [entry]=compile([a],now);
+  assert.equal(entry.touchControls,touch.controls);
+  assert.equal(entry.landscape,true);
+  assert.equal(entry.controls,a.controls);
+  for(const privateValue of [touch.device,touch.action,touch.result]) assert(!generate([entry]).includes(privateValue));
+  for(const change of [{url:a.url+"other/"},{controls:""},{action:""},{verdict:"menu"},
+    {orientation:"other"},{checked:"2099-01-01"},{result:touch.action}]){
+    assert.throws(()=>compile([{...a,touchReview:{...touch,...change}}],now));
+  }
+});
 test("an explicit input review is required for each world and only public metadata ships",()=>{
   const a=fixture(), b=fixture(2), now=Date.parse(a.checked);
   const catalogWorld=catalog.worlds.find(w=>w.id==="a16ee7a62ec1");

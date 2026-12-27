@@ -99,3 +99,17 @@ test("independent gameplay checks bind to the reviewed device, host and date",()
   const g=games.find(x=>x.id===mirror.id);
   assert(!verify({id:g.id,checked:g.checked,source:g.hostedUrl}).desktop[g.id]);
 });
+
+test("a phone recheck needs the reviewed creator route, control response and visible scene",()=>{
+  const {touch}=require("../data/device-checks.json");
+  const rows=touch.filter(row=>row.recheck);
+  const select=row=>vm.runInNewContext(encode({desktop:[],touch:[row]})+"\nDevicePasses").touch[row.id];
+  for(const row of rows) {
+    assert.equal(select(row),"creator",row.id);
+    assert.equal(select({...row,source:"old"}),undefined);
+    assert.equal(select({...row,delivery:"mirror"}),undefined);
+    assert.equal(select({...row,touchGameplay:false}),undefined);
+    for(const delta of [{input:"sent-only"},{colors:4},{orientation:"unknown"}])
+      assert.equal(select({...row,recheck:{...row.recheck,...delta}}),undefined);
+  }
+});

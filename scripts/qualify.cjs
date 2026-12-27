@@ -44,14 +44,27 @@ function encode(report, interactions=[]) {
       const mirror=mirrors.find(m=>m.id===g.id);
       const check=checks.get(g.id);
       const w=g.supplement||catalog.find(w=>w.id===g.id);
-      if(!mirror && !g.credit && check && check.source===g.hostedUrl &&
+      if(!mirror && !g.credit && !r?.recheck && check && check.source===g.hostedUrl &&
         check.checked===g.checked && Array.isArray(check.devices) && check.devices.includes(device) &&
         (device==="desktop" || w?.phone==="touch")) approved[device][g.id]="creator";
       if(!r || r.result!=="confirmed")continue;
       const source=g.credit?g.ref:r.delivery==="mirror"?mirror?.sha256:g.hostedUrl;
       if(!source || source!==r.source || (g.credit?"pin":mirror?"mirror":"creator")!==r.delivery)continue;
+      // A targeted phone recheck supplements the original device audit.
+      // It never changes the approved URL, validates a pin or authorizes a mirror.
+      if(r.recheck) {
+        const retry=r.recheck;
+        if(device!=="touch" || r.delivery!=="creator" || !r.touchGameplay ||
+            !g.touchControls || w?.phone!=="touch" || retry.input!=="confirmed" ||
+            !Number.isInteger(retry.colors) || retry.colors<=4 ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(retry.checked) ||
+            !["portrait","landscape"].includes(retry.orientation) ||
+            !!g.landscape !== (retry.orientation==="landscape"))continue;
+      }
+      // A creator-site touch review cannot establish control of a local copy.
+      if(device==="touch" && mirror && !(r.touchGameplay && touchGameplay.has(g.id))) continue;
       // An auxiliary button on a keyboard-only title is not phone support.
-      if(device==="touch" && !g.credit && (mirror || w?.phone!=="touch") && !(r.touchGameplay && touchGameplay.has(g.id))) continue;
+      if(device==="touch" && !g.credit && w?.phone!=="touch" && !(r.touchGameplay && touchGameplay.has(g.id))) continue;
       approved[device][g.id]=r.delivery;
     }
   }
