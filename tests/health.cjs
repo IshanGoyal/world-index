@@ -128,6 +128,11 @@ async function probe(browser) {
     const enabled = await page.evaluate(ids => LiveTour.lineup.some(game=>!game.disabled && !ids.includes(game.id)), paused);
     if (enabled) {
       await page.locator("#directory").waitFor();
+      // The release embeds play.css in the document. Check its effect before
+      // navigating to the catalog, which loads separate stylesheets.
+      const styled = await page.locator("#results .entry").first().evaluate(el =>
+        getComputedStyle(el).display === "grid" && el.getBoundingClientRect().height > 0);
+      if (!styled) throw new CheckFailure("Missing ranked directory layout");
       const rankings = await context.request.get(origin + "/api/x-views", requestOptions);
       checkStatus(rankings, 200, "X views");
       const rows = Object.values(await rankings.json());
@@ -145,7 +150,7 @@ async function probe(browser) {
       await page.waitForURL(origin + "/catalog.html");
     }
     for (const path of [
-      "/play/play.js", "/play/travel.js", "/src/ranking.js", "/src/globe.js", "/play/play.css",
+      "/play/play.js", "/play/travel.js", "/src/ranking.js", "/src/globe.js",
       "/src/app.js", "/src/style.css", "/data/catalog.js", "/src/player.js", "/src/telemetry.js",
       "/src/map.css", "/src/map.js", "/src/places.js", "/src/engine.js", "/src/search.js", "/src/tour.js",
     ]) {
