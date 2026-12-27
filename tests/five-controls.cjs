@@ -226,13 +226,13 @@ async function main(device) {
       }
     }
     // The six openers use home-cold and the four pins use live-browser.
-    // Exercise the nine remaining highlights with independent time budgets.
+    // Exercise the additional device-qualified candidates with independent time budgets.
     const travel=require("../play/travel.js"),policyNow=require("../src/device-passes.js")[device];
-    const picks=travel.highlights.filter(id=>!travel.starters[device].includes(id)&&
+    const picks=["5f7cef06cb26","6766f90ccc89","554076d38d45","dcbb67c3c4d1","34ff8537d734","a7597db7f759","d968ef881ffb","9223373b6de0","40d23613bf27","78bda92a7b2b","ea525ea1ee97","acc26c5ac5f7"].filter(id=>!travel.starters[device].includes(id)&&
       policyNow[id] && all.get(id)?.hostedUrl && roster.has(id));
-    if(picks.length!==9)throw Error("Unexpected selection");
+    if(picks.length!==12)throw Error("Unexpected selection");
     roster.clear();
-    for (const [i,id] of picks.entries())if(i%2===Number(process.argv[3]))roster.add(id);
+    for (const [i,id] of picks.entries())if(i%3===Number(process.argv[3]))roster.add(id);
     // A creator can stall the renderer indefinitely, including during
     // input or screenshot capture. Freeze the result at the per-world
     // deadline, tear down that context, and carry on in a fresh one.

@@ -1,4 +1,4 @@
-name: Verify the nine other creator destinations in the opening five
+name: Check candidates for the opening five
 on:
   push:
     branches: [qa/five-controls-dec27]
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [desktop, touch]
-        batch: [0, 1]
+        batch: [0, 1, 2]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
