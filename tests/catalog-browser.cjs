@@ -103,10 +103,14 @@ async function check(browser, mobile) {
     assert.equal(await current.textContent(), opening);
     assert.equal(await page.title(), "Tab Tourist");
     assert.equal(await previous.getAttribute("aria-keyshortcuts"),"Shift+Tab");
-    if (!mobile) {
-      const keycap = previous.locator("kbd");
+    assert.match(await previous.getAttribute("title"), /Shift\+Tab/);
+    assert.equal(await previous.locator("kbd").count(),0,"Back should be a single icon");
+    const keycap = page.locator("#liveNext kbd");
+    if (mobile) {
+      assert(await keycap.isHidden());
+    } else {
       await keycap.waitFor();
-      assert.match(await keycap.innerText(),/shift\s*\+\s*tab/i);
+      assert.equal(await keycap.innerText(),"Tab");
       const box = await keycap.boundingBox();
       assert(box && box.x >= 0 && box.x + box.width <= viewport.width);
     }
