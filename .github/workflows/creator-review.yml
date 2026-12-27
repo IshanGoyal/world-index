@@ -1,7 +1,7 @@
 name: Check creator frames
 on:
   push:
-    branches: [review/scene-replay]
+    branches: [review/scene-input]
 permissions:
   contents: read
 jobs:

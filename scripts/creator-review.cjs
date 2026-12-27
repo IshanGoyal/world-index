@@ -14,9 +14,9 @@ async function scan(game,mobile,rules,blank,r){
  const ip=await resolveHost(site.hostname);
  if(!ip||site.origin===new URL(shell).origin||cdns.includes(site.hostname)){r.state="dns";return}
  const browser=await startChrome([ip,...rules]);
- const timer=setTimeout(()=>browser.close().catch(()=>{}),game.known?57000:15200);
+ const timer=setTimeout(()=>browser.close().catch(()=>{}),game.known?79000:15200);
  try{
- const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:{width:800,height:450},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
+ const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:{width:1024,height:576},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
  await context.routeWebSocket("**/*",s=>s.close());
  const p=await context.newPage();
  p.setDefaultTimeout(4800);
@@ -25,7 +25,7 @@ async function scan(game,mobile,rules,blank,r){
  await context.route("**/*",route=>{
    const req=route.request();
    if(req.url()===shell&&req.isNavigationRequest()&&req.frame()===p.mainFrame())return route.fulfill({contentType:"text/html",body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body,iframe{border:0;margin:0;width:100vw;height:100vh;overflow:hidden}</style><body></body>'});
-   if(++requests>350||bytes>105000000||!allowed(req,site))return route.abort();
+   if(++requests>350||bytes>132000000||!allowed(req,site))return route.abort();
    return route.continue();
  });
  p.on("response",resp=>{
@@ -50,11 +50,11 @@ async function scan(game,mobile,rules,blank,r){
  r.document=Date.now()-then;
  if(r.http<200||r.http>=300||!r.http){r.state="http";return}
  r.state="document";
- await wait(game.known?8400:1100);
+ await wait(game.known?7200:1100);
  let state=await f.evaluate(inspect);
  if(state.blocked){r.state=state.account?"account":state.loadError?"graphics":"blocked";return}
  if(game.contentAdvisory||game.unconfirmed||game.interstitial){r.state="held";return}
- if(game.known)await prepareProbe(f,game,mobile).catch(()=>{});
+ if(game.known)await wait(100);
  else{
    const b=f.getByRole("button",{name:/^(?:play|start|start game|begin|enter world|start driving|explore|single player|free roam|start run|dive in)$/i}).first();
    if(await b.isVisible()&&!await b.evaluate(e=>!!e.closest("a,form")||!!e.form||e.hasAttribute("form"))){
@@ -64,9 +64,20 @@ async function scan(game,mobile,rules,blank,r){
  await wait(game.known?3100:1750);
  state=await f.evaluate(inspect);
  if(game.known&&!state.blocked){
-   await prepareProbe(f,game,mobile).catch(()=>{});
+   
    const pos=games.indexOf(game), kb=p.keyboard;
-   if(![8,9,13,17,21,27].includes(pos))r.input=await probe(f,game,mobile).catch(()=>"unknown");
+   const xy=({3:[58,229],14:[271,201],15:[416,206],17:[88,136],24:[431,199],42:[43,230],50:[158,215]})[pos];
+   if(pos===50)await wait(19500);
+   if(xy){
+     const x=Math.round(xy[0]*1024/480),y=Math.round(xy[1]*576/270);
+     const safe=await f.evaluate(([x,y])=>{const el=document.elementFromPoint(x,y);return !!el&&!el.closest('a,form,input')&&(/^(play|explore|free flight|light)/i.test((el.closest("button")||el).textContent.trim())||el.tagName==="CANVAS")},[x,y]);
+     if(safe){await p.mouse.click(x,y);r.start=true}
+   }else await prepareProbe(f,game,false).catch(()=>{});
+   await wait(2600);
+   if(pos===42)await prepareProbe(f,game,false).catch(()=>{});
+   if(pos===44||pos===38)r.input=await probe(f,game,false).catch(()=>"unknown");
+   if(pos===46){await kb.press("ArrowDown");await kb.press("Enter")}
+   
    try {
    await(await f.frameElement()).focus();
    if(pos===16){await kb.press('f');await wait(1300);await kb.press('f')}
@@ -79,15 +90,15 @@ async function scan(game,mobile,rules,blank,r){
     await kb.down(key);await wait(1650);await kb.up(key);
    }
    }catch{}
-   await wait(pos===36?9000:1800);
+   await wait([3,14,15,17,20,24,42,50].includes(pos)?11300:2100);
    state=await f.evaluate(inspect);
  }
  r.state=state.blocked?"blocked":state.loading?"loading":state.menu?"menu":state.canvas||state.svg?"scene":"document";
- if(state.blocked||(!state.canvas&&!state.svg)||mobile||art.path(game,catalog.featured))return;
+ if(state.blocked||mobile||art.path(game,catalog.featured))return;
  if(!game.known&&r.state!=="scene")return;
  const data=await p.screenshot({type:"jpeg",quality:90,timeout:game.known?16000:3800});
  if((await f.evaluate(inspect)).blocked||new URL(f.url()).origin!==site.origin)return;
- const frame=await blank.evaluate(thumbnail,data.toString("base64"));
+ const frame=await blank.evaluate(async data=>{let im=new Image;im.src="data:image/jpeg;base64,"+data;await im.decode();let c=document.createElement("canvas");c.width=480;c.height=270;c.getContext("2d").drawImage(im,0,0,480,270);return c.toDataURL("image/webp",0.82).split(",")[1]},data.toString("base64"));
  if(frame&&/^[a-zA-Z0-9+/=]+$/.test(frame)){
   r.image=true;
   fs.writeFileSync("test-results/"+game.id+".webp",Buffer.from(frame,"base64"));
@@ -97,7 +108,7 @@ async function scan(game,mobile,rules,blank,r){
 }
 (async()=>{
  const i=Number(process.argv[2]);
- const batch=games.filter((_,j)=>j%8===i&&![1,10,12,22,23,29,47,48,51,52,53,55].includes(j));
+ const batch=games.filter((_,j)=>[3,14,15,17,20,24,42,50,31,33,35,37,38,44,46].indexOf(j)%8===i);
  const rules=await Promise.all(cdns.map(resolveHost));
  const compositor=await startChrome().catch(async()=>{await wait(1200);return startChrome()});
  fs.mkdirSync("test-results",{recursive:true});
