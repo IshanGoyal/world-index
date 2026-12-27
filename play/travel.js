@@ -119,6 +119,10 @@ const Travel = (() => {
     ["Arcade", ["Arcade","Rhythm"]],
   ]);
   const category = new Map([...activities].flatMap(([label,tags])=>tags.map(tag=>[tag,label])));
+  function modeLabel(world,label) {
+    const modes=world.modes || [];
+    return label ? modes.find(mode=>category.get(mode)===label) : modes[0];
+  }
   function byActivity(items) {
     const groups=new Map([["",items],...[...activities.keys()].map(label=>[label,[]])]);
     for(const item of items){
@@ -467,6 +471,6 @@ const Travel = (() => {
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
-  return { byActivity, sections, preferences, gallery, qualified, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { modeLabel, byActivity, sections, preferences, gallery, qualified, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

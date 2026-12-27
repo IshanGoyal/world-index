@@ -472,6 +472,7 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
   #tools { padding-block:4px 14px; row-gap:5px; flex-wrap:wrap; }
   #filters { padding-bottom:8px; justify-content:flex-start; gap:6px; }
   #filters button { padding:7px 11px; font-size:12px; }
+  #activity { flex:1 1 150px; min-width:0; padding-inline:10px; font-size:12px; }
   nav { gap:clamp(8px,4vw,22px); width:100%; }
   #atlas { margin-left:auto; }
   #info { margin-left:calc(-1 * clamp(8px,4vw,22px)); }
@@ -497,6 +498,7 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
   nav button { font-size:14px; gap:4px; }
   #filters { gap:4px; }
   #filters button { font-size:11px; }
+  #activity { flex-basis:138px; padding-inline:6px; font-size:11px; }
   #filters button { padding-inline:8px; }
   .field { padding-inline:9px 5px; gap:4px; }
   .gallery {column-gap:12px;}

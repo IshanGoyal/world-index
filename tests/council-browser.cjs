@@ -14,7 +14,8 @@ const WorldSearch = require("../src/search.js");
 const origin = "http://127.0.0.1:8023";
 const documents = new Map(pages().map(({ file, html }) => ["/" + file, html]));
 const tour = lineup.filter(g => !g.disabled).map(g => worlds.find(w => w.id === g.id));
-const reviewTime = Math.max(...Hosted.approvals.map(a => Hosted.validity(a).checked));
+// Check the end of the latest review day, including same-day launch holds.
+const reviewTime = Math.max(...Hosted.approvals.map(a => Hosted.validity(a).checked))+23*3600000;
 const candidates=tour.concat(Hosted.approvals.filter(a=>Hosted.validity(a).expires>reviewTime && !Hosted.unavailable(a.hostedUrl,reviewTime)));
 const openings=candidates.map(w=>w.name).sort();
 const decisions=require("../src/device-passes.js");
@@ -192,6 +193,10 @@ async function checkDirectory(context, touch) {
   const results = page.locator("#results [data-world]");
   const ids = () => results.evaluateAll(nodes => nodes.map(n => n.dataset.world).sort());
   assert.deepEqual(await ids(),directory.map(w=>w.id).sort(),"every listing must appear exactly once");
+  for(const w of directory.filter(w=>Hosted.unavailable(w.url,reviewTime))){
+    const item=page.locator('#results a[data-world="'+w.id+'"]');
+    assert((await item.textContent()).includes("Temporarily unavailable"),w.name);
+  }
   assert(await results.evaluateAll(nodes=>nodes.every((n,i)=>n.id==="result-"+i && n.getClientRects().length)),
     "hidden listing or keyboard order differs from the directory");
   await query.fill("campus");
@@ -210,6 +215,7 @@ async function checkDirectory(context, touch) {
   assert.deepEqual(await ids(),driving);
   assert.equal(await page.locator("#activity option:checked").textContent(),"Driving ("+driving.length+")");
   assert(await page.locator("#filters").evaluate(n=>n.scrollWidth<=n.clientWidth),"filters overflow");
+  if(touch)assert(await page.locator("#filters").evaluate(n=>n.offsetHeight<=104),"phone filters need more than two rows");
   const compact=page.locator(".links .tile").first();
   if(await compact.count()){
     await compact.evaluate(n=>n.scrollIntoView({block:"center"}));

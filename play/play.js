@@ -196,7 +196,9 @@
     const device=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
       (desktop?"Desktop only":coarse.matches && creator && !scopes.touch(w)?"Touch unverified":"");
     const place=w.place===w.name?"":w.place;
-    const mode=!cover ? w.modes?.[0] : "";
+    // Multi-activity worlds may match a secondary tag. Display the match
+    // instead of an unrelated primary tag in compact results.
+    const mode=cover?"":Travel.modeLabel(w,activity.value);
     const caption=plain([unavailable(w)?device:"",place,mode,device || (input.value.trim() || !place || !cover ? w.maker : "")]
       .filter((value,index,all)=>value && value!==w.name && all.indexOf(value)===index).join(" · "));
     const externalHost=creator && !(typeof CreatorMirror!=="undefined" && CreatorMirror.has(w.id));

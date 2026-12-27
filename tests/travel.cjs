@@ -449,4 +449,5 @@ test("activity and compact browsing cover the whole directory with no duplicates
   const modes=[...new Set(rows.flatMap(w=>w.modes))];
   for(const tag of modes)assert([...Travel.byActivity([{modes:[tag]}])].some(([k,items])=>k && items.length),tag);
   assert.equal(Travel.byActivity([{modes:["Drive","Race"]}]).get("Driving").length,1);
+  assert.equal(Travel.modeLabel({modes:["Walk","Drive"]},"Driving"),"Drive");
 });
