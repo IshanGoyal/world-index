@@ -203,8 +203,17 @@ async function inspect(page,game,mobile,row,started) {
         let trial=await probe(frame,game,mobile);if(trial==="confirmed")await mark("distance changes following left stick input");
       }
     }else if(title==="34ff8537d734"){
-      await use(/^Fly$/i);await use(/Here in the air/i);await use(/^Plane\b/i);await wait(1600);await note("begin");
-      if(!mobile)await keyboard("c");
+      await use("#dock-fly");
+      const target=frame.locator('[aria-label="Small plane"]:visible').first();
+      const before=await hud();await use(target);
+      const flightUI=async()=>!await target.isVisible()&&/km\/h|kmh|knots|throttle|air speed|pause|airspeed|height|altitude|pitch|speed|camera|\d+\s*m\b|landing|instruments/i.test((await hud()).replace(/.*\)/,""));
+      if(!/km\/h|knots|throttle|airspeed|altitude|pitch|speed/i.test(before)&&await until(flightUI,35000))await mark("launch a small plane above Warsaw");
+      await note("airborne");
+      if(!mobile){const previous=await hud();await keyboard("c");await wait(2800);const after=await hud();if(/cockpit|chase|camera|pilot/i.test(after)&&!/cockpit|chase|camera|pilot/i.test(previous))await mark("change camera mode")}
+      else if(await frame.locator('[aria-label*="camera" i]:visible').count()){
+        const previous=await hud();await use('[aria-label*="camera" i]:visible');await wait(2500);
+        if(/cockpit|chase|pilot/i.test(await hud())&&!/cockpit|chase|pilot/i.test(previous))await mark("change camera mode")
+      }
     }else if(title==="78bda92a7b2b"){
       await use("#start");await wait(2000);if(!mobile)await keyboard("Enter");await note("begin");
       if(!/Puzzled|What.s the ding/i.test(await hud())){await use(/^Ding\b/i);if(await until(async()=>/Puzzled|What.s the ding/i.test(await hud())))await mark("Dave reacts to the bell")}
@@ -326,7 +335,7 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:365,height:700}:{width:600,height:410},
+      context=await browser.newContext({viewport:mobile?{width:365,height:700}:{width:800,height:530},
         isMobile:mobile,deviceScaleFactor:1,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
