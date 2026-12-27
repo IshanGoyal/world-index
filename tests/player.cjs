@@ -968,6 +968,24 @@ test("preview honors explicit order, real visit history, fast skips and stale me
   assert.equal(h.ui.liveTitle.textContent, "three");
 });
 
+test("Escape stays in the shell between frame creation and the ready handshake", async () => {
+  let browsing = false;
+  const h = host({preview:true, canFocus:()=>!browsing, onMenu(){
+    browsing = true;
+    h.ui.leave.focus();
+  }});
+  h.player.start("one");
+  const ready = await mount(h);
+  assert.equal(h.document.activeElement, h.ui.liveNext);
+  assert(h.press("Escape"));
+  assert(browsing);
+  ready("ready");
+  assert.equal(h.document.activeElement, h.ui.leave);
+  browsing = false;
+  h.player.focus();
+  assert.equal(h.document.activeElement, h.screen.frame);
+});
+
 test("preview menu keeps its focus on mount, ready and failure, and the world survives Escape", async () => {
   const events = [];
   let inMenu = false;
@@ -1901,4 +1919,71 @@ test("a missing or corrupt small Cargo file falls back to the pinned full mirror
     await mount(h);
     assert.equal(h.requests.length,2);
   }
+});
+
+test("overlap the next verified transfer with graphics but keep speculation bounded",async()=>{
+  for(const {memory,slow,expected} of [{memory:8,expected:true},{memory:2,expected:false},{memory:8,slow:true,expected:false}]) {
+    const h=host({site:"http://127.0.0.1:8023",preview:true,prepare:true,nextId:()=>"two"});
+    h.api.lineup[1].credit="madrid";
+    h.window.navigator={hardwareConcurrency:8,deviceMemory:memory,connection:{effectiveType:slow?"3g":"4g"}};
+    h.window.matchMedia=q=>({matches:q.includes("coarse")});
+    h.player.start("one");
+    const send=await mount(h);
+    assert.equal(h.requests[0].cache,"force-cache");
+    assert.equal(h.requests.length,expected?2:1);
+    if(expected) {
+      h.requests[1].respond();
+      await until(()=>h.requests[1].signal.aborted,"completed background transfer");
+      await tick();
+      assert.equal(h.timers.size,1,"only foreground timeout while graphics are loading");
+    }
+    h.window.now=300;
+    send("ready");
+    await tick();
+    assert.equal(h.timers.size,Number(expected),"stage only on capable touch after first usable frame");
+    h.ui.leave.onclick();
+    assert.equal(h.timers.size,0);
+  }
+});
+
+test("a missing Harbin variant cannot bypass verification of the original",async()=>{
+  const h=host({site:"http://127.0.0.1:8023",preview:true});
+  h.api.lineup[0].files=[["index.html",h.api.harbin.original]];
+  h.player.start("one");
+  assert.equal(h.requests[0].url,"/_worlds/"+h.api.harbin.variant+".bin");
+  h.requests[0].respond("bad derivative");
+  await until(()=>h.requests.length===2,"original requested");
+  assert.equal(h.requests[1].url,"/_worlds/"+h.api.harbin.original+".bin");
+  assert(!h.screen.frame);
+  h.ui.leave.onclick();
+});
+
+test("distant signs fill progressively after play while near signs appear immediately",async()=>{
+  const input='<head></head><script type="importmap"></script><script type="module" src="./game.js"></script>';
+  const fixture=`
+    let state="menu";
+    const city={spawn:{set(){}}}, data={spawn:[0,0]}, propGroup={}, rand=()=>8;
+    const clock={getDelta(){return 0}};
+    const shown=[];
+    const neonSignInto=(g,t,c,x)=>shown.push(x);
+    async function loadCity(){
+      const txt="",col=0,c={h:8},faceZ=0,rot=0,w=2,h=5,vertical=true;
+      for (const bx of [260,0,145,170,240,180,200]){
+        const s=neonSignInto(propGroup,txt,col,bx,rand(4.6,Math.min(14,c.h-1)),faceZ,rot,w,h,vertical);
+      }
+      city.spawn.set(data.spawn[0],0,data.spawn[1]);
+    }
+    function frame(){const dt=Math.min(clock.getDelta(),0.05);}
+    return {loadCity,frame,play(){state="play"},shown};
+  `;
+  const game=lineup.find(g=>g.credit==="hong-kong");
+  const code=page(game,[input,fixture,"","{}"],"k",origin,true,false).split('<script type="module">')[1].split("</script>")[0];
+  const api=vm.runInNewContext("(()=>{"+code+"})()",{performance:{now:()=>0}});
+  await api.loadCity();
+  api.frame();api.frame();api.frame();api.play();api.frame();api.frame();
+  assert.deepEqual([...api.shown],[0,145]);
+  api.frame();
+  assert.deepEqual([...api.shown],[0,145,170,180,200,240]);
+  api.frame();
+  assert.equal(api.shown.at(-1),260);
 });

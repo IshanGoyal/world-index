@@ -94,8 +94,10 @@ async function isolate(context, mirror) {
     if (!mirror && files.has(pathname))
       return route.fulfill({contentType:"application/octet-stream", body:files.get(pathname)});
     if (!mirror && pathname === "/src/player.js") {
-      const script = readFileSync(join(root, pathname), "utf8") +
-        "\nfor (const game of LiveTour.lineup) game.files = " + JSON.stringify(manifest) + "[game.id];";
+      // The opener now reads its files while player.js is evaluating.
+      // Install fixture IDs before that first fetch, just like subsequent draws.
+      const script = readFileSync(join(root, pathname), "utf8").replace("let opening =",
+        "for (const game of lineup) game.files = " + JSON.stringify(manifest) + "[game.id]; let opening =");
       return route.fulfill({contentType:"application/javascript", body:script});
     }
     if (pathname === "/" || /^\/(src|play|data|assets)\/(?:[\w-]+\/)*[\w-]+\.\w+$/.test(pathname))

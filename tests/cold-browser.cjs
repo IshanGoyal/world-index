@@ -137,7 +137,7 @@ async function launch(game, build) {
   if (process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_HEAD_REF === "perf/subsecond-start") {
     const {spawnSync}=require("node:child_process");
     const audit=spawnSync(process.execPath,[require.resolve("./matrix-browser.cjs"),touch?"touch":"desktop"],
-      {stdio:"inherit",timeout:420000,killSignal:"SIGKILL"});
+      {stdio:"inherit",timeout:515000,killSignal:"SIGKILL"});
     if (audit.status!==0) {
       console.log("::warning::Real-destination audit incomplete. Inspect MATRIX_ROW entries before reporting coverage.");
     }

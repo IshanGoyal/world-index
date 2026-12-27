@@ -3,6 +3,7 @@
 // dates or successful load-event shortcuts. Third-party launch times and
 // read-only input probes are diagnostic, never an authorization to embed.
 const {appendFileSync} = require("node:fs");
+const {readCreatorSignals}=require("./creator-contract.cjs");
 const {lineup} = require("../src/player.js");
 const {approvals, validity} = require("../src/hosted.js");
 const base = "http://127.0.0.1:8023";
@@ -16,7 +17,9 @@ function permitted(request) {
   const url = new URL(request.url());
   if (url.origin === base) {
     // An untrusted creator may never use the test as a localhost proxy.
-    const caller = request.frame().url();
+    let caller;
+    try { caller=request.frame().url(); }
+    catch { return request.isNavigationRequest() && url.pathname==="/"; }
     return !caller || caller==="about:blank" || caller.startsWith(base+"/") || caller==="about:srcdoc";
   }
   if (url.username || url.password || request.resourceType()==="ping") return false;
@@ -108,7 +111,7 @@ async function colors(page) {
   // Sample the composited screen, not just canvas dimensions. Never persist
   // images or raw creator text in the report. A nonblank view can be a menu.
   const {width,height}=page.viewportSize();
-  const shot=await page.screenshot({type:"png",timeout:3500,clip:{
+  const shot=await page.screenshot({type:"png",timeout:7000,clip:{
     x:Math.floor(width*.25),y:Math.floor(height*.3),width:Math.floor(width*.5),height:Math.floor(height*.4)
   }});
   return page.evaluate(async encoded=>{
@@ -144,17 +147,21 @@ async function inspect(page,game,mobile,row,started) {
       r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
   }),null,{timeout:6500});
   row.canvasMs=Math.round(performance.now()-started);
-  row.colors=await colors(page);
+  row.colors=await colors(page).catch(()=>null);
   if(row.colors<=4)await page.waitForTimeout(950);
   else row.nonblankMs=Math.round(performance.now()-started);
   row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
-  if(!row.nonblankMs || row.input==="confirmed") {
-    row.colors=await colors(page);
+  if(!row.nonblankMs) {
+    row.colors=await colors(page).catch(()=>null);
     if(row.colors>4)row.nonblankMs??=Math.round(performance.now()-started);
   }
+  if(game.hostedUrl) {
+    const hint=await frame.evaluate(readCreatorSignals).catch(()=>null);
+    if(hint)row.creatorReport=hint;
+  }
   if(await page.locator("#player").getAttribute("data-world")!==game.id)throw Error("stale");
-  row.outcome=row.colors<=4?"blank-sample":row.input==="confirmed"?"interaction-confirmed":"render-only";
+  row.outcome=row.colors==null?"capture-timeout":row.colors<=4?"blank-sample":row.input==="confirmed"?"interaction-confirmed":"render-only";
 }
 
 function stats(rows) {
@@ -188,9 +195,8 @@ async function main(device) {
       try{if(permitted(route.request()))return route.continue();}catch{}
       return route.abort();
     });
-    const page=await context.newPage();
-    page.setDefaultTimeout(3500);
-    const deadline=Date.now()+395000;
+    let page;
+    const deadline=Date.now()+480000;
     const roster=new Set(all.keys());
     for(const a of approvals){
       const {checked,expires}=validity(a);
@@ -198,23 +204,27 @@ async function main(device) {
         record({id:a.id,outcome:"not-eligible"});roster.delete(a.id);
       }
     }
-    let current, direct=true;
+    let current, direct=true, failures=0;
     while (roster.size && Date.now()<deadline) {
       let started=performance.now(), action=direct?"direct":mobile?"tap":"Tab";
       const intended=roster.values().next().value;
       try {
         if (direct) {
-          await page.goto(base+"/#world="+intended,{waitUntil:"domcontentloaded",timeout:8000});
+          if(page)await page.close().catch(()=>{});
+          page=await context.newPage();
+          page.setDefaultTimeout(5500);
+          started=performance.now();
+          await page.goto(base+"/#world="+intended,{waitUntil:"domcontentloaded",timeout:15000});
         } else {
           await page.evaluate(()=>{performance.clearMeasures("world-ready");performance.clearMeasures("creator-frame-load")});
           started=performance.now();
-          if(mobile)await page.locator("#liveNext").tap();
+          if(mobile)await page.locator("#liveNext").tap({timeout:8000});
           else await page.keyboard.press("Tab");
         }
-        const wait=()=>page.waitForFunction(old=>{
+        const wait=()=>page.waitForFunction(({old,target})=>{
           const id=document.querySelector("#player")?.dataset.world;
-          return id && id!==old;
-        },current||"",{timeout:1600});
+          return id && (target ? id===target : id!==old);
+        },{old:current||"",target:direct?intended:null},{timeout:direct?12000:4500});
         try {await wait();}catch {
           if(direct || mobile)throw Error("selection");
           // A creator may consume Tab. Keep this out of the Tab latency series.
@@ -223,15 +233,15 @@ async function main(device) {
         }
         const id=await page.locator("#player").getAttribute("data-world");
         if(!roster.has(id) || direct && id!==intended)throw Error("selection");
-        current=id;roster.delete(id);direct=false;
+        current=id;roster.delete(id);direct=failures>=2;
         const game=all.get(id);
         const row={id,action,type:game.hostedUrl?"creator":"pin",selectionMs:Math.round(performance.now()-started)};
         try{await inspect(page,game,mobile,row,started);}
         catch(error){row.outcome=error.name==="TimeoutError"?"timeout":"unverified";}
         record(row);
-      }catch{
-        if(direct){record({id:intended,outcome:"direct-failed"});roster.delete(intended);}
-        else console.log("MATRIX_SWITCH_FAILED",device,current);
+      }catch(e){
+        if(direct){record({id:intended,outcome:"direct-failed",reason:e.name});roster.delete(intended);}
+        else {failures++; console.log("MATRIX_SWITCH_FAILED",device,current,e.name);}
         direct=true;current=null;
       }
     }

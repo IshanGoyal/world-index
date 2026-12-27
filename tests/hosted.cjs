@@ -18,8 +18,9 @@ test("homepage controls resolve and the underlying tour cannot take keyboard foc
   const html=read("index.html"),app=read("play/play.js");
   const ids=[...html.matchAll(/\bid="([\w-]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
-  assert.match(html, /id="playHere"[^>]*><span class="label">Play here<\/span>/);
-  assert.match(html, /data-scope="live"[^>]*>Play here<span id="playHereMatches" hidden>/);
+  assert.doesNotMatch(html, /id="playHere"|id="hostedExit"/);
+  assert.match(html,/id="hostedDetails" aria-controls="hostedPanel" aria-expanded="false"/);
+  assert.match(html, /data-scope="live"[^>]*>Play here<span id="playHereCount"><\/span><span id="playHereMatches" hidden>/);
   assert.match(html, /id="status" role="status"/);
   assert.match(app,/playFilter\.getAttribute\("aria-pressed"\)/);
   assert.match(app, /LiveTour\.create\(catalogById,/);
@@ -112,6 +113,12 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     assert(!ui.start(a.id));
     assert(get("liveNext").focused && ui.open);
     assert.equal(get("hostedOriginal").href,a.url);
+    assert(get("hostedPanel").hidden);
+    get("hostedDetails").onclick();
+    assert(!get("hostedPanel").hidden);
+    assert.equal(get("hostedDetails")["aria-expanded"],"true");
+    ui.collapse();
+    assert(get("hostedPanel").hidden);
     const box=get("hostedScreen").child;
     assert.equal(box.srcdoc.match(/frame-src ([^"]+)/)[1],a.hostedUrl);
     assert(!box.srcdoc.includes("<script"));
@@ -136,10 +143,11 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     child.events.error();
     assert.equal(get("hostedScreen").child,second);
     second.events.error();
+    assert(!get("hostedPanel").hidden,"failed games expose recovery");
     assert(!get("hostedScreen").child);
     get("hostedRetry").onclick();
     assert(get("hostedScreen").child);
-    get("hostedExit").onclick();
+    ui.close();
     after.events.focus();
     assert.equal(steps.length,2,"old boundary should be inert");
     assert(!ui.open && !get("hostedScreen").child);
@@ -160,7 +168,7 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     assert(!get("hostedScreen").child && !ui.has(a.id) && get("hostedRetry").disabled);
     get("hostedRetry").onclick();
     assert(!get("hostedScreen").child);
-    get("hostedExit").onclick();
+    ui.close();
     assert(!ui.open);
   }
 });

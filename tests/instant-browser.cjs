@@ -83,7 +83,7 @@ async function check(browser, budget) {
     let keyAt = performance.now();
     await page.goto(root + "#world=" + stops[0].id, {waitUntil:"domcontentloaded"});
     const screen = page.locator("#screen iframe");
-    const report = [];
+    const report = [], observed = [];
     page.on("pageerror",e=>console.log("Browser error",e.name,e.message.slice(0,100)));
     page.on("console",msg=>{
       if (msg.type()==="error")console.log("Render error",msg.text().slice(0,115));
@@ -120,7 +120,7 @@ async function check(browser, budget) {
       await page.waitForFunction(id => !document.querySelector("#retry").hidden ||
         (document.querySelector("#loading").hidden &&
          performance.getEntriesByName("world-ready").at(-1)?.detail?.id === id),
-      world.id, {timeout, polling:100});
+      world.id, {timeout, polling:"raf"});
       assert(await page.locator("#retry").isHidden(), "game failed to start");
       const observedMs = Math.round(performance.now() - keyAt);
       const result = await page.evaluate(() => {
@@ -147,6 +147,7 @@ async function check(browser, budget) {
       phase = "using controls in " + world.credit;
       await exercise(page, world.credit);
       report.push(result.browserMs);
+      if(i) observed.push(observedMs);
       console.log("World", world.credit, budget + "GB", JSON.stringify({...result, observedMs,
         peakFrames: await page.evaluate(() => tourTest.peak), control: controls[world.credit]}));
     }
@@ -169,6 +170,13 @@ async function check(browser, budget) {
       assert(cover.width >= 200 && cover.height >= 100, "empty cover");
       console.log("Directory cover", last.credit, JSON.stringify(cover));
       const warm = report.slice(1).sort((a,b) => a-b);
+      observed.sort((a,b)=>a-b);
+      const median = values=>(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2;
+      const summary = {n:warm.length, playerMedian:Math.round(median(warm)),
+        observedMedian:median(observed),observedUnder200:observed.filter(t=>t<=200).length,
+        observedMax:observed.at(-1), observed};
+      console.log("PREPARED_BUDGET",JSON.stringify(summary));
+      if(summary.observedMedian>200)console.log("::warning::Prepared switch median exceeds 200 ms");
       console.log("Original four switches (ms)", report.slice(1,5).join(", "));
       console.log("SwiftShader warm switches", warm.length, "under 2s", warm.filter(ms => ms < 2000).length,
         "times (ms)", warm.join(", "));
@@ -209,9 +217,11 @@ async function check(browser, budget) {
 
 (async () => {
   // Exercise the shipped shell with isolated creator fixtures before checking real pins.
-  for (const suite of ["random-tour-browser", "hosted-browser"])
-    require("node:child_process").execFileSync(process.execPath,
-      [require.resolve("./" + suite + ".cjs")], {stdio:"inherit"});
+  for (const suite of ["random-tour-browser", "hosted-browser"]) {
+    try {require("node:child_process").execFileSync(process.execPath,
+      [require.resolve("./" + suite + ".cjs")], {stdio:"inherit"});}
+    catch(error){console.error(error);process.exitCode=1;}
+  }
   const browser = await chromium.launch({args:["--use-angle=swiftshader"]});
   try {
     for (const budget of [8,4]) {

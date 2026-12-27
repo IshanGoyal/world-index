@@ -66,14 +66,14 @@ test("shared trips travel between creator fragments and pinned paths without los
 });
 
 const source=file=>readFileSync(require.resolve("../"+file),"utf8");
-function shell(opener,storage){
+function shell(opener,storage,profile){
   const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
   function node(){
     return {
       value:"",removeAttribute(k){delete this[k];},firstElementChild:{},lastElementChild:{},dataset:{},children:[],events:{},classList:{toggle(){},add(){},remove(){}},
       setAttribute(k,v){this[k]=v;},getAttribute(k){return this[k];},
       addEventListener(k,fn){this.events[k]=fn;},
-      querySelector(){return {};},querySelectorAll(){return [];},
+      querySelector(selector){return selector==="img"?{}:null;},querySelectorAll(){return [];},
       append(...args){this.children.push(...args);},
       replaceChildren(...args){this.children=args;},
       focus(){document.activeElement=this;},
@@ -88,6 +88,12 @@ function shell(opener,storage){
     querySelectorAll:sel=>sel==="[data-scope]"?[{...node(),dataset:{scope:"live"}}]:[],querySelector:()=>node()};
   document.activeElement=document.body;
   const window={...node(),navigator:{webdriver:true},matchMedia:()=>({matches:false})};
+  const requests=[];
+  if(profile){
+    Object.assign(window.navigator,{hardwareConcurrency:profile.memory,deviceMemory:profile.memory,
+      connection:{saveData:!!profile.saveData,effectiveType:profile.network}});
+    window.matchMedia=query=>({matches:query.includes(profile.device==="touch"?"pointer: coarse":"pointer: fine")});
+  }
   window.localStorage=storage;
   const history={replaceState(_state,_title,value){location.href=value;}};
   const html="<html><head></head><body>Test world</body></html>";
@@ -95,7 +101,11 @@ function shell(opener,storage){
   const context=vm.createContext({Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
     matchMedia:window.matchMedia,crypto,Blob,AbortController,TextDecoder,btoa,unescape,
     Date:class extends Date {static now(){return now;}},
-    fetch:async()=>({ok:true,arrayBuffer:async()=>data}),
+    ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
+    fetch:async(_url,{signal})=>{
+      if(profile)await new Promise(finish=>requests.push({finish,signal}));
+      return {ok:true,arrayBuffer:async()=>data};
+    },
     setTimeout:()=>0,clearTimeout(){},setInterval(){},
   });
   for(const file of ["src/player.js","play/travel.js","data/catalog.js","src/search.js","play/art.js","src/hosted-list.js","src/hosted.js"]){
@@ -134,7 +144,7 @@ function shell(opener,storage){
     assert.equal(child.sandbox,"allow-scripts allow-same-origin allow-pointer-lock");
     return action=>(action==="previous"?back:next).events.focus();
   }
-  return {$,key,mounted,location};
+  return {$,key,mounted,location,requests};
 }
 
 for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame",pins[1]]]){
@@ -190,3 +200,27 @@ test("outbound picks cycle across the catalog only on demand",()=>{
   }
   assert.equal($("player").dataset.world,creators[0].id);
 });
+
+
+test("rapid switching survives reordered downloads, stale frames, low memory and slow connections",async()=>{
+  const profiles=await require("./matrix-replay.cjs")({shell,pins,ids},Number(process.env.MATRIX_REPLAYS||1000));
+  console.log("MATRIX_SIMULATION",JSON.stringify(profiles));
+});
+
+for (const first of [pins[0],creators[0].id]) {
+  test("selecting the active tile preserves the session in "+first,async()=>{
+    const {$,mounted}=shell(first);
+    await mounted();
+    const screen=$(pins.includes(first)?"screen":"hostedScreen");
+    const frame=screen.children[0];
+    const target={dataset:{world:first},closest(selector){return selector.startsWith("a")?null:this;}};
+    $("directory").hidden=false;
+    $("scroll").scrollTop=238;
+    $("query").value="active search";
+    $("results").onclick({target});
+    assert($("directory").hidden);
+    assert.equal($("query").value,"active search");
+    assert.equal($("scroll").scrollTop,238);
+    assert.equal(screen.children[0],frame,"game frame was replaced");
+  });
+}

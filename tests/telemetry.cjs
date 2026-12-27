@@ -66,7 +66,7 @@ test("prepared switches use bounded existing results, and only distinct arrivals
   const events = window.vaq.slice(2).map(([,v])=>v.data);
   assert.equal(events.length,6);
   assert.deepEqual(Array.from(events,v=>v.arrival),[undefined,"first",undefined,"second",undefined,undefined]);
-  assert.equal(events[1].graphics,"100-500ms");
+  assert.equal(events[1].graphics,"200-500ms");
   assert.equal(events[1].transfer,"under_100ms");
   assert.equal(events[1].action,"next");
   assert.equal(events[5].path,undefined);

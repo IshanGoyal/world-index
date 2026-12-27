@@ -141,10 +141,20 @@ const LiveTour = (() => {
     desktop: "62e3ecd758db855740f3f190bdc59e291e50b04d",
     phone: "ea0ce10fb448807821c5af1a928e5b9b8fff9fec",
   });
+  const harbin = Object.freeze({
+    original: "cfc05273aabeb4a102dc03e83012914c0edd9a4c",
+    variant: "fb6055e907ab7ed8e34e53f442b0d753169aa142",
+  });
   const smallScreen = () => !!globalThis.matchMedia?.("(pointer: coarse), (max-width: 600px)").matches;
 
+  function cargoEntry(game) {
+    if (game.credit==="oakland" && game.files[0][1]===cargo.original)
+      return smallScreen() ? cargo.phone : cargo.desktop;
+  }
   async function source(game, [path, id, repo = game.repo, ref = game.ref], signal, entry) {
-    const smaller = localMirror && entry && id === cargo.original ? "/_worlds/" + entry + ".bin" : null;
+    // Cache keys are immutable Git object IDs. Verify even a browser cache hit.
+    const variant = id === harbin.original ? harbin.variant : id === cargo.original ? entry : null;
+    const smaller = localMirror && variant ? "/_worlds/" + variant + ".bin" : null;
     const urls = [
       ...(smaller ? [smaller] : []),
       ...(localMirror ? ["/_worlds/" + id + ".bin"] : []),
@@ -161,6 +171,7 @@ const LiveTour = (() => {
       let alarm = setTimeout(abort, 5000);
       try {
         const response = await fetch(url, {
+          ...(url.startsWith("/_worlds/") ? {cache:"force-cache"} : {}),
           signal: controller.signal, credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
         });
         if (!response.ok || controller.signal.aborted) continue;
@@ -185,7 +196,7 @@ const LiveTour = (() => {
           chunks.push(bytes);
         }
         if (controller.signal.aborted || size > max) continue;
-        const data = await verified(chunks, size, url === smaller ? entry : id);
+        const data = await verified(chunks, size, url === smaller ? variant : id);
         if (data && !controller.signal.aborted) return new TextDecoder().decode(data);
       } catch {
         // Try the same revision on the next host, never unverified content.
@@ -551,7 +562,7 @@ const LiveTour = (() => {
     });
   }
 
-  // Prepare GPU resources using the exact, pinned desktop builds.
+  // Prepare GPU resources using the exact, pinned builds.
   // Unmatched builds take the normal title-screen path.
   function prepaint(game, html, script) {
     const original = {html, script};
@@ -569,7 +580,60 @@ const LiveTour = (() => {
       // The title remains active. No playForTools(), focus, dispatch or audio.
       const first = ',ae(),We("loading").remove(),requestAnimationFrame(Xe)';
       if (!html.includes(first)) return original;
-      html = html.replace(first, ',(()=>{const F=n.telemetry();F.bank=_t(n.state.D,n.state.t);q.setCamera("cab");q.draw(F,0,0,he.update("cab",F));We("hud").hidden=true;Ne()})(),We("loading").remove(),requestAnimationFrame(Xe)');
+      const prepare = 'let ue=Promise.all([q.loaded,document.fonts.ready]).then(()=>!0);';
+      const start = 'function G(pe){R(),p=0,n.restart(pe),H("cab"),he.config(),ae()}';
+      const draw = 'q.draw(F,p,pe,ut),Ne()';
+      if (![prepare,start,draw,'function Xe(pe){if(s)return;pe>=ze'].every(token=>html.includes(token))) {
+        html = html.replace(first, ',(()=>{const F=n.telemetry();F.bank=_t(n.state.D,n.state.t);q.setCamera("cab");q.draw(F,0,0,he.update("cab",F));We("hud").hidden=true;Ne()})(),We("loading").remove(),requestAnimationFrame(Xe)');
+      } else {
+        // The native renderer loads textures asynchronously. A fence around
+        // the earlier, untextured draw cannot cover their upload or shaders.
+        // Hold the title button until we submit the fully textured cab and
+        // inset. The relay fences these draws before announcing primed.
+        html = html.replace(prepare, prepare+`
+          let ttCab=null, ttReuse=null;
+          function ttView(F,rect) {
+            if (!rect || !rect.width || !rect.height || !r.width || !r.height) return null;
+            try {
+              return JSON.stringify([r.width,r.height,r.clientWidth,r.clientHeight,
+                devicePixelRatio,E.tier,rect.left,rect.bottom,rect.width,rect.height,n.state,F]);
+            } catch { return null; }
+          }
+          function ttStage() {
+            const button=We("playShift");
+            button.disabled=true;
+            // Broken or stalled asset managers fall back to the native
+            // button path. A late load must never repaint an active job.
+            const timeout=setTimeout(()=>{button.disabled=false},2500);
+            ue.then(()=>{
+              if (!button.disabled || s || l!=="title") return;
+              const F=n.telemetry();
+              F.bank=_t(n.state.D,n.state.t);
+              const rect=he.update("cab",F);
+              const key=ttView(F,rect);
+              q.setCamera("cab");q.draw(F,0,0,rect);
+              We("hud").hidden=true;
+              Ne();
+              if (key && n.state.D===Et[0] && !n.state.started && window.__tris>0) ttCab=key;
+            }).catch(()=>{ttCab=null}).finally(()=>{clearTimeout(timeout);button.disabled=false});
+          }
+          `)
+          .replace(first, ',ttStage(),We("loading").remove(),requestAnimationFrame(Xe)')
+          // Preserve the real click, restart, physics, clock, focus and HUD.
+          // Reuse only the single unchanged, already drawn frame. Any resize,
+          // texture notification, different job or dirty scene redraws normally.
+          .replace(start, `function G(pe){
+            ttReuse=!v && pe===Et[0] ? ttCab : null;
+            ttCab=null;
+            R(),p=0,n.restart(pe),H("cab"),he.config(),ae()
+          }`)
+          .replace(draw, `
+            const same=ttReuse && V==="cab" && p===0 && !pe &&
+              ttReuse===ttView(F,ut) && r.getContext("webgl2")?.isContextLost()===false;
+            ttReuse=null;
+            if(!same) q.draw(F,p,pe,ut);
+            Ne()`);
+      }
     } else if (game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {
       const first = 'loadCity().then(()=>{';
       const loop = 'function frame(){\n  requestAnimationFrame(frame);';
@@ -897,9 +961,16 @@ const LiveTour = (() => {
       const first = 'ys(wf,{', level = 's=re.load(i,';
       if (!staged && html.includes(first) && html.includes(level)) {
         html = html.replace(level, 's=e==="free"&&ttLevel&&ttLevel===re.state?(ttLevel=null,re.state):re.load(i,')
-          .replace(first, 'var ttLevel;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});ttLevel=re.state}else ys(wf,{')
-          .replace('<div class="frontArt" aria-hidden="true"></div>\n    <div class="frontShade"', '<div class="frontArt" aria-hidden="true" style="background-image:${Ee?"":"none"}"></div>\n    <div class="frontShade"');
+          .replace(first, 'var ttLevel;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});ttLevel=re.state}else ys(wf,{');
       }
+      // The initial menu is covered by the host for both cold and staged
+      // starts. Keep all artwork available when the player revisits it.
+      html = html.replace('<div class="frontArt" aria-hidden="true"></div>\n    <div class="frontShade"', '<div class="frontArt" aria-hidden="true" style="background-image:${Ee?"":"none"}"></div>\n    <div class="frontShade"');
+      // Material noise has a power-of-two grid. Fill it directly in the
+      // same seeded order, without the transient Array.from iterator.
+      const noise = 'let p=Float32Array.from({length:h*h},()=>r()-.5),x=(g,m)=>p[(g&h-1)+h*(m&h-1)];';
+      if (html.includes('function Om(e,t=!1,n=512)')) html = html.replace(noise,
+        'let p=new Float32Array(h*h),x=(g,m)=>p[(g&h-1)+h*(m&h-1)];for(let j=0;j<p.length;j++)p[j]=r()-.5;');
       // Keep the authored scene, material colors, work lights, HUD and
       // excavation geometry. Skip the dynamic shadow pass, its scene walk,
       // and the optional reflected asphalt and weathering shaders on CPU.
@@ -1077,6 +1148,34 @@ const LiveTour = (() => {
         // On software WebGL keep signs, glow and character lighting but avoid
         // unrolling a shader loop over every sign across the entire district.
         .replace("scene.add(l);neonLights.push(l);", "if(!degraded){scene.add(l);neonLights.push(l);}");
+      // Hong Kong's fog obscures distant panels. Keep every collision,
+      // light, game object and nearby sign in the first frame. Build far
+      // decoration after two live frames, nearest first, with bounded work.
+      const sign = "const s=neonSignInto(propGroup,txt,col,bx,rand(4.6,Math.min(14,c.h-1)),faceZ,rot,w,h,vertical);";
+      const update = "const dt=Math.min(clock.getDelta(),0.05);";
+      const load = "async function loadCity(){";
+      if ([sign,update,load].every(token=>script.includes(token))) {
+        script = script.replace(load, `
+          const ttDistant=[];
+          let ttPlayableFrames=0;
+          function ttDecorate(){
+            if (state!=="play" || !ttDistant.length || ++ttPlayableFrames<3) return;
+            const start=performance.now();
+            for(let i=0;i<4 && ttDistant.length;i++) {
+              ttDistant.pop().draw();
+              if (performance.now()-start>1) break;
+            }
+          }
+          ${load}`)
+          .replace(sign, `
+            const height=rand(4.6,Math.min(14,c.h-1));
+            const distance=(bx-data.spawn[0])**2+(faceZ-data.spawn[1])**2;
+            const draw=()=>neonSignInto(propGroup,txt,col,bx,height,faceZ,rot,w,h,vertical);
+            if(distance>145*145) ttDistant.push({distance,draw}); else draw();`)
+          .replace("city.spawn.set(data.spawn[0],0,data.spawn[1]);",
+            "ttDistant.sort((a,b)=>b.distance-a.distance);city.spawn.set(data.spawn[0],0,data.spawn[1]);")
+          .replace(update,"ttDecorate();"+update);
+      }
       // The first teammate adds a spotlight on activation. Match that shader
       // layout without spawning an actor or starting its timers early.
       if (staged) script = script.replace("post.draw(renderer,scene,camera,0,0);", `
@@ -1204,22 +1303,31 @@ const LiveTour = (() => {
     }
   }
 
+  function homePool(pins, creatorIds) {
+    const choices=pins.concat(creatorIds.map(id=>({id})));
+    return choices.length>1 ? choices.filter(g=>g.credit!=="harbin") : choices;
+  }
+
   // Fetch the opener alongside the catalog and directory modules. This is
   // still a cold visit. Revalidate eligibility and health before execution.
   function begin(travel) {
     if (!localMirror || document.hidden || travel.catalogRoute(location.hash)) return;
     const available = lineup.filter(g => !g.disabled);
     const id = travel.sharedId(available.map(g=>g.id), location.hash, location.pathname);
-    // Never speculate on a pin when the full tour might open a creator.
-    if (!id && typeof HostedList !== "undefined" && HostedList.length) return;
-    if (!available.length) return;
-    const sample = id || available.length === 1 ? 0 : Math.random();
-    const game = id ? available.find(g=>g.id===id) : predict(available,sample);
+    if (!available.length || (!id && /^#world=/.test(location.hash))) return;
+    // Creator entries can influence the draw but can never supply an asset
+    // URL. Only a selected, reviewed pin can start this early request.
+    const pool = typeof HostedList === "undefined" ? available :
+      homePool(available,HostedList.map(row=>row.id));
+    const sample = id || pool.length === 1 ? 0 : Math.random();
+    const game = id ? available.find(g=>g.id===id) : predict(pool,sample);
     if (!game || remote.has(game.id)) return;
+    // Preserve the draw even when it selects a creator. Redrawing only
+    // those visits would systematically overrepresent the five local games.
+    if (!available.includes(game)) return {sample,creator:true};
     const controller = new AbortController();
     const started = performance.now();
-    const entry = game.credit === "oakland" && game.files[0][1] === cargo.original
-      ? (smallScreen() ? cargo.phone : cargo.desktop) : undefined;
+    const entry = cargoEntry(game);
     const files = Promise.all(game.files.map(file => source(game, file, controller.signal, entry)))
       .catch(() => null);
     const timer = setTimeout(() => {
@@ -1248,9 +1356,12 @@ const LiveTour = (() => {
     const history = [];
     const canFocus = () => !preview || options.canFocus?.() !== false;
     const focus = () => {
-      if (modal.open && canFocus()) (active?.frame ?? next).focus({ preventScroll: true });
+      // A just-mounted frame can still be on about:blank before the relay
+      // exists. Keep Escape and Tab in the shell until the ready handshake.
+      const target = preview && !active?.ready ? next : active?.frame ?? next;
+      if (modal.open && canFocus()) target.focus({ preventScroll: true });
     };
-    let parked = false, lastReadyMs;
+    let parked = false, lastReadyMs, hasLaunched = false;
     let position = 0,
       offset = 0,
       lastId,
@@ -1277,15 +1388,9 @@ const LiveTour = (() => {
       try { window.sessionStorage?.setItem(lastKey, id); } catch {}
     }
     function randomStart(prediction, includeCreators = false) {
-      const available = games.filter(g => !paused(g));
-      if (includeCreators && options.startCreator)
-        for (const id of options.creatorIds()) available.push({id});
-      // Random home visits skip the heaviest opener. Keep it in the deck
-      // for normal travel, explicit links and the last healthy fallback.
-      if (includeCreators && options.creatorIds && available.length > 1) {
-        const index=available.findIndex(game=>game.credit==="harbin");
-        if (index>=0) available.splice(index,1);
-      }
+      const valid = games.filter(g => !paused(g));
+      const available = includeCreators && options.startCreator ?
+        homePool(valid,options.creatorIds()) : valid;
       if (!available.length) return 0;
       if (lastId == null) {
         try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
@@ -1336,20 +1441,20 @@ const LiveTour = (() => {
     // stop can be prepared, and a previous session is never re-used.
     const cache = new Map();
     let cacheSize = 0;
-    async function read(game, controller, first) {
+    async function read(game, controller, first, selection = first?.entry ?? (preview ? cargoEntry(game) : undefined)) {
       if (cache.has(game)) {
         const entry = cache.get(game);
         cache.delete(game);
         cache.set(game, entry);
         return entry.files;
       }
-      const files = await (first?.files ?? Promise.all(game.files.map(file => source(game, file, controller.signal))));
+      const files = await (first?.files ?? Promise.all(game.files.map(file => source(game, file, controller.signal,selection))));
       if (!files) throw Error("Build unavailable");
       // A phone-only file cannot be a future desktop standby. Recheck
       // responsive layout before use, including after a slow pause feed.
-      if (preview && first?.entry !== cargo.phone && !controller.signal.aborted) {
+      if (preview && selection !== cargo.phone && !controller.signal.aborted) {
         const size = files.reduce((sum, s) => sum + 2 * s.length, 0);
-        const limit = 32 * 1024 * 1024;
+        const limit = (window.navigator?.deviceMemory < 4 ? 12 : 32) * 1024 * 1024;
         if (size <= limit) {
           while (cache.size >= 3 || cacheSize + size > limit) {
             const oldest = cache.keys().next().value;
@@ -1397,23 +1502,32 @@ const LiveTour = (() => {
     function mayPrepare() {
       return parked ? options.canPrepare?.() === true : canFocus();
     }
-    function fastDesktop() {
+    function canStage(game) {
       const nav = window.navigator;
       // Some browsers omit the memory hint. Only consider those desktops
       // after a fast first launch. Always honor an explicit low-memory hint.
       const memoryOK = nav?.deviceMemory >= 8 ||
         (nav?.deviceMemory == null && (active?.timing?.total ?? lastReadyMs) < 1500);
+      // Only these two reviewed games use identical scene setup on touch.
+      // Keep every other phone on the single-context path, including devices
+      // without memory/connection hints. Limit staging to a fast prior launch.
+      const touch = (game?.credit === "madrid" || game?.credit === "san-francisco") &&
+        options.nextId && nav?.deviceMemory >= 8 && nav?.connection?.effectiveType === "4g" &&
+        (active?.timing?.total ?? lastReadyMs) < 1000 &&
+        window.matchMedia?.("(pointer: coarse)").matches;
       return preview && options.prepare === true && !document.hidden && mayPrepare() &&
         nav?.hardwareConcurrency >= 8 && memoryOK &&
         !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) &&
-        window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches;
+        (touch || window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches);
     }
     function prepareScene(job, files) {
-      if (!files || job !== upcoming || !fastDesktop()) return;
+      if (!files || job !== upcoming) return;
+      if (!parked && !active?.ready) { job.pending=files; return; }
+      if (!canStage(job.game)) return;
       // Yield the first few frames to the current game. The title screen gets
       // its final dimensions before parsing, but cannot receive input.
       job.delay = setTimeout(() => {
-        if (job !== upcoming || (!parked && !active?.ready) || active?.crashed || !fastDesktop()) return;
+        if (job !== upcoming || (!parked && !active?.ready) || active?.crashed || !canStage(job.game)) return;
         try {
           const stage = job.stage = document.createElement("div");
           stage.id = "standby";
@@ -1431,7 +1545,7 @@ const LiveTour = (() => {
       if (
         active?.retired || upcoming ||
         // Touch screens can prepare verified bytes on a fast connection.
-        // Only eligible desktops may allocate a second rendering context.
+        // Only a measured fast device may allocate a second context on touch.
         (!window.matchMedia?.("(pointer: fine)").matches &&
           !(options.nextId && window.navigator?.connection?.effectiveType === "4g" &&
             window.navigator?.deviceMemory >= 4)) ||
@@ -1442,11 +1556,12 @@ const LiveTour = (() => {
         return;
       const id = options.nextId?.();
       const game = options.nextId ? games.find(g => g.id === id) : gameAt(neighbor(1));
-      if (!game || game.id === active?.id || paused(game) || (cache.has(game) && !fastDesktop())) return;
+      if (!game || game.id === active?.id || paused(game) || (cache.has(game) && !canStage(game))) return;
       const controller = new AbortController();
-      const job = upcoming = { game, controller };
-      job.files = read(game, controller).catch(() => null);
-      if (fastDesktop()) job.files.then(files => prepareScene(job, files));
+      const job = upcoming = { game, controller, entry:preview ? cargoEntry(game) : undefined };
+      job.files = read(game, controller, undefined, job.entry).catch(() => null);
+      if (job.entry!==cargo.phone && options.prepare)
+        job.files.then(files => prepareScene(job, files));
     }
     if (preview && options.prepare) {
       document.addEventListener("visibilitychange", () => {
@@ -1557,16 +1672,18 @@ const LiveTour = (() => {
       clear(outcome);
       showRetry(paused(gameAt(position)) ? pausedMessage : reason + " Try again or skip ahead.");
     }
-    async function load(at, navigation = "start", explicit = false, first) {
+    async function load(at, navigation = "start", explicit = false, first, inputAt) {
       if (!modal.open) return;
       // Include the navigation and shell in the initial cold clock.
-      const started = first ? 0 : now();
+      const started = first || (preview && options.bootClock && navigation==="start" && !hasLaunched) ? 0 :
+        (navigation==="next" || navigation==="previous") && Number.isFinite(inputAt) ? inputAt : now();
+      hasLaunched = true;
       const destination = (at + games.length) % games.length;
       const game = gameAt(destination),
         w = byId.get(game.id);
       // A phone layout, reduced data mode or loss of a fine pointer can
       // invalidate desktop controls while a game waits. Keep verified bytes.
-      if (upcoming?.stage && !fastDesktop()) dropScene(upcoming);
+      if (upcoming?.stage && !canStage(upcoming.game)) dropScene(upcoming);
       const reuse = upcoming?.game === game && !!upcoming.stage && !remote.has(game.id) && (explicit || !paused(game));
       clear("skipped", reuse);
       parked = false;
@@ -1615,12 +1732,13 @@ const LiveTour = (() => {
         if (active !== session) return;
         if (!reuse && !files) {
           if (cached) session.path = "cold";
-          files = await read(game, session.controller, first);
+          session.entry=first?.entry ?? (preview ? cargoEntry(game) : undefined);
+          files = await read(game, session.controller, first, session.entry);
         }
         if (active !== session) return;
         if (gate) await gate;
         if (active !== session) return;
-        if (first?.entry === cargo.phone && !smallScreen()) {
+        if ((first?.entry ?? cached?.entry ?? session.entry) === cargo.phone && !smallScreen()) {
           files = await read(game, session.controller);
           if (active !== session) return;
         }
@@ -1646,12 +1764,16 @@ const LiveTour = (() => {
           session.retireTimer = setTimeout(() => release(session), 15000);
         } else screen.replaceChildren(makeFrame(session, game, files, false));
         focus();
+        // Start the next verified transfer during this world's graphics work.
+        // Never compile a second scene until the foreground game is usable.
+        if (options.nextId && preview && !reuse) warm();
       } catch {
         if (active === session) fail(session.frame ? "startup_error" : "download_error");
       }
     }
     function start(id) {
-      let first = opening;
+      const sample = opening?.sample;
+      let first = opening?.creator ? undefined : opening;
       opening = undefined;
       if (first) {
         clearTimeout(first.timer);
@@ -1664,7 +1786,7 @@ const LiveTour = (() => {
       const at = id == null ? 0 : games.findIndex((g) => g.id === id);
       if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
-      const draw = id == null ? randomStart(first?.sample,true) : 0;
+      const draw = id == null ? randomStart(sample,true) : 0;
       if (typeof draw === "string") {
         first?.controller.abort();
         first = undefined;
@@ -1699,6 +1821,7 @@ const LiveTour = (() => {
     // The directory and the keyboard share one route controller. The
     // standalone catalog still uses its own pinned-only navigation.
     function park() {
+      hasLaunched=true;
       if (!modal.open) modal.showModal();
       cancelWarmup();
       clear();
@@ -1706,11 +1829,11 @@ const LiveTour = (() => {
       $("loading").hidden = true;
       $("retry").hidden = true;
     }
-    function visit(id, action) {
+    function visit(id, action, inputAt) {
       const at = games.findIndex(g => g.id === id);
       if (at < 0) return;
       if (!modal.open) return start(id);
-      return load((at - offset + games.length) % games.length, action, action === "start");
+      return load((at - offset + games.length) % games.length, action, action === "start", undefined, inputAt);
     }
     function advance() {
       if (modal.open && options.step) return options.step("next");
@@ -1797,6 +1920,10 @@ const LiveTour = (() => {
               release(selected);
               if (selected === active && !upcoming) warm();
             }, 150);
+          } else if (upcoming?.pending) {
+            const files=upcoming.pending;
+            upcoming.pending=null;
+            prepareScene(upcoming,files);
           } else warm();
           if (document.activeElement === next || document.activeElement === active.frame)
             focus();
@@ -1812,7 +1939,9 @@ const LiveTour = (() => {
       const rebase = pendingOpener && active?.navigation === "start" && !active.explicit &&
         !active.ready && remote.has(active.id);
       if (rebase) undoPendingOpener();
-      if (modal.open && !available() && !options.hasAlternatives?.()) {
+      // A direct creator link may stay open during a local outage. An ordinary
+      // homepage visit still falls back to the catalog if all pins are down.
+      if (modal.open && !available() && !(parked && options.hasAlternatives?.())) {
         leave();
         if (preview) location.replace("/catalog.html");
       } else if (active && remote.has(active.id)) {
@@ -1866,6 +1995,6 @@ const LiveTour = (() => {
       },
     };
   }
-  return { create, lineup, cargo, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
+  return { create, lineup, cargo, harbin, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = LiveTour;

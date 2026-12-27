@@ -153,6 +153,9 @@ async function check(browser, mobile) {
     assert(audit.fits && !audit.empty && !audit.placeholders);
     console.log(label,"verified",audit.photos,"decoded covers across",audit.count,"results");
     await proof("directory");
+    await act(page.locator('#results [aria-current="true"]'));
+    assert(await original.evaluate(el=>el===document.querySelector("#screen iframe")),"active tile reloaded Madrid");
+    await act(logo);
     await act(query);
     await query.fill("san f");
     assert(await page.locator("#results .card img").count()>=14);
@@ -254,7 +257,7 @@ async function check(browser, mobile) {
       });
       await failure.goto(url);
       await act(failure.locator("#leave"));
-      const recovered=failure.locator('.links [data-world="'+firstId+'"]');
+      const recovered=failure.locator('.gallery .noCover[data-world="'+firstId+'"]');
       await recovered.waitFor();
       assert.equal(await recovered.locator("img, .thumb, .placeholder").count(),0);
       assert.equal(await failure.locator('#results [data-world]').count(),audit.count);

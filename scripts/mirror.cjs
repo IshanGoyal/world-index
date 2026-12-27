@@ -96,7 +96,15 @@ function cargoEntries(html) {
 }
 
 function writeEntries(stage, verified, manifest) {
-  const { cargo } = require("../src/player.js");
+  const { cargo, harbin } = require("../src/player.js");
+  if (verified.has(harbin.original)) {
+    const { variant, blob } = require("./harbin.cjs");
+    const bytes = variant(verified.get(harbin.original));
+    const hash = blob(bytes);
+    assert.equal(hash, harbin.variant, "Unreviewed Harbin variant");
+    writeFileSync(join(stage, hash + ".bin"), bytes, {flag:"wx"});
+    manifest.variants = { [harbin.original]:{ planting:{ hash, bytes:bytes.length } } };
+  }
   if (!verified.has(cargo.original)) return;
   const entries = cargoEntries(verified.get(cargo.original).toString("utf8"));
   const metadata = {};
@@ -107,7 +115,7 @@ function writeEntries(stage, verified, manifest) {
     writeFileSync(join(stage, hash + ".bin"), bytes, {flag:"wx"});
     metadata[name] = {hash,bytes:bytes.length};
   }
-  manifest.variants = { [cargo.original]:metadata };
+  manifest.variants = { ...manifest.variants, [cargo.original]:metadata };
 }
 
 async function mirror(output, { data = inputs(), request = fetch, cap = limits } = {}) {

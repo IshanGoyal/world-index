@@ -128,7 +128,7 @@
       if (timing && actions.has(timing.action) &&
           ["primed","preparing","cached","prefetch","cold"].includes(timing.path) &&
           [timing.download,timing.graphics].every(n=>Number.isFinite(n)&&n>=0)) {
-        const bucket = n => n<100?"under_100ms":n<500?"100-500ms":n<1000?"500ms-1s":
+        const bucket = n => n<100?"under_100ms":n<200?"100-200ms":n<500?"200-500ms":n<1000?"500ms-1s":
           n<2000?"1-2s":n<5000?"2-5s":"5s+";
         Object.assign(metrics, {action:timing.action, path:timing.path,
           transfer:bucket(timing.download), graphics:bucket(timing.graphics), switchTime:bucket(ms)});
