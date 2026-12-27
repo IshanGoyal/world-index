@@ -1,4 +1,4 @@
-name: Profile the network cost of the six openers
+name: Check production arrivals after opening-five rollout
 on:
   push:
     branches: [qa/live-starts-dec27]
@@ -20,4 +20,4 @@ jobs:
       - name: Measure fresh Chrome visits through a gameplay change
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/verify-openers.cjs "${{ matrix.device }}" 6
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/home-cold.cjs "${{ matrix.device }}" 15
