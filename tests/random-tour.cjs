@@ -7,8 +7,8 @@ const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const {readFileSync} = require("node:fs");
 const {setTimeout:tick} = require("node:timers/promises");
-const {deck,link,address} = require("../play/travel.js");
-const {approvals,validity} = require("../src/hosted.js");
+const {deck,link,address,mixer} = require("../play/travel.js");
+const {approvals,validity,extend} = require("../src/hosted.js");
 const {lineup} = require("../src/player.js");
 const now = Math.max(...approvals.map(a=>validity(a).checked));
 const pins = lineup.filter(g=>!g.disabled).map(g=>g.id);
@@ -75,7 +75,49 @@ test("shared trips travel between creator fragments and pinned paths without los
 });
 
 const source=file=>readFileSync(require.resolve("../"+file),"utf8");
-function shell(opener,storage,coarse=false){
+
+test("seeded full tours vary activity and geography without saving repeated activities for the end",()=>{
+  const worlds=JSON.parse(source("data/catalog.js").split("const catalog = ")[1].trim().replace(/;$/,"")).worlds;
+  extend(worlds,now);
+  const byId=new Map(worlds.map(w=>[w.id,w]));
+  function simulate(roster, mode){
+    let seed=3968719;
+    const draw=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32);
+    const mix=mode==="uniform" ? null : mixer(byId,{pins,canPrime:()=>mode==="desktop"});
+    const stats={same:0,firstSame:0,lastSame:0,country:0,preparable:0};
+    for(let lap=0;lap<128;lap++){
+      const trip=deck(()=>roster,draw,()=>ids,mix?.next);
+      const path=new Set();
+      let prior;
+      for(let i=0; i<roster.length; i++){
+        const id=i ? trip.peek() : mix ? mix.opener(roster,draw()) : roster[Math.floor(draw()*roster.length)];
+        const w=byId.get(id);
+        path.add(id);
+        trip.arrive(id,i?"next":"start");
+        if(prior && prior.modes[0]===w.modes[0]){
+          stats.same++;
+          if(i<5)stats.firstSame++;
+          if(i>=roster.length-5)stats.lastSame++;
+        }
+        if(w.country && w.country===prior?.country)stats.country++;
+        if(i && i<5 && pins.includes(id))stats.preparable++;
+        prior=w;
+      }
+      assert.deepEqual(path,new Set(roster));
+    }
+    return stats;
+  }
+  for(const [roster,mode] of [[ids,"desktop"],[touchPool,"touch"]]){
+    const base=simulate(roster,"uniform"), result=simulate(roster,mode);
+    assert(result.same<base.same/2);
+    assert(result.firstSame<base.firstSame);
+    assert(result.lastSame<base.lastSame);
+    assert(result.country<base.country);
+    if(mode==="desktop")assert(result.preparable>base.preparable);
+  }
+});
+
+function shell(opener,storage,coarse=false,sample){
   const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
   function node(){
     return {
@@ -107,6 +149,7 @@ function shell(opener,storage,coarse=false){
     fetch:async()=>({ok:true,arrayBuffer:async()=>data}),
     setTimeout:()=>0,clearTimeout(){},setInterval(){},
   });
+  if(sample!==undefined)context.Math=Object.assign(Object.create(Math),{random:()=>sample});
   for(const file of ["src/player.js","play/travel.js","data/catalog.js","src/search.js","play/art.js","src/hosted-list.js","src/hosted.js"]){
     vm.runInContext(source(file),context,{filename:file});
   }
@@ -172,6 +215,17 @@ for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame
     for(let i=0;i<ids.length;i++)assert.equal(await move(true),path.pop());
   });
 }
+
+test("pins and creator openings remain reachable on touch, with actual pin order at the low end of the draw",()=>{
+  const {$}=shell(undefined,undefined,true,0);
+  for(const id of pins){
+    assert.equal($("player").dataset.world,id);
+    $("liveNext").onclick();
+  }
+  const last=shell(undefined,undefined,true,0.999999);
+  assert.equal(last.$("player").dataset.world,touchPool.at(-1));
+  assert.equal(shell(creators.at(-1).id,undefined,true,0).$("player").dataset.world,creators.at(-1).id);
+});
 
 test("fresh home visits exhaust the approved opener pool and keep explicit links intact",()=>{
   const values=new Map(), store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};

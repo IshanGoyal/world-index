@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['src/player.js', 'src/hosted.js', 'src/hosted-list.js', 'tests/random-tour-browser.cjs', 'play/play.js', 'play/play.css', 'tests/instant-browser.cjs', 'tests/cold-browser.cjs', '.github/workflows/instant.yml']
+    paths: ['src/player.js', 'src/hosted.js', 'src/hosted-list.js', 'tests/random-tour-browser.cjs', 'play/play.js', 'play/travel.js', 'play/play.css', 'tests/browser.cjs', 'tests/instant-browser.cjs', 'tests/cold-browser.cjs', 'tests/switch-browser.cjs', '.github/workflows/instant.yml']
 permissions:
   contents: read
 concurrency:
@@ -40,7 +40,7 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Compare with the base player in fresh browsers
+      - name: Compare immediate switches and cold starts in fresh browsers
         run: |
           git show HEAD^1:src/player.js > "$RUNNER_TEMP/base-player.js"
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
@@ -49,4 +49,5 @@ jobs:
           python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/cold.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
+          MIRROR_ONLY=1 NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/switch-browser.cjs "${{ matrix.device }}" "$RUNNER_TEMP/base-player.js"
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/cold-browser.cjs "${{ matrix.device }}" "$RUNNER_TEMP/base-player.js"

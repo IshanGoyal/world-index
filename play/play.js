@@ -37,11 +37,31 @@
     return;
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
+  const mix=Travel.mixer(byId,{
+    pins:ids,
+    canPrime:()=>player.canPrime?.()
+  });
+  function launchError(id){
+    if(!document.hidden && window.navigator?.onLine!==false && !LiveTour.paused().includes(id)) mix.failed(id);
+  }
   const hosted = hasHosted
     ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
         step, menu:()=>setMenu(true),
-        status:(id,status)=>window.TourStats?.creatorStatus?.(id,status),
-        frame:(id,ms)=>window.TourStats?.frame?.(id,ms)
+        status:(id,status)=>{
+          // Retrying an embed is a new foreground request. Discard a pin
+          // still preparing behind it and retain the same reserved ID.
+          if(status==="retry" && hosted.open && active?.id===id)player.park();
+          if(status==="error")launchError(id);
+          window.TourStats?.creatorStatus?.(id,status);
+        },
+        frame:(id,ms)=>{
+          // Yield to the newly visible frame. Its load event says nothing
+          // about gameplay. A retry or another jump invalidates this work.
+          const resume=()=>{if(active?.id===id && hosted.frameLoaded)prepareNext();};
+          if(window.requestIdleCallback)window.requestIdleCallback(resume,{timeout:500});
+          else setTimeout(resume,100);
+          window.TourStats?.frame?.(id,ms);
+        }
       })
     : {count:0,has:()=>false,ids:()=>[],prepare(){},close(){},start:()=>false};
   const playable = w => live(w) || hosted.has(w.id);
@@ -422,6 +442,9 @@
       }
       if(hosted.open) $("liveNext").focus({preventScroll:true});
       else player.focus();
+      // A directory selection can replace the current game synchronously.
+      // Wait for that selection before resuming any background work.
+      Promise.resolve().then(prepareNext);
       return;
     }
     if(document.pointerLockElement)document.exitPointerLock?.();
@@ -464,7 +487,7 @@
   // Restrict random picks, including warmup. Never rewrite a shared link,
   // manual directory selection or history just because it needs a keyboard.
   const pins=()=>ids.filter(id=>player.eligible(id));
-  const trip=Travel.deck(()=>[...pins(),...creatorPool()],Math.random,()=>[...pins(),...hosted.ids()]);
+  const trip=Travel.deck(()=>[...pins(),...creatorPool()],Math.random,()=>[...pins(),...hosted.ids()],mix.next);
   coarse.addEventListener?.("change",()=>{
     if(dir.hidden)rendered=false;
     else {
@@ -478,6 +501,12 @@
     hosted.prepare(id);
     return id;
   }
+  function prepareNext(){
+    if(!active || document.hidden || !dir.hidden || !$("copy").hidden)return;
+    if(hosted.open && !hosted.frameLoaded)return;
+    if(ids.includes(reserve()))player.prepare();
+  }
+  document.addEventListener("visibilitychange",prepareNext);
   function step(action){
     if(!dir.hidden || !$("copy").hidden)return;
     const id=action==="previous"?trip.back():trip.peek();
@@ -505,13 +534,16 @@
     $("original").href=w.url;
     $("original").setAttribute("aria-label","Open "+w.name+" in a new tab");
     $("credits").hidden=true;
+    // Reserve a destination now, but do not compete with the foreground
+    // creator for bandwidth or graphics until its frame has loaded.
     reserve();
-    player.prepare();
     return true;
   }
   const player=LiveTour.create(catalogById,$,{
     preview:true,prepare:true,order:ids,canFocus:()=>!hosted.open && dir.hidden && $("copy").hidden,
     creatorIds:creatorPool, startCreator:id=>visit(id),
+    chooseOpener:mix.opener,
+    onFail:w=>launchError(w.id),
     onScene:showScene,
     onRoster(){
       refreshCount();
@@ -523,8 +555,12 @@
     nextId:reserve,
     step,
     hasAlternatives:()=>hosted.count>0,
-    canPrepare:()=>dir.hidden && $("copy").hidden,
+    canPrepare:()=>hosted.frameLoaded && !document.hidden && dir.hidden && $("copy").hidden,
     onReady(w,timing){
+      if(!document.hidden)mix.ready(w.id,timing.total);
+      // A connection hint for a creator doesn't require a second scene.
+      // This also covers phones where pin prefetch is unavailable.
+      if(!document.hidden && dir.hidden && $("copy").hidden)reserve();
       passport.stamp(w.id);
       if(!dir.hidden && !pass)markCurrent();
       if(!dir.hidden && pass)render();

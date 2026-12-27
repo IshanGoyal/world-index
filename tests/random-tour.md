@@ -13,3 +13,11 @@ Each device profile covers two complete forward laps from a known opener, follow
 Each switch must finish in **less than 2,000 ms**. The stopwatch starts before the input command, so it includes focus transfer and test-driver overhead. It stops at the selected pin’s fresh `world-ready` signal with the loader hidden and iframe visible, or at a matching visible fixture control rendered inside the selected creator frame. Cold page navigation is excluded. The test never treats an iframe load, preview image or loading screen as a ready game.
 
 Results use separate labels for pin fixtures, creator fixtures and measured mirror pins. A fixture pass establishes navigation and shell overhead only. Real creator gameplay and real-device speeds still need independent verification.
+
+The foreground check holds a resource open on an isolated creator page that handles Tab itself. It verifies that no speculative game downloads start during the pending navigation. After the directory closes, the test waits for preparation and uses the visible Next button. Promotion must keep the same iframe and Back must return to the creator.
+
+## Measuring switch latency
+
+On a `perf/` pull request the desktop and touch jobs compare two fresh Chromium processes on the same runner using verified game files from the local mirror. The previous and proposed players use the same page, route order and input script. The comparison advances immediately after the current game's control check. It does not wait for the next scene to be prepared.
+
+The **Player** column measures time until the player signals readiness. **Controls** includes the automation driver, visibility and geometry checks. **Exercise** also includes the scripted interaction, which may contain several steps. Some touch probes only dispatch a tap. Each job reports cold navigation separately. The prepared desktop test measures the best case after staging, so keep it separate from the immediate switches.

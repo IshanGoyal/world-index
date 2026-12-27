@@ -82,18 +82,19 @@ const HostedPlayer = (() => {
     }
     const $ = id => document.getElementById(id);
     const modal = $("hosted"), screen = $("hostedScreen"), details = $("hostedDetails"), status = $("hostedStatus");
-    let active, wrapper, timer, expiry, connection;
+    let active, wrapper, timer, expiry, connection, frameLoaded=false;
     // Reserve one connection, never an executing hidden creator game.
     // No asset request, referrer, form submission or credentials.
     function prepare(id) {
-      const target = has(id) ? new URL(games.get(id).hostedUrl).origin : "";
-      if (connection?.href === target + "/") return;
+      const nav = window.navigator;
+      const allowed = nav && !document.hidden && nav.onLine !== false && !nav.webdriver &&
+        !nav.globalPrivacyControl && nav.doNotTrack !== "1" && window.doNotTrack !== "1" &&
+        !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType);
+      const target = allowed && has(id) ? new URL(games.get(id).hostedUrl).origin : "";
+      if (target && connection?.href === target + "/") return;
       connection?.remove();
       connection = null;
-      const nav = window.navigator;
-      if (!target || document.hidden || !nav || nav.webdriver || nav.globalPrivacyControl ||
-          nav.doNotTrack === "1" || nav.connection?.saveData ||
-          /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType)) return;
+      if (!target) return;
       connection = document.createElement("link");
       connection.rel = "preconnect";
       connection.href = target;
@@ -116,6 +117,7 @@ const HostedPlayer = (() => {
       $("hostedMore").textContent = "Controls";
     }
     function clear() {
+      frameLoaded=false;
       clearTimeout(timer);
       clearTimeout(expiry);
       loading(false);
@@ -187,7 +189,10 @@ const HostedPlayer = (() => {
         child.addEventListener("error", failed);
         child.addEventListener("load", () => {
           if (wrapper !== box) return;
+          if (!has(active.id)) return guard();
           // Cross-origin load events also fire for blocked content.
+          // This only releases speculative work waiting on the foreground request.
+          frameLoaded=true;
           clearTimeout(timer);
           loading(false);
           status.textContent = "";
@@ -258,6 +263,7 @@ const HostedPlayer = (() => {
       guard();
     });
     return {start, close:leave, collapse:()=>expand(false), prepare, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
+      get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};
   }
 

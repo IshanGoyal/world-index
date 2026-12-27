@@ -540,19 +540,22 @@ const LiveTour = (() => {
     });
   }
 
-  // Prepare GPU resources using the exact, pinned desktop builds.
-  // Unmatched builds take the normal title-screen path.
-  function prepaint(game, html, script) {
+  // Reuse the requested level where possible, prepainting GPU resources
+  // only in a staged desktop build. Unmatched games keep their own title.
+  function prepaint(game, html, script, staged) {
     const original = {html, script};
     if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
       const load = "s=re.load(i,";
       const first = "ys(wf,{";
       if (!html.includes(load) || !html.includes(first)) return original;
-      // Load the real Free Dig level directly into the title state. c1 loads
-      // the renderer; draw does no simulation. Reuse that exact level on the
-      // first Free click, retaining the native start, HUD and clock reset.
+      // Build the requested Free Dig level once instead of generating a
+      // throwaway title level too. Only standby prepaints the cab. In both
+      // paths keep the real Free click, start, HUD and clock reset.
+      const prepare = staged ? "if(c1()){Ee.draw();ttPrepared=re.state}" : "ttPrepared=re.state";
       html = html.replace(load, 's=e==="free"&&ttPrepared&&ttPrepared===re.state?(ttPrepared=null,re.state):re.load(i,')
-        .replace(first, 'var ttPrepared;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});if(c1()){Ee.draw();ttPrepared=re.state}}else ys(wf,{');
+        .replace(first, 'var ttPrepared;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});'+prepare+'}else ys(wf,{');
+    } else if (!staged) {
+      return original;
     } else if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
       // Replace the first desktop title draw with the real cab lens at t=0.
       // The title remains active. No playForTools(), focus, dispatch or audio.
@@ -671,6 +674,13 @@ const LiveTour = (() => {
   function machineLaunch(game, html, staged) {
     const software = '(()=>{try{const x=i.getExtension("WEBGL_debug_renderer_info");return !!x&&/swiftshader|llvmpipe|software/i.test(i.getParameter(x.UNMASKED_RENDERER_WEBGL))}catch{return false}})()';
     if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
+      // Transform only the renderer script. The rest is mostly embedded
+      // media and licenses. Recopying those for every replacement turns a
+      // 1.56 MB script edit into repeated scans of a 9.66 MB document.
+      const original = html;
+      const end = html.indexOf("<!-- touch ready -->");
+      const start = end < 0 ? -1 : html.lastIndexOf("<script>", end);
+      if (start >= 0) html = html.slice(start,end);
       // The native play button already draws the cab. On cold entry, avoid a
       // full render from the unused berth camera. Keep the staged cab draw.
       if (!staged) html = html.replace(',ae(),We("loading").remove(),requestAnimationFrame(Xe)',
@@ -700,6 +710,7 @@ const LiveTour = (() => {
         html = html.replace(phone, 'const ttCPU='+software+';a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
           .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.8:Do.pixelRatio;function H()');
       }
+      if (start >= 0) html = original.slice(0, start) + html + original.slice(end);
     } else if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
       // Keep the authored scene, material colors, work lights, HUD and
       // excavation geometry. Skip the dynamic shadow pass, its scene walk,
@@ -719,8 +730,8 @@ const LiveTour = (() => {
     return html;
   }
 
-  function page(game, [html, script, three, map], key, origin, preview = false, staged = false) {
-    if (preview && staged) ({html, script} = prepaint(game, html, script));
+  function adapt(game, [html, script, three, map], preview, staged) {
+    if (preview) ({html, script} = prepaint(game, html, script, staged));
     if (preview) html = machineLaunch(game, html, staged);
     if (preview && game.credit === "madrid" && game.ref === "883c945be82dd6646456d1fab8532ccd1c35237f") {
       // setStyle already paints the city. The embedded game has no web fonts.
@@ -831,8 +842,13 @@ const LiveTour = (() => {
     // splash screens, preserving each game's loading checks and control path.
     if (preview && game.credit === "harbin") {
       if (game.ref === "a82d82b9c3828b111ec33c560c84d3c1a4b4d946") html = prepareCampus(html, staged);
+      // On a direct entry the host already paints a loading view. Yield
+      // between construction stages without waiting for nine vsyncs on an
+      // overloaded GPU. Keep the paced background build and real first draw.
+      const handoff = !staged && game.ref === "a82d82b9c3828b111ec33c560c84d3c1a4b4d946"
+        ? "(globalThis.scheduler?.yield?.()??Rc())" : "Rc()";
       html = html
-        .replace("this.hud.setProgress(h,d),await Rc(),await Rc()", "this.hud.setProgress(h,d),await Rc()")
+        .replace("this.hud.setProgress(h,d),await Rc(),await Rc()", "this.hud.setProgress(h,d),await "+handoff)
         .replace("</head>", "<style>#loading.fade-out{display:none!important}</style></head>");
     }
     if (game.credit === "hong-kong") {
@@ -856,6 +872,10 @@ const LiveTour = (() => {
         () => `<script type="module">${moduleCode}\n</script>`,
       );
     }
+    return html;
+  }
+
+  function bind(game, html, key, origin, preview, staged) {
     const policy =
       "default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; worker-src blob: data:; connect-src data: blob:";
     const args = JSON.stringify([origin === "null" ? "*" : origin, key, game.start, preview, staged]);
@@ -865,6 +885,10 @@ const LiveTour = (() => {
       () =>
         `<head><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="no-referrer"><script>(${relay})(...${args});${touch}</script>`,
     );
+  }
+
+  function page(game, files, key, origin, preview = false, staged = false) {
+    return bind(game, adapt(game, files, preview, staged), key, origin, preview, staged);
   }
 
   function create(byId, $, options = {}) {
@@ -889,7 +913,7 @@ const LiveTour = (() => {
       const target = preview && !active?.ready ? next : active?.frame ?? next;
       if (modal.open && canFocus()) target.focus({ preventScroll: true });
     };
-    let parked = false, lastReadyMs;
+    let parked = false, parkRequested = false, lastReadyMs;
     let position = 0,
       offset = 0,
       lastId,
@@ -933,7 +957,10 @@ const LiveTour = (() => {
       // Manual travel is a preference only. Never skip the final unseen
       // opener or repeat the last opener just because somebody pressed Tab.
       if (pool.length > 1) pool = pool.filter(g => g.id !== lastId);
-      const game = pool[Math.floor(sample * pool.length)];
+      // The home shuffle can rank unseen starters. Its pick must still be
+      // a member of this draw, including after a late health update.
+      const choice = options.chooseOpener?.(pool.map(game => game.id), sample, last);
+      const game = pool.find(g => g.id === choice) ?? pool[Math.floor(sample * pool.length)];
       seen.add(game.id);
       return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };
     }
@@ -987,34 +1014,38 @@ const LiveTour = (() => {
       return (position + direction + games.length) % games.length;
     }
 
-    // Only verified source strings can survive a visit. At most one upcoming
-    // stop can be prepared, and a previous session is never re-used.
+    // Only verified source and inert, keyless markup can survive a visit.
+    // Charge both strings in full, even when an engine shares backing data.
     const cache = new Map();
     let cacheSize = 0;
+    const limit = 32 * 1024 * 1024;
+    function remember(game, entry) {
+      if (cache.has(game)) {
+        cacheSize -= cache.get(game).size;
+        cache.delete(game);
+      }
+      if (entry.size > limit) return;
+      while (cache.size >= 3 || cacheSize + entry.size > limit) {
+        const oldest = cache.keys().next().value;
+        cacheSize -= cache.get(oldest).size;
+        cache.delete(oldest);
+      }
+      cache.set(game, entry);
+      cacheSize += entry.size;
+    }
     async function read(game, controller) {
       if (cache.has(game)) {
         const entry = cache.get(game);
         cache.delete(game);
         cache.set(game, entry);
-        return entry.files;
+        return entry;
       }
       const files = await Promise.all(game.files.map((file) => source(game, file, controller.signal)));
-      if (preview && !controller.signal.aborted) {
-        const size = files.reduce((sum, s) => sum + 2 * s.length, 0);
-        const limit = 32 * 1024 * 1024;
-        if (size <= limit) {
-          while (cache.size >= 3 || cacheSize + size > limit) {
-            const oldest = cache.keys().next().value;
-            cacheSize -= cache.get(oldest).size;
-            cache.delete(oldest);
-          }
-          cache.set(game, { files, size });
-          cacheSize += size;
-        }
-      }
-      return files;
+      const entry = {files, size:files.reduce((sum, s) => sum + 2 * s.length, 0)};
+      if (preview && !controller.signal.aborted) remember(game, entry);
+      return entry;
     }
-    function makeFrame(target, game, files, staged) {
+    function makeFrame(target, game, entry, staged) {
       const frame = target.frame = document.createElement("iframe");
       target.key = crypto.randomUUID();
       frame.setAttribute(
@@ -1027,16 +1058,25 @@ const LiveTour = (() => {
         frame.height = screen.clientHeight;
       }
       frame.title = byId.get(game.id).name;
-      frame.srcdoc = page(game, files, target.key, location.origin, preview, staged);
+      frame.srcdoc = staged || entry.html == null
+        ? page(game, entry.files, target.key, location.origin, preview, staged)
+        : bind(game, entry.html, target.key, location.origin, preview, false);
       return frame;
+    }
+    function cancelPending(job) {
+      if (!job) return;
+      if (job.idle != null) window.cancelIdleCallback?.(job.idle);
+      if (job.raf != null) window.cancelAnimationFrame(job.raf);
+      if (job.delay != null) clearTimeout(job.delay);
+      job.raf = job.delay = job.idle = null;
     }
     function dropScene(job) {
       if (!job) return;
-      if (job.delay) clearTimeout(job.delay);
+      cancelPending(job);
       if (job.limit) clearTimeout(job.limit);
       job.stage?.remove();
       job.stage = job.frame = null;
-      job.primed = false;
+      job.smooth = job.primed = false;
     }
     function cancelWarmup() {
       const job = upcoming;
@@ -1047,41 +1087,115 @@ const LiveTour = (() => {
     // The main player can also be showing a separately sandboxed creator.
     // That slot never receives a pinned-build message key or a ready signal.
     function mayPrepare() {
-      return parked ? options.canPrepare?.() === true : canFocus();
+      return parked ? parkRequested && options.canPrepare?.() === true : canFocus();
     }
-    function fastDesktop() {
+    // A creator closes just before promotion. Its frame-load flag gates
+    // background work only, never reuse of an already prepared document.
+    function primePlan() {
       const nav = window.navigator;
-      // Some browsers omit the memory hint. Only consider those desktops
-      // after a fast first launch. Always honor an explicit low-memory hint.
-      const memoryOK = nav?.deviceMemory >= 8 ||
-        (nav?.deviceMemory == null && (active?.timing?.total ?? lastReadyMs) < 1500);
-      return preview && options.prepare === true && !document.hidden && mayPrepare() &&
-        nav?.hardwareConcurrency >= 8 && memoryOK &&
-        !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) &&
-        window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches;
+      if (!preview || options.prepare !== true || document.hidden || !(nav?.hardwareConcurrency >= 4) ||
+          nav.connection?.saveData || /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) ||
+          !window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches) return;
+      if (nav.hardwareConcurrency < 8) {
+        if (nav.deviceMemory >= 8 && window.requestAnimationFrame && window.cancelAnimationFrame &&
+            window.requestIdleCallback && window.cancelIdleCallback) return "sample";
+        return;
+      }
+      // Only larger desktops can use a quick launch in place of a missing
+      // memory hint. Never override a reported low-memory value.
+      const fastLaunch = (active?.timing?.total ?? lastReadyMs) < 1500;
+      if (nav.deviceMemory >= 8 || (nav.deviceMemory == null && fastLaunch)) return "direct";
     }
-    function prepareScene(job, files) {
-      if (!files || job !== upcoming || !fastDesktop()) return;
+    function canPrime() {
+      const plan = primePlan();
+      return plan === "direct" || (plan === "sample" && !!upcoming?.smooth);
+    }
+    // Only sample the host while one verified pin is already reserved.
+    // A busy foreground frame, hidden tab or late idle callback leaves
+    // the player on its single-context path. No samples leave this scope.
+    function sampleCapacity(job, mount) {
+      let first, previous, intervals = 0;
+      function visible() {
+        return job === upcoming && job.delay != null && !active?.crashed &&
+          mayPrepare() && primePlan() === "sample";
+      }
+      function step() {
+        job.raf = null;
+        const time = now();
+        if (!visible() || (previous != null && time - previous > 32)) return cancelPending(job);
+        first ??= time;
+        previous = time;
+        if (time - first < 600) {
+          if (++intervals > 200) return cancelPending(job);
+          job.raf = window.requestAnimationFrame(step);
+          return;
+        }
+        if (time - first > intervals * 20) return cancelPending(job);
+        job.idle = window.requestIdleCallback(deadline => {
+          job.idle = null;
+          if (!visible() || now() - previous > 45 || deadline.didTimeout ||
+              deadline.timeRemaining() < 10) return cancelPending(job);
+          cancelPending(job);
+          job.smooth = true;
+          mount();
+        });
+      }
+      job.spent = true;
+      job.delay = setTimeout(() => cancelPending(job), 2000);
+      job.raf = window.requestAnimationFrame(step);
+    }
+    function prepareScene(job, entry) {
+      if (!entry?.files || job !== upcoming || job.delay != null || job.idle != null ||
+          job.stage || job.spent || !mayPrepare()) return;
+      const plan = primePlan();
+      if (!plan) {
+        // Single-context devices may move the expensive, deterministic text
+        // rewrites off the Tab path. The HTML stays inert until a user visit
+        // binds a fresh key and installs the policy in a new opaque sandbox.
+        if (!window.requestIdleCallback || entry.html != null ||
+            2 * entry.size > limit || cache.get(job.game) !== entry) return;
+        job.idle = window.requestIdleCallback(deadline => {
+          job.idle = null;
+          if (job !== upcoming || active?.crashed || !mayPrepare() || primePlan() || document.hidden ||
+              window.navigator?.connection?.saveData || cache.get(job.game) !== entry ||
+              deadline.timeRemaining() < 12) return;
+          try {
+            const html = adapt(job.game, entry.files, true, false);
+            const size = entry.size + 2 * html.length;
+            if (size > limit) return;
+            // Keep the verified inputs too. A later desktop visit can
+            // become eligible for prepainting after a quick first launch.
+            const prepared = {files:entry.files, html, size};
+            remember(job.game, prepared);
+            job.files = Promise.resolve(prepared);
+          } catch { /* A failed optimization keeps the verified originals. */ }
+        });
+        return;
+      }
       // Yield the first few frames to the current game. The title screen gets
       // its final dimensions before parsing, but cannot receive input.
-      job.delay = setTimeout(() => {
-        if (job !== upcoming || (!parked && !active?.ready) || active?.crashed || !fastDesktop()) return;
+      function mount() {
+        job.delay = null;
+        if (job !== upcoming || (!parked && !active?.ready) || active?.crashed || !mayPrepare() || !canPrime()) return;
+        job.spent = true;
         try {
           const stage = job.stage = document.createElement("div");
           stage.id = "standby";
           stage.inert = true;
           stage.setAttribute("aria-hidden", "true");
-          stage.append(makeFrame(job, job.game, files, true));
+          stage.append(makeFrame(job, job.game, entry, true));
           screen.before(stage);
           job.limit = setTimeout(() => {
             if (job === upcoming) dropScene(job);
           }, 90000);
         } catch { dropScene(job); }
-      }, parked || active?.timing?.total < 1500 ? 120 : 350);
+      }
+      if (plan === "sample") sampleCapacity(job, mount);
+      else job.delay = setTimeout(mount, parked || active?.timing?.total < 1500 ? 120 : 350);
     }
     function warm() {
       if (
-        active?.retired || upcoming ||
+        active?.retired || active?.crashed || !mayPrepare() ||
         // Touch screens can prepare verified bytes on a fast connection.
         // Only eligible desktops may allocate a second rendering context.
         (!window.matchMedia?.("(pointer: fine)").matches &&
@@ -1094,11 +1208,21 @@ const LiveTour = (() => {
         return;
       const id = options.nextId?.();
       const game = options.nextId ? games.find(g => g.id === id) : gameAt(neighbor(1));
-      if (!game || game.id === active?.id || paused(game) || (cache.has(game) && !fastDesktop())) return;
+      if (upcoming && (upcoming.game !== game || paused(upcoming.game))) cancelWarmup();
+      if (upcoming) {
+        // A menu can cover the player between the fetch and its timer.
+        // Reuse the same request on resume without starting a second scene.
+        const job = upcoming;
+        if (primePlan() && job.delay == null && !job.spent)
+          job.files.then(files => prepareScene(job, files));
+        return;
+      }
+      if (!game || game.id === active?.id || paused(game) ||
+          (cache.get(game)?.html != null && !primePlan())) return;
       const controller = new AbortController();
       const job = upcoming = { game, controller };
       job.files = read(game, controller).catch(() => null);
-      if (fastDesktop()) job.files.then(files => prepareScene(job, files));
+      if (preview && options.prepare) job.files.then(entry => prepareScene(job, entry));
     }
     if (preview && options.prepare) {
       document.addEventListener("visibilitychange", () => {
@@ -1217,7 +1341,7 @@ const LiveTour = (() => {
         w = byId.get(game.id);
       // A phone layout, reduced data mode or loss of a fine pointer can
       // invalidate desktop controls while a game waits. Keep verified bytes.
-      if (upcoming?.stage && !fastDesktop()) dropScene(upcoming);
+      if (upcoming?.stage && !canPrime()) dropScene(upcoming);
       const reuse = upcoming?.game === game && !!upcoming.stage && !remote.has(game.id) && (explicit || !paused(game));
       clear("skipped", reuse);
       parked = false;
@@ -1248,7 +1372,7 @@ const LiveTour = (() => {
       if (upcoming?.game !== game) cancelWarmup();
       const cached = upcoming;
       upcoming = null;
-      if (cached?.delay) clearTimeout(cached.delay);
+      cancelPending(cached);
       const session = (active = {
         controller: cached?.controller ?? new AbortController(),
         id: game.id,
@@ -1333,6 +1457,7 @@ const LiveTour = (() => {
       cancelWarmup();
       clear();
       parked = true;
+      parkRequested = false;
       $("loading").hidden = true;
       $("retry").hidden = true;
     }
@@ -1464,8 +1589,10 @@ const LiveTour = (() => {
     });
     return {
       start, park, visit,
+      canPrime,
       prepare() {
-        if (parked && mayPrepare()) warm();
+        if (parked) parkRequested = true;
+        if ((parked || active?.ready) && mayPrepare()) warm();
       },
       eligible: id => games.some(g => g.id === id && !paused(g)),
       get available() { return available(); },

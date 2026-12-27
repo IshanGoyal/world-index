@@ -9,6 +9,75 @@ const Travel = require("../play/travel.js");
 const WorldSearch = require("../src/search.js");
 const ids = ["a", "b", "c"];
 
+test("the mixer spaces related stops and treats missing details as unknown",()=>{
+  const group = metadata => Travel.mixer(new Map([
+    ["from", metadata[0]], ["similar", metadata[1]], ["other", {}]
+  ]));
+  const pool = ["similar", "other"];
+  for (const pair of [
+    [{modes:["Drive","Fly"]},{modes:["Fly"]}],
+    [{maker:"Maker"},{maker:"Maker"}],
+    [{country:"Spain"},{country:"Spain"}],
+    [{place:"Madrid"},{place:"Madrid"}],
+    [{terms:["Campus"]},{name:"Lakeside University"}]
+  ]) {
+    const mix = group(pair);
+    assert.equal(mix.opener(pool,0.35,"from"),"other");
+    assert.equal(mix.next(pool,0.35,["from"],2),"other");
+    assert.equal(mix.next(pool,0,["from"],2),"similar","every option keeps a positive weight");
+  }
+  const blank = group([{country:"",place:""},{country:"",place:""}]);
+  assert.equal(blank.next(pool,0.35,["from"],3),"similar");
+  const walks = group([{modes:["Walk"]},{modes:["Walk"]}]);
+  assert.equal(walks.next(pool,0.35,["other","from"],3),"other");
+  assert.equal(walks.next(pool,0.35,["other","other","from"],3),"similar");
+});
+
+test("preparation, real readiness and errors influence future draws without replacing a reservation",()=>{
+  const worlds = new Map([["a",{}],["b",{}],["c",{phone:"desktop"}]]);
+  let prime=false, roster=ids.slice(), draws=0;
+  const mix=Travel.mixer(worlds,{pins:["a"],canPrime:()=>prime});
+  const trip=Travel.deck(()=>roster,()=>{draws++;return 0.6;},undefined,mix.next);
+  trip.arrive("c","start");
+  assert.equal(trip.peek(),"b");
+  prime=true;
+  assert.equal(mix.next(ids,0.6,[],1),"a");
+  assert.equal(mix.opener(ids,0.6),"b","opener cannot be preloaded");
+  assert.equal(mix.opener(ids,0.999999),"c");
+  assert.equal(trip.peek(),"b");
+  assert.equal(draws,1);
+  roster=["a","c"];
+  assert.equal(trip.peek(),"a","expired reservation is discarded");
+  assert.equal(draws,2);
+  prime=false;
+  mix.ready("a",1999);
+  assert.equal(mix.next(ids,0.45,[],5),"a");
+  mix.ready("a",2000);
+  assert.equal(mix.next(ids,0.25,[],5),"b");
+  mix.failed("a");
+  assert.equal(mix.next(ids,0.15,[],5),"b");
+  mix.ready("a",80);
+  assert.equal(mix.next(ids,0.45,[],5),"a","a ready retry recovers the preference");
+  mix.ready("b",1);
+  assert.equal(mix.next(ids,0.45,[],5),"a","creator frame timing cannot earn readiness");
+  assert.equal(Travel.deck(()=>ids,()=>0.45,undefined,()=>"outside").peek(),"b");
+});
+
+test("a device change can invalidate a plan without dropping a direct destination from Back",()=>{
+  let roster=ids;
+  const mix=Travel.mixer(new Map(ids.map(id=>[id,{}])));
+  const trip=Travel.deck(()=>roster,()=>0,()=>ids,mix.next);
+  trip.arrive("c","start");
+  assert.equal(trip.peek(),"a");
+  roster=["b"];
+  assert.equal(trip.peek(),"b");
+  trip.arrive("b","next");
+  assert.equal(trip.peek(),undefined);
+  assert.equal(trip.back(),"c");
+  trip.arrive("c","previous");
+  assert.equal(trip.peek(),"b");
+});
+
 test("deep links preserve map views, rankings and catalog queries separately from the player", () => {
   for (const hash of ["#map", "#map=new-york-city", "#map&q=SF", "#open=1", "#model=Claude", "#rank=visits", "#q=SF&open=1", "#index"])
     assert(Travel.catalogRoute(hash));
