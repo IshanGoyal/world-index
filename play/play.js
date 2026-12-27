@@ -297,9 +297,11 @@
       const ranks=new Map();
       for(const w of rows) {
         const name=WorldSearch.norm(w.name);
-        const prefix=name.startsWith(term) || [w.place,w.maker].some(s=>WorldSearch.norm(s).startsWith(term));
+        const title=name.startsWith(term);
+        const prefix=title || [w.place,w.maker].some(s=>WorldSearch.norm(s).startsWith(term));
         // Keep activity, alias and mid-title matches behind direct prefixes.
-        ranks.set(w,name===term ? -1 : (prefix ? 0 : 2)+(playable(w) ? 0 : 1));
+        // A new place such as Road to Mars must not displace a matching game title.
+        ranks.set(w,name===term ? -1 : (prefix ? 0 : 4)+(playable(w) ? 0 : 2)+(prefix && !title ? 1 : 0));
       }
       rows.sort((a,b)=>ranks.get(a)-ranks.get(b));
     }
