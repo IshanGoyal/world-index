@@ -18,7 +18,7 @@ for (const path of ["world.svg", "README.md", "SOURCES.md", "TOUR.md",
 for (const [dir, allowed] of [
   ["src", /^[\w-]+\.(?:css|js)$/],
   ["play", /^(?:play\.css|(?:redirect|travel|art|play)\.js)$/],
-  ["play/art", /^(?:(?:postcard-)?[a-f0-9]{12}\.webp|brand\.webp|runner\.png)$/],
+  ["play/art", /^(?:(?:postcard-)?[a-f0-9]{12}\.webp|bay-evening\.webp|brand\.webp|runner\.png)$/],
   ["assets/tour", /^[a-f0-9]{12}\.webp$/],
   ["data", /^catalog\.js$/],
   ["assets", /^[\w-]+\.(?:webp|svg|png|jpe?g|avif|woff2)$/],

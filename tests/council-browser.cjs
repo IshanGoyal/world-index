@@ -109,11 +109,14 @@ async function directoryTools(page) {
 
 async function checkDirectory(context, touch) {
   const page = await context.newPage();
+  let panoramas=0;
+  page.on("request",req=>{if(req.url().endsWith("/play/art/bay-evening.webp"))panoramas++;});
   await page.clock.setFixedTime(new Date(reviewTime));
   await page.goto(origin + "/#world=" + nefu.id);
   // Offline routes reject every game source. The visitor must have a way
   // to reach that specific creator directly from the failed loading state.
   await page.locator("#retry").waitFor({ state: "visible" });
+  assert.equal(panoramas,0,"Directory artwork must stay off the player startup path");
   const original = page.locator("#loadOriginal");
   await original.waitFor({ state: "visible" });
   const selected = await page.locator("#liveTitle").textContent();
@@ -123,10 +126,15 @@ async function checkDirectory(context, touch) {
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     await header(page, touch, false);
+    const frame=await page.locator("main").boundingBox();
     await act("#leave");
     await page.locator("#directory").waitFor();
     await header(page, touch, true);
     await directoryTools(page);
+    assert.deepEqual(await page.locator("main").evaluate(e=>{
+      const {x,y,width,height}=e.getBoundingClientRect();
+      return {x,y,width,height};
+    }),frame,"Browsing resized the running game");
     // Capture only the isolated directory, with all creator requests blocked.
     if(process.env.REVIEW_IMAGES==="1" && width===(touch?390:1280)){
       await page.waitForFunction(()=>!document.querySelector(".gallery .tile:not(.card)"));
@@ -151,6 +159,7 @@ async function checkDirectory(context, touch) {
     await act("#close");
     await page.locator("#directory").waitFor({ state: "hidden" });
   }
+  assert(panoramas>0,"Directory did not request the panorama");
   await act("#leave");
   const query = page.locator("#query");
   const results = page.locator("#results [data-world]");
