@@ -33,6 +33,7 @@ a611d2e180de c72e8a1ca5ab 69d974ad7edd bce6ef71780f 8724d18e9b56 9645f6f202f6 e6
 84aece4c4e21 e34b7c3b7f95 c51e0f809bf7 7da681e56ba3 a877a82d3c01 0edb36d819f1 19068000e4eb 437cab632505
 757edc90a387 a823bd2c501a cbaf088e183e e1430a32a099 e3a013f0e138
 `.trim().split(/\s+/));
+for(const id of require("../review/queue-dec27.json").targets)reviewed.add(id);
 const subjects=new Map(catalog.filter(w=>reviewed.has(w.id)).map(w=>[w.id,w]));
 for(const g of hosted)if(reviewed.has(g.id)){
   const w=subjects.get(g.id)||g.supplement;
@@ -178,7 +179,7 @@ function watch(canvas){
   const programs=new Map(),restore=[],seenGL=new WeakSet();
   let sequence=0;
   function add(gl,p){
-    if(!p||programs.has(p)||programs.size>=18)return;
+    if(!p||programs.has(p)||programs.size>=48)return;
     programs.set(p,{gl,id:++sequence});
   }
   function wrap(proto,key,observe){
@@ -196,35 +197,68 @@ function watch(canvas){
   try{
     for(const Class of [window.WebGLRenderingContext,window.WebGL2RenderingContext]){
       wrap(Class?.prototype,"useProgram",(gl,a)=>add(gl,a[0]));
-      wrap(Class?.prototype,"uniformMatrix4fv",gl=>{
+      const discover=gl=>{
         if(!seenGL.has(gl)){seenGL.add(gl);add(gl,gl.getParameter(gl.CURRENT_PROGRAM));}
-      });
+      };
+      for(const op of ["uniformMatrix4fv","uniform3fv","uniform3f","drawArrays","drawElements"])
+        wrap(Class?.prototype,op,discover);
     }
   }catch{for(const undo of restore.reverse())undo();throw Error("observation unavailable");}
   const vector=(x,y,z)=>[x,y,z].every(Number.isFinite)?[x,y,z]:null;
   const visible=n=>n&&n.checkVisibility({opacityProperty:true,visibilityProperty:true})&&n.getClientRects().length;
   function read(){
-    if(!visible(canvas)||!canvas.isConnected)throw Error("scene lost");
+    if(!visible(canvas)||!canvas.isConnected||document.hidden)throw Error("scene lost");
     const out={position:{},look:{},speed:{},height:{},scroll:[scrollX,scrollY]};
-    // Include only identifiable camera transforms, never model, object,
-    // model-view, skinning, animation or projection matrices.
+    // Read eye uniforms even when the material optimizes the view matrix
+    // away. A model-view alone is never evidence of camera movement.
     for(const [p,s] of programs){
       const gl=s.gl;
       if(!gl.isProgram(p)||gl.isContextLost())continue;
       if(!s.checked){
-        s.checked=true;
         if(!gl.getProgramParameter(p,gl.LINK_STATUS))continue;
-        for(const name of ["viewMatrix","uViewMatrix","u_viewMatrix","u_view","uView","view","matrix_view","u_view_matrix","view_matrix"]){
-          const loc=gl.getUniformLocation(p,name);
-          if(loc){s.loc=loc;break;}
+        s.checked=true;
+        const find=(...names)=>{
+          for(const name of names){
+            const loc=gl.getUniformLocation(p,name);
+            if(loc!=null)return loc;
+          }
+        };
+        s.loc=find("viewMatrix","uViewMatrix","u_viewMatrix","u_view","uView","view","matrix_view","u_view_matrix","view_matrix","matView","cameraViewMatrix");
+        s.eye=find("cameraPosition","uCameraPosition","u_cameraPosition","cameraPos","uCameraPos","u_cameraPos","camera_position","u_camera_position","view_position","viewPos","uViewPos","eyePosition","uEyePosition","_WorldSpaceCameraPos");
+        if(s.loc==null)s.inverse=find("viewMatrixInverse","inverseViewMatrix","viewInverse","uInverseView","cameraMatrixWorld","uCameraMatrixWorld");
+        if(s.loc==null&&s.inverse==null){
+          s.model=find("modelMatrix","uModelMatrix","matrix_model");
+          if(s.model!=null)s.mv=find("modelViewMatrix","uModelViewMatrix","matrix_modelView");
         }
       }
-      if(!s.loc)continue;
-      const a=gl.getUniform(p,s.loc);
-      if(a?.length!==16||a[15]!==1||a[3]||a[7]||a[11]||!a.every(Number.isFinite))continue;
+      if(s.eye!=null){
+        const v=gl.getUniform(p,s.eye);
+        if((v?.length===3||v?.length===4)&&vector(v[0],v[1],v[2])){
+          out.position["eye"+s.id]=[v[0],v[2]];
+          out.height["eye"+s.id]=v[1];
+        }
+      }
+      let a;
+      if(s.loc!=null)a=gl.getUniform(p,s.loc);
+      else if(s.inverse!=null)a=gl.getUniform(p,s.inverse);
+      else if(s.mv!=null){
+        // V = (V M) M^-1. Cancel the model's transform on this program
+        // before measuring anything. Reject singular and non-rigid views.
+        const m=gl.getUniform(p,s.model),mv=gl.getUniform(p,s.mv);
+        if(m?.length!==16||mv?.length!==16||!window.DOMMatrix)continue;
+        a=new DOMMatrix(mv).multiply(new DOMMatrix(m).inverse()).toFloat64Array();
+      }
+      if(a?.length!==16||Math.abs(a[15]-1)>1e-6||Math.hypot(a[3],a[7],a[11])>1e-6||!a.every(Number.isFinite))continue;
       const row=n=>[a[n],a[n+4],a[n+8]];
-      if([0,1,2].some(n=>Math.abs(Math.hypot(...row(n))-1)>.002))continue;
+      if([0,1,2].some(n=>Math.abs(Math.hypot(...row(n))-1)>.002||
+        Math.abs(row(n).reduce((sum,x,i)=>sum+x*row((n+1)%3)[i],0))>.002))continue;
       const k="view"+s.id;
+      if(s.inverse!=null){
+        out.position[k]=[a[12],a[14]];
+        out.height[k]=a[13];
+        out.look[k]=[a[8],a[9],a[10]];
+        continue;
+      }
       const pos=n=>-(a[n]*a[12]+a[n+1]*a[13]+a[n+2]*a[14]);
       out.position[k]=[pos(0),pos(8)];
       out.height[k]=pos(4);
@@ -236,7 +270,9 @@ function watch(canvas){
     try{if(typeof player==="object")p=player;}catch{}
     try{if(typeof camera==="object")cam=camera;}catch{}
     const list=[p,window.player,window.game?.player,window.state?.player,window.avatar,
-      window.playerMesh,window.playerGroup,window.car,window.vehicle,window.plane,window.bike,cam,window.camera];
+      window.playerMesh,window.playerGroup,window.car,window.vehicle,window.plane,window.bike,cam,window.camera,
+      window.game?.camera,window.controls?.object?.isCamera&&window.controls.object,window.playerObject,window.playerPosition,
+      window.playerPos,window.character,window.carMesh,window.aircraft,window.scene?.activeCamera];
     list.forEach((entry,i)=>{
       if(!entry||entry.nodeType)return;
       const pt=entry.position||entry.pos||entry;
@@ -320,13 +356,42 @@ async function verify(f,w,mobile,canvas,observed){
   // same program, even on a slow software GPU.
   await wait(420);
   let idle=await stationary();
-  if(!Object.keys(idle[0].look).length&&Object.keys(idle[2].look).length)
+  // Event-driven renderers can be completely idle at rest. Wake them
+  // through the same guarded input and discard that entire first move.
+  // No title can qualify on a wake-up or a transition out of a menu.
+  if(world&&["position","look","speed"].every(g=>!Object.keys(idle[2][g]).length)){
+    const woke=await input(true,async()=>{await wait(280);return true;});
+    if(woke){
+      await wait(850);
+      if(await target(f,launch))return null;
+      idle=await stationary();
+    }
+  }
+  if(["position","look","speed"].some(g=>!Object.keys(idle[0][g]).length&&Object.keys(idle[2][g]).length))
     idle=[idle[2],await timed(480),await timed(500)];
   const stableKeys=(group,tolerance)=>Object.keys(idle[2][group]).filter(k=>stable(...idle,group,k,tolerance));
   // An idle near-zero gauge must rise over two distinct samples under a
   // real held control. Do not promote a run timer, score or single change.
   const gauges=stableKeys("speed",.08).filter(k=>idle[2].speed[k]<=.3);
-  const positions=stableKeys("position",.006);
+  const positions=Object.keys(idle[2].position).filter(k=>idle.every(v=>v.position[k]));
+  const subject=k=>k==="marker"?"map marker":/camera|view|eye/.test(k)?"viewpoint":"player";
+  // Require spatial progress during both halves of the hold. Compare
+  // movement with the scene's own idle noise, including camera breathing.
+  const travel=(rest,move,k)=>{
+    if(!move||[...rest,...move].some(v=>!v.position[k]||dist(v.scroll,idle[2].scroll)>.5))return 0;
+    const from=rest[2].position[k];
+    const drift=Math.max(...rest.map(v=>dist(v.position[k],from)));
+    const [a,b,c]=move.map(v=>dist(from,v.position[k]));
+    if(c<Math.max(k==="marker"?4:.016,drift*16)||c>100000)return 0;
+    if(a>c*.85||b<a+c*.04||c<b+c*.04)return 0;
+    return c;
+  };
+  const stopped=(first,rest,k,d)=>{
+    const end=first[2].position[k];
+    return rest.every(v=>dist(v.position[k],end)<=d*.42&&dist(v.scroll,idle[2].scroll)<=.5)&&
+      stable(...rest,"position",k,d*.055);
+  };
+  const settle=async()=>[await timed(540),await timed(440),await timed(580)];
   const coins=w.id==="a05538112662",pumpkins=w.id==="90cc0756c607";
   const counter=async()=>Number((await hud()).match(coins?/\bcoins?\s*[:×x]?\s*(\d+)\b/i:/\b(?:score|pumpkins?)\s*[:×x]?\s*(\d+)\b/i)?.[1]);
   const zero=(coins||pumpkins)&&await counter()===0;
@@ -348,22 +413,48 @@ async function verify(f,w,mobile,canvas,observed){
         const rise=mid>start?" to "+mid+" and then":"";
         return proof(hand+".","The stationary speed display rose from "+start+rise+" to "+vals[2]+unit+".",hand+" to accelerate.");
       }
-      const forward=positions.filter(k=>{
-        const threshold=k==="marker"?2:.035;
-        if(first.some(v=>!v.position[k]))return false;
-        const [a,b,c]=first.map(v=>dist(idle[2].position[k],v.position[k]));
-        return b>a+threshold&&c>b+threshold&&c<100000;
-      });
+      const forward=positions.filter(k=>travel(idle,first,k));
+      // Many games smooth the chase camera, have a one-way throttle or
+      // stop at obstacles. Reproduce the command from a second stationary
+      // position. Both independent moves must settle after key/touch up.
+      let reverseFrom=idle[2];
+      if(forward.length){
+        const rest=await settle();
+        const ready=forward.filter(k=>stopped(first,rest,k,travel(idle,first,k)));
+        if(ready.length){
+          const again=await input(true,during);
+          const matches=ready.filter(k=>{
+            const d=travel(idle,first,k),e=travel(rest,again,k);
+            if(e<.25*d||e>4*d)return false;
+            const u=diff(first[2].position[k],idle[2].position[k]);
+            const v=diff(again[2].position[k],rest[2].position[k]);
+            return u.reduce((sum,x,i)=>sum+x*v[i],0)>.8*d*e;
+          });
+          if(matches.length){
+            const end=await settle();
+            for(const k of matches){
+              const d=travel(idle,first,k),e=travel(rest,again,k);
+              if(!stopped(again,end,k,e))continue;
+              return proof(hand+" twice, releasing between holds.",
+                "The "+subject(k)+" moved "+round(d)+" and "+round(e)+" "+units(k)+" in the same direction, settling after each release.",
+                hand+" to move.");
+            }
+          }
+          // A second hold changes the baseline. Only attempt a reverse
+          // from its own starting position and confirmed displacement.
+          reverseFrom=rest[2];
+          forward.splice(0,forward.length,...ready.filter(k=>travel(rest,again,k)));
+        }
+      }
       if(forward.length&&(!mobile||!accel)){
         const peak=await timed(300);
         const back=await input(false,during);
         if(back)for(const k of forward){
-          const from=idle[2].position[k],to=peak.position[k],end=back[2].position[k];
-          if(!reversed(from,to,end,k==="marker"?4:.08))continue;
-          const subject=k==="marker"?"map marker":/camera|view/.test(k)?"viewpoint":"player";
+          const from=reverseFrom.position[k],to=peak.position[k],end=back[2].position[k];
+          if(!reversed(from,to,end,k==="marker"?4:.08)||[peak,...back].some(v=>dist(v.scroll,idle[2].scroll)>.5))continue;
           const reverse=mobile?"drag down":hand.includes("Right")?"hold A and Left Arrow":w.id==="a877a82d3c01"?"hold X":"hold S and Down Arrow";
           const remaining=round(dist(from,end));
-          return proof(hand+", then "+reverse+".","The stationary "+subject+" moved "+round(dist(from,to))+" "+units(k)+" and returned "+(remaining?"to within "+remaining+" of its start.":"to its starting position."),hand+" to move, then "+reverse+" to reverse.");
+          return proof(hand+", then "+reverse+".","The stationary "+subject(k)+" moved "+round(dist(from,to))+" "+units(k)+" and returned "+(remaining?"to within "+remaining+" of its start.":"to its starting position."),hand+" to move, then "+reverse+" to reverse.");
         }
       }
       idle=await stationary();
@@ -572,7 +663,10 @@ async function probe(frame,game,mobile){
     }
     if(!canvas||!await same())return null;
     await safe(frame);
-    if(await target(frame,launch))return null;
+    if(await target(frame,launch)){
+      await prepare(frame,w.id,mobile);
+      if(!await same()||await target(frame,launch))return null;
+    }
     const isMenu=()=>frame.evaluate(()=>/\b(?:press (?:enter|space)|click|tap) to (?:start|play|begin)|\bloading\s*\.{2,}|\bloading\s*\d{1,3}%/i.test(document.body.innerText));
     if(await isMenu()){await delay(frame,2000);if(await isMenu())return null;}
     let result=await special(frame,w,mobile);
