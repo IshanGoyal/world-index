@@ -281,3 +281,19 @@ test("search ranks titles first, supports natural requests and filters before ty
   assert.deepEqual(search("qzx9999"), []);
   assert.deepEqual(worlds, [a, b, c]);
 });
+
+test("hinting Back neither consumes history nor changes the reserved shuffle",()=>{
+  let available=ids;
+  const trip=Travel.deck(()=>ids,()=>0,()=>available);
+  for (const id of ids) trip.arrive(id,"next");
+  const planned=trip.peek();
+  assert.equal(trip.peekBack(),"b");
+  available=["a","c"];
+  assert.equal(trip.peekBack(),"a");
+  available=ids;
+  assert.equal(trip.peekBack(),"b");
+  assert.equal(trip.peek(),planned);
+  assert.equal(trip.back(),"b");
+  assert.equal(trip.back(),"a");
+  assert.equal(trip.peekBack(),undefined);
+});

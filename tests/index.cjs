@@ -488,7 +488,9 @@ function expectStop(index) {
   assert(elements.scene.innerHTML.includes(`data-open="${w.id}"`));
   assert(!elements.scene.innerHTML.includes("data-save="));
   assert(elements.preload.innerHTML.includes(`src="${deck.photo(next)}"`));
-  assert.equal((elements.preload.innerHTML.match(/<img /g) || []).length, 1);
+  const previous = stops[(index + stops.length - 1) % stops.length];
+  assert(elements.preload.innerHTML.includes('src="' + deck.photo(previous) + '"'));
+  assert.equal((elements.preload.innerHTML.match(/<img /g) || []).length, 2);
 }
 
 // Real downloads are covered separately. Here a slow request never resolves.
@@ -625,6 +627,14 @@ function swipe(dx, dy, control = false, cancel = false) {
   if (cancel) stage.touchcancel();
   stage.touchend({ touches: [], changedTouches: [{ clientX: 100 + dx, clientY: 100 + dy }] });
 }
+for (const connection of [{saveData:true}, {effectiveType:"3g"}]) {
+  ctx.window.navigator = {connection};
+  swipe(-90, 4);
+  assert.equal(elements.preload.innerHTML, "");
+  swipe(90, 5);
+  assert.equal(elements.preload.innerHTML, "");
+}
+delete ctx.window.navigator;
 swipe(-90, 4);
 expectStop(1);
 swipe(90, 5);
@@ -922,7 +932,16 @@ for (const p of geo.places) {
 assert.match(read("assets/continents.svg"), /viewBox="0 0 3600 1460"/);
 assert(read("src/map.css").includes("#planet"));
 elements.home.onclick();
+const resultsBeforeMap = elements.results.innerHTML;
+let mapRebuilds = 0;
+Object.defineProperty(elements.results, "innerHTML", {
+  configurable: true,
+  get() { return resultsBeforeMap; },
+  set() { mapRebuilds++; },
+});
 elements.mapToggle.onclick();
+assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
+Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
 assert.equal(elements.mapTotals.textContent, "231 of 257 worlds mapped · 160 places");
