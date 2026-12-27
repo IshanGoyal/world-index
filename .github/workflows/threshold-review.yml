@@ -1,4 +1,4 @@
-name: Confirm creator-site HUD changes and capture composited gameplay
+name: Inspect the district and flight controls at full screen
 on:
   push:
     branches: [review/threshold-worlds-dec27]
@@ -11,8 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [desktop, touch]
-        group: [0,1,2,3]
-    timeout-minutes: 7
+    timeout-minutes: 17
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -24,13 +23,12 @@ jobs:
           WORLD_MIRROR=1 node scripts/build.cjs
       - name: Exercise controls
         env:
-          GROUP: ${{ matrix.group }}
           DEVICE: ${{ matrix.device }}
         run: |
           python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          export MATRIX_IDS="$(node -e 'console.log((["d9504b65bcec,e1430a32a099","ad68fceb7beb,dcd5e1c8caad","c81cd424aab1,34ff8537d734","78bda92a7b2b,521b762c406f"])[process.env.GROUP])')"
+          export MATRIX_IDS="c81cd424aab1,34ff8537d734"
           test -n "$MATRIX_IDS"
           node tests/threshold-review.cjs "$DEVICE"

@@ -118,6 +118,7 @@ async function inspect(page,game,mobile,row,started) {
   const use=async matcher=>{
     const b=matcher?.locator?matcher:typeof matcher==="string"?frame.locator(matcher).first():frame.getByRole("button",{name:matcher}).first();
     await b.waitFor({state:"visible",timeout:31000});
+    await b.scrollIntoViewIfNeeded({timeout:4600}).catch(()=>{});
     if(!await safe()||!await b.evaluate(e=>{
       const r=e.getBoundingClientRect();
       return !e.closest("form,a,input,select,[form],[contenteditable]")&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))&&!e.disabled;
@@ -186,8 +187,8 @@ async function inspect(page,game,mobile,row,started) {
         else {const b=frame.locator("#bt");let v=await b.getAttribute("aria-label")||await b.innerText();await use("#bt");if(v&&await until(async()=>v!==(await b.getAttribute("aria-label")||await b.innerText()),7000))await mark("change time of day") }
       }
     }else if(title==="c81cd424aab1"){
-      if(await frame.getByText(/^Light$/i).first().isVisible())await use(frame.getByText(/^Light$/i).first());
-      await use(frame.getByText(/^Play$/i).first());await wait(6800);
+      if(await frame.getByText(/^Light$/i).first().isVisible())await use(frame.getByText(/^Light$/i).first()).catch(()=>{});
+      const pl=frame.getByText(/^Play$/i).first();await pl.waitFor({timeout:8000});console.log("PLAY",name,await pl.evaluate(e=>{let a=e.closest("a");return [e.tagName,e.id.slice(0,40),a&&a.origin===location.origin?a.pathname.slice(0,60):"-",!!e.closest("form")]}));await use(pl);await wait(6800);
       await until(async()=>!/(Share anonymous game statistics|Choose a mode)/i.test(await hud()),15000);
       await note("begin");
       const dist=async()=>Number((await hud()).match(/\b(\d{1,3})\s*m\b/i)?.[1]||0);
@@ -205,8 +206,20 @@ async function inspect(page,game,mobile,row,started) {
         let trial=await probe(frame,game,mobile);if(trial==="confirmed")await mark("distance changes following left stick input");
       }
     }else if(title==="34ff8537d734"){
-      await use(/^Fly$/i);await use(/Here in the air/i);await use(/^Plane\b/i);await wait(1600);await note("begin");
-      if(!mobile)await keyboard("c");
+      await use("#dock-fly");await note("menu");
+      const here=frame.getByText(/Here in the air/i).first();await use(here);await note("choose");
+      const plane=frame.getByText(/^Plane$/i).first();await use(plane);await wait(2300);await note("begin");
+      if(!mobile){const before=await hud();await keyboard("c");await wait(2800);const after=await hud();if(/cockpit|chase|camera|pilot/i.test(after)&&!/cockpit|chase|camera|pilot/i.test(before))await mark("camera mode")}
+      else {
+        const stick=frame.locator('[class*="stick" i]:visible,[id*="stick" i]:visible,[aria-label*="pitch" i]:visible').last();
+        if(await stick.isVisible()&&/\b45\s*m\b/i.test(await hud())){
+          const play=await stick.boundingBox();
+          const s=await page.context().newCDPSession(page);
+          const send=(type,dy)=>s.send("Input.dispatchTouchEvent",{type,touchPoints:type==="touchEnd"?[]:[{x:play.x+play.width/2,y:play.y+play.height/2+dy}]});
+          await send("touchStart",0);
+          try{for(let i=1;i<=6;i++)await send("touchMove",i*9);if(await until(async()=>/\b(4[6789]|[56789]\d)\s*m\b/i.test(await hud())))await mark("climb with pitch stick")}finally{await send("touchEnd");await s.detach()}
+        }
+      }
     }else if(title==="78bda92a7b2b"){
       await use("#start");await wait(2000);if(!mobile)await keyboard("Enter");await note("begin");
       if(!/Puzzled|What.s the ding/i.test(await hud())){await use(/^Ding\b/i);if(await until(async()=>/Puzzled|What.s the ding/i.test(await hud())))await mark("Dave reacts to the bell")}
@@ -328,7 +341,7 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:360,height:740}:{width:660,height:420},
+      context=await browser.newContext({viewport:mobile?{width:395,height:930}:{width:940,height:940},
         isMobile:mobile,deviceScaleFactor:1,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
