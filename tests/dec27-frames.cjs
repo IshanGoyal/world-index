@@ -4,7 +4,7 @@ const {publicIP,urlFor,allowed,inspect}=require("../scripts/capture.cjs");
 const {resolve4}=require("node:dns").promises;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const touch=process.argv[2]==="touch";
-const targets=["https://tomreilly.dev/break-the-dam/","https://noflyzonegame.com/","https://map.racing/","https://games.snktcodes.com/junk-car/"];
+const targets=["https://tomreilly.dev/break-the-dam/","https://noflyzonegame.com/","https://map.racing/speel","https://games.snktcodes.com/junk-car/"];
 async function hostRule(host) {
   try {const ips=await resolve4(host); if(ips.length && ips.every(publicIP)) return "MAP "+host+" "+ips[0];}catch{}
 }
@@ -60,7 +60,7 @@ async function visit(i,rules) {
        if(dx||dy)for(let j=1;j<=8;j++){await pause(70);await send("touchMove",x+dx*j/8,y+dy*j/8)}
        await pause(duration);await send("touchEnd");
     };
-    const act=el=>touch?el.tap({timeout:5000}):el.click({timeout:5000});
+    const act=el=>touch?el.tap({timeout:16000}):el.click({timeout:16000});
     const holdButton=async(text,ms)=>{
       const button=f.getByText(text,{exact:true}).first();
       const b=await button.boundingBox();if(!b)return;
@@ -75,9 +75,9 @@ async function visit(i,rules) {
         fields:[...document.querySelectorAll("input:enabled,textarea:enabled")].filter(el=>el.offsetWidth>0).map(e=>[e.type,e.placeholder?.slice(0,45),e.getAttribute('aria-label')?.slice(0,45),!!e.closest("form")]).slice(0,8),
         accountTerms:document.body.innerText.match(/log ?in|sign ?in|sign ?up|create (?:an? )?account|password|enter (?:your )?(?:name|email)|nickname|your username|connect (?:your )?wallet/ig)?.slice(0,5)
       }));
-      row.labels=await labels();return;
+      row.labels=await labels();if(i!==3||row.ui.accountTerms||JSON.stringify(row.ui.fields)!==JSON.stringify([["text","","Car name",false]]))return;
     }
-    if(row.ready.blocked)return;
+    if(row.ready.blocked&&!row.ready.account)return;
     row.labels=await labels();
     if(i===3)await shot("before").catch(()=>{});
     const safe=async (el)=>await el.isVisible()&&await el.evaluate(b=>!b.closest("a,form,input,select,textarea,[contenteditable]"));
@@ -109,18 +109,32 @@ async function visit(i,rules) {
       row.after=await state();await shot("after");return;
     }
     if(i===2){
-      row.links=await f.locator('a[href]').evaluateAll(els=>els.filter(a=>/start in amsterdam|speel gratis|play free|play now/i.test(a.innerText)).slice(0,6).map(e=>[e.innerText.trim().slice(0,60),e.origin,e.pathname.slice(0,128),[...new URL(e.href).searchParams.keys()].slice(0,4)]));return;
+       row.links=await f.locator('a[href]').evaluateAll(els=>els.filter(a=>/start in amsterdam|speel gratis|play free|play now/i.test(a.innerText)).slice(0,6).map(e=>[e.innerText.trim().slice(0,60),e.origin,e.pathname.slice(0,128)]));
+       await shot('before').catch(()=>{});
+       if(!row.ready.text.match(/accept|voorwaarden|[Tt]erms|age confirmation|akkoord/i)&&await tapButton(/^(free roam|Amsterdam|Vrij rijden|Race|Speel|Start|Play|Start in Amsterdam)$/i,3500)){
+          row.active=await state(); if(row.active.blocked)return;
+          row.next=await labels();
+          if(!touch&&row.active.canvas&&await f.evaluate(()=>!document.activeElement.closest("a,form,input,select,textarea,[contenteditable]"))){row.action.push("W");await holdKey("w",3200)}
+          row.after=await state();if(!row.after.blocked)await shot("after");
+       }return;
     }
     if(i===3){
-      if(await tapButton(/^Race$/i,3700)){
+      const hud=async()=>await f.evaluate(()=>document.body.innerText.trim().replace(/\s+/g,' ').slice(-650));
+      row.initialBuild=await hud();
+      await tapButton(/^Flat plate/i,1300);
+      row.plate=await hud();
+      await tapButton(/^Wheels$/i,1200);
+      row.wheels=await labels();
+      if(await tapButton(/^Race$/i,2700)){
         row.active=await state();
-        if(row.active.account||row.active.blocked)return;
         row.next=await labels();
-        await tapButton(/^(Start race|Start|Race now|Drive|Quick race|Test drive|Go)$/i,3900)
-        row.after=await state();
-        if(!row.after.account&&!row.after.blocked)await shot('after');
-      }
-      return;
+        if(row.active.account||row.active.blocked)return;
+        await shot('race').catch(()=>{});
+        await tapButton(/^(Start race|Start|Race now|Drive|Quick race|Test drive|Go)$/i,3600)
+        row.racing=await state();if(row.racing.blocked)return;
+        if(!touch&&row.racing.canvas&&await f.evaluate(()=>!document.activeElement.closest("a,form,input,select,textarea,[contenteditable]"))){row.action.push("W");await holdKey("w",3800)}
+        row.after=await state();if(!row.after.account&&!row.after.blocked)await shot('after');
+      }return;
     }
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
