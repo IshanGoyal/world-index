@@ -15,13 +15,23 @@ async function scan(game,mobile,rules,blank,r){
  const ip=await resolveHost(site.hostname);
  if(!ip||site.origin===new URL(shell).origin||cdns.includes(site.hostname)){r.state="dns";return}
  const browser=await startChrome([ip,...rules]);
- const timer=setTimeout(()=>browser.close().catch(()=>{}),game.known?32500:15200);
+ const timer=setTimeout(()=>{r.timedOut=true;browser.close().catch(()=>{})},game.known?32500:15200);
  try{
  const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:{width:800,height:450},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
  await context.routeWebSocket("**/*",s=>s.close());
  const p=await context.newPage();
  p.setDefaultTimeout(4800);
  p.on("popup",s=>s.close().catch(()=>{}));
+ const launch=req=>req.isNavigationRequest()&&req.url().split("#")[0]===site.href.split("#")[0];
+ // A response header can be permissive. Distinguish browser refusal from
+ // HTTP failures, redirects and an unobserved document.
+ let stop;
+ const stopped=new Promise(resolve=>{stop=()=>resolve(false)});
+ p.on("requestfailed",req=>{
+   if(!launch(req))return;
+   if(/ERR_BLOCKED_BY_RESPONSE/.test(req.failure()?.errorText||""))r.refused=true;
+   stop();
+ });
  let requests=0,bytes=0;
  await context.route("**/*",route=>{
    const req=route.request();
@@ -31,8 +41,9 @@ async function scan(game,mobile,rules,blank,r){
  });
  p.on("response",resp=>{
    const h=resp.headers();bytes+=Number(h["content-length"])||0;
-   if(resp.request().isNavigationRequest()&&resp.url().split("#")[0]===site.href.split("#")[0]){
+   if(launch(resp.request())){
      r.http=resp.status();r.policy=!!(h["x-frame-options"]||/frame-ancestors/i.test(h["content-security-policy"]||""));
+     if(r.http>=300)stop();
    }
  });
  await p.goto(shell);
@@ -47,7 +58,8 @@ async function scan(game,mobile,rules,blank,r){
  },site.href);
  const f=await (await p.locator("iframe").elementHandle()).contentFrame();
  r.state="no-document";
- await f.waitForURL(u=>u.origin===site.origin,{waitUntil:"domcontentloaded",timeout:8200});
+ if(!await Promise.race([stopped,f.waitForURL(u=>u.origin===site.origin,
+    {waitUntil:"domcontentloaded",timeout:8200}).then(()=>true)]))return;
  r.document=Date.now()-then;
  if(r.http<200||r.http>=300||!r.http){r.state="http";return}
  r.state="document";
@@ -55,6 +67,7 @@ async function scan(game,mobile,rules,blank,r){
  let state=await f.evaluate(inspect);
  if(state.blocked){r.state=state.account?"account":state.loadError?"graphics":"blocked";return}
  if(game.contentAdvisory||game.unconfirmed||game.interstitial){r.state="held";return}
+ if(game.known&&f.url()!==site.href){r.state="changed";return}
  if(game.known)await prepareProbe(f,game,mobile).catch(()=>{});
  else if(!game.lead){
    const b=f.getByRole("button",{name:/^(?:play|start|start game|begin|enter world|start driving|explore|single player|free roam|start run|dive in)$/i}).first();
@@ -65,13 +78,15 @@ async function scan(game,mobile,rules,blank,r){
  await wait(game.known?3100:1750);
  state=await f.evaluate(inspect);
  if(game.known&&!state.blocked){
+   if(f.url()!==site.href){r.state="changed";return}
    r.input=await probe(f,game,mobile);
    await wait(450);
+   if(f.url()!==site.href){r.state="changed";return}
    state=await f.evaluate(inspect);
  }
  r.state=state.blocked?"blocked":state.loading?"loading":state.menu?"menu":state.canvas||state.svg?"scene":"document";
  const listing=catalog.worlds.find(w=>w.id===game.id)||game;
- if(game.lead||state.blocked||(!state.canvas&&!state.svg)||mobile||art.path(listing,catalog.featured))return;
+ if(!blank||game.lead||state.blocked||(!state.canvas&&!state.svg)||mobile||art.path(listing,catalog.featured))return;
  if(!game.known&&r.state!=="scene")return;
  const data=await p.screenshot({type:"jpeg",quality:90,timeout:game.known?10000:3800});
  if((await f.evaluate(inspect)).blocked||new URL(f.url()).origin!==site.origin)return;
@@ -123,4 +138,4 @@ async function main(){
  if(!results.some(r=>r.document))throw Error("No frame reached");
 }
 if(require.main===module)main().catch(()=>{console.error("Review incomplete");process.exitCode=1});
-module.exports={rotate,sample};
+module.exports={rotate,sample,scan};
