@@ -21,6 +21,9 @@ const snapshot = Math.max(...approvals.map(a => validity(a).checked));
 const hosted = approvals.filter(a => validity(a).expires > snapshot);
 const targets = new Map(hosted.map(a => [new URL(a.hostedUrl).href, a.id]));
 const ids = [...pins, ...hosted].map(w => w.id);
+const allIds=ids;
+const catalog=require("../scripts/live-worlds.cjs").inputs().worlds;
+const touchIds=pins.concat(hosted.filter(a=>(a.supplement||catalog.find(w=>w.id===a.id)).phone==="touch")).map(w=>w.id);
 const creators = new Set(hosted.map(a => a.id));
 
 function checkRoster() {
@@ -30,7 +33,7 @@ function checkRoster() {
   for (const id of ids) assert.match(id, /^[a-f0-9]{12}$/);
 }
 
-function checkLaps(first, second) {
+function checkLaps(first, second, ids = allIds) {
   for (const lap of [first, second]) {
     assert.equal(lap.length, ids.length);
     assert.deepEqual(new Set(lap), new Set(ids), "a forward lap omitted or repeated a world");
@@ -105,6 +108,7 @@ async function isolate(context, mirror) {
 }
 
 async function run(browser, mobile, mirror) {
+  const ids=mobile?touchIds:allIds;
   const device = mobile ? "touch" : "desktop";
   const context = await browser.newContext({
     viewport:mobile ? {width:390, height:844} : {width:1280, height:800},
@@ -180,7 +184,7 @@ async function run(browser, mobile, mirror) {
     }
 
     const first = [await arrive("start", pins[0].id)], second = [];
-    assert.equal(await page.locator("#playHereCount").textContent(), String(ids.length));
+    assert.equal(await page.locator("#playHereCount").textContent(), String(allIds.length));
     // The first lap never enters a creator frame. The second crosses the
     // real nested focus boundary. Neither lap explicitly refocuses the shell.
     while (first.length < ids.length) first.push(await arrive("next"));
@@ -188,7 +192,7 @@ async function run(browser, mobile, mirror) {
       await focusCreator();
       second.push(await arrive("next"));
     }
-    checkLaps(first, second);
+    checkLaps(first, second, ids);
     // Include a backward jump across the shuffle boundary.
     for (const id of [first.at(-1), ...second.slice(0, -1)].reverse()) {
       await focusCreator();
@@ -204,11 +208,14 @@ async function run(browser, mobile, mirror) {
     await page.addInitScript(()=>{ if(self===top)Math.random=()=>0.999999; });
     await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
     await creator.locator("button[data-fixture]").waitFor();
-    assert(creators.has(await selected.getAttribute("data-world")));
+    const opener=await selected.getAttribute("data-world");
+    assert(creators.has(opener) && ids.includes(opener));
     await page.locator("#leave").click();
     const link=page.locator("#randomOriginal");
     assert(await link.isVisible());
     assert(Number(await page.locator("#randomCount").textContent())>50);
+    const entryURL=await link.getAttribute("href");
+    if(mobile)assert(catalog.some(w=>w.phone==="touch" && new URL(w.url).href===entryURL));
     assert.match(await link.getAttribute("href"),/^https:\/\//);
     assert.equal(await link.getAttribute("target"),"_blank");
     assert.equal(await link.getAttribute("rel"),"noopener noreferrer");

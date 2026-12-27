@@ -49,7 +49,10 @@ async function smoke(browser,mobile) {
     assert(await page.locator("#liveNext").evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
     await act(page.locator("#leave"));
     assert.equal(await page.locator(".shelf").first().locator("a").count(),0);
-    assert.equal(await page.locator(".shelf").first().locator("button").count(),pins.length+active.length);
+    assert.equal(await page.locator(".shelf").first().locator("button").count(),mobile?touchIds.length:pins.length+active.length);
+    if(mobile)assert.deepEqual(await page.locator(".shelf").first().locator("button").evaluateAll(el=>el.map(n=>n.dataset.world).sort()),touchIds);
+    assert.equal(await page.locator(".links button, .gallery button[title]").count(),0);
+    assert.equal(await page.locator(".gallery button.withCover").count(),pins.length+active.length);
     await act(page.locator("#tune"));
     await act(page.locator('[data-scope="live"]'));
     await page.locator('[data-scope="live"][aria-pressed="true"]').waitFor();

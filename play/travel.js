@@ -42,7 +42,7 @@ const Travel = (() => {
 
   // Draw lazily from the remaining stops. Peeking for preparation reserves
   // exactly the next jump, without advancing the trip or stamping a visit.
-  function deck(eligible, random = Math.random) {
+  function deck(eligible, random = Math.random, historyRoster = eligible) {
     const seen = new Set(), past = [];
     let current, planned;
     function peek() {
@@ -66,7 +66,8 @@ const Travel = (() => {
       planned = undefined;
     }
     function back() {
-      const valid = new Set(eligible());
+      // An explicit selection may be outside the random pool. Back still retraces it.
+      const valid = new Set(historyRoster());
       while (past.length) {
         const id = past.pop();
         if (id !== current && valid.has(id)) return id;

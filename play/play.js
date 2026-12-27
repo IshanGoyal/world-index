@@ -81,6 +81,10 @@
     live:playable, touch: w => live(w) || w.phone === "touch",
     multi: w => !!w.multi,
   };
+  // Use primary input, not width. A narrow desktop still gets the full tour.
+  const coarse=matchMedia("(pointer: coarse)");
+  const canDraw=w=>!coarse.matches || scopes.touch(w);
+  const creatorPool=()=>hosted.ids().filter(id=>canDraw(byId.get(id)));
   // All playable covers come first in their filter. Mix bright and dark scenes
   // in the default view to make each destination recognisable at a glance.
   const picks = [
@@ -151,16 +155,36 @@
     } catch { /* Existing, reviewed art stays in place. */ }
     finally { if(captures.get(id)===img)captures.delete(id); }
   }
+  // Use native lazy loading for the illustrated covers. No directory art
+  // is requested during game startup, and a failed file keeps its slot.
+  results.addEventListener("error",event=>{
+    const image=event.target;
+    if(!image.matches?.("img.postcard"))return;
+    const tile=image.closest(".tile");
+    if(!tile)return;
+    failed.add(tile.dataset.world);
+    tile.classList.remove("card");
+    tile.classList.add("noCover");
+    image.remove();
+  },true);
   function tile(w,i) {
     const creator=hosted.has(w.id);
     const internal=live(w)||creator;
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const desktop=!live(w) && w.phone==="desktop";
-    const showMaker=input.value.trim() || !worldImage(w);
-    const caption=plain([w.place,desktop?"Desktop only":showMaker?w.maker:""].filter(Boolean).join(" · "));
-    return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="tile${worldImage(w)?" withCover":""}${failed.has(w.id)?" noCover":""}" role="option" aria-label="${plain(w.name+", "+w.place+(desktop?", desktop only":"")+(creator?", play here, hosted by creator":internal?", play here":", opens creator site in a new tab"))}" title="${plain(w.name+" by "+w.maker+(creator?" · Play here, hosted by creator":internal?" · Play here":" · Opens in new tab"))}">
-      <span class="meta"><strong>${plain(w.name)}</strong><small>${caption}</small></span>
+    const screenshot=worldImage(w);
+    const poster=!screenshot && TourArt.postcard(w.id);
+    const illustrated=poster && !failed.has(w.id);
+    const device=desktop?"Desktop only":coarse.matches && creator && !scopes.touch(w)?"Touch unverified":"";
+    const place=w.place===w.name?"":w.place;
+    const caption=plain([place,device || (input.value.trim() || !place || !(poster||screenshot) ? w.maker : "")]
+      .filter((value,index,all)=>value && value!==w.name && all.indexOf(value)===index).join(" · "));
+    const label=[w.name,place,w.maker,device,creator?"play here, hosted by creator":internal?"play here":"opens creator site in a new tab"];
+    const classes=["tile",screenshot||poster?"withCover":"",illustrated?"card":"",failed.has(w.id)?"noCover":""].filter(Boolean).join(" ");
+    return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="${classes}" role="option" aria-label="${plain([...new Set(label.filter(Boolean))].join(", "))}">
+      ${illustrated?`<img class="postcard" src="${location.protocol==="file:"?"":"/"}${poster}" loading="lazy" decoding="async" alt="" width="416" height="234">`:""}
+      <span class="meta"><strong>${plain(w.name)}</strong>${caption?`<small>${caption}</small>`:""}</span>
       <span class="route${creator?" creator":""}">${svg(internal?"play":"out")}</span>
     </${tag}>`;
   }
@@ -213,6 +237,8 @@
     current.classList.add("active");
     current.setAttribute("aria-selected","true");
     input.setAttribute("aria-activedescendant",current.id);
+    const more=current.closest("details");
+    if(more)more.open=true;
     current.scrollIntoView({block:"nearest"});
   }
   function showRows(previous) {
@@ -231,13 +257,19 @@
       const group=(items,title)=>{
         if(!items.length)return "";
         const offset=rows.length;
-        const pictured=items.filter(worldImage), textOnly=items.filter(w=>!worldImage(w));
+        const covered=w=>worldImage(w) || TourArt.postcard(w.id);
+        const pictured=items.filter(covered), textOnly=items.filter(w=>!covered(w));
         rows.push(...pictured,...textOnly);
+        const links=section(textOnly,"links",offset+pictured.length);
+        const extra=pictured.length && textOnly.length && !items.some(playable)
+          ? '<details class="more"><summary>Browse '+textOnly.length+' more sites</summary>'+links+'</details>' : links;
         return '<section class="shelf" role="group" aria-label="'+title+'"><h2>'+title+
-          ' <span>'+items.length+'</span></h2>'+section(pictured,"gallery",offset)+
-          section(textOnly,"links",offset+pictured.length)+'</section>';
+          ' <span>'+items.length+'</span></h2>'+section(pictured,"gallery",offset)+extra+'</section>';
       };
-      results.innerHTML=group(here,"Play here")+group(away,"Open in a new tab");
+      const local=coarse.matches
+        ? group(here.filter(scopes.touch),"Touch games")+group(here.filter(w=>!scopes.touch(w)),"More games")
+        : group(here,"Play here");
+      results.innerHTML=local+group(away,"Open in a new tab");
     }
     markCurrent();
     results.setAttribute("aria-label",pass?"Passport stamps":"Worlds");
@@ -316,13 +348,18 @@
   // Outbound discovery never grants permission to frame a catalog entry.
   const originals = new Map(catalog.worlds.filter(w=>/^https:\/\//.test(w.url) &&
     !w.interstitial && !w.unconfirmed && (!w.status || w.status==="published")).map(w=>[new URL(w.url).href,w]));
-  const outbound=Travel.deck(()=>[...originals.keys()]);
+  const choices=()=>[...originals].filter(([,w])=>!coarse.matches || w.phone==="touch").map(([url])=>url);
+  const outbound=Travel.deck(choices);
   const randomLink=$("randomOriginal");
-  $("randomCount").textContent=originals.size;
-  randomLink.setAttribute("aria-label","Random original from "+originals.size+" worlds, opens creator site in a new tab");
+  $("randomCount").textContent=choices().length;
   function offerOriginal(){
+    const count=choices().length;
+    $("randomCount").textContent=count;
+    randomLink.setAttribute("aria-label","Random original from "+count+(coarse.matches?" touch":"")+" worlds, opens creator site in a new tab");
     const url=outbound.peek();
+    randomLink.hidden=dir.hidden || !url;
     if(url)randomLink.href=url;
+    else randomLink.removeAttribute("href");
   }
   function launchOriginal(event){
     if(event.type==="auxclick" && event.button!==1 || event.defaultPrevented)return;
@@ -358,9 +395,8 @@
   };
   function setMenu(open) {
     window.TourStats?.browse?.(open);
-    randomLink.hidden=!open || !originals.size;
+    randomLink.hidden=true;
     if(open){
-      offerOriginal();
       player.capture();
       hosted.collapse?.();
     }
@@ -374,6 +410,7 @@
     if(!open && !pass && !dir.hidden)savedTop=scroll.scrollTop;
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
+    if(open)offerOriginal();
     document.querySelector("main").inert=open;
     if(!open){
       if(returnToDirectory){
@@ -422,8 +459,18 @@
   }
 
   // The directory and both player types share one shuffle and one history.
-  // Opening draws also use all approved stops. Shared URLs keep their destination.
-  const trip=Travel.deck(()=>[...ids.filter(id=>player.eligible(id)),...hosted.ids()]);
+  // Restrict random picks, including warmup. Never rewrite a shared link,
+  // manual directory selection or history just because it needs a keyboard.
+  const pins=()=>ids.filter(id=>player.eligible(id));
+  const trip=Travel.deck(()=>[...pins(),...creatorPool()],Math.random,()=>[...pins(),...hosted.ids()]);
+  coarse.addEventListener?.("change",()=>{
+    if(dir.hidden)rendered=false;
+    else {
+      offerOriginal();
+      if(!pass)render();
+    }
+    reserve();
+  });
   function reserve(){
     const id=trip.peek();
     hosted.prepare(id);
@@ -462,7 +509,7 @@
   }
   const player=LiveTour.create(catalogById,$,{
     preview:true,prepare:true,order:ids,canFocus:()=>!hosted.open && dir.hidden && $("copy").hidden,
-    creatorIds:()=>hosted.ids(), startCreator:id=>visit(id),
+    creatorIds:creatorPool, startCreator:id=>visit(id),
     onScene:showScene,
     onRoster(){
       refreshCount();

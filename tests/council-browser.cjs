@@ -49,19 +49,21 @@ async function arrival(context, path = "/") {
   }
 }
 
-async function checkOpeners(context) {
+async function checkOpeners(context,touch) {
+  const expected=touch ? tour.concat(Hosted.approvals.filter(a=>Hosted.validity(a).expires>reviewTime &&
+    directory.find(w=>w.id===a.id)?.phone==="touch")).map(w=>w.name).sort() : openings;
   // Each new page gets fresh sessionStorage. Only shared browser storage
   // can prevent repeats across these independent opens.
   let previous;
   for (let round = 1; round <= 2; round++) {
     const cycle = [];
-    for (let i = 0; i < openings.length; i++) {
+    for (let i = 0; i < expected.length; i++) {
       const name = await arrival(context);
       assert.notEqual(name, previous, "Consecutive opening " + name);
       cycle.push(name);
       previous = name;
     }
-    assert.deepEqual(cycle.sort(), openings, "Repeated or missing opener in round " + round);
+    assert.deepEqual(cycle.sort(), expected, "Repeated or missing opener in round " + round);
   }
   for (const w of tour) assert.equal(await arrival(context, "/" + Travel.slugs[w.id]), w.name);
   assert.equal(await arrival(context, "/#world=" + nefu.id), nefu.name);
@@ -117,7 +119,7 @@ async function checkDirectory(context, touch) {
   const selected = await page.locator("#liveTitle").textContent();
   assert.equal(await original.getAttribute("href"), tour.find(w => w.name === selected).url);
   const act = selector => touch ? page.locator(selector).tap() : page.locator(selector).click();
-  const sizes = touch ? [[320,568],[360,780],[375,667],[430,932],[667,375],[768,1024],[320,568],[844,390],[390,844]] : [[1024,768],[1280,800],[1440,900]];
+  const sizes = touch ? [[320,568],[360,780],[375,667],[430,932],[667,375],[768,1024],[320,568],[844,390],[390,844]] : [[1024,768],[1280,800],[1440,900],[1536,768],[2048,1029]];
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     await header(page, touch, false);
@@ -125,6 +127,26 @@ async function checkDirectory(context, touch) {
     await page.locator("#directory").waitFor();
     await header(page, touch, true);
     await directoryTools(page);
+    // Capture only the isolated directory, with all creator requests blocked.
+    if(process.env.REVIEW_IMAGES==="1" && width===(touch?390:1280)){
+      await page.waitForFunction(()=>!document.querySelector(".gallery .tile:not(.card)"));
+      await page.locator(".gallery img").evaluateAll(imgs=>Promise.all(imgs.slice(0,18).map(img=>{
+        img.loading="eager";
+        return img.decode();
+      })));
+      const data=(await page.screenshot({type:"jpeg",quality:72})).toString("base64");
+      console.log("::group::Directory "+width);
+      for(let i=0;i<data.length;i+=6000)console.log("directory-proof "+data.slice(i,i+6000));
+      console.log("::endgroup::");
+    }
+    assert(await page.locator("#scroll").evaluate(s=>s.scrollWidth<=s.clientWidth),"Horizontal scroll at "+width);
+    assert.equal(await page.locator(".gallery button.withCover").count(),openings.length);
+    assert.equal(await page.locator(".links button").count(),0);
+    assert(await page.locator(".gallery button").evaluateAll(nodes=>nodes.every(n=>{
+      const b=n.getBoundingClientRect();
+      const label=n.querySelector(".meta").getBoundingClientRect();
+      return b.width>100 && label.y-b.y>=b.width*0.55 && label.right<=b.right+1;
+    })), "Play cards must reserve a complete cover at "+width);
     assert(await page.locator("#directory").evaluate(d=>d.scrollWidth<=d.clientWidth), "Directory overflow at " + width);
     await act("#close");
     await page.locator("#directory").waitFor({ state: "hidden" });
@@ -161,7 +183,7 @@ async function check(mode) {
     const errors = [];
     context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
     await context.route("**/*", offline);
-    await checkOpeners(context);
+    await checkOpeners(context,touch);
     await checkDirectory(context, touch);
     assert.deepEqual(errors, []);
     console.log(mode, "header, opening cycles, shared links,", campus.length, "campus results, completion and touch filter passed");
