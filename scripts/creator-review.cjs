@@ -62,11 +62,24 @@ async function exercise(frame,game,mobile,report={},pause=wait){
      await frame.getByText(/Dusk falls/i).first().waitFor({state:"visible",timeout:15000});
      return await guarded()&&!await visible(/Build and mend/i);
    }
+   // The water level (e.g. 98%) persists throughout play. Require a new
+   // flood HUD, not a change in that value or the mere presence of a canvas.
    report.phase="dam";
-   if(await visible(/Rebuild the dam/i)||!await choose(/^Crack it$/i))return false;
+   const crack=frame.getByRole("button",{name:/^Crack it$/i}).first();
+   await crack.waitFor({state:"visible",timeout:18000});
+   if(!await guarded()||await visible(/Rebuild the dam|Speed of the flood/i))return false;
+   const box=await crack.boundingBox();
+   if(!box||!await crack.evaluate(el=>{
+     const b=el.getBoundingClientRect();
+     return !el.closest("a,form,input,select,textarea,[contenteditable]")&&!el.form&&
+       el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+   })||frame.url()!==game.url)return false;
+   const x=box.x+box.width/2,y=box.y+box.height/2;
+   if(mobile)await page.touchscreen.tap(x,y);
+   else await page.mouse.click(x,y);
    report.phase="flood";
-   await frame.getByText(/Rebuild the dam/i).first().waitFor({state:"visible",timeout:18000});
-   return await guarded()&&!await visible(/^Crack it$/i);
+   await frame.getByText(/Rebuild the dam/i).first().waitFor({state:"visible",timeout:25000});
+   return await guarded()&&await visible(/Speed of the flood/i)&&!await visible(/^Crack it$/i);
  }
  if(control==="exit-car"){
    const exit=frame.getByText(/Get out/i).first();
@@ -120,7 +133,7 @@ async function scan(game,mobile,rules,blank,r){
  if(!ip||site.origin===new URL(shell).origin||cdns.includes(site.hostname)){r.state="dns";return}
  const browser=await startChrome([ip,...rules]);
  const control=!blank&&intakeControl(game,mobile);
- const limit=control==="exit-car"?285000:game.known&&!blank?75000:game.known?32500:15200;
+ const limit=control==="exit-car"?285000:control==="crack-dam"?115000:game.known&&!blank?75000:game.known?32500:15200;
  const timer=setTimeout(()=>{r.timedOut=true;browser.close().catch(()=>{})},limit);
  try{
  const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:control==="exit-car"?{width:640,height:360}:{width:800,height:450},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
@@ -187,13 +200,14 @@ async function scan(game,mobile,rules,blank,r){
    if(f.url()!==site.href){r.state="changed";return}
    if(control){
      r.control=control;
-     if(control==="pedal")await wait(10500);
+     if(control==="pedal"||control==="crack-dam")await wait(10500);
      r.input=await exercise(f,game,mobile,r).catch(()=>false)?"confirmed":"unconfirmed";
    }else r.input=await probe(f,game,mobile);
    await wait(450);
    if(f.url()!==site.href){r.state="changed";return}
    state=await observe(f);
  }
+ if(control==="crack-dam"&&r.input==="confirmed"&&state.canvas&&!state.blocked&&!state.menu)state.loading=false;
  r.state=state.blocked?blockedState(state):state.loading?"loading":state.menu?"menu":state.canvas||state.svg?"scene":"document";
  const listing=catalog.worlds.find(w=>w.id===game.id)||game;
  if(!blank||game.lead||state.blocked||(!state.canvas&&!state.svg)||mobile||art.path(listing,catalog.featured))return;

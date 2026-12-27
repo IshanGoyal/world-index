@@ -163,13 +163,14 @@ test("submitted games require a visible in-game change on the same host",async()
    for(const mode of ["ok","changed","unchanged","blocked","form"]){
      const actions=[];
      const done=()=>actions.length===expected.length;
-     const labels=()=>done()&&mode!=="unchanged"?(game===castle?"Dusk falls":"Rebuild the dam"):(game===castle?"Build and mend":"Crack it");
+     const labels=()=>done()&&mode!=="unchanged"?(game===castle?"Dusk falls":"Speed of the flood Rebuild the dam"):(game===castle?"Build and mend":"Crack it");
      const frame={
-       page:()=>({}),url:()=>done()&&mode==="changed"?external.url:game.url,
+       page:()=>({touchscreen:{tap:async()=>actions.push("tap")},mouse:{click:async()=>actions.push("click")}}),url:()=>done()&&mode==="changed"?external.url:game.url,
        evaluate:async()=>({canvas:true,blocked:mode==="blocked"}),
        getByText:pattern=>({first:()=>({isVisible:async()=>pattern.test(labels()),waitFor:async()=>{}})}),
        getByRole:(role,{name})=>({first:()=>({
-         evaluate:async check=>check({tagName:"BUTTON",closest:()=>mode==="form"}),
+         boundingBox:async()=>({x:8,y:8,width:20,height:20}),
+         evaluate:async check=>game===dam?mode!=="form":check({tagName:"BUTTON",closest:()=>mode==="form"}),
          waitFor:async()=>{assert.equal(role,"button");assert(name.test(expected[actions.length]))},
          tap:async()=>actions.push("tap"),click:async()=>actions.push("click")
        })})
