@@ -181,7 +181,7 @@ test("seeded full tours vary activity and geography without saving repeated acti
 
 function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,touch:touchPool}){
   const profile=typeof coarse==="object"?coarse:null;
-  const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
+  const location=new URL("https://test.example/"+(opener?"#world="+opener:opener===null?"":"#play"));
   function node(){
     return {
       value:"",removeAttribute(k){delete this[k];},firstElementChild:{},lastElementChild:{},dataset:{},children:[],events:{},classList:{toggle(){},add(){},remove(){}},
@@ -213,13 +213,13 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   primary.addEventListener=(event,callback)=>{if(event==="change")primary.changed=callback;};
   window.matchMedia=q=>q==="(pointer: coarse)"?primary:media(q);
   window.localStorage=storage;
-  const history={replaceState(_state,_title,value){location.href=value;}};
+  const history={replaceState(_state,_title,value){location.href=new URL(value,location).href;}};
   const html="<html><head></head><body>Test world</body></html>";
   const data=new TextEncoder().encode(html).buffer;
   const fixture=(list)=>Object.fromEntries(list.map(id=>[id,pins.includes(id)?"pin":"creator"]));
   // Full-roster stress tests deliberately visit every frame. Separate release
   // tests below exercise the shipped scorecard and device lists together.
-  const context=vm.createContext({TourPicks:picks,DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
+  const context=vm.createContext({WorldGlobe:{create:()=>({update(){},close(){}})},TourPicks:picks,DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
     matchMedia:window.matchMedia,crypto,Blob,AbortController,TextDecoder,btoa,unescape,
     Date:class extends Date {static now(){return now;}},
     ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
@@ -230,7 +230,7 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     setTimeout:()=>0,clearTimeout(){},setInterval(){},
   });
   if(sample!==undefined)context.Math=Object.assign(Object.create(Math),{random:()=>sample});
-  for(const file of ["src/player.js","play/travel.js","data/catalog.js","src/search.js","play/art.js","src/hosted-list.js","src/hosted.js"]){
+  for(const file of ["src/models.js","src/ranking.js","src/player.js","play/travel.js","data/catalog.js","src/search.js","play/art.js","src/hosted-list.js","src/hosted.js"]){
     vm.runInContext(source(file),context,{filename:file});
   }
   vm.runInContext('for(const pin of LiveTour.lineup)pin.files=[["test","a4355fd2b36c97da9b4647bb0046744bb92f2520"],["fixture","a4355fd2b36c97da9b4647bb0046744bb92f2520"]]',context);
@@ -382,26 +382,21 @@ test("search updates completion without rebuilding an unchanged list",()=>{
   assert(writes>original);
 });
 
-test("passport round trips restore the same directory nodes and respect a changed query",()=>{
-  const {$}=shell(creators[0].id);
-  const input=$("query"), results=$("results");
-  $("directory").hidden=false;
-  input.value="Tokyo";
-  input.oninput();
-  const node={};
-  results.children=[node];
-  $("scroll").scrollTop=128;
-  $("passportTab").onclick();
-  results.children=[];
-  $("worldsTab").onclick();
-  assert.equal(results.children[0],node);
-  assert.equal($("scroll").scrollTop,128);
-  $("passportTab").onclick();
-  results.children=[];
-  input.value="Madrid";
-  $("worldsTab").onclick();
-  assert.equal(results.children.length,0);
-  assert.match(results.innerHTML,/Madrid/);
+test("home shows one list and combines search with model and license filters",()=>{
+  const {$}=shell(null);
+  assert.equal($("directory").hidden,false);
+  assert.equal($("player").dataset.world,undefined);
+  assert.match($("results").innerHTML,/Swingverse/);
+  $("query").value="bogotwn";
+  $("query").oninput();
+  assert.match($("results").innerHTML,/Bogotown/);
+  $("source").onclick();
+  assert.match($("results").innerHTML,/Bogotown/);
+  assert.doesNotMatch($("results").innerHTML,/Claude|Open source/);
+  assert.match($("results").innerHTML,/Julián Núñez/);
+  $("model").value="gemini";
+  $("model").onchange();
+  assert.match($("results").innerHTML,/No matching/);
 });
 
 test("outbound picks cycle across the catalog only on demand",()=>{

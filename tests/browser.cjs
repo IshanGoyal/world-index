@@ -378,6 +378,14 @@ async function play(browser, mobile, results, probe = null) {
     await page.goto("about:blank");
     let started = performance.now();
     await open();
+    if (!legacy && await page.locator("#directory").isVisible()) {
+      await page.locator("#query").waitFor();
+      assert(await page.locator("#results [data-world]").count() > 1);
+      assert.equal(await page.locator("#screen iframe").count(), 0);
+      await page.goto("about:blank");
+      started = performance.now();
+      await open("#play");
+    }
     if (legacy) {
       assert.equal(await page.locator("iframe").count(), 0);
       await start.waitFor();
