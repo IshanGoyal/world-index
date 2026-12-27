@@ -12,7 +12,7 @@ const fs = require("node:fs");
   if(!missing.length) return;
   const browser = await chromium.launch({args:["--use-angle=swiftshader"]});
   try {
-    for(const g of missing.reverse()){
+    for(const g of missing.sort((a,b)=>Number(b.id==="5c0c18eb5431")-Number(a.id==="5c0c18eb5431"))){
       const page = await browser.newPage({viewport:{width:960,height:604},serviceWorkers:"block"});
       try{
         await page.goto("http://127.0.0.1:8023/#world="+g.id);
