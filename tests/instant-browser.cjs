@@ -175,7 +175,10 @@ async function check(browser, budget) {
       assert.deepEqual(await passport(), [], "playback wrote a retired passport stamp");
       phase = "using controls in " + world.credit;
       if(staged) {
-        const colors=await require("./matrix-browser.cjs").colors(page);
+        // Readback happens after the switch timer stops. Give software
+        // WebGL the same capture window as the device audit. Keep the
+        // nonblank assertion, interaction checks and timing budget intact.
+        const colors=await require("./matrix-browser.cjs").colors(page,24000);
         console.log("Promoted scene",world.credit,colors);
         assert(colors>4,"empty promoted scene");
       }

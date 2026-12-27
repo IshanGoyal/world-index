@@ -230,6 +230,10 @@ function host({ random = Math.random, storage, localStorage, eligible = 3, disab
       context.matchMedia = () => ({matches:boot.phone});
       playerCode = playerCode.replaceAll(require(playerFile).cargo.original, blobId);
     }
+    if (boot.transfers) {
+      context.DecompressionStream=DecompressionStream;
+      context.PinTransfers=boot.transfers;
+    }
     context.fixtures = games;
     playerCode = playerCode.replace("let opening =", "lineup.splice(0,lineup.length,...fixtures); let opening =");
   }
@@ -1189,16 +1193,16 @@ test("unsupported renderer does not get a stamp", () => {
   assert.deepEqual(sent,["error"]);
 });
 
-for (const mode of ["no fence","gpu complete","travel during compilation"])
+for (const mode of ["no fence","gpu complete","travel during compilation","before load","disabled title"])
 test("a primed document only plays after matching activation, " + mode, () => {
   const html = page({start:"go"}, [documentHTML], "secret", origin, true, true);
   const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   const raf = new Map(), messages = [], events = new Map();
-  let id = 0, clicks = 0, ticks = 0;
+  let id = 0, clicks = 0, ticks = 0, disabled = mode==="disabled title";
   const parent = {postMessage(msg, dest) { assert.equal(dest,origin); messages.push(msg.action); }};
   const window = {
     document:{ addEventListener(){}, querySelectorAll(){return [];}, getElementById(id) {
-      return id === "go" ? {disabled:false, getClientRects:()=>[1], click(){clicks++;}} : {hidden:true};
+      return id === "go" ? {disabled, getClientRects:()=>[1], click(){clicks++;}} : {hidden:true};
     }},
     parent,
     requestAnimationFrame(fn) { raf.set(++id,fn); return id; },
@@ -1226,6 +1230,28 @@ test("a primed document only plays after matching activation, " + mode, () => {
   vm.runInNewContext(script,window);
   proto.getContext("webgl2");
   window.requestAnimationFrame(()=>ticks++);
+  if (mode==="before load" || disabled) {
+    const event={source:parent,origin,data:{key:"secret",action:"activate"}};
+    if (disabled) send("load");
+    send("message",event);
+    send("message",event);
+    assert.equal(clicks,0);
+    assert.deepEqual(messages,[]);
+    if (disabled) {
+      disabled=false;
+      for (const [n,f] of [...raf]) if (raf.delete(n)) f(50);
+    } else send("load");
+    assert.equal(clicks,1);
+    assert.equal(flushed,0);
+    assert.deepEqual(messages,[]);
+    for (const f of [...raf.values()]) f(100);
+    assert.equal(ticks,1);
+    assert.deepEqual(messages,["ready"]);
+    return;
+  }
+  // Even before the title is present, an untrusted message must not play it.
+  send("message",{source:{},origin,data:{key:"secret",action:"activate"}});
+  send("message",{source:parent,origin,data:{key:"wrong",action:"activate"}});
   send("load");
   assert.equal(proto.getContext,original);
   if(mode!=="no fence"){
@@ -2100,6 +2126,13 @@ for(const profile of ["hardware","sw","stalled","error"]) {
     assert.equal(ticks,before);
     flush(400);
     assert.equal(ticks,before+1,"ignored navigation must resume the game");
+    if(profile==="stalled"){
+      assert.equal(fences,2);
+      scope.requestAnimationFrame(()=>ticks++);
+      flush(416);
+      assert.equal(ticks,before+1,"a transient stall must not disable pacing");
+      assert.equal(polls,3);
+    }
     scope.requestAnimationFrame(()=>ticks++);
     listeners.message({source:scope.parent,origin,data:{action:"retire",key:"k"}});
     flush(800);
@@ -2416,6 +2449,28 @@ test("a manual revisit reuses inert markup and rotates the session key", async (
   assert.notEqual(h.screen.frame.srcdoc,html);
   first("ready");
   assert(!h.ui.loading.hidden);
+});
+
+test("the opener uses one packed transfer before catalog evaluation and rejects bad variants", async () => {
+  const {gzipSync}=require("node:zlib");
+  const {cargo}=require(playerFile);
+  const hint="d".repeat(40);
+  for (const variant of [false,true]) {
+    const transfers={[variant?cargo.desktop:blobId]:hint};
+    const h=host({site:"http://127.0.0.1:8023",preview:true,boot:{cargo:variant,transfers,hash:"#world=one"}});
+    assert.equal(h.context.PlayTransfers,undefined);
+    assert.equal(h.requests[0].url,"/_worlds/"+hint+".bin");
+    h.player.start("one");
+    assert.equal(h.requests.length,1);
+    h.requests[0].resolve(new Response(gzipSync(documentHTML)));
+    if (variant) {
+      // The original document does not match the more specific variant hash.
+      await until(()=>h.requests.length===2,"missing plain variant fallback");
+      assert.equal(h.requests[1].url,"/_worlds/"+cargo.desktop+".bin");
+      assert(!h.screen.frame);
+    } else await until(()=>h.screen.frame,"packed opener did not mount");
+    h.ui.leave.onclick();
+  }
 });
 
 test("compressed pin transport preserves verification and falls back on a damaged response", async () => {

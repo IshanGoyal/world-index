@@ -133,6 +133,7 @@ const DevicePasses = {
     "3cea76e8b96a": "creator",
     "dcbb67c3c4d1": "creator",
     "0edb36d819f1": "creator",
+    "dcd5e1c8caad": "creator",
     "a7597db7f759": "creator",
     "973a4e308ee5": "mirror",
     "521b762c406f": "creator",
@@ -196,6 +197,7 @@ const DevicePasses = {
     "07e0b6a6285e": "creator",
     "e9f9dabc73c5": "creator",
     "04890dc6125d": "creator",
+    "5e8af6c9793b": "creator",
     "18ba18bc42fe": "creator"
   }
 };

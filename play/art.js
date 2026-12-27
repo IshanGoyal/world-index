@@ -3,6 +3,12 @@
 // Only reviewed files may appear here. Never use a remote URL in a tile.
 const TourArt = (() => {
   const covers=new Set([
+    "04890dc6125d",
+    "07e0b6a6285e",
+    "18ba18bc42fe",
+    "5e8af6c9793b",
+    "bf1a3bd6c89f",
+    "e9f9dabc73c5",
     "0136931156ce",
     "03342cb059ee",
     "037814c6df21",

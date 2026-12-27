@@ -108,7 +108,7 @@ function cargoEntries(html) {
   return {desktop,phone};
 }
 
-function writeEntries(stage, verified, manifest) {
+function writeEntries(stage, verified, manifest, compress) {
   const { cargo, harbin } = require("../src/player.js");
   if (verified.has(harbin.original)) {
     const { variant, blob } = require("./harbin.cjs");
@@ -126,6 +126,7 @@ function writeEntries(stage, verified, manifest) {
     const hash = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
     assert.equal(hash, cargo[name], "Unreviewed Cargo variant");
     writeFileSync(join(stage, hash + ".bin"), bytes, {flag:"wx"});
+    compress(hash, bytes);
     metadata[name] = {hash,bytes:bytes.length};
   }
   manifest.variants = { ...manifest.variants, [cargo.original]:metadata };
@@ -171,24 +172,31 @@ async function mirror(output, { data = inputs(), request = fetch, cap = limits }
   // A single atomic rename keeps incomplete writes out of the public tree.
   const stage = mkdtempSync(join(output, "..", ".worlds-"));
   try {
-    const catalog = join(output, "data/play-catalog.js");
+    const travel = join(output, "play/travel.js");
     const packed = {};
-    const compact = existsSync(catalog) && lstatSync(catalog).isFile();
-    for (const [blob, bytes] of verified) {
+    const compact = existsSync(travel) && lstatSync(travel).isFile();
+    function compress(blob, bytes) {
       const alt = compact && pack(bytes);
       if (alt) {
         writeFileSync(join(stage, alt.id + ".bin"), alt.data, {flag:"wx"});
         packed[blob] = alt.id;
       }
+    }
+    for (const [blob, bytes] of verified) {
+      compress(blob, bytes);
       writeFileSync(join(stage, blob + ".bin"), bytes, { flag: "wx" });
       report.files++;
       report.bytes += bytes.length;
     }
-    writeEntries(stage, verified, manifest);
+    writeEntries(stage, verified, manifest, compress);
     writeFileSync(join(stage, "manifest.json"), JSON.stringify(manifest) + "\n", { flag: "wx" });
     renameSync(stage, target);
-    if (Object.keys(packed).length)
-      appendFileSync(catalog, "const PlayTransfers = " + JSON.stringify(packed) + ";\n");
+    if (Object.keys(packed).length) {
+      // Travel is already fetched before player.js on every launch route.
+      // Only hash pairs move ahead of begin(); the player still verifies
+      // all decoded bytes against its own pinned inventory.
+      appendFileSync(travel, "\nconst PinTransfers = " + JSON.stringify(packed) + ";\n");
+    }
   } finally {
     rmSync(stage, { recursive: true, force: true });
   }

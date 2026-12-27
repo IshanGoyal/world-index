@@ -36,7 +36,7 @@ async function launch(game, build) {
     await page.route("**/*", route => {
       const url = new URL(route.request().url());
       if (url.origin !== base) return route.abort();
-      if (Object.values(cargo).some(hash => url.pathname === "/_worlds/"+hash+".bin"))
+      if (url.pathname.startsWith("/_worlds/"))
         cargoRequests.push(url.pathname);
       if (build === "base" && oldHTML && url.pathname === "/")
         return route.fulfill({contentType:"text/html; charset=utf-8", body:oldHTML});
@@ -90,8 +90,13 @@ async function launch(game, build) {
     if (game.credit === "oakland" && game.files[0][1] === cargo.original) {
       // Both the base and the candidate now ship device-specific builds.
       // Reject an unexpected full download on either side of the comparison.
-      const expected=touch ? cargo.phone : cargo.desktop;
-      assert.deepEqual(cargoRequests,["/_worlds/"+expected+".bin"]);
+      const variant=touch ? cargo.phone : cargo.desktop;
+      const map=await page.evaluate(()=>typeof PinTransfers==="undefined" ? {} : PinTransfers);
+      const usesPack=build!=="base" || old.includes("PinTransfers");
+      const expected=usesPack && map[variant] || variant;
+      const allowed=new Set(Object.values(cargo).flatMap(hash=>[hash,map[hash]].filter(Boolean))
+        .map(hash=>"/_worlds/"+hash+".bin"));
+      assert.deepEqual(cargoRequests.filter(path=>allowed.has(path)),["/_worlds/"+expected+".bin"]);
       console.log("CARGO_BYTES",build,readFileSync("dist/_worlds/"+expected+".bin").length);
     }
     assert.deepEqual(errors.slice(0,3),[]);
