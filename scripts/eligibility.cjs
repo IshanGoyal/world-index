@@ -22,10 +22,10 @@ function screen(data, review, focus) {
     for (const id of key) assert(ids.has(id), "Unknown review candidate " + id);
   }
   const frames = ["Frame blocked", "Graphics observed", "Canvas only", "Page content only",
-    "No visible content", "WebGPU required", "Load error"];
+    "No visible content", "WebGPU required", "Load error", "Timed out"];
   return data.worlds.map(w => {
     const id = w.id, target = priority.get(id), inventory = live.get(id);
-    const [hash, frame] = review.frames[id] ?? [];
+    const [hash, frame, observed = review.frameDate] = review.frames[id] ?? [];
     const checked = !!hash && hash === fingerprint(w);
     const documents = checked && review.assets[id];
     const play = checked && review.play[id];
@@ -43,7 +43,11 @@ function screen(data, review, focus) {
       assert(checked, id + ": missing or changed priority record");
       assert(!w.repo || documents || inventory, id + ": source review required");
     }
-    if (checked) assert(frames.includes(frame), id + ": invalid frame evidence");
+    if (checked) {
+      assert(frames.includes(frame), id + ": invalid frame evidence");
+      assert(/^\d{4}-\d{2}-\d{2}$/.test(observed) && Number.isFinite(Date.parse(observed)) &&
+        new Date(observed).toISOString().slice(0,10) === observed, id + ": invalid observation date");
+    }
     if (documents) {
       assert.equal(w.repo, "https://github.com/" + documents.repo);
       assert(documents.note?.length > 20 && Object.keys(documents.blobs).length);
@@ -62,7 +66,7 @@ function screen(data, review, focus) {
     return {
       id, name: w.name, url: w.url, repo: w.repo, code, phoneClaim: w.phone || "unknown",
       disposition, priority: !!target, frame: checked ? frame : "unreviewed",
-      frameDate: checked ? review.frameDate : undefined, play: play || undefined,
+      frameDate: checked ? observed : undefined, play: play || undefined,
       browser: probe || undefined,
       qualifiedOn: qualified ? review.reviewed : undefined, proof: qualified?.proof,
       assets, assetDate: documents || qualified ? review.reviewed : undefined,

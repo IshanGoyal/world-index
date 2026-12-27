@@ -292,6 +292,7 @@ td.model { overflow-wrap:anywhere; color:#d2d0dc; font-size:.9rem; text-wrap:pre
   text-align:left;
 }
 .worldLink { text-decoration:none; color:#faf9ff; font-size:1.02rem; font-weight:590; letter-spacing:-.018em; }
+.lines .notice, .tileText .notice { color:#f3c890; font-size:.8rem; margin-top:3px; }
 .lines .creator, .place small, .tileText .creator, .tile p {
   color:#a19fac; font-size:.835rem; margin-top:3px; line-height:1.4;
 }

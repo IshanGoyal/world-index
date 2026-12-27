@@ -94,12 +94,15 @@ function play(w, style = "round launch", text = "") {
   );
 }
 // Real links preserve browser shortcuts and leave the query and scroll position here.
+function advisory(w) {
+  return w.status === "paused" ? "Temporarily unavailable" : w.contentAdvisory || "";
+}
 function worldLink(w) {
   return external(
     w.url,
     esc(w.name),
     `class="worldLink" aria-label="Open ${esc(w.name)} in a new tab" title="${esc(w.name)} · Opens in a new tab"`,
-  );
+  ) + (advisory(w) ? `<small class="notice">${esc(advisory(w))}</small>` : "");
 }
 function maker(w) {
   return `<button class="creator" data-open="${w.id}" title="Credits and sources for ${esc(w.name)}" aria-label="${esc(w.maker)} · Details for ${esc(w.name)}">${esc(w.maker)}</button>`;
@@ -145,7 +148,7 @@ function mapEntry(w) {
         icon("out", 16),
         `aria-label="Open ${esc(w.name)} in a new tab" class="mapPlay"`,
       );
-  return `<div class="mapWorld"><button class="mapAbout" data-open="${w.id}" title="${esc(w.name)}"><strong>${esc(w.name)}</strong><small>${esc(w.maker)}</small></button>${open}</div>`;
+  return `<div class="mapWorld"><button class="mapAbout" data-open="${w.id}" title="${esc(w.name)}"><strong>${esc(w.name)}</strong><small>${esc(advisory(w) || w.maker)}</small></button>${open}</div>`;
 }
 function renderMap(rows) {
   $("worldMap").hidden = !state.map;
@@ -340,7 +343,7 @@ function render() {
   $("noun").textContent = count === 1 ? "world" : "worlds";
   $("clear").hidden = !state.q;
   $("shortcut").hidden = !!state.q;
-  $("random").disabled = !count;
+  $("random").disabled = !rows.some(w => !advisory(w));
   $("top").hidden = count <= 12;
   for (const view of ["list", "grid"]) $(view).setAttribute("aria-pressed", String(state.view === view));
   // Keep the current DOM, decoded images and focus when map navigation
@@ -481,7 +484,8 @@ function detail(w) {
   ];
   const hasCover = !!TourArt.path(w,featured);
   openPanel(`${hasCover ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${hasCover ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>
- <div class="cta">${play(w, "mainPlay", w.unconfirmed || w.interstitial ? "Open link" : "Play world")}</div>
+ ${advisory(w) ? `<p class="warning">${esc(advisory(w))}</p>` : ""}
+ <div class="cta">${play(w, "mainPlay", w.unconfirmed || w.interstitial || w.status === "paused" ? "Open link" : "Play world")}</div>
  ${player.has(w.id) ? `<button type="button" data-live="${w.id}" class="launchLive">${icon("play", 15)} Play here in the tour</button>` : ""}
  <section class="proof"><h3>${w.license ? "Open source" : "Public source"}</h3><div class="linkList">${proofLinks}</div>${w.license ? '<p class="note">Applies to code. Assets and map data may have separate terms.</p>' : ""}</section>
  ${avail ? `<p class="warning">${avail}</p>` : ""}
@@ -575,8 +579,9 @@ $("clear").onclick = clearQuery;
 $("home").onclick = resetAll;
 $("random").onclick = () => {
   // Prefer direct launches, but keep Random useful if every match has a warning.
-  const eligible = current.rows.filter((w) => !w.unconfirmed && !w.interstitial);
-  const keys = eligible.length ? eligible : current.rows;
+  const available = current.rows.filter((w) => !advisory(w));
+  const eligible = available.filter((w) => !w.unconfirmed && !w.interstitial);
+  const keys = eligible.length ? eligible : available;
   if (keys.length) detail(keys[Math.floor(Math.random() * keys.length)]);
 };
 $("model").onchange = (event) => {
