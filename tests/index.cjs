@@ -14,6 +14,9 @@ assert.deepEqual(scripts, [
   "src/engine.js",
   "src/tour.js",
   "src/telemetry.js",
+  "src/tour-picks.js",
+  "src/device-passes.js",
+  "play/travel.js",
   "src/player.js",
   "src/places.js",
   "src/map.js",
@@ -29,6 +32,9 @@ const [
   engine,
   tourSource,
   telemetrySource,
+  picksSource,
+  passesSource,
+  travelSource,
   playerSource,
   placesSource,
   mapSource,
@@ -258,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 155,
+  phone: 157,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -432,6 +438,9 @@ evaluate(modelSource);
 evaluate(engine);
 evaluate(tourSource);
 evaluate(telemetrySource);
+evaluate(picksSource);
+evaluate(passesSource);
+evaluate(travelSource);
 evaluate(playerSource);
 evaluate(placesSource);
 evaluate(mapSource);
@@ -524,8 +533,9 @@ const initialResults = results();
 expectStop(0);
 assert.equal(ctx.document.activeElement, ctx.document.body);
 const enabled = require("../src/player.js").lineup.filter((game) => !game.disabled);
-const liveNames = enabled.map((game) => orig.find((w) => w.id === game.id).name);
-const totalLive = enabled.length;
+const curated = enabled.filter(game => require("../src/tour-picks.js").desktop.includes(game.id));
+const liveNames = curated.map((game) => orig.find((w) => w.id === game.id).name);
+const totalLive = curated.length;
 const hasLive = totalLive > 0;
 const firstLive = `1 / ${totalLive}`;
 const previousButton = html.match(/<button\b[^>]*id="livePrev"[\s\S]*?<\/button>/)?.[0];
@@ -936,7 +946,7 @@ const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
 assert.equal(geo.places.length, 175);
-assert.equal(geo.unmapped.length, 182);
+assert.equal(geo.unmapped.length, 181);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
@@ -969,9 +979,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "268 of 450 worlds mapped · 175 places");
+assert.equal(elements.mapTotals.textContent, "269 of 450 worlds mapped · 175 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "182 unmapped");
+assert.equal(elements.unplaced.textContent, "181 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,

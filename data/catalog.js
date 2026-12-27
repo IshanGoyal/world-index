@@ -15447,8 +15447,8 @@ const catalog = {
         -94.5786
       ],
       "model": "GPT-6.3 Astra",
-      "summary": "Follow Ewing Kauffman’s story through a notebook of 3D places in Kansas City, from 1916 to today.",
-      "controls": "Choose a chapter in the notebook and enter a scene to explore.",
+      "summary": "Open Ewing Kauffman’s notebook, step onto a wartime signal bridge or explore Kansas City in 3D as the years change.",
+      "controls": "Choose Explore in 3D. Drag across a scene to look around and use the year arrows to visit a different period.",
       "sources": [
         "https://x.com/dgrreen/status/2134804701053100490"
       ],
@@ -15461,7 +15461,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/dgrreen/status/2134804701053100490"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "07e0b6a6285e",
@@ -15511,7 +15512,7 @@ const catalog = {
       "checked": "2026-12-27",
       "model": "GPT-6.3 Astra",
       "summary": "Pilot a mechanical spider through the Molten Foundry. Flank six rival crews and race to ten knockouts.",
-      "controls": "Choose Scrap Pit and select Deploy to enter the foundry.",
+      "controls": "Select Deploy. Hold W to advance and click to fire. Use Q for rockets, E for the shield and Shift to ram. On touch, drag the left stick and use the action buttons.",
       "sources": [
         "https://x.com/vib3coded/status/2137193914981372226"
       ],
@@ -15524,7 +15525,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/vib3coded/status/2137193914981372226"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "04890dc6125d",
@@ -15617,7 +15619,7 @@ const catalog = {
       "checked": "2026-12-27",
       "model": "Claude Opus 5.6",
       "summary": "Set the reservoir level, choose where the dam cracks and follow the water into the town below.",
-      "controls": "Click the concrete to crack the dam. Adjust the lake level and use Follow the water to watch the flood. Choose Rebuild the dam to try again.",
+      "controls": "Click the concrete or tap Crack it. Adjust the lake level and choose Follow the water to watch the flood. Choose Rebuild the dam to try again.",
       "sources": [
         "https://x.com/tomreilly_ai/status/2137197920810086766"
       ],
@@ -15631,7 +15633,7 @@ const catalog = {
         "url": "https://x.com/tomreilly_ai/status/2137197920810086766"
       },
       "added": "2026-12-27",
-      "phone": "limited"
+      "phone": "touch"
     },
     {
       "id": "c51e0f809bf7",
@@ -15700,7 +15702,11 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/RichardLindhout/status/2134989356381405451"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "center": [
+        52.37,
+        4.895
+      ]
     },
     {
       "id": "1000af746049",
@@ -15719,7 +15725,7 @@ const catalog = {
       "checked": "2026-12-27",
       "model": "Claude Opus 5.6",
       "summary": "Build a car from tin cans, tape and a drill motor. Race five rivals and rework the design after a crash.",
-      "controls": "Assemble the chassis, wheels and motor, then enter a race. Return to the garage to rebuild.",
+      "controls": "Choose a chassis, fit wheels and add a motor. Watch how each part changes the estimated top speed. Select Race to test your build.",
       "sources": [
         "https://x.com/snktcodes/status/2137194634405421152",
         "https://www.reddit.com/r/playmygame/comments/1yuujms/junk_car_build_a_car_from_junk_then_race_it_in/"

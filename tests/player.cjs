@@ -223,7 +223,7 @@ function host({ random = Math.random, storage, localStorage, eligible = 3, disab
   if (boot) {
     window.now=60;
     document.currentScript = {hasAttribute: key=>key==="data-launch"};
-    context.Travel = {...require("../play/travel.js"),qualified:id=>games.some(g=>g.id===id)};
+    context.Travel = {...require("../play/travel.js"),isFeatured:id=>games.some(g=>g.id===id)};
     Object.assign(context.location, {hash:boot.hash||"", pathname:"/"});
     if (boot.cargo) {
       games[0].credit = "oakland";

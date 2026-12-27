@@ -4058,6 +4058,68 @@ const HostedList = [
     "touchControls": "Use the arrows to steer, Gas to accelerate and Brake to slow down. Tap Get out to walk or Get in to drive. Allow time for the city to load."
   },
   {
+    "id": "bf1a3bd6c89f",
+    "name": "The Ewing Marion Kauffman Story",
+    "maker": "dgrreen",
+    "url": "https://emk.daniel-green.chatgpt.site/",
+    "hostedUrl": "https://emk.daniel-green.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Explore in 3D. Drag to look around, press V for viewpoints and use the year arrows to visit other periods.",
+    "creatorSource": "https://x.com/dgrreen/status/2134804701053100490",
+    "proof": {
+      "kind": "likes",
+      "value": 120,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/dgrreen/status/2134804701053100490",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    },
+    "touchControls": "Tap Explore in 3D and drag to look around. Use the year arrows to move between scenes."
+  },
+  {
+    "id": "e9f9dabc73c5",
+    "name": "Steel Crawlers",
+    "maker": "vib3coded",
+    "url": "https://steel-crawlers.pages.dev/",
+    "hostedUrl": "https://steel-crawlers.pages.dev/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Select Deploy. Hold W to advance and click to fire. Use Q for rockets, E for the shield and Shift to ram. On touch, drag the left stick and use the action buttons.",
+    "creatorSource": "https://x.com/vib3coded/status/2137193914981372226",
+    "proof": {
+      "kind": "likes",
+      "value": 87,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/vib3coded/status/2137193914981372226",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    },
+    "touchControls": "Tap Deploy. Drag the lower-left stick to move. Use Fire, Rockets, Dash or Shield on the right."
+  },
+  {
+    "id": "5e8af6c9793b",
+    "name": "Super Dario: The Crown Conduit",
+    "maker": "chetaslua",
+    "url": "https://chetaslua.github.io/super-mario-realism/",
+    "hostedUrl": "https://chetaslua.github.io/super-mario-realism/",
+    "repo": "https://github.com/ChetasLua/super-mario-realism",
+    "checked": "2026-12-27",
+    "controls": "Choose Start shift. Move with A and D, use W and S to change depth, Space to jump, Shift to sprint and F to fire. Press C for a closer view.",
+    "creatorSource": "https://github.com/ChetasLua/super-mario-realism",
+    "proof": {
+      "kind": "stars",
+      "value": 109,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/ChetasLua/super-mario-realism",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    }
+  },
+  {
     "id": "18ba18bc42fe",
     "name": "Break the Dam",
     "maker": "tomreilly_ai",
@@ -4065,7 +4127,7 @@ const HostedList = [
     "hostedUrl": "https://tomreilly.dev/break-the-dam/",
     "repo": null,
     "checked": "2026-12-27",
-    "controls": "Click the concrete to crack the dam. Adjust the lake level and use Follow the water to watch the flood. Choose Rebuild the dam to try again.",
+    "controls": "Click the concrete or tap Crack it. Adjust the lake level and choose Follow the water to watch the flood. Choose Rebuild the dam to try again.",
     "creatorSource": "https://x.com/tomreilly_ai/status/2137197920810086766",
     "proof": {
       "kind": "likes",
@@ -4075,7 +4137,8 @@ const HostedList = [
       "source": "https://x.com/tomreilly_ai/status/2137197920810086766",
       "date": "2026-12-27",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Crack it at the bottom of the screen. Adjust the lake level, choose Follow the water or tap Rebuild the dam to start again."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;
