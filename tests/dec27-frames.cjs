@@ -4,26 +4,7 @@ const {publicIP,urlFor,allowed,inspect}=require("../scripts/capture.cjs");
 const {resolve4}=require("node:dns").promises;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const touch=process.argv[2]==="touch";
-const targets=[
-  "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
-  "https://meshy.land/s/5rMbk2",
-  "https://patch.gg/play/blendi/manhattan",
-  "https://claude.ai/artifact/BTZFEzbxvXG497n3DkDDu2",
-  "https://radar-normativo.com.mx/cdmx-roam/",
-  "https://slop-studios.itch.io/slop-heaven-ascension",
-  "https://gutstomper.vercel.app/",
-  "https://www.spawn.co/@izkimar/soulgate",
-  "https://aikautau.work/labs/sorato/play/",
-  "https://iron-maw.vercel.app/?track=frost",
-  "https://acoh64.github.io/Boston-Drive/",
-  "https://openkfc.com/",
-  "https://coldtires.com/",
-  "https://meshy.land/g/egret-pier-071-lhqhyzcdewto",
-  "https://meshy.land/games/egret-pier-071-lhqhyzcdewto",
-  "https://openkfc.com/home/index.html",
-  "https://openkfc.com/?play=1",
-  "https://boston-drive.aecohen.chatgpt.site/"
-];
+const targets=["https://steel-crawlers.pages.dev/","https://honksaigon.fun/","https://chetaslua.github.io/super-mario-realism/"];
 async function hostRule(host) {
   try {const ips=await resolve4(host); if(ips.length && ips.every(publicIP)) return "MAP "+host+" "+ips[0];}catch{}
 }
@@ -60,7 +41,7 @@ async function visit(i,rules) {
     await p.evaluate(async u=>{const outer=document.createElement('iframe');outer.style='display:block;width:100vw;height:100vh;border:0';outer.referrerPolicy="no-referrer";outer.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="'+"default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; frame-src "+u+'"><style>body,iframe{display:block;width:100vw;height:100vh;border:0;margin:0}</style><body>';const loaded=new Promise(r=>outer.onload=r);document.body.append(outer);await loaded;const f=outer.contentDocument.createElement("iframe");f.setAttribute("credentialless","");f.sandbox="allow-scripts allow-same-origin allow-pointer-lock";f.allow="autoplay 'none'; fullscreen 'none'; microphone 'none'; camera 'none'; geolocation 'none'; payment 'none'; usb 'none'";f.referrerPolicy="no-referrer";f.src=u;f.style="display:block;width:100vw;height:100vh;border:0";outer.contentDocument.body.append(f)},site.href);
     const f=p.frames()[2];await f.waitForURL(site.href,{timeout:7200,waitUntil:"commit"}).catch(()=>{});
     if(f.url()!==site.href){row.failed="frame";return}
-    await f.waitForLoadState("domcontentloaded",{timeout:3200}).catch(()=>{});await pause(2100);
+    await f.waitForLoadState("domcontentloaded",{timeout:3200}).catch(()=>{});await pause(4300);
     async function state(){
       const {canvas,menu,account,loading,blocked,loadError}=await f.evaluate(inspect);
       return {canvas,menu,account,loading,blocked,loadError,title:(await f.title()).slice(0,90),text:account?undefined:(await f.locator("body").innerText()).replace(/\s+/g," ").slice(0,720)};
@@ -85,69 +66,25 @@ async function visit(i,rules) {
       const b=await button.boundingBox();if(!b)return;
       await holdTouch(b.x+b.width/2,b.y+b.height/2,ms)
     };
-    if (i===6) {
-      if(row.before.blocked||!row.before.canvas)return;
-      await shot("title");
-      if(touch)await p.touchscreen.tap(195,729);
-      else {await p.mouse.click(150,245);await p.keyboard.press('Enter')}
-      await pause(2300);await shot("entered");
-      if(touch)await holdTouch(73,728,3200,10,-75);
-      else {await holdKey("w");await p.keyboard.press("v")}
-      await pause(1300);await shot("moved");return;
-    }
-    if (i===16) {
-      await f.locator('#world').waitFor({state:"visible",timeout:55000}).catch(()=>{});
-      await f.locator('#loading').waitFor({state:"hidden",timeout:70000}).catch(()=>{});
-      row.ready=await state();if(row.ready.blocked)return;
-      const kfc=()=>f.evaluate(()=>["period","time","season","loading"].map(id=>document.getElementById(id)?.textContent?.trim().slice(0,48)));
-      row.prev=await kfc();row.active=await state();
-      if(touch){await f.locator("#time").tap({timeout:18000})}else{await p.mouse.click(310,195);await p.keyboard.press("t")}
-      await pause(2400);row.next=await kfc();row.after=await state();
-      await shot("after");return;
-    }
-    if (i===11||i===15) {
-      row.ready=await state();
-      if(!row.ready.account)row.buttons=await f.locator('button:visible, a[href]:visible').evaluateAll(els=>els.map(e=>[e.textContent.trim().slice(0,32),e.pathname?.slice(0,100)]).slice(0,20));
-      return;
-    }
-    if(i===0)await pause(16000);
-    if(i===9)await pause(12000);
-    if(i===10||i===17){
-      await f.getByText(/Get out/i).first().waitFor({state:"visible",timeout:98000}).catch(()=>{});
-      for(let j=0;j<22;j++){row.ready=await state();if(row.ready.blocked||!row.ready.text.includes("%"))break;await pause(1800)}
-      if(row.ready.blocked)return;
-      row.active=await state();
-      if(touch){row.input="Get out";const el=f.getByText(/Get out/i).first(),b=await el.boundingBox();if(b)await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2)}else{row.input="E";await p.mouse.click(302,189);await p.keyboard.press("e")}
-      await pause(2600);row.after=await state();await shot("boston");return;
-    }
+    if(row.http!==200||row.before.blocked)return;
+    if(row.before.loading)await pause(6000);
     row.ready=await state();
     if(row.ready.blocked)return;
-    row.labels=await f.locator('button:visible').evaluateAll(els=>els.map(e=>e.innerText.trim().slice(0,40)).slice(0,20));
-    if(i===9){
-      const start=f.getByText(/^Start Race$/i).first();
-      if(await start.isVisible()){row.start="Start Race";const b=await start.boundingBox();if(b){if(touch)await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);else await p.mouse.click(b.x+b.width/2,b.y+b.height/2)}await pause(10000)}
-    }
-    if(i===10){
-      const start=f.getByRole('button',{name:/^(Play|Drive|Start|Start Driving|Free Roam|Play Now|Explore|Enter Boston)$/i}).first();
-      if(await start.isVisible()&&await start.evaluate(b=>!b.closest('a,form'))){row.start=await start.innerText();await act(start);await pause(5000)}
-    }
-    row.active=await state();if(row.active.blocked||!row.active.canvas)return;
-    if(touch){
-      if(i===0){row.input="Pedal";await holdButton("Pedal",4200)}
-      else if(i===9){row.input="Throttle";await holdButton("▲",4400)}
-      else {row.input="Swipe";await holdTouch(80,680,2900,0,-60)}
-    }else{
-      await f.locator('canvas').first().focus({timeout:1000}).catch(()=>{});
-      await p.mouse.move(300,182);row.input="W";
-      await holdKey("w",7700);
-    }
-    await pause(200);row.after=await state();
-    if(i===10&&!row.after.blocked)await shot("boston");if(i===10&&!touch&&!row.after.blocked){await p.keyboard.press("l");await pause(800);row.places=await state()}
-    
+    const buttons=()=>f.locator('button:visible,[role=button]:visible,a[href]:visible').evaluateAll(els=>els.slice(0,30).map(e=>[e.id,e.innerText.trim().slice(0,40),e.getAttribute("aria-label")?.slice(0,40)]));
+    row.labels=await buttons();
+    await shot("title");
+    const start=f.locator("button:visible").filter({hasText:/^(play|start|play now|play game|new game|start game|start engine|let.s play|start mission|start ride|tap to play|tap to start|click to start|drive|enter|deploy)$/i}).first();
+    if(await start.isVisible()&&await start.evaluate(b=>!b.closest('a,form'))){row.start=await start.innerText();await act(start);await pause(3200)}
+    row.active=await state();
+    if(row.active.blocked||!row.active.canvas)return;
+    row.activeLabels=await buttons();
+    if(!touch){row.input="W" ; await f.locator('canvas').first().focus({timeout:1100}).catch(()=>{});await holdKey(i===2?"ArrowRight":"w",3400);}
+    else {row.input="left stick up";await holdTouch(76,710,2100,1,-60)}
+    await pause(520);row.after=await state();if(!row.after.blocked)await shot("moved");
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
 }
 (async()=>{
   const rules=(await Promise.all(["cdn.jsdelivr.net","unpkg.com","esm.sh","fonts.gstatic.com","fonts.googleapis.com","cdnjs.cloudflare.com","threejs.org"].map(hostRule))).filter(Boolean);
-  for(const i of ({riders:[6,0,9],boston:[10,17],kaifeng:[16,11,15,12],platforms:[1,2,3,4,5,7,8,13,14]})[process.argv[3]])await visit(i,rules);
+  await visit(({steel:0,saigon:1,dario:2})[process.argv[3]],rules);
 })();
