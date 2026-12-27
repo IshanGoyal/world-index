@@ -48,17 +48,28 @@ async function visit(i,rules) {
         const flags=await f.evaluate(()=>{
           const shown=e=>{const b=e.getBoundingClientRect();return b.width&&b.height&&b.bottom>0&&b.right>0&&b.left<innerWidth&&b.top<innerHeight&&e.checkVisibility({opacityProperty:true,visibilityProperty:true})};
           const fields=[...document.querySelectorAll("input:not([type=hidden]),textarea,[contenteditable=true],form")].filter(shown);
-          const map=e=>e.tagName==="INPUT"&&["text","search"].includes(e.type)&&!e.form&&/^place or km code$/i.test(e.placeholder);
-          const warning=/password|sign ?in|sign ?up|log ?in|nickname|username|your (?:name|email)|account|wallet|captcha|access denied|security checkpoint|forbidden/i.test(document.body.innerText);
-          return {fields:fields.length,map:fields.filter(map).length,warning};
+          const text=document.body.innerText.replace(/\s+/g," ").trim();
+          const sample=/password|sign ?in|sign ?up|log ?in|nickname|username|your (?:name|email)|account|wallet|captcha|access denied|security checkpoint|forbidden/ig;
+          const labels=[...document.querySelectorAll("a,button,[role=button]")].filter(shown).filter(e=>!e.closest('form'));
+          const menu=labels.some(e=>/^Free drive$/i.test(e.innerText.trim()));
+          const hud=labels.some(e=>/^Camera$/i.test(e.innerText.trim()))&&/\bkm\/h\b/.test(text);
+          const sign=labels.filter(e=>/^(?:log in|sign in|sign up|login|signup|signin)$/i.test(e.innerText.trim()));
+          const signText=sign.map(e=>e.innerText.trim()).join(" ");
+          const allFlags=(text.match(sample)||[]).map(s=>s.toLowerCase()).sort();
+          const signFlags=(signText.match(sample)||[]).map(s=>s.toLowerCase()).sort();
+          const optional=sign.length>0&&JSON.stringify(allFlags)===JSON.stringify(signFlags)&&!/required|please (?:log|sign)|(?:sign|log) ?in to (?:play|continue|enter)|unavailable|denied|password|sign.?in required|captcha|not supported|must (?:log|sign)|verification/i.test(text);
+          const dialog=[...document.querySelectorAll('dialog,[role=dialog],[role=alertdialog],[aria-modal=true]')].some(shown);
+          const labelsOnly=labels.map(e=>e.innerText.slice(0,28)).filter(t=>/^(free|story|city|coppe|drive|place|camera|market|sign|log|home|go|play|guest|continue|skip|welcome|start|more|reset|map)/i.test(t)).slice(0,12);
+          return {fields:fields.length,menu,hud,sign:sign.length,allFlags,signFlags,optional,dialog,labelsOnly};
         });
+        if(!row.firstCheck)row.firstCheck=flags;
         row.fieldCheck=flags;
-        if(flags.fields===1&&flags.map===1&&!flags.warning){account=false;blocked=false}
+        if(!flags.fields&&!flags.dialog&&flags.optional&&(flags.menu||flags.hud)){account=false;blocked=false}
       }
       return {canvas,menu,account,loading,blocked,loadError,title:(await f.title()).slice(0,90),text:account?undefined:(await f.locator("body").innerText()).replace(/\s+/g," ").slice(0,1300)};
     }
     const siteStill=()=>{const u=new URL(f.url());return u.origin===site.origin&&u.pathname===site.pathname&&u.search===site.search};
-    row.before=await state(); if(row.before.blocked){await pause(4200);row.settled=await state();if(row.settled.blocked)return;}
+    row.before=await state(); if(row.before.blocked){for(let j=0;j<13;j++){await pause(1600);row.settled=await state();if(!row.settled.blocked)break;if(row.fieldCheck?.fields||row.fieldCheck?.dialog||row.settled.loadError)return}if(row.settled.blocked)return;}
     const shot=async(label)=>{
       if(!siteStill()||(await state()).blocked)return; const frame=await p.screenshot({type:"jpeg",quality:34,timeout:20000}).catch(()=>null); if(!frame)return;
       const data=frame.toString('base64');
@@ -112,31 +123,37 @@ async function visit(i,rules) {
        }
        return true;
     };
-    if(i===2){
-      row.start=await choose(/^Begin the siege\b/i);
-      if(!row.start)return;
-      await pause(3800);if(!await okay())return;
-      row.active=await state();row.controls=await list();await shot("entered");
-      if(!await okay())return;
-      for(const [key,name] of [["tutorial",/^(?:Got it|Continue|Understood|Next|Begin|Build now|Defend the castle|Start building|Let's build)\b/i],["tower",/^(?:(?:Build )?(?:Archer|Arrow|Watch|Stone|Bow|Guard|Basic|Wooden|Crossbow) tower|Build a tower|Build tower|Tower|Archer|Archery|Towers|Build menu|Build)\b/i]]){
-        if(await choose(name)){row[key]=true;await pause(1450);if(!await okay())return;row[key+'State']=await state();row[key+'Options']=await list();await shot(key)}
+    if(i===0){
+      const start=f.getByText(/^Free drive$/i).first();
+      for(let j=0;j<25;j++){
+        if(!await okay())return;
+        const status=await state();
+        if(!status.loading&&(!status.text.includes("Loading Kitwe")||await start.isVisible()))break;
+        await pause(1550);
       }
-      if(await choose(/^(?:Sound (?:the )?horn|Call (?:the )?night|Blow (?:the )?horn|Begin night|Next wave|Start (?:the )?(?:night|wave|siege)|Fight|End day|Horn)\b/i)){
-        row.input="horn or start night";await pause(3500);
-      } else if(touch)row.input=await look()?"drag":null;
-      else{const el=await f.frameElement();await el.focus();await el.dispose();row.input="W";await holdKey("w",2200)}
-      await pause(1100);if(!await okay())return;
-      row.after=await state();row.moreControls=await list();await shot("after");
-      if(await choose(/^(?:Sound (?:the )?horn|Yes,? (?:begin|start)|Start wave|Start night|Confirm battle|Begin night|Call (?:the )?night|Fight|End day)\b/i))row.secondary="start";
-      else if(touch)row.secondary=await look()?"drag":null;
-      else{row.secondary="D";await holdKey("d",1600)}
-      await pause(2200);if(!await okay())return;
-      row.more=await state();await shot("more");
+      row.mode=await state();row.options=await list();
+      await shot("ready");
+      row.start=await choose(/^Free drive$/i);if(!row.start)return;
+      await pause(3200);if(!await okay())return;
+      row.active=await state();row.controls=await list();await shot("entered");
+      if(!row.active.canvas)return;
+      if(touch){
+         const go=f.getByText("↑",{exact:true}).first();
+         if(await safe(go)){
+           const b=await go.boundingBox();
+           if(b){row.input="up";await holdTouch(b.x+b.width/2,b.y+b.height/2,5000)}
+         }
+      }else{
+         const el=await f.frameElement();await el.focus();await el.dispose();row.input="W";await holdKey("w",5600)
+      }
+      await pause(250);row.after=await state();await shot("after");
+      if(!await okay())return;
+      row.camera=await choose(/^Camera$/i);await pause(1000);row.next=await state();await shot("camera");
     }
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
 }
 (async()=>{
   const rules=(await Promise.all(["cdn.jsdelivr.net","unpkg.com","esm.sh","fonts.gstatic.com","fonts.googleapis.com","cdnjs.cloudflare.com","threejs.org"].map(hostRule))).filter(Boolean);
-  for (const i of [2])await visit(i,rules);
+  for (const i of [0])await visit(i,rules);
 })();
