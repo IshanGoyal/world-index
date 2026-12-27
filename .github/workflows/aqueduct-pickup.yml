@@ -1,0 +1,18 @@
+name: Confirm a coin pickup by touch on the Sunlit Aqueduct
+on:
+  push:
+    branches: [review/aqueduct-coins]
+permissions:
+  contents: read
+jobs:
+  pickup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Hold Move right on an emulated phone and watch the coin counter
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/rate-shift.cjs touch dario
