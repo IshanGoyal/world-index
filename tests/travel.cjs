@@ -346,6 +346,7 @@ test("NEFU stays available after the first five automatic draws and as a fallbac
   const id="d732d04c8f02";
   const pool=[id,"a","b","c","d","e","f"];
   const mix=Travel.mixer(new Map(pool.map(x=>[x,{}])),{pins:[id],canPrime:()=>true});
+  assert.equal(mix.next(pool.slice(0,3),0,[],2),id,"five worlds cannot defer a stop to sixth");
   for(let i=0;i<=5;i++){
     assert.equal(mix.next(pool,0,[],i),i<5?"a":id);
     assert.equal(mix.opener(pool,0,null,i),i<5?"a":id);

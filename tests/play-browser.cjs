@@ -6,8 +6,8 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const madrid = "Roadster Thrust";
 const oakland = "Cargo Ship Crane Operator";
-const harbin = "NEFU Campus Explorer";
-const tabNames = new Map([[madrid, "Roadster Thrust"], [oakland, "Cargo Crane"], [harbin, "NEFU Campus"]]);
+const street = "Under the Street";
+const tabNames = new Map([[madrid, "Roadster Thrust"], [oakland, "Cargo Crane"], [street, street]]);
 const firstId = "578a079f09ec";
 const url = "http://127.0.0.1:8023/#world=" + firstId;
 
@@ -61,7 +61,7 @@ async function check(browser, mobile) {
   // therefore never depends on the latency of either download mirror.
   let release;
   const hold = new Promise((resolve) => { release = resolve; });
-  await page.route(/\/mwth666\/nefu-campus-explorer[\/@]/, async (route) => {
+  await page.route(/\/snowmaker\/under-the-street[\/@]/, async (route) => {
     await hold;
     // The player normally already cancelled this request on previous().
     await route.abort("aborted").catch(() => {});
@@ -225,9 +225,9 @@ async function check(browser, mobile) {
 
     step = "rapid skips through a pending download";
     started = clock();
-    // Back did not reset the shuffle. Harbin is the first unvisited pin.
+    // Back did not reset the shuffle. NEFU is deferred, so the next pin is Under the Street.
     await act(next);
-    await selected(harbin);
+    await selected(street);
     assert.equal(await screen.count(), 0, "previous frame survived a pending switch");
     await act(previous);
     await selected(madrid);

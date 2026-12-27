@@ -39,12 +39,14 @@ async function play(browser, mobile, results, probe = null) {
   await context.route("**/*", (route) => {
     const req = route.request();
     const url = new URL(req.url());
+    // Isolate the five pinned builds just as in the transition benchmark.
+    // A zero draw in the full deck can now select a creator before NEFU.
+    if (url.href === base + "src/hosted-list.js" && req.method()==="GET")
+      return route.fulfill({contentType:"text/javascript",body:"const HostedList=[];"});
     if (!production) {
       if (process.env.MIRROR_ONLY === "1" && url.origin !== new URL(base).origin) return route.abort();
       // Only the isolated comparison substitutes the previous pin player.
       // Hold the controller, game bytes and stop order constant in both arms.
-      if (comparison && url.pathname === "/src/hosted-list.js")
-        return route.fulfill({contentType:"text/javascript",body:"const HostedList=[];"});
       if (comparison?.player && url.pathname === "/src/player.js")
         return route.fulfill({contentType:"text/javascript",body:comparison.player});
       return route.continue();

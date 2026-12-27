@@ -75,7 +75,7 @@ const Travel = (() => {
       const prepare = !opening && canPrime(), early = position < 5;
       // Defer NEFU during the first five draws of each cycle. Never skip
       // the last eligible world, including when the device changes.
-      if(early && pool.length>1 && pool.includes(campusId))pool=pool.filter(id=>id!==campusId);
+      if(early && position+pool.length>5 && pool.length>1 && pool.includes(campusId))pool=pool.filter(id=>id!==campusId);
       const decay = [1, 0.6, 0.3];
       // Otherwise the rare activities disappear first, leaving a long run
       // of similar stops. Boost a group once there are fewer than two
