@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {all,stats,permitted}=require("./matrix-browser.cjs");
+const {all,stats,permitted,auditQueue,auditBudget}=require("./matrix-browser.cjs");
 const {approvals}=require("../src/hosted.js");
 
 test("matrix lists all approved stops once and excludes unverified, fallback and direct starts from Tab timing",()=>{
@@ -53,3 +53,52 @@ test("creator timing is opt-in and requires real ordered marks",()=>{
     assert.equal(read().valid,false);
   }
 });
+
+test("full review keeps pins serial and visits every remote ID exactly once with two isolated workers",async()=>{
+  const {setImmediate:tick}=require("node:timers/promises");
+  for(const n of [0,1,2,127,130,131,205]){
+    const ids=Array.from({length:n},(_,i)=>i);
+    const allIds=new Set([...ids,"pin","mirror"]);
+    const visits=[];
+    let live=0,peak=0;
+    await auditQueue(allIds,id=>typeof id==="string",false,async(id,fixed,rounds)=>{
+      if(typeof id==="string"){
+        assert.equal(live,0);
+        assert.equal(fixed,48000);
+      }else{
+        assert.equal(fixed,null);
+        assert.equal(rounds,Math.ceil((allIds.size-visits.length)/2));
+        peak=Math.max(peak,live+1);
+      }
+      visits.push(id);
+      live++;
+      await tick();
+      live--;
+    });
+    assert.equal(peak,Math.min(n,2));
+    assert.equal(live,0);
+    assert.deepEqual(visits,["pin","mirror",...ids]);
+  }
+});
+test("a targeted review preserves request order, one active process and full timeouts",async()=>{
+  const rows=[];
+  await auditQueue(["remote","pin"],id=>id==="pin",true,async(id,budget)=>rows.push([id,budget]));
+  assert.deepEqual(rows,[["remote",70000],["pin",48000]]);
+});
+test("budget keeps the deadline binding and reserves browser overhead across the remaining rounds",()=>{
+  assert.equal(auditBudget(-1,48000),0);
+  assert.equal(auditBudget(400,48000),400);
+  assert.equal(auditBudget(450, null, 5),450);
+  assert.equal(auditBudget(90000, null, 1),14500);
+  assert.equal(auditBudget(360000, null, 65),4338);
+  for(const initial of [335000,385000,430000]){
+    let left=initial;
+    for(let pending=65;pending>0;pending--){
+      const work=auditBudget(left,null,pending);
+      assert(work>=3000);
+      left-=work+950;
+    }
+    assert(left>0);
+  }
+});
+

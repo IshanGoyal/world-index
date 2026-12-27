@@ -178,6 +178,36 @@ async function rapid(context,mobile,roster) {
   }
 }
 
+// Keep pinned graphics benchmarks serial. Direct checks of remote origins
+// are independent diagnostics. Give each one its own Chrome process and
+// reserve time for startup and teardown on both workers. An explicit batch
+// keeps the original serial order and longer per-site investigation window.
+async function auditQueue(ids,local,batch,visit) {
+  if(batch){
+    for(const id of ids)await visit(id,local(id)?48000:70000);
+    return;
+  }
+  const remote=[];
+  for(const id of ids){
+    if(local(id))await visit(id,48000);
+    else remote.push(id);
+  }
+  let next=0;
+  const worker=async()=>{
+    while(next<remote.length){
+      const i=next++;
+      const rounds=Math.ceil((remote.length-i)/2);
+      await visit(remote[i],null,rounds);
+    }
+  };
+  await Promise.all([worker(),worker()]);
+}
+function auditBudget(remaining,fixed,rounds) {
+  if(remaining<=0)return 0;
+  if(fixed)return Math.min(fixed,remaining);
+  return Math.min(remaining,14500,Math.max(3000,Math.floor(remaining/rounds)-1200));
+}
+
 async function main(device) {
   const mobile=device==="touch";
   const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH?"playwright-core":"playwright");
@@ -239,12 +269,11 @@ async function main(device) {
     // external target even when a renderer or its dependencies hang.
     const mirrors=new Set(require("../data/creator-mirrors.json").map(m=>m.id));
     const local=id=>mirrors.has(id)||!all.get(id).hostedUrl;
-    const order=[...roster].sort((a,b)=>Number(local(b))-Number(local(a)));
-    for (const [index,id] of order.entries()) {
+    await auditQueue(roster,local,batch,async(id,fixed,rounds)=>{
       const game=all.get(id);
       const row={id,type:game.hostedUrl?"creator":"pin"};
       const remaining=deadline-Date.now();
-      if(remaining<=0){record({...row,outcome:"time-budget"});continue;}
+      if(remaining<=0){record({...row,outcome:"time-budget"});return;}
       try {
         await isolated(async context=>{
           const page=await context.newPage();
@@ -256,13 +285,13 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?48000:batch?70000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },auditBudget(remaining,fixed,rounds));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
         record({...row,outcome,reason:e.name});
       }
-    }
+    });
     if(rows.length!==(batch?.length||all.size) || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
     const policy=require("../src/device-passes.js")[device];
     const misses=rows.filter(r=>policy[r.id] && (r.outcome!=="interaction-confirmed" ||
@@ -279,7 +308,7 @@ async function main(device) {
     }
   }
 }
-module.exports={all,stats,permitted,colors,inspect};
+module.exports={all,stats,permitted,colors,inspect,auditQueue,auditBudget};
 if(require.main===module){
   if(!["desktop","touch"].includes(process.argv[2]))throw Error("Expected desktop or touch");
   main(process.argv[2]).catch(error=>{console.error("MATRIX_ERROR",error.name);process.exitCode=1;});

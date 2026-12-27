@@ -11,7 +11,7 @@ MATRIX_OUT=/tmp/tabtourist-desktop.jsonl node tests/matrix-browser.cjs desktop
 MATRIX_OUT=/tmp/tabtourist-touch.jsonl node tests/matrix-browser.cjs touch
 ```
 
-Each invocation appends one JSON line per destination. Use a new output path per run. The performance branch also emits these rows with the prefix `MATRIX_ROW` in the browser jobs. Each device runs a rapid random lap, then opens each world directly in a fresh browser context with its own deadline. No direct visit is counted as a Tab or touch transition. Each direct visit runs in a clean Chromium process to isolate graphics pressure and process stalls. An expired review is recorded and never extended. Touch is Chromium emulation. No device-farm claims follow from this test.
+Each invocation appends one JSON line per destination. Use a new output path per run. The performance branch also emits these rows with the prefix `MATRIX_ROW` in the browser jobs. Each device runs a rapid random lap, then opens each world directly in a fresh browser context with its own deadline. No direct visit is counted as a Tab or touch transition. Each direct visit runs in a clean Chromium process to isolate graphics pressure and process stalls. Pinned builds and mirrors run serially. Two workers share the remaining creator checks and reserve time for browser startup and shutdown. Explicit ID batches stay serial. A missing row or an exhausted global deadline still fails the audit. An expired review is recorded and never extended. Touch is Chromium emulation. No device-farm claims follow from this test.
 
 | Field | Interpretation |
 | --- | --- |
