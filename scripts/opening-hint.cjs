@@ -6,7 +6,7 @@ const {resolve} = require("node:path");
 const {approvals,validate,validity,allowHint} = require("../src/hosted.js");
 const {starters} = require("../play/travel.js");
 const passes = require("../src/device-passes.js");
-const {drawOpener,predict,lastKey,openerKey,lineup} = require("../src/player.js");
+const {drawOpener,lineup} = require("../src/player.js");
 
 // Keep source order identical to HostedPlayer. Recheck the catalog join at
 // build time. A review is not permission to contact an arbitrary launch URL.
@@ -36,14 +36,16 @@ function candidates(slim) {
 // The player consumes only the random sample and rechecks everything at launch.
 function connect(rows) {
   try {
-    if (location.origin!=="https://tabtourist.com" || location.hash ||
+    if (location.origin!=="https://tabtourist.com" || (location.hash && location.hash!=="#play") ||
         !["/","/index.html"].includes(location.pathname) || !allowHint())return;
     const device=window.matchMedia("(pointer: coarse)").matches?"touch":"desktop";
     const now=Date.now();
     const eligible=rows.filter(row=>row[device] && (!row.origin || (row.checked<=now && now<row.expires)));
     if(!eligible.length)return;
     const sample=Math.random();
-    const game=predict(eligible,sample);
+    let saved;
+    try { saved=window.localStorage?.getItem("tab-tourist.shuffle.v1."+device); } catch {}
+    const {game}=drawOpener(saved,eligible,sample,eligible);
     if(!game)return;
     if(!game.origin)return {sample};
     const link=document.createElement("link");
@@ -57,10 +59,8 @@ function connect(rows) {
 
 function home(body,slim) {
   const inline=`const TourOpening=(()=>{"use strict";
-const lastKey=${JSON.stringify(lastKey)},openerKey=${JSON.stringify(openerKey)};
 ${allowHint}
 ${drawOpener}
-${predict}
 return (${connect})(${JSON.stringify(candidates(slim))});})();`;
   const css=readFileSync(resolve(__dirname,"../play/play.css"),"utf8")
     .replaceAll('url("art/','url("/play/art/');

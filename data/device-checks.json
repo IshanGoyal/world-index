@@ -29,7 +29,13 @@
       "id": "573e980c10b0",
       "source": "c5b28da63e86dee634e307f328340d35e6268fd2",
       "delivery": "pin",
-      "result": "timeout"
+      "result": "confirmed",
+      "priorResult": "timeout",
+      "run": 52169306442,
+      "job": 161320405267,
+      "checked": "2026-12-27",
+      "action": "Press N on the game canvas after #waveN appears.",
+      "observation": "The night vision overlay changed from absent to #nvg.on in the pinned game."
     },
     {
       "id": "78c8183ba14d",

@@ -1,6 +1,6 @@
 "use strict";
-// The full review stays outside the browser. A new entry cannot enter
-// shuffle merely by passing an input check or earning a preview.
+// Scores guide review. A non-Arcade world enters the random tour on
+// every device with a control pass on its current approved delivery.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const {lineup}=require("../src/player.js");
@@ -20,9 +20,9 @@ const rate=(row,device,routes)=>{
   const editorial=row.place+row.craft+row.agency+row.originality;
   const confirmed=check.outcome==="interaction-confirmed";
   const speed=!confirmed ? 0 : check.ms<=5000 ? 5 : check.ms<=10000 ? 3 : 1;
-  const score=editorial*4 + (confirmed ? 15 : 0) + speed;
-  const featured=!row.arcade && confirmed && row.place>=4 && row.craft>=4 &&
-    row.agency>=3 && row.originality>=3 && editorial>=16 && score>=80 &&
+  // A reviewed control response does not supply an editorial opinion.
+  const score=row.place===null ? null : editorial*4 + (confirmed ? 15 : 0) + speed;
+  const featured=!row.arcade && confirmed &&
     Object.hasOwn(routes[device],row.id) && routes[device][row.id]===check.route;
   return {score,featured};
 };
@@ -43,7 +43,7 @@ function select(rows) {
     assert.equal(typeof row.arcade,"boolean");
     if(row.arcade)picks.arcade.push(row.id);
     for(const d of ["place","craft","agency","originality"])
-      assert(Number.isInteger(row[d]) && row[d]>=0 && row[d]<=5,d);
+      assert(row.place===null ? row[d]===null : Number.isInteger(row[d]) && row[d]>=0 && row[d]<=5,d);
     for(const device of ["desktop","touch"]){
       const check=row[device];
       assert(outcomes.has(check.outcome));

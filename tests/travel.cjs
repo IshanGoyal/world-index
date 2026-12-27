@@ -9,64 +9,21 @@ const Travel = require("../play/travel.js");
 const WorldSearch = require("../src/search.js");
 const ids = ["a", "b", "c"];
 
-test("the mixer spaces related stops and treats missing details as unknown",()=>{
-  const group = metadata => Travel.mixer(new Map([
-    ["from", metadata[0]], ["similar", metadata[1]], ["other", {}]
-  ]));
-  const pool = ["similar", "other"];
-  for (const pair of [
-    [{modes:["Drive","Fly"]},{modes:["Fly"]}],
-    [{maker:"Maker"},{maker:"Maker"}],
-    [{country:"Spain"},{country:"Spain"}],
-    [{place:"Madrid"},{place:"Madrid"}],
-    [{terms:["Campus"]},{name:"Lakeside University"}]
-  ]) {
-    const mix = group(pair);
-    assert.equal(mix.opener(pool,0.35,"from"),"other");
-    assert.equal(mix.next(pool,0.35,["from"],2),"other");
-    assert.equal(mix.next(pool,0,["from"],2),"similar","every option keeps a positive weight");
-  }
-  const blank = group([{country:"",place:""},{country:"",place:""}]);
-  assert.equal(blank.next(pool,0.35,["from"],3),"similar");
-  const walks = group([{modes:["Walk"]},{modes:["Walk"]}]);
-  assert.equal(walks.next(pool,0.35,["other","from"],3),"other");
-  assert.equal(walks.next(pool,0.35,["other","other","from"],3),"similar");
-});
-
-test("preparation, real readiness and errors influence future draws without replacing a reservation",()=>{
-  const worlds = new Map([["a",{}],["b",{}],["c",{phone:"desktop"}]]);
-  let prime=false, roster=ids.slice(), draws=0;
-  const mix=Travel.mixer(worlds,{pins:["a"],canPrime:()=>prime});
-  const trip=Travel.deck(()=>roster,()=>{draws++;return 0.6;},undefined,mix.next);
+test("reserving a draw is stable until an approval expires",()=>{
+  let roster=ids.slice(), draws=0;
+  const trip=Travel.deck(()=>roster,()=>{draws++;return 0.6;});
   trip.arrive("c","start");
   assert.equal(trip.peek(),"b");
-  prime=true;
-  assert.equal(mix.next(ids,0.6,[],1),"a");
-  assert.equal(mix.opener(ids,0.6),"b","opener cannot be preloaded");
-  assert.equal(mix.opener(ids,0.999999),"c");
   assert.equal(trip.peek(),"b");
   assert.equal(draws,1);
   roster=["a","c"];
-  assert.equal(trip.peek(),"a","expired reservation is discarded");
+  assert.equal(trip.peek(),"a");
   assert.equal(draws,2);
-  prime=false;
-  mix.ready("a",1999);
-  assert.equal(mix.next(ids,0.45,[],5),"a");
-  mix.ready("a",2000);
-  assert.equal(mix.next(ids,0.25,[],5),"b");
-  mix.failed("a");
-  assert.equal(mix.next(ids,0.15,[],5),"b");
-  mix.ready("a",80);
-  assert.equal(mix.next(ids,0.45,[],5),"a","a ready retry recovers the preference");
-  mix.ready("b",1);
-  assert.equal(mix.next(ids,0.45,[],5),"a","creator frame timing cannot earn readiness");
-  assert.equal(Travel.deck(()=>ids,()=>0.45,undefined,()=>"outside").peek(),"b");
 });
 
 test("a device change can invalidate a plan without dropping a direct destination from Back",()=>{
   let roster=ids;
-  const mix=Travel.mixer(new Map(ids.map(id=>[id,{}])));
-  const trip=Travel.deck(()=>roster,()=>0,()=>ids,mix.next);
+  const trip=Travel.deck(()=>roster,()=>0,()=>ids);
   trip.arrive("c","start");
   assert.equal(trip.peek(),"a");
   roster=["b"];
@@ -342,31 +299,14 @@ test("gallery handles tiny touch lists, unavailable storage and changed approval
   assert.deepEqual(Travel.gallery(storage,"today",()=>0)("desktop",worlds),first);
 });
 
-test("NEFU stays available after the first five automatic draws and as a fallback",()=>{
-  const id="d732d04c8f02";
-  const pool=[id,"a","b","c","d","e","f"];
-  const mix=Travel.mixer(new Map(pool.map(x=>[x,{}])),{pins:[id],canPrime:()=>true});
-  assert.equal(mix.next(pool.slice(0,3),0,[],2),id,"five worlds cannot defer a stop to sixth");
-  for(let i=0;i<=5;i++){
-    assert.equal(mix.next(pool,0,[],i),i<5?"a":id);
-    assert.equal(mix.opener(pool,0,null,i),i<5?"a":id);
-    assert.equal(mix.next([id],0,[],i),id);
+test("no destination is deferred or promoted based on its identity",()=>{
+  const pool=["d732d04c8f02","a","b","c","d","e","f"];
+  const trip=Travel.deck(()=>pool,()=>0);
+  for(const expected of pool){
+    assert.equal(trip.peek(),expected);
+    trip.arrive(expected,"next");
   }
-});
-
-test("quick openings use the current approved device pool and never alter onward travel",()=>{
-  let preferences=["expired","c","b","b"];
-  const worlds=new Map(ids.map(id=>[id,{}]));
-  const mix=Travel.mixer(worlds,{startersForDevice:()=>preferences});
-  assert.equal(mix.opener(ids,0),"b");
-  assert.equal(mix.opener(ids,0.99),"c");
-  assert.equal(mix.opener(["a","c"],0),"c");
-  assert.equal(mix.opener(["a"],0),"a");
-  assert.equal(mix.next(ids,0,[],1),"a");
-  preferences=["a"];
-  assert.equal(mix.opener(ids,0.99),"a");
-  preferences=["d732d04c8f02"];
-  assert.equal(mix.opener(["d732d04c8f02","a","b","c","d","e"],0),"a");
+  assert.equal(trip.peek(),pool[0]);
 });
 
 test("compact player catalog preserves identity, search fields, artwork and launch guards",()=>{
@@ -395,31 +335,23 @@ test("playtime and behavioral scores cannot personalize either shuffle",()=>{
   assert.equal(Travel.preferences, undefined);
   const score = () => assert.fail("The shuffle requested behavioral data");
   const byId = new Map(ids.map(id=>[id,{id}]));
-  const mix = Travel.mixer(byId,{affinity:score});
-  assert.equal(mix.next(ids,0.30,[],0),"a");
+  const trip = Travel.deck(()=>ids,()=>0.30,undefined,{affinity:score});
+  assert.equal(trip.peek(),"a");
   const gallery = Travel.gallery(null,"today",()=>0.5,score);
   assert.equal(gallery("desktop",[...byId.values()]).length,ids.length);
 });
 
-test("the fifth pick still accounts for the first, and can replan if eligibility changes",()=>{
-  const [start,sameMode,samePlace,sameMaker,sameSetting,other,last]=Travel.highlights;
-  const byId=new Map([
-    [start,{modes:["Build"],place:"Park",maker:"F",terms:["Orbital"]}],
-    [sameMode,{modes:["Build"]}], [samePlace,{place:"Park"}],
-    [sameMaker,{maker:"F"}], [sameSetting,{terms:["Solar system"]}],
-    [other,{}], [last,{}]
-  ]);
-  let roster=[...byId.keys()];
-  const mix=Travel.mixer(byId);
-  const trip=Travel.deck(()=>roster,()=>0,undefined,mix.next);
-  for(const id of [start,"direct-1","direct-2","direct-3"])trip.arrive(id,"next");
-  assert.equal(trip.peek(),other);
-  roster=roster.filter(id=>id!==other);
-  assert.equal(trip.peek(),last);
-  roster=[sameMode,samePlace,sameMaker,sameSetting];
-  assert.equal(trip.peek(),sameMode,"relax diversity when no distinct choices survive");
-  roster=["a","b"];
-  assert.equal(trip.peek(),"a","a missing shortlist must not stop a trip");
+test("manual stops and Back do not restart a partially completed lap",()=>{
+  const trip=Travel.deck(()=>ids,()=>0,()=>[...ids,"direct"]);
+  trip.arrive("a","start");
+  trip.arrive("direct","start");
+  assert.equal(trip.peek(),"b");
+  trip.arrive("b","start");
+  assert.equal(trip.back(),"direct");
+  trip.arrive("direct","previous");
+  assert.equal(trip.back(),"a");
+  trip.arrive("a","previous");
+  assert.equal(trip.peek(),"c");
 });
 
 test("new campus previews stay discoverable below five alternatives",()=>{

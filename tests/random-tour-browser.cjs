@@ -99,7 +99,7 @@ async function isolate(context, mirror, fullRoster=true) {
     // Full-list fixtures exercise every routing edge independently of which
     // real games passed. The live matrix uses the actual release gate.
     if(fullRoster && pathname==="/src/tour-picks.js"){
-      return route.fulfill({contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:ids,touch:touchIds})+";"});
+      return route.fulfill({contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:ids,touch:touchIds,arcade:[]})+";"});
     }
     if(fullRoster && pathname==="/src/device-passes.js"){
       const roster=values=>Object.fromEntries(values.map(id=>[id,creators.has(id)?"creator":"pin"]));
@@ -120,12 +120,15 @@ async function isolate(context, mirror, fullRoster=true) {
 
 // Replay production membership separately from the full-catalog stress
 // fixture. Only game bytes are fake here, never picks or device passes.
-async function checkCurated(browser,mobile){
+async function checkRelease(browser,mobile){
   const device=mobile?"touch":"desktop";
   const picks=require("../src/tour-picks.js"), passes=require("../src/device-passes.js")[device];
-  const expected=picks[device].filter(id=>allIds.includes(id) &&
-    passes[id]===(creators.has(id)?"creator":"pin"));
-  assert(expected.length>=5 && expected.length<allIds.length);
+  // This fixture serves source files. There are no locally built creator
+  // mirrors, so an approval for a mirror never authorizes the remote URL.
+  const approved=id=>allIds.includes(id) && passes[id]===(creators.has(id)?"creator":"pin");
+  const expected=picks[device].filter(approved);
+  const arcade=picks.arcade.filter(approved);
+  assert(expected.length>=5 && arcade.length>0);
   assert(expected.every(id=>!picks.arcade.includes(id)));
   const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",
     viewport:mobile?{width:390,height:844}:{width:1280,height:800}});
@@ -137,20 +140,66 @@ async function checkCurated(browser,mobile){
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
-    await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
+    const act=el=>mobile?el.tap():el.click();
+    const key="tab-tourist.shuffle.v1."+device;
+    const lap=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+    const list=()=>page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort());
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    assert.deepEqual(await list(),expected.slice().sort(),"home and automatic trips must agree");
+    assert.equal(await page.locator('[data-scope="external"],#results a[data-world]').count(),0);
+    const arcadeButton=page.locator('[data-scope="arcade"]');
+    await act(arcadeButton);
+    assert.deepEqual(await list(),arcade.slice().sort(),"Arcade must honor the device and delivery route");
+    await page.goto("about:blank");
+    await page.goto(origin+"/#arcade",{waitUntil:"domcontentloaded"});
+    assert.deepEqual(await list(),arcade.slice().sort(),"shared Arcade page disagrees with the filter");
+    await act(arcadeButton);
+    assert.deepEqual(await list(),expected.slice().sort());
+    assert.equal(await lap(),null,"browsing consumed a draw");
+    const random=page.locator("button#randomOriginal");
+    assert.equal(Number(await page.locator("#randomCount").textContent()),expected.length);
+    if(mobile)await act(random);
+    else {
+      const query=page.locator("#query");
+      assert.equal(await query.inputValue(),"");
+      await query.press("Tab");
+    }
     const seen=[];
     for(let i=0;i<expected.length*2;i++){
       if(i){
-        await (mobile?next.tap():next.click());
+        // A full navigation must preserve the same incomplete lap.
+        if(i===2){
+          await page.goto("about:blank");
+          await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
+        }else await act(next);
         await page.waitForFunction(previous=>document.getElementById("player").dataset.world!==previous,seen.at(-1));
       }
       const id=await selected.getAttribute("data-world");
-      assert(expected.includes(id),device+" automatic stop outside the featured set: "+id);
+      assert(expected.includes(id),device+" automatic stop outside the device pool: "+id);
       seen.push(id);
+      if(i===0 || i===2 || (i+1)%expected.length===0) {
+        const start=i<expected.length?0:expected.length;
+        assert.deepEqual(await lap(),{seen:seen.slice(start),last:id},"persist only arrivals on this device");
+      }
     }
     checkLaps(seen.slice(0,expected.length),seen.slice(expected.length),expected);
+    // Keeping an archived link reachable must not add it to the next lap.
+    const archived=catalog.find(w=>!allIds.includes(w.id) && w.name==="Swingverse")
+      || catalog.find(w=>!allIds.includes(w.id) && !w.status && !w.interstitial);
+    assert(archived);
+    await page.goto("about:blank");
+    await page.goto(origin+"/#world="+archived.id,{waitUntil:"domcontentloaded"});
+    assert.deepEqual(await list(),[archived.id]);
+    assert.equal((await lap()).last,seen.at(-1));
+    await act(page.locator("#continueTour"));
+    const resumed=await selected.getAttribute("data-world");
+    assert(expected.includes(resumed) && resumed!==seen.at(-1));
+    assert.deepEqual(await lap(),{seen:[resumed],last:resumed});
+    assert.equal(context.pages().length,1);
+    assert.equal(await page.evaluate(other=>localStorage.getItem("tab-tourist.shuffle.v1."+other),
+      mobile?"desktop":"touch"),null,"the other device's lap was changed");
     assert.deepEqual(errors,[]);
-    console.log(device,"two curated navigation laps",expected.length,"destinations");
+    console.log(device,"two release navigation laps",expected.length,"destinations");
   } finally {await context.close();}
 }
 
@@ -231,7 +280,7 @@ async function run(browser, mobile, mirror) {
     }
 
     const first = [await arrive("start", pins[0].id)], second = [];
-    assert.equal(await page.locator("#playHereCount").textContent(), String(allIds.length));
+    assert.equal(await page.locator("#playHereCount").textContent(), String(ids.length));
     // The first lap never enters a creator frame. The second crosses the
     // real nested focus boundary. Neither lap explicitly refocuses the shell.
     while (first.length < ids.length) first.push(await arrive("next"));
@@ -269,7 +318,9 @@ async function run(browser, mobile, mirror) {
       assert(new Set(visited).size>=3);
       console.log("HELD_TAB",JSON.stringify(visited));
     }
-    // Exercise a creator as the very first world via the explicit shuffle link.
+    // A fresh device lap can start with a creator. Keep the earlier real
+    // reload test independent of this deliberately fixed sample.
+    await page.evaluate(key=>localStorage.removeItem(key),"tab-tourist.shuffle.v1."+device);
     await page.addInitScript(()=>{ if(self===top)Math.random=()=>0.999999; });
     await page.goto("about:blank");
     await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
@@ -277,15 +328,17 @@ async function run(browser, mobile, mirror) {
     const opener=await selected.getAttribute("data-world");
     assert(creators.has(opener) && ids.includes(opener));
     await page.locator("#leave").click();
-    const link=page.locator("#randomOriginal");
-    assert(await link.isVisible());
-    assert(Number(await page.locator("#randomCount").textContent())>0);
-    const entryURL=await link.getAttribute("href");
-    if(mobile)assert([...catalog,...hosted].some(w=>touchIds.includes(w.id) && new URL(w.url).href===entryURL));
-    assert.match(await link.getAttribute("href"),/^https:\/\//);
-    assert.equal(await link.getAttribute("target"),"_blank");
-    assert.equal(await link.getAttribute("rel"),"noopener noreferrer");
+    const random=page.locator("button#randomOriginal");
+    assert(await random.isVisible());
+    assert.equal(Number(await page.locator("#randomCount").textContent()),ids.length);
     assert(await page.evaluate(()=>document.querySelector("#close").getBoundingClientRect().right<=innerWidth));
+    await (mobile?random.tap():random.click());
+    await page.locator("#directory").waitFor({state:"hidden"});
+    const following=await selected.getAttribute("data-world");
+    assert(ids.includes(following) && following!==opener,"Random did not advance the in-page tour");
+    assert.equal(context.pages().length,1,"Random opened a separate tab");
+    await (mobile?back.tap():back.click());
+    await page.locator('#player[data-world="'+opener+'"]').waitFor();
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 }
@@ -392,7 +445,7 @@ async function main() {
   try {
     await checkForeground(browser);
     for (const mobile of [false, true]) {
-      if(!mode)await checkCurated(browser,mobile);
+      if(!mode)await checkRelease(browser,mobile);
       await run(browser, mobile, mode === "--mirror");
     }
   } finally { await browser.close(); }

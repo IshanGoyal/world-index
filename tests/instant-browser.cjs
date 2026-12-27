@@ -85,7 +85,7 @@ async function check(browser, budget) {
   // uses the complete release list, real shuffling and both focus directions.
   const policy=Object.fromEntries(worlds.map(g=>[g.id,"pin"]));
   await context.route("**/src/tour-picks.js",route=>route.fulfill({
-    contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:Object.keys(policy),touch:Object.keys(policy)})+";"
+    contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:Object.keys(policy),touch:Object.keys(policy),arcade:[]})+";"
   }));
   await context.route("**/src/device-passes.js",route=>route.fulfill({
     contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"
@@ -97,6 +97,7 @@ async function check(browser, budget) {
   const page = await context.newPage();
   page.setDefaultTimeout(60000);
   const passport = () => page.evaluate(() => JSON.parse(localStorage.getItem("tabtourist.passport.v1") || "[]"));
+  const lap = () => page.evaluate(() => JSON.parse(localStorage.getItem("tab-tourist.shuffle.v1.desktop")));
   let phase = "navigation";
   try {
     assert(worlds.length >= 3, "Need two consecutive switches to verify staging");
@@ -173,6 +174,8 @@ async function check(browser, budget) {
         await staged.dispose();
       }
       assert.deepEqual(await passport(), [], "playback wrote a retired passport stamp");
+      const seen = stops.slice(i===worlds.length ? i : 0, i+1).map(stop=>stop.id);
+      assert.deepEqual(await lap(),{seen,last:world.id},"a primed frame consumed a future stop");
       phase = "using controls in " + world.credit;
       if(staged) {
         // Readback happens after the switch timer stops. Give software
@@ -195,6 +198,8 @@ async function check(browser, budget) {
         "arriving by keyboard captured the mouse");
       await page.locator("#leave").click();
       await page.locator("#directory").waitFor({state:"visible",timeout:10000});
+      const available = await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
+      assert.deepEqual(available.sort(),Object.keys(policy).sort(),"the directory must match the pin benchmark");
       const current = page.locator('#results [aria-current="true"]');
       await current.waitFor();
       assert.equal(await current.getAttribute("data-world"), last.id);
@@ -204,6 +209,7 @@ async function check(browser, budget) {
       await screen.waitFor();
       assert(await activeFrame.evaluate(el => el === document.querySelector("#screen iframe")),
         "resuming from the list replaced the active game");
+      assert.deepEqual(await lap(),{seen:[last.id],last:last.id},"Resume changed the new lap");
       const warm = report.slice(1).sort((a,b) => a-b);
       observed.sort((a,b)=>a-b);
       const median = values=>(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2;

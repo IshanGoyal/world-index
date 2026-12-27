@@ -4184,6 +4184,69 @@ const HostedList = [
       "window": "Post snapshot"
     },
     "touchControls": "Tap Crack it at the bottom of the screen. Adjust the lake level, choose Follow the water or tap Rebuild the dam to start again."
+  },
+  {
+    "id": "19068000e4eb",
+    "name": "GTA Latur",
+    "maker": "abhishinde24",
+    "url": "https://aapla-latur.web.app",
+    "hostedUrl": "https://aapla-latur.web.app",
+    "repo": "https://github.com/abhishinde24/gta-latur",
+    "checked": "2026-12-27",
+    "controls": "Hold GO to accelerate the rickshaw.",
+    "creatorSource": "https://github.com/abhishinde24/gta-latur",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52168108193/job/161316531378",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold GO to accelerate the rickshaw."
+  },
+  {
+    "id": "2060157afa1c",
+    "name": "Guerra del Centavo",
+    "maker": "Sebastian Parra",
+    "url": "https://guerradelcentavo.com/",
+    "hostedUrl": "https://guerradelcentavo.com/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to accelerate the bus.",
+    "creatorSource": "https://x.com/Sebastian_Parra/status/2128964170251124930",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52168108193/job/161316531239",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold Gas to accelerate the bus."
+  },
+  {
+    "id": "d6199010485a",
+    "name": "Dahod Drive",
+    "maker": "Dhruv2430",
+    "url": "https://drivemycity.vercel.app/",
+    "hostedUrl": "https://drivemycity.vercel.app/",
+    "repo": "https://github.com/Dhruv2430/driveMyCity",
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to accelerate the vehicle.",
+    "creatorSource": "https://github.com/Dhruv2430/driveMyCity",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52168108193/job/161316531053",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold the forward button to accelerate the vehicle."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;
