@@ -24,7 +24,7 @@ function permitted(request) {
   }
   if (url.username || url.password || request.resourceType()==="ping") return false;
   if (request.isNavigationRequest())
-    return url.href==="https://maxmbay.github.io/la2point5/play.html"||approvals.some(a=>new URL(a.hostedUrl).href===url.href);
+    return (url.origin+url.pathname==="https://maxmbay.github.io/la2point5/play.html"&&(!url.search||url.searchParams.get("attract")==="1"))||approvals.some(a=>new URL(a.hostedUrl).href===url.href);
   return hostnames.has(url.origin) || assets.has(url.origin);
 }
 

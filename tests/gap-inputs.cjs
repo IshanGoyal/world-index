@@ -4,7 +4,7 @@ async function probe(f,g,mobile,onError){try{
  const link=f.getByRole('link',{name:/^Play$/i}).first();
  await link.waitFor({state:'visible',timeout:21000});
  if(!await link.evaluate(e=>e.href==="https://maxmbay.github.io/la2point5/play.html"&&!e.closest('form')))return 'unconfirmed';
- await f.page().waitForTimeout(1200);const rect=await link.boundingBox();if(!rect||!await link.evaluate(e=>{let r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}))throw Error('not visible');await f.page().mouse.click(rect.x+rect.width/2,rect.y+rect.height/2); console.log("ENTERED");
+ await link.evaluate(e=>e.getAttribute('aria-disabled')).then(()=>f.waitForFunction(()=>document.querySelector('#play')?.getAttribute('aria-disabled')===null,null,{timeout:90000}));const rect=await link.boundingBox();if(!rect||!await link.evaluate(e=>{let r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}))throw Error('not visible');await f.page().mouse.click(rect.x+rect.width/2,rect.y+rect.height/2); console.log("ENTERED");
  await f.waitForURL(url=>url.origin+url.pathname==="https://maxmbay.github.io/la2point5/play.html",{timeout:54000,waitUntil:"domcontentloaded"});
  await f.waitForFunction(()=>window.__dv?.tiles>0&&Number.isFinite(window.__dv.P.x)&&document.querySelector("canvas#v")?.offsetWidth>120,null,{timeout:65000});
  await f.page().waitForTimeout(1200);const host=await f.frameElement();await host.focus();await host.dispose();
