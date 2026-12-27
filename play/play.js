@@ -40,7 +40,8 @@
   const failedHere=new Set();
   const mix=Travel.mixer(byId,{
     pins:ids,
-    canPrime:()=>player.canPrime?.()
+    canPrime:()=>player.canPrime?.(),
+    startersForDevice:()=>coarse.matches ? Travel.starters.touch : Travel.starters.desktop
   });
   function launchError(id){
     if(!document.hidden && window.navigator?.onLine!==false && !LiveTour.paused().includes(id)) {
@@ -105,7 +106,7 @@
   const scopes = {
     live:playable, touch: w => playable(w) ? Travel.qualified(w.id,true) : w.phone === "touch",
     multi: w => !!w.multi,
-    new: w => !!catalog.latest && w.added === catalog.latest && catalogById.has(w.id),
+    new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
   // Use primary input, not width. A narrow desktop still gets the full tour.
   const coarse=matchMedia("(pointer: coarse)");

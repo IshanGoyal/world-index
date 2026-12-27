@@ -150,6 +150,33 @@ test("the total deadline bounds stalled bodies across all workers", { timeout: 3
   assert.deepEqual(manifest(), { worlds: {} });
 });
 
+test("only worthwhile compressed variants get their own immutable transport URL",()=>{
+  const {pack}=require("../scripts/mirror.cjs");
+  const {gunzipSync}=require("node:zlib");
+  const bytes=Buffer.from("recover every original byte\r\n".repeat(3000));
+  const {id,data}=pack(bytes);
+  assert(data.length<bytes.length*0.9);
+  assert.equal(id,createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex"));
+  assert.deepEqual(gunzipSync(data),bytes);
+  assert.equal(pack(bytes.subarray(0,100)),null);
+});
+
+test("a production export advertises packed bytes only beside the verified original",async t=>{
+  const {data,dist,target,run,manifest}=fixture(t,["oakland"]);
+  const bytes=Buffer.from("<html>Game</html>".repeat(1000));
+  const hash=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+  data.inventory[0].files[0][1]=data.lineup[0].files[0][1]=hash;
+  const catalog=join(dist,"data","play-catalog.js");
+  mkdirSync(join(dist,"data"));
+  writeFileSync(catalog,"const catalog = {};\n");
+  await run(()=>new Response(bytes),{file:20000,world:21000,total:22000});
+  assert.deepEqual(manifest().worlds[data.inventory[0].id],[{hash,bytes:bytes.length}]);
+  const packed=JSON.parse(readFileSync(catalog,"utf8").split("const PlayTransfers = ")[1].trim().slice(0,-1));
+  assert.match(packed[hash],/^[0-9a-f]{40}$/);
+  assert.deepEqual(readFileSync(join(target,hash+".bin")),bytes);
+  assert.deepEqual(require("node:zlib").gunzipSync(readFileSync(join(target,packed[hash]+".bin"))),bytes);
+});
+
 test("Cargo entry copies remove only omitted media and keep notices and code", () => {
   const {cargoEntries} = require("../scripts/mirror.cjs");
   const desktop = 'if(!document.documentElement.classList.contains("touch")){const {bakes,cabLines,...maps}=';
