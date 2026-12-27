@@ -2,13 +2,13 @@
 
 [Browse 257 worlds](https://tabtourist.com/catalog.html) · [Open source](https://tabtourist.com/catalog.html#open=1) · [How we check sources](SOURCES.md)
 
-[Play the tour](https://tabtourist.com/#play). Each visit starts at a random stop. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
+[Play the tour](https://tabtourist.com/#play). Each visit draws from the five pinned games and all currently approved creator games. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
 
 [Explore the map](https://tabtourist.com/#map). The two biggest clusters are [San Francisco](https://tabtourist.com/#map=san-francisco) with 14 worlds and [New York City](https://tabtourist.com/#map=new-york-city) with 9. Pick any dot or place to see its games. Search and filters update the map too.
 
 The homepage opens a game immediately. Press **Tab** or **Next world** to travel and **Shift+Tab** to retrace your visits. Switching games starts a fresh session. Press **Escape** or choose the mascot to search, filter and view your passport. **Resume** returns to the same running game.
 
-Select **Play here** to see the [five tour stops](TOUR.md) and reviewed creator games together. A pink play icon marks a tour stop. A blue one loads the creator’s game in a sandboxed frame after you select it. The creator receives the request and handles the controls. **Back to worlds** closes the game and restores your search. Only tour stops earn passport stamps. A diagonal arrow opens the original site separately.
+Select **Play here** to see the [five tour stops](TOUR.md) and reviewed creator games together. A pink play icon marks a tour stop. Blue games load from the creator in a sandboxed frame during the shuffle or by direct selection. The creator receives the request and handles the controls. **Back to worlds** closes the game and restores your search. Only tour stops earn passport stamps. The directory’s **Random** link opens a random catalog original in a new tab without repeating a pick until you cycle through the catalog.
 
 [Map, source filters and rankings](https://tabtourist.com/catalog.html#map) remain available in the detailed index.
 

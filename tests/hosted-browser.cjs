@@ -58,7 +58,6 @@ async function smoke(browser,mobile) {
     assert.equal(await page.locator("#results a").count(),0);
     assert.equal(await page.locator("#hostedScreen iframe").count(),0);
     assert.deepEqual(calls,[]);
-    const before=await page.locator("#liveTitle").textContent();
     const stamps=()=>page.evaluate(()=>localStorage.getItem("tabtourist.passport.v1"));
     const saved=await stamps();
     const game=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").locator("button");
@@ -73,9 +72,10 @@ async function smoke(browser,mobile) {
       assert.equal(calls.at(-1),new URL(a.hostedUrl).href);
       assert.equal(await page.locator("#hostedTitle").textContent(),a.name);
       assert.equal(await page.locator("#hostedOriginal").getAttribute("href"),a.url);
-      assert(await page.locator("#hostedExit").evaluate(e=>document.activeElement===e));
-      if(!mobile)await page.keyboard.press("Tab");
-      assert.equal(await page.locator("#liveTitle").textContent(),before);
+      assert(await page.locator("#liveNext").evaluate(e=>document.activeElement===e));
+      assert.equal(await page.locator("#liveTitle").textContent(),a.name);
+      assert.equal(await page.locator("#screen iframe").count(),0);
+      assert.equal(await page.locator("#player").getAttribute("data-world"),a.id);
       await act(game);
       assert.equal(await game.textContent(),"1");
       assert.equal(context.pages().length,1);
@@ -87,12 +87,12 @@ async function smoke(browser,mobile) {
       if(!mobile && i===0){
         await page.locator("#hostedExit").focus();
         await page.keyboard.press("Escape");
-      } else await act(page.locator(i%2?"#hostedExit":"#hostedExitAfter"));
-      await page.locator("#hosted").waitFor({state:"hidden"});
-      assert.equal(await page.locator("#hostedScreen iframe").count(),0);
-      assert.equal(await page.locator("#liveTitle").textContent(),before);
+      } else await act(page.locator("#hostedExit"));
+      await page.locator("#directory").waitFor();
+      assert.equal(await page.locator("#hostedScreen iframe").count(),1);
+      assert(await page.locator("#hostedScreen").isHidden());
+      assert.equal(await page.locator("#liveTitle").textContent(),a.name);
       assert.equal(await query.inputValue(),a.name);
-      assert(await tile.evaluate(e=>document.activeElement===e));
       assert.equal(await stamps(),saved);
     }
     const end=Math.max(now,...active.map(a=>validity(a).expires));

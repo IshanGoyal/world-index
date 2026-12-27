@@ -16,6 +16,8 @@ async function check(browser, mobile) {
   const context = await browser.newContext({
     viewport, isMobile: mobile, hasTouch: mobile, serviceWorkers: "block",
   });
+  // Deterministically pick the first unseen title for the pin fixtures.
+  await context.addInitScript(()=>{if(self===top)Math.random=()=>0;});
   const page = await context.newPage();
   page.setDefaultTimeout(45000);
   // Keep the native share sheet closed, even when the test host supports it.
@@ -132,12 +134,13 @@ async function check(browser, mobile) {
         return Date.now()>=checked && Date.now()<expires;
       });
       const hosted=new Set(current.map(a=>a.id));
-      const expected=catalog.worlds.filter(w=>TourArt.path(w,catalog.featured)).length;
+      const inventory=[...catalog.worlds,...current.filter(a=>a.supplement).map(a=>a.supplement)];
+      const expected=inventory.filter(w=>TourArt.path(w,catalog.featured)).length;
       return {
         count:entries.length, unique:new Set(entries.map(n=>n.dataset.world)).size,
         expected:catalog.worlds.length+current.filter(a=>a.supplement).length,
         hostedIds:[...hosted].sort(),
-        hostedPhotos:catalog.worlds.filter(w=>hosted.has(w.id) && TourArt.path(w,catalog.featured)).length,
+        hostedPhotos:inventory.filter(w=>hosted.has(w.id) && TourArt.path(w,catalog.featured)).length,
         photos:images.length, required:expected,
         empty:images.filter(i=>!i.complete||i.naturalWidth<200).length,
         placeholders:document.querySelectorAll(".placeholder, .thumb:empty, #shade").length,
@@ -210,15 +213,22 @@ async function check(browser, mobile) {
 
     step = "rapid skips through a pending download";
     started = clock();
-    await act(next);
-    await selected(oakland);
+    // Back did not reset the shuffle. Harbin is the first unvisited pin.
     await act(next);
     await selected(harbin);
     assert.equal(await screen.count(), 0, "previous frame survived a pending switch");
     await act(previous);
-    await selected(oakland);
+    await selected(madrid);
     release();
-    await playing(oakland, started);
+    await playing(madrid, started);
+    await act(logo);
+    await query.fill(oakland);
+    await act(page.locator('#results button[data-world="5c0c18eb5431"]'));
+    await playing(oakland,clock());
+    await act(logo);
+    await query.fill("");
+    await act(page.locator("#close"));
+
     console.log(label, "rapid skips retained a single Oakland frame");
     await act(logo);
     await act(page.locator("#tune"));

@@ -16,9 +16,9 @@
   <script src="play/travel.js" defer></script>
   <script src="data/catalog.js" defer></script>
   <script src="src/search.js" defer></script>
+  <script src="src/hosted-list.js" defer></script>
   <script src="src/telemetry.js" defer></script>
   <script src="play/art.js" defer></script>
-  <script src="src/hosted-list.js" defer></script>
   <script src="src/hosted.js" defer></script>
   <script src="play/play.js" defer></script>
 </head>
@@ -38,6 +38,7 @@
         </button>
         <button id="liveNext" aria-keyshortcuts="Tab" aria-label="Next world"><span>Next world</span> <kbd>Tab</kbd><span data-icon="forward"></span></button>
       </div>
+      <a id="randomOriginal" hidden target="_blank" rel="noopener noreferrer" title="Open a random original on the creator’s site in a new tab">Random <span id="randomCount"></span><span data-icon="out"></span></a>
       <button id="close" aria-keyshortcuts="Escape" title="Return to your world (Esc)" hidden><span data-icon="play"></span>Resume <kbd>Esc</kbd></button>
     </header>
     <main>
@@ -51,6 +52,18 @@
         <a id="loadOriginal" target="_blank" rel="noopener noreferrer">Open original <span data-icon="out"></span></a>
         <span id="liveCount" hidden></span>
       </section>
+      <dialog id="hosted" aria-labelledby="hostedTitle">
+        <div id="hostedScreen"></div>
+        <div class="hostedFoot">
+          <div class="hostedInfo"><strong id="hostedTitle"></strong><small id="hostedProvider"></small></div>
+          <div class="hostedInstructions"><span id="hostedHint"></span><small id="hostedStatus" role="status"></small></div>
+          <div class="hostedActions">
+            <button id="hostedExit" type="button" aria-label="Back to worlds" title="Back to worlds"><span data-icon="back"></span><span class="label">Back to worlds</span></button>
+            <button id="hostedRetry" type="button" aria-label="Retry" title="Retry"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span class="label">Retry</span></button>
+            <a id="hostedOriginal" target="_blank" rel="noopener noreferrer" aria-label="Open original" title="Open original"><span class="label">Open original</span><span data-icon="out"></span></a>
+          </div>
+        </div>
+      </dialog>
     </main>
     <section id="directory" aria-label="World directory" hidden>
       <div id="tools">
@@ -88,9 +101,9 @@
       <div id="about" hidden>
         <button id="back" class="icon" aria-label="Back to directory" data-icon="back"></button>
         <h2 id="gameName"></h2><p id="maker"></p><p id="liveHint"></p>
-        <p class="keyboard">Tab goes forward. Shift+Tab goes back. Esc opens the directory.</p>
+        <p class="keyboard">Tab jumps to a random unvisited world. Shift+Tab goes back. Esc opens the directory.</p>
         <p>Resume keeps your place. Changing worlds restarts the game.</p>
-        <p>Pink play buttons start tour worlds and earn passport stamps in this browser. Blue opens a creator’s game here. A diagonal arrow opens a new tab.</p>
+        <p>Pink play buttons start tour worlds and earn passport stamps in this browser. Blue games load from their creators. If a game uses Tab, choose Next world. Random opens a catalog pick on the creator’s site in a new tab.</p>
         <div><a id="original" target="_blank" rel="noopener noreferrer">Original world</a>
         <a id="credits" target="_blank" rel="noopener noreferrer">Credits</a></div>
         <p>Under the Street, Cargo Ship Crane Operator, Grip School (made with Astra), Road Zipper and Bay Pilot by Jared Friedman, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Thumbnails cropped to fit. Map data © OpenStreetMap contributors. <a href="https://github.com/IshanGoyal/world-index/tree/main/play#artwork" target="_blank" rel="noopener noreferrer">Artwork credits</a></p>
@@ -98,19 +111,6 @@
     </section>
     <div id="notice" role="status" hidden></div>
     <div id="copy" hidden><label for="url">Share this world</label><input readonly id="url"><button id="closeCopy" data-icon="x" aria-label="Close"></button></div>
-  </dialog>
-  <dialog id="hosted" aria-labelledby="hostedTitle">
-    <div class="hostedHead">
-      <button id="hostedExit" type="button" aria-label="Back to worlds" title="Back to worlds"><span data-icon="back"></span><span class="label">Back to worlds</span></button>
-      <div><strong id="hostedTitle"></strong><small id="hostedProvider"></small></div>
-      <button id="hostedRetry" type="button" aria-label="Retry" title="Retry"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span class="label">Retry</span></button>
-      <a id="hostedOriginal" target="_blank" rel="noopener noreferrer" aria-label="Open original" title="Open original"><span class="label">Open original</span><span data-icon="out"></span></a>
-    </div>
-    <div id="hostedScreen"></div>
-    <div class="hostedFoot">
-      <div><span id="hostedHint"></span><small id="hostedStatus" role="status"></small></div>
-      <button id="hostedExitAfter" type="button">Exit</button>
-    </div>
   </dialog>
 </body>
 </html>

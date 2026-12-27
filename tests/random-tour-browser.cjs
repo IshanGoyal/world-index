@@ -1,0 +1,247 @@
+"use strict";
+
+// Offline Playwright gate. No server, credentials or external downloads.
+// The shell and frame relay are real. Every creator origin is intercepted.
+// --mirror additionally uses previously built, hash-verified pinned files.
+const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+const { performance } = require("node:perf_hooks");
+const { lineup, matches } = require("../src/player.js");
+const { approvals, validity } = require("../src/hosted.js");
+
+const root = join(__dirname, "..");
+const origin = "http://127.0.0.1:8023";
+const budget = 2000;
+const pins = lineup.filter(game => !game.disabled);
+// Test the checked-in release as of its newest review, even on a later CI
+// run. This is a regression check, not a statement of current eligibility.
+const snapshot = Math.max(...approvals.map(a => validity(a).checked));
+const hosted = approvals.filter(a => validity(a).expires > snapshot);
+const targets = new Map(hosted.map(a => [new URL(a.hostedUrl).href, a.id]));
+const ids = [...pins, ...hosted].map(w => w.id);
+const creators = new Set(hosted.map(a => a.id));
+
+function checkRoster() {
+  assert(ids.length >= 30, "fewer than 30 worlds in the release snapshot");
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(targets.size, hosted.length);
+  for (const id of ids) assert.match(id, /^[a-f0-9]{12}$/);
+}
+
+function checkLaps(first, second) {
+  for (const lap of [first, second]) {
+    assert.equal(lap.length, ids.length);
+    assert.deepEqual(new Set(lap), new Set(ids), "a forward lap omitted or repeated a world");
+  }
+  assert.notEqual(first.at(-1), second[0], "repeated at the shuffle boundary");
+  // Rotating an unchanged list to a random starting point is not a shuffle.
+  const index = first.indexOf(second[0]);
+  assert.notDeepEqual(second, first.slice(index).concat(first.slice(0, index)), "fixed cycle");
+}
+
+function checkDuration({id, ms, evidence}) {
+  assert(Number.isFinite(ms) && ms >= 0 && ms < budget,
+    id + " " + evidence + " took " + ms + " ms, expected strictly less than " + budget);
+}
+
+// Keep the normal pin loader, file validation, sandbox and input relay.
+// Only the fixture response bodies and their matching Git identifiers vary.
+function fixturePins() {
+  const files = new Map();
+  function file(body) {
+    const hash = createHash("sha1").update("blob " + Buffer.byteLength(body) + "\0" + body).digest("hex");
+    files.set("/_worlds/" + hash + ".bin", body);
+    return ["fixture", hash];
+  }
+  const manifest = {};
+  for (const game of pins) {
+    assert.match(game.start, /^[\w-]+$/);
+    const doc = '<!doctype html><head></head><body><div id="start"><button data-action="free" id="' +
+      game.start + '">Start</button></div><div id="hud" hidden>' + game.id + '</div><script>' +
+      'document.querySelector("button").onclick = () => {' +
+      'document.getElementById("start").hidden = true; document.getElementById("hud").hidden = false;' +
+      'document.body.dataset.mode = "play"; window.__game = { screen:"game", state:"' +
+      (game.start === "btn-start" ? "playing" : "play") + '" }; };</script>';
+    manifest[game.id] = [file(doc), file("// fixture")];
+  }
+  return {files, manifest};
+}
+
+function creatorFixture(id) {
+  // Only one focusable element, so a physical Tab after clicking it reaches
+  // the boundary of the nested browsing context. A load event is insufficient.
+  return '<!doctype html><meta name="viewport" content="width=device-width">' +
+    '<button hidden style="margin:60px;padding:16px">Play</button><script>' +
+    'const b = document.querySelector("button"); b.onclick = e => {if(e.isTrusted)b.textContent="Played"};' +
+    'requestAnimationFrame(() => {b.dataset.fixture="' + id + '";b.hidden=false});</script>';
+}
+
+async function isolate(context, mirror) {
+  const {files, manifest} = fixturePins();
+  const approved = new Set(pins.flatMap(p => p.files.map(f => "/_worlds/" + f[1] + ".bin")));
+  await context.routeWebSocket("**/*", socket => socket.close());
+  await context.route("**/*", route => {
+    const request = route.request();
+    const {href, origin:site, pathname} = new URL(request.url());
+    if (request.method() !== "GET") return route.abort();
+    if (targets.has(href))
+      return route.fulfill({contentType:"text/html", body:creatorFixture(targets.get(href))});
+    if (site !== origin) return route.abort();
+    if (mirror && approved.has(pathname))
+      return route.fulfill({path:join(root, "dist", pathname)});
+    if (!mirror && files.has(pathname))
+      return route.fulfill({contentType:"application/octet-stream", body:files.get(pathname)});
+    if (!mirror && pathname === "/src/player.js") {
+      const script = readFileSync(join(root, pathname), "utf8") +
+        "\nfor (const game of LiveTour.lineup) game.files = " + JSON.stringify(manifest) + "[game.id];";
+      return route.fulfill({contentType:"application/javascript", body:script});
+    }
+    if (pathname === "/" || /^\/(src|play|data|assets)\/(?:[\w-]+\/)*[\w-]+\.\w+$/.test(pathname))
+      return route.fulfill({path:join(root, pathname === "/" ? "index.html" : pathname)});
+    return route.abort();
+  });
+}
+
+async function run(browser, mobile, mirror) {
+  const device = mobile ? "touch" : "desktop";
+  const context = await browser.newContext({
+    viewport:mobile ? {width:390, height:844} : {width:1280, height:800},
+    isMobile:mobile, hasTouch:mobile, serviceWorkers:"block", acceptDownloads:false,
+  });
+  const errors = [], results = [];
+  try {
+    await isolate(context, mirror);
+    const page = await context.newPage();
+    page.on("pageerror", e => errors.push(e.message));
+    page.setDefaultTimeout(mirror ? 120000 : 6000);
+    // Override only the eligibility clock. A fake Performance API hides actual arrival measures.
+    await page.addInitScript(now => { if (self === top) Date.now = () => now; },snapshot);
+    const selected = page.locator("#player");
+    const creator = page.frameLocator("#hostedScreen iframe").frameLocator("iframe");
+    const forward = page.locator("#liveNext"), back = page.locator("#livePrev");
+    const press = (el, key) => mobile ? el.tap() : page.keyboard.press(key);
+    let current;
+    async function arrive(action, expected) {
+      // Time the whole transition from input, not just the portion after the
+      // outgoing frame lost focus. Cold page navigation is not a transition.
+      await page.evaluate(() => performance.clearMeasures("world-ready"));
+      const started = performance.now();
+      if (action === "start") {
+        await page.goto(origin + "/#world=" + expected, {waitUntil:"domcontentloaded"});
+      } else if (action === "back") await press(back, "Shift+Tab");
+      else await press(forward, "Tab");
+      await page.waitForFunction(previous => {
+        const id = document.getElementById("player")?.dataset.world;
+        return !!id && id !== previous;
+      }, current || "");
+      const id = await selected.getAttribute("data-world");
+      assert(ids.includes(id), "unapproved destination " + id);
+      if (expected) assert.equal(id, expected, "wrong destination for " + action);
+      const external = creators.has(id);
+      if (external) {
+        await creator.locator('button[data-fixture="' + id + '"]').waitFor();
+      } else {
+        await page.waitForFunction(id => {
+          const mark = performance.getEntriesByName("world-ready").at(-1);
+          return mark?.detail?.id === id && document.getElementById("loading").hidden;
+        }, id).catch(async err => {
+          console.error("Missing pin readiness",id,await page.evaluate(()=>({
+            loader:document.querySelector("#loadText")?.textContent,
+            hidden:document.querySelector("#loading")?.hidden,
+            marks:performance.getEntriesByName("world-ready").length,
+            frames:document.querySelectorAll("#screen iframe").length
+          })),errors);
+          throw err;
+        });
+        await page.locator("#screen iframe").waitFor();
+      }
+      const ms = performance.now() - started;
+      const evidence = external ? "creator-fixture-render" : mirror ? "pin-ready" : "pin-fixture-ready";
+      if (action !== "start") {
+        results.push({from:current, id, action, device, evidence, ms});
+        console.log(JSON.stringify(results.at(-1)));
+      }
+      assert.equal(await selected.getAttribute("data-world"), id, "stale navigation");
+      assert.equal(await page.locator("#hosted[open]").count(), Number(external));
+      assert.equal(context.pages().length, 1);
+      assert.deepEqual(errors, []);
+      current = id;
+      return id;
+    }
+    async function focusCreator() {
+      if (!creators.has(current)) return;
+      const button = creator.locator('button[data-fixture="' + current + '"]');
+      if (mobile) await button.tap();
+      else await button.click();
+      assert.equal(await button.textContent(), "Played", "fixture ignored trusted input");
+      if (!mobile) assert(await button.evaluate(b => document.activeElement === b && document.hasFocus()));
+    }
+
+    const first = [await arrive("start", pins[0].id)], second = [];
+    assert.equal(await page.locator("#playHereCount").textContent(), String(ids.length));
+    // The first lap never enters a creator frame. The second crosses the
+    // real nested focus boundary. Neither lap explicitly refocuses the shell.
+    while (first.length < ids.length) first.push(await arrive("next"));
+    while (second.length < ids.length) {
+      await focusCreator();
+      second.push(await arrive("next"));
+    }
+    checkLaps(first, second);
+    // Include a backward jump across the shuffle boundary.
+    for (const id of [first.at(-1), ...second.slice(0, -1)].reverse()) {
+      await focusCreator();
+      await arrive("back", id);
+    }
+    for (const evidence of new Set(results.map(r => r.evidence))) {
+      const rows = results.filter(r => r.evidence === evidence);
+      console.log(JSON.stringify({device, evidence, samples:rows.length,
+        maxMs:Math.max(...rows.map(r => r.ms)), creatorGameplay:"unverified"}));
+    }
+    results.forEach(checkDuration);
+    // Exercise a creator as the very first world on an unadorned homepage.
+    await page.addInitScript(()=>{ if(self===top)Math.random=()=>0.999999; });
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await creator.locator("button[data-fixture]").waitFor();
+    assert(creators.has(await selected.getAttribute("data-world")));
+    await page.locator("#leave").click();
+    const link=page.locator("#randomOriginal");
+    assert(await link.isVisible());
+    assert(Number(await page.locator("#randomCount").textContent())>50);
+    assert.match(await link.getAttribute("href"),/^https:\/\//);
+    assert.equal(await link.getAttribute("target"),"_blank");
+    assert.equal(await link.getAttribute("rel"),"noopener noreferrer");
+    assert(await page.evaluate(()=>document.querySelector("#close").getBoundingClientRect().right<=innerWidth));
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+}
+
+async function main() {
+  checkRoster();
+  const mode = process.argv[2];
+  if (mode === "--self-test") {
+    const shuffled = [ids[0], ids[2], ids[1], ...ids.slice(3)];
+    checkLaps(ids, shuffled);
+    assert.throws(() => checkLaps(ids, ids.slice(1).concat(ids[0])), /fixed cycle/);
+    assert.throws(() => checkLaps(ids, [ids[0], ...ids.slice(0,-1)]), /repeated/);
+    assert.throws(() => checkLaps(ids, ids.slice().reverse()), /boundary/);
+    checkDuration({ms:1999.999});
+    for (const ms of [2000, 2000.1, NaN, -1, undefined]) assert.throws(() => checkDuration({ms}));
+    const {files, manifest} = fixturePins();
+    for (const pin of pins) for (const [,hash] of manifest[pin.id]) {
+      const data = Buffer.from(files.get("/_worlds/" + hash + ".bin"));
+      assert(await matches(data, hash));
+    }
+    console.log("Gate logic and fixture hashes passed for", ids.length, "worlds. Browser not run.");
+    return;
+  }
+  assert(!mode || mode === "--mirror", "expected --self-test, --mirror or no arguments");
+  const {chromium} = require(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? "playwright-core" : "playwright");
+  const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
+    headless:true, args:["--use-angle=swiftshader"]});
+  try {
+    for (const mobile of [false, true]) await run(browser, mobile, mode === "--mirror");
+  } finally { await browser.close(); }
+}
+main().catch(error => {console.error(error); process.exitCode = 1;});

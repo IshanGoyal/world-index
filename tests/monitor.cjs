@@ -11,13 +11,15 @@ function sample(stop, entry, controlsMs, detail, outcome) {
   const valid = detail?.id === stop.id && paths.has(detail.path);
   const measured = valid ? detail : {};
   const playerMs = ms(measured.total);
-  const limitMs = measured.path === "primed" ? 2000 : 15000;
+  const jump = entry === "next" || entry === "previous" || measured.path === "primed";
+  const limitMs = jump ? 2000 : 15000;
+  const elapsed = playerMs == null ? controlsMs : measured.total;
   return {
     id: stop.id, name: stop.name, entry, outcome,
     controlsMs: ms(controlsMs), path: valid ? measured.path : "unknown",
     playerMs, handoffMs: ms(measured.handoff), downloadMs: ms(measured.download),
     graphicsMs: ms(measured.graphics), limitMs,
-    slow: (playerMs ?? ms(controlsMs) ?? 0) > limitMs,
+    slow: jump ? elapsed >= limitMs : elapsed > limitMs,
   };
 }
 
@@ -28,7 +30,7 @@ function report(device, rows, passed, paused, current) {
     "",
     "Chromium with software rendering. Synthetic checks only. All times in milliseconds.",
     "The controls time includes navigation or input and browser checks. Player is the in-page launch measurement.",
-    "Slow flags use the player time when available, with a 2 s threshold for primed scenes and 15 s otherwise.",
+    "Slow flags use the player time when available, with a strict under-2 s target for jumps and 15 s for initial loads.",
     "",
     "| World | Entry | Path | Controls | Player | Handoff | Download | Graphics | Result |",
     "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
