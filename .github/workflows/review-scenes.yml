@@ -1,0 +1,30 @@
+name: Review approved gameplay scenes
+on:
+  push:
+    branches: [design/real-scenes-dec27]
+    paths: [scripts/review-scenes.cjs, .github/workflows/review-scenes.yml]
+permissions:
+  contents: read
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Capture review candidates in disposable Chrome profiles
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/review-scenes.cjs "${{ matrix.batch }}"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scenes-${{ matrix.batch }}
+          path: test-results/scenes/*.webp
+          if-no-files-found: ignore
+          retention-days: 7
