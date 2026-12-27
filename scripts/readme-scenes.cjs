@@ -1,11 +1,13 @@
 "use strict";
 const sharp=require('sharp'),https=require('node:https');
 const {urlFor,publicIP,resolveHost}=require('./capture.cjs');
-const rows=[["ef0cb26f7dcc",["https://cadde2027.com/share-kadikoy.jpg"],{"left":195,"top":141,"width":800,"height":450}],["30d3baf2251b",["https://game.xbuding.com/hong-kong-simulator.jpg?v=gangta-1"],{"left":498,"top":70,"width":688,"height":387}],["d9492cefea67",["https://kereta-malam-2336.airyoasis16384.chatgpt.site/social/kereta-malam.jpg"],{"left":575,"top":160,"width":704,"height":396}],["6b5ba14a343e",["https://amsterdamschaatsen.com/share.jpg"],{"left":195,"top":189,"width":768,"height":432}],["3d8907314057",["https://gtldn.uk/og.jpg"],{"left":18,"top":68,"width":704,"height":396}],["2abf13f24137",["https://dream.hello.cx/lune-share.jpg"],{"left":465,"top":57,"width":720,"height":405}],["3ea94ee0c02b",["https://groundswell.tinycode.ai/preview.jpg"],{"left":98,"top":184,"width":784,"height":441}],["a549f4bad4f4",["https://cinderwake.io/og-image.jpg"],{"left":230,"top":0,"width":688,"height":387}],["84aece4c4e21",["https://coldtires.com/card.jpg"],{"left":441,"top":154,"width":752,"height":423}],["4c3ccc42438a",["https://docking-mission.pages.dev/img/share/preview.jpg"],{"left":494,"top":176,"width":688,"height":387}],["b5e280361b5d",["https://remix.gg/g/marea/share-card?v=76gebo"],{"left":561,"top":95,"width":544,"height":306}],["b6366e7abcc4",["https://raw.githubusercontent.com/mazarzycki/murcia3d/HEAD/game/public/preview.jpg"],{"left":480,"top":202,"width":720,"height":405}],["20dba7c3101d",["https://raw.githubusercontent.com/SiddhanthKapoor/kanpur-game/HEAD/ui/preview.jpg"],{"left":214,"top":268,"width":640,"height":360}],["eab63025112e",["https://github.com/user-attachments/assets/9886f9d8-bef0-4be7-8c1c-8cd163e42f3e"]],["48b6991ae2f2",["https://raw.githubusercontent.com/linranff/GTA_SZ/HEAD/docs/media/readme/street-walk-sunset.jpg","https://raw.githubusercontent.com/linranff/GTA_SZ/HEAD/docs/media/readme/binhai-night-drive.jpg","https://raw.githubusercontent.com/linranff/GTA_SZ/HEAD/docs/media/readme/futian-axis-day.jpg","https://raw.githubusercontent.com/linranff/GTA_SZ/HEAD/docs/media/readme/luohu-night.jpg"]],["f0af66485caf",["https://raw.githubusercontent.com/anythingeverything556-blip/browser-flight-sim/HEAD/docs/earthwing.gif"]],["dc991e438cf8",[],null,"https://hectorvfx.itch.io/monster-climb"],["b5c707cf9a4e",[],null,"https://0xamargheriti.itch.io/avalanche-resort-2027"],["cdf21f3c5179",[],null,"https://ainthropos.itch.io/havoc-city"],["4dd2d9474f20",[],null,"https://psycho-dvrk.itch.io/leviatan"],["2c94c25555b4",[],null,"https://weskergs.itch.io/beat-the-clock"]], origins=new Map();
+const rows=[["c33678000d11",["https://dev1niscool.github.io/harvard-simulator/research/changes/yard-current.webp"]],["c986afa40a3a",["https://lsusimulator.com/og.jpg"],{"left":496,"top":118,"width":704,"height":396}],["eab63025112e",["https://github.com/user-attachments/assets/9886f9d8-bef0-4be7-8c1c-8cd163e42f3e"]],["48b6991ae2f2",["https://media.githubusercontent.com/media/linranff/GTA_SZ/main/docs/media/readme/street-walk-sunset.jpg","https://media.githubusercontent.com/media/linranff/GTA_SZ/main/docs/media/readme/binhai-night-drive.jpg"]],["f0af66485caf",["https://media.githubusercontent.com/media/anythingeverything556-blip/browser-flight-sim/main/docs/earthwing.gif"]],["437cab632505",[],null,"ShreyanshMisra/umass-simulator"],["4abc585884e2",[],null,"saahilshah178/georgiatech_simulator"],["86f7bc25fd5c",[],null,"rivkalipko/mitsimulator"],["fb658e6dbfd9",[],null,"akashrajeev/messenger-hometown"],["3c42880e6873",[],null,"esemati05/terp-days"],["8937f5d24ac7",[],null,"11thandRagde/forever-to-thee"],["92d817bc7fed",[],null,null,"https://bostonu.vercel.app/"],["d5c6380281f6",[],null,null,"https://mitsimulator.vercel.app/"]], origins=new Map();
+const originals=new Set(rows.flatMap(row=>row[1]));
 async function get(url,limit,type=''){
-  let site;try{site=urlFor(url)}catch{return}
-  if(!origins.has(site.hostname))origins.set(site.hostname,resolveHost(site.hostname));
-  const ip=(await origins.get(site.hostname)).split(" ")[2];
+  let site;try{site=(originals.has(url)||/^https:\/\/(?:user-attachments|private-user-images)\.githubusercontent\.com\//.test(url))?new URL(url):urlFor(url)}catch{return}
+  if(site.protocol!=="https:"||site.username||site.password||site.port)return;
+  if(!origins.has(site.hostname))origins.set(site.hostname,resolveHost(site.hostname).catch(()=>null));
+  const ip=((await origins.get(site.hostname))||"").split(" ")[2];
   if(!ip||!publicIP(ip))return;
   return new Promise(resolve=>{
     const req=https.get(site,{family:4,agent:false,lookup:(_host,_options,done)=>done(null,ip,4),
@@ -32,17 +34,28 @@ async function get(url,limit,type=''){
   });
 }
 
-async function scan([id,links,crop,itch]){
+async function scan([id,links,crop,repo,page]){
  let n=0,candidates=[];
- if(itch){
-   let page=(await get(itch,900000,'html'))?.toString()||"";
-   for(let m of page.matchAll(/https:\/\/img\.itch\.zone\/aW1[a-zA-Z0-9_-]{4,120}={0,2}\/(?:original|[0-9]{3,4}x[0-9]*)\/[a-zA-Z0-9%+._-]+\.(?:png|jpg|jpeg|gif|webp)/gi)){
-     if(!links.includes(m[0]))links.push(m[0])
-   }
-   console.log("GALLERY",id,JSON.stringify(links.slice(0,12)));
+ if(repo){
+   let paths=[];
+   try {
+     const data=await get("https://data.jsdelivr.com/v1/package/gh/"+repo+"@main/flat",1400000);
+     const info=JSON.parse(data.toString());
+     paths=info.files.filter(f=>f.size<7000000&&f.size>22000&&/^\/[a-zA-Z0-9_\/ .-]+\.(png|jpe?g|webp)$/i.test(f.name)&&!f.name.includes('..')&&/(screen|gameplay|shot|preview|capture|in-game|showcase|trailer|demo|gallery|hero|playtest)/i.test(f.name)).slice(0,4).map(f=>f.name);
+   }catch{}
+   for(let path of paths)links.push("https://cdn.jsdelivr.net/gh/"+repo+"@main"+encodeURI(path));
  }
- for(let [i,src] of links.slice(0,8).entries()){
-   const type=itch?"creator-gallery":crop?"creator-crop":"creator-image";
+ if(page){
+   const html=(await get(page,1300000,"html"))?.toString()||"";
+   for(let f of html.matchAll(/["']([^"'<> ]{1,200}\.(?:jpg|jpeg|webp|png))(?:\?[^"']*)?["']/gi)){
+     let u;try{u=urlFor(new URL(f[1],page).href)}catch{continue}
+     if(u.origin!==new URL(page).origin||/(logo|favico|apple-touch|icon-|flag-)/i.test(u.pathname)||!/^\/[a-zA-Z0-9._/%-]+$/.test(u.pathname))continue;
+     if(!links.includes(u.href))links.push(u.href);
+   }
+ }
+ console.log("COUNT",id,links.length);
+ for(let [i,src] of links.slice(0,4).entries()){
+   const type=crop?"creator-crop":"creator-image";
    let bytes=await get(src,src.endsWith(".gif")?23000000:7500000);
    if(!bytes){console.log("unavailable",id,i);continue}
    if(!(["GIF8","RIFF"].includes(bytes.toString("ascii",0,4)) || bytes[0]===255&&bytes[1]===216 || bytes[0]===137&&bytes[1]===80))continue;
