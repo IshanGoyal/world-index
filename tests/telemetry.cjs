@@ -168,8 +168,8 @@ test("tour depth, visible time and outbound clicks stay separate from actual rea
   assert(!JSON.stringify(events).includes("private"));
 });
 
-test("a noisy tour still reports 50 unique stops once within the same 100-event limit", () => {
-  const hosted = Array.from({length: 51}, (_, i) => ({id:"guest"+i, name:"Guest "+i}));
+test("a noisy tour still reports 100 unique stops once within the same 100-event limit", () => {
+  const hosted = Array.from({length: 101}, (_, i) => ({id:"guest"+i, name:"Guest "+i}));
   const {stats, window} = visit({hosted});
   for (const [i, {id}] of hosted.entries()) {
     stats.stop(id, "creator", i ? "next" : "start", i ? "shuffle" : "home");
@@ -181,8 +181,8 @@ test("a noisy tour still reports 50 unique stops once within the same 100-event 
   const events = Array.from(window.vaq.slice(2), ([,event])=>event);
   assert.equal(events.length, 100);
   const depth = events.filter(e=>e.name==="tour_stop" && e.data.milestone);
-  assert.deepEqual(depth.map(e=>e.data.milestone), ["1","2","5","10","20","30","50"]);
-  assert.equal(depth.at(-1).data.world, "guest49");
-  assert.equal(depth.at(-1).data.title, "Guest 49");
+  assert.deepEqual(depth.map(e=>e.data.milestone), ["1","2","5","10","20","30","50","75","100"]);
+  assert.equal(depth.at(-1).data.world, "guest99");
+  assert.equal(depth.at(-1).data.title, "Guest 99");
   assert(!events.some(e=>e.name==="world_result"));
 });

@@ -50,6 +50,12 @@ const Travel = (() => {
     /\b(office|gallery|museum|department store)\b/i,
   ];
   const campusId="d732d04c8f02";
+  // These are preferences, never approvals. The player supplies only the
+  // still-unseen, active pool after screen, device and expiry checks.
+  const starters = Object.freeze({
+    desktop: Object.freeze(["4839bf7f1714","56f98d549a44","6ebae4e10e97","efd8d69221a1","35b3b6dcfb42"]),
+    touch: Object.freeze(["4839bf7f1714","56f98d549a44","6ebae4e10e97","efd8d69221a1","35b3b6dcfb42"]),
+  });
   // Short-lived preferences, never persisted or attached to analytics.
   // Keep only completed foreground visits. A remote frame load can include
   // startup time, so never infer a dislike from leaving that frame early.
@@ -96,7 +102,7 @@ const Travel = (() => {
     return {start,ready,pause,failed,affinity};
   }
 
-  function mixer(byId, {pins=[], canPrime=()=>false, affinity=()=>1}={}) {
+  function mixer(byId, {pins=[], canPrime=()=>false, startersForDevice=()=>[], affinity=()=>1}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();
     function profile(id) {
       if (!profiles.has(id)) {
@@ -122,6 +128,13 @@ const Travel = (() => {
       // Defer NEFU during the first five draws of each cycle. Never skip
       // the last eligible world, including when the device changes.
       if(early && position+pool.length>5 && pool.length>1 && pool.includes(campusId))pool=pool.filter(id=>id!==campusId);
+      if (opening) {
+        const preferred = new Set(startersForDevice());
+        const fast = pool.filter(id => preferred.has(id));
+        // Rotate through quick starters first, then continue the same
+        // no-repeat cycle. Tab, Back and shared links never use this list.
+        if (fast.length) return fast[Math.floor(sample * fast.length)] ?? fast.at(-1);
+      }
       const decay = [1, 0.6, 0.3];
       // Otherwise the rare activities disappear first, leaving a long run
       // of similar stops. Boost a group once there are fewer than two
@@ -184,7 +197,9 @@ const Travel = (() => {
     function arrive(id, action) {
       if (current === id) return;
       if (current && action !== "previous") {
-        if (past.length === 100) past.shift();
+        // Keep enough history to retrace a full lap even as the tour grows.
+        const depth = Math.max(100, backEligible().length);
+        if (past.length >= depth) past.splice(0, past.length - depth + 1);
         past.push(current);
       }
       if (action !== "previous" && seen.has(id) && !eligible().some(v => !seen.has(v)))
@@ -384,6 +399,6 @@ const Travel = (() => {
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
-  return { preferences, gallery, qualified, mixer, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { preferences, gallery, qualified, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

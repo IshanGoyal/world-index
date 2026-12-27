@@ -5,6 +5,8 @@
 // Keep originals and optional reduced copies as inert, hash-addressed .bin files.
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
+const { gzipSync } = require("node:zlib");
+const { appendFileSync } = require("node:fs");
 const { existsSync, lstatSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { inputs, audit } = require("./live-worlds.cjs");
@@ -76,6 +78,17 @@ async function source(record, tuple, remaining, budget, request, cap) {
     }
   }
   return null;
+}
+
+// Vercel serves these immutable attachments as application/octet-stream.
+// Give browsers with DecompressionStream a smaller transport representation
+// under the same inert-file policy. Preserve the original byte-for-byte.
+function pack(bytes) {
+  if (bytes.length < 8192) return null;
+  const data = gzipSync(bytes);
+  if (data.length >= bytes.length * 0.9) return null;
+  const id = createHash("sha1").update("blob " + data.length + "\0").update(data).digest("hex");
+  return {id, data};
 }
 
 // Remove two large asset literals. Keep all code, attribution, and the
@@ -158,7 +171,15 @@ async function mirror(output, { data = inputs(), request = fetch, cap = limits }
   // A single atomic rename keeps incomplete writes out of the public tree.
   const stage = mkdtempSync(join(output, "..", ".worlds-"));
   try {
+    const catalog = join(output, "data/play-catalog.js");
+    const packed = {};
+    const compact = existsSync(catalog) && lstatSync(catalog).isFile();
     for (const [blob, bytes] of verified) {
+      const alt = compact && pack(bytes);
+      if (alt) {
+        writeFileSync(join(stage, alt.id + ".bin"), alt.data, {flag:"wx"});
+        packed[blob] = alt.id;
+      }
       writeFileSync(join(stage, blob + ".bin"), bytes, { flag: "wx" });
       report.files++;
       report.bytes += bytes.length;
@@ -166,10 +187,12 @@ async function mirror(output, { data = inputs(), request = fetch, cap = limits }
     writeEntries(stage, verified, manifest);
     writeFileSync(join(stage, "manifest.json"), JSON.stringify(manifest) + "\n", { flag: "wx" });
     renameSync(stage, target);
+    if (Object.keys(packed).length)
+      appendFileSync(catalog, "const PlayTransfers = " + JSON.stringify(packed) + ";\n");
   } finally {
     rmSync(stage, { recursive: true, force: true });
   }
   return report;
 }
 
-module.exports = { enabled, mirror, cargoEntries, source };
+module.exports = { enabled, mirror, pack, cargoEntries, source };

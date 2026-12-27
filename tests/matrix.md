@@ -53,3 +53,9 @@ The prepared browser test records the driver wait and the game's readiness measu
 Track warm hit rate separately. If only five of 30 stops support prepared play, an even shuffle gives one prepared opportunity in six at best, before hardware, network and dwell-time constraints. Report the all-destination result first. A subsecond cold median and ultimately a 200 ms cold start require smaller executable scenes and first-party or cooperating creator builds. The creator contract is in [creator-integration.md](../docs/creator-integration.md).
 
 The separate RAPID_SELECTION series sends real Tab presses or taps across the release without waiting for loads. It stops after reaching every world as a destination, two laps, a failure, or 45 seconds. No direct recovery is mixed into this series. Selection only establishes that the requested destination changed. Do not combine its timings with playability results.
+
+The direct input reviews in data/interaction-checks.json are independent of the matrix. Each record corresponds to a recorded control action and observed response in the private creator reviews. Copy only reviewed ID, tested URL, check date and proven device types. A frame load, generic gesture or timeout is insufficient. These checks qualify only a matching creator-hosted route, never a mirror or pin. Preserve all raw matrix results including timeouts. Remove a check if a retest shows the game is broken. Refresh the matching check when the review date or host changes. To regenerate the shortlist from both checked-in sources run the following from the repository root.
+
+```sh
+node -e 'require("node:fs").writeFileSync("src/device-passes.js",require("./scripts/qualify.cjs").encode(require("./data/device-checks.json"),require("./data/interaction-checks.json")))'
+```

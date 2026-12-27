@@ -43,7 +43,8 @@
   const mix=Travel.mixer(byId,{
     affinity:learn.affinity,
     pins:ids,
-    canPrime:()=>player.canPrime?.()
+    canPrime:()=>player.canPrime?.(),
+    startersForDevice:()=>coarse.matches ? Travel.starters.touch : Travel.starters.desktop
   });
   function launchError(id){
     learn.failed(id);
@@ -110,7 +111,7 @@
   const scopes = {
     live:playable, touch: w => playable(w) ? Travel.qualified(w.id,true) : w.phone === "touch",
     multi: w => !!w.multi,
-    new: w => !!catalog.latest && w.added === catalog.latest && catalogById.has(w.id),
+    new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
   // Use primary input, not width. A narrow desktop still gets the full tour.
   const coarse=matchMedia("(pointer: coarse)");

@@ -1318,7 +1318,7 @@ const HostedList = [
     "hostedUrl": "https://adarkroom.doublespeakgames.com/",
     "repo": "https://github.com/doublespeakgames/adarkroom",
     "checked": "2026-12-27",
-    "controls": "Click light fire, then stoke it as the room warms up.",
+    "controls": "Select light fire, then stoke it as the room warms up.",
     "creatorSource": "https://github.com/doublespeakgames/adarkroom",
     "proof": {
       "kind": "stars",
@@ -1344,9 +1344,9 @@ const HostedList = [
         "A Dark Room",
         "Forest cabin"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Start with a cold room and a fire and discover the world beyond it.",
-      "controls": "Click light fire, then stoke it as the room warms up.",
+      "controls": "Select light fire, then stoke it as the room warms up.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
@@ -1948,6 +1948,2132 @@ const HostedList = [
       "source": "https://x.com/vib3coded/status/2136945531171577971",
       "date": "2026-12-27",
       "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "f4bfda3a1cda",
+    "name": "Building Sunlight Simulator",
+    "maker": "SeanWong17",
+    "url": "https://seanwong17.github.io/building-sunlight-simulator/",
+    "hostedUrl": "https://seanwong17.github.io/building-sunlight-simulator/",
+    "repo": "https://github.com/SeanWong17/building-sunlight-simulator",
+    "checked": "2026-12-27",
+    "controls": "Drag on the model to orbit the towers and see their shadows.",
+    "creatorSource": "https://github.com/SeanWong17/building-sunlight-simulator",
+    "proof": {
+      "kind": "stars",
+      "value": 500,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/SeanWong17/building-sunlight-simulator",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "f4bfda3a1cda",
+      "name": "Building Sunlight Simulator",
+      "maker": "SeanWong17",
+      "repo": "https://github.com/SeanWong17/building-sunlight-simulator",
+      "url": "https://seanwong17.github.io/building-sunlight-simulator/",
+      "place": "Urban planning",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "Building Sunlight Simulator",
+        "Urban planning"
+      ],
+      "phone": "desktop",
+      "summary": "Study how towers cast shadows across a gridded city block.",
+      "controls": "Drag on the model to orbit the towers and see their shadows.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "6cc673c536aa",
+    "name": "Hexapod Simulator",
+    "maker": "mut-ex",
+    "url": "https://hexapod-simulator.onrender.com/",
+    "hostedUrl": "https://hexapod-simulator.onrender.com/",
+    "repo": "https://github.com/mut-ex/hexapod-simulator",
+    "checked": "2026-12-27",
+    "controls": "Drag in the 3D view to rotate the robot.",
+    "creatorSource": "https://github.com/mut-ex/hexapod-simulator",
+    "proof": {
+      "kind": "stars",
+      "value": 36,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/mut-ex/hexapod-simulator",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "6cc673c536aa",
+      "name": "Hexapod Simulator",
+      "maker": "mut-ex",
+      "repo": "https://github.com/mut-ex/hexapod-simulator",
+      "url": "https://hexapod-simulator.onrender.com/",
+      "place": "Robotics lab",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "Hexapod Simulator",
+        "Robotics lab"
+      ],
+      "phone": "desktop",
+      "summary": "Turn a six-legged robot to see how its joints fit together.",
+      "controls": "Drag in the 3D view to rotate the robot.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "8fbed4a5c87d",
+    "name": "Rubik’s Cube",
+    "maker": "pengfeiw",
+    "url": "https://pengfeiw.github.io/rubiks-cube/",
+    "hostedUrl": "https://pengfeiw.github.io/rubiks-cube/",
+    "repo": "https://github.com/pengfeiw/rubiks-cube",
+    "checked": "2026-12-27",
+    "controls": "Drag across a face to turn a layer of the cube.",
+    "creatorSource": "https://github.com/pengfeiw/rubiks-cube",
+    "proof": {
+      "kind": "stars",
+      "value": 523,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/pengfeiw/rubiks-cube",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "8fbed4a5c87d",
+      "name": "Rubik’s Cube",
+      "maker": "pengfeiw",
+      "repo": "https://github.com/pengfeiw/rubiks-cube",
+      "url": "https://pengfeiw.github.io/rubiks-cube/",
+      "place": "Puzzle room",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Rubik’s Cube",
+        "Puzzle room"
+      ],
+      "phone": "desktop",
+      "summary": "Twist the colored layers of a 3D puzzle cube.",
+      "controls": "Drag across a face to turn a layer of the cube.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "d67aff657c44",
+    "name": "Minesweeper",
+    "maker": "michaelbutler",
+    "url": "https://michaelbutler.github.io/minesweeper/",
+    "hostedUrl": "https://michaelbutler.github.io/minesweeper/",
+    "repo": "https://github.com/michaelbutler/minesweeper",
+    "checked": "2026-12-27",
+    "controls": "Choose New Game, then tap or click covered squares to reveal nearby mine counts.",
+    "creatorSource": "https://github.com/michaelbutler/minesweeper",
+    "proof": {
+      "kind": "stars",
+      "value": 39,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/michaelbutler/minesweeper",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "d67aff657c44",
+      "name": "Minesweeper",
+      "maker": "michaelbutler",
+      "repo": "https://github.com/michaelbutler/minesweeper",
+      "url": "https://michaelbutler.github.io/minesweeper/",
+      "place": "Minefield",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Minesweeper",
+        "Minefield"
+      ],
+      "phone": "touch",
+      "summary": "Clear a grid using the numbers that reveal neighboring mines.",
+      "controls": "Choose New Game, then tap or click covered squares to reveal nearby mine counts.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "522a2ecb795d",
+    "name": "Bitcoin Clicker",
+    "maker": "julianYaman",
+    "url": "https://julianyaman.github.io/bitcoin-clicker/index.html",
+    "hostedUrl": "https://julianyaman.github.io/bitcoin-clicker/index.html",
+    "repo": "https://github.com/julianYaman/bitcoin-clicker",
+    "checked": "2026-12-27",
+    "controls": "Tap or click the orange coin to collect simulated satoshis.",
+    "creatorSource": "https://github.com/julianYaman/bitcoin-clicker",
+    "proof": {
+      "kind": "stars",
+      "value": 43,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/julianYaman/bitcoin-clicker",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "522a2ecb795d",
+      "name": "Bitcoin Clicker",
+      "maker": "julianYaman",
+      "repo": "https://github.com/julianYaman/bitcoin-clicker",
+      "url": "https://julianyaman.github.io/bitcoin-clicker/index.html",
+      "place": "Virtual mining rig",
+      "country": "",
+      "modes": [
+        "Simulation"
+      ],
+      "terms": [
+        "Bitcoin Clicker",
+        "Virtual mining rig"
+      ],
+      "phone": "touch",
+      "summary": "Collect fictional satoshis and build a virtual mining rig.",
+      "controls": "Tap or click the orange coin to collect simulated satoshis.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "e7f0b4066809",
+    "name": "Stack",
+    "maker": "akinncar",
+    "url": "https://stackgame.netlify.app/",
+    "hostedUrl": "https://stackgame.netlify.app/",
+    "repo": "https://github.com/akinncar/expo-stack",
+    "checked": "2026-12-27",
+    "controls": "Tap or click to start, then place each block as it lines up with the tower.",
+    "creatorSource": "https://github.com/akinncar/expo-stack",
+    "proof": {
+      "kind": "stars",
+      "value": 83,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/akinncar/expo-stack",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "e7f0b4066809",
+      "name": "Stack",
+      "maker": "akinncar",
+      "repo": "https://github.com/akinncar/expo-stack",
+      "url": "https://stackgame.netlify.app/",
+      "place": "Tower blocks",
+      "country": "",
+      "modes": [
+        "Arcade"
+      ],
+      "terms": [
+        "Stack",
+        "Tower blocks"
+      ],
+      "phone": "touch",
+      "summary": "Time each drop to build a tower of colored blocks.",
+      "controls": "Tap or click to start, then place each block as it lines up with the tower.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "6bb8c8a35650",
+    "name": "Snake v8",
+    "maker": "RabiRoshan",
+    "url": "https://rabiroshan.github.io/snake_game/",
+    "hostedUrl": "https://rabiroshan.github.io/snake_game/",
+    "repo": "https://github.com/RabiRoshan/snake_game",
+    "checked": "2026-12-27",
+    "controls": "Click the board and use the arrow keys to turn.",
+    "creatorSource": "https://github.com/RabiRoshan/snake_game",
+    "proof": {
+      "kind": "stars",
+      "value": 58,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/RabiRoshan/snake_game",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "6bb8c8a35650",
+      "name": "Snake v8",
+      "maker": "RabiRoshan",
+      "repo": "https://github.com/RabiRoshan/snake_game",
+      "url": "https://rabiroshan.github.io/snake_game/",
+      "place": "Grid arena",
+      "country": "",
+      "modes": [
+        "Arcade"
+      ],
+      "terms": [
+        "Snake v8",
+        "Grid arena"
+      ],
+      "phone": "desktop",
+      "summary": "Guide a growing snake around a dark grid in this browser game.",
+      "controls": "Click the board and use the arrow keys to turn.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "cc0b834577d2",
+    "name": "Guess the Year",
+    "maker": "davjhan",
+    "url": "https://guess-the-year.davjhan.com/",
+    "hostedUrl": "https://guess-the-year.davjhan.com/",
+    "repo": "https://github.com/davjhan/guess-the-year-game",
+    "checked": "2026-12-27",
+    "controls": "Choose Start game and set a year. Tap or click Confirm.",
+    "creatorSource": "https://github.com/davjhan/guess-the-year-game",
+    "proof": {
+      "kind": "stars",
+      "value": 48,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/davjhan/guess-the-year-game",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "cc0b834577d2",
+      "name": "Guess the Year",
+      "maker": "davjhan",
+      "repo": "https://github.com/davjhan/guess-the-year-game",
+      "url": "https://guess-the-year.davjhan.com/",
+      "place": "History quiz",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Guess the Year",
+        "History quiz"
+      ],
+      "phone": "touch",
+      "summary": "Date an event and find out how far your guess missed the mark.",
+      "controls": "Choose Start game and set a year. Tap or click Confirm.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "34594e6bccd9",
+    "name": "NASA-Punk Observatory",
+    "maker": "flowersauce",
+    "url": "https://flowersauce.github.io/NASA-Punk_Observatory/",
+    "hostedUrl": "https://flowersauce.github.io/NASA-Punk_Observatory/",
+    "repo": "https://github.com/flowersauce/NASA-Punk_Observatory",
+    "checked": "2026-12-27",
+    "controls": "Tap a planet or move the pointer over it to see its name and classification.",
+    "creatorSource": "https://github.com/flowersauce/NASA-Punk_Observatory",
+    "proof": {
+      "kind": "stars",
+      "value": 32,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/flowersauce/NASA-Punk_Observatory",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "34594e6bccd9",
+      "name": "NASA-Punk Observatory",
+      "maker": "flowersauce",
+      "repo": "https://github.com/flowersauce/NASA-Punk_Observatory",
+      "url": "https://flowersauce.github.io/NASA-Punk_Observatory/",
+      "place": "Solar System",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "NASA-Punk Observatory",
+        "Solar System"
+      ],
+      "phone": "touch",
+      "summary": "Scan the planets in a retro space observatory and read each target’s profile.",
+      "controls": "Tap a planet or move the pointer over it to see its name and classification.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "13541391c27e",
+    "name": "GitCity",
+    "maker": "rishabhbhartiya",
+    "url": "https://gitcity.natrajx.in/",
+    "hostedUrl": "https://gitcity.natrajx.in/",
+    "repo": "https://github.com/rishabhbhartiya/GitCity",
+    "checked": "2026-12-27",
+    "controls": "Tap or click an example user. Choose Bird’s Eye and change the time range.",
+    "creatorSource": "https://github.com/rishabhbhartiya/GitCity",
+    "proof": {
+      "kind": "stars",
+      "value": 59,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/rishabhbhartiya/GitCity",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "13541391c27e",
+      "name": "GitCity",
+      "maker": "rishabhbhartiya",
+      "repo": "https://github.com/rishabhbhartiya/GitCity",
+      "url": "https://gitcity.natrajx.in/",
+      "place": "Contribution skyline",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "GitCity",
+        "Contribution skyline"
+      ],
+      "phone": "touch",
+      "summary": "Explore a skyline built from public GitHub contributions and switch the time range.",
+      "controls": "Tap or click an example user. Choose Bird’s Eye and change the time range.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "9fb8210f2ab8",
+    "name": "N-body Gravity",
+    "maker": "lemmingapex",
+    "url": "https://lemmingapex.github.io/n-body-gravity/",
+    "hostedUrl": "https://lemmingapex.github.io/n-body-gravity/",
+    "repo": "https://github.com/lemmingapex/n-body-gravity",
+    "checked": "2026-12-27",
+    "controls": "Tap or click open space to add a planet. Select a body to inspect it.",
+    "creatorSource": "https://github.com/lemmingapex/n-body-gravity",
+    "proof": {
+      "kind": "stars",
+      "value": 48,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/lemmingapex/n-body-gravity",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "9fb8210f2ab8",
+      "name": "N-body Gravity",
+      "maker": "lemmingapex",
+      "repo": "https://github.com/lemmingapex/n-body-gravity",
+      "url": "https://lemmingapex.github.io/n-body-gravity/",
+      "place": "Orbital sandbox",
+      "country": "",
+      "modes": [
+        "Simulation"
+      ],
+      "terms": [
+        "N-body Gravity",
+        "Orbital sandbox"
+      ],
+      "phone": "touch",
+      "summary": "Add planets and experiment with their orbits around a star.",
+      "controls": "Tap or click open space to add a planet. Select a body to inspect it.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "65f5806f06a4",
+    "name": "Boids Simulation",
+    "maker": "cubedhuang",
+    "url": "https://boids.dan.onl/",
+    "hostedUrl": "https://boids.dan.onl/",
+    "repo": "https://github.com/cubedhuang/boids",
+    "checked": "2026-12-27",
+    "controls": "Press and hold the mouse over the particle field to gather a flock.",
+    "creatorSource": "https://github.com/cubedhuang/boids",
+    "proof": {
+      "kind": "stars",
+      "value": 82,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/cubedhuang/boids",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "65f5806f06a4",
+      "name": "Boids Simulation",
+      "maker": "cubedhuang",
+      "repo": "https://github.com/cubedhuang/boids",
+      "url": "https://boids.dan.onl/",
+      "place": "Flocking sandbox",
+      "country": "",
+      "modes": [
+        "Simulation"
+      ],
+      "terms": [
+        "Boids Simulation",
+        "Flocking sandbox"
+      ],
+      "phone": "desktop",
+      "summary": "Steer a swarm of glowing particles and watch small flocks merge.",
+      "controls": "Press and hold the mouse over the particle field to gather a flock.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "b3d8f30579fb",
+    "name": "Quicklife",
+    "maker": "robert1811",
+    "url": "https://robert1811.github.io/life-simulator/",
+    "hostedUrl": "https://robert1811.github.io/life-simulator/",
+    "repo": "https://github.com/robert1811/life-simulator",
+    "checked": "2026-12-27",
+    "controls": "Tap or click Random. Choose Age to reach your first decision.",
+    "creatorSource": "https://github.com/robert1811/life-simulator",
+    "proof": {
+      "kind": "stars",
+      "value": 31,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/robert1811/life-simulator",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "b3d8f30579fb",
+      "name": "Quicklife",
+      "maker": "robert1811",
+      "repo": "https://github.com/robert1811/life-simulator",
+      "url": "https://robert1811.github.io/life-simulator/",
+      "place": "Life simulator",
+      "country": "",
+      "modes": [
+        "Simulation"
+      ],
+      "terms": [
+        "Quicklife",
+        "Life simulator"
+      ],
+      "phone": "desktop",
+      "summary": "Live a randomly generated life and choose what happens as your character grows up.",
+      "controls": "Tap or click Random. Choose Age to reach your first decision.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "dc2ddf2c50b4",
+    "name": "Layer8Problem",
+    "maker": "seluce",
+    "url": "https://seluce.github.io/Layer8Problem/",
+    "hostedUrl": "https://seluce.github.io/Layer8Problem/",
+    "repo": "https://github.com/seluce/Layer8Problem",
+    "checked": "2026-12-27",
+    "controls": "Choose Workday and a weekday. Skip the tutorial, start the shift and choose Coffee.",
+    "creatorSource": "https://github.com/seluce/Layer8Problem",
+    "proof": {
+      "kind": "stars",
+      "value": 53,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/seluce/Layer8Problem",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "dc2ddf2c50b4",
+      "name": "Layer8Problem",
+      "maker": "seluce",
+      "repo": "https://github.com/seluce/Layer8Problem",
+      "url": "https://seluce.github.io/Layer8Problem/",
+      "place": "GlobalCorp",
+      "country": "",
+      "modes": [
+        "Simulation"
+      ],
+      "terms": [
+        "Layer8Problem",
+        "GlobalCorp"
+      ],
+      "phone": "touch",
+      "summary": "Handle support tickets and office politics during an IT shift.",
+      "controls": "Choose Workday and a weekday. Skip the tutorial, start the shift and choose Coffee.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "ba0456bb789b",
+    "name": "Snowboarder",
+    "maker": "mrbid",
+    "url": "https://mrbid.github.io/snowboarder/",
+    "hostedUrl": "https://mrbid.github.io/snowboarder/",
+    "repo": "https://github.com/mrbid/Snowboarder",
+    "checked": "2026-12-27",
+    "controls": "Click and hold to steer as the rider descends.",
+    "creatorSource": "https://github.com/mrbid/Snowboarder",
+    "proof": {
+      "kind": "stars",
+      "value": 41,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/mrbid/Snowboarder",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "ba0456bb789b",
+      "name": "Snowboarder",
+      "maker": "mrbid",
+      "repo": "https://github.com/mrbid/Snowboarder",
+      "url": "https://mrbid.github.io/snowboarder/",
+      "place": "Snow tunnel",
+      "country": "",
+      "modes": [
+        "Sports"
+      ],
+      "terms": [
+        "Snowboarder",
+        "Snow tunnel"
+      ],
+      "phone": "desktop",
+      "summary": "Weave through obstacles on an endless downhill run.",
+      "controls": "Click and hold to steer as the rider descends.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "c0fed2a98fe8",
+    "name": "Space Miner",
+    "maker": "mrbid",
+    "url": "https://mrbid.github.io/spaceminer/",
+    "hostedUrl": "https://mrbid.github.io/spaceminer/",
+    "repo": "https://github.com/mrbid/SpaceMiner",
+    "checked": "2026-12-27",
+    "controls": "Click to break a rock. Turn with A and D, then press W to move forward.",
+    "creatorSource": "https://github.com/mrbid/SpaceMiner",
+    "proof": {
+      "kind": "stars",
+      "value": 36,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/mrbid/SpaceMiner",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "c0fed2a98fe8",
+      "name": "Space Miner",
+      "maker": "mrbid",
+      "repo": "https://github.com/mrbid/SpaceMiner",
+      "url": "https://mrbid.github.io/spaceminer/",
+      "place": "Asteroid field",
+      "country": "",
+      "modes": [
+        "Fly"
+      ],
+      "terms": [
+        "Space Miner",
+        "Asteroid field"
+      ],
+      "phone": "desktop",
+      "summary": "Pilot a mining suit through a field of drifting asteroids.",
+      "controls": "Click to break a rock. Turn with A and D, then press W to move forward.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "d28a430b315a",
+    "name": "PoryDrive 2.0",
+    "maker": "mrbid",
+    "url": "https://mrbid.github.io/porydrive/",
+    "hostedUrl": "https://mrbid.github.io/porydrive/",
+    "repo": "https://github.com/mrbid/PoryDrive-2.0",
+    "checked": "2026-12-27",
+    "controls": "Click inside the track. Drive with WASD and press C to change color.",
+    "creatorSource": "https://github.com/mrbid/PoryDrive-2.0",
+    "proof": {
+      "kind": "stars",
+      "value": 27,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/mrbid/PoryDrive-2.0",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "d28a430b315a",
+      "name": "PoryDrive 2.0",
+      "maker": "mrbid",
+      "repo": "https://github.com/mrbid/PoryDrive-2.0",
+      "url": "https://mrbid.github.io/porydrive/",
+      "place": "Neon circuit",
+      "country": "",
+      "modes": [
+        "Drive"
+      ],
+      "terms": [
+        "PoryDrive 2.0",
+        "Neon circuit"
+      ],
+      "phone": "desktop",
+      "summary": "Drive a color-changing car beneath bright geometric loops.",
+      "controls": "Click inside the track. Drive with WASD and press C to change color.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "ec2da7d06df2",
+    "name": "C. elegans Simulator",
+    "maker": "heyseth",
+    "url": "https://sethm.me/worm-sim/",
+    "hostedUrl": "https://sethm.me/worm-sim/",
+    "repo": "https://github.com/heyseth/worm-sim",
+    "checked": "2026-12-27",
+    "controls": "Tap or click the arena to drop food. Select Clear food to remove it.",
+    "creatorSource": "https://github.com/heyseth/worm-sim",
+    "proof": {
+      "kind": "stars",
+      "value": 434,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/heyseth/worm-sim",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "ec2da7d06df2",
+      "name": "C. elegans Simulator",
+      "maker": "heyseth",
+      "repo": "https://github.com/heyseth/worm-sim",
+      "url": "https://sethm.me/worm-sim/",
+      "place": "Microscopic world",
+      "country": "",
+      "modes": [
+        "Simulation"
+      ],
+      "terms": [
+        "C. elegans Simulator",
+        "Microscopic world"
+      ],
+      "phone": "touch",
+      "summary": "Scatter food and watch a simulated worm forage.",
+      "controls": "Tap or click the arena to drop food. Select Clear food to remove it.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "7d339ff561f3",
+    "name": "Procedural City Generator",
+    "maker": "MHillier98",
+    "url": "https://mhillier98.github.io/IntroToComputerGraphics-CityGenerator/",
+    "hostedUrl": "https://mhillier98.github.io/IntroToComputerGraphics-CityGenerator/",
+    "repo": "https://github.com/MHillier98/IntroToComputerGraphics-CityGenerator",
+    "checked": "2026-12-27",
+    "controls": "Dismiss the instructions and choose Generate New City. Drag to turn the view.",
+    "creatorSource": "https://github.com/MHillier98/IntroToComputerGraphics-CityGenerator",
+    "proof": {
+      "kind": "stars",
+      "value": 49,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/MHillier98/IntroToComputerGraphics-CityGenerator",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "7d339ff561f3",
+      "name": "Procedural City Generator",
+      "maker": "MHillier98",
+      "repo": "https://github.com/MHillier98/IntroToComputerGraphics-CityGenerator",
+      "url": "https://mhillier98.github.io/IntroToComputerGraphics-CityGenerator/",
+      "place": "Generated city",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "Procedural City Generator",
+        "Generated city"
+      ],
+      "phone": "desktop",
+      "summary": "Build a 3D city and orbit the skyline.",
+      "controls": "Dismiss the instructions and choose Generate New City. Drag to turn the view.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "173071c20943",
+    "name": "Billiards",
+    "maker": "manan30",
+    "url": "https://manan30.github.io/billiards/",
+    "hostedUrl": "https://manan30.github.io/billiards/",
+    "repo": "https://github.com/manan30/billiards",
+    "checked": "2026-12-27",
+    "controls": "Click through the instructions. Press Space to make a shot.",
+    "creatorSource": "https://github.com/manan30/billiards",
+    "proof": {
+      "kind": "stars",
+      "value": 28,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/manan30/billiards",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "173071c20943",
+      "name": "Billiards",
+      "maker": "manan30",
+      "repo": "https://github.com/manan30/billiards",
+      "url": "https://manan30.github.io/billiards/",
+      "place": "Pool hall",
+      "country": "",
+      "modes": [
+        "Sports"
+      ],
+      "terms": [
+        "Billiards",
+        "Pool hall"
+      ],
+      "phone": "desktop",
+      "summary": "Break a rack of balls and experiment with friction on the felt.",
+      "controls": "Click through the instructions. Press Space to make a shot.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "680e0f38ba56",
+    "name": "Drive13K",
+    "maker": "KilledByAPixel",
+    "url": "https://killedbyapixel.github.io/Drive13K/",
+    "hostedUrl": "https://killedbyapixel.github.io/Drive13K/",
+    "repo": "https://github.com/KilledByAPixel/Drive13K",
+    "checked": "2026-12-27",
+    "controls": "Click to start, wait for the countdown, then hold Up and steer with Left and Right.",
+    "creatorSource": "https://github.com/KilledByAPixel/Drive13K",
+    "proof": {
+      "kind": "stars",
+      "value": 81,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/KilledByAPixel/Drive13K",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "680e0f38ba56",
+      "name": "Drive13K",
+      "maker": "KilledByAPixel",
+      "repo": "https://github.com/KilledByAPixel/Drive13K",
+      "url": "https://killedbyapixel.github.io/Drive13K/",
+      "place": "Coastal highway",
+      "country": "",
+      "modes": [
+        "Drive"
+      ],
+      "terms": [
+        "Drive13K",
+        "Coastal highway"
+      ],
+      "phone": "desktop",
+      "summary": "Steer between palm trees on a tropical highway.",
+      "controls": "Click to start, wait for the countdown, then hold Up and steer with Left and Right.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "4a569afa87e8",
+    "name": "Snowling",
+    "maker": "mrbid",
+    "url": "https://mrbid.github.io/snowling/",
+    "hostedUrl": "https://mrbid.github.io/snowling/",
+    "repo": "https://github.com/mrbid/Snowling",
+    "checked": "2026-12-27",
+    "controls": "Click the track. Press 7 for a closer look, R to reset and use the arrows to play.",
+    "creatorSource": "https://github.com/mrbid/Snowling",
+    "proof": {
+      "kind": "stars",
+      "value": 25,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/mrbid/Snowling",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "4a569afa87e8",
+      "name": "Snowling",
+      "maker": "mrbid",
+      "repo": "https://github.com/mrbid/Snowling",
+      "url": "https://mrbid.github.io/snowling/",
+      "place": "Ice lane",
+      "country": "",
+      "modes": [
+        "Sports"
+      ],
+      "terms": [
+        "Snowling",
+        "Ice lane"
+      ],
+      "phone": "desktop",
+      "summary": "Bowl along a winding ice track through snowy mountains.",
+      "controls": "Click the track. Press 7 for a closer look, R to reset and use the arrows to play.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "9bbfe0fcdb62",
+    "name": "Enari Engine",
+    "maker": "iErcann",
+    "url": "https://enari-engine.vercel.app/",
+    "hostedUrl": "https://enari-engine.vercel.app/",
+    "repo": "https://github.com/iErcann/enari-engine",
+    "checked": "2026-12-27",
+    "controls": "Click the scene and use WASD to move. Watch the position readings on the right.",
+    "creatorSource": "https://github.com/iErcann/enari-engine",
+    "proof": {
+      "kind": "stars",
+      "value": 283,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/iErcann/enari-engine",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "9bbfe0fcdb62",
+      "name": "Enari Engine",
+      "maker": "iErcann",
+      "repo": "https://github.com/iErcann/enari-engine",
+      "url": "https://enari-engine.vercel.app/",
+      "place": "Pool complex",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "Enari Engine",
+        "Pool complex"
+      ],
+      "phone": "desktop",
+      "summary": "Explore a 3D test level and see movement physics in the player panel.",
+      "controls": "Click the scene and use WASD to move. Watch the position readings on the right.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "bc498366182f",
+    "name": "IsoCitySim",
+    "maker": "snollygolly",
+    "url": "https://snollygolly.github.io/IsoCitySim/",
+    "hostedUrl": "https://snollygolly.github.io/IsoCitySim/",
+    "repo": "https://github.com/snollygolly/IsoCitySim",
+    "checked": "2026-12-27",
+    "controls": "Click the city and use the arrow keys to pan around its streets.",
+    "creatorSource": "https://github.com/snollygolly/IsoCitySim",
+    "proof": {
+      "kind": "stars",
+      "value": 121,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/snollygolly/IsoCitySim",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "bc498366182f",
+      "name": "IsoCitySim",
+      "maker": "snollygolly",
+      "repo": "https://github.com/snollygolly/IsoCitySim",
+      "url": "https://snollygolly.github.io/IsoCitySim/",
+      "place": "Isometric city",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "IsoCitySim",
+        "Isometric city"
+      ],
+      "phone": "desktop",
+      "summary": "Explore an isometric street grid lined with homes and larger city blocks.",
+      "controls": "Click the city and use the arrow keys to pan around its streets.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "7ea2b5507c02",
+    "name": "xx142-b2.exe",
+    "maker": "bencoder",
+    "url": "https://bencoder.github.io/js13k-2019/",
+    "hostedUrl": "https://bencoder.github.io/js13k-2019/",
+    "repo": "https://github.com/bencoder/js13k-2019",
+    "checked": "2026-12-27",
+    "controls": "Click the game, press Space to start and move with the arrow keys.",
+    "creatorSource": "https://github.com/bencoder/js13k-2019",
+    "proof": {
+      "kind": "stars",
+      "value": 216,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/bencoder/js13k-2019",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "7ea2b5507c02",
+      "name": "xx142-b2.exe",
+      "maker": "bencoder",
+      "repo": "https://github.com/bencoder/js13k-2019",
+      "url": "https://bencoder.github.io/js13k-2019/",
+      "place": "Alien network",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "xx142-b2.exe",
+        "Alien network",
+        "Explore"
+      ],
+      "phone": "desktop",
+      "summary": "Navigate a maze of glowing terminals before the clock runs out.",
+      "controls": "Click the game, press Space to start and move with the arrow keys.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "bf561ef3888d",
+    "name": "Invaderz",
+    "maker": "victorqribeiro",
+    "url": "https://victorribeiro.com/invaderz/",
+    "hostedUrl": "https://victorribeiro.com/invaderz/",
+    "repo": "https://github.com/victorqribeiro/invaderz",
+    "checked": "2026-12-27",
+    "controls": "Click inside the game. Move left and right with the arrows and fire with Space.",
+    "creatorSource": "https://github.com/victorqribeiro/invaderz",
+    "proof": {
+      "kind": "stars",
+      "value": 710,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/victorqribeiro/invaderz",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "bf561ef3888d",
+      "name": "Invaderz",
+      "maker": "victorqribeiro",
+      "repo": "https://github.com/victorqribeiro/invaderz",
+      "url": "https://victorribeiro.com/invaderz/",
+      "place": "Orbital defense",
+      "country": "",
+      "modes": [
+        "Arcade"
+      ],
+      "terms": [
+        "Invaderz",
+        "Orbital defense",
+        "Arcade"
+      ],
+      "phone": "desktop",
+      "summary": "Dodge an evolving fleet in a narrow vertical arena.",
+      "controls": "Click inside the game. Move left and right with the arrows and fire with Space.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "4839bf7f1714",
+    "name": "Hexagonal Pipes",
+    "maker": "gereleth",
+    "url": "https://hexapipes.vercel.app/hexagonal/5",
+    "hostedUrl": "https://hexapipes.vercel.app/hexagonal/5",
+    "repo": "https://github.com/gereleth/hexapipes",
+    "checked": "2026-12-27",
+    "controls": "Click or tap a pipe to rotate it. Connect every tile without making a loop.",
+    "creatorSource": "https://github.com/gereleth/hexapipes",
+    "proof": {
+      "kind": "stars",
+      "value": 221,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/gereleth/hexapipes",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "4839bf7f1714",
+      "name": "Hexagonal Pipes",
+      "maker": "gereleth",
+      "repo": "https://github.com/gereleth/hexapipes",
+      "url": "https://hexapipes.vercel.app/hexagonal/5",
+      "place": "Pipe network",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Hexagonal Pipes",
+        "Pipe network",
+        "Puzzle"
+      ],
+      "phone": "touch",
+      "summary": "Rotate hexagons to build a single connected network.",
+      "controls": "Click or tap a pipe to rotate it. Connect every tile without making a loop.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "56f98d549a44",
+    "name": "Catch the Cat",
+    "maker": "ganlvtech",
+    "url": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+    "hostedUrl": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+    "repo": "https://github.com/ganlvtech/phaser-catch-the-cat",
+    "checked": "2026-12-27",
+    "controls": "Click or tap a light blue spot to block it. The cat moves after each turn.",
+    "creatorSource": "https://github.com/ganlvtech/phaser-catch-the-cat",
+    "proof": {
+      "kind": "stars",
+      "value": 763,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/ganlvtech/phaser-catch-the-cat",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "56f98d549a44",
+      "name": "Catch the Cat",
+      "maker": "ganlvtech",
+      "repo": "https://github.com/ganlvtech/phaser-catch-the-cat",
+      "url": "https://ganlvtech.github.io/phaser-catch-the-cat/",
+      "place": "Hex garden",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Catch the Cat",
+        "Hex garden",
+        "Puzzle"
+      ],
+      "phone": "touch",
+      "summary": "Close the exits before the cat reaches the edge.",
+      "controls": "Click or tap a light blue spot to block it. The cat moves after each turn.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "cb839dc659c0",
+    "name": "Linjat",
+    "maker": "jsnell",
+    "url": "https://linjat.snellman.net/",
+    "hostedUrl": "https://linjat.snellman.net/",
+    "repo": "https://github.com/jsnell/linjat",
+    "checked": "2026-12-27",
+    "controls": "Choose Tutorial or Easy. Drag from a number to draw a line of that length.",
+    "creatorSource": "https://github.com/jsnell/linjat",
+    "proof": {
+      "kind": "stars",
+      "value": 33,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/jsnell/linjat",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "cb839dc659c0",
+      "name": "Linjat",
+      "maker": "jsnell",
+      "repo": "https://github.com/jsnell/linjat",
+      "url": "https://linjat.snellman.net/",
+      "place": "Number grid",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Linjat",
+        "Number grid",
+        "Puzzle"
+      ],
+      "phone": "touch",
+      "summary": "Draw lines that cover each dot with the specified length.",
+      "controls": "Choose Tutorial or Easy. Drag from a number to draw a line of that length.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "bb0a32917f2d",
+    "name": "Invaders",
+    "maker": "susam",
+    "url": "https://susam.net/invaders.html",
+    "hostedUrl": "https://susam.net/invaders.html",
+    "repo": "https://github.com/susam/invaders",
+    "checked": "2026-12-27",
+    "controls": "Use the controls under the game to play and steer. Press Space to shoot on a keyboard.",
+    "creatorSource": "https://github.com/susam/invaders",
+    "proof": {
+      "kind": "stars",
+      "value": 182,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/susam/invaders",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "bb0a32917f2d",
+      "name": "Invaders",
+      "maker": "susam",
+      "repo": "https://github.com/susam/invaders",
+      "url": "https://susam.net/invaders.html",
+      "place": "Night sky",
+      "country": "",
+      "modes": [
+        "Arcade"
+      ],
+      "terms": [
+        "Invaders",
+        "Night sky",
+        "Arcade"
+      ],
+      "phone": "touch",
+      "summary": "Protect a tiny launchpad from waves of orange ships.",
+      "controls": "Use the controls under the game to play and steer. Press Space to shoot on a keyboard.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "6ebae4e10e97",
+    "name": "Spacecraft Journey",
+    "maker": "danialdezfouli",
+    "url": "https://spacecraft.vercel.app/",
+    "hostedUrl": "https://spacecraft.vercel.app/",
+    "repo": "https://github.com/danialdezfouli/spacecraft-game",
+    "checked": "2026-12-27",
+    "controls": "Click or tap the middle to start and again to shoot. Enter and Space also work.",
+    "creatorSource": "https://github.com/danialdezfouli/spacecraft-game",
+    "proof": {
+      "kind": "stars",
+      "value": 48,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/danialdezfouli/spacecraft-game",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "6ebae4e10e97",
+      "name": "Spacecraft Journey",
+      "maker": "danialdezfouli",
+      "repo": "https://github.com/danialdezfouli/spacecraft-game",
+      "url": "https://spacecraft.vercel.app/",
+      "place": "Asteroid belt",
+      "country": "",
+      "modes": [
+        "Fly"
+      ],
+      "terms": [
+        "Spacecraft Journey",
+        "Asteroid belt",
+        "Fly"
+      ],
+      "phone": "touch",
+      "summary": "Pilot a small spacecraft through a field of obstacles.",
+      "controls": "Click or tap the middle to start and again to shoot. Enter and Space also work.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "09dcf8538fa0",
+    "name": "BlockDrop",
+    "maker": "brandonp2412",
+    "url": "https://brandonp2412.github.io/BlockDrop/play/",
+    "hostedUrl": "https://brandonp2412.github.io/BlockDrop/play/",
+    "repo": "https://github.com/brandonp2412/BlockDrop",
+    "checked": "2026-12-27",
+    "controls": "Use the arrow keys to move and rotate. Press Space to drop.",
+    "creatorSource": "https://github.com/brandonp2412/BlockDrop",
+    "proof": {
+      "kind": "stars",
+      "value": 97,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/brandonp2412/BlockDrop",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "09dcf8538fa0",
+      "name": "BlockDrop",
+      "maker": "brandonp2412",
+      "repo": "https://github.com/brandonp2412/BlockDrop",
+      "url": "https://brandonp2412.github.io/BlockDrop/play/",
+      "place": "Block tower",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "BlockDrop",
+        "Block tower",
+        "Puzzle"
+      ],
+      "phone": "desktop",
+      "summary": "Rotate and drop shapes to fill complete rows.",
+      "controls": "Use the arrow keys to move and rotate. Press Space to drop.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "c00a148eecba",
+    "name": "Candy Box",
+    "maker": "candybox2",
+    "url": "https://candybox2.github.io/candybox/",
+    "hostedUrl": "https://candybox2.github.io/candybox/",
+    "repo": "https://github.com/candybox2/candybox",
+    "checked": "2026-12-27",
+    "controls": "Wait for a candy, then select Eat all the candies or save them for later.",
+    "creatorSource": "https://github.com/candybox2/candybox",
+    "proof": {
+      "kind": "stars",
+      "value": 248,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/candybox2/candybox",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "c00a148eecba",
+      "name": "Candy Box",
+      "maker": "candybox2",
+      "repo": "https://github.com/candybox2/candybox",
+      "url": "https://candybox2.github.io/candybox/",
+      "place": "Candy shop",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "Candy Box",
+        "Candy shop",
+        "Explore"
+      ],
+      "phone": "touch",
+      "summary": "Let a pile of candies grow and decide what to do with it.",
+      "controls": "Wait for a candy, then select Eat all the candies or save them for later.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "fc11d447604b",
+    "name": "Queens",
+    "maker": "samimsu",
+    "url": "https://queensgame.vercel.app/",
+    "hostedUrl": "https://queensgame.vercel.app/",
+    "repo": "https://github.com/samimsu/queens-game",
+    "checked": "2026-12-27",
+    "controls": "Choose a level. Select a square once to mark it and twice to place a queen.",
+    "creatorSource": "https://github.com/samimsu/queens-game",
+    "proof": {
+      "kind": "stars",
+      "value": 236,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/samimsu/queens-game",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "fc11d447604b",
+      "name": "Queens",
+      "maker": "samimsu",
+      "repo": "https://github.com/samimsu/queens-game",
+      "url": "https://queensgame.vercel.app/",
+      "place": "Community boards",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Queens",
+        "Community boards",
+        "Puzzle"
+      ],
+      "phone": "desktop",
+      "summary": "Place one queen in each color region without letting them touch.",
+      "controls": "Choose a level. Select a square once to mark it and twice to place a queen.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "46dd5eb74fd7",
+    "name": "Sleeping Beauty",
+    "maker": "ondras",
+    "url": "https://ondras.github.io/sleeping-beauty/",
+    "hostedUrl": "https://ondras.github.io/sleeping-beauty/",
+    "repo": "https://github.com/ondras/sleeping-beauty",
+    "checked": "2026-12-27",
+    "controls": "Press Enter to start. Move with the arrow keys.",
+    "creatorSource": "https://github.com/ondras/sleeping-beauty",
+    "proof": {
+      "kind": "stars",
+      "value": 149,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/ondras/sleeping-beauty",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "46dd5eb74fd7",
+      "name": "Sleeping Beauty",
+      "maker": "ondras",
+      "repo": "https://github.com/ondras/sleeping-beauty",
+      "url": "https://ondras.github.io/sleeping-beauty/",
+      "place": "Thorn tower",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "Sleeping Beauty",
+        "Thorn tower",
+        "Explore"
+      ],
+      "phone": "desktop",
+      "summary": "Climb a thorn-covered tower in a turn-based dungeon adventure.",
+      "controls": "Press Enter to start. Move with the arrow keys.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "9217c0dd7278",
+    "name": "Giant Shaft Enterprises",
+    "maker": "EricFreeman",
+    "url": "https://game.giantshaft.com/",
+    "hostedUrl": "https://game.giantshaft.com/",
+    "repo": "https://github.com/EricFreeman/GiantShaftEnterprises",
+    "checked": "2026-12-27",
+    "controls": "Select the white task in the center to earn money and reveal the next opportunity.",
+    "creatorSource": "https://github.com/EricFreeman/GiantShaftEnterprises",
+    "proof": {
+      "kind": "stars",
+      "value": 50,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/EricFreeman/GiantShaftEnterprises",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "9217c0dd7278",
+      "name": "Giant Shaft Enterprises",
+      "maker": "EricFreeman",
+      "repo": "https://github.com/EricFreeman/GiantShaftEnterprises",
+      "url": "https://game.giantshaft.com/",
+      "place": "Asteroid business",
+      "country": "",
+      "modes": [
+        "Strategy"
+      ],
+      "terms": [
+        "Giant Shaft Enterprises",
+        "Asteroid business",
+        "Strategy"
+      ],
+      "phone": "desktop",
+      "summary": "Run an office that grows into an asteroid mining company.",
+      "controls": "Select the white task in the center to earn money and reveal the next opportunity.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "1208e1c1f36d",
+    "name": "Idle Ant",
+    "maker": "scorzy",
+    "url": "https://scorzy.github.io/IdleAnt/",
+    "hostedUrl": "https://scorzy.github.io/IdleAnt/",
+    "repo": "https://github.com/scorzy/IdleAnt",
+    "checked": "2026-12-27",
+    "controls": "Select Ant, then use the hire controls to recruit workers.",
+    "creatorSource": "https://github.com/scorzy/IdleAnt",
+    "proof": {
+      "kind": "stars",
+      "value": 83,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/scorzy/IdleAnt",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "1208e1c1f36d",
+      "name": "Idle Ant",
+      "maker": "scorzy",
+      "repo": "https://github.com/scorzy/IdleAnt",
+      "url": "https://scorzy.github.io/IdleAnt/",
+      "place": "Ant colony",
+      "country": "",
+      "modes": [
+        "Strategy"
+      ],
+      "terms": [
+        "Idle Ant",
+        "Ant colony",
+        "Strategy"
+      ],
+      "phone": "touch",
+      "summary": "Recruit workers and turn a food supply into a growing colony.",
+      "controls": "Select Ant, then use the hire controls to recruit workers.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "179721a9d841",
+    "name": "Santa Inc.",
+    "maker": "parksb",
+    "url": "https://parksb.github.io/santa-inc/",
+    "hostedUrl": "https://parksb.github.io/santa-inc/",
+    "repo": "https://github.com/parksb/santa-inc",
+    "checked": "2026-12-27",
+    "controls": "Click or tap the large present to make gifts. Use them to hire workers.",
+    "creatorSource": "https://github.com/parksb/santa-inc",
+    "proof": {
+      "kind": "stars",
+      "value": 51,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/parksb/santa-inc",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "179721a9d841",
+      "name": "Santa Inc.",
+      "maker": "parksb",
+      "repo": "https://github.com/parksb/santa-inc",
+      "url": "https://parksb.github.io/santa-inc/",
+      "place": "Gift factory",
+      "country": "",
+      "modes": [
+        "Strategy"
+      ],
+      "terms": [
+        "Santa Inc.",
+        "Gift factory",
+        "Strategy"
+      ],
+      "phone": "touch",
+      "summary": "Run a gift factory in this Korean-language management game.",
+      "controls": "Click or tap the large present to make gifts. Use them to hire workers.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "3d51b479c5f2",
+    "name": "3D Tetris",
+    "maker": "RylanBot",
+    "url": "https://threejs-tetris-react.rylan.cn/",
+    "hostedUrl": "https://threejs-tetris-react.rylan.cn/",
+    "repo": "https://github.com/RylanBot/threejs-tetris-react",
+    "checked": "2026-12-27",
+    "controls": "Select Start. Rotate with Q, E or R and press Space to drop.",
+    "creatorSource": "https://github.com/RylanBot/threejs-tetris-react",
+    "proof": {
+      "kind": "stars",
+      "value": 558,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/RylanBot/threejs-tetris-react",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "3d51b479c5f2",
+      "name": "3D Tetris",
+      "maker": "RylanBot",
+      "repo": "https://github.com/RylanBot/threejs-tetris-react",
+      "url": "https://threejs-tetris-react.rylan.cn/",
+      "place": "Three-dimensional well",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "3D Tetris",
+        "Three-dimensional well",
+        "Puzzle"
+      ],
+      "phone": "desktop",
+      "summary": "Fit falling blocks into a three-dimensional stack.",
+      "controls": "Select Start. Rotate with Q, E or R and press Space to drop.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "0c41fe623d9c",
+    "name": "CuqueClicker",
+    "maker": "flipbit03",
+    "url": "https://flipbit03.github.io/cuqueclicker/",
+    "hostedUrl": "https://flipbit03.github.io/cuqueclicker/",
+    "repo": "https://github.com/flipbit03/cuqueclicker",
+    "checked": "2026-12-27",
+    "controls": "Click the large character drawing on the left to start collecting points.",
+    "creatorSource": "https://github.com/flipbit03/cuqueclicker",
+    "proof": {
+      "kind": "stars",
+      "value": 26,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/flipbit03/cuqueclicker",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "0c41fe623d9c",
+      "name": "CuqueClicker",
+      "maker": "flipbit03",
+      "repo": "https://github.com/flipbit03/cuqueclicker",
+      "url": "https://flipbit03.github.io/cuqueclicker/",
+      "place": "Text arcade",
+      "country": "",
+      "modes": [
+        "Arcade"
+      ],
+      "terms": [
+        "CuqueClicker",
+        "Text arcade",
+        "Arcade"
+      ],
+      "phone": "desktop",
+      "summary": "Collect points and unlock upgrades on a terminal-style screen.",
+      "controls": "Click the large character drawing on the left to start collecting points.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "efd8d69221a1",
+    "name": "Tether",
+    "maker": "rayhanadev",
+    "url": "https://tether-game.web.app/",
+    "hostedUrl": "https://tether-game.web.app/",
+    "repo": "https://github.com/rayhanadev/tether",
+    "checked": "2026-12-27",
+    "controls": "Drag the blue anchor to swing the ball. Use a finger on touchscreens.",
+    "creatorSource": "https://github.com/rayhanadev/tether",
+    "proof": {
+      "kind": "stars",
+      "value": 45,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/rayhanadev/tether",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "efd8d69221a1",
+      "name": "Tether",
+      "maker": "rayhanadev",
+      "repo": "https://github.com/rayhanadev/tether",
+      "url": "https://tether-game.web.app/",
+      "place": "Orbital playground",
+      "country": "",
+      "modes": [
+        "Arcade"
+      ],
+      "terms": [
+        "Tether",
+        "Orbital playground",
+        "Arcade"
+      ],
+      "phone": "touch",
+      "summary": "Swing a weight on a tether and steer its arc.",
+      "controls": "Drag the blue anchor to swing the ball. Use a finger on touchscreens.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "6d45e42a5b07",
+    "name": "Goldfish",
+    "maker": "ondras",
+    "url": "https://ondras.github.io/goldfish/",
+    "hostedUrl": "https://ondras.github.io/goldfish/",
+    "repo": "https://github.com/ondras/goldfish",
+    "checked": "2026-12-27",
+    "controls": "Press Space to advance the introduction and use the arrow keys to swim.",
+    "creatorSource": "https://github.com/ondras/goldfish",
+    "proof": {
+      "kind": "stars",
+      "value": 32,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/ondras/goldfish",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "6d45e42a5b07",
+      "name": "Goldfish",
+      "maker": "ondras",
+      "repo": "https://github.com/ondras/goldfish",
+      "url": "https://ondras.github.io/goldfish/",
+      "place": "Forest pond",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "Goldfish",
+        "Forest pond",
+        "Explore"
+      ],
+      "phone": "desktop",
+      "summary": "Explore a quiet pond in a turn-based underwater adventure.",
+      "controls": "Press Space to advance the introduction and use the arrow keys to swim.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "cc4457f7f0a2",
+    "name": "The Royal Wedding",
+    "maker": "ondras",
+    "url": "https://ondras.github.io/trw/",
+    "hostedUrl": "https://ondras.github.io/trw/",
+    "repo": "https://github.com/ondras/trw",
+    "checked": "2026-12-27",
+    "controls": "Press Enter to begin, then use the arrow keys to explore.",
+    "creatorSource": "https://github.com/ondras/trw",
+    "proof": {
+      "kind": "stars",
+      "value": 133,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/ondras/trw",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "cc4457f7f0a2",
+      "name": "The Royal Wedding",
+      "maker": "ondras",
+      "repo": "https://github.com/ondras/trw",
+      "url": "https://ondras.github.io/trw/",
+      "place": "Castle harbor",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "The Royal Wedding",
+        "Castle harbor",
+        "Explore"
+      ],
+      "phone": "desktop",
+      "summary": "Find your way from the ship to a wedding in the dark.",
+      "controls": "Press Enter to begin, then use the arrow keys to explore.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "66766ec3bff7",
+    "name": "IsoCity",
+    "maker": "victorqribeiro",
+    "url": "https://victorribeiro.com/isocity/",
+    "hostedUrl": "https://victorribeiro.com/isocity/",
+    "repo": "https://github.com/victorqribeiro/isocity",
+    "checked": "2026-12-27",
+    "controls": "Choose a tile from the top row, then click the ground to place it.",
+    "creatorSource": "https://github.com/victorqribeiro/isocity",
+    "proof": {
+      "kind": "stars",
+      "value": 3266,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/victorqribeiro/isocity",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "66766ec3bff7",
+      "name": "IsoCity",
+      "maker": "victorqribeiro",
+      "repo": "https://github.com/victorqribeiro/isocity",
+      "url": "https://victorribeiro.com/isocity/",
+      "place": "Isometric city",
+      "country": "",
+      "modes": [
+        "Build"
+      ],
+      "terms": [
+        "IsoCity",
+        "Isometric city",
+        "Build"
+      ],
+      "phone": "desktop",
+      "summary": "Design a miniature city one tile at a time.",
+      "controls": "Choose a tile from the top row, then click the ground to place it.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "ec29a4483ca8",
+    "name": "8-Puzzle Game",
+    "maker": "MurhafSousli",
+    "url": "https://murhafsousli.github.io/8puzzle/",
+    "hostedUrl": "https://murhafsousli.github.io/8puzzle/",
+    "repo": "https://github.com/MurhafSousli/8puzzle",
+    "checked": "2026-12-27",
+    "controls": "Choose a picture, click Shuffle, then click a tile beside the empty square.",
+    "creatorSource": "https://github.com/MurhafSousli/8puzzle",
+    "proof": {
+      "kind": "stars",
+      "value": 44,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/MurhafSousli/8puzzle",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "ec29a4483ca8",
+      "name": "8-Puzzle Game",
+      "maker": "MurhafSousli",
+      "repo": "https://github.com/MurhafSousli/8puzzle",
+      "url": "https://murhafsousli.github.io/8puzzle/",
+      "place": "Photo puzzle",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "8-Puzzle Game",
+        "Photo puzzle",
+        "Puzzle"
+      ],
+      "phone": "desktop",
+      "summary": "Reassemble a photograph by sliding tiles into an empty space.",
+      "controls": "Choose a picture, click Shuffle, then click a tile beside the empty square.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "4a950477897c",
+    "name": "Word Beater",
+    "maker": "Contrevien",
+    "url": "https://contrevien.github.io/word-beater/",
+    "hostedUrl": "https://contrevien.github.io/word-beater/",
+    "repo": "https://github.com/Contrevien/word-beater",
+    "checked": "2026-12-27",
+    "controls": "Use a keyboard. Type the current word in the game field before the countdown ends.",
+    "creatorSource": "https://github.com/Contrevien/word-beater",
+    "proof": {
+      "kind": "stars",
+      "value": 42,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/Contrevien/word-beater",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "4a950477897c",
+      "name": "Word Beater",
+      "maker": "Contrevien",
+      "repo": "https://github.com/Contrevien/word-beater",
+      "url": "https://contrevien.github.io/word-beater/",
+      "place": "Typing race",
+      "country": "",
+      "modes": [
+        "Arcade"
+      ],
+      "terms": [
+        "Word Beater",
+        "Typing race",
+        "Arcade"
+      ],
+      "phone": "desktop",
+      "summary": "Type each word before the clock expires.",
+      "controls": "Use a keyboard. Type the current word in the game field before the countdown ends.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "540df0761243",
+    "name": "XOTrix",
+    "maker": "vincenzo-afk",
+    "url": "https://xo-trix.vercel.app/",
+    "hostedUrl": "https://xo-trix.vercel.app/",
+    "repo": "https://github.com/vincenzo-afk/XOTrix",
+    "checked": "2026-12-27",
+    "controls": "Choose Human vs Human and take turns placing X and O. Click or tap an empty square to play.",
+    "creatorSource": "https://github.com/vincenzo-afk/XOTrix",
+    "proof": {
+      "kind": "stars",
+      "value": 37,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/vincenzo-afk/XOTrix",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "540df0761243",
+      "name": "XOTrix",
+      "maker": "vincenzo-afk",
+      "repo": "https://github.com/vincenzo-afk/XOTrix",
+      "url": "https://xo-trix.vercel.app/",
+      "place": "Local duel",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "XOTrix",
+        "Local duel",
+        "Puzzle"
+      ],
+      "phone": "touch",
+      "summary": "Take turns to complete a line of three.",
+      "controls": "Choose Human vs Human and take turns placing X and O. Click or tap an empty square to play.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "1b80f37552a0",
+    "name": "Link Up",
+    "maker": "gd4Ark",
+    "url": "https://4ark.me/linkup/",
+    "hostedUrl": "https://4ark.me/linkup/",
+    "repo": "https://github.com/gd4Ark/linkup",
+    "checked": "2026-12-27",
+    "controls": "Click or tap a pair of matching tiles with a clear path between them to remove both before time runs out.",
+    "creatorSource": "https://github.com/gd4Ark/linkup",
+    "proof": {
+      "kind": "stars",
+      "value": 85,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/gd4Ark/linkup",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "1b80f37552a0",
+      "name": "Link Up",
+      "maker": "gd4Ark",
+      "repo": "https://github.com/gd4Ark/linkup",
+      "url": "https://4ark.me/linkup/",
+      "place": "Matching board",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Link Up",
+        "Matching board",
+        "Puzzle"
+      ],
+      "phone": "touch",
+      "summary": "Find matching pairs and clear the board.",
+      "controls": "Click or tap a pair of matching tiles with a clear path between them to remove both before time runs out.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "d8c6a3bd4e72",
+    "name": "1255 Burgomaster",
+    "maker": "Areso",
+    "url": "https://1255.areso.pro/",
+    "hostedUrl": "https://1255.areso.pro/",
+    "repo": "https://github.com/Areso/1255-burgomaster",
+    "checked": "2026-12-27",
+    "controls": "Dismiss the tutorial, choose Building and click Build Home to grow your town. Local play only.",
+    "creatorSource": "https://github.com/Areso/1255-burgomaster",
+    "proof": {
+      "kind": "stars",
+      "value": 144,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/Areso/1255-burgomaster",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "d8c6a3bd4e72",
+      "name": "1255 Burgomaster",
+      "maker": "Areso",
+      "repo": "https://github.com/Areso/1255-burgomaster",
+      "url": "https://1255.areso.pro/",
+      "place": "Medieval town",
+      "country": "",
+      "modes": [
+        "Build"
+      ],
+      "terms": [
+        "1255 Burgomaster",
+        "Medieval town",
+        "Build"
+      ],
+      "phone": "desktop",
+      "summary": "Spend gold to grow a medieval settlement.",
+      "controls": "Dismiss the tutorial, choose Building and click Build Home to grow your town. Local play only.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "221c941bad9f",
+    "name": "Tap Tap Tap",
+    "maker": "MahdiF",
+    "url": "https://mahdif.github.io/taptaptap/play/",
+    "hostedUrl": "https://mahdif.github.io/taptaptap/play/",
+    "repo": "https://github.com/MahdiF/taptaptap",
+    "checked": "2026-12-27",
+    "controls": "Choose New Game, click or tap the tutorial circle, then hit the colored targets before they disappear.",
+    "creatorSource": "https://github.com/MahdiF/taptaptap",
+    "proof": {
+      "kind": "stars",
+      "value": 175,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/MahdiF/taptaptap",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "221c941bad9f",
+      "name": "Tap Tap Tap",
+      "maker": "MahdiF",
+      "repo": "https://github.com/MahdiF/taptaptap",
+      "url": "https://mahdif.github.io/taptaptap/play/",
+      "place": "Rhythm test",
+      "country": "",
+      "modes": [
+        "Arcade"
+      ],
+      "terms": [
+        "Tap Tap Tap",
+        "Rhythm test",
+        "Arcade"
+      ],
+      "phone": "touch",
+      "summary": "Keep up with the target tap count.",
+      "controls": "Choose New Game, click or tap the tutorial circle, then hit the colored targets before they disappear.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
     }
   }
 ];

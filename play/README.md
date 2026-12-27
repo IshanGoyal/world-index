@@ -29,7 +29,7 @@ The build writes one set of Open Graph and large card tags per destination into 
 
 ## Switching worlds
 
-The opener, reservation and Next use the reviewed desktop or touch passes in src/device-passes.js according to the primary pointer. Only the tested delivery path qualifies. Failures are quarantined for the session. If a local copy fails, open the original manually. Random uses touch-rated originals on those devices. Explicit choices, shared links and Back retain full access to approved games. The tour reserves one destination at a time and keeps up to 100 visits in memory for Back. Creator links use #world= followed by the approved ID. A creator can handle Tab internally, so the parent keeps Next world visible. On eligible connections the browser may preconnect to the next approved host, but no creator frame runs until that game is selected. Open Controls for instructions, retry and the original link. On a slow connection the strip shows a moving line and then “Still loading”. Only an error or an expired review opens the panel automatically. On touchscreens, desktop-only games offer **Touch games** to browse the current Play here and Touch matches. Leaving that view restores the previous directory search and filters. A frame load event only measures navigation.
+A fresh visit draws from a rotating group of five lightweight games with verified control responses. After those have opened, repeat visits continue through the remaining unseen worlds. Next uses the full eligible pool from the first jump. The opener, reservation and Next use the reviewed desktop or touch passes in src/device-passes.js according to the primary pointer. Only the tested delivery path qualifies. Failures are quarantined for the session. If a local copy fails, open the original manually. Random uses touch-rated originals on those devices. Explicit choices, shared links and Back retain full access to approved games. The tour reserves one destination at a time and keeps one full lap of history in memory for Back, with a minimum capacity of 100 visits. Creator links use #world= followed by the approved ID. A creator can handle Tab internally, so the parent keeps Next world visible. On eligible connections the browser may preconnect to the next approved host, but no creator frame runs until that game is selected. Open Controls for instructions, retry and the original link. On a slow connection the strip shows a moving line and then “Still loading”. Only an error or an expired review opens the panel automatically. On touchscreens, desktop-only games offer **Touch games** to browse the current Play here and Touch matches. Leaving that view restores the previous directory search and filters. A frame load event only measures navigation.
 
 The shuffle gives more weight to changes of activity, setting and creator. It spreads common activities across the lap. Every eligible world gets a turn before the next lap starts. In-session launch times for local games and observed errors can adjust the odds. A creator frame load never earns a speed bonus. Direct links and Back bypass the draw.
 
@@ -176,3 +176,59 @@ The directory shows a reviewed preview for the exact world or a compact text ent
 For an in-player addition, use Node with Playwright and a local server on port 8023. Run `node tests/capture-playable.cjs` to produce candidates for the missing games. Inspect the actual scene and attribution before adding its WebP to `play/art/` and its ID to `play/art.js`. Reject loading screens, unrelated art, errors and blank renders.
 
 Run `node --test tests/art.cjs` for local coverage. Desktop and touch tests verify decoded images and unique IDs in the full directory, the San Francisco search, all playable worlds, and a simulated missing file.
+
+
+## December 27 player captures
+
+These directory thumbnails show in-game screens from the desktop interaction checks. The creators host the games. Each credit links to the corresponding project.
+
+- [Building Sunlight Simulator](https://github.com/SeanWong17/building-sunlight-simulator) by SeanWong17.
+- [Hexapod Simulator](https://github.com/mut-ex/hexapod-simulator) by mut-ex.
+- [Rubik’s Cube](https://github.com/pengfeiw/rubiks-cube) by pengfeiw.
+- [Minesweeper](https://github.com/michaelbutler/minesweeper) by michaelbutler.
+- [Bitcoin Clicker](https://github.com/julianYaman/bitcoin-clicker) by julianYaman.
+- [Stack](https://github.com/akinncar/expo-stack) by akinncar.
+- [Snake v8](https://github.com/RabiRoshan/snake_game) by RabiRoshan.
+- [Guess the Year](https://github.com/davjhan/guess-the-year-game) by davjhan.
+- [NASA-Punk Observatory](https://github.com/flowersauce/NASA-Punk_Observatory) by flowersauce.
+- [GitCity](https://github.com/rishabhbhartiya/GitCity) by rishabhbhartiya.
+- [N-body Gravity](https://github.com/lemmingapex/n-body-gravity) by lemmingapex.
+- [Boids Simulation](https://github.com/cubedhuang/boids) by cubedhuang.
+- [Quicklife](https://github.com/robert1811/life-simulator) by robert1811.
+- [Layer8Problem](https://github.com/seluce/Layer8Problem) by seluce.
+- [Snowboarder](https://github.com/mrbid/Snowboarder) by mrbid.
+- [Space Miner](https://github.com/mrbid/SpaceMiner) by mrbid.
+- [PoryDrive 2.0](https://github.com/mrbid/PoryDrive-2.0) by mrbid.
+- [C. elegans Simulator](https://github.com/heyseth/worm-sim) by heyseth.
+- [Procedural City Generator](https://github.com/MHillier98/IntroToComputerGraphics-CityGenerator) by MHillier98.
+- [Billiards](https://github.com/manan30/billiards) by manan30.
+- [Drive13K](https://github.com/KilledByAPixel/Drive13K) by KilledByAPixel.
+- [Snowling](https://github.com/mrbid/Snowling) by mrbid.
+- [Enari Engine](https://github.com/iErcann/enari-engine) by iErcann.
+- [IsoCitySim](https://github.com/snollygolly/IsoCitySim) by snollygolly.
+- [xx142-b2.exe](https://github.com/bencoder/js13k-2019) by bencoder.
+- [Invaderz](https://github.com/victorqribeiro/invaderz) by victorqribeiro.
+- [Hexagonal Pipes](https://github.com/gereleth/hexapipes) by gereleth.
+- [Catch the Cat](https://github.com/ganlvtech/phaser-catch-the-cat) by ganlvtech.
+- [Linjat](https://github.com/jsnell/linjat) by jsnell.
+- [Invaders](https://github.com/susam/invaders) by susam.
+- [Spacecraft Journey](https://github.com/danialdezfouli/spacecraft-game) by danialdezfouli.
+- [BlockDrop](https://github.com/brandonp2412/BlockDrop) by brandonp2412.
+- [Candy Box](https://github.com/candybox2/candybox) by candybox2.
+- [Queens](https://github.com/samimsu/queens-game) by samimsu.
+- [Sleeping Beauty](https://github.com/ondras/sleeping-beauty) by ondras.
+- [Giant Shaft Enterprises](https://github.com/EricFreeman/GiantShaftEnterprises) by EricFreeman.
+- [Idle Ant](https://github.com/scorzy/IdleAnt) by scorzy.
+- [Santa Inc.](https://github.com/parksb/santa-inc) by parksb.
+- [3D Tetris](https://github.com/RylanBot/threejs-tetris-react) by RylanBot.
+- [CuqueClicker](https://github.com/flipbit03/cuqueclicker) by flipbit03.
+- [Tether](https://github.com/rayhanadev/tether) by rayhanadev.
+- [Goldfish](https://github.com/ondras/goldfish) by ondras.
+- [The Royal Wedding](https://github.com/ondras/trw) by ondras.
+- [IsoCity](https://github.com/victorqribeiro/isocity) by victorqribeiro.
+- [8-Puzzle Game](https://github.com/MurhafSousli/8puzzle) by MurhafSousli.
+- [Word Beater](https://github.com/Contrevien/word-beater) by Contrevien.
+- [XOTrix](https://github.com/vincenzo-afk/XOTrix) by vincenzo-afk.
+- [Link Up](https://github.com/gd4Ark/linkup) by gd4Ark.
+- [1255 Burgomaster](https://github.com/Areso/1255-burgomaster) by Areso.
+- [Tap Tap Tap](https://github.com/MahdiF/taptaptap) by MahdiF.

@@ -41,7 +41,8 @@ test("qualification requires a complete run, nonblank scene and observable inter
 
 test("approved builds match the checked-in report and the actual delivery route",()=>{
   const report=require("../data/device-checks.json");
-  assert.equal(encode(report),read("src/device-passes.js"));
+  const checks=require("../data/interaction-checks.json");
+  assert.equal(encode(report,checks),read("src/device-passes.js"));
   const local=new Set();
   const scope=vm.createContext({CreatorMirror:{has:id=>local.has(id)}});
   const travel=vm.runInContext(read("play/travel.js")+"\nTravel",scope);
@@ -57,7 +58,13 @@ test("approved builds match the checked-in report and the actual delivery route"
       assert.equal(travel.qualified(g.id,mobile),route==="creator"||route==="pin");
       local.add(g.id);
       assert.equal(travel.qualified(g.id,mobile),route==="mirror");
-      if(route)assert.equal(report[device].find(r=>r.id===g.id).result,"confirmed");
+      if(route && report[device].find(r=>r.id===g.id)?.result!=="confirmed"){
+        assert.equal(route,"creator");
+        const receipt=checks.find(r=>r.id===g.id);
+        assert.equal(receipt.source,g.hostedUrl);
+        assert.equal(receipt.checked,g.checked);
+        assert(receipt.devices.includes(device));
+      }
     }
     assert(!travel.qualified("constructor",mobile));
   }
@@ -73,6 +80,24 @@ test("touch admission is specific to the probe, tested route and exact bytes",()
   assert.equal(check({}),"mirror");
   for(const change of [{touchGameplay:false},{result:"render-only"},{source:"old"},{delivery:"creator"}])
     assert.equal(check(change),undefined);
+});
+
+test("independent gameplay checks bind to the reviewed device, host and date",()=>{
+  const {starters}=require("../play/travel.js");
+  const approvals=require("../src/device-passes.js");
+  const rows=require("../data/interaction-checks.json");
+  const record=rows.find(r=>r.id===starters.desktop[0]);
+  const verify=delta=>vm.runInNewContext(encode({desktop:[],touch:[]},[{...record,...delta}])+"\nDevicePasses");
+  for(const device of ["desktop","touch"]){
+    for(const id of starters[device]) assert(approvals[device][id]);
+    assert.equal(verify({})[device][record.id],"creator");
+    for(const delta of [{source:"old"},{checked:"old"},{devices:[]},{devices:device}])
+      assert(!verify(delta)[device][record.id]);
+  }
+  assert(!verify({devices:["desktop"]}).touch[record.id]);
+  const mirror=require("../data/creator-mirrors.json")[0];
+  const g=games.find(x=>x.id===mirror.id);
+  assert(!verify({id:g.id,checked:g.checked,source:g.hostedUrl}).desktop[g.id]);
 });
 
 test("a phone recheck needs the reviewed creator route, control response and visible scene",()=>{
