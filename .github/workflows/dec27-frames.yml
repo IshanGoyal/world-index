@@ -1,35 +1,54 @@
-name: Check world intake and creator return flow
+name: Verify 13 live directory entries and game routes
 on:
   push:
     branches: [review/verify-dec27]
 permissions:
   contents: read
 jobs:
-  checks:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [directory, hosted]
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-          ref: 841935bc48b74d57f50d9a55fc815960fa465769
-      - if: matrix.suite == 'offline'
-        run: node scripts/check.cjs
-      - if: matrix.suite != 'offline'
+          ref: 1e3dcba2f41829918e42ffbbd163138e7f06a0fa
+      - name: Compare the public catalog and player to the release
         run: |
-          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
-          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           node scripts/build.cjs
-          python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          if [[ "${{ matrix.suite }}" == "hosted" ]]; then
-            node tests/hosted-browser.cjs
-          else
-            node tests/catalog-browser.cjs
-          fi
+          node <<'NODE'
+          const fs=require("node:fs"), assert=require("node:assert/strict");
+          const origin="https://tabtourist.com/";
+          const ids=["a7597db7f759","2e0878690df1","a3e543f8f832","6aca342bc6f5","3844fa92409f","9865063bbd0c","a9c104c7cdf0","e28254aa6d1f","43e6cece379b","145484a1d89a","62bf2fd44375","948b4edcae42","84aece4c4e21"];
+          const targets=["https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/","https://meshy.land/s/5rMbk2","https://patch.gg/play/blendi/manhattan","https://claude.ai/artifact/BTZFEzbxvXG497n3DkDDu2","https://radar-normativo.com.mx/cdmx-roam/","https://slop-studios.itch.io/slop-heaven-ascension","https://gutstomper.vercel.app/","https://www.spawn.co/@izkimar/soulgate","https://aikautau.work/labs/sorato/play/","https://iron-maw.vercel.app/?track=frost","https://acoh64.github.io/Boston-Drive/","https://openkfc.com/","https://coldtires.com/"];
+          (async()=>{
+            const files=["data/catalog.js","data/play-catalog.js","src/hosted-list.js","src/device-passes.js","play/play.js","play/play.css"];
+            const checked={};
+            for(const path of files){
+              const res=await fetch(origin+path,{redirect:"error",signal:AbortSignal.timeout(20000)});
+              assert.equal(res.status,200);
+              const body=await res.text();
+              assert(body===fs.readFileSync("dist/"+path,"utf8"),path+" does not match this build");
+              checked[path]=body;
+              console.log(path,"matches production",body.length);
+            }
+            const html=await(await fetch(origin)).text();
+            assert(html.includes('id="continueTour"'));
+            for(const path of files.slice(0,2)){
+              const cat=JSON.parse(checked[path].split("const catalog = ")[1].trim().slice(0,-1));
+              const games=cat.worlds.filter(w=>ids.includes(w.id));
+              assert.equal(games.length,13);
+              for(const [i,id] of ids.entries())assert.equal(games.find(w=>w.id===id).url,targets[i]);
+              assert.deepEqual(games.filter(w=>w.status==="paused").map(w=>w.id).sort(),[ids[6],ids[9]].sort());
+            }
+            const passes=require("./src/device-passes.js");
+            const here=require("./src/hosted-list.js").filter(a=>ids.includes(a.id));
+            assert.deepEqual(here.map(a=>a.id).sort(),[ids[0],ids[10]].sort());
+            for(const device of ["desktop","touch"]){
+              const eligible=ids.filter(id=>passes[device][id]);
+              console.log(device,eligible);
+              assert.deepEqual(eligible,[ids[0],ids[10]]);
+            }
+            console.log("All 13 originals verified, 2 in player, 2 marked unavailable, 9 external.");
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
