@@ -76,7 +76,7 @@ test("Ironhold requires the weapon change and never borrows a keyboard on touch"
 test("existing text, unknown games, no response and navigations do not qualify",async()=>{
   for(const options of [{visibleResult:true},{responsive:false},{stale:true},{}]){
     const {frame}=fixture(options);
-    assert.equal(await probe(frame,{id:"3cea76e8b96a"},true),Object.keys(options).length?"unconfirmed":"confirmed");
+    assert.equal(await probe(frame,{id:"47990716abb4"},true),Object.keys(options).length?"unconfirmed":"confirmed");
   }
   const {frame,events}=fixture();
   assert.equal(await probe(frame,{id:"unreviewed"},true),"unconfirmed");
@@ -124,5 +124,40 @@ test("Black Hole Square requires two navigations and an actual tile move",async(
     assert.equal(closed,mobile?2:0);
     assert(disposed);
     assert.equal(ctx.fillText,native);
+  }
+});
+
+test("hoisting requires cable motion and releases the key",async()=>{
+  for(const delta of [0,1]){
+    const state={L:24,started:false},events=[];
+    const scope={window:{__game:{state}}};
+    const frame={
+      url:()=>"about:srcdoc",isDetached:()=>false,
+      evaluate:async fn=>vm.runInNewContext("("+fn+")()",scope),
+      frameElement:async()=>({focus:async()=>{},dispose:async()=>{}}),
+      page:()=>({keyboard:{
+        down:async key=>{events.push(key);state.started=true;state.L-=delta;},
+        up:async key=>events.push("released "+key)
+      }}),
+      waitForFunction:async(fn,arg)=>assert(vm.runInNewContext("("+fn+")(arg)",{...scope,arg}))
+    };
+    assert.equal(await probe(frame,{credit:"oakland"},false),delta?"confirmed":"unconfirmed");
+    assert.deepEqual(events,["ArrowUp","released ArrowUp"]);
+  }
+});
+test("a changing posted speed limit cannot qualify a stationary bike",async()=>{
+  for(const [after,pass] of [["0 km/h",false],["0 km/h Limit 30 km/h",false],["12 km/h",true]]){
+    const document={body:{innerText:"0 km/h"}};
+    const frame={
+      url:()=>"about:srcdoc",isDetached:()=>false,
+      getByRole:()=>({first(){return this;}}),
+      frameElement:async()=>({focus:async()=>{},dispose:async()=>{}}),
+      page:()=>({keyboard:{down:async()=>{document.body.innerText=after;},up:async()=>{}}}),
+      waitForFunction:async(fn,arg)=>{
+        assert(vm.runInNewContext("("+fn+")(arg)",{document,arg}));
+        return {dispose:async()=>{}};
+      }
+    };
+    assert.equal(await probe(frame,{id:"a7597db7f759"},false),pass?"confirmed":"unconfirmed");
   }
 });

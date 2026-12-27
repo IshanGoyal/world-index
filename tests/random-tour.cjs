@@ -478,3 +478,35 @@ test("a failed creator drops out of the remaining automatic trip", async()=>{
     await mounted();
   }
 });
+
+test("shipping tour keeps Arcade and direct-only choices out of Next and restores them on Back",async()=>{
+  const picks=require("../src/tour-picks.js"),evidence=require("../src/device-passes.js");
+  for(const device of ["desktop","touch"]){
+    const pool=picks[device];
+    const extra=ids.find(id=>!picks.arcade.includes(id)&&!pool.includes(id));
+    for(const manual of [extra,picks.arcade[0]]){
+      assert(manual);
+      const {$,mounted}=shell(manual,undefined,device==="touch",undefined,evidence,picks);
+      const current=()=>$("player").dataset.world;
+      assert.equal(current(),manual);
+      await mounted();
+      $("liveNext").onclick();
+      assert(pool.includes(current()));
+      await mounted();
+      $("livePrev").onclick();
+      assert.equal(current(),manual);
+      const fresh=shell(manual,undefined,device==="touch",undefined,evidence,picks);
+      for(let lap=0;lap<2;lap++){
+        const seen=new Set();
+        for(const _ of pool){
+          await fresh.mounted();
+          fresh.$("liveNext").onclick();
+          const id=fresh.$("player").dataset.world;
+          assert(pool.includes(id),"Unexpected "+device+" draw "+id);
+          seen.add(id);
+        }
+        assert.deepEqual(seen,new Set(pool));
+      }
+    }
+  }
+});

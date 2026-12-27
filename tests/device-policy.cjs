@@ -86,7 +86,7 @@ test("independent gameplay checks bind to the reviewed device, host and date",()
   const {starters}=require("../play/travel.js");
   const approvals=require("../src/device-passes.js");
   const rows=require("../data/interaction-checks.json");
-  const record=rows.find(r=>r.devices.length===2 && starters.desktop.includes(r.id));
+  const record=rows.find(r=>r.devices.length===2 && approvals.desktop[r.id]==='creator' && approvals.touch[r.id]==='creator');
   const verify=delta=>vm.runInNewContext(encode({desktop:[],touch:[]},[{...record,...delta}])+"\nDevicePasses");
   for(const device of ["desktop","touch"]){
     for(const id of starters[device]) assert(approvals[device][id]);
