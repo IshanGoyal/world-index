@@ -112,6 +112,62 @@
   const scroll = $("scroll");
   let active, timer, suggestion="", selected=-1, rows=[], rendered=false, savedTop=0;
   const model=$("model"), source=$("source");
+  const picker=$("modelPicker"), menu=$("modelMenu");
+  const options=[...menu.querySelectorAll("button")];
+  function syncModel(){
+    for(const option of options){
+      const selected=option.value===model.value;
+      option.setAttribute("aria-checked",String(selected));
+      if(selected){
+        $("modelLabel").textContent=option.textContent;
+        model.setAttribute("aria-label","Built with, "+option.textContent);
+      }
+    }
+    model.classList.toggle("filtered",!!model.value);
+  }
+  function closePicker(){
+    menu.hidden=true;
+    model.setAttribute("aria-expanded","false");
+  }
+  function openPicker(option){
+    menu.hidden=false;
+    model.setAttribute("aria-expanded","true");
+    option.focus();
+  }
+  model.onclick=()=>{
+    if(menu.hidden)openPicker(options.find(o=>o.value===model.value) || options[0]);
+    else closePicker();
+  };
+  for(const option of options)option.onclick=()=>{
+    model.value=option.value;
+    closePicker();
+    render();
+    model.focus({preventScroll:true});
+  };
+  picker.onkeydown=e=>{
+    if(e.ctrlKey || e.metaKey || e.altKey || e.isComposing)return;
+    const i=options.indexOf(document.activeElement);
+    if((e.key==="Escape" || (e.key==="Tab" && e.shiftKey && i>=0)) && !menu.hidden){
+      closePicker();
+      model.focus({preventScroll:true});
+    }else if(e.key==="ArrowDown" || e.key==="Home"){
+      openPicker(options[e.key==="Home"?0:(i+1)%options.length]);
+    }else if(e.key==="ArrowUp" || e.key==="End"){
+      openPicker(options[i<=0 || e.key==="End"?options.length-1:i-1]);
+    }else if(/^[a-z]$/i.test(e.key)){
+      const next=options.slice(i+1).concat(options.slice(0,i+1))
+        .find(o=>o.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+      if(!next)return;
+      openPicker(next);
+    }else return;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  function dismissPicker(e){
+    if(!menu.hidden && !picker.contains(e.target))closePicker();
+  }
+  document.addEventListener("pointerdown",dismissPicker,true);
+  document.addEventListener("focusin",dismissPicker);
   const visits=WorldRanking.create();
   const globe=WorldGlobe.create($,world=>{
     // Use the same launch checks and link behavior as the directory row.
@@ -121,9 +177,8 @@
     return (coarse.matches && local.find(scopes.touch)) || local[0] ||
       (coarse.matches && choices.find(scopes.touch)) || choices[0];
   });
-  const sorts=[[$("views"),"total","X post views"],[$("trending"),"day","New X post views in the last 24 hours"]];
+  const sorts=[[$("views"),"total","X post views"],[$("trending"),"day","Trending 24h by new X post views"]];
   let ranking="total", explicitSort=false;
-  model.onchange=()=>render();
   source.onclick=()=>{
     source.setAttribute("aria-pressed",String(source.getAttribute("aria-pressed")!=="true"));
     render();
@@ -147,9 +202,9 @@
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const city=w.country && w.place!==w.name ? w.place : "";
     const caption=[city,w.maker].filter(Boolean).map(plain).join('<span class="separator">·</span>');
-    const n=visits.count(w,displayMode);
-    const metric=n==null?"":(displayMode==="day" && n>0?"+":"")+n.toLocaleString();
-    const measurement=visits.description(w,displayMode);
+    const n=visits.count(w,ranking);
+    const metric=n==null?"":(ranking==="day" && n>0?"+":"")+n.toLocaleString();
+    const measurement=visits.description(w,ranking);
     const hint=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
       (coarse.matches && !scopes.touch(w) ? w.phone==="desktop"?"Desktop only":"Touch unverified":"");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="entry" role="option" ${hint?`title="${plain(hint)}"`:""}>
@@ -204,16 +259,18 @@
     input.setAttribute("aria-activedescendant",current.id);
     current.scrollIntoView({block:"nearest"});
   }
-  let showingSearch=false, displayMode="total";
+  let showingSearch=false, awaitingViews=false;
   function showRows(){
     const count=rows.length;
     showingSearch=!!input.value.trim();
-    results.innerHTML=count?rows.map(tile).join(""):'<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
-    if(count && ranking!==displayMode)
-      results.insertAdjacentHTML("afterbegin",'<div class="pendingRank">No 24-hour comparisons yet. Showing all-time X views.</div>');
+    if(count)results.innerHTML=rows.map(tile).join("");
+    else if(awaitingViews)results.innerHTML=visits.ready()
+      ? '<div class="empty">No 24h data for these worlds yet.<button id="showViews">Show X views</button></div>'
+      : '<div class="empty">Checking 24h views…</div>';
+    else results.innerHTML='<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
     markCurrent();
     globe.update(rows.filter(w=>!unavailable(w) && !w.interstitial && !w.contentAdvisory));
-    $("status").textContent=count+(count===1?" world":" worlds")+" · "+visits.note(displayMode);
+    $("status").textContent=awaitingViews?"":count+(count===1?" world":" worlds")+" · "+visits.note(ranking);
     const matches=$("playHereMatches");
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
     $("playHereCount").hidden=!matches.hidden;
@@ -223,6 +280,7 @@
     rendered=true;
   }
   function render(refining=false) {
+    syncModel();
     updateSort();
     const before=rows;
     const enabled=filters.filter(b=>b.getAttribute("aria-pressed")==="true");
@@ -248,9 +306,10 @@
       const state=label===selectedActivity?" selected":label && !items.length?" disabled":"";
       return '<option value="'+plain(label)+'"'+state+'>'+plain(label || "All activities")+' ('+items.length+')</option>';
     }).join("");
-    rows=groups.get(selectedActivity);
-    displayMode=ranking==="day" && !rows.some(w=>visits.count(w,"day")!=null)?"total":ranking;
-    if(ranking!=="match")visits.sort(rows,displayMode,!!input.value.trim());
+    const matches=groups.get(selectedActivity);
+    rows=ranking==="day"?matches.filter(w=>visits.count(w,"day")!=null):matches;
+    awaitingViews=!!matches.length && !rows.length;
+    if(ranking!=="match")visits.sort(rows,ranking,!!input.value.trim());
     if(ranking==="match") {
       const term=WorldSearch.norm(input.value);
       const ranks=new Map();
@@ -266,7 +325,7 @@
     }
     scroll.scrollTop=0;
     // Avoid rewriting identical results as the query narrows.
-    if(refining && showingSearch && input.value.trim() && rows.length===before.length &&
+    if(refining && showingSearch && input.value.trim() && rows.length && rows.length===before.length &&
         rows.every((w,i)=>w===before[i])) {
       choose(rows.length?0:-1);
       return;
@@ -341,6 +400,7 @@
     setMenu(true);
   };
   function setMenu(open,resume=true) {
+    closePicker();
     if(!open && resume && !active)return continueTrip();
     if(!open || dir.hidden)onward.hidden=true;
     randomButton.hidden=true;
@@ -583,6 +643,11 @@
     if(e.button===0 && dir.hidden && $("copy").hidden)hint(trip.peekBack());
   });
   results.onclick=e=>{
+    if(e.target.id==="showViews"){
+      $("views").click();
+      $("views").focus({preventScroll:true});
+      return;
+    }
     if(e.target.id==="again"){
       input.value=model.value=activity.value="";
       source.setAttribute("aria-pressed","false");
@@ -702,6 +767,7 @@
     if(!w || playable(w))return false;
     originalRoute=location.hash;
     if(!active)player.park();
+    explicitSort=false;
     model.value="";
     source.setAttribute("aria-pressed","false");
     input.value=w.name;
@@ -724,6 +790,10 @@
     const id=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
     if(id)visit(id);
   });
+  // Start readings even when a direct directory link returns early.
+  refreshVisits();
+  setInterval(refreshVisits,60000);
+  document.addEventListener("visibilitychange",refreshVisits);
   const autoPlay=location.hash==="#play";
   if(autoPlay) history.replaceState(null,"",location.pathname+location.search);
   const opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
@@ -738,7 +808,4 @@
       if(!scroll.scrollTop && !results.contains?.(document.activeElement))render();
     });
   }
-  refreshVisits();
-  setInterval(refreshVisits,60000);
-  document.addEventListener("visibilitychange",refreshVisits);
 })();

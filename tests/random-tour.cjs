@@ -154,6 +154,9 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   const elements=new Map(), $=id=>elements.get(id);
   for(const [,id,rest] of source("index.html").matchAll(/\bid="([\w-]+)"([^>]*)>/g))
     elements.set(id,{...node(),hidden:/\bhidden\b/.test(rest)});
+  const models=[...source("index.html").matchAll(/<button role="menuitemradio"[^>]*value="(\w*)">([^<]+)/g)]
+    .map(([,value,textContent])=>({...node(),value,textContent}));
+  $("modelMenu").querySelectorAll=()=>models;
   const document={...node(),getElementById:$,body:node(),head:node(),
     createElement(){return {...node(),contentWindow:{},contentDocument:{body:node(),createElement:node}};},
     querySelectorAll:sel=>sel==="[data-scope]"?[{...node(),dataset:{scope:"live"}}]:[],querySelector:()=>node()};
@@ -366,9 +369,21 @@ test("home shows one list and combines search with model and license filters",()
   assert.match($("results").innerHTML,/Bogotown/);
   assert.doesNotMatch($("results").innerHTML,/Claude|Open source/);
   assert.match($("results").innerHTML,/Julián Núñez/);
-  $("model").value="gemini";
-  $("model").onchange();
+  $("model").onclick();
+  assert.equal($("modelMenu").hidden,false);
+  const choices=$("modelMenu").querySelectorAll("button");
+  choices.find(item=>item.value==="gemini").onclick();
+  assert.equal($("modelLabel").textContent,"Gemini");
+  assert.equal($("modelMenu").hidden,true);
   assert.match($("results").innerHTML,/No matching/);
+  $("model").onclick();
+  choices[0].onclick();
+  assert.equal($("modelLabel").textContent,"All models");
+  assert.match($("results").innerHTML,/Bogotown/);
+  $("trending").onclick();
+  assert.doesNotMatch($("results").innerHTML,/Bogotown|all-time/i);
+  $("views").onclick();
+  assert.match($("results").innerHTML,/Bogotown/);
 });
 
 test("Tab from an empty home search opens exactly one world without intercepting modified keys",()=>{
