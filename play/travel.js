@@ -40,6 +40,42 @@ const Travel = (() => {
     return sharedId(ids,hash) ?? ids[Math.floor(random() * ids.length)];
   }
 
+  // Draw lazily from the remaining stops. Peeking for preparation reserves
+  // exactly the next jump, without advancing the trip or stamping a visit.
+  function deck(eligible, random = Math.random) {
+    const seen = new Set(), past = [];
+    let current, planned;
+    function peek() {
+      const choices = [...new Set(eligible())].filter(id => id !== current);
+      if (!choices.length) return undefined;
+      const fresh = choices.filter(id => !seen.has(id));
+      const pool = fresh.length ? fresh : choices;
+      if (!pool.includes(planned)) planned = pool[Math.floor(random() * pool.length)];
+      return planned;
+    }
+    function arrive(id, action) {
+      if (current === id) return;
+      if (current && action !== "previous") {
+        if (past.length === 100) past.shift();
+        past.push(current);
+      }
+      if (action !== "previous" && seen.has(id) && !eligible().some(v => !seen.has(v)))
+        seen.clear();
+      seen.add(id);
+      current = id;
+      planned = undefined;
+    }
+    function back() {
+      const valid = new Set(eligible());
+      while (past.length) {
+        const id = past.pop();
+        if (id !== current && valid.has(id)) return id;
+      }
+      return undefined;
+    }
+    return { peek, arrive, back };
+  }
+
   function link(href, id) {
     const url = new URL(href, globalThis.location?.href);
     url.username = url.password = url.search = "";
@@ -47,6 +83,7 @@ const Travel = (() => {
       url.pathname = "/" + slugs[id];
       url.hash = "";
     } else {
+      if (pathId(url.pathname)) url.pathname = "/";
       url.hash = new URLSearchParams({ world: id }).toString();
     }
     return url.href;
@@ -55,10 +92,10 @@ const Travel = (() => {
   // Random tours stay at /. Shared tours follow the selected world without
   // adding a browser history entry for every Tab. An old fragment is valid
   // on first open and becomes a clean path as soon as the visitor travels.
-  function address(href, id, opening) {
+  function address(href, id, opening, ids = Object.keys(slugs)) {
     const url = new URL(href);
-    if (!/^https?:$/.test(url.protocol) || !Object.hasOwn(slugs, id)) return;
-    if (!pathId(url.pathname) && (opening || !sharedId(Object.keys(slugs), url.hash))) return;
+    if (!/^https?:$/.test(url.protocol) || !ids.includes(id)) return;
+    if (!pathId(url.pathname) && (opening || !sharedId(ids, url.hash))) return;
     const next = link(href, id);
     if (next !== url.href) return next;
   }
@@ -145,6 +182,6 @@ const Travel = (() => {
     };
   }
 
-  return { slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

@@ -5,7 +5,7 @@ const {execFileSync} = require("node:child_process");
 const {resolve} = require("node:path");
 const suites = [
   "index", "models", "player", "telemetry", "tour-target.test", "live-worlds",
-  "availability.test", "link-cards", "art", "travel", "hosted", "eligibility", "capture", "capture-delta",
+  "availability.test", "link-cards", "art", "travel", "random-tour", "hosted", "eligibility", "capture", "capture-delta",
   "mirror.test", "delivery.test", "tour-health.test",
 ];
 execFileSync(process.execPath, ["--test", ...suites.map(name => "tests/" + name + ".cjs")], {

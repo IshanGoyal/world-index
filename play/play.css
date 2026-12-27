@@ -218,6 +218,17 @@ h1, h2, p { margin: 0; }
   padding-inline: calc(var(--left) + var(--gutter)) calc(var(--right) + var(--gutter));
 }
 .browsing header { box-shadow:none; }
+#randomOriginal {
+  display:inline-flex; align-items:center; gap:5px; min-height:44px;
+  margin:0 14px 0 auto; color:#95d9ff; font-size:14px; font-weight:650;
+}
+#randomOriginal svg {width:16px; height:16px}
+#randomOriginal:hover {text-decoration:underline}
+@media (max-width:510px) {
+  .browsing #leave .brandArt {display:block; width:36px; overflow:hidden}
+  #player.browsing #leave img {width:168px}
+  #randomOriginal {font-size:13px; margin-right:9px}
+}
 #close { gap: 8px; }
 #close svg { width: 16px; height: 16px; }
 #directory {
@@ -464,42 +475,47 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
   *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
 }
 
-/* Creator pages stay outside the audited tour and its input relay. */
+/* The same navigation bar stays put across both kinds of world. */
 .tile .route.creator {color:var(--ink);background:#95d9ff}
 #hosted {
-  position:fixed;inset:0;margin:0;padding:0;max-width:none;max-height:none;
-  width:100%;height:100%;height:100dvh;background:var(--ink);color:var(--text);border:0;
+  position:absolute;inset:0;margin:0;padding:0;max-width:none;max-height:none;
+  width:100%;height:100%;background:var(--ink);color:var(--text);border:0;
 }
-#hosted[open] {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
-#hosted::backdrop {background:var(--ink)}
+#hosted[open] {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
 #hostedScreen {margin-inline:var(--left) var(--right);position:relative;min-height:0;min-width:0}
 #hostedScreen iframe {position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
-.hostedHead, .hostedFoot {
-  display:flex;align-items:center;gap:12px;
-  padding:6px calc(14px + var(--right)) 6px calc(14px + var(--left));
+.hostedFoot {
+  display:flex;align-items:center;gap:18px;overflow:auto;font-size:13px;
+  padding:8px calc(16px + var(--right)) calc(8px + var(--bottom)) calc(16px + var(--left));
+  border-top:1px solid var(--line);max-height:26dvh;
 }
-.hostedHead {padding-top:calc(6px + var(--top));border-bottom:1px solid var(--line)}
-.hostedFoot {padding-bottom:calc(4px + var(--bottom));border-top:1px solid var(--line);font-size:13px}
-#hosted button, #hosted a {
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:44px;min-width:44px;padding-inline:10px;white-space:nowrap;color:var(--text);
-  font-size:14px;font-weight:600;border-radius:24px;
+.hostedInfo {max-width:32%;min-width:0}
+#hosted strong,#hostedProvider {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hostedInstructions {flex:1;min-width:0;overflow-wrap:anywhere}
+#hosted small {display:block;color:var(--muted);font-size:12px}
+.hostedActions {display:flex;gap:6px}
+#hosted button,#hosted a {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 12px;
+  white-space:nowrap;background:#26232d;font-size:13px;font-weight:600;border-radius:24px;
 }
-#hosted #hostedExit {color:var(--ink);background:var(--pink);padding-inline:14px}
+#hosted #hostedExit {color:#95d9ff;background:#95d9ff15}
 #hosted button:disabled {opacity:.6;cursor:default}
-#hosted #hostedExitAfter {color:var(--pink)}
-#hosted button:hover, #hosted a:hover {background:#ffffff0d}
+@media (max-width:800px) {
+  .hostedFoot {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding-inline:calc(10px + var(--left)) calc(10px + var(--right))}
+  .hostedInfo {max-width:none}
+  .hostedActions {grid-area:1 / 2;gap:3px}
+  .hostedInstructions {grid-column:1/-1}
+  #hosted button,#hosted a {padding-inline:8px;font-size:12px}
+}
+@media (max-height:475px) {
+  .hostedFoot {display:flex;gap:8px;padding-block:3px;font-size:12px;max-height:24dvh}
+  .hostedInfo {max-width:22%}
+  #hostedProvider {display:none}
+  #hosted button,#hosted a {padding-inline:7px;font-size:12px}
+}
 #hosted svg {width:18px;height:18px}
-.hostedHead div, .hostedFoot div {flex:1;min-width:0}
-.hostedHead strong, #hostedProvider {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#hosted small {color:var(--muted);font-size:12px}
-#hostedStatus:not(:empty) {display:block;color:var(--pink);overflow-wrap:anywhere}
-@media (max-width:720px), (max-height:475px) {
-  .hostedHead, .hostedFoot {gap:4px;padding-inline:calc(8px + var(--left)) calc(8px + var(--right))}
-  .hostedHead {padding-block:calc(4px + var(--top)) 4px}
-  .hostedFoot {padding-block:0 var(--bottom);font-size:12px}
-  .hostedHead div {margin-inline:6px 0}
+.hostedActions :is(a,button) {gap:6px}
+@media (max-width:800px), (max-height:475px) {
   #hosted .label {display:none}
-  #hosted #hostedExit {padding:0}
-  .hostedFoot div {max-height:clamp(44px,15dvh,84px);overflow-y:auto;overflow-wrap:anywhere}
+  #hosted button,#hosted a {padding:0}
 }

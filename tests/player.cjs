@@ -1423,6 +1423,111 @@ test("campus renders only standby titles, preserving lighting on hardware and re
   assert(!build(false,fixture,{...game,ref:"0".repeat(40)}).includes("let tourCPU"));
 });
 
+function campusFixture(code, staged=false) {
+  const game = lineup.find(g => g.credit === "harbin");
+  const html = `<head></head><script id="sample">(()=>{${code}})()</script>
+    t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc
+    const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),
+    this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,
+    this.update(t),this.renderer.render(this.scene,this.camera)`;
+  return page(game,[html],"key",origin,true,staged).split('<script id="sample">')[1].split('</script>')[0];
+}
+
+test("campus grid preserves rotated buildings across cell edges and falls back for extra padding", () => {
+  const fixture = `
+    let calls=0;
+    const f=[{x:-32,y:0,w:28,d:7},{x:35,y:32,w:7,d:4},{x:98,y:-33,w:56,d:2}];
+    function ta(x,y,k,pad){
+      calls++;
+      const dx=x-k.x,dy=y-k.y;
+      return Math.abs(.8*dx+.6*dy)<=k.w/2+pad && Math.abs(.8*dy-.6*dx)<=k.d/2+pad;
+    }
+    function M(F,V,se={}){const{allowOutside:ve=0,roadPad:me=2.25,buildPad:Be=2.4,treeRadius:De=0}=se;
+      for(const ke of f)if(ta(F,V,ke,Be+De))return false;
+      return true;
+    }
+    function shrub(F,V){for(const St of f)if(ta(F,V,St,.5))return false;return true}
+    function leaf(qe,ke){for(const St of f)if(ta(qe,ke,St,-.2))return false;return true}
+    return {M,shrub,leaf,calls:()=>calls};`;
+  const a=vm.runInNewContext("(()=>{"+fixture+"})()");
+  const b=vm.runInNewContext(campusFixture(fixture));
+  for (let x=-96;x<=160;x+=2) for(let y=-80;y<=80;y+=2) {
+    for(const buildPad of [.5,3,4,48]) assert.equal(b.M(x,y,{buildPad}),a.M(x,y,{buildPad}));
+    assert.equal(b.shrub(x,y),a.shrub(x,y));
+    assert.equal(b.leaf(x,y),a.leaf(x,y));
+  }
+  assert(b.calls()<a.calls()/2);
+});
+
+test("campus saplings require a mature neighbour inside the radius while spacing counts every tree", () => {
+  const code=campusFixture(`
+    const R=5,_=[{x:-1,y:-1,scaleFactor:.6},{x:0,y:0,scaleFactor:.84}];
+    const N=new Map([[0,[1]],[(-73856093)^(-19349663),[0]]]);
+    function G(F,V,se){const ve=Math.floor(F/R),me=Math.floor(V/R),Be=Math.ceil(se/R);
+      for(let x=ve-Be;x<=ve+Be;x++)for(let y=me-Be;y<=me+Be;y++){
+        for(const idx of N.get(x*73856093^y*19349663)||[]){
+          const rt=_[idx];if(Math.hypot(rt.x-F,rt.y-V)<se)return!0
+        }
+      }
+      return false
+    }
+    function mature(se,ve){
+      for(const point of [0]){
+        let me=!1;for(const De of _)if(De.scaleFactor>=.84&&Math.hypot(De.x-se,De.y-ve)<8){me=!0;break}if(!me)continue;
+        return true
+      }
+      return false
+    }
+    return {G,mature};
+  `);
+  assert(code.includes("G(se,ve,8,true)"));
+  const {G,mature}=vm.runInNewContext(code);
+  assert(G(-1,-1,.1));
+  assert(!mature(-8,0));
+  assert(mature(-7.99,0));
+});
+
+test("campus water samples wrap at both edges and use one evaluation per pixel", () => {
+  const fixture = `
+    const jr=()=>null;
+    let calls=0;
+    function Np(){const e=jr("water-a",8),s=(x,y)=>{calls++;return ((x&255)+3*(y&255))%241},
+      o=new Uint8Array(256*256*4);for(let a=0;a<256;a++)for(let l=0;l<256;l++){const c=s(l-1,a),h=s(l+1,a),d=s(l,a-1),f=s(l,a+1);
+        o.set([c,h,d,f],4*(a*256+l));
+      }return o
+    }
+    return {data:Np(),calls};`;
+  const a=vm.runInNewContext("(()=>{"+fixture+"})()");
+  const b=vm.runInNewContext(campusFixture(fixture,true));
+  assert.equal(b.calls,256*256);
+  assert.deepEqual(Buffer.from(a.data),Buffer.from(b.data));
+});
+
+test("campus fence transforms preserve coordinates, normals, UVs and wide indices", () => {
+  const fixture = `
+    const e={playBoundary:[],fountains:[]};
+    class Ut {constructor(array,size){this.array=array;this.count=array.length/size}}
+    class Pt {setIndex(a){this.index=a}setAttribute(name,a){this[name]=a}}
+    class et {constructor(){
+      this.attributes={position:new Ut([.5,-.5,.5,-.5,.5,-.5],3),normal:new Ut([1,0,0,0,0,-1],3),uv:new Ut([0,1,1,0],2)};
+      this.index=new Ut([0,1,0],1);
+    }}
+    const ue=[],we=[],Re=[],Je=[],je=e.playBoundary,P=je.length;
+    for(let i=0;i<32769;i++) Pn(ue,2,4,6,4,5,6,Math.PI/2);
+    Pn(we,1,1,1,0,0,0);Pn(Re,1,1,1,0,0,0);Pn(Je,1,1,1,0,0,0);
+    const result=[en(ue),en(we),en(Re),en(Je)];
+    const T=e.fountains[0],B=null;
+    return result;`;
+  const [wide,small]=vm.runInNewContext(campusFixture(fixture));
+  assert.deepEqual(Array.from(wide.position.array.slice(0,6)),[7,3,5,1,7,7]);
+  assert.deepEqual(Array.from(wide.normal.array.slice(0,6),v=>Math.round(v)||0),[0,0,-1,-1,0,0]);
+  assert.deepEqual(Array.from(wide.uv.array.slice(-4)),[0,1,1,0]);
+  assert.deepEqual(Array.from(wide.index.array.slice(-3)),[65536,65537,65536]);
+  assert.equal(small.index.array.BYTES_PER_ELEMENT,2);
+  assert.deepEqual(Array.from(small.position.array),[.5,-.5,.5,-.5,.5,-.5]);
+  assert(!campusFixture(fixture.replace("en(Je)","other(Je)")).includes("tourFence"));
+});
+
 test("campus obstacle bounds preserve padded boundary tests and avoid distant polygon work", () => {
   const game = lineup.find(g => g.credit === "harbin");
   const input=`<head></head><script id="bounds">(()=>{

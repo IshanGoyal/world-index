@@ -76,7 +76,10 @@ assert.throws(() => recoveryState({ paused: health.paused }, "second"));
 
 const timing = { id: "first", path: "primed", total: 2000, graphics: -1, download: 3.2, secret: "private" };
 const fast = sample(tests[0], "next", 3800, timing, "passed");
-assert.equal(fast.slow, false);
+assert.equal(fast.slow, true, "exactly 2 seconds misses the target");
+assert.equal(sample(tests[0],"next",3000,{...timing,total:1999.9},"passed").slow,false);
+assert.equal(sample(tests[0],"next",3000,{...timing,path:"cold"},"passed").slow,true);
+assert.equal(sample(tests[0],"next",2000,null,"passed").slow,true);
 assert.equal(fast.graphicsMs, null);
 assert.equal(fast.downloadMs, 3);
 const slow = sample(tests[0], "next", 4000, { ...timing, total: 2001 }, "passed");

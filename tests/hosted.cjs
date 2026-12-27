@@ -25,7 +25,7 @@ test("homepage controls resolve and the underlying tour cannot take keyboard foc
   assert.match(app, /LiveTour\.create\(catalogById,/);
   for (const [,id] of read("src/hosted.js").matchAll(/\$\("([\w-]+)"\)/g)) assert(ids.includes(id),id);
   assert.match(app,/canFocus:\(\)=>!hosted\.open && dir\.hidden/);
-  assert.match(app,/document\.addEventListener\("keydown",e=>\{\s*if\(hosted\.open\)return;/);
+  assert.match(app,/if\(hosted\.open\) \{[\s\S]*?step\(e.shiftKey\?"previous":"next"\)/);
   assert(extras.every(a=>!a.supplement.imageSource));
   assert.deepEqual(read("index.html").match(/src="src\/hosted\.js"/g),['src="src/hosted.js"']);
 });
@@ -46,7 +46,7 @@ test("creator approvals are separate from the pinned player and match the catalo
     assert.equal(worlds.get(a.id).repo||null,a.repo);
   }
   assert.match(read("index.html"),/src="src\/hosted\.js"[\s\S]+src="play\/play\.js"/);
-  assert.match(read("play/play.js"),/hosted\.start\(id,target\)/);
+  assert.match(read("play/play.js"),/hosted\.start\(id\)/);
   assert.match(read("play/play.js"),/live:playable, touch:/);
   assert(!/postMessage|allow-popups|allow-top-navigation|allow-forms/.test(read("src/hosted.js")));
 });
@@ -75,8 +75,8 @@ function element() {
   const events={};
   return {events,isConnected:true,open:false,
     setAttribute(k,v){this[k]=v;},addEventListener(k,f){events[k]=f;},
-    replaceChildren(node){this.child=node;},append(node){this.child=node;},
-    focus(){this.focused=true;},showModal(){this.open=true;},close(){this.open=false;}
+    replaceChildren(node){this.child=node;},append(...nodes){this.nodes=nodes;this.child=nodes[1]||nodes[0];},
+    focus(){this.focused=true;},show(){this.open=true;},close(){this.open=false;}
   };
 }
 
@@ -96,7 +96,7 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
   assert(!get("hostedScreen").child);
   for(const a of approvals) {
     const {checked:start,expires}=validity(a);
-    const opener=element();
+    const steps=[];
     now=start-1;
     assert.equal(player.start(a.id),false);
     now=start;
@@ -107,12 +107,10 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     assert(!create(changed,pins).has(a.id));
     assert(!create(worlds,[...pins,a.id]).has(a.id));
     // Rebind this fixture's controls after constructing the negative cases.
-    const ui=create(worlds,pins);
-    assert(ui.start(a.id,opener));
+    const ui=create(worlds,pins,{step:direction=>steps.push(direction)});
+    assert(ui.start(a.id));
     assert(!ui.start(a.id));
-    let stopped=false;
-    get("hosted").events.keydown({key:"Tab",stopPropagation(){stopped=true;}});
-    assert(stopped && ui.open);
+    assert(get("liveNext").focused && ui.open);
     assert.equal(get("hostedOriginal").href,a.url);
     const box=get("hostedScreen").child;
     assert.equal(box.srcdoc.match(/frame-src ([^"]+)/)[1],a.hostedUrl);
@@ -122,6 +120,9 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     assert.equal(box.referrerPolicy,"no-referrer");
     box.events.load();
     const child=box.contentDocument.body.child;
+    const [before,,after]=box.contentDocument.body.nodes;
+    before.events.focus();after.events.focus();
+    assert.deepEqual(steps,["previous","next"]);
     assert.equal(child.src,a.hostedUrl);
     assert.equal(child.referrerPolicy,"no-referrer");
     assert.equal(child.sandbox,"allow-scripts allow-same-origin allow-pointer-lock");
@@ -138,22 +139,22 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     assert(!get("hostedScreen").child);
     get("hostedRetry").onclick();
     assert(get("hostedScreen").child);
-    get("hostedExitAfter").onclick();
-    assert(opener.focused && !ui.open && !get("hostedScreen").child);
-    assert(ui.start(a.id,opener));
-    get("hosted").events.keydown({key:"Escape",stopPropagation(){},preventDefault(){}});
+    get("hostedExit").onclick();
+    after.events.focus();
+    assert.equal(steps.length,2,"old boundary should be inert");
     assert(!ui.open && !get("hostedScreen").child);
-    assert(ui.start(a.id,opener));
+    assert(ui.start(a.id));
     let prevented=false;
     get("hosted").events.cancel({preventDefault(){prevented=true;}});
     assert(prevented && !ui.open && !get("hostedScreen").child);
-    assert(ui.start(a.id,opener));
+    assert(ui.start(a.id));
     const old=get("hostedScreen").child;
     window.events.pagehide();
     old.events.load();
-    assert(!ui.open && !old.contentDocument.body.child && !get("hostedScreen").child);
+    assert(!old.contentDocument.body.child && !get("hostedScreen").child);
     now=expires-1;
-    assert(ui.start(a.id));
+    window.events.pageshow({persisted:true});
+    assert(get("hostedScreen").child);
     now++;
     document.events.visibilitychange();
     assert(!get("hostedScreen").child && !ui.has(a.id) && get("hostedRetry").disabled);

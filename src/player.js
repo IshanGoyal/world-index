@@ -665,6 +665,44 @@ const LiveTour = (() => {
     const water = "Ui(F,V,ke)||zc(F,V,ke)<2.6+De";
     const sport = "Ui(F,V,ke.poly)||zc(F,V,ke.poly)<2+De";
     const building = "ta(F,V,ke,Be+De)";
+    // Restrict vegetation placement to nearby buildings. A rotated
+    // rectangle fits inside this square even with four metres of padding
+    // on each side. Retain the exact test and a full scan for larger pads.
+    const trees = "for(const ke of f)if(ta(F,V,ke,Be+De))";
+    const shrubs = "for(const St of f)if(ta(F,V,St,.5))";
+    const leaves = "for(const St of f)if(ta(qe,ke,St,-.2))";
+    if ([trees,shrubs,leaves,clearance].every(token => html.includes(token))) {
+      html = html.replace(clearance, `
+        const tourBlocks = new Map(), tourNone = [];
+        const tourCell = n => Math.floor(n/32);
+        for (const block of f) {
+          const radius = (block.w+block.d)/2 + 8;
+          for (let x=tourCell(block.x-radius); x<=tourCell(block.x+radius); x++)
+            for (let y=tourCell(block.y-radius); y<=tourCell(block.y+radius); y++) {
+              const key = x*65536+y;
+              if (!tourBlocks.has(key)) tourBlocks.set(key,[]);
+              tourBlocks.get(key).push(block);
+            }
+        }
+        function tourNearby(x,y,pad) {
+          if (pad>4) return f;
+          return tourBlocks.get(tourCell(x)*65536+tourCell(y)) || tourNone;
+        }
+        ${clearance}`)
+        .replace(trees,"for(const ke of tourNearby(F,V,Be+De))if(ta(F,V,ke,Be+De))")
+        .replace(shrubs,"for(const St of tourNearby(F,V,.5))if(ta(F,V,St,.5))")
+        .replace(leaves,"for(const St of tourNearby(qe,ke,-.2))if(ta(qe,ke,St,-.2))");
+    }
+    // The second planting pass looks for mature trees within eight metres.
+    // Query the live tree grid used for spacing instead of rescanning the grove.
+    const spacing = "function G(F,V,se){const ve=Math.floor(F/R)";
+    const distance = "if(Math.hypot(rt.x-F,rt.y-V)<se)return!0";
+    const mature = "let me=!1;for(const De of _)if(De.scaleFactor>=.84&&Math.hypot(De.x-se,De.y-ve)<8){me=!0;break}if(!me)continue;";
+    if ([spacing,distance,mature].every(token => html.includes(token))) {
+      html = html.replace(spacing,"function G(F,V,se,adult=false){const ve=Math.floor(F/R)")
+        .replace(distance,"if((!adult||rt.scaleFactor>=.84)&&Math.hypot(rt.x-F,rt.y-V)<se)return!0")
+        .replace(mature,"if(!G(se,ve,8,true))continue;");
+    }
     if ([clearance,water,sport,building,"function K(F){let V=1/0,se=-1/0"].every(token => html.includes(token))) {
       html = html.replace(clearance, `
         const tourBounds = new Map([...u,...m.map(item => item.poly)].map(poly => [poly,K(poly)]));
@@ -676,6 +714,65 @@ const LiveTour = (() => {
         .replace(water, `tourNear(F,V,ke,2.6+De)&&(${water})`)
         .replace(sport, `tourNear(F,V,ke.poly,2+De)&&(${sport})`)
         .replace(building, `Math.max(Math.abs(F-ke.x),Math.abs(V-ke.y))<=(ke.w+ke.d)/2+2*(Be+De)+1&&${building}`);
+    }
+    // The periodic water normal map takes four samples per pixel, each
+    // shared with three neighbours. Keep double precision until quantization.
+    const normals = "const c=s(l-1,a),h=s(l+1,a),d=s(l,a-1),f=s(l,a+1)";
+    const pixels = "o=new Uint8Array(256*256*4);for(let a=0;a<256;a++)for(let l=0;l<256;l++){";
+    if (html.includes('function Np(){const e=jr("water-a",8)') && html.includes(pixels+normals)) {
+      html = html.replace(pixels+normals, `o=new Uint8Array(256*256*4);
+        const heights=new Float64Array(256*256);
+        for(let y=0;y<256;y++) for(let x=0;x<256;x++) heights[y*256+x]=s(x,y);
+        for(let a=0;a<256;a++)for(let l=0;l<256;l++){
+          const c=heights[a*256+((l-1)&255)],h=heights[a*256+((l+1)&255)],
+            d=heights[((a-1)&255)*256+l],f=heights[((a+1)&255)*256+l]`);
+    }
+    // Build the four perimeter meshes directly from one native box. Reuse
+    // its face ordering, normals, UVs and indices. Other props still use Pn.
+    const fenceStart = "const ue=[],we=[],Re=[],Je=[],je=e.playBoundary,P=je.length;";
+    const fenceEnd = "const T=e.fountains[0],B=";
+    const from = html.indexOf(fenceStart), to = html.indexOf(fenceEnd,from);
+    if (from >= 0 && to > from) {
+      const fence = html.slice(from,to);
+      const lists = ["ue","we","Re","Je"];
+      if (lists.every(id=>fence.includes("Pn("+id+",") && fence.includes("en("+id+")"))) {
+        const batch = fence.replace(/\bPn\(/g,"tourPost(").replace(/\ben\(/g,"tourFence(");
+        html = html.slice(0,from) + `
+          function tourPost(list,w,h,d,x,y,z,angle=0) {
+            list.push({w,h,d,x,y,z,angle});
+          }
+          function tourFence(list) {
+            const unit = new et(1,1,1);
+            const {position,normal,uv} = unit.attributes, idx=unit.index.array;
+            const count=list.length*position.count;
+            const pos=new Float32Array(count*3), norm=new Float32Array(count*3);
+            const coords=new Float32Array(count*2);
+            const indices=new (count>=65536?Uint32Array:Uint16Array)(list.length*idx.length);
+            for (let j=0;j<list.length;j++) {
+              const {w,h,d,x,y,z,angle}=list[j], c=Math.cos(angle), s=Math.sin(angle);
+              const base=j*position.count;
+              coords.set(uv.array,base*2);
+              for (let k=0;k<idx.length;k++) indices[j*idx.length+k]=base+idx[k];
+              for (let k=0;k<position.array.length;k+=3) {
+                const u=Math.fround(position.array[k]*w), v=Math.fround(position.array[k+2]*d);
+                const p=base*3+k, nx=normal.array[k], nz=normal.array[k+2];
+                pos[p]=x+(c*u+s*v);
+                pos[p+1]=y+Math.fround(position.array[k+1]*h);
+                pos[p+2]=z+(-s*u+c*v);
+                norm[p]=c*nx+s*nz;
+                norm[p+1]=normal.array[k+1];
+                norm[p+2]=-s*nx+c*nz;
+              }
+            }
+            const mesh = new Pt();
+            mesh.setIndex(new Ut(indices,1));
+            mesh.setAttribute("position",new Ut(pos,3));
+            mesh.setAttribute("normal",new Ut(norm,3));
+            mesh.setAttribute("uv",new Ut(coords,2));
+            return mesh;
+          }
+          ` + batch + html.slice(to);
+      }
     }
     // The host owns progress. Yield between expensive loading phases without
     // forcing a whole display refresh for each invisible progress bar update.
@@ -1077,7 +1174,7 @@ const LiveTour = (() => {
     // unseen, and storage can never introduce a new game or change its order.
     const valid = typeof prior?.last === "string" && Array.isArray(prior.seen) &&
       prior.seen.includes(prior.last) && prior.seen.every(id => typeof id === "string");
-    const seen = new Set(valid ? games.filter(g => prior.seen.includes(g.id)).map(g => g.id) : []);
+    const seen = new Set(valid ? games.concat(available).filter(g => prior.seen.includes(g.id)).map(g => g.id) : []);
     const last = valid ? prior.last : null;
     const allowed = available.filter(g => available.length === 1 || g.id !== last);
     let pool = allowed.filter(g => !seen.has(g.id));
@@ -1113,6 +1210,8 @@ const LiveTour = (() => {
     if (!localMirror || document.hidden || travel.catalogRoute(location.hash)) return;
     const available = lineup.filter(g => !g.disabled);
     const id = travel.sharedId(available.map(g=>g.id), location.hash, location.pathname);
+    // Never speculate on a pin when the full tour might open a creator.
+    if (!id && typeof HostedList !== "undefined" && HostedList.length) return;
     if (!available.length) return;
     const sample = id || available.length === 1 ? 0 : Math.random();
     const game = id ? available.find(g=>g.id===id) : predict(available,sample);
@@ -1151,6 +1250,7 @@ const LiveTour = (() => {
     const focus = () => {
       if (modal.open && canFocus()) (active?.frame ?? next).focus({ preventScroll: true });
     };
+    let parked = false, lastReadyMs;
     let position = 0,
       offset = 0,
       lastId,
@@ -1169,15 +1269,23 @@ const LiveTour = (() => {
     }
     const paused = (game) => remote.has(game.id) || failures(game.id) >= 2;
 
-    // Shuffle only the entry point. The counter, Back and warmup continue to
-    // follow the same reviewed order, even when the tour wraps around.
+    // The homepage controls routing after the first draw. The standalone
+    // catalog uses the reviewed pin order for its own tour.
     const gameAt = (at) => games[(offset + at) % games.length];
     function rememberVisit(id) {
       lastId = id;
       try { window.sessionStorage?.setItem(lastKey, id); } catch {}
     }
-    function randomStart(prediction) {
+    function randomStart(prediction, includeCreators = false) {
       const available = games.filter(g => !paused(g));
+      if (includeCreators && options.startCreator)
+        for (const id of options.creatorIds()) available.push({id});
+      // Random home visits skip the heaviest opener. Keep it in the deck
+      // for normal travel, explicit links and the last healthy fallback.
+      if (includeCreators && options.creatorIds && available.length > 1) {
+        const index=available.findIndex(game=>game.credit==="harbin");
+        if (index>=0) available.splice(index,1);
+      }
       if (!available.length) return 0;
       if (lastId == null) {
         try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
@@ -1195,6 +1303,10 @@ const LiveTour = (() => {
         const { game, saved } = drawOpener(before, available, sample, games, lastId);
         try { store?.setItem(openerKey, saved); } catch { continue; }
         openerMemory = saved;
+        if (!games.includes(game)) {
+          rememberVisit(game.id);
+          return game.id;
+        }
         pendingOpener = { store, before, saved, lastId };
         return games.indexOf(game);
       }
@@ -1280,13 +1392,18 @@ const LiveTour = (() => {
       job?.controller.abort();
       dropScene(job);
     }
+    // The main player can also be showing a separately sandboxed creator.
+    // That slot never receives a pinned-build message key or a ready signal.
+    function mayPrepare() {
+      return parked ? options.canPrepare?.() === true : canFocus();
+    }
     function fastDesktop() {
       const nav = window.navigator;
       // Some browsers omit the memory hint. Only consider those desktops
       // after a fast first launch. Always honor an explicit low-memory hint.
       const memoryOK = nav?.deviceMemory >= 8 ||
-        (nav?.deviceMemory == null && active?.timing?.total < 1500);
-      return preview && options.prepare === true && !document.hidden && canFocus() &&
+        (nav?.deviceMemory == null && (active?.timing?.total ?? lastReadyMs) < 1500);
+      return preview && options.prepare === true && !document.hidden && mayPrepare() &&
         nav?.hardwareConcurrency >= 8 && memoryOK &&
         !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) &&
         window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches;
@@ -1296,7 +1413,7 @@ const LiveTour = (() => {
       // Yield the first few frames to the current game. The title screen gets
       // its final dimensions before parsing, but cannot receive input.
       job.delay = setTimeout(() => {
-        if (job !== upcoming || !active?.ready || active.crashed || !fastDesktop()) return;
+        if (job !== upcoming || (!parked && !active?.ready) || active?.crashed || !fastDesktop()) return;
         try {
           const stage = job.stage = document.createElement("div");
           stage.id = "standby";
@@ -1308,19 +1425,24 @@ const LiveTour = (() => {
             if (job === upcoming) dropScene(job);
           }, 90000);
         } catch { dropScene(job); }
-      }, active.timing?.total < 1500 ? 220 : 650);
+      }, parked || active?.timing?.total < 1500 ? 120 : 350);
     }
     function warm() {
       if (
         active?.retired || upcoming ||
-        !window.matchMedia?.("(pointer: fine)").matches ||
+        // Touch screens can prepare verified bytes on a fast connection.
+        // Only eligible desktops may allocate a second rendering context.
+        (!window.matchMedia?.("(pointer: fine)").matches &&
+          !(options.nextId && window.navigator?.connection?.effectiveType === "4g" &&
+            window.navigator?.deviceMemory >= 4)) ||
         document.hidden ||
         window.navigator?.connection?.saveData ||
         /^(slow-2g|2g|3g)$/.test(window.navigator?.connection?.effectiveType)
       )
         return;
-      const game = gameAt(neighbor(1));
-      if (game === gameAt(position) || paused(game) || (cache.has(game) && !fastDesktop())) return;
+      const id = options.nextId?.();
+      const game = options.nextId ? games.find(g => g.id === id) : gameAt(neighbor(1));
+      if (!game || game.id === active?.id || paused(game) || (cache.has(game) && !fastDesktop())) return;
       const controller = new AbortController();
       const job = upcoming = { game, controller };
       job.files = read(game, controller).catch(() => null);
@@ -1329,7 +1451,7 @@ const LiveTour = (() => {
     if (preview && options.prepare) {
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) cancelWarmup();
-        else if (active?.ready && !upcoming && canFocus()) warm();
+        else if ((parked || active?.ready) && !upcoming && mayPrepare()) warm();
       });
       window.addEventListener("pagehide", cancelWarmup);
     }
@@ -1447,6 +1569,7 @@ const LiveTour = (() => {
       if (upcoming?.stage && !fastDesktop()) dropScene(upcoming);
       const reuse = upcoming?.game === game && !!upcoming.stage && !remote.has(game.id) && (explicit || !paused(game));
       clear("skipped", reuse);
+      parked = false;
       position = destination;
       $("liveTitle").textContent = w.name;
       $("liveMaker").textContent = `${w.place} · ${w.maker}`;
@@ -1541,8 +1664,14 @@ const LiveTour = (() => {
       const at = id == null ? 0 : games.findIndex((g) => g.id === id);
       if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
-      modal.showModal();
-      offset = id == null ? randomStart(first?.sample) : 0;
+      const draw = id == null ? randomStart(first?.sample,true) : 0;
+      if (typeof draw === "string") {
+        first?.controller.abort();
+        first = undefined;
+        if (options.startCreator(draw)) return;
+      }
+      if (!modal.open) modal.showModal();
+      offset = typeof draw === "number" ? draw : 0;
       if (first && gameAt(at) !== first.game) {
         first.controller.abort();
         first = undefined;
@@ -1567,11 +1696,29 @@ const LiveTour = (() => {
       const at = (index - offset + games.length) % games.length;
       return travel(at, at === position ? "retry" : "start", true);
     }
+    // The directory and the keyboard share one route controller. The
+    // standalone catalog still uses its own pinned-only navigation.
+    function park() {
+      if (!modal.open) modal.showModal();
+      cancelWarmup();
+      clear();
+      parked = true;
+      $("loading").hidden = true;
+      $("retry").hidden = true;
+    }
+    function visit(id, action) {
+      const at = games.findIndex(g => g.id === id);
+      if (at < 0) return;
+      if (!modal.open) return start(id);
+      return load((at - offset + games.length) % games.length, action, action === "start");
+    }
     function advance() {
+      if (modal.open && options.step) return options.step("next");
       if (modal.open) return travel(neighbor(1), "next");
     }
     function previous() {
       if (!modal.open) return;
+      if (options.step) return options.step("previous");
       while (history.length) {
         const at = history.pop();
         if (at !== position && !paused(gameAt(at))) return travel(at, "previous");
@@ -1641,6 +1788,7 @@ const LiveTour = (() => {
           finish("ready");
           clearTimeout(active.timer);
           active.ready = true;
+          lastReadyMs = active.timing.total;
           $("loading").hidden = true;
           if (active.retired) {
             const selected = active;
@@ -1664,26 +1812,30 @@ const LiveTour = (() => {
       const rebase = pendingOpener && active?.navigation === "start" && !active.explicit &&
         !active.ready && remote.has(active.id);
       if (rebase) undoPendingOpener();
-      if (modal.open && !available()) {
+      if (modal.open && !available() && !options.hasAlternatives?.()) {
         leave();
         if (preview) location.replace("/catalog.html");
       } else if (active && remote.has(active.id)) {
         // Rebase a paused initial choice, keeping the visible counter and
         // the next prefetch aligned with the actual opening game.
-        if (active.explicit) {
+        if (active.explicit || (options.step && !canFocus())) {
           load(position, "retry", true);
-        } else if (rebase) {
+        } else if (rebase && available()) {
           offset = randomStart();
           load(0, "start");
         } else advance();
-      } else if (modal.open && !active && !remote.has(gameAt(position).id)) {
+      } else if (modal.open && !parked && !active && !remote.has(gameAt(position).id)) {
         $("retry").hidden = false;
         $("loadText").textContent = "Try this world again or skip ahead.";
       }
       options.onRoster?.();
     });
     return {
-      start,
+      start, park, visit,
+      prepare() {
+        if (parked && mayPrepare()) warm();
+      },
+      eligible: id => games.some(g => g.id === id && !paused(g)),
       get available() { return available(); },
       open,
       previous,
