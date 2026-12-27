@@ -74,15 +74,78 @@ async function inspect(page,game,mobile,row,started) {
     row.playerMs=Math.round(total);
     frame=await (await page.locator("#screen iframe").elementHandle()).contentFrame();
   }
-  if(game.hostedUrl)await page.waitForTimeout(4000);
+  async function play(){
+   const see=async rex=>rex.test(await frame.locator("body").innerText({timeout:4000}));
+   const wait=async rex=>!!await frame.waitForFunction(r=>new RegExp(r,"i").test(document.body.innerText),rex.source,{timeout:12000});
+   const press=async rex=>{
+     const button=frame.getByText(rex).first();
+     const active=await button.evaluate(b=>!b.closest("a,form")&&!b.disabled,{},{timeout:9000});
+     if(!active)throw Error("disabled");
+     if(mobile)await button.tap({timeout:10000});else await button.click({timeout:10000});
+   };
+   const focus=async key=>{
+    const host=await frame.frameElement();await host.focus();await host.dispose();
+    await page.keyboard.down(key);await page.waitForTimeout(3300);await page.keyboard.up(key);
+   };
+   if(game.id==="ec06ea8e9719"){
+    await wait(/Soar|Altitude|Peregrine|Thermal|km\/h/i);
+    if(await see(/free flight/i)){await press(/^Free flight$/i);await page.waitForTimeout(4500);}
+    await shot("flight");
+    if(await see(/THERMAL ASSIST/i))return false;
+    if(mobile||await frame.getByText(/^Soar$/i).first().isVisible())await press(/^Soar$/i);else await focus("Space");
+    return await wait(/THERMAL ASSIST/i);
+   }
+   if(game.id==="554076d38d45"){
+    const water=frame.locator("canvas:visible").first();
+    const cast=()=>mobile?water.tap({timeout:8000}):water.click({timeout:8000});
+    await cast();
+    await wait(/2\s*\/\s*7/);
+    if(await see(/Pular tutorial/i))await press(/^Pular tutorial$/i);
+    await page.waitForTimeout(600);
+    if(await see(/Aguarde|Fisgar|boia afundar/i))return false;
+    await cast();
+    return await wait(/Aguarde|Fisgar|boia afundar|Recolher|puxar|Isca na água/i);
+   }
+   if(!mobile)await focus("w");
+   else{
+    const joy=frame.locator('[class*="joystick" i]:visible,[id*="stick" i]:visible,[class*="stick" i]:visible').first();
+    if(await joy.isVisible())await require("./device-probes.cjs").touchHold(frame,joy,()=>page.waitForTimeout(2700),[0,-55]).catch(()=>{});
+   }
+   await shot("moved");
+   if(game.id==="757edc90a387"){
+     if(await see(/Run\s*tap to switch/i))return false;
+     await press(/^Walk$/i);return wait(/Run\s*tap to switch/i);
+   }
+   if(game.id==="437cab632505"){
+    if(!await see(/Bike/i))return false;
+    if(mobile)await press(/^Bike$/i);else await page.keyboard.press("b");
+    return wait(/\bWalk\b/i);
+   }
+   if(game.id==="0edb36d819f1"){
+    if(await see(/Banana Suit/i)){
+     if(mobile)await press(/^Bear$/i);else await page.keyboard.press("b");
+     if(await see(/Bear (mode|suit)|Bruin mode|Roar|Unbear|Bear form|bear cooldown/i))return true;
+    }
+    if(await see(/Dining.*(Hall|Cafe)|Buildings\s*\d+/i))return false;
+    if(mobile)await frame.getByRole("button",{name:/^Map( M)?$/i}).first().tap();else await page.keyboard.press("m");
+    return wait(/Dining.*(Hall|Cafe)|Buildings\s*\d+|Places\s*\d+/i);
+   }
+   if(game.id==="a823bd2c501a"){
+    if(await see(/fast travel|resume walk|Close map|Teleport/i))return false;
+    if(mobile)await press(/^Map$/i);else await page.keyboard.press("m");
+    return wait(/fast travel|resume walk|Close map|Teleport/i);
+   }
+  }
+  await frame.getByText(game.id==="ec06ea8e9719"?/^Free flight$/i:game.id==="437cab632505"?/^Explore Solo$/i:/^Play$/i).first().waitFor({timeout:game.id==="554076d38d45"?3000:23500}).catch(()=>{});
   await prepareProbe(frame,game,mobile).catch(()=>{});
-  if(game.hostedUrl)await page.waitForTimeout(3000);
+  await page.waitForTimeout(4100);
   const shot=async tag=>{
-     const capture=await page.screenshot({type:"jpeg", quality:78, timeout:15000});
+     const box=await (await frame.frameElement()).boundingBox();
+     const capture=await page.screenshot({type:"jpeg",clip:box, quality:90, timeout:23000});
      const sample=await page.evaluate(async data=>{
        const b=await createImageBitmap(new Blob([Uint8Array.from(atob(data),ch=>ch.charCodeAt())]));
        const canvas=document.createElement('canvas');
-       canvas.width=b.width>b.height?480:203;canvas.height=Math.round(canvas.width*b.height/b.width);
+       canvas.width=b.width>b.height?480:203;canvas.height=b.width>b.height?270:Math.round(canvas.width*b.height/b.width);
        canvas.getContext('2d').drawImage(b,0,0,canvas.width,canvas.height);b.close();
        return canvas.toDataURL("image/webp",.82).split(",")[1];
      },capture.toString('base64'));
@@ -98,7 +161,8 @@ async function inspect(page,game,mobile,row,started) {
 
   await shot("scene").catch(()=>{});
   const startAction=performance.now();
-  row.input=await probe(frame,game,mobile,e=>row.note=e.message.split("\n")[0].slice(0,80)).catch(()=>"unconfirmed");
+  row.input=await play().then(value=>value?"confirmed":"unconfirmed").catch(e=>{row.note=e.message.split("\n")[0].slice(0,80);return "unconfirmed";});
+  console.log("CONTROLS",game.id,JSON.stringify(await frame.evaluate(()=>document.body.innerText.slice(0,470)).catch(()=>"")))
   row.testMs=Math.round(performance.now()-startAction);
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);

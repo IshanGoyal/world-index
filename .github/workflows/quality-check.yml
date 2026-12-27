@@ -1,4 +1,4 @@
-name: Replay the previously verified side of cross-device reviews
+name: Check direct game controls and scene quality on the remaining worlds
 on:
   push:
     branches: [review/remaining-worlds-dec27]
@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [desktop, touch]
-        shard: [0]
+        shard: [0,1,2]
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
@@ -31,6 +31,6 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          export MATRIX_IDS="$(node -e 'console.log(({desktop:["e3a013f0e138","a16ee7a62ec1","27700db72d06","9da46753e5fd"],touch:["d968ef881ffb","dc5cdf16edc7","3cea76e8b96a"]})[process.env.DEVICE].join(","))')"
+          export MATRIX_IDS="$(node -e 'console.log(["ec06ea8e9719","0edb36d819f1","a823bd2c501a","757edc90a387","437cab632505","554076d38d45"].filter((_,i)=>i%3==process.env.SHARD).join(","))')"
           test -n "$MATRIX_IDS"
           node tests/matrix-browser.cjs "$DEVICE"
