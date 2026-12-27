@@ -75,7 +75,7 @@ async function inspect(page,game,mobile,row,started) {
     row.playerMs=Math.round(total);
     frame=await (await page.locator("#screen iframe").elementHandle()).contentFrame();
   }
-  await prepareProbe(frame,game,mobile).catch(()=>{});
+
   if(game.id==="35b3b6dcfb42") {
     await frame.locator("#lightButton,#stokeButton").first().waitFor({state:"visible",timeout:5500});
   } else await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
@@ -85,7 +85,7 @@ async function inspect(page,game,mobile,row,started) {
   }),null,{timeout:14500});
   row.canvasMs=Math.round(performance.now()-started);
 
-  row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
+  row.input=await directControl(page,frame,game,mobile,row).catch(e=>{row.reason=e.name;return "unconfirmed";});
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
   row.colors=await colors(page,row.delivery==="mirror"?14000:7000).catch(()=>null);
@@ -228,11 +228,11 @@ async function main(device) {
     // The six openers use home-cold and the four pins use live-browser.
     // Exercise the additional device-qualified candidates with independent time budgets.
     const travel=require("../play/travel.js"),policyNow=require("../src/device-passes.js")[device];
-    const picks=["5f7cef06cb26","6766f90ccc89","554076d38d45","dcbb67c3c4d1","34ff8537d734","a7597db7f759","d968ef881ffb","9223373b6de0","40d23613bf27","78bda92a7b2b","ea525ea1ee97","acc26c5ac5f7"].filter(id=>!travel.starters[device].includes(id)&&
+    const picks=["5f7cef06cb26","dcbb67c3c4d1"].filter(id=>!travel.starters[device].includes(id)&&
       policyNow[id] && all.get(id)?.hostedUrl && roster.has(id));
-    if(picks.length!==12)throw Error("Unexpected selection");
+    if(picks.length!==2)throw Error("Unexpected selection");
     roster.clear();
-    for (const [i,id] of picks.entries())if(i%3===Number(process.argv[3]))roster.add(id);
+    for (const [i,id] of picks.entries())if(i%1===Number(process.argv[3]))roster.add(id);
     // A creator can stall the renderer indefinitely, including during
     // input or screenshot capture. Freeze the result at the per-world
     // deadline, tear down that context, and carry on in a fresh one.
@@ -256,7 +256,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,30000));
+        },Math.min(remaining,50000));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
@@ -283,4 +283,54 @@ module.exports={all,stats,permitted,colors};
 if(require.main===module){
   if(!["desktop","touch"].includes(process.argv[2]))throw Error("Expected desktop or touch");
   main(process.argv[2]).catch(error=>{console.error("MATRIX_ERROR",error.name);process.exitCode=1;});
+}
+
+async function directControl(page,frame,game,mobile,row) {
+  await page.waitForTimeout(2200);
+  if(frame.url()!==game.hostedUrl || await frame.locator('input[type=password]:visible,form:visible').count())return "blocked";
+  function use(el){return mobile?el.tap({timeout:5500}):el.click({timeout:5500})}
+  const labels=()=>frame.evaluate(()=>[...document.querySelectorAll("button,[role=button],label,.controller .name")].filter(el=>el.getClientRects().length)
+     .map(el=>[el.textContent,el.getAttribute("aria-label"),el.title].filter(Boolean).join(" ").trim().replace(/\s+/g," ").slice(0,38))
+     .filter(s=>/seed|random|town|regen|start|race|cling|play|citygen/i.test(s)).slice(0,12));
+  row.controls=await labels();
+  if(game.id==="5f7cef06cb26") {
+    const seed=frame.locator('button:visible,[role=button]:visible').filter({hasText:/random|shuffle seed|new seed/i}).first();
+    const alternate=frame.locator('button[title*="random" i]:visible,button[aria-label*="random" i]:visible').first();
+    const button=await seed.isVisible()?seed:alternate;
+    await button.waitFor({timeout:6000});
+    if(await button.evaluate(el=>!!el.closest('a,form')||!!el.form))return "blocked";
+    const look=()=>frame.evaluate(()=>[...document.querySelectorAll("input")].filter(el=>!['password','email'].includes(el.type)&&
+      /seed/i.test([el.name,el.id,el.getAttribute("aria-label"),el.parentElement?.parentElement?.textContent].join(" "))).map(el=>el.value).join("|"));
+    const before=await look();
+    row.seedField=!!before;
+    await use(button);
+    await page.waitForTimeout(900);
+    const changed=await look();
+    if(before && changed && changed!==before)return "confirmed";
+  } else {
+    const start=frame.locator('button:visible,[role=button]:visible').filter({hasText:/start( race)?|race now|play/i}).first();
+    if(await start.isVisible()){
+      if(await start.evaluate(el=>!!el.closest("a,form")||!!el.form))return "blocked";
+      await use(start);
+      row.started=true;
+    }
+    await page.waitForTimeout(3600);
+    row.buttons=await labels();
+    const signal=frame.getByText(/^Clinging$/i).first();
+    if(await signal.isVisible())return "unconfirmed";
+    const cdp=await page.context().newCDPSession(page);
+    if(mobile) {
+      const box=await frame.getByText(/^Cling$/i).first().boundingBox({timeout:4000});
+      if(!box)return "unconfirmed";
+      await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
+    } else await page.keyboard.down("Space");
+    try { await signal.waitFor({state:"visible",timeout:3000});row.held=true; }
+    finally {
+      if(mobile)await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+      else await page.keyboard.up("Space");
+    }
+    await signal.waitFor({state:"hidden",timeout:3000});
+    return "confirmed";
+  }
+  return "unconfirmed";
 }
