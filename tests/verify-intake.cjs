@@ -31,10 +31,83 @@ test("pasted submissions preserve every destination and exclude social posts",()
  }
 });
 
-test("existing covered, hosted and already listed games are checked again",()=>{
- const {jobs}=plan("https://iron-maw.vercel.app/?track=frost\nhttps://gutstomper.vercel.app/\na7597db7f759");
- assert.deepEqual(jobs.map(x=>x.game.id),["145484a1d89a","a9c104c7cdf0","a7597db7f759"]);
- assert(jobs.every(x=>x.game.known));
+test("resubmissions use only the current approval list",()=>{
+ const url="https://ride.org/";
+ const rider={id:"333333333333",url,hostedUrl:url};
+ const input=[approved.hostedUrl,external.url,rider.id].join("\n");
+ const {jobs}=plan(input,[listed,external,rider],[approved,rider]);
+ assert.deepEqual(jobs.map(x=>x.game.id),[listed.id,external.id,rider.id]);
+ assert.deepEqual(jobs.map(x=>!!x.game.known),[true,false,true]);
+ const retired=plan(input,[listed,external,rider],[approved]);
+ assert.equal(retired.jobs.at(-1).game.lead,true);
+});
+
+const {intakeControl,exercise,observe}=require("../scripts/creator-review.cjs");
+const route=(id,url)=>({id,url,hostedUrl:url,known:true});
+const boston=route("62bf2fd44375","https://acoh64.github.io/Boston-Drive/");
+const sunwind=route("a7597db7f759","https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/");
+test("extra controls require the reviewed ID, exact player address and appropriate device",()=>{
+ assert.equal(intakeControl(boston,false),"exit-car");
+ assert.equal(intakeControl(boston,true),"exit-car");
+ assert.equal(intakeControl(sunwind,true),"pedal");
+ assert.equal(intakeControl(sunwind,false),undefined);
+ for(const game of [boston,sunwind]){
+   for(const change of [{id:listed.id},{known:false},{lead:true},{url:game.url+"?x=1"},
+       {url:listed.url,hostedUrl:listed.url},{hostedUrl:external.url}]){
+     assert.equal(intakeControl({...game,...change},true),undefined);
+   }
+ }
+});
+
+function scene(message=""){
+ return {
+   evaluate:async()=>({canvas:true,blocked:false}),
+   getByText:pattern=>({first:()=>({isVisible:async()=>pattern.test(message),waitFor:async()=>{}})})
+ };
+}
+test("a graphics failure in front of a canvas is still an error",async()=>{
+ const error=await observe(scene("The game can't start. No compatible graphics card was found. Reload"));
+ assert(error.blocked&&error.loadError);
+ assert.equal((await observe(scene("Lap 1"))).blocked,false);
+});
+
+test("Boston requires an observable change from Get out to Get in",async()=>{
+ for(const mobile of [false,true]){
+   let exited=false;
+   const actions=[];
+   const exit=key=>{actions.push(key);exited=true};
+   const button={
+     isVisible:async()=>!exited,
+     tap:async()=>exit("tap")
+   };
+   const label={isVisible:async()=>exited,waitFor:async()=>assert(exited)};
+   const frame={...scene(),url:()=>boston.url,
+     page:()=>({keyboard:{press:async key=>exit(key)}}),
+     frameElement:async()=>({focus:async()=>{},dispose:async()=>{}}),
+     locator:selector=>selector==="#boot"?{waitFor:async()=>{}}:
+       {filter:()=>selector==="button#getOut"?button:label}
+   };
+   assert(await exercise(frame,boston,mobile));
+   assert.equal(await exercise(frame,boston,mobile),false);
+   assert.deepEqual(actions,[mobile?"tap":"e"]);
+ }
+});
+
+test("Sunwind starts at rest and releases the pedal even on timeout",async()=>{
+ const events=[];
+ let speed=4;
+ const session={send:async(_,data)=>events.push(data.type),detach:async()=>events.push("detach")};
+ const frame={...scene(),url:()=>sunwind.url,
+   page:()=>({context:()=>({newCDPSession:async()=>session})}),
+   getByRole:()=>({tap:async options=>assert(options.trial),boundingBox:async()=>({x:5,y:5,width:10,height:10})}),
+   locator:()=>({innerText:async()=>speed+" KM/H"}),
+   waitForFunction:async()=>{throw Error("timeout")}
+ };
+ assert.equal(await exercise(frame,sunwind,true),false);
+ assert.deepEqual(events,[]);
+ speed=0;
+ await assert.rejects(exercise(frame,sunwind,true),/timeout/);
+ assert.deepEqual(events,["touchStart","touchEnd","detach"]);
 });
 
 test("unsafe, missing and oversized inputs fail explicitly before any scan",()=>{

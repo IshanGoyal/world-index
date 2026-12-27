@@ -10,17 +10,82 @@ const wait=n=>new Promise(r=>setTimeout(r,n));
 const games=list.map(g=>({...g,url:g.hostedUrl,known:true}));
 const extra=catalog.worlds.filter(w=>w.added===catalog.latest&&!games.some(a=>a.id===w.id));
 const shell="https://tabtourist.com/";
+
+// Passive until the exact route is present in the reviewed creator list.
+// Only the on-demand intake uses the longer Boston startup window.
+function intakeControl(game,mobile){
+ if(!game.known||game.lead||game.url!==game.hostedUrl)return;
+ if(game.id==="62bf2fd44375"&&game.url==="https://acoh64.github.io/Boston-Drive/")return "exit-car";
+ if(mobile&&game.id==="a7597db7f759"&&game.url==="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/")return "pedal";
+}
+async function observe(frame){
+ const state=await frame.evaluate(inspect);
+ // Cold Tires can leave a full-size canvas behind its error message.
+ if(!state.loadError&&await frame.getByText(/no compatible graphics card was found/i).first().isVisible()){
+   state.loadError=true;
+   state.blocked=true;
+ }
+ return state;
+}
+function blockedState(state){
+ return state.account?"account":state.loadError?"graphics":"blocked";
+}
+async function exercise(frame,game,mobile){
+ const control=intakeControl(game,mobile);
+ if(!control||frame.url()!==game.url)return false;
+ const page=frame.page();
+ if(control==="exit-car"){
+   const exit=frame.locator("button#getOut").filter({hasText:/Get out/i});
+   const enter=frame.locator("#walkPanel #walkLabel").filter({hasText:/^Get in$/i});
+   await frame.locator("#boot").waitFor({state:"hidden",timeout:105000});
+   if(!(await exit.isVisible())||await enter.isVisible())return false;
+   const state=await observe(frame);
+   if(state.blocked||!state.canvas||frame.url()!==game.url)return false;
+   if(mobile)await exit.tap({timeout:12000});
+   else {
+     const host=await frame.frameElement();
+     try{await host.focus()}finally{await host.dispose()}
+     await page.keyboard.press("e");
+   }
+   await enter.waitFor({state:"visible",timeout:12000});
+   return frame.url()===game.url&&!(await exit.isVisible());
+ }
+ const pedal=frame.getByRole("button",{name:/^Pedal$/i});
+ await frame.getByText(/Opening the valley/i).first().waitFor({state:"hidden",timeout:13000});
+ await pedal.tap({trial:true,timeout:4200});
+ const state=await observe(frame);
+ if(state.blocked||!state.canvas)return false;
+ const box=await pedal.boundingBox();
+ if(!box||frame.url()!==game.url)return false;
+ const speed=/\b(\d+(?:\.\d+)?)\s*km\/h\b/i;
+ const before=await frame.locator("body").innerText();
+ if(Number(before.match(speed)?.[1])!==0)return false;
+ const session=await page.context().newCDPSession(page);
+ try{
+   await session.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
+   await frame.waitForFunction(pattern=>{
+     const current=document.body.innerText.match(new RegExp(pattern,"i"));
+     return Number(current?.[1])>0;
+   },speed.source,{timeout:6200});
+   return frame.url()===game.url;
+ }finally{
+   try{await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]})}
+   finally{await session.detach()}
+ }
+}
 async function scan(game,mobile,rules,blank,r){
  const site=urlFor(game.url);
  const ip=await resolveHost(site.hostname);
  if(!ip||site.origin===new URL(shell).origin||cdns.includes(site.hostname)){r.state="dns";return}
  const browser=await startChrome([ip,...rules]);
- const timer=setTimeout(()=>{r.timedOut=true;browser.close().catch(()=>{})},game.known?32500:15200);
+ const control=!blank&&intakeControl(game,mobile);
+ const limit=control==="exit-car"?155000:control==="pedal"?42000:game.known?32500:15200;
+ const timer=setTimeout(()=>{r.timedOut=true;browser.close().catch(()=>{})},limit);
  try{
- const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:{width:800,height:450},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
+ const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:control==="exit-car"?{width:640,height:360}:{width:800,height:450},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
  await context.routeWebSocket("**/*",s=>s.close());
  const p=await context.newPage();
- p.setDefaultTimeout(4800);
+ p.setDefaultTimeout(control==="exit-car"?11000:4800);
  p.on("popup",s=>s.close().catch(()=>{}));
  const launch=req=>req.isNavigationRequest()&&req.url().split("#")[0]===site.href.split("#")[0];
  // A response header can be permissive. Distinguish browser refusal from
@@ -64,8 +129,8 @@ async function scan(game,mobile,rules,blank,r){
  if(r.http<200||r.http>=300||!r.http){r.state="http";return}
  r.state="document";
  await wait(game.known?2300:1100);
- let state=await f.evaluate(inspect);
- if(state.blocked){r.state=state.account?"account":state.loadError?"graphics":"blocked";return}
+ let state=await observe(f);
+ if(state.blocked){r.state=blockedState(state);return}
  if(game.contentAdvisory||game.unconfirmed||game.interstitial){r.state="held";return}
  if(game.known&&f.url()!==site.href){r.state="changed";return}
  if(game.known)await prepareProbe(f,game,mobile).catch(()=>{});
@@ -76,20 +141,23 @@ async function scan(game,mobile,rules,blank,r){
    }
  }
  await wait(game.known?3100:1750);
- state=await f.evaluate(inspect);
+ state=await observe(f);
  if(game.known&&!state.blocked){
    if(f.url()!==site.href){r.state="changed";return}
-   r.input=await probe(f,game,mobile);
+   if(control){
+     r.control=control;
+     r.input=await exercise(f,game,mobile).catch(()=>false)?"confirmed":"unconfirmed";
+   }else r.input=await probe(f,game,mobile);
    await wait(450);
    if(f.url()!==site.href){r.state="changed";return}
-   state=await f.evaluate(inspect);
+   state=await observe(f);
  }
- r.state=state.blocked?"blocked":state.loading?"loading":state.menu?"menu":state.canvas||state.svg?"scene":"document";
+ r.state=state.blocked?blockedState(state):state.loading?"loading":state.menu?"menu":state.canvas||state.svg?"scene":"document";
  const listing=catalog.worlds.find(w=>w.id===game.id)||game;
  if(!blank||game.lead||state.blocked||(!state.canvas&&!state.svg)||mobile||art.path(listing,catalog.featured))return;
  if(!game.known&&r.state!=="scene")return;
  const data=await p.screenshot({type:"jpeg",quality:90,timeout:game.known?10000:3800});
- if((await f.evaluate(inspect)).blocked||new URL(f.url()).origin!==site.origin)return;
+ if((await observe(f)).blocked||new URL(f.url()).origin!==site.origin)return;
  const frame=await blank.evaluate(thumbnail,data.toString("base64"));
  if(frame&&/^[a-zA-Z0-9+/=]+$/.test(frame)){
   r.image=true;
@@ -138,4 +206,4 @@ async function main(){
  if(!results.some(r=>r.document))throw Error("No frame reached");
 }
 if(require.main===module)main().catch(()=>{console.error("Review incomplete");process.exitCode=1});
-module.exports={rotate,sample,scan};
+module.exports={rotate,sample,scan,intakeControl,exercise,observe};
