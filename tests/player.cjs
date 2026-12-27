@@ -2092,7 +2092,7 @@ test("Free Dig accounts for the synchronous draw once and restores normal frame 
   const html=`<html><head></head><body><script id="dig">
     function ready(){if(!i||t.length<2)return!0;if(e.isContextLost())return false;return false}
     function enter(){let s=re.load(i,{});return Ks=performance.now(),lo=!0,No(),s}
-    function animate(){if(ready()){Tf.submitted(e)}}
+    function animate(){ready()&&Tf.submitted(e)}
     ys(wf,{});
   </script></body></html>`;
   const build=staged=>page(game,[html],"k",origin,true,staged).split('<script id="dig">')[1].split('</script>')[0];

@@ -626,7 +626,7 @@ const LiveTour = (() => {
       if (html.includes('var ttPrepared;') && html.includes(submit) && html.includes(gate) && html.includes('Tf.submitted(e)')) {
         html=html.replace(submit,'Ks=performance.now(),lo=!0,No(),Nt==="play"&&!ttLaunched&&(ttLaunched=ttFirst=true,Tf.submitted(Ks)),s}')
           .replace('var ttPrepared;', 'var ttPrepared,ttLaunched,ttFirst;')
-          .replace('Tf.submitted(e)', 'ttFirst=false,Tf.submitted(e)')
+          .replace('Tf.submitted(e)', '(ttFirst=false,Tf.submitted(e))')
           .replace(gate,'if(!i||t.length<(ttFirst?1:2))return!0;if(e.isContextLost())');
       }
     } else if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
