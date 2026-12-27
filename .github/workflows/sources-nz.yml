@@ -1,23 +1,33 @@
-name: Review creator galleries and metadata images
+name: Review the three official gameplay showcase images
 on:
   push:
     branches: [review/sources-nz]
-    paths: [scripts/sources-nz.cjs, .github/workflows/sources-nz.yml]
-permissions:
-  contents: read
+    paths: [.github/workflows/sources-nz.yml]
+permissions: {}
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0,1,2]
+    timeout-minutes: 4
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
-        with:
-          persist-credentials: false
-      - name: Review images from public creator sites
+      - name: Confirm official showcase screenshots visually
         run: |
           npm install --prefix "$RUNNER_TEMP/nz" --ignore-scripts --no-audit --no-fund sharp@0.34.5
-          env -i PATH="$PATH" NODE_PATH="$RUNNER_TEMP/nz/node_modules" node scripts/sources-nz.cjs ${{ matrix.part }}
+          env -i PATH="$PATH" NODE_PATH="$RUNNER_TEMP/nz/node_modules" node <<'NODE'
+          const sharp=require("sharp");
+          const sources={
+           "babd9dab3fa6": "https://cdn.openai.com/devhub/showcase/parkbound/courses-b5a0c51425d9.webp",
+           "5fec879de0ab": "https://developers.openai.com/showcase/notre-damn/first-nave.webp",
+           "26b628a0a623": "https://developers.openai.com/showcase/paris-atlas/place-de-lopera-at-dusk.webp"
+          };
+          async function scene(id,url){
+            const res=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(12000)});
+            if(!res.ok||Number(res.headers.get("content-length"))>7500000)return;
+            let size=0;const chunks=[];
+            for await(const buf of res.body){size+=buf.length;if(size>7500000)return;chunks.push(buf)}
+            const data=await sharp(Buffer.concat(chunks),{limitInputPixels:18000000,failOn:"error"}).resize(480,270,{position:"centre"}).webp({quality:84}).toBuffer();
+            const key="SRC-"+id;
+            console.log("CREDIT",key,url);
+            const b64=data.toString("base64");for(let k=0;k<b64.length;k+=5000)console.log(key,b64.slice(k,k+5000));
+          }
+          Promise.all(Object.entries(sources).map(([id,url])=>scene(id,url).catch(()=>console.log("INCOMPLETE",id))));
+          NODE
