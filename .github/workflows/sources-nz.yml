@@ -1,4 +1,4 @@
-name: Review creator-provided game scenes
+name: Review creator galleries and metadata images
 on:
   push:
     branches: [review/sources-nz]
@@ -12,12 +12,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0,1]
+        part: [0,1,2]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-      - name: Review images from the games' public repositories
+      - name: Review images from public creator sites
         run: |
           npm install --prefix "$RUNNER_TEMP/nz" --ignore-scripts --no-audit --no-fund sharp@0.34.5
           env -i PATH="$PATH" NODE_PATH="$RUNNER_TEMP/nz/node_modules" node scripts/sources-nz.cjs ${{ matrix.part }}
