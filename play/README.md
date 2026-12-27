@@ -158,9 +158,14 @@ These 480 × 270 frames came from the games themselves during desktop play check
 - [tinygyn](https://tinygyn.com/) by @xthomasms. [Creator source](https://x.com/xthomasms/status/2113641952931377428).
 - [Until the Sun Sets Twice](https://katherinebernstein.github.io/until-the-sun-sets-twice/) by Katherine Bernstein. [Creator source](https://astra-games.ycombinator.com/g/until-the-sun-sets-twice-4m).
 
+- [Penn State Simulator](https://penn-state-simulator.vercel.app/) by @sreenidhb. [Creator source](https://x.com/sreenidhb/status/2131190268426621103).
+- [Bridge-e-oo](https://bridge-e-oo.vercel.app/) by Aarav Iyer. [Creator source](https://astra-games.ycombinator.com/g/bridge-e-oo-gu).
+- [Pillar Valley](https://pillarvalley.expo.app/) by Evan Bacon. [Creator source](https://github.com/EvanBacon/pillar-valley).
+- [Solar System Simulator](https://evan-moon.github.io/solarsystemts/) by Evan Moon. [Creator source](https://github.com/evan-moon/solarsystemts).
+
 ### Coverage checks
 
-Each shelf rotates once per page. The first five favor two recent arrivals and avoid the last five where possible. NEFU Campus Explorer stays out of the first five when alternatives are available. The opener cycle and Tab deck also defer NEFU during their first five automatic draws. Explicit selections and links stay available.
+Each shelf rotates once per page. The first five favor two recent arrivals and avoid the last five where possible. Campus listings stay out of the first five when there are five alternatives. The opener cycle and Tab deck also defer NEFU during their first five automatic draws. Explicit selections and links stay available.
 
 The [weekly review](../.github/workflows/discover.yml) also searches recent public game repositories, deduplicates their homepage and source against the inventory, and flags creator approvals due within ten days. It samples three existing games, up to six unapproved listings and up to four new leads on desktop and emulated touch. The read-only job retains review artifacts for fourteen days. Leads receive no clicks. Check the [December 26 review](../docs/creator-review.md) for interpretation and renewal steps.
 

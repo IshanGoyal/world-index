@@ -318,8 +318,14 @@ const Travel = (() => {
         }
         // Rest the former permanent campus pick below the first five.
         // A small shelf or explicit search can still show every world.
+        const held=[];
+        // Keep the same rule as the gallery grows new campus previews.
         const campus=pool.findIndex(w=>w.id===campusId);
-        const held=campus>=0 && pool.length>5 ? pool.splice(campus,1) : [];
+        if(campus>=0 && pool.length>5)held.push(...pool.splice(campus,1));
+        for(let i=pool.length-1;i>=0 && pool.length>5;i--){
+          const w=pool[i];
+          if(settings[0].test([w.name,...(w.terms||[])].join(" ")))held.push(...pool.splice(i,1));
+        }
         const fresh=pool.filter(w=>!last.includes(w.id));
         const repeat=pool.filter(w=>last.includes(w.id));
         const first=[];

@@ -385,3 +385,13 @@ test("preference weights can change order without adding, removing or repeating 
   for(let i=0;i<3;i++){const id=deck.peek();seen.add(id);deck.arrive(id,"next");}
   assert.equal(seen.size,3);
 });
+
+test("new campus previews stay discoverable below five alternatives",()=>{
+  const games=[{id:"cmu",terms:["Campus"]},{id:"psu",terms:["College"]},
+    {id:"d732d04c8f02"},...Array.from("abcde",id=>({id}))];
+  const gallery=Travel.gallery(null,"today",()=>0.5);
+  const result=gallery("desktop",games);
+  assert.deepEqual(result.slice(0,5).map(w=>w.id).sort(),Array.from("abcde"));
+  assert.equal(new Set(result).size,games.length);
+  assert.equal(gallery("desktop",[games[0]],true)[0],games[0]);
+});
