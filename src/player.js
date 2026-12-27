@@ -157,11 +157,19 @@ const LiveTour = (() => {
     const smaller = localMirror && variant ? "/_worlds/" + variant + ".bin" : null;
     // A transport hint can only select a local inert attachment. Always
     // verify the decoded bytes against the original game inventory below.
-    const hint = localMirror && typeof DecompressionStream === "function" &&
-      typeof PlayTransfers !== "undefined" && PlayTransfers[id];
-    const packed = typeof hint === "string" && /^[0-9a-f]{40}$/.test(hint)
-      ? "/_worlds/" + hint + ".bin" : null;
+    function transport(hash) {
+      if (!localMirror || !hash || typeof DecompressionStream !== "function") return null;
+      // A fresh export provides the table before begin(). Also accept the
+      // late table in cached catalogs during a rolling deployment.
+      const hint = typeof PinTransfers !== "undefined" ? PinTransfers[hash] :
+        typeof PlayTransfers !== "undefined" && PlayTransfers[hash];
+      return typeof hint === "string" && /^[0-9a-f]{40}$/.test(hint)
+        ? "/_worlds/" + hint + ".bin" : null;
+    }
+    const compact = transport(variant);
+    const packed = transport(id);
     const urls = [
+      ...(compact ? [compact] : []),
       ...(smaller ? [smaller] : []),
       ...(packed ? [packed] : []),
       ...(localMirror ? ["/_worlds/" + id + ".bin"] : []),
@@ -186,7 +194,7 @@ const LiveTour = (() => {
         if (+response.headers?.get("content-length") > max) continue;
         const chunks = [];
         let size = 0;
-        const body = url === packed
+        const body = url === packed || url === compact
           ? response.body.pipeThrough(new DecompressionStream("gzip")) : response.body;
         if (body?.getReader) {
           const reader = body.getReader();
@@ -205,7 +213,7 @@ const LiveTour = (() => {
           chunks.push(bytes);
         }
         if (controller.signal.aborted || size > max) continue;
-        const data = await verified(chunks, size, url === smaller ? variant : id);
+        const data = await verified(chunks, size, url === smaller || url === compact ? variant : id);
         if (data && !controller.signal.aborted) return new TextDecoder().decode(data);
       } catch {
         // Try the same revision on the next host, never unverified content.
@@ -292,7 +300,10 @@ const LiveTour = (() => {
           if (!busy) {
             software.deleteSync(fence);
             fence = null;
-            if (status === software.WAIT_FAILED || status === software.TIMEOUT_EXPIRED) software = null;
+            // Let a stalled draw through, then resume pacing on the next
+            // timestamp. Only a broken wait disables GPU polling for good.
+            if (status === software.WAIT_FAILED) software = null;
+            else if (status === software.TIMEOUT_EXPIRED) submitted = t;
           }
           return busy;
         } catch { software = null; return false; }
@@ -323,6 +334,18 @@ const LiveTour = (() => {
         if (task?.handle != null) cancel(task.handle);
         queued.delete(ticket);
       };
+      // A selected standby can still be loading or waiting for an enabled
+      // title button. Latch activation now, without starting until the title
+      // is ready. Once paused, the same authenticated message resumes it.
+      let resume;
+      function activate(e) {
+        if (retired || e.source !== parent || (origin !== "*" && e.origin !== origin) ||
+            e.data?.key !== key || e.data.action !== "activate") return;
+        window.removeEventListener("message", activate);
+        staged = false;
+        resume?.();
+      }
+      if (staged) window.addEventListener("message", activate);
       promote = begin => {
         paused = true;
         for (const task of queued.values()) if (task.handle != null) cancel(task.handle);
@@ -346,18 +369,13 @@ const LiveTour = (() => {
           if (pending.size) raf(prepared);
           else send("primed");
         }
-        function activate(e) {
-          if (e.source !== parent || (origin !== "*" && e.origin !== origin) ||
-              e.data?.key !== key || e.data.action !== "activate") return;
-          window.removeEventListener("message", activate);
+        resume = () => {
           paused = false;
-          staged = false;
           for (const [gl, sync] of pending) gl.deleteSync(sync);
           pending.clear();
           for (const [ticket, task] of queued) schedule(ticket, task.fn);
           begin();
-        }
-        window.addEventListener("message", activate);
+        };
         prepared();
       };
     }
@@ -1854,7 +1872,11 @@ const LiveTour = (() => {
       session.key = job.key;
       session.staged = true;
       // A user who arrives during a pending GPU fence can start immediately.
-      // If the title has not mounted, its later primed event repeats this.
+      // A post to the initial about:blank precedes even the relay. Retry
+      // once after srcdoc loads, only for this still-active session.
+      if (!job.primed) session.frame.addEventListener("load", () => {
+        if (active === session && !session.ready) post(session, "activate");
+      }, {once:true});
       post(session, "activate");
     }
     function release(session) {

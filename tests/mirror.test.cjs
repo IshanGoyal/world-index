@@ -166,12 +166,12 @@ test("a production export advertises packed bytes only beside the verified origi
   const bytes=Buffer.from("<html>Game</html>".repeat(1000));
   const hash=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
   data.inventory[0].files[0][1]=data.lineup[0].files[0][1]=hash;
-  const catalog=join(dist,"data","play-catalog.js");
-  mkdirSync(join(dist,"data"));
-  writeFileSync(catalog,"const catalog = {};\n");
+  const travel=join(dist,"play","travel.js");
+  mkdirSync(join(dist,"play"));
+  writeFileSync(travel,readFileSync(require.resolve("../play/travel.js")));
   await run(()=>new Response(bytes),{file:20000,world:21000,total:22000});
   assert.deepEqual(manifest().worlds[data.inventory[0].id],[{hash,bytes:bytes.length}]);
-  const packed=JSON.parse(readFileSync(catalog,"utf8").split("const PlayTransfers = ")[1].trim().slice(0,-1));
+  const packed=JSON.parse(readFileSync(travel,"utf8").split("const PinTransfers = ")[1].trim().slice(0,-1));
   assert.match(packed[hash],/^[0-9a-f]{40}$/);
   assert.deepEqual(readFileSync(join(target,hash+".bin")),bytes);
   assert.deepEqual(require("node:zlib").gunzipSync(readFileSync(join(target,packed[hash]+".bin"))),bytes);
