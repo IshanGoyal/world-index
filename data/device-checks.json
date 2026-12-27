@@ -403,37 +403,85 @@
       "id": "78c8183ba14d",
       "source": "https://pressitall.pages.dev/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 610
+      },
+      "touchGameplay": true
     },
     {
       "id": "91d6ec148314",
       "source": "https://strada-passo-sera.lexn8.chatgpt.site/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 224
+      },
+      "touchGameplay": true
     },
     {
       "id": "9da46753e5fd",
       "source": "https://tinygyn.com/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 1053
+      },
+      "touchGameplay": true
     },
     {
       "id": "c81cd424aab1",
       "source": "https://akwa.jiordiviera.me/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 206
+      },
+      "touchGameplay": true
     },
     {
       "id": "78bda92a7b2b",
       "source": "https://katherinebernstein.github.io/office-printer/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 334
+      },
+      "touchGameplay": true
     },
     {
       "id": "40d23613bf27",
       "source": "https://fable-rover.vercel.app/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 63
+      },
+      "touchGameplay": true
     },
     {
       "id": "3cea76e8b96a",
@@ -445,7 +493,15 @@
       "id": "dcbb67c3c4d1",
       "source": "https://katherinebernstein.github.io/formula-drip/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 162
+      },
+      "touchGameplay": true
     },
     {
       "id": "e3a013f0e138",
@@ -457,7 +513,15 @@
       "id": "0edb36d819f1",
       "source": "https://uclasimulator.com/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 106
+      },
+      "touchGameplay": true
     },
     {
       "id": "dcd5e1c8caad",
@@ -469,7 +533,15 @@
       "id": "a7597db7f759",
       "source": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
       "delivery": "creator",
-      "result": "capture-timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "capture-timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 562
+      },
+      "touchGameplay": true
     },
     {
       "id": "973a4e308ee5",
@@ -482,13 +554,29 @@
       "id": "521b762c406f",
       "source": "https://cmu-simulator.vercel.app/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 245
+      },
+      "touchGameplay": true
     },
     {
       "id": "437cab632505",
       "source": "https://www.umasssimulator.com/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 66
+      },
+      "touchGameplay": true
     },
     {
       "id": "a823bd2c501a",
@@ -500,25 +588,57 @@
       "id": "ea525ea1ee97",
       "source": "https://katherinebernstein.github.io/until-the-sun-sets-twice/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 607
+      },
+      "touchGameplay": true
     },
     {
       "id": "8d4664dc526e",
       "source": "https://penn-state-simulator.vercel.app/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 134
+      },
+      "touchGameplay": true
     },
     {
       "id": "34ff8537d734",
       "source": "https://tinywarsaw.app/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 176
+      },
+      "touchGameplay": true
     },
     {
       "id": "27700db72d06",
       "source": "https://katherinebernstein.github.io/final-boss/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 262
+      },
+      "touchGameplay": true
     },
     {
       "id": "757edc90a387",
@@ -530,43 +650,99 @@
       "id": "19db5f93604c",
       "source": "https://mastafafoufa.com/ride/casablanca/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 169
+      },
+      "touchGameplay": true
     },
     {
       "id": "a16ee7a62ec1",
       "source": "https://bogo.town/en",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 241
+      },
+      "touchGameplay": true
     },
     {
       "id": "ad68fceb7beb",
       "source": "https://singaride.com/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 180
+      },
+      "touchGameplay": true
     },
     {
       "id": "ec06ea8e9719",
       "source": "https://skywing.dbilotti.chatgpt.site/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 268
+      },
+      "touchGameplay": true
     },
     {
       "id": "6766f90ccc89",
       "source": "https://the-human-atlas.openai.chatgpt.site/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 436
+      },
+      "touchGameplay": true
     },
     {
       "id": "b76b7276fa0e",
       "source": "https://roadster.ubd.gg/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 320
+      },
+      "touchGameplay": true
     },
     {
       "id": "7da681e56ba3",
       "source": "https://steve245270533.github.io/gallery/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 54
+      },
+      "touchGameplay": true
     },
     {
       "id": "a877a82d3c01",
@@ -584,13 +760,29 @@
       "id": "0223f3dbc967",
       "source": "https://sandspiel.club/",
       "delivery": "creator",
-      "result": "blank-sample"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "blank-sample",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 121
+      },
+      "touchGameplay": true
     },
     {
       "id": "acc26c5ac5f7",
       "source": "https://cuberun.adamkarlsten.com",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 119
+      },
+      "touchGameplay": true
     },
     {
       "id": "01a1f2ed759f",
@@ -608,13 +800,29 @@
       "id": "d7f06f2b7cfd",
       "source": "https://killedbyapixel.github.io/JS13K2025/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 484
+      },
+      "touchGameplay": true
     },
     {
       "id": "71b55df338bc",
       "source": "https://3d-maze-mainak.netlify.app/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 24
+      },
+      "touchGameplay": true
     },
     {
       "id": "47990716abb4",
@@ -626,7 +834,15 @@
       "id": "5f7cef06cb26",
       "source": "https://hxtnv.github.io/citygen/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 259
+      },
+      "touchGameplay": true
     },
     {
       "id": "35b3b6dcfb42",
@@ -645,31 +861,71 @@
       "id": "f4df86ff8d70",
       "source": "https://speedflipple.com/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 240
+      },
+      "touchGameplay": true
     },
     {
       "id": "554076d38d45",
       "source": "https://anzoldeestrelas.com/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 372
+      },
+      "touchGameplay": true
     },
     {
       "id": "a78044091925",
       "source": "https://bridge-e-oo.vercel.app/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 358
+      },
+      "touchGameplay": true
     },
     {
       "id": "b845ba1dff7a",
       "source": "https://killedbyapixel.github.io/SP13KTRA/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 602
+      },
+      "touchGameplay": true
     },
     {
       "id": "b3936d4fa7eb",
       "source": "https://pillarvalley.expo.app/",
       "delivery": "creator",
-      "result": "blank-sample"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "blank-sample",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 193
+      },
+      "touchGameplay": true
     },
     {
       "id": "5792634e6849",
@@ -682,25 +938,57 @@
       "id": "cbaf088e183e",
       "source": "https://evan-moon.github.io/solarsystemts/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 94
+      },
+      "touchGameplay": true
     },
     {
       "id": "ea7dbffeecda",
       "source": "https://winchxyz.github.io/moon-rover/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "landscape",
+        "input": "confirmed",
+        "colors": 53
+      },
+      "touchGameplay": true
     },
     {
       "id": "3541ecddd2fd",
       "source": "https://play-fall-line.netlify.app/",
       "delivery": "creator",
-      "result": "capture-timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "capture-timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 229
+      },
+      "touchGameplay": true
     },
     {
       "id": "d9504b65bcec",
       "source": "https://dehradun.pages.dev/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 373
+      },
+      "touchGameplay": true
     },
     {
       "id": "e1430a32a099",
@@ -712,31 +1000,71 @@
       "id": "dc5cdf16edc7",
       "source": "https://iamtechartist.github.io/yi-peng-game/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "render-only",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 55
+      },
+      "touchGameplay": true
     },
     {
       "id": "6c67e2ca5074",
       "source": "https://zhiyaowen999.github.io/vancouver-trails/",
       "delivery": "creator",
-      "result": "capture-timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "capture-timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 503
+      },
+      "touchGameplay": true
     },
     {
       "id": "a947f6997c9d",
       "source": "https://tire-money.vercel.app/",
       "delivery": "creator",
-      "result": "capture-timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "capture-timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 168
+      },
+      "touchGameplay": true
     },
     {
       "id": "d968ef881ffb",
       "source": "https://highwater-jade.vercel.app/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 283
+      },
+      "touchGameplay": true
     },
     {
       "id": "9223373b6de0",
       "source": "https://moh4696.github.io/wakebreak/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed",
+      "recheck": {
+        "checked": "2026-12-27",
+        "previous": "timeout",
+        "orientation": "portrait",
+        "input": "confirmed",
+        "colors": 471
+      },
+      "touchGameplay": true
     }
   ]
 }

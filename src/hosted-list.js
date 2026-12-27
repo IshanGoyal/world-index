@@ -38,13 +38,14 @@ const HostedList = [
         "soda can",
         "Press Lab"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Operate a hydraulic press and see how the object deforms under load.",
       "controls": "Hold to lower the press. Release to pause. Drag to orbit the object.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Hold the bottom-right button to crush the object. When Collected appears, tap to continue."
   },
   {
     "id": "91d6ec148314",
@@ -83,13 +84,14 @@ const HostedList = [
         "Passo Sera",
         "scenic road"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Drive through the winding mountain roads of fictional Lago di Sera.",
       "controls": "Hold W to accelerate. Use A and D to steer. Press S to brake.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Hold Accelerate at bottom right and slide the left steering pad to turn. Use Brake to slow down."
   },
   {
     "id": "9da46753e5fd",
@@ -109,7 +111,8 @@ const HostedList = [
       "source": "https://x.com/xthomasms/status/2113641952931377428",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Fly a plane, drag the left stick to steer, and tap Roll or Loop for tricks. Tap Land to return to the map."
   },
   {
     "id": "c81cd424aab1",
@@ -149,13 +152,14 @@ const HostedList = [
         "taxi",
         "Cameroun"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Walk the streets of Akwa in Douala, talk to market vendors and explore the neighborhood from above.",
       "controls": "Choose Light and Play. Walk with WASD, run with Shift, talk with E and press V for an aerial view.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Choose Light and Play. Drag the lower-left stick to walk or run, and tap Talk when close to a character."
   },
   {
     "id": "78bda92a7b2b",
@@ -194,13 +198,14 @@ const HostedList = [
         "paper jam",
         "workplace"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Take control of a fourth-floor office printer and decide how each print job goes.",
       "controls": "Start the shift and press Enter. Choose Feed to print, Pause to stop the paper or Ding to ring the bell.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Start shift and continue through the opening prompt. Hold Feed to print, or use Jam, Take back and Ding."
   },
   {
     "id": "40d23613bf27",
@@ -220,7 +225,8 @@ const HostedList = [
       "source": "https://x.com/DilumSanjaya/status/2120561077385867663",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Open Systems to deploy the scout rotorcraft and operate the solar wings and floodlights."
   },
   {
     "id": "3cea76e8b96a",
@@ -258,13 +264,14 @@ const HostedList = [
         "price tags",
         "after hours"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Explore an after-hours department store and hunt for price stickers across its departments.",
       "controls": "Use WASD to explore the shop. Approach a display to inspect its price sticker.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap View sticker, then drag the lifted edge across the object to peel the sticker away."
   },
   {
     "id": "dcbb67c3c4d1",
@@ -303,13 +310,14 @@ const HostedList = [
         "droplet",
         "Rush Hour Cup"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Race a rain droplet across the passenger window of a car on a moving freeway.",
       "controls": "Use the up and down arrows to steer. Hold Space to cling to the glass and release it to race.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Start Race. Use the bottom-left arrows to steer, hold Cling on the right, then release to race."
   },
   {
     "id": "e3a013f0e138",
@@ -349,7 +357,8 @@ const HostedList = [
       "source": "https://x.com/tylerxdev/status/2128176617893802439",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Play, drag the left stick to walk and use the Run and Jump buttons on the right."
   },
   {
     "id": "dcd5e1c8caad",
@@ -389,7 +398,8 @@ const HostedList = [
       "source": "https://neongamewall.com/game/sunwind",
       "date": "2026-12-26",
       "window": "Total at snapshot"
-    }
+    },
+    "touchControls": "Tap Cruise or hold Pedal. Steer with the lower-left arrows and tap Brake to slow down."
   },
   {
     "id": "973a4e308ee5",
@@ -428,13 +438,14 @@ const HostedList = [
         "conveyor",
         "recycling"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Work a shift at a recycling plant and sort a moving stream of materials into bins.",
       "controls": "Start a shift. Use keys 1 to 5 to sort the item on the belt into a bin.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Start shift. Drag the highlighted item to its matching cart, or tap the cart."
   },
   {
     "id": "521b762c406f",
@@ -454,7 +465,8 @@ const HostedList = [
       "source": "https://x.com/randomuserforj/status/2127802987892404545",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Play and let the campus load. Drag the left stick to walk, swipe on the right to look and tap Phone to open the feed."
   },
   {
     "id": "437cab632505",
@@ -474,7 +486,8 @@ const HostedList = [
       "source": "https://x.com/shreyanshmisra6/status/2128260645573521883",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Choose Explore Solo. Drag the lower-left stick to move, tap Bike or Walk to change modes, and tap Map for destinations."
   },
   {
     "id": "a823bd2c501a",
@@ -533,13 +546,14 @@ const HostedList = [
         "adventure",
         "photograph"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Explore Nina’s village, examine objects and follow her story from room to room.",
       "controls": "Press F to begin and interact. Move with WASD and follow the room prompts.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Begin, then tap the scene to get out of bed. Use the action prompts to advance. Turn sideways for a wider view."
   },
   {
     "id": "8d4664dc526e",
@@ -559,7 +573,8 @@ const HostedList = [
       "source": "https://x.com/sreenidhb/status/2131190268426621103",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Play. Push the left thumbstick to walk, drag on the right to look and tap Map to see the campus."
   },
   {
     "id": "34ff8537d734",
@@ -579,7 +594,8 @@ const HostedList = [
       "source": "https://x.com/OrestesGaolin/status/2114423799382679687",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Fly, Here in the air, then Plane. Move the right stick for bank and pitch. Pull down to climb."
   },
   {
     "id": "27700db72d06",
@@ -619,13 +635,14 @@ const HostedList = [
         "practice",
         "Vesper"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Explore the throne room and prepare defenses before a hero arrives to challenge you.",
       "controls": "Select Begin preparations. Use WASD to walk and 3 for practice. Space strikes and G blocks.",
       "checked": "2026-12-26",
       "added": "2026-12-26",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Begin preparations and choose a station. In Practice, tap Strike to hit the dummy."
   },
   {
     "id": "757edc90a387",
@@ -665,7 +682,8 @@ const HostedList = [
       "source": "https://x.com/mastafafoufa/status/2135864336061276302",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Ride, steer with your left thumb and hold Pedal on the right. Tap Brake to stop."
   },
   {
     "id": "a16ee7a62ec1",
@@ -685,7 +703,8 @@ const HostedList = [
       "source": "https://github.com/juliannunezbarrero/bogotown",
       "date": "2026-12-26",
       "window": "Repository observed on retrieval date"
-    }
+    },
+    "touchControls": "Use the on-screen stick to walk around Bogotá. Tap Get in the car, then hold Gas to drive. Tap the map for a mission."
   },
   {
     "id": "ad68fceb7beb",
@@ -705,7 +724,8 @@ const HostedList = [
       "source": "https://x.com/rajivjc/status/2136379671256375568",
       "date": "2026-12-26",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Start riding. Wait for the bicycle, then push the left thumbstick up to pedal and sideways to steer. Tap Brake to stop."
   },
   {
     "id": "ec06ea8e9719",
@@ -725,7 +745,8 @@ const HostedList = [
       "source": "https://astra-games.ycombinator.com/g/skywing-iy",
       "date": "2026-12-26",
       "window": "Game snapshot"
-    }
+    },
+    "touchControls": "Tap Free flight. Drag to steer and tap Soar to catch a thermal."
   },
   {
     "id": "6766f90ccc89",
@@ -761,13 +782,14 @@ const HostedList = [
         "The Human Atlas",
         "Human anatomy"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Turn a human figure to see how the organs fit together.",
       "controls": "Drag to rotate. Click a body part to inspect it.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Drag to rotate the body, then tap an organ to inspect it."
   },
   {
     "id": "b76b7276fa0e",
@@ -804,13 +826,14 @@ const HostedList = [
         "Fly, Roadster!",
         "Road to Mars"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Steer a flying roadster between lanes on the way to Mars.",
       "controls": "Start the engine. Use the left and right arrows to change lanes and hold Space to fly.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Start engine and choose a city. Hold Fly to lift off and use the side arrows to change lanes."
   },
   {
     "id": "7da681e56ba3",
@@ -847,13 +870,14 @@ const HostedList = [
         "Digital Gallery",
         "Art gallery"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Climb the stairs and inspect the paintings in a virtual gallery.",
       "controls": "Click 进入展馆 to enter. Use WASD to walk and drag to look around.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap 进入展馆 to enter. Push the round stick at the bottom to walk toward an artwork."
   },
   {
     "id": "a877a82d3c01",
@@ -975,13 +999,14 @@ const HostedList = [
         "Sandspiel",
         "Particle sandbox"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Pour water, grow plants and mix materials in a falling-sand sandbox.",
       "controls": "Pick a material on the right, then drag to paint it into the scene.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Choose a material at the top and drag in the lower canvas to paint."
   },
   {
     "id": "acc26c5ac5f7",
@@ -1017,13 +1042,14 @@ const HostedList = [
         "CubeRun",
         "Neon highway"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Dodge obstacles on a neon highway as your speed builds.",
       "controls": "Click Start. Steer with A and D or the arrow keys.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Start and hold the arrows at the bottom to steer around blocks. The game contains flashing lights."
   },
   {
     "id": "01a1f2ed759f",
@@ -1144,13 +1170,14 @@ const HostedList = [
         "L1TTL3 PAWS",
         "Rolling islands"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Ride the slopes as a gliding cat and race the clock across the islands.",
       "controls": "Hold Space or the mouse button downhill and release to glide.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Classic. Hold on downhill slopes and release as you climb to glide. Turn sideways for a larger view."
   },
   {
     "id": "71b55df338bc",
@@ -1187,13 +1214,14 @@ const HostedList = [
         "3D Maze Game",
         "Stone maze"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Find a route through a stone maze with a small overhead map.",
       "controls": "Use the arrows to walk and turn. Check the map in the corner.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Hold the on-screen arrows to turn and walk. Use the map in the top left."
   },
   {
     "id": "47990716abb4",
@@ -1229,13 +1257,14 @@ const HostedList = [
         "City Tour",
         "River city"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Explore a new river city and follow its streets on an automatic tour.",
       "controls": "Drag to move the map or select Take a Tour for a street view.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Drag to pan the map or tap Take a Tour to fly into the city."
   },
   {
     "id": "5f7cef06cb26",
@@ -1272,13 +1301,14 @@ const HostedList = [
         "citygen",
         "Town workshop"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Shape a street grid and orbit the town it creates.",
       "controls": "Drag to orbit the town. Use the right panel to change its layout.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap random seed for another town. Collapse the citygen panel to see it and drag to orbit."
   },
   {
     "id": "35b3b6dcfb42",
@@ -1398,13 +1428,14 @@ const HostedList = [
         "Speedflipple",
         "Salt Caldera"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Race through checkpoints and time your boosts on a salt flat.",
       "controls": "Choose a track and hold W to start. Steer with A and D. Click to boost.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Play, hold the bottom-right up arrow to accelerate and use the left stick to steer."
   },
   {
     "id": "554076d38d45",
@@ -1440,13 +1471,14 @@ const HostedList = [
         "Anzol de Estrelas",
         "Lagoa do Sossego"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Fish on a quiet lagoon with Vó Nazaré as your guide.",
       "controls": "Tap the water to cast. Tap again when the float sinks. Instructions are in Portuguese.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Pegar a vara to take the rod. Tap the water to cast, then tap again when the float sinks."
   },
   {
     "id": "a78044091925",
@@ -1483,13 +1515,14 @@ const HostedList = [
         "Bridge-e-oo",
         "First Crossing"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Design a bridge within a budget and test how it bears a load.",
       "controls": "Drag between the yellow anchors to lay a road. Add timber supports and select Test.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Play. Drag between the yellow anchors to build the road, then select Timber and drag up from a low anchor to a road joint."
   },
   {
     "id": "b845ba1dff7a",
@@ -1526,13 +1559,14 @@ const HostedList = [
         "SP13KTRA",
         "Redshift circuit"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Race a hovering craft through a city of colored lights.",
       "controls": "Select a circuit and Play. Hold Up to accelerate, steer with Left and Right and brake with Space.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap to choose a circuit, then Play. Hold Gas at bottom right and use the left stick to steer."
   },
   {
     "id": "b3936d4fa7eb",
@@ -1568,13 +1602,14 @@ const HostedList = [
         "Pillar Valley",
         "Pillar Valley"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Time each jump to cross a winding path of narrow pillars.",
       "controls": "Click when the orbiting disc lines up with the next pillar.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Tap Begin. Tap again as the orbiting disc lines up with the next pillar."
   },
   {
     "id": "5792634e6849",
@@ -1610,13 +1645,14 @@ const HostedList = [
         "Black Hole Square",
         "Black Hole Square"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Clear a board of moving tiles before you run out of moves.",
       "controls": "Swipe left to start. Click the arrow tiles to send them toward the black holes.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Swipe left through the intro. Tap an arrow tile to slide it toward a black hole."
   },
   {
     "id": "cbaf088e183e",
@@ -1653,13 +1689,14 @@ const HostedList = [
         "Solar System Simulator",
         "Solar System"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Follow the planets around the Sun and view their orbits from different angles.",
       "controls": "Choose a planet in the bottom bar and drag to change your view.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Drag across the sky to orbit the solar system. Tap the play button at bottom left to start time."
   },
   {
     "id": "ea7dbffeecda",
@@ -1696,13 +1733,15 @@ const HostedList = [
         "Regolith: The Silence at Anaxagoras",
         "Anaxagoras crater, Moon"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Drive a lunar rover, deploy its solar array and survey the ground beneath the crater.",
       "controls": "Begin Descent and acknowledge the mission. Press T for solar power, WASD to drive and G to scan. Use Next world if Tab opens the field guide.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Rotate your phone. Tap Begin Descent, then Acknowledge. Use the left stick to drive. Tap Array to deploy solar power and Scan to survey the ground.",
+    "landscape": true
   },
   {
     "id": "3541ecddd2fd",
@@ -1722,7 +1761,8 @@ const HostedList = [
       "source": "https://x.com/ashlikesai/status/2131855358566027424",
       "date": "2026-12-27",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Drop in and drag to carve. Use Push, Skid, Tuck and Pop for the downhill run."
   },
   {
     "id": "d9504b65bcec",
@@ -1742,7 +1782,8 @@ const HostedList = [
       "source": "https://x.com/agrawal_mehul/status/2136445114117750865",
       "date": "2026-12-27",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Enter Vikram to drive. Open City map to choose a destination such as Paltan Bazaar. Use Brake to slow down."
   },
   {
     "id": "e1430a32a099",
@@ -1782,7 +1823,8 @@ const HostedList = [
       "source": "https://x.com/techartist_/status/2111499671705367019",
       "date": "2026-12-27",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Let go. Hold the right or left side of the sky to steer around other lanterns as yours rises."
   },
   {
     "id": "6c67e2ca5074",
@@ -1802,7 +1844,8 @@ const HostedList = [
       "source": "https://x.com/WWWWzy3/status/2136020770715508858",
       "date": "2026-12-27",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Ride Mobi to switch to cycling, or Play to walk. Drag to look around and pinch to zoom."
   },
   {
     "id": "a947f6997c9d",
@@ -1822,7 +1865,8 @@ const HostedList = [
       "source": "https://x.com/MaybeFlorent/status/2135116987042824579",
       "date": "2026-12-27",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap omw to start. Drag up on the left driving pad to accelerate and sideways to steer."
   },
   {
     "id": "d968ef881ffb",
@@ -1842,7 +1886,8 @@ const HostedList = [
       "source": "https://x.com/0xMovez/status/2134292419390697744",
       "date": "2026-12-27",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Tap Start journey. Tap Talk by Mira and open Lower Works to see the map."
   },
   {
     "id": "9223373b6de0",
@@ -1862,7 +1907,8 @@ const HostedList = [
       "source": "https://x.com/exploraX_/status/2135033368773382263",
       "date": "2026-12-27",
       "window": "Post snapshot"
-    }
+    },
+    "touchControls": "Choose Start run. Hold GO and steer with the left and right buttons."
   },
   {
     "id": "a9c104c7cdf0",

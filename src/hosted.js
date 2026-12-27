@@ -43,6 +43,11 @@ const HostedPlayer = (() => {
     if (!a || typeof a.id!=="string" || !/^[0-9a-f]{12}$/.test(a.id) ||
         typeof a.controls !== "string" || a.controls.trim().length < 8 || a.controls.length > 300 || /[<>\p{Cc}]/u.test(a.controls))
       throw Error("Invalid creator review");
+    if (a.touchControls !== undefined && (typeof a.touchControls!=="string" ||
+        a.touchControls.trim().length<8 || a.touchControls.length>300 || /[<>\p{Cc}]/u.test(a.touchControls)))
+      throw Error("Invalid touch controls");
+    if (a.landscape !== undefined && (a.landscape!==true || !a.touchControls))
+      throw Error("Invalid landscape hint");
     validity(a);
     if (!creatorURL(a.url, own, a.id) || !creatorURL(a.hostedUrl, own, a.id)) throw Error("Unsafe creator address");
     if (a.hostedUrl !== a.url && a.hostedUrl !== aliases.get(a.url)) throw Error("Unapproved creator alias");
@@ -327,16 +332,14 @@ const HostedPlayer = (() => {
       active = games.get(id);
       $("hostedTitle").textContent = active.name;
       details.setAttribute("aria-label", "Controls for " + active.name + (active.desktop ? ", desktop only" : ""));
-      $("deviceHint").hidden = !active.desktop;
+      const touch=hooks.touchVerified?.(id) && window.matchMedia?.("(pointer: coarse)").matches;
+      const rotate=touch && active.landscape;
+      $("deviceHint").hidden = !active.desktop && !rotate;
+      $("deviceHint").textContent = rotate ? "Rotate phone" : "Desktop only";
+      $("deviceHint").setAttribute("data-rotate",rotate ? "true" : "false");
       $("touchGames").hidden = !active.desktop;
       $("hostedProvider").textContent=active.maker+(mirrored(id)?" · Local copy":" · Hosted on "+active.host);
-      const touch=hooks.touchVerified?.(id) && window.matchMedia?.("(pointer: coarse)").matches;
-      const hint=touch && ({
-        "973a4e308ee5":"Start a shift. Drag each item into the matching bin.",
-        "dcd5e1c8caad":"Choose Drive, then choose a cruise speed. Brake to cancel.",
-        "5792634e6849":"Swipe left to start. Tap the arrow tiles to send them toward the black holes.",
-        "35b3b6dcfb42":"Tap light fire, then stoke it as the room warms up."
-      })[id];
+      const hint=touch && active.touchControls;
       $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + (hint || active.controls);
       $("hostedOriginal").href = active.url;
       $("hostedRetry").disabled = false;

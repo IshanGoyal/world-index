@@ -104,6 +104,9 @@ function checkEntry(a) {
   assert(sourceURL(creatorSource) && creatorSource!==url,"Missing creator evidence");
   assert(!pins.has(id),"Cannot replace a pinned world");
   const w=worlds.get(id);
+  if (a.touchControls) {
+    assert.equal((w || a.supplement)?.phone, "touch", "Touch instructions require a matching phone review");
+  }
   if (w) {
     assert(!a.supplement && !w.unconfirmed && !w.interstitial &&
       (!w.status || w.status==="published"),"Unavailable catalog entry");
@@ -142,6 +145,17 @@ function compile(records, now=Date.now()) {
     const proof={kind,value,unit,provider,source,date,window};
     const a={id,name,maker,url,hostedUrl,repo,checked,controls,creatorSource,proof};
     if(row.supplement) a.supplement=extra(row);
+    if(row.touchReview) {
+      const r=row.touchReview;
+      assert(r.url===hostedUrl && r.verdict==="interactive", "Different touch target or incomplete review");
+      assert(text(r.action,10,1200) && text(r.result,10,1200) && r.action!==r.result &&
+        text(r.device,8,400) && text(r.controls,8), "Missing touch evidence");
+      assert(["portrait","landscape"].includes(r.orientation), "Invalid phone orientation");
+      const day=Date.parse(r.checked);
+      assert(Number.isFinite(day) && day<=now && new Date(day).toISOString().slice(0,10)===r.checked, "Invalid touch review date");
+      a.touchControls=r.controls;
+      if(r.orientation==="landscape") a.landscape=true;
+    }
     checkEntry(a);
     const range=validity(a);
     assert(now>=range.checked && now<range.expires,"Stale or future review or proof");

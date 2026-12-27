@@ -150,7 +150,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/shreyanshmisra6/status/2128260645573521883"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "4abc585884e2",
@@ -886,7 +887,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/mastafafoufa/status/2135864336061276302"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "fb658e6dbfd9",
@@ -2660,7 +2662,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/tylerxdev/status/2128176617893802439"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "eab63025112e",
@@ -3785,7 +3788,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/randomuserforj/status/2127802987892404545"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "194ba9335935",
@@ -4649,7 +4653,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/rajivjc/singaride"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "b24f7f6331e4",
@@ -4896,7 +4901,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/sreenidhb/status/2131190268426621103"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "4d38cde4755d",
@@ -6454,7 +6460,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/DilumSanjaya/status/2120561077385867663"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "e3a013f0e138",
@@ -6572,7 +6579,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/skywing-iy"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "307a83b841c8",
@@ -8972,7 +8980,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/OrestesGaolin/status/2114423799382679687"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "89fd306719c3",
@@ -9581,7 +9590,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/xthomasms/status/2113641952931377428"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "dac267b2f526",
@@ -11014,7 +11024,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/agrawal_mehul/status/2136445114117750865"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "e1430a32a099",
@@ -11148,7 +11159,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/iamtechartist/yi-peng-game"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "b5c707cf9a4e",
