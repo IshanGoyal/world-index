@@ -82,6 +82,7 @@ const WorldTour = (() => {
         world,
         index,
         total: cards.length,
+        previous: cards[(index + cards.length - 1) % cards.length],
         next: cards[(index + 1) % cards.length],
         caption: world && captions[world.name],
       };
