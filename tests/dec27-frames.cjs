@@ -14,11 +14,11 @@ async function visit(i,rules) {
   let browser,timer;
   try {
     if(!target)throw Error("dns");
-    browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,timeout:34000,
+    browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,timeout:45000,
       env:{HOME:process.env.HOME,PATH:process.env.PATH,LANG:"en_US.UTF-8"},
       args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic","--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
         "--host-resolver-rules="+[target,...rules,"MAP * ~NOTFOUND"].join(", ")]});
-    timer=setTimeout(()=>browser.close().catch(()=>{}),218000);
+    timer=setTimeout(()=>browser.close().catch(()=>{}),180000);
     const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:640,height:360},hasTouch:touch,isMobile:touch,acceptDownloads:false,serviceWorkers:"block",permissions:[]});
     await ctx.routeWebSocket("**/*",s=>s.close());
     let bytes=0,count=0;
@@ -27,7 +27,7 @@ async function visit(i,rules) {
       if(q.url()==="https://tabtourist.com/"&&q.isNavigationRequest()&&!q.frame().parentFrame())return route.fulfill({contentType:"text/html",body:'<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0">'});
       return ++count<=680&&bytes<124000000&&allowed(q,site)?route.continue():route.abort();
     });
-    const p=await ctx.newPage();p.setDefaultTimeout(19000);
+    const p=await ctx.newPage();p.setDefaultTimeout(11000);
     p.on("popup",q=>q.close().catch(()=>{}));
     p.on("response",s=>{
       const headers=s.headers();bytes+=Number(headers["content-length"])||0;
@@ -44,11 +44,11 @@ async function visit(i,rules) {
     await f.waitForLoadState("domcontentloaded",{timeout:3200}).catch(()=>{});await pause(4300);
     async function state(){
       const {canvas,menu,account,loading,blocked,loadError}=await f.evaluate(inspect);
-      return {canvas,menu,account,loading,blocked,loadError,title:(await f.title()).slice(0,90),text:account?undefined:(await f.locator("body").innerText()).replace(/\s+/g," ").slice(0,720)};
+      return {canvas,menu,account,loading,blocked,loadError,title:(await f.title()).slice(0,90),text:account?undefined:(await f.locator("body").innerText()).replace(/\s+/g," ").slice(0,1550)};
     }
     row.before=await state();
     const shot=async(label)=>{
-      const frame=await p.screenshot({type:"jpeg",quality:38,timeout:25500});
+      const frame=await p.screenshot({type:"jpeg",quality:38,timeout:23000});
       const data=frame.toString('base64');
       for(let j=0;j<data.length;j+=6800)console.log("SCENE "+i+" "+label+" "+(j/6800)+" "+data.slice(j,j+6800));
     };
@@ -66,58 +66,50 @@ async function visit(i,rules) {
       const b=await button.boundingBox();if(!b)return;
       await holdTouch(b.x+b.width/2,b.y+b.height/2,ms)
     };
-    if(row.http!==200||row.before.blocked)return;
+    const advisory=async x=>x.canvas&&!x.account&&x.loadError&&await f.evaluate(()=>{
+      const t=document.body.innerText||'';
+      return t.includes('Slow? Turn on hardware acceleration in your browser.')&&!!document.querySelector("button[data-action='free']")&&!document.querySelector('input,textarea,form')&&!/no 3d graphics|files are missing|reload the page|blocked|captcha|access denied|failed to|verify (you|your)/i.test(t)
+    });
+    if(row.http!==200||row.before.account||row.before.blocked&&!await advisory(row.before))return;
     if(row.before.loading)await pause(6000);
     row.ready=await state();
-    if(row.ready.blocked)return;
+    if(row.ready.blocked&&!await advisory(row.ready))return;
     const buttons=()=>f.locator('button:visible,[role=button]:visible,a[href]:visible').evaluateAll(els=>els.slice(0,30).map(e=>[e.id,e.innerText.trim().slice(0,40),e.getAttribute("aria-label")?.slice(0,40)]));
-    row.labels=await buttons();
-    const pressAct=async el=>{
-      if(!await el.evaluate(e=>!e.closest("a,form")))return;
-      const b=await el.boundingBox();if(!b)return;
-      const x=b.x+b.width/2,y=b.y+b.height/2;
-      if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y)
-    };
-    if(i===0){
-      if(!await f.locator("#start").isVisible())return;
-      const quality=f.locator("button#quality");
-      for(let j=0;j<3&&await quality.isVisible();j++){
-        if(/low|lite|performance|eco/i.test(await quality.innerText()))break;
-        await pressAct(quality);await pause(400)
+    if (i===1) {
+      const ride=f.locator('button[data-action="free"]:visible').first(),gas=f.locator('button[data-t="up"]:visible').first();
+      await ride.waitFor({state:'visible',timeout:40000}).catch(()=>{});
+      row.ready=await state(); row.advisory=await advisory(row.ready); if(row.ready.blocked&&!row.advisory)return;
+      row.labels=await buttons();
+      if(!await ride.isVisible()){await shot("menu");return}
+      const press=async b=>{if(!await b.evaluate(e=>!e.closest("a,form")))throw Error("non-game element");const box=await b.boundingBox();if(!box)return;const x=box.x+box.width/2,y=box.y+box.height/2;if(!await b.evaluate(e=>{const b=e.getBoundingClientRect();return e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))}))throw Error("button not visible");if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y)};
+      row.start="Free ride";await press(ride);
+      const guest=f.locator('button[data-action="free"]:visible').filter({hasText:/^Play without X$/i}).first();
+      await guest.waitFor({state:'visible',timeout:8500}).catch(()=>{});
+      if(await guest.isVisible()){
+        const gate=await state();
+        if(gate.blocked||gate.account||!gate.text?.includes('Before you ride')||await f.locator('input:visible,form:visible,textarea:visible').count())return;
+        await press(guest);row.guest='Play without X';
       }
-      row.quality=await state();
-      if(row.quality.blocked)return;
-      await pressAct(f.locator("button#start"));row.start="Deploy";await pause(5200);
-      row.active=await state();if(row.active.blocked||!row.active.canvas)return;
-      row.activeLabels=await buttons();
-      await shot("arena").catch(()=>{});
-      if(touch){
-        row.input="swipe left thumb up";await holdTouch(76,728,3000,4,-72);
-      }else{
-        row.input="W and fire";await p.mouse.move(340,162);await p.mouse.down();await holdKey("w",3800);await p.mouse.up()
-      }
-      row.after=await state();if(row.after.blocked)return;
-      await shot("moved");return;
-    }
-    if(i===2){
-      await pause(11000);row.ready=await state();if(row.ready.blocked)return;
-      const start=f.locator("#sdr-btn-play");
-      if(!await start.isVisible()){await shot("missing");return}
-      await pressAct(start);row.start="Start shift";await pause(7000);await f.getByText("Start shift",{exact:true}).waitFor({state:"hidden",timeout:29000}).catch(()=>{});await pause(4000);
-      row.active=await state();if(row.active.blocked||!row.active.canvas)return;
-      row.activeLabels=await buttons();
-      await shot("aqueduct").catch(()=>{});
-      if(touch){
-        const right=f.getByRole('button',{name:/^right$|move right|^→$/i}).first();
-        if(await right.isVisible()){
-          const b=await right.boundingBox();row.input="Right";if(b)await holdTouch(b.x+b.width/2,b.y+b.height/2,9300)
-        }else{
-          const jump=f.getByRole("button",{name:/^jump$/i}).first();
-          if(await jump.isVisible()){row.input="Jump";await pressAct(jump)}
-          else {row.input="aim";await p.touchscreen.tap(232,350)}
+      const speed=f.locator('[data-k="speed"]:visible').first();await speed.waitFor({state:"visible",timeout:49000}).catch(()=>{});
+      await pause(2900);row.active=await state();if(row.active.blocked)return;row.activeLabels=await buttons();
+      if(!await speed.isVisible()){await shot("wait");return}
+      row.speed0=await speed.textContent();row.kmh=[];
+      if(touch) {
+        const b=await gas.boundingBox({timeout:15000});
+        if(!b||!await gas.evaluate(e=>{const b=e.getBoundingClientRect();return !e.closest('a,form')&&e.getAttribute("aria-label")==="Gas"&&e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2))}))return;
+        row.input="Gas";await p.touchscreen.touchStart(b.x+b.width/2,b.y+b.height/2);
+      }else{row.input="W";await p.keyboard.down("w")}
+      try {
+        for(let j=0;j<27;j++){
+          await pause(1900);
+          if(!await speed.isVisible()) break;
+          row.kmh.push((await speed.textContent()).slice(0,9));
+          if(Number(row.kmh.at(-1))>7)break;
         }
-      }else{row.input="ArrowRight and C";await holdKey("ArrowRight",3600);await p.keyboard.press("c")}
-      await pause(600);row.after=await state();if(!row.after.blocked)await shot("moved").catch(()=>{});if(!row.after.blocked&&await f.locator("#sdr-t-fire").isVisible()){await pressAct(f.locator("#sdr-t-fire"));await pause(2400);row.fire=await state();if(!row.fire.blocked)await shot("fire")}return;
+        row.after=await state();
+        if(!row.after.blocked&&!row.after.account)await shot(touch?"touch":"desktop");
+      }finally{if(touch)await p.touchscreen.touchEnd();else await p.keyboard.up('w')}
+      return
     }
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
