@@ -75,7 +75,7 @@ test("shared trips travel between creator fragments and pinned paths without los
 });
 
 const source=file=>readFileSync(require.resolve("../"+file),"utf8");
-function shell(opener,storage){
+function shell(opener,storage,coarse=false){
   const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
   function node(){
     return {
@@ -96,7 +96,7 @@ function shell(opener,storage){
     createElement(){return {...node(),contentWindow:{},contentDocument:{body:node(),createElement:node}};},
     querySelectorAll:sel=>sel==="[data-scope]"?[{...node(),dataset:{scope:"live"}}]:[],querySelector:()=>node()};
   document.activeElement=document.body;
-  const window={...node(),navigator:{webdriver:true},matchMedia:()=>({matches:false})};
+  const window={...node(),navigator:{webdriver:true},matchMedia:q=>({matches:coarse && q==="(pointer: coarse)"})};
   window.localStorage=storage;
   const history={replaceState(_state,_title,value){location.href=value;}};
   const html="<html><head></head><body>Test world</body></html>";
@@ -214,3 +214,46 @@ for (const first of [pins[0],creators[0].id]) {
     assert.equal(screen.children[0],frame,"game frame was replaced");
   });
 }
+
+const catalog=require("../scripts/live-worlds.cjs").inputs().worlds;
+const touchPool=pins.concat(creators.filter(a=>(a.supplement||catalog.find(w=>w.id===a.id)).phone==="touch").map(a=>a.id));
+
+test("touch opens and shuffles only marked worlds but preserves explicit starts and Back",async()=>{
+  const values=new Map(),store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+  const opened=touchPool.map(()=>shell(undefined,store,true).$("player").dataset.world);
+  assert.deepEqual(new Set(opened),new Set(touchPool));
+  const excluded=creators.find(a=>!touchPool.includes(a.id)).id;
+  const {$,mounted}=shell(excluded,store,true);
+  const current=()=>$("player").dataset.world;
+  assert.equal(current(),excluded);
+  await mounted();
+  $("liveNext").onclick();
+  assert(touchPool.includes(current()));
+  await mounted();
+  $("livePrev").onclick();
+  assert.equal(current(),excluded);
+  const tour=shell(undefined,store,true);
+  for(let lap=0;lap<2;lap++){
+    const drawn=[];
+    for(let i=0;i<touchPool.length;i++){
+      drawn.push(tour.$("player").dataset.world);
+      await tour.mounted();
+      tour.$("liveNext").onclick();
+    }
+    assert.deepEqual(new Set(drawn),new Set(touchPool));
+  }
+});
+
+test("touch random originals skip unverified and desktop entries",()=>{
+  const {$}=shell(pins[0],undefined,true);
+  const allowed=new Set(catalog.filter(w=>w.phone==="touch").map(w=>new URL(w.url).href));
+  const link=$("randomOriginal"), count=+$("randomCount").textContent, seen=new Set();
+  assert(count>0 && count<=allowed.size);
+  for(let i=0;i<count;i++){
+    $("leave").onclick();
+    assert(allowed.has(link.href) && !seen.has(link.href));
+    seen.add(link.href);
+    link.events.click({type:"click"});
+    $("close").onclick();
+  }
+});

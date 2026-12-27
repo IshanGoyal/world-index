@@ -27,7 +27,7 @@ The build writes one set of Open Graph and large card tags per destination into 
 
 ## Switching worlds
 
-After the initial selection, the homepage shuffles all currently eligible destinations, including creator games. It reserves one destination at a time and keeps up to 100 visits in memory for Back. Creator links use #world= followed by the approved ID. A creator can handle Tab internally, so the parent keeps Next world visible. On eligible connections the browser may preconnect to the next approved host, but no creator frame runs until that game is selected. Open Controls for instructions, retry and the original link. On a slow connection the strip shows a moving line and then “Still loading”. Only an error or an expired review opens the panel automatically. On touchscreens, desktop-only games offer **Touch games** to browse the current Play here and Touch matches. Leaving that view restores the previous directory search and filters. The full shuffle stays available. A frame load event only measures navigation.
+Both the initial draw and Next use the full eligible pool on desktop. With a coarse primary pointer they draw from tested tour builds and creators marked touch. Random uses touch-rated originals on those devices. Explicit choices, shared links and Back retain full access to approved games. It reserves one destination at a time and keeps up to 100 visits in memory for Back. Creator links use #world= followed by the approved ID. A creator can handle Tab internally, so the parent keeps Next world visible. On eligible connections the browser may preconnect to the next approved host, but no creator frame runs until that game is selected. Open Controls for instructions, retry and the original link. On a slow connection the strip shows a moving line and then “Still loading”. Only an error or an expired review opens the panel automatically. On touchscreens, desktop-only games offer **Touch games** to browse the current Play here and Touch matches. Leaving that view restores the previous directory search and filters. A frame load event only measures navigation.
 
 Run the [random tour checks](../tests/random-tour.md) for both input methods and the [directory tests](../tests/council-browser.cjs) for responsive layouts.
 
@@ -90,7 +90,7 @@ Islamabad terrain attribution from the creator
 
 ### Coverage checks
 
-Keep unillustrated entries available by title, place and creator. A card only receives an image once its local file has decoded. A broken or undersized image moves the entry into the compact list. External launches retain their diagonal arrow.
+The directory uses original AI-illustrated travel posters for games without a reviewed screenshot. These are lazy-loaded editorial covers. They never enter the screenshot inventory, game player or capture evidence. Reviewed screenshots take priority. Failed images keep their slot. External entries without a cover remain searchable and expand below the gallery. External launches retain their diagonal arrow.
 
 For an in-player addition, use Node with Playwright and a local server on port 8023. Run `node tests/capture-playable.cjs` to produce candidates for the missing games. Inspect the actual scene and attribution before adding its WebP to `play/art/` and its ID to `play/art.js`. Reject loading screens, unrelated art, errors and blank renders.
 

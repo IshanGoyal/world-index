@@ -8,7 +8,7 @@ Run from the repository root. The command uses the approval snapshot at the most
 | `node tests/random-tour-browser.cjs` | Requires Playwright and Chromium. Tests the shell with synthetic pins and cross-origin fixture buttons. No server or public network needed. |
 | `node tests/random-tour-browser.cjs --mirror` | For isolated gameplay CI with a matching prior mirror build in `dist/_worlds/`. Uses verified local pins and the same synthetic creator frames. |
 
-Each device profile covers two complete forward laps from a known opener, followed by one full lap backward. Desktop uses real Tab and Shift+Tab. The second lap clicks the sole focusable element inside each creator fixture before moving on. The phone profile uses touch controls. Frames that consume Tab internally still need a visible Next button.
+Each device profile covers two complete forward laps from a known opener, followed by one full lap backward. Desktop uses real Tab and Shift+Tab. The second lap clicks the sole focusable element inside each creator fixture before moving on. The phone profile uses touch controls across the touch-compatible subset. All approved creators also get explicit launch and resume tests on both profiles in hosted-browser.cjs. Frames that consume Tab internally still need a visible Next button.
 
 Each switch must finish in **less than 2,000 ms**. The stopwatch starts before the input command, so it includes focus transfer and test-driver overhead. It stops at the selected pin’s fresh `world-ready` signal with the loader hidden and iframe visible, or at a matching visible fixture control rendered inside the selected creator frame. Cold page navigation is excluded. The test never treats an iframe load, preview image or loading screen as a ready game.
 
