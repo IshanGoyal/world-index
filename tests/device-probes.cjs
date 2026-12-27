@@ -16,13 +16,13 @@ const starts={
   "19db5f93604c":/^Ride$/i,"ad68fceb7beb":/^Start riding$/i,"ec06ea8e9719":/^Free flight$/i,
   "7da681e56ba3":".start","b34a5e54cfd5":"#startScreen","acc26c5ac5f7":/^Start$/i,
   "80da6175ed3d":/^Play$/i,"b76b7276fa0e":/^Start (the )?engine$/i,
-  "ea7dbffeecda":"#btnFreeRoam","f4df86ff8d70":/^Salt Caldera$/i,
-  "a78044091925":/^First Crossing$/i,"554076d38d45":/^(Jogar|Começar|Entrar na lagoa)$/i
+  "ea7dbffeecda":"#btnPlay","f4df86ff8d70":/^Salt Caldera$/i,
+  "a78044091925":/^(First Crossing|Play)$/i,"554076d38d45":/^(Jogar|Começar|Entrar na lagoa|Pegar a vara)$/i
 };
 // A command must create a new visible result within the same document.
 // Never treat pre-existing control instructions as evidence.
 const commands={
-  "9da46753e5fd":[/^Fly(?: P)?$/i,/0\s*\/\s*50/,"p"],
+  "9da46753e5fd":[/^Fly(?: P| a plane)?$/i,/0\s*\/\s*50/,"p"],
   "78bda92a7b2b":[/^Ding$/i,/Puzzled/i],
   "3cea76e8b96a":[/^Explore store$/i,/Store map/i],
   "521b762c406f":[/^Map(?: \(M\))?$/i,/NOT VISITED|LANDMARKS|Close map/i,"m"],
@@ -32,11 +32,10 @@ const commands={
   "19db5f93604c":[/^Open the map$/i,/Destinations|Resume ride/i,"m"],
   "ad68fceb7beb":[/^Map and places$/i,/Ride from here/i,"m"],
   "ec06ea8e9719":[/^Soar$/i,/THERMAL ASSIST/i],
-  "8d4664dc526e":[/^Map( M)?$/i,/Close map|Fast travel|Landmarks/i,"m"],
+  "8d4664dc526e":[/^Map( M)?$/i,/Close map|Fast travel|Landmarks|University Park.*Zoom/i,"m"],
   "a823bd2c501a":[/^Map( M)?$/i,/Close map|Resume walk|Fast travel/i,"m"],
   "0edb36d819f1":[/^Map( M)?$/i,/Close map|Fast travel|Landmarks/i],
   "a16ee7a62ec1":[/^Map|^Mapa/i,/Close map|Cerrar mapa|Destinations|Destinos|Fast travel/i,"g"],
-  "a7597db7f759":[/^Cruise$/i,/Cruise (on|enabled|active)/i,"Space"],
   "47990716abb4":[/^Take a tour$/i,/Stop tour|End tour|Exit tour|Stop the tour/i],
   "35b3b6dcfb42":["#lightButton.button",/stoke fire/i],
   "6766f90ccc89":[/^Heart$/i,/ventricle|atrium|cardiovascular/i],
@@ -44,7 +43,6 @@ const commands={
   "7da681e56ba3":[/^地图$/,/关闭地图|当前位置/],
   "c81cd424aab1":[/^Vue aérienne$/i,/Vue au sol|Quitter la vue aérienne/i,"v"],
   "e3a013f0e138":[/^Map$/i,/Close map|Fast travel/i],
-  "ea7dbffeecda":[/^Solar array$/i,/SOLAR ARRAY DEPLOYING|SOLAR ARRAY DEPLOYED/i,"t"],
   "0223f3dbc967":[/^Water$/i,/Water selected/i],
   "b76b7276fa0e":[/^Fly$/i,/BARREL ROLL/i,"Space"],
 };
@@ -555,47 +553,98 @@ async function check(frame,game,mobile) {
       await frame.locator("#nvg.on").waitFor({...budget,state:"attached"});return true;
   }
   await prepareProbe(frame,game,mobile);
+  if(starts[game.id]&&!opened.has(frame)){
+    const button=target(frame,starts[game.id]);
+    await button.waitFor({state:"visible",timeout:6500}).catch(()=>{});
+    await prepareProbe(frame,game,mobile);
+  }
+  // Keep one uninterrupted gesture until the reviewed in-game indicator
+  // changes. An active-looking button or a motionless speedometer fails.
+  const gesture=(key,el,until,delta)=>mobile?touchHold(frame,el,until,delta):press(frame,key,until);
+  const text=re=>frame.getByText(re).first();
+  const observed=async(fn,arg=null,timeout=6800)=>{
+    const state=await frame.waitForFunction(fn,arg,{timeout});
+    await state.dispose();return true;
+  };
+  const accelerate=async (key,el,delta)=>{
+    await observed(()=>/\b0(?:\.0+)?\s*(?:km\/h|kmh|kph|mph)\b/i.test(document.body.innerText));
+    return gesture(key,el,()=>observed(()=>/\b[1-9]\d*\s*(?:km\/h|kmh|kph|mph)\b/i.test(document.body.innerText)),delta);
+  };
   switch(game.id){
     // New entries are direct probes only until the next reviewed pair
     // of reports. A launch button alone cannot establish playability.
-    case "3541ecddd2fd":
-      if(!mobile)return speed(frame,"w");
-      await click(/^Drop in$/i);
-      await visible(/^Tuck$/i);
-      await click(/^Tuck$/i);
-      return false; // Need the skier's velocity on touch.
+    case "3541ecddd2fd":{
+      if(mobile)await click(/^Drop in$/i);else await press(frame,"t");
+      await observed(()=>/\b\d+\s*km\/h/i.test(document.body.innerText));
+      const start=await frame.evaluate(()=>Number(document.body.innerText.match(/\b(\d+)\s*km\/h/i)?.[1]));
+      if(!mobile){
+        await hold(frame,"w",1250);await press(frame,"Escape");
+        return observed(()=>/Gate race\s+On hold/i.test(document.body.innerText));
+      }
+      // Confirm response to braking, since downhill acceleration is automatic.
+      return touchHold(frame,text(/^Skid$/i),()=>observed(v=>Number(document.body.innerText.match(/\b(\d+)\s*km\/h/i)?.[1])<v,start));
+    }
     case "d9504b65bcec":
-      if(mobile)return false;
-      if(await frame.getByText(/^Fast travel$/i).first().isVisible())return false;
-      await press(frame,"m");
-      await frame.getByText(/^Fast travel$/i).first().waitFor(budget);return true;
+      await text(/Enter Vikram/i).waitFor({state:"visible",timeout:12500});
+      if(mobile)await act(text(/Enter Vikram/i),true);
+      if(mobile)await click(/Open city map/i);else await press(frame,"m");
+      await act(text(/^Paltan Bazaar$/i),mobile);
+      return observed(()=>/Paltan Bazaar\s+\d{1,2}:\d{2}\s+(?:WALK|DRIVE)/i.test(document.body.innerText));
     case "e1430a32a099":
       if(mobile || !opened.has(frame))return false;
       await press(frame,"3");
       return speed(frame,"w");
-    case "dc5cdf16edc7":
-      if(mobile)return false;
-      await hold(frame,"Space",850);
-      return false; // No reviewed height signal.
-    case "6c67e2ca5074":
-      if(mobile){await click(/^Play$/i);return false;}
-      await click(/^Ride Mobi$/i);
-      return speed(frame,"ArrowUp");
+    case "dc5cdf16edc7":{
+      if(mobile)await click('[data-act="start"]');else await press(frame,"Space");
+      await observed(()=>Number(document.querySelector("#rAlt")?.innerText)===1);
+      return gesture("Space",frame.locator("#gl"),()=>observed(()=>
+        Number(document.querySelector("#rAlt").innerText)>=2&&Number(document.querySelector("#rClimb").innerText)>0),[80,-70]);
+    }
+    case "6c67e2ca5074":{
+      if(await text(/Mobi unlocked/i).isVisible())return false;
+      await act(text(/^Ride Mobi$/i),mobile);
+      return observed(()=>/Mobi unlocked.*3\.3/i.test(document.body.innerText));
+    }
     case "a947f6997c9d":
-      if(mobile){await click(/^omw$/i);return false;}
-      await press(frame,"Enter");
-      return speed(frame,"w");
+      if(mobile)await act(text(/^omw$/i),true);else await press(frame,"Enter");
+      return accelerate("w",frame.locator('[class*="pad" i]:visible,[id*="pad" i]:visible').first(),[0,-80]);
     case "d968ef881ffb":{
       if(!opened.has(frame))return false;
-      const advance=target(frame,/^Continue$/i);
-      if(await advance.isVisible())return false;
-      if(mobile)await click(/^Talk$/i);else await press(frame,"e");
-      await advance.waitFor(budget);return true;
+      await text(/Talk.*Mira/i).waitFor({state:"visible",timeout:12500});
+      if(await text(/After the shift/i).isVisible())return false;
+      if(mobile)await act(text(/Talk.*Mira/i),true);else await press(frame,"e");
+      return observed(()=>/After the shift|\+\s*4 coins/i.test(document.body.innerText));
     }
     case "9223373b6de0":
       if(!opened.has(frame))return false;
-      if(mobile){await click(/^GO$/i);return false;}
-      return speed(frame,"w");
+      if(!mobile)await press(frame,"Space");
+      return accelerate("w",frame.locator('[data-key="ArrowUp"]'));
+    case "ea7dbffeecda":
+      await frame.locator("#cardGo").waitFor({state:"visible",timeout:9700});
+      await click("#cardGo");
+      if(await text(/solar array deploy/i).isVisible())return false;
+      if(mobile)await click('button[data-k="KeyT"]');else await press(frame,"t");
+      return observed(()=>/solar array deploy(?:ing|ed)/i.test(document.body.innerText));
+    case "19db5f93604c":
+    case "a7597db7f759":
+      return accelerate("w",text(/^Pedal$/i));
+    case "ad68fceb7beb":{
+      const stick=frame.locator('[aria-label*="steer" i]:visible,[class*="joystick" i]:visible,[id*="stick" i]:visible').first();
+      return accelerate("w",stick,[0,-65]);
+    }
+    case "a16ee7a62ec1":
+      if(!mobile)break;
+      await act(text(/Get in the car/i),true);
+      return accelerate("w",text(/^Gas$/i));
+    case "c81cd424aab1":{
+      await observed(()=>/\b13\s*m\b/i.test(document.body.innerText));
+      const stick=frame.locator('[class*="joystick" i]:visible,[class*="stick" i]:visible,[id*="stick" i]:visible').first();
+      return gesture("w",stick,()=>observed(()=>/\b1[45]\s*m\b/i.test(document.body.innerText)&&!/\b13\s*m\b/i.test(document.body.innerText)),[0,-60]);
+    }
+    case "e3a013f0e138":
+      if(mobile)return false;
+      await observed(()=>/\b15\s*m\b/i.test(document.body.innerText));
+      return press(frame,"w",()=>observed(()=>/\b(?:1[01234]|[5-9])\s*m\b/i.test(document.body.innerText)&&!/\b15\s*m\b/i.test(document.body.innerText)));
     case "5792634e6849":return puzzle(frame,mobile);
     case "973a4e308ee5":
       return sortOne(frame,mobile);
@@ -620,10 +669,9 @@ async function check(frame,game,mobile) {
       await frame.locator("#wname").filter({hasText:/KS-12 PUMP/}).waitFor(budget);
       return true;
     case "91d6ec148314":
-      if(mobile)return false;
-      await target(frame,"#speed").waitFor({state:"visible",timeout:5000});
+      await target(frame,"#speed").waitFor({state:"attached",timeout:8000});
       if(Number(await frame.locator("#speed").innerText(budget))!==0)return false;
-      await press(frame,"w",()=>frame.waitForFunction(()=>Number(document.querySelector("#speed")?.innerText)>1,null,{timeout:5000}));return true;
+      return gesture("w",frame.locator('[data-hold="throttle"]'),()=>observed(()=>Number(document.querySelector("#speed")?.innerText)>1));
     case "78c8183ba14d":{
       const can=frame.locator("canvas:visible").first();
       if(await frame.getByText(/Lifting|Collected/i).first().isVisible())return false;
@@ -646,27 +694,43 @@ async function check(frame,game,mobile) {
       finally {await frame.page().mouse.up();}
       return true;
     }
-    case "40d23613bf27":case "a7597db7f759":case "f4df86ff8d70":
-      if(mobile)return false;
-      if(game.id==="f4df86ff8d70")await press(frame,"Space");
+    case "f4df86ff8d70":
+      if(mobile)return accelerate("w",target(frame,/^Throttle$/i));
+      await press(frame,"Space");
+      return speed(frame,"w");
+    case "40d23613bf27":
+      if(mobile){
+        await act(text(/^Systems$/i),true);
+        if(await text(/^Takeoff$/i).isVisible())return false;
+        await act(text(/Scout Rotorcraft/i),true);
+        return observed(()=>/Takeoff/i.test(document.body.innerText));
+      }
       return speed(frame,"w");
     case "dcbb67c3c4d1":{
-      if(mobile)return false;
       const signal=frame.getByText(/^Clinging$/i).first();
       if(await signal.isVisible())return false;
-      await press(frame,"Space",()=>signal.waitFor(budget));
+      await gesture("Space",text(/^Cling$/i),()=>signal.waitFor(budget));
       await signal.waitFor({...budget,state:"hidden"});return true;
     }
     case "ea525ea1ee97":{
-      if(mobile)return false;
       const objective=frame.getByText(/go to the kitchen|head to the kitchen|walk to the kitchen/i).first();
       if(await objective.isVisible())return false;
-      await press(frame,"f");await frame.page().waitForTimeout(350);await press(frame,"f");
-      await objective.waitFor(budget);return true;
+      if(mobile){
+        await act(text(/^Begin$/i),true);
+        await text(/Get out of bed/i).waitFor(budget);
+        await act(frame.locator("canvas:visible").first(),true);
+      }else{
+        await press(frame,"f");await frame.page().waitForTimeout(350);await press(frame,"f");
+      }
+      return observed(()=>/head down to the kitchen|go to the kitchen|head to the kitchen|walk to the kitchen/i.test(document.body.innerText));
     }
     case "34ff8537d734":{
       await click(/^Fly$/i);await click(/^Here in the air$/i);await click(/^Plane$/i);
-      if(mobile)return false;
+      if(mobile){
+        await observed(()=>/\b45\s*m\b/i.test(document.body.innerText));
+        const stick=frame.locator('[class*="stick" i]:visible,[id*="stick" i]:visible,[aria-label*="pitch" i]:visible').last();
+        return touchHold(frame,stick,()=>observed(()=>/\b4[6789]\s*m\b/i.test(document.body.innerText)),[0,52]);
+      }
       const bank=frame.getByText(/(?:[1-9]\d?|1[0-7]\d)°\s*(?:right|R)\b/i).first();
       if(await bank.isVisible())return false;
       await press(frame,"d",()=>bank.waitFor(budget));return true;
