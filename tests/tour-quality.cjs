@@ -10,7 +10,7 @@ test("the public tour matches the scores, technical checks and delivery routes",
   assert.equal(encode(select(rows)),fs.readFileSync(require.resolve("../src/tour-picks.js"),"utf8"));
   const approved=new Set(games.map(w=>w.id));
   const reviewed=new Set(rows.map(w=>w.id));
-  // Fresh intake can launch directly while awaiting an editorial score.
+  // A newly approved frame still needs gameplay evidence.
   for(const id of approved)if(!reviewed.has(id))
     assert(!picks.desktop.includes(id) && !picks.touch.includes(id));
   for(const row of rows)if(!approved.has(row.id)){
@@ -19,12 +19,15 @@ test("the public tour matches the scores, technical checks and delivery routes",
   }
   assert.equal(reviewed.size,rows.length);
   for(const device of ["desktop","touch"]){
+    assert.deepEqual(picks[device],rows.filter(row=>approved.has(row.id) && !row.arcade &&
+      row[device].outcome==="interaction-confirmed" && row[device].route===routes[device][row.id]).map(row=>row.id));
     for(const id of picks[device]){
       const row=rows.find(r=>r.id===id);
       assert(!picks.arcade.includes(id));
       assert.equal(row[device].outcome,"interaction-confirmed");
-      assert(row[device].score>=80);
-      for(const change of [{arcade:true},{place:3},{craft:3},{agency:2},{originality:2},
+      for(const change of [{place:0},{craft:0},{agency:0},{originality:0}])
+        assert(rate({...row,...change},device,routes).featured);
+      for(const change of [{arcade:true},
         {[device]:{outcome:"render-only"}},{[device]:{...row[device],route:"other"}}])
         assert(!rate({...row,...change},device,routes).featured);
     }

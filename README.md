@@ -1,16 +1,12 @@
 # Tab Tourist
 
-[Browse 450 worlds](https://tabtourist.com/catalog.html) · [Open source](https://tabtourist.com/catalog.html#open=1) · [How we check sources](SOURCES.md)
+[Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/) · [Arcade](https://tabtourist.com/#arcade) · [Device checks](review/tour-quality.md)
 
-[See the 193 latest listings](https://tabtourist.com/#new) · [Play the tour](https://tabtourist.com/#play). The player offers 118 titles, including 47 worlds and 71 [Arcade games](https://tabtourist.com/#arcade). The December 27 review qualifies 28 worlds for desktop shuffle and 27 for touch. [Review the scores](https://github.com/IshanGoyal/world-index/blob/main/review/tour-quality.md). The detailed catalog and the in-player roster overlap. The tour also includes independently reviewed creator games that have no separate entry in the detailed index. The live count changes as reviews expire or games become unavailable. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
+The December 27 review cleared 41 desktop worlds and 41 touch worlds, 44 distinct destinations in all. The homepage, search, globe and rankings show the same worlds available to shuffle on your device. A review may expire or a host may go offline.
 
-[Explore the map](https://tabtourist.com/#map). The two biggest clusters are [San Francisco](https://tabtourist.com/#map=san-francisco) with 15 worlds and [New York City](https://tabtourist.com/#map=new-york-city) with 12. Pick any dot or place to see its games. Search and filters update the map too.
+Choose **Random** or press **Tab** from the empty homepage search. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **Escape** opens search and **Resume** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. **Controls** includes the original link.
 
-The homepage opens a game immediately. Press **Tab** or **Next world** to travel and **Shift+Tab** to retrace your visits. Switching games starts a fresh session. Press **Escape** or choose the mascot to search, filter and view your passport. **Resume** returns to the same running game.
-
-The directory shows **In the shuffle** first. Automatic trips require a passing editorial review and a confirmed interaction on that device. You can still pick other reviewed games from the directory. Creator games run in sandboxed frames and connect directly to their hosts. Choose **Controls** for instructions, retry and the original link. If a game captures Tab, use **Next world**. Only local games confirm startup and earn passport stamps. A diagonal arrow opens the original site separately. The directory’s **Random** link opens a featured original in a new tab without repeating a pick until you cycle through the catalog.
-
-[Map, source filters and rankings](https://tabtourist.com/catalog.html#map) remain available in the detailed index.
+The [source index](https://tabtourist.com/catalog.html) retains 450 catalog listings for review, including sites that cannot run inside the player. Some approved games come from separately reviewed creator submissions. The [inventory](review/coverage-20261227.csv) reconciles both sets.
 
 ## Find a world from the part you remember
 

@@ -39,15 +39,13 @@
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
   const failedHere=new Set();
-  const mix=Travel.mixer(byId,{
-    pins:ids,
-    canPrime:()=>player.canPrime?.(),
-    startersForDevice:()=>coarse.matches ? Travel.starters.touch : Travel.starters.desktop
-  });
+  // Device-specific history can be unavailable in private windows.
+  let storage;
+  try {storage=window.localStorage;} catch {}
   function launchError(id){
     if(!document.hidden && window.navigator?.onLine!==false && !LiveTour.paused().includes(id)) {
       failedHere.add(id);
-      mix.failed(id);
+      rendered=false;
     }
   }
   const hosted = hasHosted
@@ -74,11 +72,10 @@
   const unavailable=w=>w.status==="paused" || (hasHosted && HostedPlayer.unavailable(w.url));
   const playable = w => live(w) || hosted.has(w.id);
   function refreshCount() {
-    const count=worlds.filter(playable).length;
+    const count=worlds.filter(inTour).length;
     $("leave").setAttribute("aria-description",count+" playable worlds");
     $("playHereCount").textContent=count;
   }
-  refreshCount();
   let corrected=false, searchTimer;
   const search = Travel.search(worlds,WorldSearch,value=>{corrected=value;});
   function reportSearch(){
@@ -96,23 +93,81 @@
   const activity=$("activity");
   const filters = [...document.querySelectorAll("[data-scope]")];
   const playFilter = filters.find(b=>b.dataset.scope==="live");
-  // All pinned builds exercise touch controls in tests/browser.cjs. When a
-  // build is paused the tile opens the original, so its own rating applies.
+  const arcadeFilter=filters.find(b=>b.dataset.scope==="arcade");
   const scopes = {
-    external:w=>!playable(w),
-    live:playable, touch: w => playable(w) ? Travel.qualified(w.id,true) : !unavailable(w) && w.phone === "touch",
+    live:playable, touch:w=>Travel.qualified(w.id,true),
+    arcade:w=>Travel.isArcade(w.id),
     multi: w => !!w.multi,
     new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
   // Use primary input, not width. A narrow desktop still gets the full tour.
   const coarse=matchMedia("(pointer: coarse)");
-  // Device checks govern the controls and filters. Only featured titles can
-  // enter the tour, including warmup. Direct choices remain available.
-  const canDraw=w=>!!w && !failedHere.has(w.id) && Travel.isFeatured(w.id,coarse.matches);
+  // Search, rankings, globe and the random deck use one device policy.
+  const canDraw=w=>!!w && !failedHere.has(w.id) && !unavailable(w) && Travel.isFeatured(w.id,coarse.matches);
+  const inTour=w=>canDraw(w) && playable(w);
+  const inArcade=w=>Travel.isArcade(w.id) && !failedHere.has(w.id) && !unavailable(w) &&
+    playable(w) && Travel.qualified(w.id,coarse.matches);
+  refreshCount();
   const creatorPool=()=>hosted.ids().filter(id=>canDraw(byId.get(id)));
   const scroll = $("scroll");
   let active, timer, suggestion="", selected=-1, rows=[], rendered=false, savedTop=0;
   const model=$("model"), source=$("source");
+  const picker=$("modelPicker"), menu=$("modelMenu");
+  const options=[...menu.querySelectorAll("button")];
+  function syncModel(){
+    for(const option of options){
+      const selected=option.value===model.value;
+      option.setAttribute("aria-checked",String(selected));
+      if(selected){
+        $("modelLabel").textContent=option.textContent;
+        model.setAttribute("aria-label","Built with, "+option.textContent);
+      }
+    }
+    model.classList.toggle("filtered",!!model.value);
+  }
+  function closePicker(){
+    menu.hidden=true;
+    model.setAttribute("aria-expanded","false");
+  }
+  function openPicker(option){
+    menu.hidden=false;
+    model.setAttribute("aria-expanded","true");
+    option.focus();
+  }
+  model.onclick=()=>{
+    if(menu.hidden)openPicker(options.find(o=>o.value===model.value) || options[0]);
+    else closePicker();
+  };
+  for(const option of options)option.onclick=()=>{
+    model.value=option.value;
+    closePicker();
+    render();
+    model.focus({preventScroll:true});
+  };
+  picker.onkeydown=e=>{
+    if(e.ctrlKey || e.metaKey || e.altKey || e.isComposing)return;
+    const i=options.indexOf(document.activeElement);
+    if((e.key==="Escape" || (e.key==="Tab" && e.shiftKey && i>=0)) && !menu.hidden){
+      closePicker();
+      model.focus({preventScroll:true});
+    }else if(e.key==="ArrowDown" || e.key==="Home"){
+      openPicker(options[e.key==="Home"?0:(i+1)%options.length]);
+    }else if(e.key==="ArrowUp" || e.key==="End"){
+      openPicker(options[i<=0 || e.key==="End"?options.length-1:i-1]);
+    }else if(/^[a-z]$/i.test(e.key)){
+      const next=options.slice(i+1).concat(options.slice(0,i+1))
+        .find(o=>o.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+      if(!next)return;
+      openPicker(next);
+    }else return;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  function dismissPicker(e){
+    if(!menu.hidden && !picker.contains(e.target))closePicker();
+  }
+  document.addEventListener("pointerdown",dismissPicker,true);
+  document.addEventListener("focusin",dismissPicker);
   const visits=WorldRanking.create();
   const globe=WorldGlobe.create($,world=>{
     // Use the same launch checks and link behavior as the directory row.
@@ -122,9 +177,8 @@
     return (coarse.matches && local.find(scopes.touch)) || local[0] ||
       (coarse.matches && choices.find(scopes.touch)) || choices[0];
   });
-  const sorts=[[$("views"),"total","X post views"],[$("trending"),"day","New X post views in the last 24 hours"]];
+  const sorts=[[$("views"),"total","X post views"],[$("trending"),"day","Trending 24h by new X post views"]];
   let ranking="total", explicitSort=false;
-  model.onchange=()=>render();
   source.onclick=()=>{
     source.setAttribute("aria-pressed",String(source.getAttribute("aria-pressed")!=="true"));
     render();
@@ -148,9 +202,9 @@
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const city=w.country && w.place!==w.name ? w.place : "";
     const caption=[city,w.maker].filter(Boolean).map(plain).join('<span class="separator">·</span>');
-    const n=visits.count(w,displayMode);
-    const metric=n==null?"":(displayMode==="day" && n>0?"+":"")+n.toLocaleString();
-    const measurement=visits.description(w,displayMode);
+    const n=visits.count(w,ranking);
+    const metric=n==null?"":(ranking==="day" && n>0?"+":"")+n.toLocaleString();
+    const measurement=visits.description(w,ranking);
     const hint=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
       (coarse.matches && !scopes.touch(w) ? w.phone==="desktop"?"Desktop only":"Touch unverified":"");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="entry" role="option" ${hint?`title="${plain(hint)}"`:""}>
@@ -205,16 +259,18 @@
     input.setAttribute("aria-activedescendant",current.id);
     current.scrollIntoView({block:"nearest"});
   }
-  let showingSearch=false, displayMode="total";
+  let showingSearch=false, awaitingViews=false;
   function showRows(){
     const count=rows.length;
     showingSearch=!!input.value.trim();
-    results.innerHTML=count?rows.map(tile).join(""):'<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
-    if(count && ranking!==displayMode)
-      results.insertAdjacentHTML("afterbegin",'<div class="pendingRank">No 24-hour comparisons yet. Showing all-time X views.</div>');
+    if(count)results.innerHTML=rows.map(tile).join("");
+    else if(awaitingViews)results.innerHTML=visits.ready()
+      ? '<div class="empty">No 24h data for these worlds yet.<button id="showViews">Show X views</button></div>'
+      : '<div class="empty">Checking 24h views…</div>';
+    else results.innerHTML='<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
     markCurrent();
     globe.update(rows.filter(w=>!unavailable(w) && !w.interstitial && !w.contentAdvisory));
-    $("status").textContent=count+(count===1?" world":" worlds")+" · "+visits.note(displayMode);
+    $("status").textContent=awaitingViews?"":count+(count===1?" world":" worlds")+" · "+visits.note(ranking);
     const matches=$("playHereMatches");
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
     $("playHereCount").hidden=!matches.hidden;
@@ -224,24 +280,36 @@
     rendered=true;
   }
   function render(refining=false) {
+    syncModel();
     updateSort();
     const before=rows;
     const enabled=filters.filter(b=>b.getAttribute("aria-pressed")==="true");
     const selectedActivity=activity.value || "";
     $("tune").classList.toggle("filtered",!!enabled.length || !!selectedActivity);
     activity.classList.toggle("filtered",!!selectedActivity);
-    const filtered=worlds.filter(w=>(catalogById.has(w.id) || hosted.has(w.id)) &&
+    const arcade=enabled.includes(arcadeFilter);
+    // An old shared URL can offer a single creator link. Never mix archived
+    // listings into results when the user edits or clears the search.
+    const linked=originalRoute && originalRoute===location.hash &&
+      catalogById.get(Travel.sharedId([...catalogById.keys()],originalRoute));
+    const explicit=linked && input.value===linked.name && !enabled.length;
+    const filtered=worlds.filter(w=>(explicit ? w===linked : arcade ? inArcade(w) : inTour(w)) &&
       WorldModels.matches(w,model.value) &&
       (source.getAttribute("aria-pressed")!=="true" || !!w.license?.spdx) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
-    const groups=Travel.byActivity(search(input.value,filtered));
+    if(arcadeFilter){
+      arcadeFilter.textContent=arcade?"Back to worlds":"Arcade";
+      arcadeFilter.hidden=!arcade && !worlds.some(inArcade);
+    }
+    const groups=Travel.byActivity(explicit?filtered:search(input.value,filtered));
     activity.innerHTML=[...groups].map(([label,items])=>{
       const state=label===selectedActivity?" selected":label && !items.length?" disabled":"";
       return '<option value="'+plain(label)+'"'+state+'>'+plain(label || "All activities")+' ('+items.length+')</option>';
     }).join("");
-    rows=groups.get(selectedActivity);
-    displayMode=ranking==="day" && !rows.some(w=>visits.count(w,"day")!=null)?"total":ranking;
-    if(ranking!=="match")visits.sort(rows,displayMode,!!input.value.trim());
+    const matches=groups.get(selectedActivity);
+    rows=ranking==="day"?matches.filter(w=>visits.count(w,"day")!=null):matches;
+    awaitingViews=!!matches.length && !rows.length;
+    if(ranking!=="match")visits.sort(rows,ranking,!!input.value.trim());
     if(ranking==="match") {
       const term=WorldSearch.norm(input.value);
       const ranks=new Map();
@@ -257,7 +325,7 @@
     }
     scroll.scrollTop=0;
     // Avoid rewriting identical results as the query narrows.
-    if(refining && showingSearch && input.value.trim() && rows.length===before.length &&
+    if(refining && showingSearch && input.value.trim() && rows.length && rows.length===before.length &&
         rows.every((w,i)=>w===before[i])) {
       choose(rows.length?0:-1);
       return;
@@ -274,7 +342,7 @@
       refreshCount();
       if(dir.hidden)rendered=false;
       else {
-        offerOriginal();
+        offerRandom();
         render();
       }
     }
@@ -282,15 +350,9 @@
   }
   document.addEventListener("visibilitychange",refreshReviews);
   refreshReviews();
-  // Random always follows the device's curated tour, even though it opens
-  // original URLs externally. Explicit directory links stay independent.
-  const originals = new Map(worlds.filter(w=>/^https:\/\//.test(w.url) &&
-    !unavailable(w) && !w.interstitial && !w.unconfirmed && !w.contentAdvisory && (!w.status || w.status==="published")).map(w=>[new URL(w.url).href,w]));
-  const eligibleOriginal=w=>canDraw(w) && playable(w);
-  const choices=()=>[...originals].filter(([,w])=>eligibleOriginal(w)).map(([url])=>url);
-  const outbound=Travel.deck(choices,Math.random,choices,Travel.mixer(originals).next);
-  const randomLink=$("randomOriginal");
-  $("randomCount").textContent=choices().length;
+  // Random and Tab advance one in-page trip. Old creator links still
+  // offer a return control, without adding the original to that trip.
+  const randomButton=$("randomOriginal");
   const onward=$("continueTour");
   let originalRoute="";
   // Keep the creator launch a normal, isolated link. No navigation supplied
@@ -298,7 +360,7 @@
   function offerReturn(event){
     if(event && (event.type!=="click" || event.defaultPrevented || event.button ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey))return;
-    randomLink.hidden=true;
+    randomButton.hidden=true;
     onward.hidden=false;
     if(event)onward.focus({preventScroll:true});
   }
@@ -307,31 +369,13 @@
     if(!id || !visit(id,"next",performance.now()))notice("No other verified games on this device");
   }
   onward.onclick=continueTrip;
-  function offerOriginal(){
-    const count=choices().length;
+  function offerRandom(){
+    const count=worlds.filter(inTour).length;
     $("randomCount").textContent=count;
-    randomLink.setAttribute("aria-label","Random original from "+count+(coarse.matches?" touch":"")+" worlds, opens creator site in a new tab");
-    const url=outbound.peek();
-    randomLink.hidden=dir.hidden || !onward.hidden || !url;
-    if(url)randomLink.href=url;
-    else randomLink.removeAttribute("href");
+    randomButton.setAttribute("aria-label","Play a random world from "+count+" on this device");
+    randomButton.hidden=dir.hidden || !onward.hidden || !count;
   }
-  function launchOriginal(event){
-    if(event.type==="auxclick" && event.button!==1 || event.defaultPrevented)return;
-    const w=originals.get(randomLink.href);
-    if(!eligibleOriginal(w)){
-      event.preventDefault();
-      offerOriginal();
-      return;
-    }
-    outbound.arrive(randomLink.href,"next");
-    window.TourStats?.outbound?.(w.id);
-    // Preserve the actual link until the browser has followed it.
-    offerReturn(event);
-    setTimeout(offerOriginal,0);
-  }
-  randomLink.addEventListener("click",launchOriginal);
-  randomLink.addEventListener("auxclick",launchOriginal);
+  randomButton.onclick=continueTrip;
   // The phone shortcut borrows the two existing filters for one visit.
   // Keep the regular directory's query, filters and scroll position intact.
   let returnToDirectory;
@@ -356,9 +400,10 @@
     setMenu(true);
   };
   function setMenu(open,resume=true) {
+    closePicker();
     if(!open && resume && !active)return continueTrip();
     if(!open || dir.hidden)onward.hidden=true;
-    randomLink.hidden=true;
+    randomButton.hidden=true;
     if(open){
       hosted.collapse?.();
     }
@@ -377,7 +422,7 @@
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
     syncBrowsing();
-    if(open)offerOriginal();
+    if(open)offerRandom();
     document.querySelector("main").inert=open;
     if(!open){
       clearDirectoryLink();
@@ -439,11 +484,13 @@
   // manual directory selection or history just because it needs a keyboard.
   const pins=()=>ids.filter(id=>player.eligible(id));
   const autoPins=()=>pins().filter(id=>canDraw(byId.get(id)));
-  const trip=Travel.deck(()=>[...autoPins(),...creatorPool()],Math.random,()=>[...pins(),...hosted.ids()],mix.next);
+  const trip=Travel.deck(()=>[...autoPins(),...creatorPool()],Math.random,()=>[...pins(),...hosted.ids()],
+    {storage,device:()=>coarse.matches?"touch":"desktop"});
   coarse.addEventListener?.("change",()=>{
+    refreshCount();
     if(dir.hidden)rendered=false;
     else {
-      offerOriginal();
+      offerRandom();
       render();
     }
     reserve();
@@ -506,12 +553,11 @@
   const player=LiveTour.create(catalogById,$,{
     preview:true,prepare:true,bootClock:true,order:ids,canFocus:()=>!hosted.open && dir.hidden && $("copy").hidden,
     automatic:id=>canDraw(byId.get(id)),creatorIds:creatorPool, startCreator:id=>visit(id),
-    chooseOpener:mix.opener,
-    starters:()=>coarse.matches ? Travel.starters.touch : Travel.starters.desktop,
+    tourOpener:sample=>trip.peek(sample),
     onFail:w=>launchError(w.id),onCrash:w=>launchError(w.id),
     onRoster(){
       refreshCount();
-      if(!dir.hidden){offerOriginal();render();}
+      if(!dir.hidden){offerRandom();render();}
       else rendered=false;
     },
     onMenu:()=>setMenu(true),
@@ -522,7 +568,6 @@
     canPrepare:()=>hosted.frameLoaded && !document.hidden && dir.hidden && $("copy").hidden,
     onReady(w,timing){
       failedHere.delete(w.id);
-      if(!document.hidden)mix.ready(w.id,timing.total);
       // A connection hint for a creator doesn't require a second scene.
       // This also covers phones where pin prefetch is unavailable.
       if(!document.hidden && dir.hidden && $("copy").hidden)hosted.warm?.(reserve());
@@ -531,6 +576,8 @@
       try {performance.measure("world-ready",{start:Math.max(0,performance.now()-timing.total),detail:{id:w.id,...timing}});} catch {}
     }
   });
+  if(typeof TourOpening!=="undefined" && TourOpening && (!location.hash || location.hash==="#play"))
+    trip.peek(TourOpening.sample);
   $("leave").onclick=()=>setMenu(dir.hidden);
   $("close").onclick=()=>setMenu(false);
   for(const id of ["liveNext","livePrev"]) $(id).addEventListener("click",()=>{
@@ -545,21 +592,23 @@
   activity.onchange=()=>render();
   for(const b of filters)b.onclick=()=>{
     b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
-    if(b.dataset.scope==="external" || b.dataset.scope==="live"){
-      const other=b.dataset.scope==="external"?"live":"external";
-      filters.find(x=>x.dataset.scope===other).setAttribute("aria-pressed","false");
+    if(b===arcadeFilter){
+      clearDirectoryLink();
+      for(const other of filters)if(other!==b)other.setAttribute("aria-pressed","false");
+      input.value=model.value=activity.value="";
+      source.setAttribute("aria-pressed","false");
     }
     if(b.dataset.scope==="new" && b.getAttribute("aria-pressed")==="false" && location.hash==="#new")clearDirectoryLink();
     render();
   };
-  $("reset").onclick=()=>{input.value="";input.focus();render();};
+  $("reset").onclick=()=>{if(originalRoute)clearDirectoryLink();input.value="";input.focus();render();};
   function accept(){
     if(!suggestion)return;
     input.value=suggestion;input.focus();input.setSelectionRange(input.value.length,input.value.length);
     render();
   }
   $("accept").onclick=accept;
-  input.oninput=()=>{render(true);settleSearch();};
+  input.oninput=()=>{if(originalRoute)clearDirectoryLink();render(true);settleSearch();};
   input.addEventListener("compositionstart",()=>{composing=true;updateGhost();});
   input.addEventListener("compositionend",()=>{composing=false;updateGhost();});
   input.addEventListener("selectionchange",updateGhost);
@@ -568,6 +617,9 @@
   input.onkeydown=e=>{
     if(typing(e) || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)return;
     if(e.key==="Tab")updateGhost();
+    if(e.key==="Tab" && !input.value && !e.repeat && !active && !randomButton.hidden){
+      e.preventDefault();continueTrip();return;
+    }
     if(e.key==="Tab" && (suggestion || e.repeat)){e.preventDefault();if(!e.repeat)accept();return;}
     if(["ArrowUp","ArrowDown"].includes(e.key) && rows.length){
       e.preventDefault();
@@ -591,6 +643,11 @@
     if(e.button===0 && dir.hidden && $("copy").hidden)hint(trip.peekBack());
   });
   results.onclick=e=>{
+    if(e.target.id==="showViews"){
+      $("views").click();
+      $("views").focus({preventScroll:true});
+      return;
+    }
     if(e.target.id==="again"){
       input.value=model.value=activity.value="";
       source.setAttribute("aria-pressed","false");
@@ -681,16 +738,23 @@
   // never supply an iframe URL or a player approval.
   function clearDirectoryLink(){
     if(location.hash==="#new" || location.hash==="#arcade" || (originalRoute && originalRoute===location.hash)){
+      if(originalRoute){
+        onward.hidden=true;
+        offerRandom();
+      }
       originalRoute="";
       try { history.replaceState(history.state,"",location.pathname+location.search); } catch {}
     }
   }
   function directoryLink(){
     if(location.hash!=="#new" && location.hash!=="#arcade")return false;
+    if(!active)player.park();
     const arcade=location.hash==="#arcade";
+    model.value="";
+    source.setAttribute("aria-pressed","false");
     input.value="";
     activity.value="";
-    for(const b of filters)b.setAttribute("aria-pressed",String(!arcade && b.dataset.scope==="new"));
+    for(const b of filters)b.setAttribute("aria-pressed",String(b.dataset.scope===(arcade?"arcade":"new")));
     $("tune").setAttribute("aria-expanded",String(!arcade));
     savedTop=0;
     rendered=false;
@@ -703,6 +767,7 @@
     if(!w || playable(w))return false;
     originalRoute=location.hash;
     if(!active)player.park();
+    explicitSort=false;
     model.value="";
     source.setAttribute("aria-pressed","false");
     input.value=w.name;
@@ -725,10 +790,14 @@
     const id=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
     if(id)visit(id);
   });
+  // Start readings even when a direct directory link returns early.
+  refreshVisits();
+  setInterval(refreshVisits,60000);
+  document.addEventListener("visibilitychange",refreshVisits);
   const autoPlay=location.hash==="#play";
   if(autoPlay) history.replaceState(null,"",location.pathname+location.search);
   const opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
-  if(originalFromLink())return;
+  if(directoryLink() || originalFromLink())return;
   if(hosted.has(opening))visit(opening);
   else if(opening || (autoPlay && (autoPins().length || creatorPool().length)))player.start(opening);
   else {player.park();setMenu(true);}
@@ -739,7 +808,4 @@
       if(!scroll.scrollTop && !results.contains?.(document.activeElement))render();
     });
   }
-  refreshVisits();
-  setInterval(refreshVisits,60000);
-  document.addEventListener("visibilitychange",refreshVisits);
 })();

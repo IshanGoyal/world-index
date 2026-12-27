@@ -1,0 +1,70 @@
+{
+  "run": 52168108193,
+  "checked": "2026-12-27",
+  "worlds": {
+    "19068000e4eb": {
+      "subject": "d35844990ba821be4f7f6d9c3febe494c44fdde6f3ad21f6ebfff5e9d650716a",
+      "creator": "https://github.com/abhishinde24/gta-latur",
+      "touch": {
+        "job": 161316531378,
+        "ms": 36660,
+        "colors": 329,
+        "action": "In GTA Latur, hold GO.",
+        "result": "The rickshaw accelerated from 0 to 2 km/h on the speed display.",
+        "controls": "Hold GO to accelerate the rickshaw."
+      }
+    },
+    "2060157afa1c": {
+      "subject": "8aeb9235896d1048d5ecab70227fca2664a4a1685e3f663c5ba7b33c61e6a085",
+      "creator": "https://x.com/Sebastian_Parra/status/2128964170251124930",
+      "desktop": {
+        "job": 161316531239,
+        "ms": 9430,
+        "colors": 236,
+        "action": "In Guerra del Centavo, hold W and Up Arrow.",
+        "result": "The bus accelerated from 42 to 60 km/h on the speed display.",
+        "controls": "Hold W and Up Arrow to accelerate the bus."
+      },
+      "touch": {
+        "job": 161316531221,
+        "ms": 7835,
+        "colors": 146,
+        "action": "In Guerra del Centavo, hold Gas.",
+        "result": "The bus accelerated from 42 to 59 km/h on the speed display.",
+        "controls": "Hold Gas to accelerate the bus."
+      }
+    },
+    "c81cd424aab1": {
+      "subject": "cc2cb263e590b6f98601c691665f7096628cbaf904017aa09601b00fdb5be36e",
+      "creator": "https://x.com/jiordiviera/status/2135384483792564445",
+      "desktop": {
+        "job": 161316531401,
+        "ms": 33968,
+        "colors": 392,
+        "action": "Walk from the taxi",
+        "result": "The taxi prompt cleared and the 13 m objective distance changed.",
+        "controls": "Choose Light and Play. Walk with WASD, run with Shift, talk with E and press V for an aerial view."
+      }
+    },
+    "d6199010485a": {
+      "subject": "8b51aab54a95d792ffbe816c6ca70884e83b86f2faa605c71141058f8d4889a9",
+      "creator": "https://github.com/Dhruv2430/driveMyCity",
+      "desktop": {
+        "job": 161316531053,
+        "ms": 20502,
+        "colors": 287,
+        "action": "In Dahod Drive, hold W and Up Arrow.",
+        "result": "The vehicle accelerated from 0 to 3 km/h on the speed display.",
+        "controls": "Hold W and Up Arrow to accelerate the vehicle."
+      },
+      "touch": {
+        "job": 161316531304,
+        "ms": 13199,
+        "colors": 267,
+        "action": "In Dahod Drive, hold the forward button.",
+        "result": "The vehicle accelerated from 0 to 4 km/h on the speed display.",
+        "controls": "Hold the forward button to accelerate the vehicle."
+      }
+    }
+  }
+}

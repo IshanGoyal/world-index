@@ -143,8 +143,18 @@ async function probe(browser) {
       if (await page.locator("#trending").getAttribute("aria-pressed") !== "true")
         throw new CheckFailure("Trending unavailable");
       await page.locator("#views").click();
-      await page.locator("#query").fill("Boris Bikes");
-      await page.locator("#results .entry strong").filter({hasText:/^Boris Bikes$/}).first().waitFor();
+      // An archived catalog title may have no playable route on this device.
+      // Search for a real, currently available game below the first result.
+      const games=page.locator("#results button[data-world]");
+      const countBefore=await games.count();
+      const target=games.last();
+      const id=await target.getAttribute("data-world");
+      const name=await target.locator("strong").textContent();
+      if(!name || !/^[0-9a-f]{12}$/.test(id))throw new CheckFailure("Missing playable result");
+      await page.locator("#query").fill(name);
+      if(!await page.locator('#results button[data-world="'+id+'"]').isVisible() ||
+          countBefore>1 && await games.count()>=countBefore)
+        throw new CheckFailure("An exact search did not find the selected world");
       checkStatus(await page.goto(origin + "/catalog.html", {waitUntil:"domcontentloaded"}), 200, "catalog");
     } else {
       await page.waitForURL(origin + "/catalog.html");
