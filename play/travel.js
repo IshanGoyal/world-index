@@ -50,7 +50,53 @@ const Travel = (() => {
     /\b(office|gallery|museum|department store)\b/i,
   ];
   const campusId="d732d04c8f02";
-  function mixer(byId, {pins=[], canPrime=()=>false}={}) {
+  // Short-lived preferences, never persisted or attached to analytics.
+  // Keep only completed foreground visits. A remote frame load can include
+  // startup time, so never infer a dislike from leaving that frame early.
+  function preferences(byId,now=()=>performance.now(),enabled=true) {
+    const visits=new Map();
+    let current,paused=false;
+    function pause(value) {
+      const t=now();
+      if(current?.ready){
+        if(!paused)current.elapsed+=Math.max(0,t-current.since);
+        current.since=t;
+      }
+      paused=value;
+    }
+    function start(id,source) {
+      if(!enabled)return;
+      pause(paused);
+      if(current?.ready && current.id!==id && source!=="retry"){
+        const {id:old,elapsed,frame,revisit}=current;
+        let delta=elapsed>=25000?(frame?0.45:0.8):
+          source==="shuffle" && !frame && elapsed<4000?-0.7:0;
+        if(revisit && elapsed>=4000)delta+=0.8;
+        for(const [key,value] of visits)visits.set(key,value*0.94);
+        const score=Math.max(-1,Math.min(1,(visits.get(old)||0)+delta));
+        visits.delete(old);
+        visits.set(old,score);
+        if(visits.size>32)visits.delete(visits.keys().next().value);
+      }
+      current={id,elapsed:0,revisit:(source==="back"||source==="directory")&&visits.has(id)};
+    }
+    function ready(id,frame=false){
+      if(current?.id===id && !current.ready)Object.assign(current,{ready:true,since:now(),frame});
+    }
+    function failed(id){if(current?.id===id)current=null;}
+    function affinity(id){
+      if(!visits.size)return 1;
+      const modes=byId.get(id)?.modes || [];
+      let score=visits.get(id)||0;
+      for(const [other,value] of visits){
+        if(id!==other && modes.some(m=>byId.get(other)?.modes?.includes(m)))score+=value*0.32;
+      }
+      return 1+Math.max(-0.35,Math.min(0.5,score*0.5));
+    }
+    return {start,ready,pause,failed,affinity};
+  }
+
+  function mixer(byId, {pins=[], canPrime=()=>false, affinity=()=>1}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();
     function profile(id) {
       if (!profiles.has(id)) {
@@ -91,7 +137,7 @@ const Travel = (() => {
       let total = 0;
       const ends = pool.map(id=>{
         const w = profile(id);
-        let weight = 1;
+        let weight = affinity(id);
         if (w) {
           if (activities.get(w.modes[0]) > threshold || countries.get(w.country) > threshold)
             weight *= 4;
@@ -244,7 +290,7 @@ const Travel = (() => {
 
   // One browse order per shelf per page. No draws, storage reads or
   // image requests on the game startup path. Search has its own ranking.
-  function gallery(storage, latest, random=Math.random) {
+  function gallery(storage, latest, random=Math.random, affinity=()=>1) {
     const orders=new Map();
     function shuffle(list) {
       for(let i=list.length-1;i>0;i--){
@@ -265,6 +311,11 @@ const Travel = (() => {
           if(Array.isArray(saved))last=saved.slice(0,5);
         } catch {} // Storage can be disabled or full.
         const pool=shuffle(items.slice());
+        // One weighted draw per slot, only on the first unfiltered render.
+        if(items.some(w=>affinity(w.id)!==1)){
+          const rank=new Map(pool.map(w=>[w,Math.pow(random(),1/affinity(w.id))]));
+          pool.sort((a,b)=>rank.get(b)-rank.get(a));
+        }
         // Rest the former permanent campus pick below the first five.
         // A small shelf or explicit search can still show every world.
         const campus=pool.findIndex(w=>w.id===campusId);
@@ -327,6 +378,6 @@ const Travel = (() => {
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
-  return { gallery, qualified, mixer, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { preferences, gallery, qualified, mixer, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;
