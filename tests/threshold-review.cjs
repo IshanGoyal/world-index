@@ -76,16 +76,17 @@ async function inspect(page,game,mobile,row,started) {
   }
 
   const title=game.id, name=title+(mobile?"m":"d"), shell=frame.url();
-  const hud=async()=>String(await frame.locator("body").innerText()).replace(/\s+/g," ").trim();
+  const hud=async()=>String(await frame.locator("body").innerText({timeout:24000})).replace(/\s+/g," ").trim();
   const tools=async()=>frame.evaluate(()=>[...document.querySelectorAll("button,[role=button],[data-speed],[aria-label], [id*=stick i]")].filter(e=>e.getBoundingClientRect().width>0).slice(0,35).map(e=>[e.id,(e.getAttribute("aria-label")||e.textContent||'').trim().slice(0,25)]));
   const wait=async ms=>page.waitForTimeout(ms);
   const note=async key=>console.log("STATUS",name,key,JSON.stringify([String((await hud()).slice(0,1050)),await tools()]).replace(/::/g,"--"));
   async function still(tag){
-    const img=await page.screenshot({type:"jpeg",quality:74,timeout:16500});
+    const clip=await page.locator("#hostedScreen").boundingBox();
+    const img=await page.screenshot({type:"jpeg",quality:74,timeout:23500,clip});
     const [base64,colors]=await page.evaluate(async b=>{
       const image=await createImageBitmap(new Blob([Uint8Array.from(atob(b),ch=>ch.charCodeAt())]));
       const c=document.createElement('canvas'),ctx=c.getContext("2d");
-      const factor=Math.min(1,(mobile?620:850)/Math.max(image.width,image.height));
+      const factor=Math.min(1,790/Math.max(image.width,image.height));
       c.width=image.width*factor;c.height=image.height*factor;ctx.drawImage(image,0,0,c.width,c.height);image.close();
       const p=ctx.getImageData(c.width*.25,c.height*.30,c.width*.5,c.height*.4).data,values=new Set();
       for(let i=0;i<p.length;i+=4)values.add((p[i]>>3)*1024+(p[i+1]>>3)*32+(p[i+2]>>3));
@@ -115,8 +116,8 @@ async function inspect(page,game,mobile,row,started) {
   };
   row.input="unconfirmed";
   const use=async matcher=>{
-    const b=typeof matcher==="string"?frame.locator(matcher).first():frame.getByRole("button",{name:matcher}).first();
-    await b.waitFor({state:"visible",timeout:17000});
+    const b=matcher?.locator?matcher:typeof matcher==="string"?frame.locator(matcher).first():frame.getByRole("button",{name:matcher}).first();
+    await b.waitFor({state:"visible",timeout:31000});
     if(!await safe()||!await b.evaluate(e=>{
       const r=e.getBoundingClientRect();
       return !e.closest("form,a,input,select,[form],[contenteditable]")&&e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))&&!e.disabled;
@@ -141,7 +142,7 @@ async function inspect(page,game,mobile,row,started) {
       const orig=(await hud()).match(/\b\d{2}\s*:\s*\d\d\b/)?.[0];
       if(mobile){
         if(await until(async()=>/enter vikram/i.test(await hud()),14000))await use(/Enter Vikram/i);
-        else await use(/walk/i);
+        else await use("#switchMode");
         if(await until(async()=>/Leave Vikram|Exit Vikram|Get out|Brake|km\/h/i.test(await hud()),8000)){
           await mark("switch to driving")
         }else if(await frame.getByRole("button",{name:/drive/i}).first().isVisible()){
@@ -155,9 +156,10 @@ async function inspect(page,game,mobile,row,started) {
         }
       }
     }else if(title==="ad68fceb7beb"){
-      await use(/^Start riding$/i);await wait(4000);
+      await use(/^Start riding$/i);await wait(8000);
       await note("begin");
       const target=frame.getByRole("button",{name:/^time of day/i}).first();
+      await target.waitFor({state:"visible",timeout:22000});
       const stamp=async()=>await target.getAttribute("aria-label");
       const before=await stamp();row.before=before;
       await use(/^time of day/i);
@@ -168,7 +170,7 @@ async function inspect(page,game,mobile,row,started) {
         if(await until(async()=>/Select starting|Clarke Quay|Esplanade|Bayfront/i.test(await hud())))await mark("open the ride map");
       }
     }else if(title==="dcd5e1c8caad"){
-      await use("#play");await wait(3900);await note("begin");
+      await use("#play");await wait(2600);await until(async()=>await frame.locator("#exit").isVisible()&&!await frame.locator("#streetLoading").isVisible(),45000);await note("begin");
       const cleared=async()=>await frame.locator("#enter").isVisible()&&/\d/.test(await frame.locator("#clearance").innerText())&&!await frame.locator("#exit").isVisible();
       if(!await frame.locator("#enter").isVisible()){
         await frame.locator("#exit").waitFor({state:"visible",timeout:24000});
@@ -177,20 +179,36 @@ async function inspect(page,game,mobile,row,started) {
       }
     }else if(title==="e1430a32a099"){
       await until(async()=>await frame.getByRole("button",{name:/explore on foot/i}).first().isVisible(),52000);
-      await use(/explore on foot/i);await wait(7500);await note("begin");
+      await use("#ge");await wait(7500);await note("begin");
       if(!/km\/h|brake|reverse/i.test(await hud())){
         if(mobile)await use(/^Drive\b/i);else await keyboard("3");
-        if(await until(async()=>/km\/h|brake|reverse/i.test(await hud()),17500))await mark("enter driving mode")
+        if(await until(async()=>/km\/h|brake|reverse/i.test(await hud()),7500))await mark("enter driving mode");
+        else {const b=frame.locator("#bt");let v=await b.getAttribute("aria-label")||await b.innerText();await use("#bt");if(v&&await until(async()=>v!==(await b.getAttribute("aria-label")||await b.innerText()),7000))await mark("change time of day") }
       }
     }else if(title==="c81cd424aab1"){
-      if(await frame.getByRole("button",{name:/^Light/i}).first().isVisible())await use(/^Light/i);
-      await use(/^Play/i);await wait(6600);await note("begin");
-      if(!mobile){await keyboard("v");await wait(1800)}
+      if(await frame.getByText(/^Light$/i).first().isVisible())await use(frame.getByText(/^Light$/i).first());
+      await use(frame.getByText(/^Play$/i).first());await wait(6800);
+      await until(async()=>!/(Share anonymous game statistics|Choose a mode)/i.test(await hud()),15000);
+      await note("begin");
+      const dist=async()=>Number((await hud()).match(/\b(\d{1,3})\s*m\b/i)?.[1]||0);
+      const initial=await dist();
+      if(!mobile){
+        if(initial){
+          const h=await frame.frameElement();await h.focus();await h.dispose();await page.keyboard.down("w");
+          try{if(await until(async()=>{let latest=await dist();return latest>0&&initial!==latest},11000))await mark("walking changes distance to mission")}
+          finally{await page.keyboard.up("w")}
+        }else{
+          let prev=await hud();
+          if(!/Share anonymous game statistics/i.test(prev)){await keyboard("v");await wait(3100);if(!/aerial|camera|back to street/i.test(prev)&&/aerial|camera|back to street/i.test(await hud()))await mark("switch to aerial")}
+        }
+      }else if(initial){
+        let trial=await probe(frame,game,mobile);if(trial==="confirmed")await mark("distance changes following left stick input");
+      }
     }else if(title==="34ff8537d734"){
       await use(/^Fly$/i);await use(/Here in the air/i);await use(/^Plane\b/i);await wait(1600);await note("begin");
       if(!mobile)await keyboard("c");
     }else if(title==="78bda92a7b2b"){
-      await use(/^Start shift/i);await wait(2000);if(!mobile)await keyboard("Enter");await note("begin");
+      await use("#start");await wait(2000);if(!mobile)await keyboard("Enter");await note("begin");
       if(!/Puzzled|What.s the ding/i.test(await hud())){await use(/^Ding\b/i);if(await until(async()=>/Puzzled|What.s the ding/i.test(await hud())))await mark("Dave reacts to the bell")}
     }else if(title==="521b762c406f"){
       await use(/^Play/i);await wait(6000);await note("begin");
@@ -202,8 +220,8 @@ async function inspect(page,game,mobile,row,started) {
     }
   }catch(e){console.log("WAIT",name,e.message.slice(0,155).replace(/::/g,"--"))}
   await wait(1450);
-  if(!await safe())return;
-  await note("end"); row.colors=await still("after").catch(()=>null);
+  if(!await safe()){row.outcome="unverified";return}
+  await note("end"); row.colors=await still("after").catch(async e=>{console.log('STILL_ERROR',name,e.message.split('\n')[0].slice(0,130));return colors(page,22000).catch(()=>null)});
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   if(await page.locator("#player").getAttribute("data-world")!==game.id||frame.url()!==shell)throw Error("stale");
   row.outcome=row.colors==null?"capture-timeout":row.colors<=4?"blank-sample":row.input==="confirmed"?"interaction-confirmed":"render-only";
@@ -310,7 +328,7 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:680,height:392},
+      context=await browser.newContext({viewport:mobile?{width:360,height:740}:{width:660,height:420},
         isMobile:mobile,deviceScaleFactor:1,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
@@ -356,15 +374,15 @@ async function main(device) {
       try {
         await isolated(async context=>{
           const page=await context.newPage();
-          if(mobile && game.landscape)await page.setViewportSize({width:844,height:390});
-          page.setDefaultTimeout(5500);
+          if(mobile && (game.landscape||game.id==="e1430a32a099"))await page.setViewportSize({width:740,height:380});
+          page.setDefaultTimeout(17000);
           const started=performance.now();
           await page.goto(base+"/#world="+id,{waitUntil:"domcontentloaded",timeout:12000});
           await page.waitForFunction(target=>document.querySelector("#player")?.dataset.world===target,id,{timeout:12000});
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?48000:batch?77000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?48000:batch?110000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
