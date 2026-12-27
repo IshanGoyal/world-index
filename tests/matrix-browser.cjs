@@ -28,7 +28,7 @@ function permitted(request) {
   return hostnames.has(url.origin) || assets.has(url.origin);
 }
 
-const {probe,prepareProbe}=require("./device-probes.cjs");
+const {probe,prepareProbe,touchGameplay}=require("./device-probes.cjs");
 
 async function colors(page) {
   // Sample the composited screen, not just canvas dimensions. Never persist
@@ -85,6 +85,7 @@ async function inspect(page,game,mobile,row,started) {
   row.canvasMs=Math.round(performance.now()-started);
 
   row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
+  if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
   row.colors=await colors(page).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
@@ -119,6 +120,8 @@ function stats(rows) {
 async function rapid(context,mobile,roster) {
   const page=await context.newPage(), switches=[], seen=new Set();
   const device=mobile?"touch":"desktop";
+  const pass=require("../src/device-passes.js")[device];
+  roster=new Set([...roster].filter(id=>Object.hasOwn(pass,id)));
   const deadline=Date.now()+45000;
   const selection=async old=>(await page.waitForFunction(previous=>{
     const id=document.querySelector("#player")?.dataset.world;
@@ -127,22 +130,35 @@ async function rapid(context,mobile,roster) {
   let first, failure;
   try {
     page.setDefaultTimeout(5000);
-    await page.goto(base+"/#world="+pins[0].id,{waitUntil:"domcontentloaded"});
+    await page.goto(base+"/",{waitUntil:"domcontentloaded"});
     let current=first=await selection("");
+    if(!roster.has(first) || (roster.size>1 && first===pins.find(p=>p.credit==="harbin")?.id))
+      throw Error("unapproved opener");
+    seen.add(current);
     const point=await page.locator("#liveNext").evaluate(el=>{
       const r=el.getBoundingClientRect();
       return [r.x+r.width/2,r.y+r.height/2];
     });
-    while(seen.size<roster.size && switches.length<2*roster.size && Date.now()<deadline) {
+    while((seen.size<roster.size || switches.length<roster.size) && switches.length<2*roster.size && Date.now()<deadline) {
+      if(!mobile && switches.length>0 && switches.length<3)await page.waitForTimeout(240);
       const from=current, started=performance.now();
       if(mobile)await page.touchscreen.tap(...point);
-      else await page.keyboard.press("Tab");
+      else if(switches.length<3){
+        await page.keyboard.down("Tab");
+      }else await page.keyboard.press("Tab");
       current=await selection(from);
       if(!roster.has(current))throw Error("unknown selection");
-      switches.push({from,to:current,ms:Math.round(performance.now()-started)});
+      const ms=Math.round(performance.now()-started);
+      if(!mobile && switches.length===2){
+        await page.keyboard.up("Tab");
+        await page.waitForTimeout(400);
+        if(await selection("")!==current)throw Error("moved after release");
+      }
+      switches.push({from,to:current,ms});
       seen.add(current);
     }
-  }catch(error){failure=error.name;}
+    if(seen.size!==roster.size)throw Error("incomplete lap");
+  }catch(error){failure=error.name;throw error;}
   finally{
     console.log("RAPID_SELECTION",JSON.stringify({device,first,failure,expected:roster.size,
       reached:seen.size,missing:[...roster].filter(id=>!seen.has(id)),switches}));
@@ -153,7 +169,7 @@ async function rapid(context,mobile,roster) {
 async function main(device) {
   const mobile=device==="touch";
   const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH?"playwright-core":"playwright");
-  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
+  const launch=()=>chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
     args:["--use-angle=swiftshader","--mute-audio"]});
   const rows=[];
   const record=row=>{
@@ -171,6 +187,7 @@ async function main(device) {
     } finally {clearTimeout(timer);}
   }
   async function isolated(run,budget) {
+    const browser=await launch();
     let context;
     const work=async()=>{
       context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:800},
@@ -184,10 +201,10 @@ async function main(device) {
     };
     try {await bounded(work(),budget);}
     finally {
-      if(context)await bounded(context.close(),1000).catch(()=>{});
+      await bounded(browser.close(),1800).catch(()=>{});
     }
   }
-  try{
+  {
     const deadline=Date.now()+555000;
     const roster=new Set(all.keys());
     for(const a of approvals){
@@ -196,11 +213,19 @@ async function main(device) {
         record({id:a.id,outcome:"not-eligible"});roster.delete(a.id);
       }
     }
-    await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>console.log("RAPID_FAILED",device,e.name));
+    await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
+      console.log("RAPID_FAILED",device,e.name,e.message.slice(0,80));
+      process.exitCode=1;
+    });
     // A creator can stall the renderer indefinitely, including during
     // input or screenshot capture. Freeze the result at the per-world
     // deadline, tear down that context, and carry on in a fresh one.
-    for (const id of roster) {
+    // Start with the locally pinned releases. Keep a slice for every
+    // external target even when a renderer or its dependencies hang.
+    const mirrors=new Set(require("../data/creator-mirrors.json").map(m=>m.id));
+    const local=id=>mirrors.has(id)||!all.get(id).hostedUrl;
+    const order=[...roster].sort((a,b)=>Number(local(b))-Number(local(a)));
+    for (const [index,id] of order.entries()) {
       const game=all.get(id);
       const row={id,type:game.hostedUrl?"creator":"pin"};
       const remaining=deadline-Date.now();
@@ -215,13 +240,14 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,game.hostedUrl?14500:25000));
+        },Math.min(remaining,local(id)?25000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
         record({...row,outcome,reason:e.name});
       }
     }
+    if(rows.length!==all.size || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
     console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows)}));
     if(process.env.GITHUB_STEP_SUMMARY) {
       const table=rows.map(r=>[r.id,r.action,r.outcome,r.playerMs,r.nonblankMs,r.input].map(v=>v??"—").join(" | "));
@@ -231,7 +257,7 @@ async function main(device) {
         "", "ID | Action | Evidence | Pin ready ms | Nonblank sample ms | Input",
         "---|---|---|---:|---:|---",...table,""].join("\n"));
     }
-  }finally{await bounded(browser.close(),5000);}
+  }
 }
 module.exports={all,stats,permitted,colors};
 if(require.main===module){

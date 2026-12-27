@@ -96,6 +96,12 @@ async function isolate(context, mirror) {
       return route.fulfill({path:join(root, "dist", pathname)});
     if (!mirror && files.has(pathname))
       return route.fulfill({contentType:"application/octet-stream", body:files.get(pathname)});
+    // Full-list fixtures exercise every routing edge independently of which
+    // real games passed. The live matrix uses the actual release gate.
+    if(pathname==="/src/device-passes.js"){
+      const roster=values=>Object.fromEntries(values.map(id=>[id,creators.has(id)?"creator":"pin"]));
+      return route.fulfill({contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:roster(ids),touch:roster(touchIds)})+";"});
+    }
     if (!mirror && pathname === "/src/player.js") {
       // The opener now reads its files while player.js is evaluating.
       // Install fixture IDs before that first fetch, just like subsequent draws.

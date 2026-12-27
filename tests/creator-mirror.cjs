@@ -63,3 +63,19 @@ test("browser enforces same-origin fetch, size, SHA-256 and cancellation before 
   for(data of [Buffer.alloc(bytes.length),bytes.subarray(2),Buffer.concat([bytes,bytes])])
     await assert.rejects(browser.document(r.id));
 });
+
+test("Black Hole Square keeps supporter checks and starts without a supporter entitlement",()=>{
+  const r=releases.find(r=>r.id==="5792634e6849");
+  const demo='z.Z.save("payed",!0);';
+  const sample=`<html><head><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="monetization" content="$ilp.uphold.com/N3GyWXpENLq4"></head><body>
+  5378:(e,t,a)=>{stub},2272:(e,t,a)=>{},d={bass:[]};let m=!1;
+  ${demo}z.Z.load("payed")?levels.wm:levels.sequence;
+  localStorage.getItem(r.u2+" Data"),localStorage.setItem(r.u2+" Data",JSON.stringify(s))
+  ,"serviceWorker"in navigator&&window.addEventListener("load",(e=>{navigator.serviceWorker.register("./sw.js").then((e=>{}),(e=>{}))}))
+  </body></html>`;
+  const build=html=>assemble(r,new Map([[r.entry[1],Buffer.from(html)],[r.notices[0][1],Buffer.from("license")]]));
+  const result=build(sample).bytes.toString();
+  assert(result.includes('z.Z.load("payed")?levels.wm:levels.sequence'));
+  assert(!/save\("payed"|localStorage|serviceWorker|playSong|bass:/.test(result));
+  assert.throws(()=>build(sample.replace(demo,demo+demo)),/Unexpected game markup/);
+});

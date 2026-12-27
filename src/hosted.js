@@ -72,7 +72,7 @@ const HostedPlayer = (() => {
           w.name !== a.name || w.maker !== a.maker || (w.repo||null) !== a.repo ||
           w.unconfirmed || w.interstitial || (w.status && w.status !== "published")) continue;
       const host = new URL(a.hostedUrl);
-      games.set(a.id, { ...a, name:w.name, maker:w.maker, desktop:w.phone === "desktop",
+      games.set(a.id, { ...a, name:w.name, maker:w.maker, desktop:w.phone === "desktop" && !hooks.touchVerified?.(a.id),
         ...validity(a), host:host.hostname });
     }
     function has(id) {
@@ -158,7 +158,7 @@ const HostedPlayer = (() => {
       }
       expiry = setTimeout(guard, Math.min(day, active.expires - Date.now()));
     }
-    function load(remoteOnly=false) {
+    function load() {
       if (!active || !modal.open) return;
       clear();
       guard();
@@ -167,10 +167,19 @@ const HostedPlayer = (() => {
       $("liveNext").focus({preventScroll:true});
       loading(true);
       const started = performance.now();
-      if(!remoteOnly && mirrored(active.id)){
+      if(mirrored(active.id)){
         const id=active.id;
         const controller=fetching=new AbortController();
         const current=()=>fetching===controller && modal.open && active?.id===id && has(id);
+        // A successful local review cannot qualify an upstream build.
+        const failed=()=>{
+          if(!current())return;
+          clear();
+          hooks.status?.(id,"error");
+          expand(true);
+          status.textContent="Local copy unavailable. Retry or open the original.";
+        };
+        timer=setTimeout(failed,12000);
         status.textContent="Loading locally…";
         CreatorMirror.document(id,controller.signal).then(html=>{
           if(!current())return;
@@ -185,7 +194,7 @@ const HostedPlayer = (() => {
           mirrorKey=crypto.randomUUID();
           const script="("+CreatorMirror.relay.toString()+")("+JSON.stringify(mirrorKey)+","+JSON.stringify(location.origin)+")";
           box.srcdoc=html.replace(marker,()=>marker+"<script>"+script+"</script>");
-          box.addEventListener("error",()=>{if(current())load(true);},{once:true});
+          box.addEventListener("error",failed,{once:true});
           box.addEventListener("load",()=>{
             if(!current())return;
             frameLoaded=true;
@@ -197,7 +206,7 @@ const HostedPlayer = (() => {
           },{once:true});
           $("hostedProvider").textContent=active.maker+" · Local copy";
           screen.replaceChildren(box);
-        }).catch(()=>{if(current())load(true);});
+        }).catch(failed);
         return;
       }
       $("hostedProvider").textContent=active.maker+" · Hosted on "+active.host;
@@ -272,6 +281,9 @@ const HostedPlayer = (() => {
       timer = setTimeout(() => {
         if (wrapper !== box) return;
         hooks.status?.(active.id,"slow");
+        timer=setTimeout(()=>{
+          if(wrapper===box && !frameLoaded && active)hooks.status?.(active.id,"error");
+        },10100);
         $("hostedMore").textContent = "Still loading";
         status.textContent = "Still loading. Retry, open the original or jump ahead.";
       }, 1900);

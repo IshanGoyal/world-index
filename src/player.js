@@ -1419,8 +1419,11 @@ const LiveTour = (() => {
     if (!available.length || (!id && /^#world=/.test(location.hash))) return;
     // Creator entries can influence the draw but can never supply an asset
     // URL. Only a selected, reviewed pin can start this early request.
-    const pool = typeof HostedList === "undefined" ? available :
-      homePool(available,HostedList.map(row=>row.id));
+    const phone=window.matchMedia?.("(pointer: coarse)").matches===true;
+    const allowed=g=>!travel.qualified || travel.qualified(g.id,phone);
+    const pool = typeof HostedList === "undefined" ? available.filter(allowed) :
+      homePool(available.filter(allowed),HostedList.filter(allowed).map(row=>row.id));
+    if(!id && !pool.length)return;
     const sample = id || pool.length === 1 ? 0 : Math.random();
     const game = id ? available.find(g=>g.id===id) : predict(pool,sample);
     if (!game || remote.has(game.id)) return;
@@ -1495,10 +1498,10 @@ const LiveTour = (() => {
       try { window.sessionStorage?.setItem(lastKey, id); } catch {}
     }
     function randomStart(prediction, includeCreators = false) {
-      const valid = games.filter(g => !paused(g));
+      const valid = games.filter(g => !paused(g) && options.automatic?.(g.id)!==false);
       const available = includeCreators && options.startCreator ?
         homePool(valid,options.creatorIds()) : valid;
-      if (!available.length) return 0;
+      if (!available.length) return options.automatic ? -1 : 0;
       if (lastId == null) {
         try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
       }
@@ -1984,6 +1987,7 @@ const LiveTour = (() => {
       if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
       const draw = id == null ? randomStart(sample,true) : 0;
+      if(draw===-1) { first?.controller.abort(); options.onMenu?.(); return; }
       if (typeof draw === "string") {
         first?.controller.abort();
         first = undefined;
@@ -2104,6 +2108,7 @@ const LiveTour = (() => {
           if (active.outcome === "ready") {
             // Report a late frame error once. A recoverable error needn't end play.
             if (!active.crashed) report(() => window.TourStats?.crash(active.id));
+            if(preview && !active.crashed)options.onCrash?.(byId.get(active.id));
             active.crashed = true;
           } else fail("startup_error", "This game couldn’t start in your browser.");
           break;
@@ -2151,8 +2156,9 @@ const LiveTour = (() => {
         if (active.explicit || (options.step && !canFocus())) {
           load(position, "retry", true);
         } else if (rebase && available()) {
-          offset = randomStart();
-          load(0, "start");
+          const replacement=randomStart();
+          if(replacement===-1)advance();
+          else {offset=replacement;load(0,"start");}
         } else advance();
       } else if (modal.open && !parked && !active && !remote.has(gameAt(position).id)) {
         $("retry").hidden = false;

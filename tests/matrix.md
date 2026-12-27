@@ -11,7 +11,7 @@ MATRIX_OUT=/tmp/tabtourist-desktop.jsonl node tests/matrix-browser.cjs desktop
 MATRIX_OUT=/tmp/tabtourist-touch.jsonl node tests/matrix-browser.cjs touch
 ```
 
-Each invocation appends one JSON line per destination. Use a new output path per run. The performance branch also emits these rows with the prefix `MATRIX_ROW` in the cold browser jobs. Each device runs a rapid random lap, then opens each world directly in a fresh browser context with its own deadline. No direct visit is counted as a Tab or touch transition. The browser process can retain compiled shaders between visits. An expired review is recorded and never extended. Touch is Chromium emulation. No device-farm claims follow from this test.
+Each invocation appends one JSON line per destination. Use a new output path per run. The performance branch also emits these rows with the prefix `MATRIX_ROW` in the browser jobs. Each device runs a rapid random lap, then opens each world directly in a fresh browser context with its own deadline. No direct visit is counted as a Tab or touch transition. Each direct visit runs in a clean Chromium process to isolate graphics pressure and process stalls. An expired review is recorded and never extended. Touch is Chromium emulation. No device-farm claims follow from this test.
 
 | Field | Interpretation |
 | --- | --- |
@@ -27,6 +27,10 @@ Each invocation appends one JSON line per destination. Use a new output path per
 | `time-budget`, `timeout`, `unverified` | Insufficient evidence. Investigate by world and device. |
 
 Review every missing or unconfirmed result alongside the percentiles. The summary's pin-only median cannot establish a 200 ms median for the full catalog. Run `tests/cold-browser.cjs` separately for paired first visits in fresh Chromium processes.
+
+## Refresh shuffle eligibility
+
+Use both JSONL files from the same build. Run `node scripts/qualify.cjs /tmp/tabtourist-desktop.jsonl /tmp/tabtourist-touch.jsonl RUN_ID` with the numeric Actions run ID, then `node scripts/check.cjs`. Review and commit data/device-checks.json and src/device-passes.js together. Incomplete audits and duplicate IDs are rejected. Each admitted build needs a scene sample, a control response and matching delivery. Keyboard games require a reviewed gameplay gesture to become touch eligible. A new local copy must pass on its own. The optional SDK has no vote. See [the mirror audit](../docs/mirror-audit.json) for the 48 candidates and outstanding packaging or permission checks.
 
 ## Performance targets
 

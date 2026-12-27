@@ -71,6 +71,10 @@ async function check(browser, budget) {
   }, budget);
   // Isolate the pin performance benchmark. The separate random-tour gate
   // uses the complete release list, real shuffling and both focus directions.
+  const policy=Object.fromEntries(worlds.map(g=>[g.id,"pin"]));
+  await context.route("**/src/device-passes.js",route=>route.fulfill({
+    contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"
+  }));
   await context.route("**/src/hosted-list.js",route=>route.fulfill({
     contentType:"text/javascript",body:"const HostedList=[];"
   }));

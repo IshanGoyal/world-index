@@ -70,7 +70,7 @@
     "repo": "Quinten/black-hole-square",
     "ref": "4a760a0f3d182c833e345937a0fe4b7704afd737",
     "license": "MIT",
-    "credit": "Black Hole Square by Quinten Clause. Added an isolated frame policy and local navigation support. Removed audio cues, installation, service worker and payment metadata. Progress is kept in memory for the current session.",
+    "credit": "Black Hole Square by Quinten Clause. Added an isolated frame policy and local navigation support. Free puzzle sequence only. Removed audio cues, installation, service worker and payment metadata. Progress is kept in memory for the current session.",
     "entry": [
       "public/index.html",
       "785dcbf0aadd83e480200f887c8776d3397d7845"
@@ -81,6 +81,6 @@
         "fdea1f5af7b29d90ba3bde316ca65afb93459241"
       ]
     ],
-    "sha256": "e8af189c9caa3f3fb94d257107a1e752acb9ae120f5462c281e8bc49a0cddbe9"
+    "sha256": "7d7651755b71e441c8ca9f8acba96da0705008b0065463a590238c28886e253c"
   }
 ]

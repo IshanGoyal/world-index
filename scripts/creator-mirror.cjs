@@ -57,8 +57,12 @@ function assemble(r,buffers) {
       "<script>"+lib+"</script>");
   }
   if (r.id==="5792634e6849") {
-    // Omit the optional cue engine, its data and calls. Do not rewrite
-    // the puzzle sequence, supporter checks or any paid entitlement.
+    // Keep the original supporter checks, but omit the public demo's
+    // unconditional supporter flag. The sandbox starts with empty state
+    // and offers only the ordinary free puzzle sequence.
+    html=once(html,'z.Z.save("payed",!0);',"");
+    assert(!html.includes('save("payed"') && html.includes('load("payed")'));
+    // Omit the optional cue engine, its data and calls.
     const remove=(start,end,body)=>{
       const a=html.indexOf(start), b=html.indexOf(end,a+start.length);
       assert(a>0 && b>a && html.lastIndexOf(start)===a,"Unreviewed cue data");

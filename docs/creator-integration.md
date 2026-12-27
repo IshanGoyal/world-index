@@ -8,13 +8,15 @@ Load the actual spawn, camera, collisions, controls and nearby interactive objec
 
 ## Timing signals
 
-Add the opt-in attribute to the game's document and emit each mark once per navigation. Call the functions from real lifecycle events.
+Copy [creator-sdk.js](../src/creator-sdk.js) into your own build and load it before game initialization. It uses the browser performance timeline without storage or network calls. Call each function at the corresponding point in the game loop.
 
 ```js
-document.documentElement.setAttribute("data-tab-tourist","1");
-function controlsBound() { performance.mark("tab-tourist:controls"); }
-function spawnPainted() { performance.mark("tab-tourist:scene"); }
-function playable() { performance.mark("tab-tourist:interactive"); }
+// After binding this device's controls
+TabTourist.controlsBound();
+// After presenting the first usable frame
+TabTourist.scenePainted();
+// When both are ready and gameplay accepts input
+TabTourist.interactive();
 ```
 
 A scene mark follows the first rendered gameplay frame. Interactive follows both earlier marks when the simulation can respond. Menus and loader images never qualify. Use the default browser clock. The audit reads only the three numerical timestamps after selection. The embedded page never needs to send cross-origin messages. Unrecognized versions and partial or out-of-order reports cannot establish readiness.

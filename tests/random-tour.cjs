@@ -117,7 +117,7 @@ test("seeded full tours vary activity and geography without saving repeated acti
   }
 });
 
-function shell(opener,storage,coarse=false,sample){
+function shell(opener,storage,coarse=false,sample,evidence){
   const profile=typeof coarse==="object"?coarse:null;
   const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
   function node(){
@@ -146,11 +146,16 @@ function shell(opener,storage,coarse=false,sample){
       connection:{saveData:!!profile.saveData,effectiveType:profile.network}});
     window.matchMedia=query=>({matches:query.includes(profile.device==="touch"?"pointer: coarse":"pointer: fine")});
   }
+  const primary=window.matchMedia("(pointer: coarse)");
+  const media=window.matchMedia;
+  primary.addEventListener=(event,callback)=>{if(event==="change")primary.changed=callback;};
+  window.matchMedia=q=>q==="(pointer: coarse)"?primary:media(q);
   window.localStorage=storage;
   const history={replaceState(_state,_title,value){location.href=value;}};
   const html="<html><head></head><body>Test world</body></html>";
   const data=new TextEncoder().encode(html).buffer;
-  const context=vm.createContext({Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
+  const fixture=(list)=>Object.fromEntries(list.map(id=>[id,pins.includes(id)?"pin":"creator"]));
+  const context=vm.createContext({DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
     matchMedia:window.matchMedia,crypto,Blob,AbortController,TextDecoder,btoa,unescape,
     Date:class extends Date {static now(){return now;}},
     ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
@@ -197,7 +202,7 @@ function shell(opener,storage,coarse=false,sample){
     assert.equal(child.sandbox,"allow-scripts allow-same-origin allow-pointer-lock");
     return action=>(action==="previous"?back:next).events.focus();
   }
-  return {$,key,mounted,location,requests};
+  return {$,key,mounted,location,requests,primary};
 }
 
 for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame",pins[1]]]){
@@ -330,5 +335,45 @@ test("touch random originals skip unverified and desktop entries",()=>{
     seen.add(link.href);
     link.events.click({type:"click"});
     $("close").onclick();
+  }
+});
+
+test("missing evidence fails closed and explicit links cannot widen the draw",async()=>{
+  const evidence={desktop:{[pins[0]]:"pin",[pins[1]]:"pin"},touch:{}};
+  const empty=shell(undefined,undefined,true,0,evidence);
+  assert(!empty.$("player").dataset.world);
+  assert.equal(empty.$("directory").hidden,false);
+  const explicit=shell(creators[0].id,undefined,false,0,evidence);
+  for(let i=0;i<5;i++){
+    await explicit.mounted();
+    explicit.$("liveNext").onclick();
+    assert(Object.hasOwn(evidence.desktop,explicit.$("player").dataset.world));
+  }
+});
+
+test("a primary pointer change discards a reserved stop and rechecks each jump",async()=>{
+  const desktop={[pins[0]]:"pin",[pins[1]]:"pin"};
+  const touch={[pins[2]]:"pin",[pins[3]]:"pin"};
+  const {$,mounted,primary}=shell(undefined,undefined,false,0,{desktop,touch});
+  const current=()=>$("player").dataset.world;
+  assert(Object.hasOwn(desktop,current()));
+  for(const next of [true,false,true]){
+    await mounted();
+    primary.matches=next;
+    primary.changed();
+    $("liveNext").onclick();
+    assert(Object.hasOwn(next?touch:desktop,current()));
+  }
+});
+
+test("a failed creator drops out of the remaining automatic trip", async()=>{
+  const id=creators[0].id;
+  const desktop={[pins[0]]:"pin",[pins[1]]:"pin",[id]:"creator"};
+  const {$,mounted}=shell(id,undefined,false,0,{desktop,touch:{}});
+  $("hostedScreen").children[0].events.error();
+  for(let i=0;i<6;i++){
+    $("liveNext").onclick();
+    assert.notEqual($("player").dataset.world,id);
+    await mounted();
   }
 });

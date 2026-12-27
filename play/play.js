@@ -37,16 +37,21 @@
     return;
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
+  const failedHere=new Set();
   const mix=Travel.mixer(byId,{
     pins:ids,
     canPrime:()=>player.canPrime?.()
   });
   function launchError(id){
-    if(!document.hidden && window.navigator?.onLine!==false && !LiveTour.paused().includes(id)) mix.failed(id);
+    if(!document.hidden && window.navigator?.onLine!==false && !LiveTour.paused().includes(id)) {
+      failedHere.add(id);
+      mix.failed(id);
+    }
   }
   const hosted = hasHosted
     ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
         step, repeatNext, menu:()=>setMenu(true),
+        touchVerified:id=>Travel.qualified(id,true),
         status:(id,status)=>{
           // Retrying an embed is a new foreground request. Discard a pin
           // still preparing behind it and retain the same reserved ID.
@@ -98,12 +103,12 @@
   // All pinned builds exercise touch controls in tests/browser.cjs. When a
   // build is paused the tile opens the original, so its own rating applies.
   const scopes = {
-    live:playable, touch: w => live(w) || w.phone === "touch",
+    live:playable, touch: w => playable(w) ? Travel.qualified(w.id,true) : w.phone === "touch",
     multi: w => !!w.multi,
   };
   // Use primary input, not width. A narrow desktop still gets the full tour.
   const coarse=matchMedia("(pointer: coarse)");
-  const canDraw=w=>!coarse.matches || scopes.touch(w);
+  const canDraw=w=>!!w && !failedHere.has(w.id) && Travel.qualified(w.id,coarse.matches);
   const creatorPool=()=>hosted.ids().filter(id=>canDraw(byId.get(id)));
   // All playable covers come first in their filter. Mix bright and dark scenes
   // in the default view to make each destination recognisable at a glance.
@@ -192,7 +197,7 @@
     const internal=live(w)||creator;
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
-    const desktop=!live(w) && w.phone==="desktop";
+    const desktop=!live(w) && w.phone==="desktop" && !scopes.touch(w);
     const screenshot=worldImage(w);
     const poster=!screenshot && TourArt.postcard(w.id);
     const illustrated=poster && !failed.has(w.id);
@@ -489,7 +494,8 @@
   // Restrict random picks, including warmup. Never rewrite a shared link,
   // manual directory selection or history just because it needs a keyboard.
   const pins=()=>ids.filter(id=>player.eligible(id));
-  const trip=Travel.deck(()=>[...pins(),...creatorPool()],Math.random,()=>[...pins(),...hosted.ids()],mix.next);
+  const autoPins=()=>pins().filter(id=>canDraw(byId.get(id)));
+  const trip=Travel.deck(()=>[...autoPins(),...creatorPool()],Math.random,()=>[...pins(),...hosted.ids()],mix.next);
   coarse.addEventListener?.("change",()=>{
     if(dir.hidden)rendered=false;
     else {
@@ -497,6 +503,7 @@
       if(!pass)render();
     }
     reserve();
+    prepareNext();
   });
   function reserve(){
     const id=trip.peek();
@@ -523,7 +530,7 @@
     lastStep=inputAt;
     const id=action==="previous"?trip.back():trip.peek();
     if(id)visit(id,action,inputAt);
-    else notice(action==="previous"?"First stop of this trip":"No other worlds available");
+    else notice(action==="previous"?"First stop of this trip":"No other verified games on this device");
   }
   function visit(id,action="start",inputAt){
     const w=byId.get(id);
@@ -553,9 +560,9 @@
   }
   const player=LiveTour.create(catalogById,$,{
     preview:true,prepare:true,bootClock:true,order:ids,canFocus:()=>!hosted.open && dir.hidden && $("copy").hidden,
-    creatorIds:creatorPool, startCreator:id=>visit(id),
+    automatic:id=>canDraw(byId.get(id)),creatorIds:creatorPool, startCreator:id=>visit(id),
     chooseOpener:mix.opener,
-    onFail:w=>launchError(w.id),
+    onFail:w=>launchError(w.id),onCrash:w=>launchError(w.id),
     onScene:showScene,
     onRoster(){
       refreshCount();
@@ -569,6 +576,7 @@
     hasAlternatives:()=>hosted.count>0,
     canPrepare:()=>hosted.frameLoaded && !document.hidden && dir.hidden && $("copy").hidden,
     onReady(w,timing){
+      failedHere.delete(w.id);
       if(!document.hidden)mix.ready(w.id,timing.total);
       // A connection hint for a creator doesn't require a second scene.
       // This also covers phones where pin prefetch is unavailable.
@@ -714,5 +722,6 @@
   if(location.hash==="#play") history.replaceState(null,"",location.pathname+location.search);
   const opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
   if(hosted.has(opening))visit(opening);
-  else player.start(opening);
+  else if(opening || autoPins().length || creatorPool().length)player.start(opening);
+  else setMenu(true);
 })();

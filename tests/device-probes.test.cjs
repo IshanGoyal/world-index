@@ -2,18 +2,28 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const vm=require("node:vm");
-const {probe,prepareProbe}=require("./device-probes.cjs");
+const {probe,prepareProbe,touchGameplay}=require("./device-probes.cjs");
 
 function fixture({responsive=true,stale=false,visibleResult=false}={}) {
   const events=[];
-  const sim={__touch:{status:{phase:"lock",active:false}},__game:{telemetry:()=>({ready:true})}};
+  const sim={__state:()=>({running:true,pick:1,items:[{id:1,cat:"can",screen:[50,40]}],bins:[{cat:"can",screen:[30,90]}],
+    score:state?20:0,firstTry:state?1:0}),__touch:{status:{phase:"lock",active:false}},__game:{telemetry:()=>({ready:true})}};
   let state=false,armed=false;
   const frame={
     url:()=>stale&&events.length?"https://changed.example":"about:srcdoc",
     isDetached:()=>false,
     locator:control=>locator(control),getByText:re=>locator("result"),getByRole:()=>locator("button"),
-    page:()=>({keyboard:{press:async key=>{events.push(key);state=responsive&&armed&&key==="2";}}}),
-    waitForFunction:async fn=>assert(vm.runInNewContext("("+fn+")()",{window:sim})),
+    frameElement:async()=>({focus:async()=>{},dispose:async()=>{}}),
+    page:()=>({keyboard:{press:async key=>{events.push(key);state=responsive&&(key==="1"||armed&&key==="2");}},
+      context:()=>({newCDPSession:async()=>({
+        send:async(name,{type})=>{if(type==="touchEnd"){events.push(type);state=responsive;}},
+        detach:async()=>{}
+      })})}),
+    waitForFunction:async (fn,arg)=>{
+      const value=vm.runInNewContext("("+fn+")(arg)",{window:sim,arg,innerWidth:100,innerHeight:100});
+      assert(value);
+      return {jsonValue:async()=>value,dispose:async()=>{}};
+    },
   };
   function action(type,control) {
     events.push([type,control]);
@@ -29,7 +39,8 @@ function fixture({responsive=true,stale=false,visibleResult=false}={}) {
       getAttribute:async()=>String(state),
       innerText:async()=>"M4 CARBINE",
       filter:({hasText})=>({waitFor:async()=>assert(state&&hasText.test("KS-12 PUMP"))}),
-      tap:async()=>action("tap",control),click:async()=>action("click",control),
+      boundingBox:async()=>({x:0,y:0,width:100,height:100}),
+      tap:async()=>action("tap",control),click:async opts=>{if(!opts?.trial)action("click",control);},
       waitFor:async()=>{
         if(control==="result"||control.includes("[aria-expanded"))assert(state);
         if(control==="#touchRail")assert.equal(sim.__touch.status.phase,"move");
@@ -47,11 +58,12 @@ test("Oakland touch must move a locked crane before qualifying",async()=>{
   }
 });
 test("Presort start is not a pass and never occurs twice",async()=>{
-  for(const responsive of [true,false]){
+  assert(touchGameplay.has("973a4e308ee5"));
+  for(const responsive of [true,false])for(const mobile of [true,false]){
     const {frame,events}=fixture({responsive}),game={id:"973a4e308ee5"};
-    await prepareProbe(frame,game,true);
-    assert.equal(await probe(frame,game,true),responsive?"confirmed":"unconfirmed");
-    assert.deepEqual(events,[["tap","#goBtn"],["tap","#inspect"]]);
+    await prepareProbe(frame,game,mobile);
+    assert.equal(await probe(frame,game,mobile),responsive?"confirmed":"unconfirmed");
+    assert.deepEqual(events,[[mobile?"tap":"click","#goBtn"],mobile?"touchEnd":"1"]);
   }
 });
 test("Ironhold requires the weapon change and never borrows a keyboard on touch",async()=>{
@@ -69,4 +81,48 @@ test("existing text, unknown games, no response and navigations do not qualify",
   const {frame,events}=fixture();
   assert.equal(await probe(frame,{id:"unreviewed"},true),"unconfirmed");
   assert.deepEqual(events,[]);
+});
+
+test("Black Hole Square requires two navigations and an actual tile move",async()=>{
+  for(const mobile of [true,false])for(const moved of [true,false]){
+    let board=0,closed=0,disposed=false;
+    const ctx={canvas:{width:320},getTransform:()=>({e:60}),fillText(){}};
+    const native=ctx.fillText;
+    const draw=value=>ctx.fillText(value);
+    function advance(){
+      if(++board===1)draw("Swipe left for first puzzle!");
+      if(board===2){draw("The click");draw("4 moves");}
+    }
+    const arrow=({position,trial})=>{
+      if(trial)return;
+      assert.deepEqual(position,{x:136,y:134});
+      if(moved)draw("3 moves");
+    };
+    const canvas={
+      first(){return this;},boundingBox:async()=>({x:0,y:0,width:320,height:416}),
+      click:async opts=>{if(!opts.trial)assert(!mobile);arrow(opts);},
+      tap:async opts=>{assert(mobile);arrow(opts);},
+      evaluateHandle:async fn=>{
+        const obj=fn({getContext:()=>ctx});
+        draw("Swipe left to start");
+        return {obj,evaluate:async(f,arg)=>f(obj,arg),dispose:async()=>{disposed=true;}};
+      }
+    };
+    const frame={
+      locator:()=>canvas,url:()=>"about:srcdoc",isDetached:()=>false,
+      waitForFunction:async(fn,{state,n})=>assert(fn({state:state.obj,n})),
+      page:()=>({waitForTimeout:async()=>{},
+        mouse:{move:async()=>{},down:async()=>{},up:async()=>{assert(!mobile);advance();}},
+        context:()=>({newCDPSession:async()=>({
+          send:async(name,{type})=>{assert(mobile);if(type==="touchEnd")advance();},
+          detach:async()=>closed++
+        })})})
+    };
+    const result=await probe(frame,{id:"5792634e6849"},mobile);
+    assert.equal(result,moved?"confirmed":"unconfirmed");
+    assert.equal(board,2);
+    assert.equal(closed,mobile?2:0);
+    assert(disposed);
+    assert.equal(ctx.fillText,native);
+  }
 });
