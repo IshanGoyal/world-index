@@ -162,6 +162,13 @@ async function visit(item,cdnRules,stats) {
       if(!anchor) await button.click({timeout:1200}).then(()=>stats.clicked=true).catch(()=>{});
     }
     await delay(item.slow?6500:3300);
+    if(item.known && !(await p.evaluate(inspect)).blocked) {
+      const cmd=p.getByRole('button',{name:/^(?:play|explore solo|explore on foot|free flight|start engine|start race|start|begin)$/i}).first();
+      if(!stats.clicked&&await cmd.isVisible()&&!(await cmd.evaluate(el=>!!el.closest('a,form')||!!el.form)))await cmd.click({timeout:2000}).catch(()=>{});
+      if(item.id==="899763c321b2"){await p.locator("canvas").first().click({timeout:1800}).catch(()=>{});await p.keyboard.down("d");await delay(1500);await p.keyboard.up("d")}
+      if(item.id==="71b55df338bc"){await p.keyboard.down("ArrowRight");await delay(600);await p.keyboard.up("ArrowRight")}
+      await delay(3700);
+    }
     let state=await p.evaluate(inspect);
     for(let round=0;round<(item.slow?2:1) && !state.blocked && (!state.canvas || state.loading || state.menu);round++) {
       await delay(item.slow?4000:3000);
@@ -169,7 +176,7 @@ async function visit(item,cdnRules,stats) {
     }
     for(const k of ["body","canvas","svg","gpu","loading","blocked","menu","account","loadError"])stats[k]=state[k]===true;
     stats.contexts=["webgl","webgl2","webgpu","experimental-webgl","2d"].filter(k=>Array.isArray(state.contexts)&&state.contexts.includes(k));
-    if(stats.blocked || stats.loading || stats.menu || (!stats.canvas&&!stats.svg)) {
+    if(stats.blocked || (!item.known&&(stats.loading || stats.menu)) || (!stats.canvas&&!stats.svg)) {
       stats.result=stats.blocked?"blocked":stats.loading?"loading":stats.menu?"menu":"no-scene";return;
     }
     stats.result="scene-detected";
@@ -177,7 +184,7 @@ async function visit(item,cdnRules,stats) {
     const image=await p.screenshot({type:"jpeg",quality:91,timeout:item.slow?11000:4000});
     // A launch screen can appear after the canvas. Recheck at capture time.
     const end=await p.evaluate(inspect);
-    if(end.blocked || end.loading || end.menu || (!end.canvas && !end.svg)){
+    if(end.blocked || (!item.known&&(end.loading || end.menu)) || (!end.canvas && !end.svg)){
       for(const key of ["loading","menu","account","loadError","blocked","canvas","svg"])stats[key]=end[key]===true;
       stats.result=end.blocked?"blocked":end.loading?"loading":end.menu?"menu":"no-scene";return;
     }
@@ -248,7 +255,7 @@ async function capture(list,budget=1350000) {
   fs.mkdirSync(out,{recursive:true});
   const manifest=[], images=[];
   const rules=await Promise.all(cdns.map(resolveHost));
-  const compositor=await startChrome();
+  const compositor=await startChrome().catch(async()=>{await delay(1200);return startChrome()});
   try{
     const blank=await compositor.newPage();
     await blank.route("**/*",route=>route.abort());
@@ -262,6 +269,7 @@ async function capture(list,budget=1350000) {
           if(data) {
             fs.writeFileSync(path.join(out,item.id+".webp"),Buffer.from(data,"base64"));
             images.push([item.id,data]);
+            for(let i=0;i<data.length;i+=6000)console.log("REVIEW-"+item.id+" "+data.slice(i,i+6000));
             stats.result="needs-review";
           }else stats.result="low-detail";
         } else if((item.missing||item.refresh) && stats.result==="scene-detected")stats.result="capture-failed";
