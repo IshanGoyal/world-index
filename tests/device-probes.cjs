@@ -205,6 +205,13 @@ async function touchHold(frame, el, until, delta=[0,0]) {
   }
 }
 
+// Try a gesture on keyboard games, with no pass unless a specific outcome is observed.
+async function tryTouch(frame) {
+  const board=frame.locator("canvas:visible").first();
+  if(await board.isVisible())await swipe(frame,board,true,[.43,.65],[.64,.36]);
+  return false;
+}
+
 async function exercise(frame, game, mobile) {
   const page=frame.page(),canvas=frame.locator("canvas:visible").first();
   const pause=ms=>page.waitForTimeout(ms);
@@ -226,10 +233,7 @@ async function exercise(frame, game, mobile) {
   };
   const fire=()=>act(canvas,mobile);
   const attempts=async keys=>{
-    if(mobile){
-      if(await canvas.isVisible())await swipe(frame,canvas,true,[.43,.65],[.64,.36]);
-      return false;
-    }
+    if(mobile)return tryTouch(frame);
     for(const key of keys)await hold(frame,key,650);
     return false;
   };
@@ -453,7 +457,7 @@ async function exercise(frame, game, mobile) {
       await choose(".tile:visible,.piece:visible");
       return false;
     case "4a950477897c":{
-      if(mobile)return false;
+      if(mobile){await choose("#input");return false;}
       const word=(await frame.locator("#word").innerText(budget)).trim();
       if(!/^[a-z]{1,20}$/i.test(word))return false;
       await frame.locator("#input").pressSequentially(word,{delay:75,...budget});
@@ -583,7 +587,8 @@ async function check(frame,game,mobile) {
       await act(text(/^Paltan Bazaar$/i),mobile);
       return observed(()=>/Paltan Bazaar\s+\d{1,2}:\d{2}\s+(?:WALK|DRIVE)/i.test(document.body.innerText));
     case "e1430a32a099":
-      if(mobile || !opened.has(frame))return false;
+      if(!opened.has(frame))return false;
+      if(mobile){await act(text(/^Drive(?: 3)?$/i),true);return tryTouch(frame);}
       await press(frame,"3");
       return speed(frame,"w");
     case "dc5cdf16edc7":{
@@ -665,7 +670,7 @@ async function check(frame,game,mobile) {
       return gesture("w",stick,()=>observed(()=>/\b1[45]\s*m\b/i.test(document.body.innerText)&&!/\b13\s*m\b/i.test(document.body.innerText)),[0,-60]);
     }
     case "e3a013f0e138":
-      if(mobile)return false;
+      if(mobile)return tryTouch(frame);
       await observed(()=>/\b15\s*m\b/i.test(document.body.innerText));
       return press(frame,"w",()=>observed(()=>/\b(?:1[01234]|[5-9])\s*m\b/i.test(document.body.innerText)&&!/\b15\s*m\b/i.test(document.body.innerText)));
     case "5792634e6849":return puzzle(frame,mobile);
@@ -688,7 +693,8 @@ async function check(frame,game,mobile) {
       await visible("#enter");
       return observed(()=>/\d+/.test(document.querySelector("#clearance")?.innerText));
     case "b34a5e54cfd5":
-      if(mobile || !opened.has(frame))return false;
+      if(!opened.has(frame))return false;
+      if(mobile)return tryTouch(frame);
       await visible("#wname");
       if((await frame.locator("#wname").innerText(budget)).trim()!=="M4 CARBINE")return false;
       await frame.page().keyboard.press("2");
@@ -762,7 +768,7 @@ async function check(frame,game,mobile) {
       await press(frame,"d",()=>bank.waitFor(budget));return true;
     }
     case "a877a82d3c01":
-      if(mobile)return false;
+      if(mobile)return tryTouch(frame);
       // Keep canvas-only flight instruments unverified unless HUD
       // instrumentation actually reports a matching speed increase.
       return speed(frame,"z");
@@ -808,18 +814,25 @@ async function check(frame,game,mobile) {
       await cost.waitFor(budget);return true;
     }
     case "01a1f2ed759f":
-      if(mobile)return false;
+      if(mobile)return tryTouch(frame);
       await press(frame,"Space");
       await wait(()=>typeof players!=="undefined" && players[0]?.moveInput?.x===0);
       await press(frame,"ArrowRight",()=>wait(()=>players[0]?.moveInput?.x>0));
       await wait(()=>players[0]?.moveInput?.x===0);return true;
     case "899763c321b2":
-      if(mobile)return false;
+      if(mobile)return tryTouch(frame);
       await click("canvas:visible");
       await wait(()=>typeof player!=="undefined" && player && !player.dashTimer.IsSet());
       await press(frame,"Space",()=>wait(()=>player.dashTimer.IsSet()));return true;
     case "d7f06f2b7cfd":
-      if(mobile)return false;
+      if(mobile){
+        const board=frame.locator("canvas:visible").first();
+        await act(board,true);
+        await wait(()=>typeof titleScreen!=="undefined"&&!titleScreen&&player?.pos&&!player.wasPushingDown);
+        await touchHold(frame,board,()=>wait(()=>!titleScreen&&player.wasPushingDown));
+        await wait(()=>!titleScreen&&!player.wasPushingDown);
+        return true;
+      }
       await wait(()=>typeof titleScreen!=="undefined" && titleScreen);
       await press(frame,"Space");
       await wait(()=>!titleScreen && player?.pos && !player.wasPushingDown);
@@ -827,7 +840,10 @@ async function check(frame,game,mobile) {
       await wait(()=>!titleScreen && !player.wasPushingDown);
       return true;
     case "b845ba1dff7a":
-      if(mobile)return false;
+      if(mobile){
+        await act(frame.locator("canvas:visible").first(),true);
+        return tryTouch(frame);
+      }
       await wait(()=>typeof titleScreenMode!=="undefined" && titleScreenMode);
       await press(frame,"Space");
       if(await frame.evaluate(()=>!!titleScreenMode))await press(frame,"Space");
@@ -840,6 +856,7 @@ async function check(frame,game,mobile) {
   if(!spec) {
     const extra=await exercise(frame,game,mobile);
     if(extra!==undefined)return extra;
+    if(mobile && opened.has(frame))return tryTouch(frame);
     if(!mobile&&opened.has(frame)){
       // Title-specific controls with no verified signal yet. Exercise
       // them in diagnostics without promoting on a sent-only input.

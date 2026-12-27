@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [desktop, touch]
-        shard: [0,1,2,3]
+        shard: [0,1,2]
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
@@ -31,6 +31,6 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          export MATRIX_IDS="$(node -e 'console.log(["91d6ec148314", "9da46753e5fd", "3cea76e8b96a", "e3a013f0e138", "dcd5e1c8caad", "a7597db7f759", "ea525ea1ee97", "27700db72d06", "a16ee7a62ec1", "ad68fceb7beb", "ea7dbffeecda", "3541ecddd2fd", "d9504b65bcec", "dc5cdf16edc7", "6c67e2ca5074", "d968ef881ffb", "9223373b6de0", "5c0c18eb5431", "fadf3be5590b"].filter((_,i)=>i%4==process.env.SHARD).join(","))')"
+          export MATRIX_IDS="$(node -e 'console.log(({"desktop":["0edb36d819f1","521b762c406f","8d4664dc526e","19db5f93604c","6766f90ccc89","a947f6997c9d","78c8183ba14d","78bda92a7b2b","757edc90a387","b3936d4fa7eb","437cab632505","34ff8537d734","d7f06f2b7cfd","35b3b6dcfb42","a78044091925","bf561ef3888d","179721a9d841","173071c20943","c00a148eecba"],"touch":["e1430a32a099","e3a013f0e138","b34a5e54cfd5","a877a82d3c01","01a1f2ed759f","899763c321b2","d7f06f2b7cfd","b845ba1dff7a","4a950477897c","acc26c5ac5f7","80da6175ed3d","34ff8537d734","0223f3dbc967","35b3b6dcfb42","0edb36d819f1","521b762c406f","8d4664dc526e","19db5f93604c","6766f90ccc89","78c8183ba14d","757edc90a387","b3936d4fa7eb","680e0f38ba56"]})[process.env.DEVICE].filter((_,i)=>i%3==process.env.SHARD).join(","))')"
           test -n "$MATRIX_IDS"
           node tests/matrix-browser.cjs "$DEVICE"
