@@ -15134,8 +15134,8 @@ const catalog = {
       "checked": "2026-12-27",
       "model": "GPT-6.3 Astra",
       "summary": "Pilot a saw-armed mech through three waves of enemies in a burning foundry and destroy the Iron Keep.",
-      "controls": "Choose Start Engine. Move with WASD, turn with Q or E and click to fire. Right-click to saw, Space to stomp and V to switch views.",
-      "phone": "limited",
+      "controls": "Choose Start Engine. Move with WASD, turn with Q or E and click to fire. Right-click to saw, Space to stomp and V to switch views. On touch, drag the left stick and use the action buttons on the right.",
+      "phone": "touch",
       "sources": [
         "https://x.com/vib3coded/status/2134009024295117196",
         "https://browsergaming.com/games/gutstomper/"

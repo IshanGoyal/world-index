@@ -1872,7 +1872,7 @@ const HostedList = [
     "hostedUrl": "https://gutstomper.vercel.app/",
     "repo": null,
     "checked": "2026-12-27",
-    "controls": "Choose Start Engine. Move with WASD, turn with Q or E and click to fire. Right-click to saw, Space to stomp and V to switch views.",
+    "controls": "Choose Start Engine. Move with WASD, turn with Q or E and click to fire. Right-click to saw, Space to stomp and V to switch views. On touch, drag the left stick and use the action buttons on the right.",
     "creatorSource": "https://x.com/vib3coded/status/2134009024295117196",
     "proof": {
       "kind": "likes",
