@@ -9,21 +9,15 @@ const shell = new URL("https://tabtourist.com/");
 const output = "test-results/scenes";
 const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
 
-// Exact launch and input pairs only. A Dark Room is text-only.
+// Retry only confirmed in-page controls. LA and Akwa navigate via links,
+// while UCLA requires a form. None of those paths is part of this check.
 const targets = [
-  ["c81cd424aab1", "https://akwa.jiordiviera.me/", /^Play$/i, "w", "v"],
+  ["e1430a32a099", "https://3700.goncaloteixeira.eu/", /^Explore on foot$/i, "w", "3"],
   ["437cab632505", "https://www.umasssimulator.com/", /^Explore Solo$/i, "w", "v"],
-  ["a823bd2c501a", "https://maxmbay.github.io/la2point5/", /^Play$/i, "w"],
   ["757edc90a387", "https://georgetownsimulator.netlify.app/", /^Play$/i, "w"],
   ["ec06ea8e9719", "https://skywing.dbilotti.chatgpt.site/", /^Free flight$/i, null, "v"],
-  ["acc26c5ac5f7", "https://cuberun.adamkarlsten.com", /^Start$/i, "d"],
-  ["899763c321b2", "https://killedbyapixel.github.io/BounceBack/", "canvas", "w"],
   ["71b55df338bc", "https://3d-maze-mainak.netlify.app/", null, "ArrowUp", "ArrowRight"],
-  ["e1430a32a099", "https://3700.goncaloteixeira.eu/", /^Explore on foot$/i, "w", "3"],
-  ["a9c104c7cdf0", "https://gutstomper.vercel.app/", /^Start Engine$/i, "w", "v"],
-  ["145484a1d89a", "https://iron-maw.vercel.app/?track=frost", /^Start Race$/i, "w"],
-  ["5f7cef06cb26", "https://hxtnv.github.io/citygen/"],
-  ["0edb36d819f1", "https://uclasimulator.com/", /^Play$/i, "w"]
+  ["35b3b6dcfb42", "https://adarkroom.doublespeakgames.com/", "#lightButton.button"]
 ];
 
 function inventory() {
@@ -61,15 +55,38 @@ function save(id,n,base64) {
   chunks.forEach((part,i) => console.log("PIXELS " + name + " " + i + " " + part));
 }
 
+// A Dark Room is a monochrome text game. Require a real post-input change
+// and visible narrative alongside the active control, then check both areas
+// for ink on paper in the offline compositor. No synthetic copy or overlay.
+async function textTile(jpeg) {
+  const img=new Image();
+  img.src="data:image/jpeg;base64,"+jpeg;
+  await img.decode();
+  const tile=document.createElement("canvas");
+  tile.width=480; tile.height=270;
+  const g=tile.getContext("2d");
+  g.drawImage(img,0,0,480,270);
+  const data=g.getImageData(0,0,480,270).data;
+  let light=0;
+  const ink=[0,0];
+  for (let i=0;i<data.length;i+=4) {
+    if (data[i]>232) light++;
+    if (data[i]<140) ink[(i/4)%480<250?0:1]++;
+  }
+  if (light<100000 || Math.min(...ink)<200) return null;
+  const image=tile.toDataURL("image/webp",.93);
+  return image.startsWith("data:image/webp;base64,")?image.split(",")[1]:null;
+}
+
 async function scan({id,site,start,key,view},rules,blank,result) {
   const ip = await resolveHost(site.hostname);
   if (!ip) { result.state = "dns"; return; }
   const browser = await startChrome([ip,...rules]);
-  const timer = setTimeout(() => browser.close().catch(()=>{}),55000);
+  const timer = setTimeout(() => browser.close().catch(()=>{}),95000);
   try {
-    const touch = id === "5f7cef06cb26";
+    const room = id === "35b3b6dcfb42", maze = id === "71b55df338bc";
     const context = await browser.newContext({
-      viewport:{width:864,height:486},isMobile:touch,hasTouch:touch,
+      viewport:{width:864,height:486},deviceScaleFactor:room?2:1,
       serviceWorkers:"block",acceptDownloads:false,permissions:[]
     });
     await context.routeWebSocket("**/*",s=>s.close());
@@ -102,51 +119,73 @@ async function scan({id,site,start,key,view},rules,blank,result) {
     const host=await page.locator("iframe").elementHandle();
     const frame=await host.contentFrame();
     result.state="navigation";
-    await frame.waitForURL(u=>u.href===site.href,{waitUntil:"domcontentloaded",timeout:12500});
+    await frame.waitForURL(u=>u.href.split("#")[0]===site.href,{waitUntil:"domcontentloaded",timeout:12500});
     if (!ok) { result.state="http"; return; }
 
     async function check() {
       const s=await frame.evaluate(inspect);
-      result.state = frame.url().split("#")[0] !== site.href || frame.childFrames().length ? "changed" :
+      // Nested navigations are still blocked. Permit an invisible, empty
+      // iframe only when there is no embedded document visible to capture.
+      const nested=frame.childFrames();
+      const foreign=nested.some(f=>!["","about:blank","chrome-error://chromewebdata/"].includes(f.url()));
+      const visible=nested.length && await frame.locator("iframe:visible,frame:visible").count();
+      result.state = frame.url().split("#")[0] !== site.href ? "changed" :
+        foreign || visible ? "nested" :
         s.blocked ? s.account ? "account" : "blocked" :
         s.loading ? "loading" : s.menu ? "menu" : s.canvas || s.svg ? "scene" : "document";
-      return !["changed","account","blocked"].includes(result.state);
+      if (result.started && result.state==="menu" && id==="437cab632505" && s.canvas) {
+        // UMass's in-game HUD title includes "character select" even when
+        // that menu is closed. Require its active movement controls instead.
+        const hud=await frame.locator('.view-hint button[title="Open menu, controls & character select"]:visible').count();
+        const bike=await frame.locator('.view-hint button[aria-keyshortcuts="B"]:visible').count();
+        if (hud && bike && !await frame.locator('dialog:visible,[role=dialog]:visible,[aria-modal=true]:visible').count())
+          result.state="scene";
+      }
+      if (result.started && room && result.state==="document" &&
+          await frame.locator("#stokeButton.button:visible").filter({hasText:/^stoke fire/i}).count() &&
+          await frame.locator("#notifications .notification:visible").count()>=2 &&
+          !await frame.locator(".eventPanel:visible, .menu:visible a:focus").count())
+        result.state="scene";
+      return !["changed","nested","account","blocked"].includes(result.state);
     }
     await wait(1800);
     if (!await check()) return;
     if (start) {
-      const target=start==="canvas" ? frame.locator("canvas:visible").first() : frame.getByRole("button",{name:start}).first();
-      await target.waitFor({state:"visible",timeout:15000}).catch(()=>{});
+      const target=room ? frame.locator(start).filter({hasText:/^light fire/i}) : frame.getByRole("button",{name:start}).first();
+      await target.waitFor({state:"visible",timeout:47000}).catch(()=>{});
       if (!await check()) return;
-      if (await target.isVisible()) {
-        const el=await target.elementHandle();
-        if (await el.evaluate(e=>!!e.closest("a,form,[contenteditable]") || !!e.form || e.hasAttribute("form"))) {
-          result.state="form"; return;
-        }
-        await el.click({timeout:4500});
-        result.started=true;
+      if (!await target.isVisible()) { result.state="no-start"; return; }
+      const el=await target.elementHandle();
+      if (await el.evaluate(e=>!!e.closest("a,form,[contenteditable]") || !!e.form || e.hasAttribute("form"))) {
+        result.state="form"; return;
       }
+      await el.click({timeout:10000});
+      await target.waitFor({state:"hidden",timeout:8000});
+      result.started=true;
+      if (room) await page.mouse.move(810,300);
     }
     let last;
+    let attempts=0;
     const until=Date.now()+22500;
-    while (Date.now()<until && result.saved<2) {
+    while (Date.now()<until && result.saved<(room?1:2)) {
       await wait(1800);
       if (!await check()) return;
       if (result.state!=="scene") continue;
-      const change=result.saved && view;
+      const change=(maze?attempts++>0:result.saved>0) && view;
       if (key || change) {
         await host.focus();
         if (await frame.evaluate(()=>!!document.activeElement?.closest("a,form,textarea,input,[contenteditable]"))) return;
-        if (change) await page.keyboard.press(view,{delay:120});
-        if (key) await page.keyboard.press(key,{delay:key==="d"?220:850});
+        if (change) await page.keyboard.press(view,{delay:maze?420:120});
+        if (key) await page.keyboard.press(key,{delay:850});
         await wait(600);
         if (!await check()) return;
         if (result.state!=="scene") continue;
       }
-      const image=await page.screenshot({type:"jpeg",quality:90,timeout:9000});
+      const clip=room?{x:0,y:0,width:400,height:225}:undefined;
+      const image=await page.screenshot({type:"jpeg",quality:90,timeout:9000,clip});
       if (!await check()) return;
       if (result.state!=="scene") continue;
-      const candidate=await blank.evaluate(thumbnail,image.toString("base64"));
+      const candidate=await blank.evaluate(room?textTile:thumbnail,image.toString("base64"));
       if (candidate && candidate!==last) {
         save(id,++result.saved,candidate);
         last=candidate;
@@ -160,7 +199,7 @@ async function scan({id,site,start,key,view},rules,blank,result) {
 
 async function main(arg) {
   const jobs=inventory();
-  if (arg==="--check") return console.log(jobs.length+" approved graphical targets, four batches");
+  if (arg==="--check") return console.log(jobs.length+" approved targets, four batches");
   if (!/^[0-3]$/.test(arg)) throw Error("Invalid batch");
   fs.mkdirSync(output,{recursive:true});
   const rules=await Promise.all(cdns.map(resolveHost));
