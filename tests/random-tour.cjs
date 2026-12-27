@@ -219,14 +219,17 @@ for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame
 test("pins and creator openings remain reachable on touch, with NEFU deferred at the low end of the draw",()=>{
   const {$}=shell(undefined,undefined,true,0);
   const campus="d732d04c8f02";
-  const order=touchPool.filter(id=>id!==campus);
+  const preferred=require("../play/travel.js").starters.touch;
+  const active=touchPool.filter(id=>id!==campus && preferred.includes(id));
+  const first=active[0] ?? touchPool[0];
+  const order=[first,...touchPool.filter(id=>id!==campus && id!==first)];
   order.splice(5,0,campus);
   for(const id of order.slice(0,6)){
     assert.equal($("player").dataset.world,id);
     $("liveNext").onclick();
   }
   const last=shell(undefined,undefined,true,0.999999);
-  assert.equal(last.$("player").dataset.world,touchPool.at(-1));
+  assert.equal(last.$("player").dataset.world,active.at(-1) ?? touchPool.at(-1));
   assert.equal(shell(creators.at(-1).id,undefined,true,0).$("player").dataset.world,creators.at(-1).id);
 });
 

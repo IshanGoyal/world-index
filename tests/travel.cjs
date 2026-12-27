@@ -353,3 +353,40 @@ test("NEFU stays available after the first five automatic draws and as a fallbac
     assert.equal(mix.next([id],0,[],i),id);
   }
 });
+
+test("quick openings use the current approved device pool and never alter onward travel",()=>{
+  let preferences=["expired","c","b","b"];
+  const worlds=new Map(ids.map(id=>[id,{}]));
+  const mix=Travel.mixer(worlds,{startersForDevice:()=>preferences});
+  assert.equal(mix.opener(ids,0),"b");
+  assert.equal(mix.opener(ids,0.99),"c");
+  assert.equal(mix.opener(["a","c"],0),"c");
+  assert.equal(mix.opener(["a"],0),"a");
+  assert.equal(mix.next(ids,0,[],1),"a");
+  preferences=["a"];
+  assert.equal(mix.opener(ids,0.99),"a");
+  preferences=["d732d04c8f02"];
+  assert.equal(mix.opener(["d732d04c8f02","a","b","c","d","e"],0),"a");
+});
+
+test("compact player catalog preserves identity, search fields, artwork and launch guards",()=>{
+  const source=readFileSync(require.resolve("../data/catalog.js"),"utf8");
+  const slim=require("../scripts/player-catalog.cjs").playerCatalog(source);
+  const parse=s=>JSON.parse(s.split("const catalog = ")[1].trim().replace(/;$/,""));
+  const full=parse(source), small=parse(slim);
+  assert.deepEqual(small.featured,full.featured);
+  assert.equal(small.latest,full.latest);
+  assert.equal(small.worlds.length,full.worlds.length);
+  assert(Buffer.byteLength(slim)<0.70*Buffer.byteLength(source));
+  const addresses=w=>new Set([w.url,w.repo,w.post,w.evidence?.url].filter(Boolean));
+  for(const [i,w] of full.worlds.entries()){
+    const row=small.worlds[i];
+    for(const field of ["id","name","maker","place","url","repo","post","modes","terms","country","phone","multi",
+      "model","summary","controls","status","added","unconfirmed","interstitial","contentAdvisory"])
+      assert.deepEqual(row[field],w[field],w.id+" "+field);
+    assert.equal(!!row.imageSource,!!w.imageSource);
+    assert.equal(!!row.license,!!w.license);
+    assert.equal(row.license?.spdx,w.license?.spdx);
+    assert.deepEqual(addresses(row),addresses(w));
+  }
+});

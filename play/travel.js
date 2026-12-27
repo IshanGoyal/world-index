@@ -50,7 +50,13 @@ const Travel = (() => {
     /\b(office|gallery|museum|department store)\b/i,
   ];
   const campusId="d732d04c8f02";
-  function mixer(byId, {pins=[], canPrime=()=>false}={}) {
+  // These are preferences, never approvals. The player supplies only the
+  // still-unseen, active pool after screen, device and expiry checks.
+  const starters = Object.freeze({
+    desktop: Object.freeze([]),
+    touch: Object.freeze([]),
+  });
+  function mixer(byId, {pins=[], canPrime=()=>false, startersForDevice=()=>[]}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();
     function profile(id) {
       if (!profiles.has(id)) {
@@ -76,6 +82,13 @@ const Travel = (() => {
       // Defer NEFU during the first five draws of each cycle. Never skip
       // the last eligible world, including when the device changes.
       if(early && position+pool.length>5 && pool.length>1 && pool.includes(campusId))pool=pool.filter(id=>id!==campusId);
+      if (opening) {
+        const preferred = new Set(startersForDevice());
+        const fast = pool.filter(id => preferred.has(id));
+        // Rotate through quick starters first, then continue the same
+        // no-repeat cycle. Tab, Back and shared links never use this list.
+        if (fast.length) return fast[Math.floor(sample * fast.length)] ?? fast.at(-1);
+      }
       const decay = [1, 0.6, 0.3];
       // Otherwise the rare activities disappear first, leaving a long run
       // of similar stops. Boost a group once there are fewer than two
@@ -320,6 +333,6 @@ const Travel = (() => {
     };
   }
 
-  return { gallery, mixer, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { gallery, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

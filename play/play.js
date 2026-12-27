@@ -39,7 +39,8 @@
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
   const mix=Travel.mixer(byId,{
     pins:ids,
-    canPrime:()=>player.canPrime?.()
+    canPrime:()=>player.canPrime?.(),
+    startersForDevice:()=>coarse.matches ? Travel.starters.touch : Travel.starters.desktop
   });
   function launchError(id){
     if(!document.hidden && window.navigator?.onLine!==false && !LiveTour.paused().includes(id)) mix.failed(id);

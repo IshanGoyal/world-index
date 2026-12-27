@@ -1888,3 +1888,31 @@ test("a manual revisit reuses inert markup and rotates the session key", async (
   first("ready");
   assert(!h.ui.loading.hidden);
 });
+
+test("compressed pin transport preserves verification and falls back on a damaged response", async () => {
+  const { gzipSync }=require("node:zlib");
+  const hint="d".repeat(40);
+  for (const body of [gzipSync(documentHTML), gzipSync("wrong bytes"), Buffer.from("not gzip")]) {
+    const h=host({site:"http://127.0.0.1:8023"});
+    h.context.DecompressionStream=DecompressionStream;
+    h.context.PlayTransfers={[blobId]:hint};
+    h.player.start("one");
+    assert.equal(h.requests[0].url,"/_worlds/"+hint+".bin");
+    h.requests[0].resolve(new Response(body));
+    if(!body.equals(gzipSync(documentHTML))) {
+      await until(()=>h.requests.length===2,"plain fallback was not attempted");
+      assert.equal(h.requests[1].url,"/_worlds/"+blobId+".bin");
+      assert(!h.screen.frame);
+      h.requests[1].respond();
+    }
+    await until(()=>h.screen.frame,"failed to mount the original");
+    assert.equal(h.deadlines.size,0);
+    h.ui.leave.onclick();
+  }
+  const h=host({site:"http://127.0.0.1:8023"});
+  h.context.DecompressionStream=DecompressionStream;
+  h.context.PlayTransfers={[blobId]:"../outside"};
+  h.player.start("one");
+  assert.equal(h.requests[0].url,"/_worlds/"+blobId+".bin");
+  h.ui.leave.onclick();
+});

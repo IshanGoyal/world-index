@@ -135,7 +135,14 @@ const LiveTour = (() => {
   }
 
   async function source(game, [path, id, repo = game.repo, ref = game.ref], signal) {
+    // A transport hint can only select a local inert attachment. Always
+    // verify the decoded bytes against the original game inventory below.
+    const hint = localMirror && typeof DecompressionStream === "function" &&
+      typeof PlayTransfers !== "undefined" && PlayTransfers[id];
+    const packed = typeof hint === "string" && /^[0-9a-f]{40}$/.test(hint)
+      ? "/_worlds/" + hint + ".bin" : null;
     const urls = [
+      ...(packed ? [packed] : []),
       ...(localMirror ? ["/_worlds/" + id + ".bin"] : []),
       `https://raw.githubusercontent.com/${repo}/${ref}/${path}`,
       `https://cdn.jsdelivr.net/gh/${repo}@${ref}/${path}`,
@@ -157,8 +164,10 @@ const LiveTour = (() => {
         if (+response.headers?.get("content-length") > max) continue;
         const chunks = [];
         let size = 0;
-        if (response.body?.getReader) {
-          const reader = response.body.getReader();
+        const body = url === packed
+          ? response.body.pipeThrough(new DecompressionStream("gzip")) : response.body;
+        if (body?.getReader) {
+          const reader = body.getReader();
           for (;;) {
             const { done, value } = await reader.read();
             if (done) break;

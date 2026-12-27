@@ -33,11 +33,16 @@ for (const [dir, allowed] of [
 
 // Link readers do not need JavaScript, a cookie or a running game.
 const { pages } = require("./link-cards.cjs");
+const { playerCatalog } = require("./player-catalog.cjs");
+const slim = playerCatalog(readFileSync("data/catalog.js", "utf8"));
+writeFileSync(join(output, "data/play-catalog.js"), slim, {flag:"wx"});
 for (const { file, html, image } of pages()) {
   assert(lstatSync(join(output, image)).isFile(), "Missing published preview " + image);
   const path = join(output, file);
   mkdirSync(dirname(path), { recursive:true });
-  writeFileSync(path, html, {flag:"wx"});
+  // Keep the full reporting dataset on the detailed catalog route.
+  const body = file === "catalog.html" ? html : html.replace("data/catalog.js", "data/play-catalog.js");
+  writeFileSync(path, body, {flag:"wx"});
 }
 console.log("Published the static site without tests, workflows or operations scripts.");
 
