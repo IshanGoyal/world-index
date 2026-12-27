@@ -24,6 +24,41 @@ test("X view changes need the same post one day apart",()=>{
 
 const {collect,lookup,limited,run}=require("../scripts/x-daily.cjs");
 const {read,day,tolerance}=require("../scripts/x-data.cjs");
+const ranking=require("../src/ranking.js");
+test("24h includes first-day posts only when all measured views fall in the snapshot window",()=>{
+  const snowflake=ms=>String((BigInt(ms)-1288834974657n)<<22n);
+  const first={post:snowflake(now-day+1),at:now,total:37,day:null};
+  const count=(changes={},clock=now)=>ranking.prepare({w:{...first,...changes}},clock).w.day;
+  assert.equal(count(),37);
+  assert.equal(count({total:0}),0);
+  assert.equal(count({day:11}),11);
+  assert.equal(count({post:snowflake(now-day)}),null);
+  assert.equal(count({post:snowflake(now+1)}),null);
+  assert.equal(count({post:"bad-id"}),null);
+  assert.equal(count({at:null}),null);
+  assert.equal(count({at:now+1}),null);
+  assert.equal(count({},now+day+tolerance),null);
+});
+test("daily ranking mixes actual deltas and new posts, preserves zero and expires on outage",async()=>{
+  const a={post:"2137204191105777756",at:now,total:40,day:null};
+  const b={post:pid,at:now,total:8800,day:9};
+  const readings={a,b,c:{...b,day:0},d:{...b,day:null,total:99999}};
+  let clock=now;
+  const fetch=async()=>clock===now?Response.json(readings):Response.error();
+  const view=require("node:vm").runInNewContext(
+    require("node:fs").readFileSync(require.resolve("../src/ranking.js"),"utf8")+";WorldRanking.create()",
+    {window:{fetch},fetch,location:{hostname:"localhost"},Date:{now:()=>clock}});
+  await view.refresh(()=>{});
+  const worlds=["d","c","b","a"].map(id=>({id,name:id}));
+  const ranked=worlds.filter(w=>view.count(w,"day")!=null);
+  view.sort(ranked,"day");
+  assert.deepEqual(ranked.map(w=>view.count(w,"day")),[40,9,0]);
+  assert.equal(view.count(worlds[0],"total"),99999);
+  clock+=day+tolerance;
+  await view.refresh(()=>{});
+  assert.equal(view.count({id:"a"},"day"),null);
+  assert.equal(view.count({id:"a"},"total"),40);
+});
 const id="00000000000a", same="00000000000b";
 const batch=[{world_id:id,post_url},{world_id:same,post_url}];
 const prior={[id]:{post:pid,at:now-day,total:111,day:10}};

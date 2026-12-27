@@ -8,7 +8,9 @@ Each directory row uses the public view count of one verified X post. Two worlds
 
 The writer updates only [views.json](https://github.com/IshanGoyal/world-index/blob/x-views/views.json) on the x-views branch. Its Git history preserves previous readings. The branch is excluded from Vercel deployments. [The public endpoint](https://tabtourist.com/api/x-views) validates and caches the file. The directory polls for updates and keeps its last readings during outages. New visitors can fall back to the snapshot bundled with the release.
 
-Trending uses the increase between two observations of the same post 24 hours apart, with a 30-minute tolerance for scheduling and batch timing. Repeated counts give a measured zero. A decrease, missed comparison, or latest observation older than 24.5 hours leaves the daily field empty. The first reading for a new post establishes its baseline.
+Trending ranks new X views in the 24 hours ending at the latest observation. Older posts need two observations of the same post 24 hours apart, with a 30-minute tolerance for scheduling and batch timing. Repeated counts give a measured zero. A decrease, missed comparison, or latest observation older than 24.5 hours leaves the daily field empty.
+
+For a post published during that 24-hour window, all views measured at the observation fall inside the window. The endpoint and bundled fallback use the X post ID to verify publication time and count the observed views since publication. The stored observations stay unchanged. Untimed exports never qualify. Trending excludes unknown changes, and X views always shows all-time totals.
 
 ## Adding coverage
 

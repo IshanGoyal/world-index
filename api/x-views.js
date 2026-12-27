@@ -1,5 +1,6 @@
 "use strict";
 const {read}=require("../scripts/x-data.cjs");
+const ranking=require("../src/ranking.js");
 const source="https://raw.githubusercontent.com/IshanGoyal/world-index/x-views/views.json";
 
 let pending, cache;
@@ -12,7 +13,7 @@ async function snapshot(){
     });
     if(!response.ok || Number(response.headers.get("content-length"))>524288)
       throw Error("Unavailable X snapshot");
-    const body=JSON.stringify(read(await response.text()));
+    const body=JSON.stringify(ranking.prepare(read(await response.text())));
     cache={body,until:Date.now()+60000};
     return body;
   })().finally(()=>{pending=null;});

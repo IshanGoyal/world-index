@@ -94,15 +94,20 @@
             <button id="reset" aria-label="Clear search" data-icon="x" hidden></button>
           </div>
         </div>
-        <select id="model" aria-label="Built with">
-          <option value="">Built with</option>
-          <option value="claude">Claude</option>
-          <option value="gpt">GPT</option>
-          <option value="gemini">Gemini</option>
-        </select>
+        <div id="modelPicker">
+          <button id="model" aria-haspopup="menu" aria-controls="modelMenu" aria-expanded="false">
+            <span id="modelLabel">All models</span><span data-icon="down"></span>
+          </button>
+          <div id="modelMenu" role="menu" aria-label="Built with" hidden>
+            <button role="menuitemradio" aria-checked="true" tabindex="-1" value="">All models</button>
+            <button role="menuitemradio" aria-checked="false" tabindex="-1" value="claude">Claude</button>
+            <button role="menuitemradio" aria-checked="false" tabindex="-1" value="gpt">GPT</button>
+            <button role="menuitemradio" aria-checked="false" tabindex="-1" value="gemini">Gemini</button>
+          </div>
+        </div>
         <button id="source" aria-pressed="false">Open source</button>
         <button id="views" class="sort" aria-pressed="true" title="All-time X post views"><span>X views</span></button>
-        <button id="trending" class="sort" aria-pressed="false" title="Views in the last 24 hours"><span>Trending</span></button>
+        <button id="trending" class="sort" aria-pressed="false" title="New X views over 24 hours, updated daily"><span>Trending 24h</span></button>
         <div id="globe">
           <button id="atlas" aria-label="Explore globe" aria-expanded="false" aria-controls="planet" data-icon="world"></button>
           <dialog id="planet" aria-label="World globe" hidden>

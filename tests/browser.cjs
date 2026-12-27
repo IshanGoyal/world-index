@@ -376,12 +376,42 @@ async function play(browser, mobile, results, probe = null) {
     }
     stage = "starting the tour";
     await page.goto("about:blank");
+    if (!production && !comparison) {
+      // Seed only this local page, independent of the published snapshot's age.
+      const fixture = Object.fromEntries(stops.map(({id},i)=>[id,{
+        at:Date.now()-60000, total:10000-i, day:i===0?0:i===1?42:null
+      }]));
+      await page.route("**/data/x-views.json", r=>r.fulfill({json:fixture}), {times:1});
+    }
     let started = performance.now();
     await open();
     if (!legacy && await page.locator("#directory").isVisible()) {
       await page.locator("#query").waitFor();
       assert(await page.locator("#results [data-world]").count() > 1);
       assert.equal(await page.locator("#screen iframe").count(), 0);
+      if (!production && !comparison) {
+        stage = "checking directory controls";
+        const picker=page.locator("#model"), menu=page.locator("#modelMenu");
+        await action(picker);
+        await action(menu.getByText("Claude",{exact:true}));
+        assert.equal(await page.locator("#modelLabel").textContent(),"Claude");
+        assert(await menu.isHidden());
+        await action(picker);
+        assert.equal(await menu.locator('[aria-checked="true"]').innerText(),"Claude");
+        await page.keyboard.press("Escape");
+        assert(await menu.isHidden() && await page.locator("#directory").isVisible());
+        await picker.press("ArrowDown");
+        await page.keyboard.press("Home");
+        await page.keyboard.press("Enter");
+        assert.equal(await page.locator("#modelLabel").textContent(),"All models");
+        await action(page.locator("#trending"));
+        await page.locator("#results .metric").first().waitFor();
+        assert.deepEqual(await page.locator("#results .metric").allTextContents(),
+          stops.length>1?["+42","0"]:["0"]);
+        await action(page.locator("#views"));
+        assert(await page.locator("#results [data-world]").count()>1);
+        console.log(prefix,"model selection, reset, Escape and 24h ranking passed");
+      }
       await page.goto("about:blank");
       started = performance.now();
       await open("#play");
