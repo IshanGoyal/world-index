@@ -378,7 +378,8 @@ const HostedList = [
       "source": "https://astra-games.ycombinator.com/g/san-francisco-parking-simulator-gh",
       "date": "2026-12-26",
       "window": "Game snapshot"
-    }
+    },
+    "touchControls": "Tap Drive. Hold Gas to move and Brake to stop. Tap Get out to inspect curb clearance and Get back in to resume."
   },
   {
     "id": "a7597db7f759",

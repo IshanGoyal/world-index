@@ -1127,7 +1127,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Dhruv2430/driveMyCity"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "b00e98af8217",
@@ -2106,7 +2107,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/cameronhauverreeves/rocky-top-walkabout-play"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "96e9e538f201",
@@ -2354,7 +2356,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/abhishinde24/gta-latur"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "fbd49154a2b5",
@@ -3034,7 +3037,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/autobrik/status/2128946147792130161"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "b025500c294d",
@@ -3076,7 +3080,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/marcelpetrick/trudering-open-world"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "b6366e7abcc4",
@@ -3644,7 +3649,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Robertboy18/caltech-explorer"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "8b6ee0adc725",
@@ -4336,7 +4342,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Phytonking/dawg-daze"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "1f2f511c6a02",
@@ -4761,7 +4768,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/agoeldi/status/2131809366533865654"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "e3cc3006f865",
@@ -4976,7 +4984,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/apavliukov/subotica-3d-explorer"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "6c031e09e218",
@@ -6724,7 +6733,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/katherinebernstein/san-francisco-parking-simulator"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "c0f3f5c50be5",
@@ -8521,7 +8531,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/oskarrough/nkgta"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "e5c8395cc25f",
@@ -11344,7 +11355,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/onirbanhere/status/2136445931738534070"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "9223373b6de0",
@@ -12133,7 +12145,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/ManycoreTech/status/2117235741726286268"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "e7ab891a501e",
@@ -12387,7 +12400,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Toltecs101/dead-ronin"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "c5f5f115042c",
@@ -12704,7 +12718,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/hihihijinzhao/status/2128635664640209106"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "617d60bd59d1",
@@ -13047,7 +13062,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/nullflaw/status/2136230537778049200"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "b21bc6c5ddbc",
@@ -13309,7 +13325,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/NalinTuscano/status/2134229507393601647"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "17da068e1c90",
@@ -13364,7 +13381,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/Unseensevenx/status/2134297613021401106"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "c58702982cac",
@@ -13558,7 +13576,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/uksangbak/status/2108112714317086785"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "c3e59f6a37d9",
@@ -14035,7 +14054,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/Sebastian_Parra/status/2128964170251124930"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "81c55882048f",
@@ -14061,7 +14081,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/youtubedubbing/status/2134294223012929589"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "d8602a756a06",
@@ -14205,7 +14226,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/scrutonfilo/status/2131748101949903080"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "ce0444610317",
@@ -14923,7 +14945,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/superalesha/status/2135196210420171024"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "a7597db7f759",
