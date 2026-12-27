@@ -43,6 +43,8 @@
   // Keep traffic bounded, including when a content blocker stalls the SDK.
   // Keep a stable ID for duplicate names, plus a readable dashboard label.
   const titles = new Map(catalog.worlds.map((w) => [w.id, w.name.slice(0, 80)]));
+  if (typeof HostedList !== "undefined")
+    for (const w of HostedList) titles.set(w.id,w.name.slice(0,80));
   const actions = new Set(["start", "next", "previous", "retry"]);
   const outcomes = new Set([
     "ready", "skipped", "download_error", "startup_error", "download_timeout", "graphics_timeout",
@@ -91,6 +93,12 @@
         }
       }
       track("world_result", metrics);
+    },
+    // A frame event may even be a blocked response. Keep it out of
+    // playable arrivals, passport stamps and the pinned readiness metric.
+    frame(world, ms) {
+      if (titles.has(world) && Number.isFinite(ms) && ms>=0)
+        track("creator_frame_load",{world,elapsed:ms<2000?"under_2s":"2s+"});
     },
     crash(world) {
       if (titles.has(world)) track("world_crash", { world });

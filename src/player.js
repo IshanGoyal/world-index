@@ -886,6 +886,7 @@ const LiveTour = (() => {
     const focus = () => {
       if (modal.open && canFocus()) (active?.frame ?? next).focus({ preventScroll: true });
     };
+    let parked = false, lastReadyMs;
     let position = 0,
       offset = 0,
       lastId,
@@ -904,8 +905,8 @@ const LiveTour = (() => {
     }
     const paused = (game) => remote.has(game.id) || failures(game.id) >= 2;
 
-    // Shuffle only the entry point. The counter, Back and warmup continue to
-    // follow the same reviewed order, even when the tour wraps around.
+    // The homepage controls routing after the first draw. The standalone
+    // catalog uses the reviewed pin order for its own tour.
     const gameAt = (at) => games[(offset + at) % games.length];
     function rememberVisit(id) {
       lastId = id;
@@ -1034,13 +1035,18 @@ const LiveTour = (() => {
       job?.controller.abort();
       dropScene(job);
     }
+    // The main player can also be showing a separately sandboxed creator.
+    // That slot never receives a pinned-build message key or a ready signal.
+    function mayPrepare() {
+      return parked ? options.canPrepare?.() === true : canFocus();
+    }
     function fastDesktop() {
       const nav = window.navigator;
       // Some browsers omit the memory hint. Only consider those desktops
       // after a fast first launch. Always honor an explicit low-memory hint.
       const memoryOK = nav?.deviceMemory >= 8 ||
-        (nav?.deviceMemory == null && active?.timing?.total < 1500);
-      return preview && options.prepare === true && !document.hidden && canFocus() &&
+        (nav?.deviceMemory == null && (active?.timing?.total ?? lastReadyMs) < 1500);
+      return preview && options.prepare === true && !document.hidden && mayPrepare() &&
         nav?.hardwareConcurrency >= 8 && memoryOK &&
         !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) &&
         window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches;
@@ -1050,7 +1056,7 @@ const LiveTour = (() => {
       // Yield the first few frames to the current game. The title screen gets
       // its final dimensions before parsing, but cannot receive input.
       job.delay = setTimeout(() => {
-        if (job !== upcoming || !active?.ready || active.crashed || !fastDesktop()) return;
+        if (job !== upcoming || (!parked && !active?.ready) || active?.crashed || !fastDesktop()) return;
         try {
           const stage = job.stage = document.createElement("div");
           stage.id = "standby";
@@ -1062,19 +1068,24 @@ const LiveTour = (() => {
             if (job === upcoming) dropScene(job);
           }, 90000);
         } catch { dropScene(job); }
-      }, active.timing?.total < 1500 ? 220 : 650);
+      }, parked || active?.timing?.total < 1500 ? 120 : 350);
     }
     function warm() {
       if (
         active?.retired || upcoming ||
-        !window.matchMedia?.("(pointer: fine)").matches ||
+        // Touch screens can prepare verified bytes on a fast connection.
+        // Only eligible desktops may allocate a second rendering context.
+        (!window.matchMedia?.("(pointer: fine)").matches &&
+          !(options.nextId && window.navigator?.connection?.effectiveType === "4g" &&
+            window.navigator?.deviceMemory >= 4)) ||
         document.hidden ||
         window.navigator?.connection?.saveData ||
         /^(slow-2g|2g|3g)$/.test(window.navigator?.connection?.effectiveType)
       )
         return;
-      const game = gameAt(neighbor(1));
-      if (game === gameAt(position) || paused(game) || (cache.has(game) && !fastDesktop())) return;
+      const id = options.nextId?.();
+      const game = options.nextId ? games.find(g => g.id === id) : gameAt(neighbor(1));
+      if (!game || game.id === active?.id || paused(game) || (cache.has(game) && !fastDesktop())) return;
       const controller = new AbortController();
       const job = upcoming = { game, controller };
       job.files = read(game, controller).catch(() => null);
@@ -1083,7 +1094,7 @@ const LiveTour = (() => {
     if (preview && options.prepare) {
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) cancelWarmup();
-        else if (active?.ready && !upcoming && canFocus()) warm();
+        else if ((parked || active?.ready) && !upcoming && mayPrepare()) warm();
       });
       window.addEventListener("pagehide", cancelWarmup);
     }
@@ -1200,6 +1211,7 @@ const LiveTour = (() => {
       if (upcoming?.stage && !fastDesktop()) dropScene(upcoming);
       const reuse = upcoming?.game === game && !!upcoming.stage && !remote.has(game.id) && (explicit || !paused(game));
       clear("skipped", reuse);
+      parked = false;
       position = destination;
       $("liveTitle").textContent = w.name;
       $("liveMaker").textContent = `${w.place} · ${w.maker}`;
@@ -1303,11 +1315,29 @@ const LiveTour = (() => {
       const at = (index - offset + games.length) % games.length;
       return travel(at, at === position ? "retry" : "start", true);
     }
+    // The directory and the keyboard share one route controller. The
+    // standalone catalog still uses its own pinned-only navigation.
+    function park() {
+      if (!modal.open) modal.showModal();
+      cancelWarmup();
+      clear();
+      parked = true;
+      $("loading").hidden = true;
+      $("retry").hidden = true;
+    }
+    function visit(id, action) {
+      const at = games.findIndex(g => g.id === id);
+      if (at < 0) return;
+      if (!modal.open) return start(id);
+      return load((at - offset + games.length) % games.length, action, action === "start");
+    }
     function advance() {
+      if (modal.open && options.step) return options.step("next");
       if (modal.open) return travel(neighbor(1), "next");
     }
     function previous() {
       if (!modal.open) return;
+      if (options.step) return options.step("previous");
       while (history.length) {
         const at = history.pop();
         if (at !== position && !paused(gameAt(at))) return travel(at, "previous");
@@ -1377,6 +1407,7 @@ const LiveTour = (() => {
           finish("ready");
           clearTimeout(active.timer);
           active.ready = true;
+          lastReadyMs = active.timing.total;
           $("loading").hidden = true;
           if (active.retired) {
             const selected = active;
@@ -1400,26 +1431,30 @@ const LiveTour = (() => {
       const rebase = pendingOpener && active?.navigation === "start" && !active.explicit &&
         !active.ready && remote.has(active.id);
       if (rebase) undoPendingOpener();
-      if (modal.open && !available()) {
+      if (modal.open && !available() && !options.hasAlternatives?.()) {
         leave();
         if (preview) location.replace("/catalog.html");
       } else if (active && remote.has(active.id)) {
         // Rebase a paused initial choice, keeping the visible counter and
         // the next prefetch aligned with the actual opening game.
-        if (active.explicit) {
+        if (active.explicit || (options.step && !canFocus())) {
           load(position, "retry", true);
-        } else if (rebase) {
+        } else if (rebase && available()) {
           offset = randomStart();
           load(0, "start");
         } else advance();
-      } else if (modal.open && !active && !remote.has(gameAt(position).id)) {
+      } else if (modal.open && !parked && !active && !remote.has(gameAt(position).id)) {
         $("retry").hidden = false;
         $("loadText").textContent = "Try this world again or skip ahead.";
       }
       options.onRoster?.();
     });
     return {
-      start,
+      start, park, visit,
+      prepare() {
+        if (parked && mayPrepare()) warm();
+      },
+      eligible: id => games.some(g => g.id === id && !paused(g)),
       get available() { return available(); },
       open,
       previous,

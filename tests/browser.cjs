@@ -26,6 +26,10 @@ async function play(browser, mobile, results, probe = null) {
     serviceWorkers: "block",
     acceptDownloads: false,
   });
+  // This incident check covers only pinned builds. Select the first
+  // eligible unvisited pin in this test context, never a creator origin.
+  // Real entropy and creator boundaries are tested in random-tour-browser.
+  await context.addInitScript(()=>{ if(self===top)Math.random=()=>0; });
   let collectorRequested = false;
   let isolatedHealth;
   // Routing disables the HTTP cache. Check a fresh player response on both
@@ -361,15 +365,24 @@ async function play(browser, mobile, results, probe = null) {
     // during temporary pauses. The actual tour must skip those positions.
     const order = rotation(reviewed, opening);
     for (const [i, stop] of rotation(stops, opening).entries()) {
-      await observe(stop, i ? "next" : "first", started, `${order.indexOf(stop) + 1} / ${total}`);
+      await observe(stop, i ? "next" : "first", started,
+        excluded.length ? undefined : `${order.indexOf(stop) + 1} / ${total}`);
+      if (!legacy && i === stops.length-1) break;
       if (stops.length === 1) break;
       started = performance.now();
       if (mobile) await action(next);
       else await page.keyboard.press("Tab");
     }
-    stage = "checking wraparound and exit";
+    stage = "checking return and exit";
+    if(!legacy && stops.length>1){
+      // Return without launching any third-party game on the live watch.
+      for(let i=stops.length-2;i>=0;i--){
+        await action(page.locator("#livePrev"));
+        await title.filter({hasText:stops[i].name}).waitFor({state:"attached"});
+      }
+    }
     await page.getByText(opening, { exact: true }).and(title).waitFor({ state: "attached" });
-    assert.equal(await count.textContent(), `1 / ${total}`);
+    if(!excluded.length)assert.equal(await count.textContent(), `1 / ${total}`);
     await browse(false);
 
     // Force a fresh document in the same tab. A fragment-only navigation

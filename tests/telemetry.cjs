@@ -24,6 +24,18 @@ function visit({ url = root + "?key=private#q=private", preferences = {}, sample
   return { window, scripts, run, stats: window.TourStats };
 }
 
+test("creator frame events stay separate from ready, never count as gameplay", () => {
+  const {stats, window}=visit();
+  stats.frame("demo",1999.7);
+  stats.frame("elsewhere",2000);
+  stats.frame("unknown",1);
+  stats.frame("demo",-1);
+  const events=Array.from(window.vaq.slice(2),([,v])=>v);
+  assert.deepEqual(events.map(e=>e.name),["creator_frame_load","creator_frame_load"]);
+  assert.deepEqual(events.map(e=>e.data.elapsed),["under_2s","2s+"]);
+  assert(!JSON.stringify(events).includes("arrival"));
+});
+
 test("one sanitized page view per document and sampled performance", () => {
   const { window, scripts, run } = visit({ sample: 0.05 });
   run();

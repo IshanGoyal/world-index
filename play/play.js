@@ -37,8 +37,11 @@
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
   const hosted = hasHosted
-    ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id))
-    : {count:0,has:()=>false, start:()=>false};
+    ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
+        step, menu:()=>setMenu(true),
+        frame:(id,ms)=>window.TourStats?.frame?.(id,ms)
+      })
+    : {count:0,has:()=>false,ids:()=>[],prepare(){},close(){},start:()=>false};
   const playable = w => live(w) || hosted.has(w.id);
   function refreshCount() {
     $("playHereCount").textContent=worlds.filter(playable).length;
@@ -296,7 +299,9 @@
     dir.hidden=!open;
     document.querySelector("main").inert=open;
     if(!open){
-      player.focus();return;
+      if(hosted.open) $("liveNext").focus({preventScroll:true});
+      else player.focus();
+      return;
     }
     if(document.pointerLockElement)document.exitPointerLock?.();
     if(!rendered || pass)switchTab(false);
@@ -309,6 +314,69 @@
     $("notice").hidden=false;
     timer=setTimeout(()=>$("notice").hidden=true,1800);
   }
+  function changed(w,action,primed){
+      trip.arrive(w.id,action);
+      $("player").dataset.world=w.id;
+      $("credits").hidden=hosted.open;
+      const shared = [...ids,...hosted.ids(),...(active ? [active.id] : [])];
+      const address=Travel.address(location.href,w.id,!active,shared);
+      if(address) {
+        // A restricted history API must never interrupt the game.
+        try { history.replaceState(history.state,"",address); } catch {}
+      }
+      active=w;
+      $("loading").classList.toggle("quick",primed);
+      $("loading").classList.toggle("backward",action==="previous");
+      // A random trip keeps one recognizable tab. A shared trip names its destination.
+      document.title=Travel.sharedId(shared,location.hash,location.pathname) ? Travel.tabTitle(w) : "Tab Tourist";
+      $("maker").textContent=w.place+" · "+w.maker;
+      $("gameName").textContent=w.name;
+      $("loadOriginal").href=w.url;
+      $("notice").hidden=true;
+      if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+        $("liveNext").animate?.([{transform:"scale(.96)"},{transform:"scale(1)"}],{duration:145,easing:"ease-out"});
+        $("leave").querySelector("img").animate?.([{transform:"translateY(0)"},{transform:"translateY(-2px)"},{transform:"translateY(0)"}],{duration:180});
+      }
+  }
+
+  // The directory and both player types share one shuffle and one history.
+  // The first page load remains first-party unless a creator link was shared.
+  const trip=Travel.deck(()=>[...ids.filter(id=>player.eligible(id)),...hosted.ids()]);
+  function reserve(){
+    const id=trip.peek();
+    hosted.prepare(id);
+    return id;
+  }
+  function step(action){
+    if(!dir.hidden || !$("copy").hidden)return;
+    const id=action==="previous"?trip.back():trip.peek();
+    if(id)visit(id,action);
+    else notice(action==="previous"?"First stop of this trip":"No other worlds available");
+  }
+  function visit(id,action="start"){
+    const w=byId.get(id);
+    if(!w || !playable(w))return false;
+    if(document.pointerLockElement)document.exitPointerLock?.();
+    if(!dir.hidden)setMenu(false);
+    hosted.close();
+    if(live(w)){
+      hosted.prepare(null);
+      player.visit(id,action);
+      return true;
+    }
+    player.park();
+    if(!hosted.start(id))return false;
+    changed(w,action,false);
+    $("liveTitle").textContent=w.name;
+    $("liveMaker").textContent=w.place+" · "+w.maker;
+    $("liveHint").textContent=$("hostedHint").textContent;
+    $("original").href=w.url;
+    $("original").setAttribute("aria-label","Open "+w.name+" in a new tab");
+    $("credits").hidden=true;
+    reserve();
+    player.prepare();
+    return true;
+  }
   const player=LiveTour.create(catalogById,$,{
     preview:true,prepare:true,order:ids,canFocus:()=>!hosted.open && dir.hidden && $("copy").hidden,
     onScene:showScene,
@@ -318,26 +386,11 @@
       else rendered=false;
     },
     onMenu:()=>setMenu(true),
-    onChange(w,action,primed){
-      const address=Travel.address(location.href,w.id,!active);
-      if(address) {
-        // A restricted history API must never interrupt the game.
-        try { history.replaceState(history.state,"",address); } catch {}
-      }
-      active=w;
-      $("loading").classList.toggle("quick",primed);
-      $("loading").classList.toggle("backward",action==="previous");
-      // A random trip keeps one recognizable tab. A shared trip names its destination.
-      document.title=Travel.sharedId(ids,location.hash,location.pathname) ? Travel.tabTitle(w) : "Tab Tourist";
-      $("maker").textContent=w.place+" · "+w.maker;
-      $("gameName").textContent=w.name;
-      $("loadOriginal").href=w.url;
-      $("notice").hidden=true;
-      if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-        $("liveNext").animate?.([{transform:"scale(.96)"},{transform:"scale(1)"}],{duration:145,easing:"ease-out"});
-        $("leave").querySelector("img").animate?.([{transform:"translateY(0)"},{transform:"translateY(-2px)"},{transform:"translateY(0)"}],{duration:180});
-      }
-    },
+    onChange:changed,
+    nextId:reserve,
+    step,
+    hasAlternatives:()=>hosted.count>0,
+    canPrepare:()=>dir.hidden && $("copy").hidden,
     onReady(w,timing){
       passport.stamp(w.id);
       if(!dir.hidden && pass)render();
@@ -420,9 +473,7 @@
     if(link)window.TourStats?.open(link.dataset.world);
     const target=e.target.closest("button[data-world]");
     if(target){
-      const id=target.dataset.world, w=byId.get(id);
-      if(w && live(w)){setMenu(false);player.open(id);}
-      else if(!hosted.start(id,target)){
+      if(!visit(target.dataset.world)){
         render();notice("Review expired. Use the original link.");
       }
     }
@@ -443,12 +494,12 @@
       $("copy").hidden=false;$("url").value=url;$("url").select();
     }
     } finally {
-      if (document.activeElement===$("share") && dir.hidden && $("copy").hidden)player.focus();
+      if (document.activeElement===$("share") && dir.hidden && $("copy").hidden)
+        hosted.open?$("liveNext").focus({preventScroll:true}):player.focus();
     }
   };
-  $("closeCopy").onclick=()=>{$("copy").hidden=true;if(dir.hidden)player.focus();else $("close").focus();};
+  $("closeCopy").onclick=()=>{$("copy").hidden=true;if(dir.hidden)setMenu(false);else $("close").focus();};
   document.addEventListener("keydown",e=>{
-    if(hosted.open)return;
     if(typing(e))return;
     if(!dir.hidden || !$("copy").hidden){
       if(e.key==="Escape"){
@@ -461,14 +512,27 @@
       }
       return;
     }
+    if(hosted.open) {
+      if(e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey)return;
+      if(e.key==="Escape"){
+        e.preventDefault();
+        if(!e.repeat)setMenu(true);
+      } else if(e.key==="Tab" && !e.target.closest?.("input,textarea,select,[contenteditable],#hosted button,#hosted a")){
+        e.preventDefault();
+        if(!e.repeat)step(e.shiftKey?"previous":"next");
+      }
+      return;
+    }
     if(e.key==="Tab" && (e.target!==$("liveNext") || !$("retry").hidden) && e.target.closest?.("button,a"))return;
     player.keydown(e);
   });
   window.addEventListener("hashchange",()=>{
     if(Travel.catalogRoute(location.hash)){location.replace(catalogPage+location.hash);return;}
-    const id=Travel.sharedId(ids,location.hash,location.pathname);
-    if(ids.includes(id)){setMenu(false);player.open(id);}
+    const id=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
+    if(id)visit(id);
   });
   if(location.hash==="#play") history.replaceState(null,"",location.pathname+location.search);
-  player.start(Travel.sharedId(ids,location.hash,location.pathname));
+  const opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
+  if(hosted.has(opening))visit(opening);
+  else player.start(opening);
 })();

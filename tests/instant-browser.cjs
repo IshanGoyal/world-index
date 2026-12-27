@@ -64,6 +64,12 @@ async function check(browser, budget) {
       if (document.activeElement?.closest("#standby")) sample.stoleFocus = true;
     });
   }, budget);
+  // Isolate the pin performance benchmark. The separate random-tour gate
+  // uses the complete release list, real shuffling and both focus directions.
+  await context.route("**/src/hosted-list.js",route=>route.fulfill({
+    contentType:"text/javascript",body:"const HostedList=[];"
+  }));
+  await context.addInitScript(()=>{if(self===top)Math.random=()=>0;});
   const page = await context.newPage();
   page.setDefaultTimeout(60000);
   const passport = () => page.evaluate(() => JSON.parse(localStorage.getItem("tabtourist.passport.v1") || "[]"));
@@ -119,7 +125,7 @@ async function check(browser, budget) {
       const observedMs = Math.round(performance.now() - keyAt);
       const result = await page.evaluate(() => {
         const mark = performance.getEntriesByName("world-ready").at(-1);
-        return {browserMs: Math.round(mark.duration), ...mark.detail};
+        return {browserMs: mark.duration, ...mark.detail};
       });
       assert.equal(result.id, world.id);
       console.log("Arrival",world.credit,Math.round(result.handoff),Math.round(result.download),Math.round(result.graphics));
@@ -166,6 +172,7 @@ async function check(browser, budget) {
       console.log("Original four switches (ms)", report.slice(1,5).join(", "));
       console.log("SwiftShader warm switches", warm.length, "under 2s", warm.filter(ms => ms < 2000).length,
         "times (ms)", warm.join(", "));
+      assert(warm.every(ms=>ms<2000), "a preloaded pinned jump missed the 2s target");
     } else {
       phase = "low memory guard";
       // Also observe the idle window following first play. A byte-only
@@ -201,6 +208,10 @@ async function check(browser, budget) {
 }
 
 (async () => {
+  // Exercise the shipped shell with isolated creator fixtures before checking real pins.
+  for (const suite of ["random-tour-browser", "hosted-browser"])
+    require("node:child_process").execFileSync(process.execPath,
+      [require.resolve("./" + suite + ".cjs")], {stdio:"inherit"});
   const browser = await chromium.launch({args:["--use-angle=swiftshader"]});
   try {
     for (const budget of [8,4]) {

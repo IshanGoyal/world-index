@@ -59,7 +59,7 @@ const HostedPlayer = (() => {
     }
   }
 
-  function create(worlds, pins) {
+  function create(worlds, pins, hooks = {}) {
     const games = new Map();
     const seen = new Set();
     for (const a of approvals) {
@@ -82,7 +82,24 @@ const HostedPlayer = (() => {
     }
     const $ = id => document.getElementById(id);
     const modal = $("hosted"), screen = $("hostedScreen"), exit = $("hostedExit"), status = $("hostedStatus");
-    let active, wrapper, timer, expiry, previous;
+    let active, wrapper, timer, expiry, connection;
+    // Reserve one connection, never an executing hidden creator game.
+    // No asset request, referrer, form submission or credentials.
+    function prepare(id) {
+      const target = has(id) ? new URL(games.get(id).hostedUrl).origin : "";
+      if (connection?.href === target + "/") return;
+      connection?.remove();
+      connection = null;
+      const nav = window.navigator;
+      if (!target || document.hidden || !nav || nav.webdriver || nav.globalPrivacyControl ||
+          nav.doNotTrack === "1" || nav.connection?.saveData ||
+          /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType)) return;
+      connection = document.createElement("link");
+      connection.rel = "preconnect";
+      connection.href = target;
+      connection.crossOrigin = "anonymous";
+      document.head.append(connection);
+    }
 
     function clear() {
       clearTimeout(timer);
@@ -96,8 +113,7 @@ const HostedPlayer = (() => {
       clear();
       if (document.pointerLockElement) document.exitPointerLock?.();
       if (modal.open) modal.close();
-      (previous?.isConnected ? previous : $("query")).focus({preventScroll:true});
-      previous = null;
+      prepare(null);
     }
     function guard() {
       if (!active) return;
@@ -115,6 +131,7 @@ const HostedPlayer = (() => {
       clear();
       guard();
       if (!has(active.id)) return;
+      const started = performance.now();
       status.textContent = "Loading from " + active.host + "…";
       // One scriptless, local container per launch. Its CSP permits the
       // selected external origin only, even after a redirect. In particular
@@ -151,45 +168,66 @@ const HostedPlayer = (() => {
           if (wrapper !== box) return;
           // Cross-origin load events also fire for blocked content.
           clearTimeout(timer);
-          status.textContent = "";
-        });
+          status.textContent = "If the game uses Tab, choose Next world.";
+          const elapsed = performance.now() - started;
+          try {
+            performance.clearMeasures("creator-frame-load");
+            performance.measure("creator-frame-load", {start:started, detail:{
+              id:active.id, elapsed, underBudget:elapsed < 2000
+            }});
+          } catch {}
+          hooks.frame?.(active.id,elapsed);
+        }, {once:true});
+        // Cross-origin keystrokes cannot bubble into this document. When
+        // focus leaves the game at either edge, continue in that direction.
+        // Never inspect the child document or accept messages from it.
+        function boundary(action) {
+          const edge = doc.createElement("button");
+          edge.type = "button";
+          edge.textContent = action === "next" ? "Next world" : "Previous world";
+          edge.setAttribute("style", "position:fixed;left:-100px;top:0;width:1px;height:1px;overflow:hidden");
+          edge.addEventListener("focus", () => {
+            if (wrapper === box && modal.open && !document.hidden) hooks.step?.(action);
+          });
+          return edge;
+        }
         child.src = active.hostedUrl;
-        doc.body.append(child);
+        doc.body.append(boundary("previous"), child, boundary("next"));
       }, {once:true});
       timer = setTimeout(() => {
-        if (wrapper === box) status.textContent = "Still loading? Retry or open original.";
-      }, 20000);
+        if (wrapper === box) status.textContent = "Still loading. Retry, open the original or jump ahead.";
+      }, 1900);
       screen.replaceChildren(box);
     }
-    function start(id, opener = document.activeElement) {
+    function start(id) {
       if (modal.open || !has(id)) return false;
       active = games.get(id);
-      previous = opener;
       $("hostedTitle").textContent = active.name;
       $("hostedProvider").textContent = active.maker + " · Hosted on " + active.host;
       $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + active.controls;
       $("hostedOriginal").href = active.url;
       $("hostedRetry").disabled = false;
-      modal.showModal();
-      exit.focus({preventScroll:true});
+      modal.show();
+      $("liveNext").focus({preventScroll:true});
       load();
       return true;
     }
-    exit.onclick = $("hostedExitAfter").onclick = leave;
+    exit.onclick = () => hooks.menu ? hooks.menu() : leave();
     $("hostedRetry").onclick = load;
-    modal.addEventListener("keydown", event => {
-      event.stopPropagation();
-      if (event.key === "Escape" && !event.isComposing && !event.defaultPrevented) {
-        event.preventDefault();
-        if (!event.repeat) leave();
-      }
-    });
-    modal.addEventListener("cancel", event => {event.preventDefault();leave();});
+    modal.addEventListener("cancel", event => {event.preventDefault();exit.onclick();});
     modal.addEventListener("close", () => {if (!modal.open) leave();});
-    window.addEventListener("pagehide", leave);
-    window.addEventListener("hashchange", leave);
-    document.addEventListener("visibilitychange", guard);
-    return {start, close:leave, has, get count(){return [...games.keys()].filter(has).length;},
+    window.addEventListener("pagehide", () => {
+      prepare(null);
+      if (active) clear();
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted && active && modal.open) load();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) prepare(null);
+      guard();
+    });
+    return {start, close:leave, prepare, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
       get open(){return modal.open;}};
   }
 
