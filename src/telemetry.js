@@ -49,10 +49,14 @@
   const outcomes = new Set([
     "ready", "skipped", "download_error", "startup_error", "download_timeout", "graphics_timeout",
   ]);
+  // A long tour emits a stop, load and exit for most worlds. Reserve one
+  // of the existing 100 events for each distinct-world milestone. Reaching
+  // it releases exactly one slot immediately before the matching tour_stop.
+  const milestones = new Set([1,2,5,10,20,30,50].filter(n=>n<=titles.size));
   let budget = 100;
   let firstReady, reachedSecond = false;
   function track(name, data) {
-    if (!budget) return;
+    if (budget <= milestones.size) return;
     budget--;
     try {
       if (data.world) data.title = titles.get(data.world);
@@ -90,7 +94,7 @@
       stop = {world, kind, ms:0, signal:"none"};
       updateClock();
       const event = {world, kind, action, source, fresh};
-      if (fresh && [1,2,5,10,20,30,50].includes(seen.size)) event.milestone = String(seen.size);
+      if (fresh && milestones.delete(seen.size)) event.milestone = String(seen.size);
       track("tour_stop", event);
     },
     browse(open) {

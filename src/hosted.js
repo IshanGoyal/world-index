@@ -82,18 +82,31 @@ const HostedPlayer = (() => {
     }
     const $ = id => document.getElementById(id);
     const modal = $("hosted"), screen = $("hostedScreen"), details = $("hostedDetails"), status = $("hostedStatus");
-    let active, wrapper, timer, expiry, connection;
+    let active, wrapper, timer, expiry, connection, frameLoaded=false;
+    let fetching, mirrorKey;
+    const mirrored=id=>typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
+    // The local game runs without the parent's origin or network. Only this
+    // session's active opaque window can use its travel key.
+    window.addEventListener("message",e=>{
+      if (!mirrorKey || !wrapper || !active || !modal.open || document.hidden ||
+          e.source!==wrapper.contentWindow || e.origin!=="null" || e.data?.key!==mirrorKey ||
+          !has(active.id)) return;
+      if(e.data.action==="repeat-next")hooks.repeatNext?.();
+      else if(e.data.action==="exit")hooks.menu?.();
+      else if(e.data.action==="next" || e.data.action==="previous")hooks.step?.(e.data.action);
+    });
     // Reserve one connection, never an executing hidden creator game.
     // No asset request, referrer, form submission or credentials.
     function prepare(id) {
-      const target = has(id) ? new URL(games.get(id).hostedUrl).origin : "";
-      if (connection?.href === target + "/") return;
+      const nav = window.navigator;
+      const allowed = nav && !document.hidden && nav.onLine !== false && !nav.webdriver &&
+        !nav.globalPrivacyControl && nav.doNotTrack !== "1" && window.doNotTrack !== "1" &&
+        !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType);
+      const target = allowed && has(id) && !mirrored(id) ? new URL(games.get(id).hostedUrl).origin : "";
+      if (target && connection?.href === target + "/") return;
       connection?.remove();
       connection = null;
-      const nav = window.navigator;
-      if (!target || document.hidden || !nav || nav.webdriver || nav.globalPrivacyControl ||
-          nav.doNotTrack === "1" || nav.connection?.saveData ||
-          /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType)) return;
+      if (!target) return;
       connection = document.createElement("link");
       connection.rel = "preconnect";
       connection.href = target;
@@ -105,10 +118,23 @@ const HostedPlayer = (() => {
       $("hostedPanel").hidden = !open;
       details.setAttribute("aria-expanded", String(open));
     }
-    details.onclick = () => expand($("hostedPanel").hidden);
+    details.onclick = () => {
+      expand($("hostedPanel").hidden);
+      if ($("hostedPanel").hidden) $("liveNext").focus({preventScroll:true});
+    };
+    // A slow navigation can already have interactive content. Leave the
+    // controls drawer to the visitor unless there is an actual failure.
+    function loading(busy) {
+      screen.setAttribute("aria-busy", String(busy));
+      $("hostedMore").textContent = "Controls";
+    }
     function clear() {
+      fetching?.abort();
+      fetching=mirrorKey=null;
+      frameLoaded=false;
       clearTimeout(timer);
       clearTimeout(expiry);
+      loading(false);
       wrapper = null;
       screen.replaceChildren();
     }
@@ -132,14 +158,49 @@ const HostedPlayer = (() => {
       }
       expiry = setTimeout(guard, Math.min(day, active.expires - Date.now()));
     }
-    function load() {
+    function load(remoteOnly=false) {
       if (!active || !modal.open) return;
       clear();
       guard();
       if (!has(active.id)) return;
       expand(false);
       $("liveNext").focus({preventScroll:true});
+      loading(true);
       const started = performance.now();
+      if(!remoteOnly && mirrored(active.id)){
+        const id=active.id;
+        const controller=fetching=new AbortController();
+        const current=()=>fetching===controller && modal.open && active?.id===id && has(id);
+        status.textContent="Loading locally…";
+        CreatorMirror.document(id,controller.signal).then(html=>{
+          if(!current())return;
+          const marker='<meta name="tt-mirror">';
+          if(!html.includes(marker))throw Error("No local frame policy");
+          const box=wrapper=document.createElement("iframe");
+          box.title=active.name+" by "+active.maker;
+          box.referrerPolicy="no-referrer";
+          box.setAttribute("sandbox",id==="b34a5e54cfd5"?"allow-scripts allow-pointer-lock":"allow-scripts");
+          box.setAttribute("data-mirror",id);
+          box.setAttribute("allow","camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; clipboard-read 'none'; clipboard-write 'none'");
+          mirrorKey=crypto.randomUUID();
+          const script="("+CreatorMirror.relay.toString()+")("+JSON.stringify(mirrorKey)+","+JSON.stringify(location.origin)+")";
+          box.srcdoc=html.replace(marker,()=>marker+"<script>"+script+"</script>");
+          box.addEventListener("error",()=>{if(current())load(true);},{once:true});
+          box.addEventListener("load",()=>{
+            if(!current())return;
+            frameLoaded=true;
+            clearTimeout(timer);
+            loading(false);
+            status.textContent="";
+            if(document.activeElement===$("liveNext") && !document.hidden)box.focus({preventScroll:true});
+            hooks.frame?.(id,performance.now()-started);
+          },{once:true});
+          $("hostedProvider").textContent=active.maker+" · Local copy";
+          screen.replaceChildren(box);
+        }).catch(()=>{if(current())load(true);});
+        return;
+      }
+      $("hostedProvider").textContent=active.maker+" · Hosted on "+active.host;
       status.textContent = "Loading from " + active.host + "…";
       // One scriptless, local container per launch. Its CSP permits the
       // selected external origin only, even after a redirect. In particular
@@ -176,8 +237,12 @@ const HostedPlayer = (() => {
         child.addEventListener("error", failed);
         child.addEventListener("load", () => {
           if (wrapper !== box) return;
+          if (!has(active.id)) return guard();
           // Cross-origin load events also fire for blocked content.
+          // This only releases speculative work waiting on the foreground request.
+          frameLoaded=true;
           clearTimeout(timer);
+          loading(false);
           status.textContent = "";
           const elapsed = performance.now() - started;
           try {
@@ -207,8 +272,8 @@ const HostedPlayer = (() => {
       timer = setTimeout(() => {
         if (wrapper !== box) return;
         hooks.status?.(active.id,"slow");
+        $("hostedMore").textContent = "Still loading";
         status.textContent = "Still loading. Retry, open the original or jump ahead.";
-        expand(true);
       }, 1900);
       screen.replaceChildren(box);
     }
@@ -216,7 +281,9 @@ const HostedPlayer = (() => {
       if (modal.open || !has(id)) return false;
       active = games.get(id);
       $("hostedTitle").textContent = active.name;
+      details.setAttribute("aria-label", "Controls for " + active.name + (active.desktop ? ", desktop only" : ""));
       $("deviceHint").hidden = !active.desktop;
+      $("touchGames").hidden = !active.desktop;
       $("hostedProvider").textContent = active.maker + " · Hosted on " + active.host;
       $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + active.controls;
       $("hostedOriginal").href = active.url;
@@ -244,6 +311,7 @@ const HostedPlayer = (() => {
       guard();
     });
     return {start, close:leave, collapse:()=>expand(false), prepare, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
+      get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};
   }
 

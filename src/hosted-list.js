@@ -751,6 +751,983 @@ const HostedList = [
       "date": "2026-12-26",
       "window": "Game snapshot"
     }
+  },
+  {
+    "id": "6766f90ccc89",
+    "name": "The Human Atlas",
+    "maker": "@aarti_bagul",
+    "url": "https://the-human-atlas.openai.chatgpt.site/",
+    "hostedUrl": "https://the-human-atlas.openai.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Drag to rotate. Click a body part to inspect it.",
+    "creatorSource": "https://astra-games.ycombinator.com/g/the-human-atlas-7y",
+    "proof": {
+      "kind": "likes",
+      "value": 157,
+      "unit": "likes",
+      "provider": "YC Astra Games",
+      "source": "https://astra-games.ycombinator.com/g/the-human-atlas-7y",
+      "date": "2026-12-26",
+      "window": "Game snapshot"
+    },
+    "supplement": {
+      "id": "6766f90ccc89",
+      "name": "The Human Atlas",
+      "maker": "@aarti_bagul",
+      "repo": null,
+      "url": "https://the-human-atlas.openai.chatgpt.site/",
+      "place": "Human anatomy",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "The Human Atlas",
+        "Human anatomy"
+      ],
+      "phone": "desktop",
+      "summary": "Turn a human figure to see how the organs fit together.",
+      "controls": "Drag to rotate. Click a body part to inspect it.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "b76b7276fa0e",
+    "name": "Fly, Roadster!",
+    "maker": "UBD Games",
+    "url": "https://roadster.ubd.gg/",
+    "hostedUrl": "https://roadster.ubd.gg/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Start the engine. Use the left and right arrows to change lanes and hold Space to fly.",
+    "creatorSource": "https://neongamewall.com/game/fly-roadster",
+    "proof": {
+      "kind": "visits",
+      "value": 505,
+      "unit": "outbound clicks",
+      "provider": "Neon Gamewall",
+      "source": "https://neongamewall.com/game/fly-roadster",
+      "date": "2026-12-27",
+      "window": "Total at snapshot"
+    },
+    "supplement": {
+      "id": "b76b7276fa0e",
+      "name": "Fly, Roadster!",
+      "maker": "UBD Games",
+      "repo": null,
+      "url": "https://roadster.ubd.gg/",
+      "place": "Road to Mars",
+      "country": "",
+      "modes": [
+        "Drive",
+        "Fly"
+      ],
+      "terms": [
+        "Fly, Roadster!",
+        "Road to Mars"
+      ],
+      "phone": "desktop",
+      "summary": "Steer a flying roadster between lanes on the way to Mars.",
+      "controls": "Start the engine. Use the left and right arrows to change lanes and hold Space to fly.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "7da681e56ba3",
+    "name": "Digital Gallery",
+    "maker": "Steve245270533",
+    "url": "https://steve245270533.github.io/gallery/",
+    "hostedUrl": "https://steve245270533.github.io/gallery/",
+    "repo": "https://github.com/Steve245270533/gallery",
+    "checked": "2026-12-27",
+    "controls": "Click 进入展馆 to enter. Use WASD to walk and drag to look around.",
+    "creatorSource": "https://github.com/Steve245270533/gallery",
+    "proof": {
+      "kind": "stars",
+      "value": 781,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/Steve245270533/gallery",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "7da681e56ba3",
+      "name": "Digital Gallery",
+      "maker": "Steve245270533",
+      "repo": "https://github.com/Steve245270533/gallery",
+      "url": "https://steve245270533.github.io/gallery/",
+      "place": "Art gallery",
+      "country": "",
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "terms": [
+        "Digital Gallery",
+        "Art gallery"
+      ],
+      "phone": "desktop",
+      "summary": "Climb the stairs and inspect the paintings in a virtual gallery.",
+      "controls": "Click 进入展馆 to enter. Use WASD to walk and drag to look around.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "a877a82d3c01",
+    "name": "Retro Flight Simulator",
+    "maker": "Ruben Moreno",
+    "url": "https://ruben3d.github.io/retroflightsim/dist/",
+    "hostedUrl": "https://ruben3d.github.io/retroflightsim/dist/",
+    "repo": "https://github.com/ruben3d/retroflightsim",
+    "checked": "2026-12-27",
+    "controls": "Hold Z to accelerate. Use S and W to pitch, A and D to roll, and G for landing gear.",
+    "creatorSource": "https://github.com/ruben3d/retroflightsim",
+    "proof": {
+      "kind": "stars",
+      "value": 148,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/ruben3d/retroflightsim",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "a877a82d3c01",
+      "name": "Retro Flight Simulator",
+      "maker": "Ruben Moreno",
+      "repo": "https://github.com/ruben3d/retroflightsim",
+      "url": "https://ruben3d.github.io/retroflightsim/dist/",
+      "place": "Airfield",
+      "country": "",
+      "modes": [
+        "Fly"
+      ],
+      "terms": [
+        "Retro Flight Simulator",
+        "Airfield"
+      ],
+      "phone": "desktop",
+      "summary": "Take off from a low-poly airfield with a cockpit and a moving map.",
+      "controls": "Hold Z to accelerate. Use S and W to pitch, A and D to roll, and G for landing gear.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "b34a5e54cfd5",
+    "name": "Operation Ironhold",
+    "maker": "StarKnightt",
+    "url": "https://starknightt.github.io/operation-ironhold/",
+    "hostedUrl": "https://starknightt.github.io/operation-ironhold/",
+    "repo": "https://github.com/StarKnightt/operation-ironhold",
+    "checked": "2026-12-27",
+    "controls": "Click Press to Start. Use WASD to move, the mouse to look and 1–4 to switch gear.",
+    "creatorSource": "https://github.com/StarKnightt/operation-ironhold",
+    "proof": {
+      "kind": "stars",
+      "value": 133,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/StarKnightt/operation-ironhold",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "b34a5e54cfd5",
+      "name": "Operation Ironhold",
+      "maker": "StarKnightt",
+      "repo": "https://github.com/StarKnightt/operation-ironhold",
+      "url": "https://starknightt.github.io/operation-ironhold/",
+      "place": "Sector 7",
+      "country": "",
+      "modes": [
+        "Walk",
+        "Action"
+      ],
+      "terms": [
+        "Operation Ironhold",
+        "Sector 7"
+      ],
+      "phone": "desktop",
+      "summary": "Navigate the shipping containers in a timed first-person combat game.",
+      "controls": "Click Press to Start. Use WASD to move, the mouse to look and 1–4 to switch gear.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "0223f3dbc967",
+    "name": "Sandspiel",
+    "maker": "Max Bittker",
+    "url": "https://sandspiel.club/",
+    "hostedUrl": "https://sandspiel.club/",
+    "repo": "https://github.com/MaxBittker/sandspiel",
+    "checked": "2026-12-27",
+    "controls": "Pick a material on the right, then drag to paint it into the scene.",
+    "creatorSource": "https://github.com/MaxBittker/sandspiel",
+    "proof": {
+      "kind": "stars",
+      "value": 3251,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/MaxBittker/sandspiel",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "0223f3dbc967",
+      "name": "Sandspiel",
+      "maker": "Max Bittker",
+      "repo": "https://github.com/MaxBittker/sandspiel",
+      "url": "https://sandspiel.club/",
+      "place": "Particle sandbox",
+      "country": "",
+      "modes": [
+        "Build",
+        "Simulate"
+      ],
+      "terms": [
+        "Sandspiel",
+        "Particle sandbox"
+      ],
+      "phone": "desktop",
+      "summary": "Pour water, grow plants and mix materials in a falling-sand sandbox.",
+      "controls": "Pick a material on the right, then drag to paint it into the scene.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "acc26c5ac5f7",
+    "name": "CubeRun",
+    "maker": "Adam Karlsten",
+    "url": "https://cuberun.adamkarlsten.com",
+    "hostedUrl": "https://cuberun.adamkarlsten.com",
+    "repo": "https://github.com/akarlsten/cuberun",
+    "checked": "2026-12-27",
+    "controls": "Click Start. Steer with A and D or the arrow keys.",
+    "creatorSource": "https://github.com/akarlsten/cuberun",
+    "proof": {
+      "kind": "stars",
+      "value": 345,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/akarlsten/cuberun",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "acc26c5ac5f7",
+      "name": "CubeRun",
+      "maker": "Adam Karlsten",
+      "repo": "https://github.com/akarlsten/cuberun",
+      "url": "https://cuberun.adamkarlsten.com",
+      "place": "Neon highway",
+      "country": "",
+      "modes": [
+        "Drive"
+      ],
+      "terms": [
+        "CubeRun",
+        "Neon highway"
+      ],
+      "phone": "desktop",
+      "summary": "Dodge obstacles on a neon highway as your speed builds.",
+      "controls": "Click Start. Steer with A and D or the arrow keys.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "01a1f2ed759f",
+    "name": "Space Huggers",
+    "maker": "Frank Force",
+    "url": "https://killedbyapixel.github.io/SpaceHuggers/",
+    "hostedUrl": "https://killedbyapixel.github.io/SpaceHuggers/",
+    "repo": "https://github.com/KilledByAPixel/SpaceHuggers",
+    "checked": "2026-12-27",
+    "controls": "Use WASD to move, jump and climb.",
+    "creatorSource": "https://github.com/KilledByAPixel/SpaceHuggers",
+    "proof": {
+      "kind": "stars",
+      "value": 291,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/KilledByAPixel/SpaceHuggers",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "01a1f2ed759f",
+      "name": "Space Huggers",
+      "maker": "Frank Force",
+      "repo": "https://github.com/KilledByAPixel/SpaceHuggers",
+      "url": "https://killedbyapixel.github.io/SpaceHuggers/",
+      "place": "Planetary outpost",
+      "country": "",
+      "modes": [
+        "Action"
+      ],
+      "terms": [
+        "Space Huggers",
+        "Planetary outpost"
+      ],
+      "phone": "desktop",
+      "summary": "Climb the walls of an alien outpost and clear the first level.",
+      "controls": "Use WASD to move, jump and climb.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "899763c321b2",
+    "name": "Bounce Back",
+    "maker": "Frank Force",
+    "url": "https://killedbyapixel.github.io/BounceBack/",
+    "hostedUrl": "https://killedbyapixel.github.io/BounceBack/",
+    "repo": "https://github.com/KilledByAPixel/BounceBack",
+    "checked": "2026-12-27",
+    "controls": "Move with WASD, aim with the mouse and use Space to dash.",
+    "creatorSource": "https://github.com/KilledByAPixel/BounceBack",
+    "proof": {
+      "kind": "stars",
+      "value": 235,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/KilledByAPixel/BounceBack",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "899763c321b2",
+      "name": "Bounce Back",
+      "maker": "Frank Force",
+      "repo": "https://github.com/KilledByAPixel/BounceBack",
+      "url": "https://killedbyapixel.github.io/BounceBack/",
+      "place": "Boomerang island",
+      "country": "",
+      "modes": [
+        "Explore",
+        "Action"
+      ],
+      "terms": [
+        "Bounce Back",
+        "Boomerang island"
+      ],
+      "phone": "desktop",
+      "summary": "Take a boomerang through a field of monsters on a tiny island.",
+      "controls": "Move with WASD, aim with the mouse and use Space to dash.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "d7f06f2b7cfd",
+    "name": "L1TTL3 PAWS",
+    "maker": "Frank Force",
+    "url": "https://killedbyapixel.github.io/JS13K2025/",
+    "hostedUrl": "https://killedbyapixel.github.io/JS13K2025/",
+    "repo": "https://github.com/KilledByAPixel/JS13K2025",
+    "checked": "2026-12-27",
+    "controls": "Hold Space or the mouse button downhill and release to glide.",
+    "creatorSource": "https://github.com/KilledByAPixel/JS13K2025",
+    "proof": {
+      "kind": "stars",
+      "value": 25,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/KilledByAPixel/JS13K2025",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "d7f06f2b7cfd",
+      "name": "L1TTL3 PAWS",
+      "maker": "Frank Force",
+      "repo": "https://github.com/KilledByAPixel/JS13K2025",
+      "url": "https://killedbyapixel.github.io/JS13K2025/",
+      "place": "Rolling islands",
+      "country": "",
+      "modes": [
+        "Fly"
+      ],
+      "terms": [
+        "L1TTL3 PAWS",
+        "Rolling islands"
+      ],
+      "phone": "desktop",
+      "summary": "Ride the slopes as a gliding cat and race the clock across the islands.",
+      "controls": "Hold Space or the mouse button downhill and release to glide.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "71b55df338bc",
+    "name": "3D Maze Game",
+    "maker": "MainakRepositor",
+    "url": "https://3d-maze-mainak.netlify.app/",
+    "hostedUrl": "https://3d-maze-mainak.netlify.app/",
+    "repo": "https://github.com/MainakRepositor/3D-Maze-Game",
+    "checked": "2026-12-27",
+    "controls": "Use the arrows to walk and turn. Check the map in the corner.",
+    "creatorSource": "https://github.com/MainakRepositor/3D-Maze-Game",
+    "proof": {
+      "kind": "stars",
+      "value": 50,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/MainakRepositor/3D-Maze-Game",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "71b55df338bc",
+      "name": "3D Maze Game",
+      "maker": "MainakRepositor",
+      "repo": "https://github.com/MainakRepositor/3D-Maze-Game",
+      "url": "https://3d-maze-mainak.netlify.app/",
+      "place": "Stone maze",
+      "country": "",
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "terms": [
+        "3D Maze Game",
+        "Stone maze"
+      ],
+      "phone": "desktop",
+      "summary": "Find a route through a stone maze with a small overhead map.",
+      "controls": "Use the arrows to walk and turn. Check the map in the corner.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "47990716abb4",
+    "name": "City Tour",
+    "maker": "Joel Strait",
+    "url": "https://www.joelstrait.com/citytour/",
+    "hostedUrl": "https://www.joelstrait.com/citytour/",
+    "repo": "https://github.com/jstrait/city-tour",
+    "checked": "2026-12-27",
+    "controls": "Drag to move the map or select Take a Tour for a street view.",
+    "creatorSource": "https://github.com/jstrait/city-tour",
+    "proof": {
+      "kind": "stars",
+      "value": 88,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/jstrait/city-tour",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "47990716abb4",
+      "name": "City Tour",
+      "maker": "Joel Strait",
+      "repo": "https://github.com/jstrait/city-tour",
+      "url": "https://www.joelstrait.com/citytour/",
+      "place": "River city",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "City Tour",
+        "River city"
+      ],
+      "phone": "desktop",
+      "summary": "Explore a new river city and follow its streets on an automatic tour.",
+      "controls": "Drag to move the map or select Take a Tour for a street view.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "5f7cef06cb26",
+    "name": "citygen",
+    "maker": "hxtnv",
+    "url": "https://hxtnv.github.io/citygen/",
+    "hostedUrl": "https://hxtnv.github.io/citygen/",
+    "repo": "https://github.com/hxtnv/citygen",
+    "checked": "2026-12-27",
+    "controls": "Drag to orbit the town. Use the right panel to change its layout.",
+    "creatorSource": "https://github.com/hxtnv/citygen",
+    "proof": {
+      "kind": "stars",
+      "value": 31,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/hxtnv/citygen",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "5f7cef06cb26",
+      "name": "citygen",
+      "maker": "hxtnv",
+      "repo": "https://github.com/hxtnv/citygen",
+      "url": "https://hxtnv.github.io/citygen/",
+      "place": "Town workshop",
+      "country": "",
+      "modes": [
+        "Build",
+        "Explore"
+      ],
+      "terms": [
+        "citygen",
+        "Town workshop"
+      ],
+      "phone": "desktop",
+      "summary": "Shape a street grid and orbit the town it creates.",
+      "controls": "Drag to orbit the town. Use the right panel to change its layout.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "35b3b6dcfb42",
+    "name": "A Dark Room",
+    "maker": "Doublespeak Games",
+    "url": "https://adarkroom.doublespeakgames.com/",
+    "hostedUrl": "https://adarkroom.doublespeakgames.com/",
+    "repo": "https://github.com/doublespeakgames/adarkroom",
+    "checked": "2026-12-27",
+    "controls": "Click light fire, then stoke it as the room warms up.",
+    "creatorSource": "https://github.com/doublespeakgames/adarkroom",
+    "proof": {
+      "kind": "stars",
+      "value": 8470,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/doublespeakgames/adarkroom",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "35b3b6dcfb42",
+      "name": "A Dark Room",
+      "maker": "Doublespeak Games",
+      "repo": "https://github.com/doublespeakgames/adarkroom",
+      "url": "https://adarkroom.doublespeakgames.com/",
+      "place": "Forest cabin",
+      "country": "",
+      "modes": [
+        "Explore"
+      ],
+      "terms": [
+        "A Dark Room",
+        "Forest cabin"
+      ],
+      "phone": "desktop",
+      "summary": "Start with a cold room and a fire and discover the world beyond it.",
+      "controls": "Click light fire, then stoke it as the room warms up.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "80da6175ed3d",
+    "name": "Beachy Beachy Ball",
+    "maker": "Michael Kolesidis",
+    "url": "https://beachybeachyball.michaelkolesidis.com/",
+    "hostedUrl": "https://beachybeachyball.michaelkolesidis.com/",
+    "repo": "https://github.com/michaelkolesidis/beachy-beachy-ball",
+    "checked": "2026-12-27",
+    "controls": "Click Play. Roll with WASD and press Space to jump.",
+    "creatorSource": "https://github.com/michaelkolesidis/beachy-beachy-ball",
+    "proof": {
+      "kind": "stars",
+      "value": 31,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/michaelkolesidis/beachy-beachy-ball",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "80da6175ed3d",
+      "name": "Beachy Beachy Ball",
+      "maker": "Michael Kolesidis",
+      "repo": "https://github.com/michaelkolesidis/beachy-beachy-ball",
+      "url": "https://beachybeachyball.michaelkolesidis.com/",
+      "place": "Beach obstacle course",
+      "country": "",
+      "modes": [
+        "Action"
+      ],
+      "terms": [
+        "Beachy Beachy Ball",
+        "Beach obstacle course"
+      ],
+      "phone": "desktop",
+      "summary": "Guide a beach ball along the yellow track past spinning red obstacles.",
+      "controls": "Click Play. Roll with WASD and press Space to jump.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "f4df86ff8d70",
+    "name": "Speedflipple",
+    "maker": "Speedflipple",
+    "url": "https://speedflipple.com/",
+    "hostedUrl": "https://speedflipple.com/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose a track and hold W to start. Steer with A and D. Click to boost.",
+    "creatorSource": "https://neongamewall.com/game/speedflipple",
+    "proof": {
+      "kind": "visits",
+      "value": 640,
+      "unit": "outbound clicks",
+      "provider": "Neon Gamewall",
+      "source": "https://neongamewall.com/game/speedflipple",
+      "date": "2026-12-27",
+      "window": "Total at snapshot"
+    },
+    "supplement": {
+      "id": "f4df86ff8d70",
+      "name": "Speedflipple",
+      "maker": "Speedflipple",
+      "repo": null,
+      "url": "https://speedflipple.com/",
+      "place": "Salt Caldera",
+      "country": "",
+      "modes": [
+        "Drive"
+      ],
+      "terms": [
+        "Speedflipple",
+        "Salt Caldera"
+      ],
+      "phone": "desktop",
+      "summary": "Race through checkpoints and time your boosts on a salt flat.",
+      "controls": "Choose a track and hold W to start. Steer with A and D. Click to boost.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "554076d38d45",
+    "name": "Anzol de Estrelas",
+    "maker": "Simba",
+    "url": "https://anzoldeestrelas.com/",
+    "hostedUrl": "https://anzoldeestrelas.com/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Tap the water to cast. Tap again when the float sinks. Instructions are in Portuguese.",
+    "creatorSource": "https://x.com/SimbasJungles/status/2106421521057018347",
+    "proof": {
+      "kind": "likes",
+      "value": 67,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/SimbasJungles/status/2106421521057018347",
+      "date": "2026-12-26",
+      "window": "Post snapshot"
+    },
+    "supplement": {
+      "id": "554076d38d45",
+      "name": "Anzol de Estrelas",
+      "maker": "Simba",
+      "repo": null,
+      "url": "https://anzoldeestrelas.com/",
+      "place": "Lagoa do Sossego",
+      "country": "",
+      "modes": [
+        "Simulate"
+      ],
+      "terms": [
+        "Anzol de Estrelas",
+        "Lagoa do Sossego"
+      ],
+      "phone": "desktop",
+      "summary": "Fish on a quiet lagoon with Vó Nazaré as your guide.",
+      "controls": "Tap the water to cast. Tap again when the float sinks. Instructions are in Portuguese.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "a78044091925",
+    "name": "Bridge-e-oo",
+    "maker": "Aarav Iyer",
+    "url": "https://bridge-e-oo.vercel.app/",
+    "hostedUrl": "https://bridge-e-oo.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Drag between the yellow anchors to lay a road. Add timber supports and select Test.",
+    "creatorSource": "https://astra-games.ycombinator.com/g/bridge-e-oo-gu",
+    "proof": {
+      "kind": "likes",
+      "value": 188,
+      "unit": "likes",
+      "provider": "YC Astra Games",
+      "source": "https://astra-games.ycombinator.com/g/bridge-e-oo-gu",
+      "date": "2026-12-26",
+      "window": "Game snapshot"
+    },
+    "supplement": {
+      "id": "a78044091925",
+      "name": "Bridge-e-oo",
+      "maker": "Aarav Iyer",
+      "repo": null,
+      "url": "https://bridge-e-oo.vercel.app/",
+      "place": "First Crossing",
+      "country": "",
+      "modes": [
+        "Build",
+        "Simulate"
+      ],
+      "terms": [
+        "Bridge-e-oo",
+        "First Crossing"
+      ],
+      "phone": "desktop",
+      "summary": "Design a bridge within a budget and test how it bears a load.",
+      "controls": "Drag between the yellow anchors to lay a road. Add timber supports and select Test.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "b845ba1dff7a",
+    "name": "SP13KTRA",
+    "maker": "Frank Force",
+    "url": "https://killedbyapixel.github.io/SP13KTRA/",
+    "hostedUrl": "https://killedbyapixel.github.io/SP13KTRA/",
+    "repo": "https://github.com/KilledByAPixel/SP13KTRA",
+    "checked": "2026-12-27",
+    "controls": "Select a circuit and Play. Hold Up to accelerate, steer with Left and Right and brake with Space.",
+    "creatorSource": "https://github.com/KilledByAPixel/SP13KTRA",
+    "proof": {
+      "kind": "stars",
+      "value": 32,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/KilledByAPixel/SP13KTRA",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "b845ba1dff7a",
+      "name": "SP13KTRA",
+      "maker": "Frank Force",
+      "repo": "https://github.com/KilledByAPixel/SP13KTRA",
+      "url": "https://killedbyapixel.github.io/SP13KTRA/",
+      "place": "Redshift circuit",
+      "country": "",
+      "modes": [
+        "Drive",
+        "Fly"
+      ],
+      "terms": [
+        "SP13KTRA",
+        "Redshift circuit"
+      ],
+      "phone": "desktop",
+      "summary": "Race a hovering craft through a city of colored lights.",
+      "controls": "Select a circuit and Play. Hold Up to accelerate, steer with Left and Right and brake with Space.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "b3936d4fa7eb",
+    "name": "Pillar Valley",
+    "maker": "Evan Bacon",
+    "url": "https://pillarvalley.expo.app/",
+    "hostedUrl": "https://pillarvalley.expo.app/",
+    "repo": "https://github.com/EvanBacon/pillar-valley",
+    "checked": "2026-12-27",
+    "controls": "Click when the orbiting disc lines up with the next pillar.",
+    "creatorSource": "https://github.com/EvanBacon/pillar-valley",
+    "proof": {
+      "kind": "stars",
+      "value": 774,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/EvanBacon/pillar-valley",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "b3936d4fa7eb",
+      "name": "Pillar Valley",
+      "maker": "Evan Bacon",
+      "repo": "https://github.com/EvanBacon/pillar-valley",
+      "url": "https://pillarvalley.expo.app/",
+      "place": "Pillar Valley",
+      "country": "",
+      "modes": [
+        "Action"
+      ],
+      "terms": [
+        "Pillar Valley",
+        "Pillar Valley"
+      ],
+      "phone": "desktop",
+      "summary": "Time each jump to cross a winding path of narrow pillars.",
+      "controls": "Click when the orbiting disc lines up with the next pillar.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "5792634e6849",
+    "name": "Black Hole Square",
+    "maker": "Quinten",
+    "url": "https://quinten.github.io/black-hole-square/",
+    "hostedUrl": "https://quinten.github.io/black-hole-square/",
+    "repo": "https://github.com/Quinten/black-hole-square",
+    "checked": "2026-12-27",
+    "controls": "Swipe left to start. Click the arrow tiles to send them toward the black holes.",
+    "creatorSource": "https://github.com/Quinten/black-hole-square",
+    "proof": {
+      "kind": "stars",
+      "value": 65,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/Quinten/black-hole-square",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "5792634e6849",
+      "name": "Black Hole Square",
+      "maker": "Quinten",
+      "repo": "https://github.com/Quinten/black-hole-square",
+      "url": "https://quinten.github.io/black-hole-square/",
+      "place": "Black Hole Square",
+      "country": "",
+      "modes": [
+        "Puzzle"
+      ],
+      "terms": [
+        "Black Hole Square",
+        "Black Hole Square"
+      ],
+      "phone": "desktop",
+      "summary": "Clear a board of moving tiles before you run out of moves.",
+      "controls": "Swipe left to start. Click the arrow tiles to send them toward the black holes.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "cbaf088e183e",
+    "name": "Solar System Simulator",
+    "maker": "Evan Moon",
+    "url": "https://evan-moon.github.io/solarsystemts/",
+    "hostedUrl": "https://evan-moon.github.io/solarsystemts/",
+    "repo": "https://github.com/evan-moon/solarsystemts",
+    "checked": "2026-12-27",
+    "controls": "Choose a planet in the bottom bar and drag to change your view.",
+    "creatorSource": "https://github.com/evan-moon/solarsystemts",
+    "proof": {
+      "kind": "stars",
+      "value": 69,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/evan-moon/solarsystemts",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "cbaf088e183e",
+      "name": "Solar System Simulator",
+      "maker": "Evan Moon",
+      "repo": "https://github.com/evan-moon/solarsystemts",
+      "url": "https://evan-moon.github.io/solarsystemts/",
+      "place": "Solar System",
+      "country": "",
+      "modes": [
+        "Explore",
+        "Simulate"
+      ],
+      "terms": [
+        "Solar System Simulator",
+        "Solar System"
+      ],
+      "phone": "desktop",
+      "summary": "Follow the planets around the Sun and view their orbits from different angles.",
+      "controls": "Choose a planet in the bottom bar and drag to change your view.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "ea7dbffeecda",
+    "name": "Regolith: The Silence at Anaxagoras",
+    "maker": "winchxyz",
+    "url": "https://winchxyz.github.io/moon-rover/",
+    "hostedUrl": "https://winchxyz.github.io/moon-rover/",
+    "repo": "https://github.com/winchxyz/moon-rover",
+    "checked": "2026-12-27",
+    "controls": "Begin Descent and acknowledge the mission. Press T for solar power, WASD to drive and G to scan. Use Next world if Tab opens the field guide.",
+    "creatorSource": "https://github.com/winchxyz/moon-rover",
+    "proof": {
+      "kind": "stars",
+      "value": 140,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/winchxyz/moon-rover",
+      "date": "2026-12-27",
+      "window": "Repository snapshot"
+    },
+    "supplement": {
+      "id": "ea7dbffeecda",
+      "name": "Regolith: The Silence at Anaxagoras",
+      "maker": "winchxyz",
+      "repo": "https://github.com/winchxyz/moon-rover",
+      "url": "https://winchxyz.github.io/moon-rover/",
+      "place": "Anaxagoras crater, Moon",
+      "country": "",
+      "modes": [
+        "Drive",
+        "Explore"
+      ],
+      "terms": [
+        "Regolith: The Silence at Anaxagoras",
+        "Anaxagoras crater, Moon"
+      ],
+      "phone": "desktop",
+      "summary": "Drive a lunar rover, deploy its solar array and survey the ground beneath the crater.",
+      "controls": "Begin Descent and acknowledge the mission. Press T for solar power, WASD to drive and G to scan. Use Next world if Tab opens the field guide.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

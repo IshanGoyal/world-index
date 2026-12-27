@@ -28,88 +28,7 @@ function permitted(request) {
   return hostnames.has(url.origin) || assets.has(url.origin);
 }
 
-// Scope explicit actions to the approved title. A visible menu, animated
-// page, or accepted click by itself does not establish playable input.
-const probes = {
-  "9da46753e5fd":[/^Fly(?: P)?$/i,/0\s*\/\s*50/],
-  "78bda92a7b2b":[/^Ding$/i,/Puzzled/i,/^(Start|Begin shift)$/i],
-  "3cea76e8b96a":[/^Explore store$/i,/Store map/i],
-  "521b762c406f":[/^Map(?: \(M\))?$/i,/NOT VISITED|LANDMARKS/i,/^Play$/i],
-  "437cab632505":[/^Bike$/i,/\bWalk\b/i,/^Explore Solo$/i],
-  "757edc90a387":[/^Walk(?: tap to switch)?$/i,/Run\s+tap to switch/i,/^Play$/i],
-  "27700db72d06":[/^(?:3 )?Practice$/i,/SIMULATED BOSS HEALTH/i,/^Begin preparations$/i],
-  "19db5f93604c":[/^Open the map$/i,/Destinations|Resume ride/i,/^Ride$/i],
-  "ad68fceb7beb":[/^Map and places$/i,/Ride from here/i,/^Start riding$/i],
-  "ec06ea8e9719":[/^Soar$/i,/THERMAL ASSIST/i,/^Free flight$/i]
-};
-const starts = {
-  "0edb36d819f1":/^Play$/i,"a823bd2c501a":/^Play$/i,"8d4664dc526e":/^Play$/i,
-  "dcd5e1c8caad":/^Drive\s*→?$/i,"dcbb67c3c4d1":/^Start(?: race)?$/i,
-  "973a4e308ee5":/^Start shift$/i,"e3a013f0e138":/^Play early with reduced detail$/i,
-  "c81cd424aab1":/^Play$/i
-};
-async function probe(frame, game, mobile) {
-  const act = el=>mobile?el.tap({timeout:3600}):el.click({timeout:3600});
-  const click = name=>act(frame.getByRole("button",{name}).first());
-  const changed = sel=>frame.locator(sel).first().waitFor({state:"visible",timeout:4000});
-  switch (game.credit) {
-    case "madrid":
-      if (mobile) {
-        const alt=frame.locator("#alt");
-        if (Number(await alt.innerText())!==0) return "unknown";
-        await act(frame.locator("#tFlip"));
-        await alt.filter({hasNotText:/^0(?:\.0)?$/}).waitFor({timeout:4000});
-      } else {
-        await act(frame.locator("#btnWing"));
-        await changed('#btnWing[aria-pressed="true"]');
-      }
-      break;
-    case "oakland":
-      if (mobile) { await act(frame.locator("#touchAct")); return "sent-only"; }
-      await click(/^C Planning$/);
-      await frame.getByRole("button",{name:"C Cab view"}).waitFor({timeout:4000});
-      break;
-    case "harbin":
-      if (mobile) {
-        await click(/^Jump$/);
-        await frame.waitForFunction(()=>window.__game?.jumpY>0,null,{timeout:4000});
-      } else {
-        await act(frame.getByLabel("东林漫游游戏画面"));
-        await frame.page().keyboard.press("t");
-        await frame.getByText("17:35",{exact:true}).waitFor({timeout:4000});
-      }
-      break;
-    case "san-francisco": {
-      const badge=frame.locator("#pilot-badge strong");
-      const previous=await badge.textContent();
-      if(!/^(Pro|Junior)$/.test(previous))return "unknown";
-      await act(frame.locator('#shortcuts button[data-action="pilot"]'));
-      await badge.filter({hasText:previous==="Pro"?/^Junior$/:/^Pro$/}).waitFor({timeout:4000});
-      break;
-    }
-    case "hong-kong":
-      if(mobile)await act(frame.locator("#tNvg"));
-      else await frame.page().keyboard.press("n");
-      await frame.locator("#nvg.on").waitFor({state:"attached",timeout:4000});
-      break;
-    default: {
-      const spec=probes[game.id];
-      const start=starts[game.id]||spec?.[2];
-      let launched=false;
-      if(start && await frame.getByRole("button",{name:start}).first().isVisible()) {
-        await click(start);
-        launched=true;
-      }
-      if(!spec)return launched?"launch-only":"unknown";
-      const [button,response]=spec;
-      if(response.test(await frame.locator("body").innerText()))return "unknown";
-      await click(button);
-      await frame.waitForFunction(({source,flags})=>new RegExp(source,flags).test(document.body.innerText),
-        {source:response.source,flags:response.flags},{timeout:4000});
-    }
-  }
-  return "confirmed";
-}
+const {probe,prepareProbe}=require("./device-probes.cjs");
 
 async function colors(page) {
   // Sample the composited screen, not just canvas dimensions. Never persist
@@ -131,11 +50,21 @@ async function colors(page) {
 async function inspect(page,game,mobile,row,started) {
   let frame;
   if(game.hostedUrl){
-    const host=page.frameLocator("#hostedScreen iframe").locator("iframe");
-    const handle=await host.elementHandle({timeout:4000});
-    frame=await handle.contentFrame();
-    await frame.waitForURL(url=>url.origin===new URL(game.hostedUrl).origin,
-      {waitUntil:"domcontentloaded",timeout:8000});
+    const box=page.locator("#hostedScreen iframe").first();
+    const local=await box.getAttribute("data-mirror",{timeout:6500});
+    if(local) {
+      if(local!==game.id || (await box.getAttribute("sandbox")).includes("allow-same-origin"))throw Error("wrong mirror");
+      frame=await (await box.elementHandle()).contentFrame();
+      await frame.locator('meta[name="tt-mirror"]').waitFor({state:"attached",timeout:6500});
+      row.delivery="mirror";
+    } else {
+      const host=page.frameLocator("#hostedScreen iframe").locator("iframe");
+      const handle=await host.elementHandle({timeout:4000});
+      frame=await handle.contentFrame();
+      await frame.waitForURL(url=>url.origin===new URL(game.hostedUrl).origin,
+        {waitUntil:"domcontentloaded",timeout:8000});
+      row.delivery="creator";
+    }
     row.documentMs=Math.round(performance.now()-started);
   } else {
     await page.waitForFunction(id=>performance.getEntriesByName("world-ready").at(-1)?.detail?.id===id &&
@@ -145,18 +74,22 @@ async function inspect(page,game,mobile,row,started) {
     row.playerMs=Math.round(total);
     frame=await (await page.locator("#screen iframe").elementHandle()).contentFrame();
   }
-  await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
+  await prepareProbe(frame,game,mobile).catch(()=>{});
+  if(game.id==="35b3b6dcfb42") {
+    await frame.locator("#lightButton,#stokeButton").first().waitFor({state:"visible",timeout:5500});
+  } else await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
     const r=c.getBoundingClientRect();
     return c.width>0 && c.height>0 && r.width>=160 && r.height>=100 &&
       r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
   }),null,{timeout:6500});
   row.canvasMs=Math.round(performance.now()-started);
-  row.colors=await colors(page).catch(()=>null);
-  if(row.colors<=4)await page.waitForTimeout(950);
-  else row.nonblankMs=Math.round(performance.now()-started);
+
   row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
-  if(!row.nonblankMs) {
+  row.colors=await colors(page).catch(()=>null);
+  if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
+  else if(row.colors!==null) {
+    await page.waitForTimeout(500);
     row.colors=await colors(page).catch(()=>null);
     if(row.colors>4)row.nonblankMs??=Math.round(performance.now()-started);
   }
@@ -255,7 +188,7 @@ async function main(device) {
     }
   }
   try{
-    const deadline=Date.now()+480000;
+    const deadline=Date.now()+555000;
     const roster=new Set(all.keys());
     for(const a of approvals){
       const {checked,expires}=validity(a);
@@ -282,7 +215,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,game.hostedUrl?15000:25000));
+        },Math.min(remaining,game.hostedUrl?14500:25000));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";

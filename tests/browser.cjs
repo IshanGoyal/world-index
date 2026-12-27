@@ -10,7 +10,7 @@ const { tourTarget, productionRequest, tourPlan, recoveryState, rotation } = req
 // Production checks only pull tests/ and src/. Keep expectations independent of the player.
 const tabTitle = stop => stop.shortTitle ?? stop.name;
 const { sample, publish } = require("./monitor.cjs");
-const { base, production } = tourTarget(process.argv[3]);
+const { base, production } = tourTarget(require.main === module ? process.argv[3] : undefined);
 const promoting = production && process.env.VERIFY_DEPLOYED_PLAYER === "true";
 
 class DeploymentMismatch extends Error {}
@@ -18,6 +18,8 @@ class Blocked extends Error {}
 class LaunchFailure extends Error {}
 
 async function play(browser, mobile, results, probe = null) {
+  const comparison = results.comparison;
+  if (comparison) assert(!production && !probe && process.env.MIRROR_ONLY === "1");
   const viewport = mobile ? { width: 390, height: 844 } : { width: 960, height: 600 };
   const context = await browser.newContext({
     viewport,
@@ -39,6 +41,12 @@ async function play(browser, mobile, results, probe = null) {
     const url = new URL(req.url());
     if (!production) {
       if (process.env.MIRROR_ONLY === "1" && url.origin !== new URL(base).origin) return route.abort();
+      // Only the isolated comparison substitutes the previous pin player.
+      // Hold the controller, game bytes and stop order constant in both arms.
+      if (comparison && url.pathname === "/src/hosted-list.js")
+        return route.fulfill({contentType:"text/javascript",body:"const HostedList=[];"});
+      if (comparison?.player && url.pathname === "/src/player.js")
+        return route.fulfill({contentType:"text/javascript",body:comparison.player});
       return route.continue();
     }
     if (/^\/_vercel\/(?:insights|speed-insights)\//.test(url.pathname)) collectorRequested = true;
@@ -224,6 +232,8 @@ async function play(browser, mobile, results, probe = null) {
       if (position) assert.equal(await count.textContent(), position);
       outcome = "input_failed";
       if (entry !== "direct") await stop.play?.();
+      if (comparison && entry === "next")
+        comparison.exercises.push(Math.round(performance.now() - started));
       outcome = "passed";
     } catch (error) {
       // Only a visible game retry message or failed game input is a world
@@ -277,6 +287,10 @@ async function play(browser, mobile, results, probe = null) {
     }
     // Test a real pointer on the canvas, then reach a second city without it.
     await open("#map");
+    if (comparison) console.log("Runner profile",await page.evaluate(()=>({
+      cores:navigator.hardwareConcurrency, memoryGB:navigator.deviceMemory,
+      connection:navigator.connection?.effectiveType, finePointer:matchMedia("(pointer: fine)").matches
+    })));
     stage = "checking the map";
     const planet = page.locator("#planet");
     await page.waitForFunction(() => {
@@ -373,6 +387,7 @@ async function play(browser, mobile, results, probe = null) {
       if (mobile) await action(next);
       else await page.keyboard.press("Tab");
     }
+    if (comparison) return;
     stage = "checking return and exit";
     if(!legacy && stops.length>1){
       // Return without launching any third-party game on the live watch.
@@ -420,7 +435,7 @@ async function play(browser, mobile, results, probe = null) {
   }
 }
 
-(async () => {
+if (require.main === module) (async () => {
   const browser = await chromium.launch({ args: ["--use-angle=swiftshader"] });
   try {
     const mode = process.argv[2];
@@ -456,4 +471,13 @@ async function play(browser, mobile, results, probe = null) {
   } finally {
     await browser.close();
   }
+  // Run the destination audits once, outside timed head-to-head runs.
+  if (!production && process.env.GITHUB_ACTIONS==="true" &&
+      process.env.GITHUB_HEAD_REF==="perf/subsecond-start" && ["desktop","touch"].includes(process.argv[2])) {
+    const audit=require("node:child_process").spawnSync(process.execPath,
+      [require.resolve("./matrix-browser.cjs"),process.argv[2]],
+      {stdio:"inherit",timeout:590000,killSignal:"SIGKILL"});
+    assert.equal(audit.status,0,"device coverage audit incomplete");
+  }
 })();
+else module.exports = { play };

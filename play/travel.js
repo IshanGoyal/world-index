@@ -40,9 +40,83 @@ const Travel = (() => {
     return sharedId(ids,hash) ?? ids[Math.floor(random() * ids.length)];
   }
 
+  // Use the catalog's own tags to separate similar settings, including
+  // campuses in different countries and places without a country code.
+  const settings = [
+    /\b(campus|college|university)\b/i,
+    /\b(moon|lunar|mars|planetary|solar system)\b/i,
+    /\b(islands?|beach|coast|bay)\b/i,
+    /\b(freeway|highway|circuit)\b/i,
+    /\b(office|gallery|museum|department store)\b/i,
+  ];
+  function mixer(byId, {pins=[], canPrime=()=>false}={}) {
+    const local = new Set(pins), profiles = new Map(), launches = new Map();
+    function profile(id) {
+      if (!profiles.has(id)) {
+        const w = byId.get(id);
+        if (!w) return;
+        const text = [w.name, w.place, ...(w.terms || [])].join(" ");
+        profiles.set(id, { ...w, modes:w.modes || [], setting:settings.find(re=>re.test(text)) });
+      }
+      return profiles.get(id);
+    }
+    // A single shared feature is enough. Don't count the same similarity
+    // several times just because two campus walks also share a country.
+    function overlap(a, b) {
+      if (a.place && a.place === b.place) return 0.96;
+      if (a.modes.length && a.modes[0] === b.modes[0]) return 0.92;
+      if ((a.setting && a.setting === b.setting) || (a.maker && a.maker === b.maker)) return 0.85;
+      if ((a.country && a.country === b.country) || a.modes.some(m=>b.modes.includes(m))) return 0.70;
+      return 0;
+    }
+    function draw(pool, sample, trail, position, opening) {
+      const recent = trail.slice(0,3).map(profile).filter(Boolean);
+      const prepare = !opening && canPrime(), early = position < 5;
+      const decay = [1, 0.6, 0.3];
+      // Otherwise the rare activities disappear first, leaving a long run
+      // of similar stops. Boost a group once there are fewer than two
+      // alternatives per member. Blanks are not a shared location.
+      const threshold = Math.max(1,pool.length/3);
+      const activities = new Map(), countries = new Map();
+      for (const id of pool) {
+        const w = profile(id);
+        const mode = w?.modes[0], country = w?.country;
+        if (mode) activities.set(mode, (activities.get(mode) || 0) + 1);
+        if (country) countries.set(country, (countries.get(country) || 0) + 1);
+      }
+      let total = 0;
+      const ends = pool.map(id=>{
+        const w = profile(id);
+        let weight = 1;
+        if (w) {
+          if (activities.get(w.modes[0]) > threshold || countries.get(w.country) > threshold)
+            weight *= 4;
+          // A frame load is never a readiness signal. Only the pinned
+          // player reports ready, and only eligible devices can prime it.
+          weight *= launches.get(id) ?? (prepare && local.has(id) ? (early ? 4 : 1.5) : 1);
+          for (let i=0; i<recent.length; i++) weight *= 1 - decay[i]*overlap(w,recent[i]);
+        }
+        return total += weight;
+      });
+      // Keep every interval positive and preserve the original pool order.
+      const target = sample * total;
+      return pool[ends.findIndex(end=>target<end)] ?? pool.at(-1);
+    }
+    return {
+      opener: (pool,sample,last) => draw(pool,sample,[last],0,true),
+      next: (pool,sample,recent,position) => draw(pool,sample,recent,position,false),
+      ready(id, ms) {
+        if (local.has(id) && Number.isFinite(ms) && ms >= 0) launches.set(id,ms < 2000 ? 2 : 0.5);
+      },
+      failed(id) {
+        if (byId.has(id)) launches.set(id,0.15);
+      },
+    };
+  }
+
   // Draw lazily from the remaining stops. Peeking for preparation reserves
   // exactly the next jump, without advancing the trip or stamping a visit.
-  function deck(eligible, random = Math.random) {
+  function deck(eligible, random = Math.random, backEligible = eligible, choose) {
     const seen = new Set(), past = [];
     let current, planned;
     function peek() {
@@ -50,7 +124,11 @@ const Travel = (() => {
       if (!choices.length) return undefined;
       const fresh = choices.filter(id => !seen.has(id));
       const pool = fresh.length ? fresh : choices;
-      if (!pool.includes(planned)) planned = pool[Math.floor(random() * pool.length)];
+      if (!pool.includes(planned)) {
+        const sample = random();
+        const pick = choose?.(pool,sample,[current,past.at(-1),past.at(-2)],fresh.length ? seen.size : 0);
+        planned = pool.includes(pick) ? pick : pool[Math.floor(sample * pool.length)];
+      }
       return planned;
     }
     function arrive(id, action) {
@@ -66,7 +144,8 @@ const Travel = (() => {
       planned = undefined;
     }
     function back() {
-      const valid = new Set(eligible());
+      // An explicit selection may be outside the random pool. Back still retraces it.
+      const valid = new Set(backEligible());
       while (past.length) {
         const id = past.pop();
         if (id !== current && valid.has(id)) return id;
@@ -182,6 +261,6 @@ const Travel = (() => {
     };
   }
 
-  return { deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { mixer, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

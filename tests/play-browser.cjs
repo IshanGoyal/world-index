@@ -126,6 +126,11 @@ async function check(browser, mobile) {
     assert(await screen.isHidden(),"game should have its own view");
     assert(await next.isHidden(),"travel controls should leave with the game");
     await page.waitForFunction(()=>!document.querySelector(".gallery .tile:not(.card)"));
+    // Exercise off-screen files too, independently of Chrome's lazy-load distance.
+    await page.locator("img.postcard").evaluateAll(images=>Promise.all(images.map(img=>{
+      img.loading="eager";
+      return img.decode();
+    })));
     const audit = await page.evaluate(()=>{
       const entries=Array.from(document.querySelectorAll('#results [data-world]'));
       const images=Array.from(document.querySelectorAll('#results img'));
@@ -135,12 +140,12 @@ async function check(browser, mobile) {
       });
       const hosted=new Set(current.map(a=>a.id));
       const inventory=[...catalog.worlds,...current.filter(a=>a.supplement).map(a=>a.supplement)];
-      const expected=inventory.filter(w=>TourArt.path(w,catalog.featured)).length;
+      const expected=inventory.filter(w=>(TourArt.path(w,catalog.featured)||TourArt.postcard(w.id))).length;
       return {
         count:entries.length, unique:new Set(entries.map(n=>n.dataset.world)).size,
         expected:catalog.worlds.length+current.filter(a=>a.supplement).length,
         hostedIds:[...hosted].sort(),
-        hostedPhotos:inventory.filter(w=>hosted.has(w.id) && TourArt.path(w,catalog.featured)).length,
+        hostedPhotos:inventory.filter(w=>hosted.has(w.id) && (TourArt.path(w,catalog.featured)||TourArt.postcard(w.id))).length,
         photos:images.length, required:expected,
         empty:images.filter(i=>!i.complete||i.naturalWidth<200).length,
         placeholders:document.querySelectorAll(".placeholder, .thumb:empty, #shade").length,

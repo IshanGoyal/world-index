@@ -6,11 +6,12 @@ const fs = require("node:fs");
 const source = fs.readFileSync(require.resolve("../src/telemetry.js"), "utf8");
 const root = "https://tabtourist.com/";
 function visit({ url = root + "?key=private#q=private", preferences = {}, sample = 1,
-                 blocked = false } = {}) {
+                 blocked = false, hosted = [] } = {}) {
   const listeners = {}, clock = {now:0};
   const window = {addEventListener:(key,fn)=>listeners[key]=fn}, scripts = [];
   const context = vm.createContext({
     performance:{now:()=>clock.now}, window, navigator: preferences, location: new URL(url), Math: { max: Math.max, random: () => sample },
+    HostedList: hosted,
     catalog: { worlds: [{ id: "demo", name: "Test World" }, {id:"elsewhere", name:"Second"}] },
     document: {
       createElement: () => ({ dataset: {} }),
@@ -107,6 +108,10 @@ test("a blocked or broken SDK cannot interrupt the app or grow a queue forever",
   assert.equal(visit({ blocked: true }).stats, undefined);
   const { stats, scripts, window } = visit();
   for (let i = 0; i < 500; i++) stats.open("demo");
+  // The two valid worlds still have room for their first visits.
+  assert.equal(window.vaq.length, 100);
+  stats.stop("demo", "creator", "start", "home");
+  stats.stop("elsewhere", "creator", "next", "shuffle");
   assert.equal(window.vaq.length, 102);
   scripts[0].onerror();
   assert.equal(window.vaq.length, 0);
@@ -161,4 +166,23 @@ test("tour depth, visible time and outbound clicks stay separate from actual rea
   assert.equal(data("random_original").length,1);
   assert.equal(data("world_share").length,1);
   assert(!JSON.stringify(events).includes("private"));
+});
+
+test("a noisy tour still reports 50 unique stops once within the same 100-event limit", () => {
+  const hosted = Array.from({length: 51}, (_, i) => ({id:"guest"+i, name:"Guest "+i}));
+  const {stats, window} = visit({hosted});
+  for (const [i, {id}] of hosted.entries()) {
+    stats.stop(id, "creator", i ? "next" : "start", i ? "shuffle" : "home");
+    stats.frame(id, 400);
+    stats.stop(id, "creator", "retry", "retry");
+    stats.creatorStatus(id, "slow");
+    stats.frame(id, 2400);
+  }
+  const events = Array.from(window.vaq.slice(2), ([,event])=>event);
+  assert.equal(events.length, 100);
+  const depth = events.filter(e=>e.name==="tour_stop" && e.data.milestone);
+  assert.deepEqual(depth.map(e=>e.data.milestone), ["1","2","5","10","20","30","50"]);
+  assert.equal(depth.at(-1).data.world, "guest49");
+  assert.equal(depth.at(-1).data.title, "Guest 49");
+  assert(!events.some(e=>e.name==="world_result"));
 });

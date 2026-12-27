@@ -371,6 +371,23 @@ test("sampling each equal-probability branch covers all six three-world permutat
   assert.equal(orders.size, 6);
 });
 
+test("the optional starter ranker sees only eligible unseen IDs and cannot add destinations", () => {
+  const localStorage=store(), draws=[], selected=[];
+  for(const value of ["three","three","unapproved"]){
+    const h=host({preview:true, localStorage, disabled:["two"], random:()=>.25,
+      chooseOpener(ids, sample, last) {
+        draws.push([[...ids],sample,last]);
+        ids.push("unapproved");
+        return value;
+      }});
+    h.player.start();
+    selected.push(h.ui.liveTitle.textContent);
+    h.ui.leave.onclick();
+  }
+  assert.deepEqual(draws,[[["one","three"],.25,null],[["one"],.25,"three"],[["three"],.25,"one"]]);
+  assert.deepEqual(selected,["three","one","three"]);
+});
+
 test("manual visits do not consume a draw or skip the last unseen opener", () => {
   const storage = store();
   const initial = host({ storage, random: () => 0 });
@@ -1601,6 +1618,43 @@ test("Oakland skips only redundant title work, keeping the real job draw and sta
   assert.equal(render({...game, ref:"unreviewed"}, true, false), html);
 });
 
+test("isolating the crane renderer preserves its complete surrounding media and notices",()=>{
+  const game=lineup.find(g=>g.credit==="oakland");
+  const before='<script type="text/plain">Notices</script><script>const maps="before";</script>';
+  const after='<!-- touch ready --><script>const maps="after";</script><template>title</template>';
+  const renderer='<script>,ae(),We("loading").remove(),requestAnimationFrame(Xe);e.setQuality(an[o])</script>';
+  for (const staged of [false,true]) {
+    const adapt=html=>page(game,[html],"token",origin,true,staged);
+    assert.notEqual(adapt(renderer),renderer);
+    assert.equal(adapt(before+renderer+after),before+adapt(renderer)+after);
+  }
+});
+
+test("direct campus construction yields without waiting for paint and standby stays paced",()=>{
+  const game=lineup.find(g=>g.credit==="harbin");
+  const html='this.hud.setProgress(h,d),await Rc(),await Rc()';
+  const render=(g, staged)=>page(g,[html],"token",origin,true,staged);
+  assert.match(render(game,false),/globalThis\.scheduler\?\.yield\?\.\(\)\?\?Rc\(\)/);
+  assert.equal(render(game,true),'this.hud.setProgress(h,d),await Rc()');
+  assert.equal(render({...game,ref:"another"},false),render(game,true));
+});
+
+test("direct Free Dig generates one level without forcing a second draw",()=>{
+  const game=lineup.find(g=>g.credit==="san-francisco");
+  const html='function ys(e,{title}){let i=e,s=re.load(i,{});return s}ys(wf,{title:true});ys("free",{});ys("free",{});';
+  for (const staged of [false,true]) {
+    const built=page(game,[html],"token",origin,true,staged);
+    const loaded=[],paint=[];
+    vm.runInNewContext(built,{
+      eb:true,xl:new Map(),Ja:()=>({}),wf:"title",re:{load(i){loaded.push(i);return this.state={};}},
+      c1:()=>true,Ee:{draw(){paint.push("draw");}},
+    });
+    assert.deepEqual(loaded,["free","free"],"a second visit should build a fresh level");
+    assert.equal(paint.length,Number(staged));
+  }
+  assert.equal(page({...game,ref:"another"},[html],"k",origin,true,false),html);
+});
+
 test("Street caps software drawing and shadow cost only on its reviewed renderer", () => {
   const game = lineup.find(g => g.credit === "san-francisco");
   const head = 'let o=new Qh({canvas:e,context:i,...n}),s=Om(714)';
@@ -2106,4 +2160,180 @@ test("Free Dig accounts for the synchronous draw once and restores normal frame 
   t.shift();
   test.animate();
   assert.equal(test.ready(),true);
+});
+
+async function samplingHost(cores=4, memory=8, fromPin=false) {
+  let frame, idle, stages=0;
+  const h=host({preview:true,prepare:true,canPrepare:()=>!h.menu,nextId:()=>"two"});
+  const {window:w}=h;
+  w.navigator={hardwareConcurrency:cores,deviceMemory:memory};
+  w.matchMedia=()=>({matches:!h.touch});
+  w.requestAnimationFrame=fn=>{assert(!frame);frame=fn;return 1;};
+  w.cancelAnimationFrame=()=>{frame=null;};
+  w.requestIdleCallback=fn=>{assert(!idle);idle=fn;return 2;};
+  w.cancelIdleCallback=()=>{idle=null;};
+  const create=h.document.createElement;
+  h.document.createElement=tag=>tag==="div"?{
+    setAttribute(){},append(){},remove(){stages--;},
+  }:create(tag);
+  h.screen.before=()=>stages++;
+  w.now=3200;
+  if(fromPin){
+    h.player.start("one");
+    const send=await mount(h);
+    w.now+=5000;
+    send("ready");
+  }else{
+    h.player.park();
+    h.player.prepare();
+  }
+  const request=h.requests.at(-1);
+  request.respond();
+  await until(()=>request.signal.aborted,"download not finished");
+  await tick();
+  assert(!h.player.canPrime());
+  return Object.assign(h,{
+    state:()=>[!!frame,!!idle,stages],
+    sample(count=40,interval=16){
+      for(let i=0;i<count && frame;i++){
+        w.now+=interval;
+        const f=frame;frame=null;f();
+      }
+    },
+    finish(ms=14){const f=idle;idle=null;f({timeRemaining:()=>ms});},
+  });
+}
+
+test("a reserved pin on a midrange desktop needs 600ms of smooth host frames and idle time",async()=>{
+  for(const [cores,fromPin] of [[4,false],[7,true]]){
+    const h=await samplingHost(cores,8,fromPin);
+    h.sample(37);
+    assert.deepEqual(h.state(),[true,false,0]);
+    h.sample(3);
+    assert.deepEqual(h.state(),[false,true,0]);
+    h.finish();
+    assert.deepEqual(h.state(),[false,false,1]);
+    assert(h.player.canPrime());
+    h.player.prepare();
+    assert.deepEqual(h.state(),[false,false,1]);
+    h.player.park();
+    assert.deepEqual(h.state(),[false,false,0]);
+    assert.equal(h.timers.size,0);
+  }
+});
+
+test("sampling aborts on pressure, interruptions and resource restrictions",async()=>{
+  for(const why of ["jank","slow","menu","hidden","timeout","touch","saver","network","idle","late","skip"]){
+    const h=await samplingHost();
+    h.sample(4);
+    if(why==="jank")h.sample(1,34);
+    if(why==="slow")h.sample(40,23);
+    if(why==="menu")h.menu=true;
+    if(why==="hidden"){h.document.hidden=true;h.document.visibilitychange();}
+    if(why==="timeout")[...h.timers][0]();
+    if(why==="touch")h.touch=true;
+    if(why==="saver")h.window.navigator.connection={saveData:true};
+    if(why==="network")h.window.navigator.connection={effectiveType:"3g"};
+    if(why==="skip")h.player.park();
+    h.sample();
+    if(why==="idle")h.finish(4);
+    if(why==="late"){h.window.now+=80;h.finish();}
+    assert.deepEqual(h.state(),[false,false,0],why);
+    assert.equal(h.timers.size,0,why);
+  }
+  for(const [cores,memory] of [[4,4],[6,null],[3,8]]){
+    const h=await samplingHost(cores,memory);
+    assert.deepEqual(h.state(),[false,true,0],"only inert text may be prepared");
+    h.finish();
+    assert.deepEqual(h.state(),[false,false,0]);
+  }
+});
+
+test("parked prefetch waits for the current creator, rearms after the menu and promotes on exit", async()=>{
+  let allowed=false, slot, primed, frames=0;
+  const h=host({preview:true,prepare:true,canPrepare:()=>allowed,nextId:()=>"two",
+    onChange:(_w,_action,prepared)=>primed=prepared});
+  h.window.navigator={hardwareConcurrency:8,deviceMemory:8};
+  h.window.matchMedia=()=>({matches:true});
+  const create=h.document.createElement;
+  h.document.createElement=tag=>tag==="div"?{
+    setAttribute(k,v){this[k]=v;},removeAttribute(k){delete this[k];},
+    append(frame){this.frame=frame;}, remove(){this.removed=true;}
+  }:(frames++,create(tag));
+  h.screen.before=s=>{slot=s;};
+  h.player.park();
+  assert(h.player.canPrime());
+  h.player.prepare();
+  assert.equal(h.requests.length,0);
+  allowed=true;
+  h.player.prepare();
+  h.player.park();
+  assert(h.requests[0].signal.aborted);
+  h.document.visibilitychange();
+  assert.equal(h.requests.length,1,"visibility must not start work during the next creator load");
+  h.player.prepare();
+  h.player.prepare();
+  assert.equal(h.requests.length,2);
+  h.requests[1].respond();
+  const runTimer=async(menuOpen=false)=>{
+    await until(()=>h.timers.size===1,"single standby timer");
+    const [timer]=h.timers;
+    h.timers.delete(timer);
+    if (menuOpen) allowed=false;
+    timer();
+  };
+  await runTimer(true);
+  assert.equal(frames,0);
+  allowed=true;
+  h.player.prepare();
+  h.player.prepare();
+  await runTimer();
+  assert.equal(frames,1);
+  const frame=slot.frame;
+  const key=frame.srcdoc.match(/"https:\/\/tour.example","([a-f0-9-]+)"/)?.[1];
+  assert(key);
+  h.window.message({origin:"null",source:frame.contentWindow,data:{action:"primed",key}});
+  allowed=false;
+  h.player.visit("two","next");
+  await until(()=>slot.id==="screen","creator exit dropped a prepared pin");
+  assert(primed);
+  assert.equal(frames,1);
+  assert.equal(h.requests.length,2);
+  assert.equal(slot.frame,frame);
+  assert(!slot.removed);
+});
+
+test("a touch prefetch adapts only text while idle and binds a fresh key per visit",async()=>{
+  const h=host({preview:true,prepare:true,nextId:()=>"two"});
+  h.window.navigator={hardwareConcurrency:8,deviceMemory:4,connection:{effectiveType:"4g"}};
+  h.window.matchMedia=()=>({matches:false});
+  let idle, frames=0, adaptations=0;
+  const create=h.document.createElement;
+  h.document.createElement=tag=>{frames++;return create(tag);};
+  h.window.requestIdleCallback=fn=>{idle=fn;return 12;};
+  h.player.start("one");
+  const first=await mount(h);
+  first("ready");
+  const target=h.api.lineup[1];
+  Object.defineProperty(target,"ref",{get(){adaptations++;return "a".repeat(40);}});
+  target.credit="oakland";
+  h.requests[1].respond();
+  await until(()=>idle,"expected speculative text-only transformation");
+  assert.equal(adaptations,0);
+  idle({timeRemaining:()=>36});
+  assert(adaptations>0);
+  const prepared=adaptations;
+  assert.equal(frames,1,"idle stage must not create a second frame");
+  h.player.visit("two","next");
+  await until(()=>h.screen.frame?.title==="two","touch visit failed");
+  const html=h.screen.frame.srcdoc;
+  assert.match(html,/Content-Security-Policy/);
+  h.player.visit("one","previous");
+  await until(()=>h.screen.frame?.title==="one","cached first visit failed");
+  h.player.visit("two","next");
+  await until(()=>h.screen.frame?.title==="two","cached touch replay failed");
+  assert.notEqual(h.screen.frame.srcdoc,html);
+  assert.equal(adaptations,prepared);
+  assert.equal(h.requests.length,2);
+  h.ui.leave.onclick();
 });

@@ -21,16 +21,19 @@ const snapshot = Math.max(...approvals.map(a => validity(a).checked));
 const hosted = approvals.filter(a => validity(a).expires > snapshot);
 const targets = new Map(hosted.map(a => [new URL(a.hostedUrl).href, a.id]));
 const ids = [...pins, ...hosted].map(w => w.id);
+const allIds=ids;
+const catalog=require("../scripts/live-worlds.cjs").inputs().worlds;
+const touchIds=pins.concat(hosted.filter(a=>(a.supplement||catalog.find(w=>w.id===a.id)).phone==="touch")).map(w=>w.id);
 const creators = new Set(hosted.map(a => a.id));
 
 function checkRoster() {
-  assert(ids.length >= 30, "fewer than 30 worlds in the release snapshot");
+  assert(ids.length >= 50, "fewer than 50 worlds in the release snapshot");
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(targets.size, hosted.length);
   for (const id of ids) assert.match(id, /^[a-f0-9]{12}$/);
 }
 
-function checkLaps(first, second) {
+function checkLaps(first, second, ids = allIds) {
   for (const lap of [first, second]) {
     assert.equal(lap.length, ids.length);
     assert.deepEqual(new Set(lap), new Set(ids), "a forward lap omitted or repeated a world");
@@ -107,6 +110,7 @@ async function isolate(context, mirror) {
 }
 
 async function run(browser, mobile, mirror) {
+  const ids=mobile?touchIds:allIds;
   const device = mobile ? "touch" : "desktop";
   const context = await browser.newContext({
     viewport:mobile ? {width:390, height:844} : {width:1280, height:800},
@@ -182,7 +186,7 @@ async function run(browser, mobile, mirror) {
     }
 
     const first = [await arrive("start", pins[0].id)], second = [];
-    assert.equal(await page.locator("#playHereCount").textContent(), String(ids.length));
+    assert.equal(await page.locator("#playHereCount").textContent(), String(allIds.length));
     // The first lap never enters a creator frame. The second crosses the
     // real nested focus boundary. Neither lap explicitly refocuses the shell.
     while (first.length < ids.length) first.push(await arrive("next"));
@@ -190,7 +194,7 @@ async function run(browser, mobile, mirror) {
       await focusCreator();
       second.push(await arrive("next"));
     }
-    checkLaps(first, second);
+    checkLaps(first, second, ids);
     // Include a backward jump across the shuffle boundary.
     for (const id of [first.at(-1), ...second.slice(0, -1)].reverse()) {
       await focusCreator();
@@ -202,21 +206,118 @@ async function run(browser, mobile, mirror) {
         maxMs:Math.max(...rows.map(r => r.ms)), creatorGameplay:"unverified"}));
     }
     results.forEach(checkDuration);
+    if(!mobile && !mirror) {
+      const visited=[];
+      const currentId=()=>selected.getAttribute("data-world");
+      // Playwright marks additional down events without an up as repeats.
+      // Let each new frame own focus, just like an actual held key.
+      for(let i=0;i<6;i++) {
+        const old=await currentId();
+        await page.keyboard.down("Tab");
+        await page.waitForFunction(id=>document.querySelector("#player").dataset.world!==id,old,{timeout:2500});
+        visited.push(await currentId());
+        await page.waitForTimeout(240);
+      }
+      await page.keyboard.up("Tab");
+      await page.waitForTimeout(480);
+      assert.equal(await currentId(),visited.at(-1));
+      assert(new Set(visited).size>=3);
+      console.log("HELD_TAB",JSON.stringify(visited));
+    }
     // Exercise a creator as the very first world on an unadorned homepage.
     await page.addInitScript(()=>{ if(self===top)Math.random=()=>0.999999; });
     await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
     await creator.locator("button[data-fixture]").waitFor();
-    assert(creators.has(await selected.getAttribute("data-world")));
+    const opener=await selected.getAttribute("data-world");
+    assert(creators.has(opener) && ids.includes(opener));
     await page.locator("#leave").click();
     const link=page.locator("#randomOriginal");
     assert(await link.isVisible());
     assert(Number(await page.locator("#randomCount").textContent())>50);
+    const entryURL=await link.getAttribute("href");
+    if(mobile)assert(catalog.some(w=>w.phone==="touch" && new URL(w.url).href===entryURL));
     assert.match(await link.getAttribute("href"),/^https:\/\//);
     assert.equal(await link.getAttribute("target"),"_blank");
     assert.equal(await link.getAttribute("rel"),"noopener noreferrer");
     assert(await page.evaluate(()=>document.querySelector("#close").getBoundingClientRect().right<=innerWidth));
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
+}
+
+// Hold back one subresource in an isolated creator fixture. The game can
+// already accept input while load is pending. It must get the device first.
+async function checkForeground(browser) {
+  const context = await browser.newContext({
+    viewport:{width:1280,height:800},serviceWorkers:"block",acceptDownloads:false
+  });
+  let release;
+  const gate = new Promise(resolve=>{release=resolve;});
+  try {
+    await isolate(context,false);
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    await page.addInitScript(now=>{
+      if(self!==top)return;
+      Date.now=()=>now;
+      Math.random=()=>0;
+      Object.defineProperties(navigator,{
+        hardwareConcurrency:{value:8},deviceMemory:{value:8},
+        connection:{value:{saveData:false,effectiveType:"4g"}}
+      });
+    },snapshot);
+    const guest=hosted[0], url=new URL(guest.hostedUrl).href;
+    const delayed=new URL("/test-only-delayed-image",url).href;
+    const files=[],guests=[];
+    page.on("request",request=>{
+      if(request.url().startsWith(origin+"/_worlds/"))files.push(request.url());
+      if(targets.has(request.url()))guests.push(request.url());
+    });
+    await page.route(delayed,async route=>{
+      await gate;
+      await route.fulfill({status:204});
+    });
+    await page.route(url,route=>route.fulfill({contentType:"text/html",
+      body:'<button>Play</button><img src="'+delayed+'"><script>'+
+        'document.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();document.querySelector("button").textContent="Captured";}}</script>'}));
+    await page.goto(origin+"/#world="+guest.id,{waitUntil:"domcontentloaded"});
+    const button=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").getByRole("button");
+    await button.click();
+    await page.keyboard.press("Tab");
+    await button.filter({hasText:"Captured"}).waitFor();
+    const current=()=>page.locator("#player").getAttribute("data-world");
+    assert.equal(await current(),guest.id);
+    assert.equal(await page.locator("#hostedScreen").getAttribute("aria-busy"),"true");
+    assert.deepEqual(files,[],"speculative pin competed with a loading creator");
+    await page.locator("#leave").click();
+    await page.locator("#directory").waitFor();
+    release();
+    await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
+    assert.deepEqual(files,[],"directory opening caused preparation");
+    const reserved=page.waitForRequest(req=>req.url().startsWith(origin+"/_worlds/"));
+    await page.locator("#close").click();
+    await reserved;
+    const standby=await page.locator("#standby[data-primed] iframe").elementHandle();
+    assert(await standby.evaluate(el=>el.parentElement.inert));
+    assert.deepEqual(guests,[url],"unexpected creator navigation");
+    // In-game Tab capture cannot prevent the visible Next control from working.
+    await page.locator("#liveNext").click();
+    await page.waitForFunction(id=>{
+      const timing=performance.getEntriesByName("world-ready").at(-1)?.detail;
+      return timing?.id===id && document.getElementById("player").dataset.world===id;
+    },pins[0].id);
+    assert.equal(await page.evaluate(()=>performance.getEntriesByName("world-ready").at(-1).detail.path),"primed");
+    assert(await standby.evaluate(el=>el===document.querySelector("#screen iframe")),"discarded a primed game");
+    await standby.dispose();
+    assert.equal(await page.locator("#hostedScreen iframe").count(),0);
+    await page.locator("#livePrev").click();
+    await button.waitFor();
+    assert.equal(await current(),guest.id);
+    assert.equal(await page.locator("#hostedScreen iframe").count(),1);
+    console.log("Foreground priority, resume, captured Tab, promotion and Back passed");
+  } finally {
+    release();
+    await context.close();
+  }
 }
 
 async function main() {
@@ -243,6 +344,7 @@ async function main() {
   const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
     headless:true, args:["--use-angle=swiftshader"]});
   try {
+    await checkForeground(browser);
     for (const mobile of [false, true]) await run(browser, mobile, mode === "--mirror");
   } finally { await browser.close(); }
 }

@@ -18,7 +18,7 @@ for (const path of ["world.svg", "README.md", "SOURCES.md", "TOUR.md",
 for (const [dir, allowed] of [
   ["src", /^[\w-]+\.(?:css|js)$/],
   ["play", /^(?:play\.css|(?:redirect|travel|art|play)\.js)$/],
-  ["play/art", /^(?:[a-f0-9]{12}\.webp|brand\.webp|runner\.png)$/],
+  ["play/art", /^(?:(?:postcard-)?[a-f0-9]{12}\.webp|brand\.webp|runner\.png)$/],
   ["assets/tour", /^[a-f0-9]{12}\.webp$/],
   ["data", /^catalog\.js$/],
   ["assets", /^[\w-]+\.(?:webp|svg|png|jpe?g|avif|woff2)$/],
@@ -45,6 +45,9 @@ console.log("Published the static site without tests, workflows or operations sc
 // WORLD_MIRROR=0 to serve only the original, integrity-checked fallback.
 const { enabled, mirror } = require("./mirror.cjs");
 if (enabled(process.env)) {
-  mirror(output).then(report => console.log("Reviewed world mirror:", report))
+  mirror(output).then(async report => {
+    console.log("Reviewed world mirror:",report);
+    console.log("Creator mirrors:",JSON.stringify(await require("./creator-mirror.cjs").mirrorCreators(output)));
+  })
     .catch(error => { console.error(error); process.exitCode = 1; });
 }

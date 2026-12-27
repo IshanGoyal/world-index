@@ -172,4 +172,4 @@ async function mirror(output, { data = inputs(), request = fetch, cap = limits }
   return report;
 }
 
-module.exports = { enabled, mirror, cargoEntries };
+module.exports = { enabled, mirror, cargoEntries, source };

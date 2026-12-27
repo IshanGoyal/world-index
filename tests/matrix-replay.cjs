@@ -5,7 +5,7 @@
 const assert=require("node:assert/strict");
 const {setImmediate:tick}=require("node:timers/promises");
 
-module.exports=async function replay({shell,pins,ids},count=1000){
+module.exports=async function replay({shell,pins,ids,touchPool},count=1000){
   assert(Number.isSafeInteger(count) && count>=4*ids.length && count<=100000);
   const profiles=[
     {device:"desktop",memory:8,network:"4g"},
@@ -55,7 +55,7 @@ module.exports=async function replay({shell,pins,ids},count=1000){
       if(profile.saveData || profile.network==="3g")
         assert.equal(requests.length,0,"speculative download on a restricted profile");
     }
-    assert.equal(destinations.size,ids.length);
+    assert.deepEqual(destinations,new Set(profile.device==="touch"?touchPool:ids));
     assert(overlaps>0 && lateEvents>0);
     summaries.push({...profile,turns,overlaps,lateEvents,aborted,destinations:destinations.size});
   }
