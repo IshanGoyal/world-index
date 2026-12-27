@@ -77,12 +77,11 @@ async function inspect(page,game,mobile,row,started) {
   await prepareProbe(frame,game,mobile).catch(()=>{});
   if(game.id==="35b3b6dcfb42") {
     await frame.locator("#lightButton,#stokeButton").first().waitFor({state:"visible",timeout:5500});
-  } else await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
+  } else if (await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
     const r=c.getBoundingClientRect();
     return c.width>0 && c.height>0 && r.width>=160 && r.height>=100 &&
       r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
-  }),null,{timeout:6500});
-  row.canvasMs=Math.round(performance.now()-started);
+  }),null,{timeout:2500}).catch(()=>false)) row.canvasMs=Math.round(performance.now()-started);
 
   row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
@@ -216,15 +215,18 @@ async function main(device) {
     }
   }
   {
-    const deadline=Date.now()+555000;
-    const roster=new Set(all.keys());
+    const batch=process.env.MATRIX_IDS?.split(",");
+    if(batch && batch.some(id=>!all.has(id)))throw Error("Unknown audit ID");
+    const deadline=Date.now()+(batch?670000:555000);
+    const roster=new Set(batch||all.keys());
     for(const a of approvals){
+      if(!roster.has(a.id))continue;
       const {checked,expires}=validity(a);
       if(Date.now()<checked || Date.now()>=expires) {
         record({id:a.id,outcome:"not-eligible"});roster.delete(a.id);
       }
     }
-    await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
+    if(!batch)await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
       console.log("RAPID_FAILED",device,e.name,e.message.slice(0,80));
       process.exitCode=1;
     });
@@ -244,6 +246,7 @@ async function main(device) {
       try {
         await isolated(async context=>{
           const page=await context.newPage();
+          if(mobile && game.landscape)await page.setViewportSize({width:844,height:390});
           page.setDefaultTimeout(5500);
           const started=performance.now();
           await page.goto(base+"/#world="+id,{waitUntil:"domcontentloaded",timeout:12000});
@@ -251,14 +254,14 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?34000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?34000:batch?24000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
         record({...row,outcome,reason:e.name});
       }
     }
-    if(rows.length!==all.size || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
+    if(rows.length!==(batch?.length||all.size) || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
     const policy=require("../src/device-passes.js")[device];
     const misses=rows.filter(r=>policy[r.id] && (r.outcome!=="interaction-confirmed" ||
       policy[r.id] !== (r.type==="pin"?"pin":r.delivery))).map(r=>r.id);

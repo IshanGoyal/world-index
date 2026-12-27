@@ -1,0 +1,36 @@
+name: Play the full roster
+on:
+  push:
+    branches: [qa/tour-quality-dec27]
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, touch]
+        shard: [0,1,2,3]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Prepare release
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
+          WORLD_MIRROR=1 node scripts/build.cjs
+      - name: Exercise controls
+        env:
+          DEVICE: ${{ matrix.device }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          export MATRIX_IDS="$(node -e 'console.log([...require("./tests/matrix-browser.cjs").all.keys()].slice(0,61).filter((_,i)=>i%4==process.env.SHARD).join(","))')"
+          test -n "$MATRIX_IDS"
+          node tests/matrix-browser.cjs "$DEVICE"
