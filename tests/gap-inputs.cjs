@@ -7,7 +7,7 @@ async function exercise(f,g,mobile){
  const p=f.page(), sleep=ms=>p.waitForTimeout(ms), metrics={id:g.id};
  const wait=async(test,arg=null,ms=24000)=>{await f.waitForFunction(test,arg,{timeout:ms,polling:420});return true};
  const body=()=>f.locator('body').innerText({timeout:12000});
- const ready=async()=>f.url()===g.hostedUrl&&await f.evaluate(()=>!document.querySelector('input[type=password],input[type=email],form input:not([type=hidden])')&&!/sign in|accept terms|verification required|verify you are human|access denied|captcha|failed to start/i.test(document.body.innerText));
+ const ready=async()=>f.url().split('#')[0]===g.hostedUrl&&await f.evaluate(()=>![...document.querySelectorAll('input[type=password],input[type=email],form input:not([type=hidden])')].some(e=>e.offsetWidth&&e.offsetHeight&&e.checkVisibility({opacityProperty:true,visibilityProperty:true}))&&!/sign in|accept terms|verification required|verify you are human|access denied|captcha|failed to start/i.test(document.body.innerText));
  const hit=async (name,selector='button,[role=button]',timeout=17000)=>{
   const until=Date.now()+timeout;
   while(Date.now()<until){
@@ -18,7 +18,7 @@ async function exercise(f,g,mobile){
      return [e.innerText,e.getAttribute('aria-label'),e.getAttribute('title'),e.id].some(x=>x&&RegExp(rule,'i').test(x.trim().replace(/\s+/g,' ')));
    }),name.source);
    if(pos!==-1){
-    const el=f.locator(selector).nth(pos);const b=await el.boundingBox();if(!b||f.url()!==g.hostedUrl)return false;
+    const el=f.locator(selector).nth(pos);const b=await el.boundingBox();if(!b||f.url().split('#')[0]!==g.hostedUrl)return false;
     if(mobile)await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);else await p.mouse.click(b.x+b.width/2,b.y+b.height/2);
     return true
    }
@@ -40,13 +40,13 @@ async function exercise(f,g,mobile){
  };
  const read=async()=>await f.evaluate(()=>[...document.querySelectorAll('button,[role=button],[id*="stick" i],[id*="joy" i]')].filter(n=>n.offsetWidth>0&&n.offsetHeight>0).slice(0,40).map(n=>[n.id,n.ariaLabel||n.title||"",n.innerText].map(v=>String(v).replace(/[^a-zA-Z0-9 -]/g," ").trim().slice(0,28)).join('/')));
  try{
-  if(!await ready())return false;
+  metrics.phase='ready';if(!await ready())return false;
   switch(g.id){
    case "9da46753e5fd":{
-    const flying=()=>[...document.querySelectorAll('button')].some(n=>n.offsetWidth>0&&[n.ariaLabel,n.title,n.innerText].some(v=>/^Land|^Biplane|^Loop|^Roll/i.test(v||'')));
+    const flying=()=>[...document.querySelectorAll('button')].some(n=>n.offsetWidth>0&&[n.ariaLabel,n.title,n.innerText].some(v=>/^(?:Land|Biplane|Loop|Roll)\b/i.test(v||'')));
     if(await f.evaluate(flying))return false;
     metrics.phase='flight';
-    if(mobile){if(!await hit(/^Fly a plane/))return false}else await key('p');
+    if(mobile){if(!await hit(/^Fly a plane|^planeBtn$/i,"button#planeBtn"))return false}else await key('p');
     await wait(flying);metrics.phase='biplane controls';return true;
    }
    case "3cea76e8b96a":{
@@ -54,7 +54,8 @@ async function exercise(f,g,mobile){
     if(!await hit(/View sticker/i))return false;
     await sleep(1000);
     const peel=f.locator('canvas:visible').first();
-    const removed=()=>/REMOVED\s*[1-9]\d*%/i.test(document.body.innerText);
+    const removed=()=>/REMOVED\s*[1-9]\d*%/i.test(document.body.innerText)||(/\b0?1\D{1,8}60\b/.test(document.querySelector('#album')?.innerText||'')&&/Next item/i.test(document.body.innerText));
+    metrics.before=await f.locator('#album').innerText();if(!/\b0+\D{1,8}60\b/.test(metrics.before))return false;
     if(await f.evaluate(removed))return false;
     const b=await peel.boundingBox({timeout:8000});if(!b||!await ready())return false;
     const xy=(u,v)=>[b.x+u*b.width,b.y+v*b.height];
@@ -62,10 +63,10 @@ async function exercise(f,g,mobile){
     metrics.phase='peel';
     await p.mouse.move(...xy(.62,.43));await p.mouse.down();
     try{await p.mouse.move(...xy(.28,.76),{steps:10})}finally{await p.mouse.up()}
-    await wait(removed);metrics.amount=(await body()).match(/REMOVED\s*[1-9]\d*%/i)?.[0];return true
+    await wait(removed);metrics.album=await f.locator("#album").innerText();metrics.amount=(await body()).match(/REMOVED\s*[1-9]\d*%/i)?.[0];return true
    }
    case "a16ee7a62ec1":{
-    await hit(/^English$/i,undefined,3200);
+    await sleep(5600);
     metrics.phase='enter';
     await wait(()=>document.querySelector("#action")?.offsetWidth>0,null,46000);
     if(!await hit(/^(?:Get in|Enter|Drive|action)/i,'#action',14000))return false;
@@ -112,12 +113,12 @@ async function exercise(f,g,mobile){
    }
   }
  }finally{
-  metrics.labels=await read().catch(()=>[]);
+  metrics.address=f.url().split("#")[0]===g.hostedUrl;metrics.labels=await read().catch(()=>[]);
   console.log('HUD',JSON.stringify(metrics));
  }
 }
 async function probe(f,g,mobile,onError){
- try{if(await exercise(f,g,mobile)&&f.url()===g.hostedUrl)return 'confirmed'}catch(e){onError(e)}
+ try{if(await exercise(f,g,mobile)&&f.url().split('#')[0]===g.hostedUrl)return 'confirmed'}catch(e){onError(e)}
  return 'unconfirmed'
 }
 module.exports={probe,prepareProbe,touchGameplay};
