@@ -1,7 +1,7 @@
-name: Review submitted game links
+name: Check Kopala, 1916 Kansas City and Castle Siege gameplay
 on:
   push:
-    branches: [review/verify-dec27]
+    branches: [review/dec27-cities]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         viewport: [desktop, touch]
-        group: [riders, boston, kaifeng, platforms]
+        group: [kopala, kansas, castle]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
