@@ -39,12 +39,29 @@ const { playerCatalog } = require("./player-catalog.cjs");
 const { home } = require("./opening-hint.cjs");
 const slim = playerCatalog(readFileSync("data/catalog.js", "utf8"));
 writeFileSync(join(output, "data/play-catalog.js"), slim, {flag:"wx"});
+// Keep enrollment, the player and its early transfer independent. The
+// remaining synchronous dependencies have one consumer on player pages.
+// Serve them in source order over a single deferred request. Keep the
+// originals for the catalog, cached pages and unbuilt checkouts.
+const parts = ["src/search.js","src/telemetry.js","play/art.js","src/hosted.js","play/play.js"];
+const bundle = parts.map(path=>readFileSync(join(output,path),"utf8")).join("\n;\n");
+new (require("node:vm").Script)(bundle, {filename:"src/launch.js"});
+writeFileSync(join(output,"src/launch.js"), bundle, {flag:"wx"});
+function launchPage(html) {
+  if (!html.includes(" data-launch>")) return html;
+  const tags = [...html.matchAll(/<script src="\/?([^"]+)" defer(?: fetchpriority="high")?><\/script>/g)];
+  const tail = tags.slice(-parts.length);
+  assert.deepEqual(tail.map(tag=>tag[1]),parts,"Check player dependency order");
+  const from = tail[0].index, to = tail.at(-1).index + tail.at(-1)[0].length;
+  assert.equal(html.slice(from,to).trim(),tail.map(tag=>tag[0]).join("\n  "));
+  return html.slice(0,from) + '<script src="/src/launch.js" defer fetchpriority="high"></script>' + html.slice(to);
+}
 for (const { file, html, image } of pages()) {
   assert(lstatSync(join(output, image)).isFile(), "Missing published preview " + image);
   const path = join(output, file);
   mkdirSync(dirname(path), { recursive:true });
   // Keep the full reporting dataset on the detailed catalog route.
-  const body = file === "catalog.html" ? html : html.replace("data/catalog.js", "data/play-catalog.js");
+  const body = file === "catalog.html" ? html : launchPage(html.replace("data/catalog.js", "data/play-catalog.js"));
   writeFileSync(path, file === "index.html" ? home(body,slim) : body, {flag:"wx"});
 }
 console.log("Published the static site without tests, workflows or operations scripts.");
