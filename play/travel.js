@@ -49,6 +49,7 @@ const Travel = (() => {
     /\b(freeway|highway|circuit)\b/i,
     /\b(office|gallery|museum|department store)\b/i,
   ];
+  const campusId="d732d04c8f02";
   function mixer(byId, {pins=[], canPrime=()=>false}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();
     function profile(id) {
@@ -72,6 +73,9 @@ const Travel = (() => {
     function draw(pool, sample, trail, position, opening) {
       const recent = trail.slice(0,3).map(profile).filter(Boolean);
       const prepare = !opening && canPrime(), early = position < 5;
+      // Defer NEFU during the first five draws of each cycle. Never skip
+      // the last eligible world, including when the device changes.
+      if(early && position+pool.length>5 && pool.length>1 && pool.includes(campusId))pool=pool.filter(id=>id!==campusId);
       const decay = [1, 0.6, 0.3];
       // Otherwise the rare activities disappear first, leaving a long run
       // of similar stops. Boost a group once there are fewer than two
@@ -103,7 +107,7 @@ const Travel = (() => {
       return pool[ends.findIndex(end=>target<end)] ?? pool.at(-1);
     }
     return {
-      opener: (pool,sample,last) => draw(pool,sample,[last],0,true),
+      opener: (pool,sample,last,position=0) => draw(pool,sample,[last],position,true),
       next: (pool,sample,recent,position) => draw(pool,sample,recent,position,false),
       ready(id, ms) {
         if (local.has(id) && Number.isFinite(ms) && ms >= 0) launches.set(id,ms < 2000 ? 2 : 0.5);
@@ -238,6 +242,59 @@ const Travel = (() => {
     };
   }
 
+  // One browse order per shelf per page. No draws, storage reads or
+  // image requests on the game startup path. Search has its own ranking.
+  function gallery(storage, latest, random=Math.random) {
+    const orders=new Map();
+    function shuffle(list) {
+      for(let i=list.length-1;i>0;i--){
+        const j=Math.floor(random()*(i+1));
+        [list[i],list[j]]=[list[j],list[i]];
+      }
+      return list;
+    }
+    return function arrange(shelf,items,filtered=false) {
+      if(!items.length)return [];
+      let order=orders.get(shelf);
+      if(!order && filtered)return items.slice();
+      if(!order){
+        const key="tabtourist.gallery.v1."+shelf;
+        let last=[];
+        try {
+          const saved=JSON.parse(storage?.getItem(key) ?? "[]");
+          if(Array.isArray(saved))last=saved.slice(0,5);
+        } catch {} // Storage can be disabled or full.
+        const pool=shuffle(items.slice());
+        // Rest the former permanent campus pick below the first five.
+        // A small shelf or explicit search can still show every world.
+        const campus=pool.findIndex(w=>w.id===campusId);
+        const held=campus>=0 && pool.length>5 ? pool.splice(campus,1) : [];
+        const fresh=pool.filter(w=>!last.includes(w.id));
+        const repeat=pool.filter(w=>last.includes(w.id));
+        const first=[];
+        for(const batch of [fresh,repeat]){
+          // Prefer two arrivals without repeating a previous pick when
+          // five other previews are available.
+          const isNew=w=>latest && w.added===latest;
+          const arrivals=batch.filter(isNew).slice(0,Math.max(0,2-first.filter(isNew).length));
+          for(const w of [...arrivals,...batch]){
+            if(first.length===5)break;
+            if(!first.includes(w))first.push(w);
+          }
+        }
+        shuffle(first);
+        if(first.length>1 && first[0].id===last[0])first.push(first.shift());
+        const rest=shuffle([...pool.filter(w=>!first.includes(w)),...held]);
+        order=new Map([...first,...rest].map((w,i)=>[w.id,i]));
+        orders.set(shelf,order);
+        try { storage?.setItem(key,JSON.stringify(first.map(w=>w.id))); } catch {}
+      }
+      // Expired approvals move to the original-site shelf without ever
+      // reviving a stale entry or changing the order of its neighbors.
+      return items.slice().sort((a,b)=>(order.get(a.id)??Infinity)-(order.get(b.id)??Infinity));
+    };
+  }
+
   function search(worlds, WorldSearch, onCorrection = () => {}) {
     // A new visitor can play and browse without building the full search index.
     let index;
@@ -263,6 +320,6 @@ const Travel = (() => {
     };
   }
 
-  return { mixer, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { gallery, mixer, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

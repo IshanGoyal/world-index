@@ -71,6 +71,27 @@ Copyright (c) 2026 winch
 Operation Ironhold
 Copyright (c) 2026 StarKnightt
 
+Abyssal Garden
+Copyright (c) 2026 Maksymilian Dendura
+
+INSTAR
+Copyright (c) 2026 SamG-Coder
+
+Larsen
+Copyright (c) 2026 trixxlab
+
+Looptown
+Copyright (c) 2026 cxkki
+
+Potkukelkka
+Copyright (c) 2026 Tim Borovkov
+
+Abyss Rooms
+Copyright (c) 2026 peter322930-wq and the Wujie Server contributors
+
+Lantern Night
+Copyright (c) 2026 Techartist
+
 Three.js r128
 Copyright © 2010-2021 three.js authors
 

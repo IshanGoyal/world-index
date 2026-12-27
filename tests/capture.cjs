@@ -98,14 +98,14 @@ test("hold multilingual splash states, logins, false graphics success and launch
     document:{body,querySelectorAll:s=>s==="canvas"?[{getBoundingClientRect:bounds}]:s.split(",").includes(element)?[node]:[]}
   });
   const rejected={
-    loading:["Adding street life","52%","100 %","52,3 %","28.1 / 44.4 MB","Building the campus",
+    loading:["Planting 105,000 trees","Adding street life","52%","100 %","52,3 %","28.1 / 44.4 MB","Building the campus",
       "Laying houses, driveways & yards","Mapping the sidewalk footprints","Starting WebGPU",
       "Wird geladen","Chargement de la scène","Cargando","Carregando a cidade","正在加载","読み込み中","Загрузка"],
     menu:["Press Space", "Enter to begin", "Click to walk in", "Hit any key", "Press Enter to launch",
       "Pick a district", "Choose your character", "Level select", "New game", "Play alone", "Begin expedition",
       "Enter the 6","Quick play","Losspielen","Bắt đầu","Начать игру","スタート","开始游戏"],
     account:["Enter your name","Create account","Password","Nickname","Log in","Sign up","Mot de passe","Contraseña","登录"],
-    loadError:["Unable to start", "WebGL initialization failed", "Failed to load textures", "The graphics of this browser are switched off.",
+    loadError:["WebGPU did not start","Unable to start", "WebGL initialization failed", "Failed to load textures", "The graphics of this browser are switched off.",
       "Hardware acceleration", "Fehler beim Laden","Falha ao carregar","加载失败"]
   };
   for(const [state,labels] of Object.entries(rejected))for(const label of labels) {
