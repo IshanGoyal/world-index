@@ -33,25 +33,23 @@ test("the mixer spaces related stops and treats missing details as unknown",()=>
   assert.equal(walks.next(pool,0.35,["other","other","from"],3),"similar");
 });
 
-test("device preferences, real readiness, and errors influence future draws without replacing a reservation",()=>{
+test("preparation, real readiness and errors influence future draws without replacing a reservation",()=>{
   const worlds = new Map([["a",{}],["b",{}],["c",{phone:"desktop"}]]);
-  let touch=false, prime=false, roster=ids.slice(), draws=0;
-  const mix=Travel.mixer(worlds,{pins:["a"],touch:()=>touch,canPrime:()=>prime});
-  const trip=Travel.deck(()=>roster,()=>{draws++;return 0.6;},mix.next);
+  let prime=false, roster=ids.slice(), draws=0;
+  const mix=Travel.mixer(worlds,{pins:["a"],canPrime:()=>prime});
+  const trip=Travel.deck(()=>roster,()=>{draws++;return 0.6;},undefined,mix.next);
   trip.arrive("c","start");
   assert.equal(trip.peek(),"b");
   prime=true;
   assert.equal(mix.next(ids,0.6,[],1),"a");
   assert.equal(mix.opener(ids,0.6),"b","opener cannot be preloaded");
-  touch=true;
-  assert.equal(mix.opener(ids,0.6),"a");
   assert.equal(mix.opener(ids,0.999999),"c");
   assert.equal(trip.peek(),"b");
   assert.equal(draws,1);
   roster=["a","c"];
   assert.equal(trip.peek(),"a","expired reservation is discarded");
   assert.equal(draws,2);
-  touch=prime=false;
+  prime=false;
   mix.ready("a",1999);
   assert.equal(mix.next(ids,0.45,[],5),"a");
   mix.ready("a",2000);
@@ -62,7 +60,22 @@ test("device preferences, real readiness, and errors influence future draws with
   assert.equal(mix.next(ids,0.45,[],5),"a","a ready retry recovers the preference");
   mix.ready("b",1);
   assert.equal(mix.next(ids,0.45,[],5),"a","creator frame timing cannot earn readiness");
-  assert.equal(Travel.deck(()=>ids,()=>0.45,()=>"outside").peek(),"b");
+  assert.equal(Travel.deck(()=>ids,()=>0.45,undefined,()=>"outside").peek(),"b");
+});
+
+test("a device change can invalidate a plan without dropping a direct destination from Back",()=>{
+  let roster=ids;
+  const mix=Travel.mixer(new Map(ids.map(id=>[id,{}])));
+  const trip=Travel.deck(()=>roster,()=>0,()=>ids,mix.next);
+  trip.arrive("c","start");
+  assert.equal(trip.peek(),"a");
+  roster=["b"];
+  assert.equal(trip.peek(),"b");
+  trip.arrive("b","next");
+  assert.equal(trip.peek(),undefined);
+  assert.equal(trip.back(),"c");
+  trip.arrive("c","previous");
+  assert.equal(trip.peek(),"b");
 });
 
 test("deep links preserve map views, rankings and catalog queries separately from the player", () => {

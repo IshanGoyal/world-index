@@ -1,7 +1,7 @@
 name: Test the player preview
 on:
   push:
-    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews, design/council-shuffle, design/tourist-v2, design/tourist-touch]
+    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews, design/council-shuffle, design/tourist-v2, design/tourist-touch, design/device-directory]
     paths:
       - "scripts/link-cards.cjs"
       - "tests/link-cards.cjs"
@@ -40,7 +40,7 @@ jobs:
           python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/council-browser.cjs "${{ matrix.device }}"
+          REVIEW_IMAGES=1 NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/council-browser.cjs "${{ matrix.device }}"
           if [ "${{ matrix.device }}" = desktop ]; then
             NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/hosted-browser.cjs
             NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/random-tour-browser.cjs

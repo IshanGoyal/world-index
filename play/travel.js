@@ -49,7 +49,7 @@ const Travel = (() => {
     /\b(freeway|highway|circuit)\b/i,
     /\b(office|gallery|museum|department store)\b/i,
   ];
-  function mixer(byId, {pins=[], touch=()=>false, canPrime=()=>false}={}) {
+  function mixer(byId, {pins=[], canPrime=()=>false}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();
     function profile(id) {
       if (!profiles.has(id)) {
@@ -71,7 +71,7 @@ const Travel = (() => {
     }
     function draw(pool, sample, trail, position, opening) {
       const recent = trail.slice(0,3).map(profile).filter(Boolean);
-      const mobile = touch(), prepare = !opening && canPrime(), early = position < 5;
+      const prepare = !opening && canPrime(), early = position < 5;
       const decay = [1, 0.6, 0.3];
       // Otherwise the rare activities disappear first, leaving a long run
       // of similar stops. Boost a group once there are fewer than two
@@ -91,12 +91,6 @@ const Travel = (() => {
         if (w) {
           if (activities.get(w.modes[0]) > threshold || countries.get(w.country) > threshold)
             weight *= 4;
-          // All pins exercise touch in the live check. Preserve every stop
-          // but favor those controls early, then spread them across the lap.
-          if (mobile && early) {
-            if (local.has(id) || w.phone === "touch") weight *= opening ? 32 : 8;
-            else if (w.phone === "desktop") weight /= 32;
-          }
           // A frame load is never a readiness signal. Only the pinned
           // player reports ready, and only eligible devices can prime it.
           weight *= launches.get(id) ?? (prepare && local.has(id) ? (early ? 4 : 1.5) : 1);
@@ -122,7 +116,7 @@ const Travel = (() => {
 
   // Draw lazily from the remaining stops. Peeking for preparation reserves
   // exactly the next jump, without advancing the trip or stamping a visit.
-  function deck(eligible, random = Math.random, choose) {
+  function deck(eligible, random = Math.random, backEligible = eligible, choose) {
     const seen = new Set(), past = [];
     let current, planned;
     function peek() {
@@ -150,7 +144,8 @@ const Travel = (() => {
       planned = undefined;
     }
     function back() {
-      const valid = new Set(eligible());
+      // An explicit selection may be outside the random pool. Back still retraces it.
+      const valid = new Set(backEligible());
       while (past.length) {
         const id = past.pop();
         if (id !== current && valid.has(id)) return id;

@@ -80,50 +80,44 @@ test("seeded full tours vary activity and geography without saving repeated acti
   const worlds=JSON.parse(source("data/catalog.js").split("const catalog = ")[1].trim().replace(/;$/,"")).worlds;
   extend(worlds,now);
   const byId=new Map(worlds.map(w=>[w.id,w]));
-  function simulate(mode){
+  function simulate(roster, mode){
     let seed=3968719;
     const draw=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32);
-    const mix=mode==="uniform" ? null : mixer(byId,{pins,touch:()=>mode==="touch",canPrime:()=>mode==="desktop"});
-    const stats={same:0,firstSame:0,lastSame:0,country:0,touch:0,desktopOnly:0,preparable:0};
+    const mix=mode==="uniform" ? null : mixer(byId,{pins,canPrime:()=>mode==="desktop"});
+    const stats={same:0,firstSame:0,lastSame:0,country:0,preparable:0};
     for(let lap=0;lap<128;lap++){
-      const trip=deck(()=>ids,draw,mix?.next);
+      const trip=deck(()=>roster,draw,()=>ids,mix?.next);
       const path=new Set();
       let prior;
-      for(let i=0; i<ids.length; i++){
-        const id=i ? trip.peek() : mix ? mix.opener(ids,draw()) : ids[Math.floor(draw()*ids.length)];
+      for(let i=0; i<roster.length; i++){
+        const id=i ? trip.peek() : mix ? mix.opener(roster,draw()) : roster[Math.floor(draw()*roster.length)];
         const w=byId.get(id);
         path.add(id);
         trip.arrive(id,i?"next":"start");
         if(prior && prior.modes[0]===w.modes[0]){
           stats.same++;
           if(i<5)stats.firstSame++;
-          if(i>=ids.length-5)stats.lastSame++;
+          if(i>=roster.length-5)stats.lastSame++;
         }
         if(w.country && w.country===prior?.country)stats.country++;
-        if(i<5){
-          if(pins.includes(id) || w.phone==="touch")stats.touch++;
-          else if(w.phone==="desktop")stats.desktopOnly++;
-          if(i && pins.includes(id))stats.preparable++;
-        }
+        if(i && i<5 && pins.includes(id))stats.preparable++;
         prior=w;
       }
-      assert.deepEqual(path,new Set(ids));
+      assert.deepEqual(path,new Set(roster));
     }
     return stats;
   }
-  const base=simulate("uniform"), desktop=simulate("desktop"), touch=simulate("touch");
-  for(const result of [desktop,touch]){
+  for(const [roster,mode] of [[ids,"desktop"],[touchPool,"touch"]]){
+    const base=simulate(roster,"uniform"), result=simulate(roster,mode);
     assert(result.same<base.same/2);
     assert(result.firstSame<base.firstSame);
     assert(result.lastSame<base.lastSame);
     assert(result.country<base.country);
+    if(mode==="desktop")assert(result.preparable>base.preparable);
   }
-  assert(desktop.preparable>base.preparable);
-  assert(touch.touch>base.touch*2);
-  assert(touch.desktopOnly<base.desktopOnly/2);
 });
 
-function shell(opener,storage,{coarse=false,sample}={}){
+function shell(opener,storage,coarse=false,sample){
   const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
   function node(){
     return {
@@ -223,14 +217,14 @@ for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame
 }
 
 test("pins and creator openings remain reachable on touch, with actual pin order at the low end of the draw",()=>{
-  const {$}=shell(undefined,undefined,{coarse:true,sample:0});
+  const {$}=shell(undefined,undefined,true,0);
   for(const id of pins){
     assert.equal($("player").dataset.world,id);
     $("liveNext").onclick();
   }
-  const last=shell(undefined,undefined,{coarse:true,sample:0.999999});
-  assert.equal(last.$("player").dataset.world,creators.at(-1).id);
-  assert.equal(shell(creators.at(-1).id,undefined,{coarse:true,sample:0}).$("player").dataset.world,creators.at(-1).id);
+  const last=shell(undefined,undefined,true,0.999999);
+  assert.equal(last.$("player").dataset.world,touchPool.at(-1));
+  assert.equal(shell(creators.at(-1).id,undefined,true,0).$("player").dataset.world,creators.at(-1).id);
 });
 
 test("fresh home visits exhaust the approved opener pool and keep explicit links intact",()=>{
@@ -274,3 +268,46 @@ for (const first of [pins[0],creators[0].id]) {
     assert.equal(screen.children[0],frame,"game frame was replaced");
   });
 }
+
+const catalog=require("../scripts/live-worlds.cjs").inputs().worlds;
+const touchPool=pins.concat(creators.filter(a=>(a.supplement||catalog.find(w=>w.id===a.id)).phone==="touch").map(a=>a.id));
+
+test("touch opens and shuffles only marked worlds but preserves explicit starts and Back",async()=>{
+  const values=new Map(),store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+  const opened=touchPool.map(()=>shell(undefined,store,true).$("player").dataset.world);
+  assert.deepEqual(new Set(opened),new Set(touchPool));
+  const excluded=creators.find(a=>!touchPool.includes(a.id)).id;
+  const {$,mounted}=shell(excluded,store,true);
+  const current=()=>$("player").dataset.world;
+  assert.equal(current(),excluded);
+  await mounted();
+  $("liveNext").onclick();
+  assert(touchPool.includes(current()));
+  await mounted();
+  $("livePrev").onclick();
+  assert.equal(current(),excluded);
+  const tour=shell(undefined,store,true);
+  for(let lap=0;lap<2;lap++){
+    const drawn=[];
+    for(let i=0;i<touchPool.length;i++){
+      drawn.push(tour.$("player").dataset.world);
+      await tour.mounted();
+      tour.$("liveNext").onclick();
+    }
+    assert.deepEqual(new Set(drawn),new Set(touchPool));
+  }
+});
+
+test("touch random originals skip unverified and desktop entries",()=>{
+  const {$}=shell(pins[0],undefined,true);
+  const allowed=new Set(catalog.filter(w=>w.phone==="touch").map(w=>new URL(w.url).href));
+  const link=$("randomOriginal"), count=+$("randomCount").textContent, seen=new Set();
+  assert(count>0 && count<=allowed.size);
+  for(let i=0;i<count;i++){
+    $("leave").onclick();
+    assert(allowed.has(link.href) && !seen.has(link.href));
+    seen.add(link.href);
+    link.events.click({type:"click"});
+    $("close").onclick();
+  }
+});
