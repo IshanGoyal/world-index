@@ -15,6 +15,6 @@ The December 27 review lists 19 candidates for a new trip, with 18 desktop passe
 
 The player applies [device passes](../src/device-passes.js), the actual delivery route, current approvals and health first. Night Patrol qualifies only for touch in this review. A creator pass cannot approve a mirrored copy. NEFU is held until at least the sixth draw whenever five alternatives exist.
 
-The draw avoids repeating a primary activity, place, creator or recognized setting when the shortlist allows. If that leaves nothing, it relaxes diversity, then falls back to the remaining eligible worlds. After five, the full eligible pool continues without repeating a world before the lap ends. Visit duration, skips and revisits never change the odds.
+By stop three, the tour includes a place to explore if a distinct, approved scene is available. The draw avoids repeating a primary activity, place, creator or recognized setting when the shortlist allows. If that leaves nothing, it relaxes diversity, then falls back to the remaining eligible worlds. After five, the full eligible pool continues without repeating a world before the lap ends. Visit duration, skips and revisits never change the odds.
 
 Before changing the lists, verify the current [device report](../data/device-checks.json) or a matching direct interaction check, and add a cold-load action for any new starter. Run `node --test tests/device-policy.cjs tests/travel.cjs tests/random-tour.cjs`. Run the separate cold-load check on both inputs to measure current startup time.

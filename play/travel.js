@@ -67,6 +67,12 @@ const Travel = (() => {
     "78c8183ba14d", "a78044091925", "cbaf088e183e", // Press It All, Bridge-e-oo, Solar System Simulator
   ]);
 
+  // Give visitors a place to explore within three stops, even when
+  // the first two draws are small arcade games or puzzles.
+  const destinations3D = new Set([
+    "578a079f09ec", "5c0c18eb5431", "fadf3be5590b", "573e980c10b0",
+    "47990716abb4", "91d6ec148314", "ec06ea8e9719", "cbaf088e183e"
+  ]);
   function mixer(byId, {pins=[], canPrime=()=>false, startersForDevice=()=>[]}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();
     function profile(id) {
@@ -109,7 +115,9 @@ const Travel = (() => {
             const w=profile(id);
             return w && recent.every(other=>overlap(w,other)<0.85);
           });
-          const choices=distinct.length ? distinct : picks;
+          const scene=position===2 && !trail.some(id=>destinations3D.has(id))
+            ? distinct.filter(id=>destinations3D.has(id)) : [];
+          const choices=scene.length ? scene : distinct.length ? distinct : picks;
           return choices[Math.floor(sample*choices.length)] ?? choices.at(-1);
         }
       }

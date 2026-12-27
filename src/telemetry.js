@@ -62,6 +62,8 @@
       window.va("event", { name, data });
     } catch {}
   }
+  const bucket = n => n<100?"under_100ms":n<200?"100-200ms":n<500?"200-500ms":n<1000?"500ms-1s":
+    n<2000?"1-2s":n<5000?"2-5s":"5s+";
   const duration = ms => ms < 2000 ? "under_2s" : ms < 10000 ? "2-10s" :
     ms < 30000 ? "10-30s" : ms < 60000 ? "30-60s" : "60s+";
   const latency = ms => ms < 2000 ? "under_2s" : ms < 5000 ? "2-5s" :
@@ -107,7 +109,7 @@
       leave(source);
       const fresh = !seen.has(world);
       seen.add(world);
-      stop = {world, kind, ms:0, activeMs:0, signal:"none"};
+      stop = {world, kind, source, ms:0, activeMs:0, signal:"none"};
       updateClock();
       const event = {world, kind, action, source, fresh};
       if (fresh && milestones.delete(seen.size)) event.milestone = String(seen.size);
@@ -132,7 +134,7 @@
     creatorStatus(world, status) {
       if (stop?.kind !== "creator" || stop.world !== world ||
           !["slow","error","retry"].includes(status)) return;
-      if (status === "retry") stop.signal = "none";
+      if (status === "retry") { stop.signal = "none"; stop.source = "retry"; }
       track("creator_status", {world, status});
     },
     outbound(world) {
@@ -166,8 +168,6 @@
       if (timing && actions.has(timing.action) &&
           ["primed","preparing","cached","prefetch","cold"].includes(timing.path) &&
           [timing.download,timing.graphics].every(n=>Number.isFinite(n)&&n>=0)) {
-        const bucket = n => n<100?"under_100ms":n<200?"100-200ms":n<500?"200-500ms":n<1000?"500ms-1s":
-          n<2000?"1-2s":n<5000?"2-5s":"5s+";
         Object.assign(metrics, {action:timing.action, path:timing.path,
           transfer:bucket(timing.download), graphics:bucket(timing.graphics), switchTime:bucket(ms)});
         // Count the first two distinct playable arrivals once per document.
@@ -184,10 +184,17 @@
     },
     // A frame event may even be a blocked response. Keep it out of
     // playable arrivals, passport stamps and the pinned readiness metric.
-    frame(world, ms) {
+    frame(world, ms, path) {
       if (!titles.has(world) || !Number.isFinite(ms) || ms < 0) return;
-      if (stop?.kind === "creator" && stop.world === world) stop.signal = "frame";
-      track("creator_frame_load",{world,elapsed:ms<2000?"under_2s":"2s+"});
+      const metrics = {world,elapsed:ms<2000?"under_2s":"2s+",frameTime:bucket(ms)};
+      if (["external","shell","mirror","cached"].includes(path)) metrics.path=path;
+      if (stop?.kind === "creator" && stop.world === world) {
+        metrics.source=stop.source;
+        if (stop.source==="home" && stop.signal==="none" && !document.hidden && !browsing && !suspended)
+          metrics.homeFrame=bucket(performance.now());
+        stop.signal = "frame";
+      }
+      track("creator_frame_load",metrics);
     },
     crash(world) {
       if (titles.has(world)) track("world_crash", { world });

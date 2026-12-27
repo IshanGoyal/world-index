@@ -322,7 +322,7 @@ const HostedPlayer = (() => {
             loading(false);
             status.textContent="";
             if(document.activeElement===$("liveNext") && !document.hidden)box.focus({preventScroll:true});
-            hooks.frame?.(id,performance.now()-started);
+            hooks.frame?.(id,performance.now()-started,reserved?"cached":"mirror");
           },{once:true});
           $("hostedProvider").textContent=active.maker+" · Local copy";
           screen.replaceChildren(box);
@@ -371,7 +371,7 @@ const HostedPlayer = (() => {
               id:active.id, elapsed, underBudget:elapsed < 2000, primed:!!primed
             }});
           } catch {}
-          hooks.frame?.(active.id,elapsed);
+          hooks.frame?.(active.id,elapsed,primed?"shell":"external");
         }, {once:true});
         // Cross-origin keystrokes cannot bubble into this document. When
         // focus leaves the game at either edge, continue in that direction.

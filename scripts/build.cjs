@@ -31,6 +31,8 @@ for (const [dir, allowed] of [
   }
 }
 
+publish("play/README.md");
+
 // Link readers do not need JavaScript, a cookie or a running game.
 const { pages } = require("./link-cards.cjs");
 const { playerCatalog } = require("./player-catalog.cjs");

@@ -371,3 +371,20 @@ test("a noisy tour still reports conversion and a late share within the same 100
   assert.equal(events.at(-1).data.first,true);
   assert(!events.some(e=>e.name==="world_result"));
 });
+
+test("creator frame timing distinguishes shell reuse and homepage time without implying play",()=>{
+  const {clock,stats,events}=visit();
+  stats.stop("demo","creator","start","home");
+  clock.now=382;
+  stats.frame("demo",142,"external");
+  stats.creatorStatus("demo","retry");
+  stats.frame("demo",210,"external");
+  stats.stop("elsewhere","creator","next","shuffle");
+  stats.frame("elsewhere",79,"shell");
+  assert.deepEqual(events("creator_frame_load").map(d=>[d.path,d.source,d.frameTime,d.homeFrame]),[
+    ["external","home","100-200ms","200-500ms"],
+    ["external","retry","200-500ms",undefined],
+    ["shell","shuffle","under_100ms",undefined]
+  ]);
+  assert.equal(events("world_result").length,0);
+});

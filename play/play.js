@@ -60,13 +60,13 @@
           if(status==="error")launchError(id);
           window.TourStats?.creatorStatus?.(id,status);
         },
-        frame:(id,ms)=>{
+        frame:(id,ms,path)=>{
           // Yield to the newly visible frame. Its load event says nothing
           // about gameplay. A retry or another jump invalidates this work.
           const resume=()=>{if(active?.id===id && hosted.frameLoaded)prepareNext();};
           if(window.requestIdleCallback)window.requestIdleCallback(resume,{timeout:120});
           else setTimeout(resume,32);
-          window.TourStats?.frame?.(id,ms);
+          window.TourStats?.frame?.(id,ms,path);
         }
       })
     : {count:0,has:()=>false,ids:()=>[],prepare(){},close(){},start:()=>false};

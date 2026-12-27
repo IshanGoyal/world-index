@@ -113,11 +113,15 @@ test("first five come from a varied, device-reviewed pool, even with a repeated 
         used.add(id);
       }
       const rows=stops.map(id=>byId.get(id));
+      assert(rows.slice(0,3).some(w=>["Madrid","Oakland","San Francisco","Hong Kong","River city",
+        "Lago di Sera","New York","Solar System"].includes(w.place)),"no explorable destination in three stops");
       for(const field of [w=>w.modes[0],w=>w.place,w=>w.maker])
         assert.equal(new Set(rows.map(field)).size,5,device+" repeated activity, place or creator");
       if(!sets.has(first))sets.set(first,new Set());
       sets.get(first).add(stops.slice(1).sort().join(","));
     }
+    console.log(device,"distinct first-five sets",new Set([...sets].flatMap(([id,options])=>
+      [...options].map(rest=>[id,...rest.split(",")].sort().join(",")))).size);
     assert.deepEqual(used,new Set(eligible));
     assert.equal(sets.size,starters[device].length);
     for(const options of sets.values())assert(options.size>=25,"too few distinct sets per starter");
