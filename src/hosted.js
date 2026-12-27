@@ -105,10 +105,20 @@ const HostedPlayer = (() => {
       $("hostedPanel").hidden = !open;
       details.setAttribute("aria-expanded", String(open));
     }
-    details.onclick = () => expand($("hostedPanel").hidden);
+    details.onclick = () => {
+      expand($("hostedPanel").hidden);
+      if ($("hostedPanel").hidden) $("liveNext").focus({preventScroll:true});
+    };
+    // A slow navigation can already have interactive content. Leave the
+    // controls drawer to the visitor unless there is an actual failure.
+    function loading(busy) {
+      screen.setAttribute("aria-busy", String(busy));
+      $("hostedMore").textContent = "Controls";
+    }
     function clear() {
       clearTimeout(timer);
       clearTimeout(expiry);
+      loading(false);
       wrapper = null;
       screen.replaceChildren();
     }
@@ -139,6 +149,7 @@ const HostedPlayer = (() => {
       if (!has(active.id)) return;
       expand(false);
       $("liveNext").focus({preventScroll:true});
+      loading(true);
       const started = performance.now();
       status.textContent = "Loading from " + active.host + "…";
       // One scriptless, local container per launch. Its CSP permits the
@@ -178,6 +189,7 @@ const HostedPlayer = (() => {
           if (wrapper !== box) return;
           // Cross-origin load events also fire for blocked content.
           clearTimeout(timer);
+          loading(false);
           status.textContent = "";
           const elapsed = performance.now() - started;
           try {
@@ -207,8 +219,8 @@ const HostedPlayer = (() => {
       timer = setTimeout(() => {
         if (wrapper !== box) return;
         hooks.status?.(active.id,"slow");
+        $("hostedMore").textContent = "Still loading";
         status.textContent = "Still loading. Retry, open the original or jump ahead.";
-        expand(true);
       }, 1900);
       screen.replaceChildren(box);
     }
@@ -217,6 +229,7 @@ const HostedPlayer = (() => {
       active = games.get(id);
       $("hostedTitle").textContent = active.name;
       $("deviceHint").hidden = !active.desktop;
+      $("touchGames").hidden = !active.desktop;
       $("hostedProvider").textContent = active.maker + " · Hosted on " + active.host;
       $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + active.controls;
       $("hostedOriginal").href = active.url;

@@ -1,7 +1,7 @@
 name: Test the player preview
 on:
   push:
-    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews, design/council-shuffle, design/tourist-v2]
+    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews, design/council-shuffle, design/tourist-v2, design/tourist-touch]
     paths:
       - "scripts/link-cards.cjs"
       - "tests/link-cards.cjs"
