@@ -74,3 +74,17 @@ test("touch admission is specific to the probe, tested route and exact bytes",()
   for(const change of [{touchGameplay:false},{result:"render-only"},{source:"old"},{delivery:"creator"}])
     assert.equal(check(change),undefined);
 });
+
+test("a phone recheck needs the reviewed creator route, control response and visible scene",()=>{
+  const {touch}=require("../data/device-checks.json");
+  const rows=touch.filter(row=>row.recheck);
+  const select=row=>vm.runInNewContext(encode({desktop:[],touch:[row]})+"\nDevicePasses").touch[row.id];
+  for(const row of rows) {
+    assert.equal(select(row),"creator",row.id);
+    assert.equal(select({...row,source:"old"}),undefined);
+    assert.equal(select({...row,delivery:"mirror"}),undefined);
+    assert.equal(select({...row,touchGameplay:false}),undefined);
+    for(const delta of [{input:"sent-only"},{colors:4},{orientation:"unknown"}])
+      assert.equal(select({...row,recheck:{...row.recheck,...delta}}),undefined);
+  }
+});
