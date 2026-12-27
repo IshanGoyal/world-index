@@ -11,12 +11,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [directory]
+        suite: [directory, hosted]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-          ref: 900cdf06a8e8e8125b79283e6c6021c442a15b42
+          ref: bad6d69d204d6feda1227a9d6aac7c39d3a9940d
       - if: matrix.suite == 'offline'
         run: node scripts/check.cjs
       - if: matrix.suite != 'offline'
