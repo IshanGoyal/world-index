@@ -42,7 +42,7 @@ function classify(status){
 
 // Read only the response headers. No redirects, cookies, page execution or
 // third-party assets. Pin the approved public IP for this specific TLS request.
-async function check(url){
+async function check(url,depth=0){
   let site;
   try{site=urlFor(url)}catch{return {state:"unsupported"}}
   const rule=await resolveHost(site.hostname);
@@ -55,8 +55,18 @@ async function check(url){
       signal:AbortSignal.timeout(7500)
     },res=>{
       const status=res.statusCode;
-      const error=res.headers['x-vercel-error']||'';resolve({state:classify(status),status,provider:/^[A-Z0-9_-]{1,80}$/.test(error)?error:null});
+      const location=res.headers.location;
       res.destroy();
+      if(depth<4 && status>=300 && status<400 && location){
+        try{
+          const next=urlFor(new URL(location,site).href);
+          if(next.href!==site.href){
+            check(next.href,depth+1).then(r=>resolve({...r,via:depth===0?status:r.via})).catch(()=>resolve({state:"inconclusive"}));
+            return;
+          }
+        }catch{resolve({state:"unverified"});return}
+      }
+      resolve({state:classify(status),status,hops:depth});
     });
     request.on("error",()=>resolve({state:"inconclusive"}));
   });
@@ -82,7 +92,7 @@ async function review(rows,probe=check){
 
 async function main(){
   const at=new Date();
-  const rows=await review(collection(at.getTime()).filter(w=>["e4b6f8ba5cf7","949c4bf69c9a","332eaaee488d","487182739510","2c712eb426d9","367cdf9f272d","565487b53578","85d348507aa0","df6c87477b56","2e0878690df1","a9c104c7cdf0","145484a1d89a"].includes(w.id)));console.log("RECHECK "+JSON.stringify(rows.map(w=>[w.id,w.link])));
+  const rows=await review(collection(at.getTime()).filter(w=>["6b5ba14a343e","e4b6f8ba5cf7","949c4bf69c9a","332eaaee488d","487182739510","2c712eb426d9","565487b53578","2e0878690df1"].includes(w.id)));console.log("RECHECK "+JSON.stringify(rows.map(w=>[w.id,w.link])));
   const count=f=>rows.filter(f).length;
   const states={};
   for(const row of rows){
