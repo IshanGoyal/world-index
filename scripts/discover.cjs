@@ -5,7 +5,8 @@ const fs=require("node:fs");
 const {parseCatalog,urlFor}=require("./capture.cjs");
 const catalog=parseCatalog(fs.readFileSync("data/catalog.js","utf8"));
 const creators=require("../src/hosted-list.js");
-const {validity}=require("../src/hosted.js");
+const {validity,unavailable}=require("../src/hosted.js");
+const pins=require("../src/player.js").lineup;
 function expiring(items,now=Date.now()){
   const horizon=now+10*86400000;
   return items.map(item=>({id:item.id,deadline:validity(item).expires,source:item.proof.source}))
@@ -37,11 +38,21 @@ async function api(path){
   if(!res.ok)throw Error("GitHub status "+res.status);
   return res.json();
 }
+function externalCandidates() {
+  const assigned=new Set([...creators,...pins].map(w=>w.id));
+  return catalog.worlds.filter(w=>!assigned.has(w.id) && !w.contentAdvisory && !w.interstitial &&
+    !w.unconfirmed && (!w.status || w.status==="published") && !unavailable(w.url));
+}
+function rotate(items,count,week){
+  if(!items.length)return [];
+  return Array.from({length:Math.min(count,items.length)},(_,i)=>items[(week*count+i)%items.length]);
+}
 async function main(){
-  const incoming=catalog.worlds.filter(w=>w.added===catalog.latest&&!creators.some(a=>a.id===w.id));
+  const incoming=externalCandidates();
+  const week=Math.floor(Date.now()/604800000);
   const observations=[],repos=[];
   let missed=0;
-  for(const w of incoming){
+  for(const w of rotate(incoming.filter(w=>git.test(w.repo)),40,week)){
     const match=git.exec(w.repo);
     if(!match)continue;
     try{
@@ -64,9 +75,9 @@ async function main(){
   for(const row of observations.filter(x=>x.stars>=25))console.log("candidate",row.id,row.stars);
   for(const row of report.suggestions)console.log("suggest",row.repo,row.stars);
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-    "### Discovery review\n\n"+report.renewals.length+" renewals due within ten days or overdue. "+report.incoming+" recent external listings, "+observations.filter(v=>v.stars>=25).length+
+    "### Discovery review\n\n"+report.renewals.length+" renewals due within ten days or overdue. "+report.incoming+" eligible external listings, "+observations.filter(v=>v.stars>=25).length+
     " meet the repository audience threshold. "+report.suggestions.length+" additional project leads. "+missed+" lookups incomplete. See the private discovery artifact for URLs. Check authorship, embedding and controls before release.\n");
   if(!repos.length&&!observations.length)throw Error("Discovery unavailable");
 }
 if(require.main===module)main().catch(()=>{console.error("Discovery incomplete");process.exitCode=1});
-module.exports={select,expiring};
+module.exports={select,expiring,rotate,externalCandidates};

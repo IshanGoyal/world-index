@@ -9,7 +9,7 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { performance } = require("node:perf_hooks");
 const { lineup, matches } = require("../src/player.js");
-const { approvals, validity } = require("../src/hosted.js");
+const { approvals, validity, unavailable } = require("../src/hosted.js");
 
 const root = join(__dirname, "..");
 const origin = "http://127.0.0.1:8023";
@@ -18,7 +18,7 @@ const pins = lineup.filter(game => !game.disabled);
 // Test the checked-in release as of its newest review, even on a later CI
 // run. This is a regression check, not a statement of current eligibility.
 const snapshot = Math.max(...approvals.map(a => validity(a).checked));
-const hosted = approvals.filter(a => validity(a).expires > snapshot);
+const hosted = approvals.filter(a => validity(a).expires > snapshot && !unavailable(a.hostedUrl,snapshot));
 const targets = new Map(hosted.map(a => [new URL(a.hostedUrl).href, a.id]));
 const ids = [...pins, ...hosted].map(w => w.id);
 const allIds=ids;

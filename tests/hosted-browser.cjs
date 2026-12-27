@@ -6,13 +6,13 @@
 const assert=require("node:assert/strict");
 const {join}=require("node:path");
 const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? "playwright-core" : "playwright");
-const {approvals,validity}=require("../src/hosted.js");
+const {approvals,validity,unavailable}=require("../src/hosted.js");
 const {lineup}=require("../src/player.js");
 const {worlds}=require("../scripts/live-worlds.cjs").inputs();
 const origin="https://tour.test";
 const pins=lineup.filter(g=>!g.disabled);
 const now=Math.max(0,...approvals.map(a=>validity(a).checked));
-const active=approvals.filter(a=>validity(a).expires>now);
+const active=approvals.filter(a=>validity(a).expires>now && !unavailable(a.hostedUrl,now));
 const available=[...worlds,...active.map(a=>a.supplement).filter(Boolean)];
 const phone=id=>available.find(w=>w.id===id)?.phone;
 const touchIds=pins.concat(active.filter(a=>phone(a.id)==="touch")).map(a=>a.id).sort();

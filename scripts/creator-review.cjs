@@ -7,8 +7,10 @@ const art=require("../play/art.js");
 const {createHash}=require("node:crypto");
 const catalog=parseCatalog(fs.readFileSync("data/catalog.js","utf8"));
 const wait=n=>new Promise(r=>setTimeout(r,n));
-const games=list.map(g=>({...g,url:g.hostedUrl,known:true}));
-const extra=catalog.worlds.filter(w=>w.added===catalog.latest&&!games.some(a=>a.id===w.id));
+const {rotate,externalCandidates}=require("./discover.cjs");
+const {unavailable}=require("../src/hosted.js");
+const games=list.filter(w=>!unavailable(w.hostedUrl)).map(g=>({...g,url:g.hostedUrl,known:true}));
+const extra=externalCandidates();
 const shell="https://tabtourist.com/";
 
 // Passive until the exact route is present in the reviewed creator list.
@@ -36,11 +38,12 @@ async function exercise(frame,game,mobile,report={},pause=wait){
  const page=frame.page();
  report.phase="ready";
  if(control==="exit-car"){
-   const exit=frame.getByText(/^Get out$/i).first();
-   const enter=frame.getByText(/^Get in$/i).first();
-   await exit.waitFor({state:"visible",timeout:100000});
+   const exit=frame.getByText(/Get out/i).first();
+   const enter=frame.getByText(/Get in\b/i).first();
+   await exit.waitFor({state:"visible",timeout:150000});
+   report.phase="city";
    // A transparent loading layer can linger after the city appears.
-   await frame.waitForFunction(()=>!/\d\s*%/.test(document.body.innerText),null,{polling:1000,timeout:48000});
+   await frame.waitForFunction(()=>!/\d\s*%/.test(document.body.innerText),null,{polling:1600,timeout:74000});
    if(!(await exit.isVisible())||await enter.isVisible())return false;
    const state=await observe(frame);
    if(state.blocked||!state.canvas||frame.url()!==game.url)return false;
@@ -56,7 +59,7 @@ async function exercise(frame,game,mobile,report={},pause=wait){
      await page.keyboard.press("e");
    }
    report.phase="walking";
-   await enter.waitFor({state:"visible",timeout:20000});
+   await enter.waitFor({state:"visible",timeout:30000});
    return frame.url()===game.url&&!(await exit.isVisible());
  }
  const pedal=frame.getByText(/^Pedal$/i).first();
@@ -86,13 +89,13 @@ async function scan(game,mobile,rules,blank,r){
  if(!ip||site.origin===new URL(shell).origin||cdns.includes(site.hostname)){r.state="dns";return}
  const browser=await startChrome([ip,...rules]);
  const control=!blank&&intakeControl(game,mobile);
- const limit=control==="exit-car"?205000:control==="pedal"?67000:game.known?32500:15200;
+ const limit=control==="exit-car"?285000:game.known&&!blank?75000:game.known?32500:15200;
  const timer=setTimeout(()=>{r.timedOut=true;browser.close().catch(()=>{})},limit);
  try{
  const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:control==="exit-car"?{width:640,height:360}:{width:800,height:450},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
  await context.routeWebSocket("**/*",s=>s.close());
  const p=await context.newPage();
- p.setDefaultTimeout(control==="exit-car"?11000:4800);
+ p.setDefaultTimeout(control==="exit-car"?22000:game.known&&!blank?12000:4800);
  p.on("popup",s=>s.close().catch(()=>{}));
  const launch=req=>req.isNavigationRequest()&&req.url().split("#")[0]===site.href.split("#")[0];
  // A response header can be permissive. Distinguish browser refusal from
@@ -174,18 +177,15 @@ async function scan(game,mobile,rules,blank,r){
  }finally{clearTimeout(timer);await browser.close().catch(()=>{})}
 }
 // Read-only. Unknown projects get a frame check without any clicks.
-function rotate(items,count,week){
- if(!items.length)return [];
- return Array.from({length:Math.min(count,items.length)},(_,i)=>items[(week*count+i)%items.length]);
-}
 function sample(report,week=Math.floor(Date.now()/604800000)){
  const popular=new Set(report.observations.filter(r=>r.stars>=25).map(r=>r.id));
- const priority=extra.filter(g=>popular.has(g.id));
- const rest=extra.filter(g=>!popular.has(g.id));
+ // Keep the baseline rotation independent of fluctuating repo popularity.
+ const rest=rotate(extra,4,week);
+ const priority=extra.filter(g=>popular.has(g.id) && !rest.includes(g));
  const leads=rotate(report.suggestions,4,week).map(({link})=>({
    url:urlFor(link).href,lead:true,id:createHash("sha256").update(link).digest("hex").slice(0,12)
  }));
- return [...rotate(games,3,week),...rotate(priority,2,week),...rotate(rest,4,week),...leads];
+ return [...rotate(games,3,week),...rotate(priority,2,week),...rest,...leads];
 }
 async function main(){
  const report=JSON.parse(fs.readFileSync("test-results/discovery.json","utf8"));

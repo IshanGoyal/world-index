@@ -431,3 +431,22 @@ test("new campus previews stay discoverable below five alternatives",()=>{
   assert.equal(new Set(result).size,games.length);
   assert.equal(gallery("desktop",[games[0]],true)[0],games[0]);
 });
+
+test("activity and compact browsing cover the whole directory with no duplicates",()=>{
+  const rows=require("../scripts/collection.cjs").collection();
+  const groups=Travel.byActivity(rows);
+  const covered=new Set();
+  for(const [label,items] of groups){
+    if(label)for(const w of items)covered.add(w.id);
+    assert.equal(new Set(items).size,items.length);
+    const blocks=Travel.sections(items.filter(w=>w.preview),items.filter(w=>!w.preview));
+    const visible=blocks.flatMap(b=>b.items);
+    assert.equal(visible.length,items.length);
+    assert.deepEqual(new Set(visible),new Set(items));
+  }
+  assert.equal(covered.size,rows.length);
+  const modes=[...new Set(rows.flatMap(w=>w.modes))];
+  for(const tag of modes)assert([...Travel.byActivity([{modes:[tag]}])].some(([k,items])=>k && items.length),tag);
+  assert.equal(Travel.byActivity([{modes:["Drive","Race"]}]).get("Driving").length,1);
+  assert.equal(Travel.modeLabel({modes:["Walk","Drive"]},"Driving"),"Drive");
+});
