@@ -4,26 +4,7 @@ const {publicIP,urlFor,allowed,inspect}=require("../scripts/capture.cjs");
 const {resolve4}=require("node:dns").promises;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const touch=process.argv[2]==="touch";
-const targets=[
-  "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
-  "https://meshy.land/s/5rMbk2",
-  "https://patch.gg/play/blendi/manhattan",
-  "https://claude.ai/artifact/BTZFEzbxvXG497n3DkDDu2",
-  "https://radar-normativo.com.mx/cdmx-roam/",
-  "https://slop-studios.itch.io/slop-heaven-ascension",
-  "https://gutstomper.vercel.app/",
-  "https://www.spawn.co/@izkimar/soulgate",
-  "https://aikautau.work/labs/sorato/play/",
-  "https://iron-maw.vercel.app/?track=frost",
-  "https://acoh64.github.io/Boston-Drive/",
-  "https://openkfc.com/",
-  "https://coldtires.com/",
-  "https://meshy.land/g/egret-pier-071-lhqhyzcdewto",
-  "https://meshy.land/games/egret-pier-071-lhqhyzcdewto",
-  "https://openkfc.com/home/index.html",
-  "https://openkfc.com/?play=1",
-  "https://boston-drive.aecohen.chatgpt.site/"
-];
+const targets=["https://tomreilly.dev/break-the-dam/","https://noflyzonegame.com/","https://map.racing/","https://games.snktcodes.com/junk-car/"];
 async function hostRule(host) {
   try {const ips=await resolve4(host); if(ips.length && ips.every(publicIP)) return "MAP "+host+" "+ips[0];}catch{}
 }
@@ -37,8 +18,8 @@ async function visit(i,rules) {
       env:{HOME:process.env.HOME,PATH:process.env.PATH,LANG:"en_US.UTF-8"},
       args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic","--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
         "--host-resolver-rules="+[target,...rules,"MAP * ~NOTFOUND"].join(", ")]});
-    timer=setTimeout(()=>browser.close().catch(()=>{}),180000);
-    const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:640,height:360},hasTouch:touch,isMobile:touch,acceptDownloads:false,serviceWorkers:"block",permissions:[]});
+    timer=setTimeout(()=>browser.close().catch(()=>{}),68000);
+    const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:900,height:530},hasTouch:touch,isMobile:touch,acceptDownloads:false,serviceWorkers:"block",permissions:[]});
     await ctx.routeWebSocket("**/*",s=>s.close());
     let bytes=0,count=0;
     await ctx.route("**/*",route=>{
@@ -63,7 +44,7 @@ async function visit(i,rules) {
     await f.waitForLoadState("domcontentloaded",{timeout:3200}).catch(()=>{});await pause(2100);
     async function state(){
       const {canvas,menu,account,loading,blocked,loadError}=await f.evaluate(inspect);
-      return {canvas,menu,account,loading,blocked,loadError,title:(await f.title()).slice(0,90),text:account?undefined:(await f.locator("body").innerText()).replace(/\s+/g," ").slice(0,720)};
+      return {canvas,menu,account,loading,blocked,loadError,title:(await f.title()).slice(0,90),text:account?undefined:(await f.locator("body").innerText()).replace(/\s+/g," ").slice(0,1200)};
     }
     row.before=await state();
     const shot=async(label)=>{
@@ -85,69 +66,41 @@ async function visit(i,rules) {
       const b=await button.boundingBox();if(!b)return;
       await holdTouch(b.x+b.width/2,b.y+b.height/2,ms)
     };
-    if (i===6) {
-      if(row.before.blocked||!row.before.canvas)return;
-      await shot("title");
-      if(touch)await p.touchscreen.tap(195,729);
-      else {await p.mouse.click(150,245);await p.keyboard.press('Enter')}
-      await pause(2300);await shot("entered");
-      if(touch)await holdTouch(73,728,3200,10,-75);
-      else {await holdKey("w");await p.keyboard.press("v")}
-      await pause(1300);await shot("moved");return;
+    await pause(2400);
+    const labels=()=>f.locator("button:visible,[role=button]:visible").evaluateAll(els=>els.map(e=>[e.textContent.trim().slice(0,45),e.getAttribute('aria-label')?.slice(0,45),e.id?.slice(0,32)]).slice(0,26));
+    row.ready=await state(); if(row.ready.blocked||row.ready.account)return;
+    row.labels=await labels();
+    await shot("before").catch(()=>{});
+    const safe=async (el)=>await el.isVisible()&&await el.evaluate(b=>!b.closest("a,form,input,select,textarea,[contenteditable]"));
+    const choose=async (pattern)=>{const el=f.getByRole("button",{name:pattern}).first();if(await safe(el)){row.start=await el.innerText();await act(el);return true}};
+    await choose(/^(play|begin|start|play now|start game|single player|drive|free drive|free roam|start race|time trial|play offline|start mission|tap to start|start engine|race|launch game|launch)$/i);
+    if(row.start)await pause(3600);
+    row.active=await state();if(row.active.blocked||row.active.account)return;
+    row.next=await labels();
+    if(row.active.canvas){
+      if(touch){
+        const button=f.getByRole("button",{name:/^(up|gas|accelerate|throttle|fire|shoot|brake|drop|go|▲)$/i}).first();
+        if(await safe(button)){
+          const b=await button.boundingBox();row.input="touch "+(await button.innerText());
+          await holdTouch(b.x+b.width/2,b.y+b.height/2,2600)
+        }else if(await f.evaluate(()=>document.elementFromPoint(innerWidth/2,innerHeight/2)?.tagName==="CANVAS")){
+          row.input="center canvas";await holdTouch(195,422,1200,0,-45)
+        }
+      }else{
+        if(await f.evaluate(()=>document.elementFromPoint(innerWidth/2,innerHeight/2)?.tagName==="CANVAS")){
+          await p.mouse.click(450,265);row.input="canvas click";
+        }
+        if((i===2||i===3)&&await f.evaluate(()=>!document.activeElement.closest("a,form,input,select,textarea,[contenteditable]"))){
+          row.input=(row.input||"")+" W";await holdKey("w",2600)
+        }
+      }
     }
-    if (i===16) {
-      await f.locator('#world').waitFor({state:"visible",timeout:55000}).catch(()=>{});
-      await f.locator('#loading').waitFor({state:"hidden",timeout:70000}).catch(()=>{});
-      row.ready=await state();if(row.ready.blocked)return;
-      const kfc=()=>f.evaluate(()=>["period","time","season","loading"].map(id=>document.getElementById(id)?.textContent?.trim().slice(0,48)));
-      row.prev=await kfc();row.active=await state();
-      if(touch){await f.locator("#time").tap({timeout:18000})}else{await p.mouse.click(310,195);await p.keyboard.press("t")}
-      await pause(2400);row.next=await kfc();row.after=await state();
-      await shot("after");return;
-    }
-    if (i===11||i===15) {
-      row.ready=await state();
-      if(!row.ready.account)row.buttons=await f.locator('button:visible, a[href]:visible').evaluateAll(els=>els.map(e=>[e.textContent.trim().slice(0,32),e.pathname?.slice(0,100)]).slice(0,20));
-      return;
-    }
-    if(i===0)await pause(16000);
-    if(i===9)await pause(12000);
-    if(i===10||i===17){
-      await f.getByText(/Get out/i).first().waitFor({state:"visible",timeout:98000}).catch(()=>{});
-      for(let j=0;j<22;j++){row.ready=await state();if(row.ready.blocked||!row.ready.text.includes("%"))break;await pause(1800)}
-      if(row.ready.blocked)return;
-      row.active=await state();
-      if(touch){row.input="Get out";const el=f.getByText(/Get out/i).first(),b=await el.boundingBox();if(b)await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2)}else{row.input="E";await p.mouse.click(302,189);await p.keyboard.press("e")}
-      await pause(2600);row.after=await state();await shot("boston");return;
-    }
-    row.ready=await state();
-    if(row.ready.blocked)return;
-    row.labels=await f.locator('button:visible').evaluateAll(els=>els.map(e=>e.innerText.trim().slice(0,40)).slice(0,20));
-    if(i===9){
-      const start=f.getByText(/^Start Race$/i).first();
-      if(await start.isVisible()){row.start="Start Race";const b=await start.boundingBox();if(b){if(touch)await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);else await p.mouse.click(b.x+b.width/2,b.y+b.height/2)}await pause(10000)}
-    }
-    if(i===10){
-      const start=f.getByRole('button',{name:/^(Play|Drive|Start|Start Driving|Free Roam|Play Now|Explore|Enter Boston)$/i}).first();
-      if(await start.isVisible()&&await start.evaluate(b=>!b.closest('a,form'))){row.start=await start.innerText();await act(start);await pause(5000)}
-    }
-    row.active=await state();if(row.active.blocked||!row.active.canvas)return;
-    if(touch){
-      if(i===0){row.input="Pedal";await holdButton("Pedal",4200)}
-      else if(i===9){row.input="Throttle";await holdButton("▲",4400)}
-      else {row.input="Swipe";await holdTouch(80,680,2900,0,-60)}
-    }else{
-      await f.locator('canvas').first().focus({timeout:1000}).catch(()=>{});
-      await p.mouse.move(300,182);row.input="W";
-      await holdKey("w",7700);
-    }
-    await pause(200);row.after=await state();
-    if(i===10&&!row.after.blocked)await shot("boston");if(i===10&&!touch&&!row.after.blocked){await p.keyboard.press("l");await pause(800);row.places=await state()}
-    
+    await pause(1200);row.after=await state();
+    if(!row.after.account&&!row.after.blocked)await shot("after");
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
 }
 (async()=>{
   const rules=(await Promise.all(["cdn.jsdelivr.net","unpkg.com","esm.sh","fonts.gstatic.com","fonts.googleapis.com","cdnjs.cloudflare.com","threejs.org"].map(hostRule))).filter(Boolean);
-  for(const i of ({riders:[6,0,9],boston:[10,17],kaifeng:[16,11,15,12],platforms:[1,2,3,4,5,7,8,13,14]})[process.argv[3]])await visit(i,rules);
+  for(const i of ({air:[0,1],cars:[2,3]})[process.argv[3]])await visit(i,rules);
 })();
