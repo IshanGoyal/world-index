@@ -1,6 +1,7 @@
 // Each entry links to a reviewed project repository, public post or showcase.
 const catalog = {
   "date": "2026-12-25",
+  "latest": "2026-12-27",
   "worlds": [
     {
       "id": "5f46f029cd8a",
@@ -9808,7 +9809,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/VaibhavSisinty/status/2135473056260960512"
-      }
+      },
+      "status": "paused"
     },
     {
       "id": "085ac81554ab",
@@ -9873,6 +9875,5043 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/anmoltukrel/status/2128972522066481247"
       }
+    },
+    {
+      "id": "04f520d4e7ad",
+      "url": "https://meshy.land/games/flyboard-nova-marina-4sfeyeynrtik",
+      "terms": [
+        "water sports",
+        "tricks",
+        "Robin_QQQ"
+      ],
+      "name": "Flyboard: Nova Marina",
+      "place": "Nova Marina",
+      "maker": "Robin",
+      "checked": "2026-12-27",
+      "summary": "Balance on a flyboard and try a flip above the water",
+      "sources": [
+        "https://x.com/Robin_QQQ/status/2134230485006201049",
+        "https://meshy.land/g/flyboard-nova-marina-4sfeyeynrtik"
+      ],
+      "modes": [
+        "Fly",
+        "Ride"
+      ],
+      "model": "GPT-6.3 Astra",
+      "post": "https://x.com/Robin_QQQ/status/2134230485006201049",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Robin_QQQ/status/2134230485006201049"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "58ad7326c169",
+      "url": "https://half-breath.kviskr.workers.dev/",
+      "terms": [
+        "Andy"
+      ],
+      "name": "Half Breath",
+      "place": "Mountain ridge",
+      "maker": "MrAndy",
+      "checked": "2026-12-27",
+      "summary": "Follow a three-part story or switch to Thin Air to search for a man on a ridge",
+      "sources": [
+        "https://x.com/MrAndy/status/2136505575416492532",
+        "https://aigame.news/en/news/mrandy-thin-air-half-breath"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Use a computer with a mouse, keyboard and graphics acceleration.",
+      "phone": "desktop",
+      "post": "https://x.com/MrAndy/status/2136505575416492532",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/MrAndy/status/2136505575416492532"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "506ba97e4b3b",
+      "url": "https://opengame.io/g/645a28ddc8",
+      "terms": [
+        "wingsuiting",
+        "flying",
+        "MohammedAshraf"
+      ],
+      "name": "Closer",
+      "place": "Wingsuit course",
+      "maker": "Mohamed Ashraf",
+      "checked": "2026-12-27",
+      "summary": "Race other wingsuit pilots at up to 500 km/h",
+      "sources": [
+        "https://x.com/MohammedAshraf/status/2135321933411766522"
+      ],
+      "modes": [
+        "Fly",
+        "Race"
+      ],
+      "model": "Claude Opus 5.6 + GPT-6.3 Astra",
+      "multi": true,
+      "controls": "Use a keyboard and a large screen.",
+      "phone": "desktop",
+      "post": "https://x.com/MohammedAshraf/status/2135321933411766522",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/MohammedAshraf/status/2135321933411766522"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9cc670c13170",
+      "url": "https://secondreef.surf/",
+      "terms": [
+        "surfing",
+        "ocean",
+        "sobedominik"
+      ],
+      "name": "Second Reef",
+      "place": "Surf breaks",
+      "maker": "Dominik Sobe",
+      "checked": "2026-12-27",
+      "summary": "Paddle into a wave in first person and see how long you can stay in the barrel",
+      "sources": [
+        "https://x.com/sobedominik/status/2135809222478909569",
+        "https://secondreef.surf/surf-game/"
+      ],
+      "modes": [
+        "Surf"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Use touch, a gamepad or a keyboard to surf.",
+      "phone": "touch",
+      "post": "https://x.com/sobedominik/status/2135809222478909569",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sobedominik/status/2135809222478909569"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a65a4e6e4858",
+      "url": "https://tesana.com/game/ripped-apart",
+      "terms": [
+        "jonesiller",
+        "FPS",
+        "co-op"
+      ],
+      "name": "Ripped Apart",
+      "place": "Alien territory",
+      "maker": "Rubzem (jonesiller on Tesana)",
+      "checked": "2026-12-27",
+      "summary": "Survive waves of aliens alone or with a friend. Contains graphic violence.",
+      "sources": [
+        "https://x.com/Rubzem/status/2136079494729408739",
+        "https://neongamewall.com/game/ripped-apart"
+      ],
+      "modes": [
+        "Survive",
+        "Combat"
+      ],
+      "controls": "Use a mouse and keyboard. Shift to sprint and C to slide.",
+      "phone": "desktop",
+      "post": "https://x.com/Rubzem/status/2136079494729408739",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Rubzem/status/2136079494729408739"
+      },
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "added": "2026-12-27",
+      "contentAdvisory": "Graphic violence"
+    },
+    {
+      "id": "7d7d0ddbc003",
+      "url": "https://saltspring.world/",
+      "terms": [
+        "Saltspring",
+        "Gulf Islands",
+        "BC",
+        "meeunier"
+      ],
+      "name": "Salt Spring World",
+      "place": "Salt Spring Island",
+      "maker": "Antoine Meunier",
+      "country": "Canada",
+      "center": [
+        48.82,
+        -123.5
+      ],
+      "checked": "2026-12-27",
+      "summary": "Explore a 3D recreation of Salt Spring Island off British Columbia",
+      "sources": [
+        "https://github.com/meeunier/saltspring-world",
+        "https://saltspring.world/contributors"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "controls": "Touch controls are available.",
+      "phone": "touch",
+      "repo": "https://github.com/meeunier/saltspring-world",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/meeunier/saltspring-world/blob/534e541b6dc7ab8993ef968a1076677ed22e3c37/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/meeunier/saltspring-world"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "5fa2102a1339",
+      "url": "https://thomasma-labs.com/experiments/sand-sim-racing/",
+      "terms": [
+        "WebGPU",
+        "terramechanics",
+        "thomasma_labs"
+      ],
+      "name": "Sand Sim Racing",
+      "place": "Sand track",
+      "maker": "Thomas Mayer",
+      "checked": "2026-12-27",
+      "summary": "Test how a vehicle handles on sand that shifts under its wheels",
+      "sources": [
+        "https://x.com/thomasma_labs/status/2130763326577868831"
+      ],
+      "modes": [
+        "Drive",
+        "Simulate"
+      ],
+      "controls": "Use a browser with WebGPU support.",
+      "post": "https://x.com/thomasma_labs/status/2130763326577868831",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/thomasma_labs/status/2130763326577868831"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "6b5ba14a343e",
+      "url": "https://amsterdamschaatsen.com/",
+      "terms": [
+        "ice skating",
+        "Netherlands",
+        "canals",
+        "GijsCO_"
+      ],
+      "name": "Amsterdam Schaatsen",
+      "place": "Amsterdam",
+      "maker": "Gijs",
+      "country": "Netherlands",
+      "center": [
+        52.37,
+        4.895
+      ],
+      "checked": "2026-12-27",
+      "summary": "Skate the frozen canal belt past the Damrak, the Westertoren and Central Station",
+      "sources": [
+        "https://x.com/GijsCO_/status/2136127197064921222"
+      ],
+      "modes": [
+        "Skate"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/GijsCO_/status/2136127197064921222",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/GijsCO_/status/2136127197064921222"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "c7b486a08df7",
+      "url": "https://pocket-qb-game.weathered-boat-4f14.workers.dev/",
+      "terms": [
+        "passing",
+        "gridiron",
+        "abritton"
+      ],
+      "name": "Pocket QB",
+      "place": "Football field",
+      "maker": "Alex Britton",
+      "checked": "2026-12-27",
+      "summary": "Call the plays as quarterback and try to win the daily American football challenge",
+      "sources": [
+        "https://x.com/abritton/status/2131802898938102259"
+      ],
+      "modes": [
+        "Sport"
+      ],
+      "model": "GPT-6.3 Astra",
+      "post": "https://x.com/abritton/status/2131802898938102259",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/abritton/status/2131802898938102259"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a05538112662",
+      "url": "https://play-times-table.netlify.app/",
+      "terms": [
+        "history",
+        "eras",
+        "emollick"
+      ],
+      "name": "Times Table",
+      "place": "History arcade",
+      "maker": "Ethan Mollick",
+      "checked": "2026-12-27",
+      "summary": "Choose a year and a genre to change the rules and graphics of the game",
+      "sources": [
+        "https://x.com/emollick/status/2135099327836024869"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/emollick/status/2135099327836024869",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/emollick/status/2135099327836024869"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "709f7e55ae3c",
+      "url": "https://opengame.io/g/y6t3gdeq7d",
+      "terms": [
+        "runner",
+        "time trial",
+        "Tee9ee"
+      ],
+      "name": "Code Name: SKY",
+      "place": "Tube course",
+      "maker": "tee",
+      "checked": "2026-12-27",
+      "summary": "Navigate a tube course against the clock",
+      "sources": [
+        "https://x.com/Tee9ee/status/2133655379687133259"
+      ],
+      "modes": [
+        "Run",
+        "Race"
+      ],
+      "model": "GPT-6.3 Astra",
+      "post": "https://x.com/Tee9ee/status/2133655379687133259",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Tee9ee/status/2133655379687133259"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d9492cefea67",
+      "url": "https://kereta-malam-2336.airyoasis16384.chatgpt.site/",
+      "terms": [
+        "Sudimara",
+        "Tanah Abang",
+        "horror"
+      ],
+      "name": "Kereta Malam",
+      "place": "Jakarta",
+      "maker": "gilang lubis",
+      "country": "Indonesia",
+      "center": [
+        -6.208,
+        106.845
+      ],
+      "checked": "2026-12-27",
+      "summary": "Ride the last KRL commuter train toward Rangkasbitung as the passenger count climbs",
+      "sources": [
+        "https://astra-games.ycombinator.com/g/kereta-malam-1xx"
+      ],
+      "modes": [
+        "Train",
+        "Walk"
+      ],
+      "controls": "Board the last commuter train and watch the passenger count.",
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/kereta-malam-1xx"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "402d6eaba417",
+      "url": "https://court-chaos-tactics.base44.app/",
+      "terms": [
+        "Court Chaos Tactics",
+        "David Foster Wallace"
+      ],
+      "name": "Eschaton",
+      "place": "Tennis courts",
+      "maker": "CHRISF0GLE",
+      "checked": "2026-12-27",
+      "summary": "Choose a faction and play a tactical game inspired by the Eschaton scene in Infinite Jest",
+      "sources": [
+        "https://x.com/CHRISF0GLE/status/2129941491502010463"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "post": "https://x.com/CHRISF0GLE/status/2129941491502010463",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/CHRISF0GLE/status/2129941491502010463"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d9ab36daffa8",
+      "url": "https://ainthropos.itch.io/nacre",
+      "terms": [
+        "Ainthropos"
+      ],
+      "name": "Nacre",
+      "place": "Pearl city",
+      "maker": "Ainthropos",
+      "checked": "2026-12-27",
+      "summary": "Explore a canal lined with pale towers in the first chapter of this adventure",
+      "sources": [
+        "https://x.com/Ainthropos/status/2127159028333854824",
+        "https://ainthropos.itch.io/"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/Ainthropos/status/2127159028333854824",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Ainthropos/status/2127159028333854824"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "3d4df0e54509",
+      "url": "https://last-watch-production.up.railway.app/",
+      "terms": [
+        "survival",
+        "zombies"
+      ],
+      "name": "Last Watch",
+      "place": "Operations room",
+      "maker": "kitsutoma1345",
+      "checked": "2026-12-27",
+      "summary": "Barricade the doors and hold off waves of infected attackers in a Cold War command room. Graphic violence is on by default",
+      "sources": [
+        "https://x.com/kitsutoma1345/status/2122481162107146473"
+      ],
+      "modes": [
+        "Survive"
+      ],
+      "controls": "WASD to move, Shift to sprint and the mouse to aim and fire.",
+      "phone": "desktop",
+      "post": "https://x.com/kitsutoma1345/status/2122481162107146473",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/kitsutoma1345/status/2122481162107146473"
+      },
+      "added": "2026-12-27",
+      "contentAdvisory": "Graphic violence"
+    },
+    {
+      "id": "af644eb7765a",
+      "url": "https://claudecraft-arena.pages.dev/",
+      "terms": [
+        "Claudecraft Arena",
+        "PvP",
+        "1v1"
+      ],
+      "name": "World of Claudecraft",
+      "place": "Battle arena",
+      "maker": "MrAndy",
+      "checked": "2026-12-27",
+      "summary": "Pick one of five classes and duel another player or take on computer opponents",
+      "sources": [
+        "https://x.com/MrAndy/status/2135797074243293580",
+        "https://x.com/MrAndy/status/2135294806850961468",
+        "https://x.com/MrAndy/status/2135370588088922353"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "controls": "Use a mouse and keyboard. Choose solo play to fight the computer.",
+      "phone": "desktop",
+      "post": "https://x.com/MrAndy/status/2135797074243293580",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/MrAndy/status/2135797074243293580"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "74ec452ae703",
+      "url": "https://opengame.io/g/ndjgzw334r",
+      "terms": [
+        "sailing sim",
+        "co-op",
+        "TR3x3r"
+      ],
+      "name": "Riffraff Regatta",
+      "place": "Open sea",
+      "maker": "T-R3x3r",
+      "checked": "2026-12-27",
+      "summary": "Sail and repair a yacht with your crew as changing winds shape the waves",
+      "sources": [
+        "https://x.com/TR3x3r/status/2134928177839722654",
+        "https://x.com/TR3x3r/status/2134937760318558286"
+      ],
+      "modes": [
+        "Sail"
+      ],
+      "model": "GPT-6.3 Astra + Claude Fable 5.2",
+      "multi": true,
+      "controls": "Use a powerful computer and allow time for the first load.",
+      "phone": "desktop",
+      "post": "https://x.com/TR3x3r/status/2134928177839722654",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/TR3x3r/status/2134928177839722654"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "66aa85e95e9d",
+      "url": "https://noniv.github.io/abyssal-garden/",
+      "terms": [
+        "diving",
+        "Noniv"
+      ],
+      "name": "Abyssal Garden",
+      "place": "Underwater garden",
+      "maker": "Maksymilian Dendura (Noniv)",
+      "checked": "2026-12-27",
+      "summary": "Swim through a procedurally generated ocean in this WebGPU underwater world",
+      "sources": [
+        "https://github.com/Noniv/abyssal-garden"
+      ],
+      "modes": [
+        "Swim",
+        "Dive"
+      ],
+      "controls": "Choose Dive in, then swim with WASD. Touch support is experimental. Requires WebGPU.",
+      "phone": "limited",
+      "repo": "https://github.com/Noniv/abyssal-garden",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Noniv/abyssal-garden/blob/a596354eff400d458bc2aeb9bdf5e0a9734b2bcf/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Noniv/abyssal-garden"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "f59447f383d8",
+      "url": "https://tokyodrift.mindblown.ai/",
+      "terms": [
+        "Shibuya",
+        "渋谷",
+        "drifting",
+        "mindblown_ai"
+      ],
+      "name": "Tokyo Drift",
+      "place": "Tokyo",
+      "maker": "Mindblown",
+      "country": "Japan",
+      "checked": "2026-12-27",
+      "summary": "Drift through Shibuya Crossing at night on streets built from Tokyo’s 3D city data",
+      "sources": [
+        "https://x.com/mindblown_ai/status/2128263931366125880",
+        "https://neongamewall.com/game/tokyo-drift"
+      ],
+      "modes": [
+        "Drive"
+      ],
+      "multi": true,
+      "controls": "Steer with WASD. Press Space for the handbrake.",
+      "post": "https://x.com/mindblown_ai/status/2128263931366125880",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mindblown_ai/status/2128263931366125880"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "3d8907314057",
+      "url": "https://gtldn.uk/",
+      "terms": [
+        "LDN",
+        "England",
+        "_everything_st"
+      ],
+      "name": "GTLDN",
+      "place": "London",
+      "maker": "The Everything Studio",
+      "country": "United Kingdom",
+      "checked": "2026-12-27",
+      "summary": "Explore The Everything Studio’s retro recreation of London",
+      "sources": [
+        "https://x.com/_everything_st/status/2128438881817424277"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/_everything_st/status/2128438881817424277",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/_everything_st/status/2128438881817424277"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "ef09d5ea20bb",
+      "url": "https://downhill-sf.pages.dev/",
+      "terms": [
+        "SF",
+        "California",
+        "Bay Area",
+        "skateboarding",
+        "higgsfield_ai"
+      ],
+      "name": "Downhill SF",
+      "place": "San Francisco",
+      "maker": "Higgsfield AI",
+      "country": "United States",
+      "checked": "2026-12-27",
+      "summary": "Skate down San Francisco’s hills and string tricks together on the descent",
+      "sources": [
+        "https://x.com/higgsfield_ai/status/2136478641848463818",
+        "https://x.com/higgsfield_ai/status/2136479456198037692",
+        "https://neongamewall.com/game/downhill-sf"
+      ],
+      "modes": [
+        "Skate"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Steer with WASD and jump with Space. Requires WebGPU.",
+      "phone": "desktop",
+      "post": "https://x.com/higgsfield_ai/status/2136478641848463818",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/higgsfield_ai/status/2136478641848463818"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "24fded51e0d5",
+      "url": "https://gokayfem.github.io/hanamori/",
+      "terms": [
+        "Hanamori The Mountain Shrines",
+        "WebGL"
+      ],
+      "name": "Hanamori",
+      "place": "Mountain shrines",
+      "maker": "gokayfem",
+      "checked": "2026-12-27",
+      "summary": "Defend mountain shrines across six stages",
+      "sources": [
+        "https://github.com/gokayfem/hanamori",
+        "https://x.com/gokayfem/status/2132966519747600593"
+      ],
+      "modes": [
+        "Defend"
+      ],
+      "controls": "Touch and keyboard controls are available.",
+      "phone": "touch",
+      "repo": "https://github.com/gokayfem/hanamori",
+      "post": "https://x.com/gokayfem/status/2132966519747600593",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/gokayfem/hanamori"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a35eeb790dbe",
+      "url": "https://pokeable.app/games/sleverest",
+      "terms": [
+        "sledding",
+        "Himalayas"
+      ],
+      "name": "Sleverest",
+      "place": "Mount Everest",
+      "maker": "0xRhinoX",
+      "checked": "2026-12-27",
+      "summary": "Outrun an avalanche on a sled and ride upside down through ice tunnels",
+      "sources": [
+        "https://x.com/0xRhinoX/status/2135371338156057003"
+      ],
+      "modes": [
+        "Ride"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/0xRhinoX/status/2135371338156057003",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/0xRhinoX/status/2135371338156057003"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "3541ecddd2fd",
+      "url": "https://play-fall-line.netlify.app/",
+      "terms": [
+        "skiing",
+        "slalom"
+      ],
+      "name": "Fall Line",
+      "place": "Tsering Ri",
+      "maker": "ashlikesai",
+      "checked": "2026-12-27",
+      "summary": "Drop into a downhill ski run or race through the gates on Tsering Ri",
+      "sources": [
+        "https://x.com/ashlikesai/status/2131855358566027424"
+      ],
+      "modes": [
+        "Ski",
+        "Race"
+      ],
+      "controls": "Press T for a gate race or W to drop in. Hold W to tuck, A or D to carve, S to skid and Space to jump. On touch, tap Drop in and use Push, Skid, Tuck or Pop.",
+      "post": "https://x.com/ashlikesai/status/2131855358566027424",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ashlikesai/status/2131855358566027424"
+      },
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "8f382f04beac",
+      "url": "https://20000leagues.rionwu.com/",
+      "terms": [
+        "20,000 leagues",
+        "submarine",
+        "sea",
+        "rionaifantasy"
+      ],
+      "name": "Twenty Thousand Leagues Under the Seas",
+      "place": "Nautilus",
+      "maker": "Rion Wu",
+      "checked": "2026-12-27",
+      "summary": "Join Captain Nemo aboard the Nautilus in a six-chapter adaptation of Jules Verne’s novel",
+      "sources": [
+        "https://x.com/rionaifantasy/status/2133578382357168607"
+      ],
+      "modes": [
+        "Dive",
+        "Explore"
+      ],
+      "model": "GPT-6.3 Astra + Claude Opus 5.6 + Gemini",
+      "controls": "Choose English or Chinese and select Come aboard.",
+      "post": "https://x.com/rionaifantasy/status/2133578382357168607",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rionaifantasy/status/2133578382357168607"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "8f53bacb52ca",
+      "url": "https://frostline-coral.vercel.app/",
+      "terms": [
+        "Wildrun",
+        "snowboarding",
+        "cloudberry_08"
+      ],
+      "name": "Frostline",
+      "place": "Alpine villages",
+      "maker": "cloudberry",
+      "checked": "2026-12-27",
+      "summary": "Race snowboarders past Christmas villages, grind rails and launch off jumps",
+      "sources": [
+        "https://x.com/cloudberry_08/status/2134125528663916623"
+      ],
+      "modes": [
+        "Snowboard",
+        "Race"
+      ],
+      "model": "GPT-6.3 Astra",
+      "post": "https://x.com/cloudberry_08/status/2134125528663916623",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/cloudberry_08/status/2134125528663916623"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "f6d3b00eba72",
+      "url": "https://samg-coder.github.io/instar/",
+      "terms": [
+        "Kingdoms of the Leaf Litter",
+        "RTS",
+        "WebGPU",
+        "SamGCoder"
+      ],
+      "name": "INSTAR",
+      "place": "Leaf litter",
+      "maker": "SamG-Coder",
+      "checked": "2026-12-27",
+      "summary": "Command an insect colony in real time, alone or against other players",
+      "sources": [
+        "https://github.com/SamG-Coder/instar",
+        "https://x.com/SamGCoder/status/2135236432642048454",
+        "https://github.com/SamG-Coder/instar/commit/a88453f13ce185239fd8788322b983846322cd96"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "controls": "Requires WebGPU. Solo play is available without a login.",
+      "repo": "https://github.com/SamG-Coder/instar",
+      "post": "https://x.com/SamGCoder/status/2135236432642048454",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/SamG-Coder/instar/blob/a88453f13ce185239fd8788322b983846322cd96/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/SamG-Coder/instar"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "87649746febe",
+      "url": "https://parthgit0.github.io/marine-drive/",
+      "terms": [
+        "Bombay",
+        "Maharashtra",
+        "Parthgit0"
+      ],
+      "name": "Marine Drive",
+      "place": "Mumbai",
+      "maker": "Parthgit0 and Boris Bikes contributors",
+      "country": "India",
+      "checked": "2026-12-27",
+      "summary": "Ride through Mumbai traffic along Marine Drive in this adaptation of Boris Bikes",
+      "sources": [
+        "https://github.com/Parthgit0/marine-drive",
+        "https://github.com/Parthgit0/marine-drive/blob/gh-pages/index.html",
+        "https://github.com/Parthgit0/marine-drive/commit/a62519a8bd4eb27274aeea1d191543f8877d59c1"
+      ],
+      "modes": [
+        "Drive",
+        "Ride"
+      ],
+      "model": "Claude Opus 5.6",
+      "repo": "https://github.com/Parthgit0/marine-drive",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Parthgit0/marine-drive/blob/a62519a8bd4eb27274aeea1d191543f8877d59c1/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Parthgit0/marine-drive"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "0c6c4699c3c5",
+      "url": "https://thesecondlanding.com/",
+      "terms": [
+        "RTS",
+        "battle",
+        "martinleblanc"
+      ],
+      "name": "The Second Landing",
+      "place": "Halcyon",
+      "maker": "Martin LeBlanc",
+      "checked": "2026-12-27",
+      "summary": "Command a force in a real-time strategy game set on Halcyon",
+      "sources": [
+        "https://x.com/martinleblanc/status/2127529986726752457",
+        "https://x.com/martinleblanc/status/2124086678578946542"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "controls": "Use a computer or tablet.",
+      "phone": "limited",
+      "post": "https://x.com/martinleblanc/status/2127529986726752457",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/martinleblanc/status/2127529986726752457"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "b9f7fe7d1341",
+      "url": "https://helike.io/",
+      "terms": [
+        "biology",
+        "evolution",
+        "Fanfulladev"
+      ],
+      "name": "Helike",
+      "place": "Evolving world",
+      "maker": "Fanfulla",
+      "checked": "2026-12-27",
+      "summary": "Grow a single cell into a civilization",
+      "sources": [
+        "https://x.com/Fanfulladev/status/2136773619871088845",
+        "https://x.com/Fanfulladev/status/2136952053578477651"
+      ],
+      "modes": [
+        "Simulate"
+      ],
+      "controls": "The developer recommends a computer or controller.",
+      "post": "https://x.com/Fanfulladev/status/2136773619871088845",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Fanfulladev/status/2136773619871088845"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "0d5b215b8628",
+      "url": "https://nightpines0.vercel.app/",
+      "terms": [
+        "forest",
+        "Nuri Fischer",
+        "thenuridev"
+      ],
+      "name": "Night Pines",
+      "place": "Pine forest",
+      "maker": "Nuri Fischer",
+      "checked": "2026-12-27",
+      "summary": "Drive through an endless forest and switch on the rain for a harder night run",
+      "sources": [
+        "https://x.com/thenuridev/status/2136198503231607135"
+      ],
+      "modes": [
+        "Drive"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Drive with WASD or the arrows, Space for the handbrake, F for lights and R for rain.",
+      "post": "https://x.com/thenuridev/status/2136198503231607135",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/thenuridev/status/2136198503231607135"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "054464b2dcdd",
+      "url": "https://elfstedenschaatsen.xyz/",
+      "terms": [
+        "Eleven Cities Tour",
+        "ice skating",
+        "Sneek",
+        "Fryslân",
+        "GijsCO_"
+      ],
+      "name": "Elfsteden Schaatsen",
+      "place": "Friesland",
+      "maker": "Gijs",
+      "country": "Netherlands",
+      "checked": "2026-12-27",
+      "summary": "Skate the frozen waterways of the Dutch Elfstedentocht through all eleven towns",
+      "sources": [
+        "https://x.com/GijsCO_/status/2136897919588421958"
+      ],
+      "modes": [
+        "Skate"
+      ],
+      "post": "https://x.com/GijsCO_/status/2136897919588421958",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/GijsCO_/status/2136897919588421958"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "dc991e438cf8",
+      "url": "https://hectorvfx.itch.io/monster-climb",
+      "terms": [
+        "monster trucks",
+        "driving"
+      ],
+      "name": "Monster Climb",
+      "place": "Off-road tracks",
+      "maker": "hectorvfx",
+      "checked": "2026-12-27",
+      "summary": "Take a monster truck across different maps and test the suspension on climbs",
+      "sources": [
+        "https://x.com/hectorVFX/status/2135359316009902212"
+      ],
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Drive with WASD or the phone controls.",
+      "phone": "touch",
+      "post": "https://x.com/hectorVFX/status/2135359316009902212",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hectorVFX/status/2135359316009902212"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9ed33174b730",
+      "url": "https://flxrnc.github.io/the-floor-is-lava/",
+      "terms": [
+        "parkour",
+        "obstacle course"
+      ],
+      "name": "The Floor Is Lava",
+      "place": "Living room",
+      "maker": "flxrnc",
+      "checked": "2026-12-27",
+      "summary": "Jump and glide between pieces of furniture to cross a living room full of lava",
+      "sources": [
+        "https://github.com/flxrnc/the-floor-is-lava",
+        "https://x.com/flxrnc/status/2136537555688464584"
+      ],
+      "modes": [
+        "Jump"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "WASD to run and mouse to look. Press Space to jump or hold it to glide.",
+      "repo": "https://github.com/flxrnc/the-floor-is-lava",
+      "post": "https://x.com/flxrnc/status/2136537555688464584",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/flxrnc/the-floor-is-lava"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d968ef881ffb",
+      "url": "https://highwater-jade.vercel.app/",
+      "terms": [
+        "Astra Studio",
+        "summit",
+        "0xMovez"
+      ],
+      "name": "Highwater",
+      "place": "Highwater",
+      "maker": "Movez",
+      "checked": "2026-12-27",
+      "summary": "Set out on an open-world journey through 69 locations and follow the stories on the map",
+      "sources": [
+        "https://x.com/0xMovez/status/2134292419390697744"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "model": "GPT-6.3 Astra",
+      "controls": "Choose Start journey. Use E or tap Talk by Mira. Press M or tap Lower Works to open the map. Use Next world if the game captures Tab.",
+      "post": "https://x.com/0xMovez/status/2134292419390697744",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/0xMovez/status/2134292419390697744"
+      },
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "6935ed82df9d",
+      "url": "https://pelagos.wasd.fly/?demo",
+      "terms": [
+        "WASD.fly",
+        "islands",
+        "WebGPU"
+      ],
+      "name": "Pelagos",
+      "place": "Archipelago",
+      "maker": "WASD.fly (alexz006)",
+      "checked": "2026-12-27",
+      "summary": "Explore an archipelago by land, sea or air with seven vehicles to choose from",
+      "sources": [
+        "https://wasd.fly/pelagos/"
+      ],
+      "modes": [
+        "Sail",
+        "Drive",
+        "Fly"
+      ],
+      "multi": true,
+      "controls": "W/S for throttle, A/D for the helm and Space to brake. Touch controls are available. Requires WebGPU.",
+      "phone": "touch",
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://wasd.fly/pelagos/"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "51ed60c45714",
+      "url": "https://erenciracioglu-dotcom.github.io/downhill/",
+      "terms": [
+        "MTB",
+        "mountain biking",
+        "backflips",
+        "erenciracioglu"
+      ],
+      "name": "Downhill",
+      "place": "Sky ridge",
+      "maker": "erenciracioglu-dotcom",
+      "checked": "2026-12-27",
+      "summary": "Race a mountain bike along a narrow ridge surrounded by upside-down cities",
+      "sources": [
+        "https://github.com/erenciracioglu-dotcom/downhill",
+        "https://x.com/erenciracioglu/status/2136228469067423894"
+      ],
+      "modes": [
+        "Cycle",
+        "Race"
+      ],
+      "repo": "https://github.com/erenciracioglu-dotcom/downhill",
+      "post": "https://x.com/erenciracioglu/status/2136228469067423894",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/erenciracioglu-dotcom/downhill"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d9504b65bcec",
+      "url": "https://dehradun.pages.dev/",
+      "terms": [
+        "Uttarakhand",
+        "Ghanta Ghar",
+        "देहरादून",
+        "agrawal_mehul"
+      ],
+      "name": "Doon Valley",
+      "place": "Dehradun",
+      "maker": "Mehul Agrawal",
+      "country": "India",
+      "center": [
+        30.316,
+        78.032
+      ],
+      "checked": "2026-12-27",
+      "summary": "Explore the roads and paths linking Dehradun, Mussoorie and Landour",
+      "sources": [
+        "https://x.com/agrawal_mehul/status/2136445114117750865"
+      ],
+      "modes": [
+        "Walk",
+        "Drive",
+        "Cycle",
+        "Fly"
+      ],
+      "controls": "Press M to open the city map and pick a landmark to fast travel. Select Walk and choose Drive to switch to a car. Hold W to accelerate and press L to change the time.",
+      "post": "https://x.com/agrawal_mehul/status/2136445114117750865",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/agrawal_mehul/status/2136445114117750865"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e1430a32a099",
+      "url": "https://3700.goncaloteixeira.eu/",
+      "terms": [
+        "Sao Joao",
+        "Aveiro",
+        "gteixeiraa20"
+      ],
+      "name": "3700: São João da Madeira",
+      "place": "São João da Madeira",
+      "maker": "Gonçalo Teixeira",
+      "country": "Portugal",
+      "center": [
+        40.902,
+        -8.49
+      ],
+      "checked": "2026-12-27",
+      "summary": "Walk, cycle, drive or fly through a Portuguese city reconstructed from public LiDAR and map data",
+      "sources": [
+        "https://x.com/gteixeiraa20/status/2136496347347910860"
+      ],
+      "modes": [
+        "Walk",
+        "Cycle",
+        "Drive",
+        "Fly"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Choose Explore on foot. Walk with WASD. Press 2 to cycle, 3 to drive or 4 to fly. Hold W to pedal or accelerate, and S to brake in the car.",
+      "post": "https://x.com/gteixeiraa20/status/2136496347347910860",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/gteixeiraa20/status/2136496347347910860"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a08b3532df1a",
+      "url": "https://boos.quest/",
+      "terms": [
+        "RPG",
+        "Game Boy Color",
+        "KingBootoshi"
+      ],
+      "name": "Boo Quest",
+      "place": "Boo Kingdom",
+      "maker": "Bootoshi",
+      "checked": "2026-12-27",
+      "summary": "Play the opening chapters of an 8-bit role-playing adventure in the Boo Kingdom",
+      "sources": [
+        "https://x.com/KingBootoshi/status/2127911879175741507"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "phone": "touch",
+      "post": "https://x.com/KingBootoshi/status/2127911879175741507",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/KingBootoshi/status/2127911879175741507"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "1c9d90627c10",
+      "url": "https://moh4696.github.io/cold-smoke/",
+      "terms": [
+        "snow biking",
+        "winter",
+        "exploraX_"
+      ],
+      "name": "Cold Smoke",
+      "place": "Snow trails",
+      "maker": "Moh4696",
+      "checked": "2026-12-27",
+      "summary": "Ride a snow bike downhill through the powder",
+      "sources": [
+        "https://github.com/Moh4696/cold-smoke",
+        "https://x.com/exploraX_/status/2135626407544062345",
+        "https://github.com/Moh4696/cold-smoke/blob/main/README.md"
+      ],
+      "modes": [
+        "Ride",
+        "Race"
+      ],
+      "model": "Claude Opus 5.6",
+      "repo": "https://github.com/Moh4696/cold-smoke",
+      "post": "https://x.com/exploraX_/status/2135626407544062345",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Moh4696/cold-smoke"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "dc5cdf16edc7",
+      "url": "https://iamtechartist.github.io/yi-peng-game/",
+      "terms": [
+        "Khom loi",
+        "lantern festival",
+        "Thailand",
+        "techartist_",
+        "iamtechartist"
+      ],
+      "name": "Lantern Night",
+      "place": "Chiang Mai",
+      "maker": "Techartist",
+      "country": "Thailand",
+      "center": [
+        18.789,
+        98.986
+      ],
+      "checked": "2026-12-27",
+      "summary": "Guide a paper lantern from the river toward the moon during Yi Peng",
+      "sources": [
+        "https://github.com/iamtechartist/yi-peng-game",
+        "https://x.com/techartist_/status/2111499671705367019"
+      ],
+      "modes": [
+        "Fly"
+      ],
+      "controls": "Press Space to release your lantern. Hold Space to stoke it, steer with A or D and hold Shift to slow your climb.",
+      "repo": "https://github.com/iamtechartist/yi-peng-game",
+      "post": "https://x.com/techartist_/status/2111499671705367019",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/iamtechartist/yi-peng-game/blob/fa2a9b704ad9e31f975be332f9891051b125eab9/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/iamtechartist/yi-peng-game"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "b5c707cf9a4e",
+      "url": "https://0xamargheriti.itch.io/avalanche-resort-2027",
+      "terms": [
+        "skiing",
+        "snowboarding",
+        "0xAMargheriti"
+      ],
+      "name": "Avalanche Resort 2027",
+      "place": "Winter resort",
+      "maker": "Antonio Margheriti",
+      "checked": "2026-12-27",
+      "summary": "Race downhill on skis or a snowboard",
+      "sources": [
+        "https://x.com/0xAMargheriti/status/2135387976574394632"
+      ],
+      "modes": [
+        "Ski",
+        "Snowboard",
+        "Race"
+      ],
+      "controls": "The creator lists computer and phone support and warns of occasional bugs.",
+      "phone": "limited",
+      "post": "https://x.com/0xAMargheriti/status/2135387976574394632",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/0xAMargheriti/status/2135387976574394632"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "6c67e2ca5074",
+      "url": "https://zhiyaowen999.github.io/vancouver-trails/",
+      "terms": [
+        "Stanley Park",
+        "Lions Gate Bridge",
+        "kayaking",
+        "British Columbia",
+        "WWWWzy3",
+        "Mobi"
+      ],
+      "name": "Vancouver Trails",
+      "place": "Vancouver",
+      "maker": "ZhiyaoWen999",
+      "country": "Canada",
+      "checked": "2026-12-27",
+      "summary": "Walk, cycle or kayak around Vancouver, from Stanley Park to Lions Gate Bridge",
+      "sources": [
+        "https://github.com/ZhiyaoWen999/vancouver-trails",
+        "https://x.com/WWWWzy3/status/2136020770715508858"
+      ],
+      "modes": [
+        "Walk",
+        "Cycle",
+        "Sail"
+      ],
+      "repo": "https://github.com/ZhiyaoWen999/vancouver-trails",
+      "post": "https://x.com/WWWWzy3/status/2136020770715508858",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ZhiyaoWen999/vancouver-trails"
+      },
+      "added": "2026-12-27",
+      "controls": "Choose Ride Mobi to cycle. Press Up to move or B to switch back. On touch, tap Play to walk, drag to look and pinch to zoom.",
+      "phone": "touch"
+    },
+    {
+      "id": "85d348507aa0",
+      "url": "https://rising-tide-kestrel.vercel.app/",
+      "terms": [
+        "Ray Moreno",
+        "Vivix",
+        "survival",
+        "N1njaCodex"
+      ],
+      "name": "Rising Tide",
+      "place": "Pacific Avenue",
+      "maker": "NinjaCodex",
+      "checked": "2026-12-27",
+      "summary": "Race away from a tsunami along Pacific Avenue while a rescue pilot guides you",
+      "sources": [
+        "https://x.com/N1njaCodex/status/2136043066116935906"
+      ],
+      "modes": [
+        "Drive",
+        "Survive"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Drive with WASD and use B for the wipers.",
+      "post": "https://x.com/N1njaCodex/status/2136043066116935906",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/N1njaCodex/status/2136043066116935906"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "b201cb6d3886",
+      "url": "https://christmas-gift-defense.eejooxo.workers.dev/",
+      "terms": [
+        "크리스마스 선물 디펜스",
+        "tower defense",
+        "EEJ_OOXO"
+      ],
+      "name": "Christmas Gift Defense",
+      "place": "Christmas tree",
+      "maker": "OOXO",
+      "checked": "2026-12-27",
+      "summary": "Guard the tree from slimes and stop goblins from stealing presents in a 90-second round",
+      "sources": [
+        "https://x.com/EEJ_OOXO/status/2133470441344004429"
+      ],
+      "modes": [
+        "Defend"
+      ],
+      "model": "Claude",
+      "phone": "touch",
+      "post": "https://x.com/EEJ_OOXO/status/2133470441344004429",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/EEJ_OOXO/status/2133470441344004429"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e98e095eb055",
+      "url": "https://neon.danielfarina.com/?v10",
+      "terms": [
+        "NeonWars v2",
+        "WebGPU",
+        "WASM"
+      ],
+      "name": "Neon Wars: Orbital Strike",
+      "place": "Outer space",
+      "maker": "Daniel_Farinax",
+      "checked": "2026-12-27",
+      "summary": "Fly combat missions in orbit and through canyons",
+      "sources": [
+        "https://x.com/Daniel_Farinax/status/2136794165640048965"
+      ],
+      "modes": [
+        "Fly",
+        "Combat"
+      ],
+      "post": "https://x.com/Daniel_Farinax/status/2136794165640048965",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Daniel_Farinax/status/2136794165640048965"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a651daac9d49",
+      "url": "https://playkolkata.site/",
+      "terms": [
+        "Calcutta",
+        "Bengali",
+        "West Bengal"
+      ],
+      "name": "Play Kolkata",
+      "place": "Kolkata",
+      "maker": "onirbanhere",
+      "country": "India",
+      "center": [
+        22.573,
+        88.36
+      ],
+      "checked": "2026-12-27",
+      "summary": "Hail a yellow taxi, catch a blue bus or run across the tram roofs on the way to class",
+      "sources": [
+        "https://x.com/onirbanhere/status/2136445931738534070"
+      ],
+      "modes": [
+        "Drive",
+        "Transit",
+        "Run"
+      ],
+      "post": "https://x.com/onirbanhere/status/2136445931738534070",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/onirbanhere/status/2136445931738534070"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9223373b6de0",
+      "url": "https://moh4696.github.io/wakebreak/",
+      "terms": [
+        "jetski",
+        "watercraft",
+        "exploraX_"
+      ],
+      "name": "Wakebreak",
+      "place": "Coral Strait",
+      "maker": "Moh4696",
+      "checked": "2026-12-27",
+      "summary": "Steer a jet ski through a time trial on Coral Strait",
+      "sources": [
+        "https://github.com/Moh4696/wakebreak",
+        "https://x.com/exploraX_/status/2135033368773382263"
+      ],
+      "modes": [
+        "Ride",
+        "Race"
+      ],
+      "model": "GPT-6.3 Astra",
+      "repo": "https://github.com/Moh4696/wakebreak",
+      "post": "https://x.com/exploraX_/status/2135033368773382263",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Moh4696/wakebreak"
+      },
+      "added": "2026-12-27",
+      "controls": "Select Start run. Use W and the arrow keys to ride through the gates. On touch, hold GO and steer with the left and right buttons.",
+      "phone": "touch"
+    },
+    {
+      "id": "0c1a0c087bab",
+      "url": "https://sugarbowl-resort.replit.app/",
+      "terms": [
+        "Sugar Bowl Resort",
+        "Donner Summit",
+        "California",
+        "samuel_spitz"
+      ],
+      "name": "Sugarbowl",
+      "place": "Sugar Bowl",
+      "maker": "Samuel Spitz",
+      "country": "United States",
+      "center": [
+        39.3,
+        -120.33
+      ],
+      "checked": "2026-12-27",
+      "summary": "Ski a resort reconstructed from satellite imagery and LiDAR elevation data",
+      "sources": [
+        "https://x.com/samuel_spitz/status/2135468736899686404"
+      ],
+      "modes": [
+        "Ski"
+      ],
+      "post": "https://x.com/samuel_spitz/status/2135468736899686404",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/samuel_spitz/status/2135468736899686404"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e5c6d3916c58",
+      "url": "https://kitesurf-golden-hour.vercel.app/",
+      "terms": [
+        "kitesurfing",
+        "kiteboarding",
+        "DivyVaghasiya7"
+      ],
+      "name": "Kitesurf at Golden Hour",
+      "place": "Open sea",
+      "maker": "Divy",
+      "checked": "2026-12-27",
+      "summary": "Steer a kiteboard and jump across the face of a giant wave",
+      "sources": [
+        "https://x.com/DivyVaghasiya7/status/2135590598946279676"
+      ],
+      "modes": [
+        "Surf"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Drag to steer and tap to jump. On a keyboard use A/D, W/S and Space.",
+      "phone": "touch",
+      "post": "https://x.com/DivyVaghasiya7/status/2135590598946279676",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/DivyVaghasiya7/status/2135590598946279676"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "cdf21f3c5179",
+      "url": "https://ainthropos.itch.io/havoc-city",
+      "terms": [
+        "destruction",
+        "boss battle"
+      ],
+      "name": "Havoc City",
+      "place": "Destructible city",
+      "maker": "Ainthropos",
+      "checked": "2026-12-27",
+      "summary": "Fight a boss in a city where the entire level can break apart",
+      "sources": [
+        "https://x.com/Ainthropos/status/2126958120530313705"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "post": "https://x.com/Ainthropos/status/2126958120530313705",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Ainthropos/status/2126958120530313705"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "5a503b7083b8",
+      "url": "https://chronorush.fr/",
+      "terms": [
+        "racing",
+        "French",
+        "ChronoRushFR"
+      ],
+      "name": "ChronoRush",
+      "place": "Lagune",
+      "maker": "ChronoRush",
+      "checked": "2026-12-27",
+      "summary": "Race for a faster time on the Lagune circuit",
+      "sources": [
+        "https://x.com/ChronoRushFR/status/2133864858013876639"
+      ],
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "post": "https://x.com/ChronoRushFR/status/2133864858013876639",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ChronoRushFR/status/2133864858013876639"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "c69bdd1522f1",
+      "url": "https://virtua.city/united-states/new-york-city",
+      "terms": [
+        "VirtuaCity",
+        "NYC",
+        "Manhattan",
+        "Liberty Island",
+        "OmarSkalli7"
+      ],
+      "name": "Virtua City: New York",
+      "place": "New York City",
+      "maker": "Omar Skalli",
+      "country": "United States",
+      "checked": "2026-12-27",
+      "summary": "Travel from SoHo to Times Square or fly over the Brooklyn Bridge and Statue of Liberty",
+      "sources": [
+        "https://x.com/OmarSkalli7/status/2136572529859047590",
+        "https://virtua.city/"
+      ],
+      "modes": [
+        "Walk",
+        "Drive",
+        "Fly"
+      ],
+      "controls": "Press 1 to explore, 2 to walk, 3 to drive or 4 to fly.",
+      "post": "https://x.com/OmarSkalli7/status/2136572529859047590",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/OmarSkalli7/status/2136572529859047590"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "39f7c230b3e3",
+      "url": "https://divisionarena.com/",
+      "terms": [
+        "1v1",
+        "2v2",
+        "co-op",
+        "a_aMatrix"
+      ],
+      "name": "Division Arena",
+      "place": "Battle arena",
+      "maker": "Abdelrahman",
+      "checked": "2026-12-27",
+      "summary": "Duel in pairs or one-on-one, or take on a boss offline",
+      "sources": [
+        "https://x.com/a_aMatrix/status/2126650555540131933"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "multi": true,
+      "controls": "Choose solo or team play on a phone or computer.",
+      "phone": "touch",
+      "post": "https://x.com/a_aMatrix/status/2126650555540131933",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/a_aMatrix/status/2126650555540131933"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "88276ad8ebb4",
+      "url": "https://docksideatdawn.com/",
+      "terms": [
+        "puzzle",
+        "docks",
+        "chongdashu"
+      ],
+      "name": "Dockside at Dawn",
+      "place": "Harbor piers",
+      "maker": "Chong-U",
+      "checked": "2026-12-27",
+      "summary": "Push crates across the piers in a harbor puzzle with a 1960s cartoon look",
+      "sources": [
+        "https://x.com/chongdashu/status/2134200255285710913",
+        "https://x.com/chongdashu/status/2134200064709189680"
+      ],
+      "modes": [
+        "Solve"
+      ],
+      "model": "Gemini",
+      "phone": "touch",
+      "post": "https://x.com/chongdashu/status/2134200255285710913",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/chongdashu/status/2134200255285710913"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a947f6997c9d",
+      "url": "https://tire-money.vercel.app/",
+      "terms": [
+        "drifting",
+        "MaybeFlorent"
+      ],
+      "name": "Tire Money",
+      "place": "Drift course",
+      "maker": "Florent",
+      "checked": "2026-12-27",
+      "summary": "Slide the car through turns and try to hold a drift",
+      "sources": [
+        "https://x.com/MaybeFlorent/status/2135116987042824579"
+      ],
+      "modes": [
+        "Drive"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/MaybeFlorent/status/2135116987042824579",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/MaybeFlorent/status/2135116987042824579"
+      },
+      "added": "2026-12-27",
+      "controls": "Press Enter to start and hold W to accelerate. On touch, tap omw and drag up on the left to steer and go.",
+      "phone": "touch"
+    },
+    {
+      "id": "bf8c052e4b88",
+      "url": "https://paperprix.harshpreet.com/",
+      "terms": [
+        "drawing",
+        "track editor",
+        "harshpreet931"
+      ],
+      "name": "Paper Prix",
+      "place": "Drawn circuit",
+      "maker": "Harshpreet",
+      "checked": "2026-12-27",
+      "summary": "Sketch your own racing circuit, then race on it",
+      "sources": [
+        "https://x.com/harshpreet931/status/2135399838787539271"
+      ],
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/harshpreet931/status/2135399838787539271",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/harshpreet931/status/2135399838787539271"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e609c50aeafc",
+      "url": "https://deepglow.suttonwwwen.workers.dev/",
+      "terms": [
+        "submersible",
+        "deep ocean",
+        "suttonwwwen"
+      ],
+      "name": "Deepglow",
+      "place": "Deep sea",
+      "maker": "Sutton",
+      "checked": "2026-12-27",
+      "summary": "Pilot a small submarine down to 784 meters before the battery runs out",
+      "sources": [
+        "https://x.com/suttonwwwen/status/2136192330197569893"
+      ],
+      "modes": [
+        "Dive"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/suttonwwwen/status/2136192330197569893",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/suttonwwwen/status/2136192330197569893"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "03342cb059ee",
+      "url": "https://chromagolem.itch.io/space-force-z",
+      "terms": [
+        "mecha",
+        "controller",
+        "ChromaGolem"
+      ],
+      "name": "Space Force Z",
+      "place": "Mech arena",
+      "maker": "Chroma Golem",
+      "checked": "2026-12-27",
+      "summary": "Choose one of six mechs for a browser shooter",
+      "sources": [
+        "https://x.com/ChromaGolem/status/2135332409810047435"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "GPT-6.3 Astra",
+      "controls": "Use a mouse and keyboard or an Xbox controller.",
+      "post": "https://x.com/ChromaGolem/status/2135332409810047435",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ChromaGolem/status/2135332409810047435"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "953c18f60eb3",
+      "url": "https://ai-lab.site/game-prism-relay-v2/",
+      "terms": [
+        "プリズム・リレー",
+        "tower defense",
+        "lasers"
+      ],
+      "name": "Prism Relay 2",
+      "place": "Optical sanctuary",
+      "maker": "ryota_gm",
+      "checked": "2026-12-27",
+      "summary": "Reflect beams from fixed turrets to stop approaching enemies",
+      "sources": [
+        "https://x.com/ryota_gm/status/2130268752742867347"
+      ],
+      "modes": [
+        "Solve",
+        "Defend"
+      ],
+      "post": "https://x.com/ryota_gm/status/2130268752742867347",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ryota_gm/status/2130268752742867347"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "b60a67ed9a79",
+      "url": "https://patch.gg/games/alhwyn/grandpas-ranch",
+      "terms": [
+        "farming",
+        "cozy"
+      ],
+      "name": "Grandpa’s Ranch",
+      "place": "Family farm",
+      "maker": "Alhwyn",
+      "checked": "2026-12-27",
+      "summary": "Take over your grandfather’s ranch and work the farm",
+      "sources": [
+        "https://x.com/Alhwyn/status/2136786497651228699"
+      ],
+      "modes": [
+        "Simulate"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Use WASD and the mouse, then press E to work.",
+      "post": "https://x.com/Alhwyn/status/2136786497651228699",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Alhwyn/status/2136786497651228699"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "6360fcc28667",
+      "url": "https://inkfall.xyz/",
+      "terms": [
+        "inkfall.xyz",
+        "Mr_cryptodude"
+      ],
+      "name": "Inkfall",
+      "place": "Battle arena",
+      "maker": "Dr.Crypto",
+      "checked": "2026-12-27",
+      "summary": "Aim your crosshair in an online shooter built for desktop play",
+      "sources": [
+        "https://x.com/Mr_cryptodude/status/2135761352325230836"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "controls": "Use a mouse and keyboard. Phones and tablets are unsupported.",
+      "phone": "desktop",
+      "post": "https://x.com/Mr_cryptodude/status/2135761352325230836",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Mr_cryptodude/status/2135761352325230836"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "6c4f82768b4d",
+      "url": "https://supersim.raviolelabs.com/",
+      "terms": [
+        "NYC",
+        "Manhattan",
+        "space flight",
+        "LeRaviole_"
+      ],
+      "name": "SuperSimulator",
+      "place": "New York City",
+      "maker": "LeRaviole",
+      "country": "United States",
+      "checked": "2026-12-27",
+      "summary": "Skim the taxis on Fifth Avenue, then climb all the way into orbit",
+      "sources": [
+        "https://x.com/LeRaviole_/status/2132959908907876454"
+      ],
+      "modes": [
+        "Fly"
+      ],
+      "model": "Claude Opus 5.5 + GPT-6.3 Astra",
+      "post": "https://x.com/LeRaviole_/status/2132959908907876454",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/LeRaviole_/status/2132959908907876454"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "569599bb1f1a",
+      "url": "https://dead-orbit.quadcodeai.workers.dev/",
+      "terms": [
+        "isometric",
+        "sci-fi",
+        "survival",
+        "hakimieiqbal"
+      ],
+      "name": "Dead Orbit",
+      "place": "Space station",
+      "maker": "Hakimi Eiqbal",
+      "checked": "2026-12-27",
+      "summary": "Search an infected station, fight alien creatures and find a way out",
+      "sources": [
+        "https://x.com/hakimieiqbal/status/2132809897074999315"
+      ],
+      "modes": [
+        "Survive",
+        "Combat"
+      ],
+      "post": "https://x.com/hakimieiqbal/status/2132809897074999315",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hakimieiqbal/status/2132809897074999315"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "b5e280361b5d",
+      "url": "https://remix.gg/g/marea",
+      "terms": [
+        "Murano",
+        "tides",
+        "puzzle",
+        "Venezia",
+        "Zecayy"
+      ],
+      "name": "Marea",
+      "place": "Venice",
+      "maker": "Zecay",
+      "country": "Italy",
+      "center": [
+        45.44,
+        12.33
+      ],
+      "checked": "2026-12-27",
+      "summary": "Change the tides to steer a boat through Venice and find masks in shallow water",
+      "sources": [
+        "https://x.com/Zecayy/status/2126040377069392175"
+      ],
+      "modes": [
+        "Sail",
+        "Solve"
+      ],
+      "model": "Claude Opus 5.5",
+      "post": "https://x.com/Zecayy/status/2126040377069392175",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Zecayy/status/2126040377069392175"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "b8ba548e4b56",
+      "url": "https://verglas-ski.vercel.app/",
+      "terms": [
+        "skiing",
+        "co-op",
+        "piyushgupt4317"
+      ],
+      "name": "Verglas",
+      "place": "Ski slopes",
+      "maker": "Piyush",
+      "checked": "2026-12-27",
+      "summary": "Ski three tracks alone or with friends and land tricks on the way down",
+      "sources": [
+        "https://x.com/piyushgupt4317/status/2136101920725221528"
+      ],
+      "modes": [
+        "Ski",
+        "Race"
+      ],
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "post": "https://x.com/piyushgupt4317/status/2136101920725221528",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/piyushgupt4317/status/2136101920725221528"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d3261172c157",
+      "url": "https://jinglesplat.com/",
+      "terms": [
+        "paintball",
+        "holiday",
+        "thehappydevOx"
+      ],
+      "name": "Jingle Splat",
+      "place": "Winter arena",
+      "maker": "HappyDev",
+      "checked": "2026-12-27",
+      "summary": "Join a multiplayer Christmas paintball match",
+      "sources": [
+        "https://x.com/thehappydevOx/status/2135424613609800088"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "Claude",
+      "multi": true,
+      "post": "https://x.com/thehappydevOx/status/2135424613609800088",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/thehappydevOx/status/2135424613609800088"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "ad94235d4b1f",
+      "url": "https://inkstaid.github.io/dust-and-lead/",
+      "terms": [
+        "western",
+        "platform game",
+        "inkstaid"
+      ],
+      "name": "Dust & Lead",
+      "place": "Old West",
+      "maker": "Parul Aggarwal",
+      "checked": "2026-12-27",
+      "summary": "Play a side-scrolling western platformer",
+      "sources": [
+        "https://github.com/inkstaid/dust-and-lead",
+        "https://x.com/inkstaid/status/2105923171455275249",
+        "https://github.com/inkstaid/dust-and-lead/commit/7be48bc64ccb2f4ce1fccc6ef7f16e3dcad3a8e8"
+      ],
+      "modes": [
+        "Jump",
+        "Combat"
+      ],
+      "model": "Claude Opus 5.5",
+      "repo": "https://github.com/inkstaid/dust-and-lead",
+      "post": "https://x.com/inkstaid/status/2105923171455275249",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/inkstaid/dust-and-lead"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "8ad533607cde",
+      "url": "https://magicgh.github.io/shibati/",
+      "terms": [
+        "十八梯",
+        "Eighteen Steps",
+        "重庆",
+        "xzhang_billy"
+      ],
+      "name": "Shibati",
+      "place": "Chongqing",
+      "maker": "magicgh",
+      "country": "China",
+      "center": [
+        29.55,
+        106.57
+      ],
+      "checked": "2026-12-27",
+      "summary": "Walk the stairways and streets of the old Shibati neighborhood",
+      "sources": [
+        "https://github.com/magicgh/shibati",
+        "https://x.com/xzhang_billy/status/2131818725859078380",
+        "https://github.com/magicgh/shibati/blob/main/README.md"
+      ],
+      "modes": [
+        "Walk"
+      ],
+      "model": "GPT-6.3 Astra",
+      "repo": "https://github.com/magicgh/shibati",
+      "post": "https://x.com/xzhang_billy/status/2131818725859078380",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/magicgh/shibati/blob/edc9d9397448c797e6ec38b7ae505aca75643fb9/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/magicgh/shibati"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "04c4658efce0",
+      "url": "https://yogeshwar-cm.github.io/moonfang-dojo/",
+      "terms": [
+        "martial arts",
+        "fighting"
+      ],
+      "name": "Moonfang Dojo",
+      "place": "Rooftop dojo",
+      "maker": "Yogeshwar-CM",
+      "checked": "2026-12-27",
+      "summary": "Fight rival ninja clans on the rooftops",
+      "sources": [
+        "https://github.com/Yogeshwar-CM/moonfang-dojo",
+        "https://github.com/Yogeshwar-CM/moonfang-dojo/commit/fe5423b0310bdd189cd1a4d312a827eb03196d13"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "Claude Opus 5.6",
+      "repo": "https://github.com/Yogeshwar-CM/moonfang-dojo",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Yogeshwar-CM/moonfang-dojo"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "af44e93eb021",
+      "url": "https://r122.itch.io/tokyo-night-racer",
+      "terms": [
+        "street racing",
+        "night",
+        "RuHRabin"
+      ],
+      "name": "Tokyo Night Racer",
+      "place": "Tokyo",
+      "maker": "Rabin",
+      "country": "Japan",
+      "checked": "2026-12-27",
+      "summary": "Race a new Tokyo-inspired circuit each time, with changing weather and rivals",
+      "sources": [
+        "https://x.com/RuHRabin/status/2136700991840100587"
+      ],
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "model": "Claude Opus 5.6",
+      "phone": "touch",
+      "post": "https://x.com/RuHRabin/status/2136700991840100587",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/RuHRabin/status/2136700991840100587"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d2b292cff02a",
+      "url": "https://takacookie0214-sketch.github.io/GoGo_Anthropic/",
+      "terms": [
+        "GoGo Anthropic",
+        "3D",
+        "TakaCG0925"
+      ],
+      "name": "GoGo! Anthropic!!",
+      "place": "Open city",
+      "maker": "Taka",
+      "checked": "2026-12-27",
+      "summary": "Fly above the city or run through it in this unofficial fan game",
+      "sources": [
+        "https://x.com/TakaCG0925/status/2136062179501891940"
+      ],
+      "modes": [
+        "Fly",
+        "Run"
+      ],
+      "phone": "touch",
+      "post": "https://x.com/TakaCG0925/status/2136062179501891940",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/TakaCG0925/status/2136062179501891940"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "71433a66d1a6",
+      "url": "https://k2-take-two-playtest.thinokapi6.chatgpt.site/play/",
+      "terms": [
+        "K2 Take Two",
+        "LA",
+        "California",
+        "platformer",
+        "DubiusManic"
+      ],
+      "name": "K3K3 Reborn",
+      "place": "Los Angeles",
+      "maker": "Dubius Manic",
+      "country": "United States",
+      "checked": "2026-12-27",
+      "summary": "Wall-kick across Los Angeles as Papa K and 2mara while dodging yellow rain",
+      "sources": [
+        "https://x.com/DubiusManic/status/2135777296896450627"
+      ],
+      "modes": [
+        "Jump"
+      ],
+      "post": "https://x.com/DubiusManic/status/2135777296896450627",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/DubiusManic/status/2135777296896450627"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "90cc0756c607",
+      "url": "https://moonlight-mischief-jack-1102.lively-rhea-3581.chatgpt.site/",
+      "terms": [
+        "Halloween",
+        "witches",
+        "ManycoreTech"
+      ],
+      "name": "Moonlight Mischief",
+      "place": "Halloween town",
+      "maker": "Manycore Tech",
+      "checked": "2026-12-27",
+      "summary": "Catch pumpkins and dodge ghosts to beat ten points in one minute",
+      "sources": [
+        "https://x.com/ManycoreTech/status/2117235741726286268"
+      ],
+      "modes": [
+        "Run"
+      ],
+      "post": "https://x.com/ManycoreTech/status/2117235741726286268",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ManycoreTech/status/2117235741726286268"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e7ab891a501e",
+      "url": "https://game.pixila.net/",
+      "terms": [
+        "Pixila",
+        "brick breaker",
+        "s_lempens"
+      ],
+      "name": "Luke and the Lost Relic of Atlas",
+      "place": "Atlas",
+      "maker": "Sébastien Lempens",
+      "checked": "2026-12-27",
+      "summary": "Break bricks in story mode or try a randomly generated level",
+      "sources": [
+        "https://x.com/s_lempens/status/2120828770890420367"
+      ],
+      "modes": [
+        "Solve"
+      ],
+      "model": "Claude",
+      "post": "https://x.com/s_lempens/status/2120828770890420367",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/s_lempens/status/2120828770890420367"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "4c3ccc42438a",
+      "url": "https://docking-mission.pages.dev/",
+      "terms": [
+        "space",
+        "docking",
+        "Interstellar",
+        "fathuraf_"
+      ],
+      "name": "Docking Mission",
+      "place": "Space station",
+      "maker": "Fathur Adli Fauzi",
+      "checked": "2026-12-27",
+      "summary": "Use thrusters to match a spinning station’s rotation and dock",
+      "sources": [
+        "https://x.com/fathuraf_/status/2135762011636346976"
+      ],
+      "modes": [
+        "Fly",
+        "Orbit"
+      ],
+      "controls": "Select Start and use the thrusters. Requires a computer.",
+      "phone": "desktop",
+      "post": "https://x.com/fathuraf_/status/2135762011636346976",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/fathuraf_/status/2135762011636346976"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "35e33f9adb11",
+      "url": "https://dirtline.pages.dev/",
+      "terms": [
+        "Dirt Line",
+        "trials",
+        "bike",
+        "AlexStLouis10"
+      ],
+      "name": "Dirtline",
+      "place": "Trials track",
+      "maker": "Alex St. Louis",
+      "checked": "2026-12-27",
+      "summary": "Balance a trials bike by adjusting the throttle, braking and shifting your weight",
+      "sources": [
+        "https://x.com/AlexStLouis10/status/2107615338829599160"
+      ],
+      "modes": [
+        "Ride"
+      ],
+      "post": "https://x.com/AlexStLouis10/status/2107615338829599160",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/AlexStLouis10/status/2107615338829599160"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "445275674258",
+      "url": "https://trixxlab.github.io/Larsen/play/",
+      "terms": [
+        "guitar",
+        "rhythm",
+        "Justadotabs"
+      ],
+      "name": "Larsen",
+      "place": "Rhythm stage",
+      "maker": "trixxlab",
+      "checked": "2026-12-27",
+      "summary": "Play a metal rhythm game on a computer or phone",
+      "sources": [
+        "https://github.com/trixxlab/Larsen",
+        "https://x.com/Justadotabs/status/2135840001103478823",
+        "https://github.com/trixxlab/Larsen/commit/786903e63b957f524cc136c71a3046184e93f408"
+      ],
+      "modes": [
+        "Rhythm"
+      ],
+      "model": "Claude Opus 5.6",
+      "phone": "touch",
+      "repo": "https://github.com/trixxlab/Larsen",
+      "post": "https://x.com/Justadotabs/status/2135840001103478823",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/trixxlab/Larsen/blob/786903e63b957f524cc136c71a3046184e93f408/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/trixxlab/Larsen"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "0fc54481951d",
+      "url": "https://cxkki.github.io/looptown/",
+      "terms": [
+        "portal gun",
+        "open world",
+        "painszl"
+      ],
+      "name": "Looptown",
+      "place": "Cylindrical city",
+      "maker": "cxkki",
+      "checked": "2026-12-27",
+      "summary": "Swing on ropes, drive cars and jump through portals in a city that curls overhead",
+      "sources": [
+        "https://github.com/cxkki/looptown",
+        "https://x.com/painszl/status/2135133857762394367",
+        "https://github.com/cxkki/looptown/blob/main/README.md"
+      ],
+      "modes": [
+        "Swing",
+        "Drive"
+      ],
+      "model": "Claude Opus 5.6 + Claude Sonnet 5.6",
+      "controls": "Use a keyboard and mouse.",
+      "repo": "https://github.com/cxkki/looptown",
+      "post": "https://x.com/painszl/status/2135133857762394367",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/cxkki/looptown/blob/f08aba3c5991483354fb63021234f1cce84e85d1/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/cxkki/looptown"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "f8b03c9d7f87",
+      "url": "https://buringame.netlify.app/",
+      "terms": [
+        "寒灯門",
+        "wuxia",
+        "sakamot241"
+      ],
+      "name": "Kanto-mon",
+      "place": "Martial arts school",
+      "maker": "坂本竜馬",
+      "checked": "2026-12-27",
+      "summary": "Train three disciples to face their old enemies in a martial arts adventure",
+      "sources": [
+        "https://x.com/sakamot241/status/2111843986537410788"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "model": "Claude",
+      "post": "https://x.com/sakamot241/status/2111843986537410788",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sakamot241/status/2111843986537410788"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "3356cf848794",
+      "url": "https://keithmoc.github.io/big-blue-tales/",
+      "terms": [
+        "ocean",
+        "drawing",
+        "_keithm_",
+        "KeithMoc"
+      ],
+      "name": "Big Blue Tales",
+      "place": "Undersea stories",
+      "maker": "Keith Moc",
+      "checked": "2026-12-27",
+      "summary": "Tap a fish and draw its path through a narrated underwater story",
+      "sources": [
+        "https://github.com/KeithMoc/big-blue-tales",
+        "https://x.com/_keithm_/status/2126069557509214715",
+        "https://github.com/KeithMoc/big-blue-tales/commit/c6167c61c7d7fc9a2c304364433906ba09050a1e"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "model": "Claude Opus 5.5",
+      "controls": "Tap a fish and draw its path.",
+      "phone": "touch",
+      "repo": "https://github.com/KeithMoc/big-blue-tales",
+      "post": "https://x.com/_keithm_/status/2126069557509214715",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/KeithMoc/big-blue-tales/blob/c6167c61c7d7fc9a2c304364433906ba09050a1e/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/KeithMoc/big-blue-tales"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "054d06aac140",
+      "url": "https://toltecs101.github.io/dead-ronin/play/",
+      "terms": [
+        "ronin",
+        "zombies",
+        "That1AiGuy",
+        "Toltecs101"
+      ],
+      "name": "Dead Ronin",
+      "place": "Samurai battle",
+      "maker": "VOIDMONKX",
+      "checked": "2026-12-27",
+      "summary": "Fight off zombies as a samurai in a bloody action game",
+      "sources": [
+        "https://github.com/Toltecs101/dead-ronin",
+        "https://x.com/That1AiGuy/status/2128302102883504345",
+        "https://github.com/Toltecs101/dead-ronin/blob/main/README.md"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "Claude",
+      "repo": "https://github.com/Toltecs101/dead-ronin",
+      "post": "https://x.com/That1AiGuy/status/2128302102883504345",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Toltecs101/dead-ronin/blob/fc6e02cf04f601dd59664179ecae069cc8eff56d/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Toltecs101/dead-ronin"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "c5f5f115042c",
+      "url": "https://tactics.parasol.network/play?v=7",
+      "terms": [
+        "Parasol tactics",
+        "sotoalt_"
+      ],
+      "name": "Timeline Tactics",
+      "place": "Battle board",
+      "maker": "SotoAlt",
+      "checked": "2026-12-27",
+      "summary": "Pick three heroes and take turns moving, attacking and using their skills",
+      "sources": [
+        "https://x.com/sotoalt_/status/2107938456848535830"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "post": "https://x.com/sotoalt_/status/2107938456848535830",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sotoalt_/status/2107938456848535830"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "2abf13f24137",
+      "url": "https://dream.hello.cx/",
+      "terms": [
+        "One street three worlds",
+        "hakimieiqbal"
+      ],
+      "name": "LUNE",
+      "place": "Dream street",
+      "maker": "Hakimi Eiqbal",
+      "checked": "2026-12-27",
+      "summary": "Follow the story in Dream mode or search a small open world in Explore mode",
+      "sources": [
+        "https://x.com/hakimieiqbal/status/2132765894329643264"
+      ],
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "model": "GPT-6.3 Astra",
+      "post": "https://x.com/hakimieiqbal/status/2132765894329643264",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hakimieiqbal/status/2132765894329643264"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "2a179bf525cc",
+      "url": "https://legrandbanquet.fun/",
+      "terms": [
+        "cooking",
+        "kitchen",
+        "atasft"
+      ],
+      "name": "Le Grand Banquet",
+      "place": "Banquet hall",
+      "maker": "Julien",
+      "checked": "2026-12-27",
+      "summary": "Prepare a feast in a French cooking game",
+      "sources": [
+        "https://x.com/atasft/status/2135704150440898883"
+      ],
+      "modes": [
+        "Manage"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/atasft/status/2135704150440898883",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/atasft/status/2135704150440898883"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "debad8e93a29",
+      "url": "https://vaidikv.github.io/hush-bear/",
+      "terms": [
+        "sewing",
+        "cozy"
+      ],
+      "name": "Hush, Bear",
+      "place": "Bedroom",
+      "maker": "VaidikV",
+      "checked": "2026-12-27",
+      "summary": "Find worn patches and mend a quilt in a quiet bedroom",
+      "sources": [
+        "https://github.com/VaidikV/hush-bear"
+      ],
+      "modes": [
+        "Solve"
+      ],
+      "controls": "Choose Begin and select a worn patch.",
+      "repo": "https://github.com/VaidikV/hush-bear",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/VaidikV/hush-bear"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "ced8d4f874b4",
+      "url": "https://broomhawks.minutechbuilds.com/",
+      "terms": [
+        "broomsticks",
+        "teams",
+        "rayanabdulcader"
+      ],
+      "name": "Broomhawks",
+      "place": "Sea stacks",
+      "maker": "Rayan A Cader",
+      "checked": "2026-12-27",
+      "summary": "Fly among sea stacks in a broom sport with seven players on each side",
+      "sources": [
+        "https://x.com/rayanabdulcader/status/2136469677039640597",
+        "https://x.com/rayanabdulcader/status/2136469673587699839"
+      ],
+      "modes": [
+        "Fly",
+        "Sport"
+      ],
+      "post": "https://x.com/rayanabdulcader/status/2136469677039640597",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rayanabdulcader/status/2136469677039640597"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a4696ddf4334",
+      "url": "https://www.spacyapps.com/games/beam-and-blade",
+      "terms": [
+        "boss fight",
+        "co-op"
+      ],
+      "name": "Beam & Blade",
+      "place": "Vharn’s arena",
+      "maker": "SpacyApps",
+      "checked": "2026-12-27",
+      "summary": "Face Vharn across three phases alone or with a second player",
+      "sources": [
+        "https://x.com/SpacyApps/status/2126897358105669903"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "Claude Fable 5.2 + Claude Opus 5.5",
+      "multi": true,
+      "post": "https://x.com/SpacyApps/status/2126897358105669903",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/SpacyApps/status/2126897358105669903"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9e2b7fa1b098",
+      "url": "https://potkukelkka.timb.dev/",
+      "terms": [
+        "Christmas",
+        "sledding",
+        "TimBorovkov"
+      ],
+      "name": "Potkukelkka",
+      "place": "Helsinki",
+      "maker": "Tim Borovkov",
+      "country": "Finland",
+      "checked": "2026-12-27",
+      "summary": "Steer a kicksled through the Christmas market without hitting pedestrians",
+      "sources": [
+        "https://github.com/timborovkov/potkukelkka",
+        "https://x.com/TimBorovkov/status/2135129356192342442",
+        "https://github.com/timborovkov/potkukelkka/blob/main/README.md"
+      ],
+      "modes": [
+        "Ride"
+      ],
+      "model": "Claude Opus 5.6",
+      "repo": "https://github.com/timborovkov/potkukelkka",
+      "post": "https://x.com/TimBorovkov/status/2135129356192342442",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/timborovkov/potkukelkka/blob/4ec00d362001815c57032a01b332f52ef5c8c17f/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/timborovkov/potkukelkka"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "6b7de9de8f01",
+      "url": "https://www.supergalen.com/games/starlantern",
+      "terms": [
+        "星燈迷宮",
+        "星灯迷宮",
+        "RPG",
+        "bag571ivy3470"
+      ],
+      "name": "Starlantern",
+      "place": "Shifting labyrinth",
+      "maker": "Supergalen",
+      "checked": "2026-12-27",
+      "summary": "Build a party from ten classes and enter a dungeon that changes on each visit",
+      "sources": [
+        "https://x.com/bag571ivy3470/status/2129193808646824053"
+      ],
+      "modes": [
+        "Explore",
+        "Strategy"
+      ],
+      "post": "https://x.com/bag571ivy3470/status/2129193808646824053",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/bag571ivy3470/status/2129193808646824053"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "86be3e9a25cd",
+      "url": "https://bangalore-metro.pages.dev/",
+      "terms": [
+        "Bangalore",
+        "Namma Metro",
+        "Karnataka",
+        "prabhat_pgp"
+      ],
+      "name": "Bengaluru Metro 3D",
+      "place": "Bengaluru",
+      "maker": "Prabhat GP",
+      "country": "India",
+      "center": [
+        12.976,
+        77.595
+      ],
+      "checked": "2026-12-27",
+      "summary": "Explore the rail map and stations of the Bengaluru metro in 3D",
+      "sources": [
+        "https://x.com/prabhat_pgp/status/2136450717380665405"
+      ],
+      "modes": [
+        "Map",
+        "Train"
+      ],
+      "post": "https://x.com/prabhat_pgp/status/2136450717380665405",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/prabhat_pgp/status/2136450717380665405"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "3ea94ee0c02b",
+      "url": "https://groundswell.tinycode.ai/",
+      "terms": [
+        "surfing",
+        "Oahu",
+        "Hawaii",
+        "Shuo_C"
+      ],
+      "name": "Groundswell",
+      "place": "Banzai Pipeline",
+      "maker": "Shuo Chang",
+      "country": "United States",
+      "center": [
+        21.665,
+        -158.05
+      ],
+      "checked": "2026-12-27",
+      "summary": "Ride giant waves at the Banzai Pipeline",
+      "sources": [
+        "https://x.com/Shuo_C/status/2136889288747037171"
+      ],
+      "modes": [
+        "Surf"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/Shuo_C/status/2136889288747037171",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Shuo_C/status/2136889288747037171"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "42485e6a5165",
+      "url": "https://hihihi-starship-cards.yyd3356533.chatgpt.site/play/",
+      "terms": [
+        "星舰牌",
+        "HIHIHI",
+        "deck",
+        "hihihijinzhao"
+      ],
+      "name": "Starship Cards",
+      "place": "Deployment board",
+      "maker": "hihihi",
+      "checked": "2026-12-27",
+      "summary": "Deploy starships in four rounds of card play",
+      "sources": [
+        "https://x.com/hihihijinzhao/status/2128635664640209106"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "multi": true,
+      "post": "https://x.com/hihihijinzhao/status/2128635664640209106",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hihihijinzhao/status/2128635664640209106"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "617d60bd59d1",
+      "url": "https://moluyao.github.io/sao-dafeiyu/",
+      "terms": [
+        "扫大肥鱼",
+        "Minesweeper",
+        "AIProductHub_CN"
+      ],
+      "name": "Sao Dafeiyu",
+      "place": "Spinning table",
+      "maker": "moluyao",
+      "checked": "2026-12-27",
+      "summary": "Read the numbers, open safe bowls of rice and avoid the hazards on the table",
+      "sources": [
+        "https://github.com/moluyao/sao-dafeiyu",
+        "https://x.com/AIProductHub_CN/status/2121524255095677250"
+      ],
+      "modes": [
+        "Solve"
+      ],
+      "repo": "https://github.com/moluyao/sao-dafeiyu",
+      "post": "https://x.com/AIProductHub_CN/status/2121524255095677250",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/moluyao/sao-dafeiyu"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "96c247087d84",
+      "url": "https://spellforge.expo.app/",
+      "terms": [
+        "magic",
+        "crafting",
+        "multiplayer",
+        "PeradzeVan58311"
+      ],
+      "name": "Spellforge",
+      "place": "Open fantasy world",
+      "maker": "Vano Peradze",
+      "checked": "2026-12-27",
+      "summary": "Mix six elements into spells and challenge four bosses alone or with friends",
+      "sources": [
+        "https://x.com/PeradzeVan58311/status/2134051665607090639"
+      ],
+      "modes": [
+        "Explore",
+        "Combat"
+      ],
+      "multi": true,
+      "post": "https://x.com/PeradzeVan58311/status/2134051665607090639",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/PeradzeVan58311/status/2134051665607090639"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "8bed108c9b8c",
+      "url": "https://no-refunds.pages.dev/",
+      "terms": [
+        "airplane",
+        "co-op",
+        "twotrkstudios"
+      ],
+      "name": "No Refunds",
+      "place": "Airliner",
+      "maker": "twotrk",
+      "checked": "2026-12-27",
+      "summary": "Work together to survive a disaster aboard a plane",
+      "sources": [
+        "https://x.com/twotrkstudios/status/2135817290398756971"
+      ],
+      "modes": [
+        "Survive"
+      ],
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "post": "https://x.com/twotrkstudios/status/2135817290398756971",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/twotrkstudios/status/2135817290398756971"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9ecca1056d03",
+      "url": "https://apex-ocean.gbonjack.chatgpt.site/",
+      "terms": [
+        "evolution",
+        "survival",
+        "ecosystems",
+        "gbonjack"
+      ],
+      "name": "APEX",
+      "place": "Open ocean",
+      "maker": "Gilad Bonjack",
+      "checked": "2026-12-27",
+      "summary": "Start as a tiny fish and evolve through ten stages to become a leviathan",
+      "sources": [
+        "https://x.com/gbonjack/status/2134321205784269214"
+      ],
+      "modes": [
+        "Swim",
+        "Survive"
+      ],
+      "post": "https://x.com/gbonjack/status/2134321205784269214",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/gbonjack/status/2134321205784269214"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "38756173824a",
+      "url": "https://glittering-pithivier-8c1e44.netlify.app/",
+      "terms": [
+        "クリスマスマーケット散策",
+        "Christmas Market",
+        "mulled wine",
+        "e_natsui"
+      ],
+      "name": "Adventsmarkt",
+      "place": "Christmas market",
+      "maker": "夏井えぬ",
+      "checked": "2026-12-27",
+      "summary": "Walk among the Christmas stalls, pick up a sausage and look beneath the tree",
+      "sources": [
+        "https://x.com/e_natsui/status/2136071761200554291"
+      ],
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "post": "https://x.com/e_natsui/status/2136071761200554291",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/e_natsui/status/2136071761200554291"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "650ca7557887",
+      "url": "https://xueliu-mahjong-lite.yyd3356533.chatgpt.site/",
+      "terms": [
+        "血流麻将",
+        "HIHIHI",
+        "tiles",
+        "hihihijinzhao"
+      ],
+      "name": "Sichuan Bloodflow Mahjong",
+      "place": "Summer courtyard",
+      "maker": "hihihi",
+      "checked": "2026-12-27",
+      "summary": "Play Sichuan mahjong at a courtyard table",
+      "sources": [
+        "https://x.com/hihihijinzhao/status/2128635664640209106"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "multi": true,
+      "post": "https://x.com/hihihijinzhao/status/2128635664640209106",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hihihijinzhao/status/2128635664640209106"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "2b209c24f2f2",
+      "url": "https://astra-souls.omniaptus.chatgpt.site/",
+      "terms": [
+        "co-op",
+        "zombies",
+        "omniaptus"
+      ],
+      "name": "Astra Souls",
+      "place": "Zombie arena",
+      "maker": "Ekin K",
+      "checked": "2026-12-27",
+      "summary": "Face zombie waves with up to four players and upgrade weapons between encounters",
+      "sources": [
+        "https://x.com/omniaptus/status/2134764997440094602"
+      ],
+      "modes": [
+        "Survive",
+        "Combat"
+      ],
+      "model": "GPT-6.3 Astra",
+      "multi": true,
+      "post": "https://x.com/omniaptus/status/2134764997440094602",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/omniaptus/status/2134764997440094602"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d3a2c50e598b",
+      "url": "https://ascend8.vercel.app/",
+      "terms": [
+        "parkour",
+        "martial arts",
+        "PvP",
+        "azurebn"
+      ],
+      "name": "Hidden Dragon",
+      "place": "Hong Kong",
+      "maker": "Ben Cheung",
+      "country": "China",
+      "checked": "2026-12-27",
+      "summary": "Cross rooftops and fight kung fu bosses in a city inspired by Hong Kong",
+      "sources": [
+        "https://x.com/azurebn/status/2127660765473583566"
+      ],
+      "modes": [
+        "Run",
+        "Combat"
+      ],
+      "model": "Claude",
+      "multi": true,
+      "post": "https://x.com/azurebn/status/2127660765473583566",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/azurebn/status/2127660765473583566"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "f3728cc74d11",
+      "url": "https://lumi.czzz.xyz/",
+      "terms": [
+        "虫群终结者",
+        "LUMI",
+        "roguelike",
+        "clyy115"
+      ],
+      "name": "Swarm Terminator",
+      "place": "Pixel arena",
+      "maker": "Old Chen",
+      "checked": "2026-12-27",
+      "summary": "Take on swarms in a top-down pixel shooter",
+      "sources": [
+        "https://x.com/clyy115/status/2117539201331954100"
+      ],
+      "modes": [
+        "Combat",
+        "Survive"
+      ],
+      "phone": "touch",
+      "post": "https://x.com/clyy115/status/2117539201331954100",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/clyy115/status/2117539201331954100"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "63e9ec9b2676",
+      "url": "https://rikinshah787.github.io/the-pile/",
+      "terms": [
+        "Blender",
+        "Rikin_786"
+      ],
+      "name": "The Pile",
+      "place": "Clay tower",
+      "maker": "Rikin Shah",
+      "checked": "2026-12-27",
+      "summary": "Outlast eleven rivals as fallen players form the clay tower under your feet",
+      "sources": [
+        "https://x.com/Rikin_786/status/2135155541597213136"
+      ],
+      "modes": [
+        "Jump",
+        "Survive"
+      ],
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "controls": "Move with WASD and jump with Space.",
+      "post": "https://x.com/Rikin_786/status/2135155541597213136",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Rikin_786/status/2135155541597213136"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "921cf280aff6",
+      "url": "https://rakeshreddy06.github.io/river-lab/",
+      "terms": [
+        "river physics",
+        "sandbox",
+        "rakeshchintu006"
+      ],
+      "name": "River Lab",
+      "place": "Watershed",
+      "maker": "rakeshreddy06",
+      "checked": "2026-12-27",
+      "summary": "Reshape a watershed and watch water change course around the new terrain",
+      "sources": [
+        "https://github.com/rakeshreddy06/river-lab",
+        "https://x.com/rakeshchintu006/status/2126426636170260802"
+      ],
+      "modes": [
+        "Simulate"
+      ],
+      "repo": "https://github.com/rakeshreddy06/river-lab",
+      "post": "https://x.com/rakeshchintu006/status/2126426636170260802",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/rakeshreddy06/river-lab"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "5e95ea682596",
+      "url": "https://dumbluck.pages.dev/",
+      "terms": [
+        "co-op",
+        "hitmen",
+        "nullflaw"
+      ],
+      "name": "Dumb Luck",
+      "place": "Covert missions",
+      "maker": "Ivan",
+      "checked": "2026-12-27",
+      "summary": "Team up with three friends to make every mishap look like an accident",
+      "sources": [
+        "https://x.com/nullflaw/status/2136230537778049200"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "post": "https://x.com/nullflaw/status/2136230537778049200",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/nullflaw/status/2136230537778049200"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "b21bc6c5ddbc",
+      "url": "https://playgama.com/sandbox/game/itnsz7nuwxxrvk",
+      "terms": [
+        "idle",
+        "merge",
+        "smash"
+      ],
+      "name": "Pickmerge",
+      "place": "Mine",
+      "maker": "garuels",
+      "checked": "2026-12-27",
+      "summary": "Mine resources and merge items to fight bosses",
+      "sources": [
+        "https://x.com/garuels/status/2125905914913812953"
+      ],
+      "modes": [
+        "Manage"
+      ],
+      "post": "https://x.com/garuels/status/2125905914913812953",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/garuels/status/2125905914913812953"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e2ec04782157",
+      "url": "https://ripplepool.app/",
+      "terms": [
+        "calm mode",
+        "physics",
+        "michaelirizarry"
+      ],
+      "name": "Ripple Pool",
+      "place": "Puzzle pool",
+      "maker": "Michael Dennis",
+      "checked": "2026-12-27",
+      "summary": "Pull back, release and merge colors in a daily physics puzzle",
+      "sources": [
+        "https://x.com/michaelirizarry/status/2107950053323378957"
+      ],
+      "modes": [
+        "Solve"
+      ],
+      "model": "Claude Opus 5.5",
+      "controls": "Drag from an empty spot and release.",
+      "post": "https://x.com/michaelirizarry/status/2107950053323378957",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/michaelirizarry/status/2107950053323378957"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a2c2ecb70bbe",
+      "url": "https://playvoltane.com/",
+      "terms": [
+        "RC cars",
+        "WebGPU",
+        "split screen"
+      ],
+      "name": "Voltane",
+      "place": "Maplewood",
+      "maker": "u/MacXou34",
+      "checked": "2026-12-27",
+      "summary": "Race remote-controlled cars through gardens, an attic and a bowling alley in the open beta",
+      "sources": [
+        "https://www.reddit.com/r/threejs/comments/1ya6nc2/voltane_an_rc_racing_game_built_on_threejs_webgpu/",
+        "https://amusehall.com/games/voltane/",
+        "https://playvoltane.com/play/?lang=en"
+      ],
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "controls": "Drive with the arrows, Space to brake and Shift for nitro. Supports touch and controllers.",
+      "phone": "touch",
+      "post": "https://www.reddit.com/r/threejs/comments/1ya6nc2/voltane_an_rc_racing_game_built_on_threejs_webgpu/",
+      "evidence": {
+        "kind": "post",
+        "url": "https://www.reddit.com/r/threejs/comments/1ya6nc2/voltane_an_rc_racing_game_built_on_threejs_webgpu/"
+      },
+      "model": "Claude Opus 5.5",
+      "multi": true,
+      "added": "2026-12-27"
+    },
+    {
+      "id": "884c82e23865",
+      "url": "https://suzucity.netlify.app/",
+      "terms": [
+        "Ocean Strip",
+        "urban",
+        "sk_package_lab"
+      ],
+      "name": "Suzu City King",
+      "place": "Suzu City",
+      "maker": "SUZUKEN",
+      "checked": "2026-12-27",
+      "summary": "Enter the city at Ocean Strip and keep an eye on your hunger as you explore",
+      "sources": [
+        "https://x.com/sk_package_lab/status/2126560479317569605"
+      ],
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "phone": "touch",
+      "post": "https://x.com/sk_package_lab/status/2126560479317569605",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sk_package_lab/status/2126560479317569605"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "54de031f192d",
+      "url": "https://osenbeiandtea.github.io/ladybug-manor/",
+      "terms": [
+        "てんとう虫の館",
+        "hidden objects",
+        "maiwai1168",
+        "osenbeiandtea"
+      ],
+      "name": "Ladybug Manor",
+      "place": "Country manor",
+      "maker": "FILWEN",
+      "checked": "2026-12-27",
+      "summary": "Find three ladybugs in each room and search the drawers for clues to a disappearance",
+      "sources": [
+        "https://github.com/osenbeiandtea/ladybug-manor",
+        "https://x.com/maiwai1168/status/2125909924484116515",
+        "https://github.com/osenbeiandtea/ladybug-manor/blob/main/README.md"
+      ],
+      "modes": [
+        "Solve",
+        "Explore"
+      ],
+      "model": "Claude",
+      "controls": "Tap drawers and books for clues.",
+      "phone": "touch",
+      "repo": "https://github.com/osenbeiandtea/ladybug-manor",
+      "post": "https://x.com/maiwai1168/status/2125909924484116515",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/osenbeiandtea/ladybug-manor"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "dfa349e642b9",
+      "url": "https://n1tr0maverick.github.io/illegal-operation/play/",
+      "terms": [
+        "puzzle"
+      ],
+      "name": "Illegal Operation",
+      "place": "Puzzle rooms",
+      "maker": "n1tr0maverick",
+      "checked": "2026-12-27",
+      "summary": "Explore and solve puzzles from a first-person perspective",
+      "sources": [
+        "https://github.com/n1tr0maverick/illegal-operation",
+        "https://x.com/n1tr0maverick/status/2135166613783785785",
+        "https://github.com/n1tr0maverick/illegal-operation/commit/34c42e8b96c95669d0180bbb6a7a97adbb005acb"
+      ],
+      "modes": [
+        "Solve"
+      ],
+      "model": "Claude Opus 5.6",
+      "repo": "https://github.com/n1tr0maverick/illegal-operation",
+      "post": "https://x.com/n1tr0maverick/status/2135166613783785785",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/n1tr0maverick/illegal-operation"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9c997ac7c8f6",
+      "url": "https://afrispace-three.vercel.app/",
+      "terms": [
+        "lunar landing",
+        "space flight",
+        "IbnHassaneD"
+      ],
+      "name": "AFRISPACE",
+      "place": "Earth and Moon",
+      "maker": "Sadou Jallow",
+      "checked": "2026-12-27",
+      "summary": "Launch into orbit, land on the Moon and bring the spacecraft back to Earth",
+      "sources": [
+        "https://x.com/IbnHassaneD/status/2133632537776038278"
+      ],
+      "modes": [
+        "Fly",
+        "Orbit"
+      ],
+      "post": "https://x.com/IbnHassaneD/status/2133632537776038278",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/IbnHassaneD/status/2133632537776038278"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "f5c2c6184b65",
+      "url": "https://flappy-car.xiaoke.ai/",
+      "terms": [
+        "像素飞车",
+        "Flappy Roadster",
+        "liuzhao_666",
+        "liuzhao1225"
+      ],
+      "name": "Flappy Car",
+      "place": "Obstacle course",
+      "maker": "Zhao Liu",
+      "checked": "2026-12-27",
+      "summary": "Boost a flying car through one gap at a time to earn a medal",
+      "sources": [
+        "https://github.com/liuzhao1225/flappy-car",
+        "https://x.com/liuzhao_666/status/2112975356588363794"
+      ],
+      "modes": [
+        "Fly"
+      ],
+      "controls": "Tap or press Space to boost.",
+      "phone": "touch",
+      "repo": "https://github.com/liuzhao1225/flappy-car",
+      "post": "https://x.com/liuzhao_666/status/2112975356588363794",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/liuzhao1225/flappy-car"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "47405379ee9a",
+      "url": "https://shadow-protocolnt23.vercel.app/",
+      "terms": [
+        "FPS",
+        "shooter",
+        "NalinTuscano"
+      ],
+      "name": "Shadow Protocol",
+      "place": "Tactical arena",
+      "maker": "Nalin Tuscano",
+      "checked": "2026-12-27",
+      "summary": "Enter a tactical first-person shooter in 3D",
+      "sources": [
+        "https://x.com/NalinTuscano/status/2134229507393601647"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "Gemini",
+      "post": "https://x.com/NalinTuscano/status/2134229507393601647",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/NalinTuscano/status/2134229507393601647"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "17da068e1c90",
+      "url": "https://sueno-en-numeros.pages.dev/",
+      "terms": [
+        "Sueno en Numeros",
+        "life simulation",
+        "ApaferX"
+      ],
+      "name": "Sueño en Números",
+      "place": "United States",
+      "maker": "Aris Paula",
+      "checked": "2026-12-27",
+      "summary": "Navigate a first year in the US, from getting a phone to opening a business",
+      "sources": [
+        "https://x.com/ApaferX/status/2122621140346556849"
+      ],
+      "modes": [
+        "Simulate"
+      ],
+      "model": "Claude Fable 5.2",
+      "post": "https://x.com/ApaferX/status/2122621140346556849",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ApaferX/status/2122621140346556849"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e3cc09811c2c",
+      "url": "https://game-live.unseenseven.com/",
+      "terms": [
+        "Unseen Seven",
+        "Veinreader",
+        "Unseenseven",
+        "Unseensevenx"
+      ],
+      "name": "Sunfall: The One World",
+      "place": "Gold Country",
+      "maker": "Unseenseven",
+      "checked": "2026-12-27",
+      "summary": "Visit a changing desert landscape in the persistent multiplayer world of Veinreader",
+      "sources": [
+        "https://x.com/Unseensevenx/status/2134297613021401106"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "multi": true,
+      "post": "https://x.com/Unseensevenx/status/2134297613021401106",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Unseensevenx/status/2134297613021401106"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "c58702982cac",
+      "url": "https://kawdie.itch.io/siggis-pack",
+      "terms": [
+        "dog",
+        "auto-battler",
+        "pixel art"
+      ],
+      "name": "Siggi’s Pack",
+      "place": "Dog park",
+      "maker": "Kawdie",
+      "checked": "2026-12-27",
+      "summary": "Help an Icelandic sheepdog and his pack hunt down a rogue vacuum",
+      "sources": [
+        "https://x.com/Kawdie/status/2136296872260096025"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "phone": "touch",
+      "post": "https://x.com/Kawdie/status/2136296872260096025",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Kawdie/status/2136296872260096025"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "428dd2e5c7ca",
+      "url": "https://tinsel-line.vercel.app/",
+      "terms": [
+        "railway",
+        "Elizabeth line",
+        "District line",
+        "AbdulSonaike"
+      ],
+      "name": "The Tinsel Line",
+      "place": "London",
+      "maker": "Abdulhamid Sonaike",
+      "country": "United Kingdom",
+      "checked": "2026-12-27",
+      "summary": "Dodge oncoming trains on a Christmas Eve run from London Bridge to Charing Cross",
+      "sources": [
+        "https://x.com/AbdulSonaike/status/2136036863639007625"
+      ],
+      "modes": [
+        "Run",
+        "Train"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Use the arrow keys or swipe. Go up to jump and down to slide.",
+      "phone": "touch",
+      "post": "https://x.com/AbdulSonaike/status/2136036863639007625",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/AbdulSonaike/status/2136036863639007625"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a662f33b22a8",
+      "url": "https://behanzin-weld.vercel.app/",
+      "terms": [
+        "Behanzin",
+        "Benin",
+        "camel_dagbegnon"
+      ],
+      "name": "Gbéhanzin: Le Royaume en guerre",
+      "place": "Kingdom of Dahomey",
+      "maker": "Camel Dagbegnon",
+      "checked": "2026-12-27",
+      "summary": "Defend the kingdom of Béhanzin in a historical strategy game",
+      "sources": [
+        "https://x.com/camel_dagbegnon/status/2115858360348049645"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "post": "https://x.com/camel_dagbegnon/status/2115858360348049645",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/camel_dagbegnon/status/2115858360348049645"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "34f9872e3659",
+      "url": "https://brl.jogable.dev/",
+      "terms": [
+        "GTA Brasileiro",
+        "Brazil",
+        "coastal",
+        "JSolderaAI"
+      ],
+      "name": "BRL Underground",
+      "place": "Estrela do Mar",
+      "maker": "Jonathan Soldera",
+      "checked": "2026-12-27",
+      "summary": "Drive from hillside streets to the port and beach of a fictional Brazilian city",
+      "sources": [
+        "https://x.com/JSolderaAI/status/2134413570133877039"
+      ],
+      "modes": [
+        "Drive"
+      ],
+      "post": "https://x.com/JSolderaAI/status/2134413570133877039",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/JSolderaAI/status/2134413570133877039"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e64ce7920d83",
+      "url": "https://kim0.github.io/ppong/",
+      "terms": [
+        "pong",
+        "physics",
+        "ak_kim0"
+      ],
+      "name": "Plasma Pong",
+      "place": "Fluid court",
+      "maker": "kim0",
+      "checked": "2026-12-27",
+      "summary": "Fire jets from a paddle to pull the ball in or blast it across a liquid court",
+      "sources": [
+        "https://github.com/kim0/ppong",
+        "https://x.com/ak_kim0/status/2127394010389954874"
+      ],
+      "modes": [
+        "Sport"
+      ],
+      "repo": "https://github.com/kim0/ppong",
+      "post": "https://x.com/ak_kim0/status/2127394010389954874",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/kim0/ppong"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "5004a94ad5c2",
+      "url": "https://pesca.pedrovieira.cc/",
+      "terms": [
+        "pixel fishing",
+        "Pescar",
+        "pixel art",
+        "cap_areia_dev"
+      ],
+      "name": "Recanto da Lagoa",
+      "place": "Costa da Lagoa",
+      "maker": "Capitão de Areia",
+      "checked": "2026-12-27",
+      "summary": "Cast a line and time the strike to fill an aquarium with different species",
+      "sources": [
+        "https://x.com/cap_areia_dev/status/2135412939150799339"
+      ],
+      "modes": [
+        "Fish"
+      ],
+      "controls": "Select Pescar to cast. Watch for the pulse and choose Puxe to reel in.",
+      "post": "https://x.com/cap_areia_dev/status/2135412939150799339",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/cap_areia_dev/status/2135412939150799339"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d800aed5007a",
+      "url": "https://ttak-stop.web.app/",
+      "terms": [
+        "딱 멈춰",
+        "timing",
+        "uksangbak"
+      ],
+      "name": "Ttak Stop",
+      "place": "Timing challenge",
+      "maker": "유스비",
+      "checked": "2026-12-27",
+      "summary": "Stop the moving bars at the right moment to beat your score",
+      "sources": [
+        "https://x.com/uksangbak/status/2108112714317086785"
+      ],
+      "modes": [
+        "Rhythm"
+      ],
+      "post": "https://x.com/uksangbak/status/2108112714317086785",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/uksangbak/status/2108112714317086785"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "c3e59f6a37d9",
+      "url": "https://abyss.wujiegames.com/",
+      "terms": [
+        "深淵房間",
+        "roguelite",
+        "dungeon",
+        "p0terfgggikk"
+      ],
+      "name": "Abyss Rooms",
+      "place": "Underground rooms",
+      "maker": "peter322930-wq",
+      "checked": "2026-12-27",
+      "summary": "Clear rooms, collect relics and decide when to take the crystals and leave",
+      "sources": [
+        "https://github.com/peter322930-wq/abyss-rooms",
+        "https://x.com/p0terfgggikk/status/2129004195445420360",
+        "https://github.com/peter322930-wq/abyss-rooms/blob/main/README.md"
+      ],
+      "modes": [
+        "Combat",
+        "Explore"
+      ],
+      "model": "Claude",
+      "multi": true,
+      "phone": "touch",
+      "repo": "https://github.com/peter322930-wq/abyss-rooms",
+      "post": "https://x.com/p0terfgggikk/status/2129004195445420360",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/peter322930-wq/abyss-rooms/blob/d5d7b4830497639e40a2e997faa7f0eafea56788/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/peter322930-wq/abyss-rooms"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "85af8c3216e2",
+      "url": "https://simplemonsterslay.tomatobouningen.workers.dev/",
+      "terms": [
+        "monster hunter",
+        "tomatostickman"
+      ],
+      "name": "Simple Monster Slay",
+      "place": "Monster arena",
+      "maker": "トマト農園",
+      "checked": "2026-12-27",
+      "summary": "Fight monsters in an action game designed for a phone",
+      "sources": [
+        "https://x.com/tomatostickman/status/2116098106307793398"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "Claude",
+      "phone": "touch",
+      "post": "https://x.com/tomatostickman/status/2116098106307793398",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tomatostickman/status/2116098106307793398"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "7ef36e8a7150",
+      "url": "https://sangcodex.github.io/Windpost/",
+      "terms": [
+        "风栖邮湾",
+        "lakeside",
+        "aixiasang"
+      ],
+      "name": "Windpost",
+      "place": "Lakeside town",
+      "maker": "sangcodex",
+      "checked": "2026-12-27",
+      "summary": "Explore a lakeside town in a Unity WebGL sandbox",
+      "sources": [
+        "https://github.com/sangcodex/Windpost",
+        "https://x.com/aixiasang/status/2136803420547809433"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "repo": "https://github.com/sangcodex/Windpost",
+      "post": "https://x.com/aixiasang/status/2136803420547809433",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/sangcodex/Windpost"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "dc3d49e32702",
+      "url": "https://glasswave-delta.vercel.app/",
+      "terms": [
+        "surfing",
+        "Hawaii",
+        "Oahu",
+        "aj_vs_tech"
+      ],
+      "name": "Glasswave",
+      "place": "Banzai Pipeline",
+      "maker": "AJvsTech",
+      "country": "United States",
+      "center": [
+        21.665,
+        -158.05
+      ],
+      "checked": "2026-12-27",
+      "summary": "Carve across the wave, launch into the air and ride through the barrel",
+      "sources": [
+        "https://x.com/aj_vs_tech/status/2136909887758344553"
+      ],
+      "modes": [
+        "Surf"
+      ],
+      "post": "https://x.com/aj_vs_tech/status/2136909887758344553",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/aj_vs_tech/status/2136909887758344553"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a756a9c2e666",
+      "url": "https://djai32521.github.io/Neon_Tennis/",
+      "terms": [
+        "네온 테니스",
+        "arcade",
+        "djai3252",
+        "djai32521"
+      ],
+      "name": "Neon Tennis",
+      "place": "Tennis court",
+      "maker": "DigitalJoyAI",
+      "checked": "2026-12-27",
+      "summary": "Face a rival and keep a rally going on a neon court",
+      "sources": [
+        "https://github.com/djai32521/Neon_Tennis",
+        "https://x.com/djai3252/status/2135935471394152566",
+        "https://github.com/djai32521/Neon_Tennis/commit/389265b61a7d411e4e5d257ae879fa0805ecf092"
+      ],
+      "modes": [
+        "Sport"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Start a match and press Space to begin.",
+      "repo": "https://github.com/djai32521/Neon_Tennis",
+      "post": "https://x.com/djai3252/status/2135935471394152566",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/djai32521/Neon_Tennis"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "8c3d54583ddd",
+      "url": "https://djai32521.github.io/Find_The_Zoo_Keeper/",
+      "terms": [
+        "사육사를 찾아라",
+        "hidden object",
+        "zookeeper",
+        "djai3252",
+        "djai32521"
+      ],
+      "name": "Find the Zoo Keeper",
+      "place": "Zoo",
+      "maker": "DigitalJoyAI",
+      "checked": "2026-12-27",
+      "summary": "Spot the keeper in a pixel-art zoo before your opponent does",
+      "sources": [
+        "https://github.com/djai32521/Find_The_Zoo_Keeper",
+        "https://x.com/djai3252/status/2135933232143348213",
+        "https://github.com/djai32521/Find_The_Zoo_Keeper/commit/8ca77f329e234520b0380171a8dbae7a1f3ec76c"
+      ],
+      "modes": [
+        "Solve"
+      ],
+      "model": "Claude Opus 5.6",
+      "repo": "https://github.com/djai32521/Find_The_Zoo_Keeper",
+      "post": "https://x.com/djai3252/status/2135933232143348213",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/djai32521/Find_The_Zoo_Keeper"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "69e96a1985f8",
+      "url": "https://runtimeterror-dev.github.io/astra-11/",
+      "terms": [
+        "astra-11",
+        "ray tracing",
+        "space",
+        "runtimeTerror-dev"
+      ],
+      "name": "ASTRA XX: Black Hole",
+      "place": "Black hole",
+      "maker": "runtimeTerror-dev and userpx1",
+      "checked": "2026-12-27",
+      "summary": "Fly around a black hole in a flight-mode adaptation of Astra 11",
+      "sources": [
+        "https://github.com/runtimeTerror-dev/astra-11",
+        "https://github.com/runtimeTerror-dev/astra-11/blob/main/README.md"
+      ],
+      "modes": [
+        "Fly",
+        "Orbit"
+      ],
+      "model": "GPT-6.3 Astra",
+      "repo": "https://github.com/runtimeTerror-dev/astra-11",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/runtimeTerror-dev/astra-11"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "3b0cecf47eb1",
+      "url": "https://paa.authorjameseldridge.com/",
+      "terms": [
+        "Hawaii",
+        "Pa'a",
+        "Eel sushi"
+      ],
+      "name": "Paʻa the Eel: The Pacific Chronicles",
+      "place": "Hawaiian lagoon",
+      "maker": "James Eldridge",
+      "checked": "2026-12-27",
+      "summary": "Swim through a Hawaiian lagoon as Paʻa the eel",
+      "sources": [
+        "https://www.authorjameseldridge.com/"
+      ],
+      "modes": [
+        "Swim"
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://www.authorjameseldridge.com/"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "30c6a41b971d",
+      "url": "https://kerem-turhan.github.io/fall-up/",
+      "terms": [
+        "car",
+        "driving"
+      ],
+      "name": "Fall Up",
+      "place": "Driving course",
+      "maker": "kerem-turhan",
+      "checked": "2026-12-27",
+      "summary": "Dodge a dragon and launch off a ramp into an upside-down world",
+      "sources": [
+        "https://github.com/kerem-turhan/fall-up"
+      ],
+      "modes": [
+        "Drive"
+      ],
+      "repo": "https://github.com/kerem-turhan/fall-up",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/kerem-turhan/fall-up"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "776ec4ebb554",
+      "url": "https://cosmomap.org/app/",
+      "terms": [
+        "Skymap",
+        "astronomy",
+        "WebGPU",
+        "rulkens"
+      ],
+      "name": "CosmoMap",
+      "place": "Observable universe",
+      "maker": "Alexander Rulkens",
+      "checked": "2026-12-27",
+      "summary": "Fly from Earth past the planets to the edge of the observable universe",
+      "sources": [
+        "https://github.com/rulkens/cosmomap"
+      ],
+      "modes": [
+        "Fly",
+        "Orbit"
+      ],
+      "controls": "Use Command+K to jump to a named object. Requires WebGPU.",
+      "repo": "https://github.com/rulkens/cosmomap",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/rulkens/cosmomap/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/rulkens/cosmomap"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "16e32ceef9fa",
+      "url": "https://zicore.github.io/swash/",
+      "terms": [
+        "sandbox",
+        "WebGPU"
+      ],
+      "name": "Swash",
+      "place": "Beach",
+      "maker": "Zicore",
+      "checked": "2026-12-27",
+      "summary": "Walk the beach, dig in the sand and throw objects into the surf",
+      "sources": [
+        "https://github.com/Zicore/swash",
+        "https://github.com/Zicore/swash/commit/a49e83740b885503ba84bf5257f8000ecdcfe8ed"
+      ],
+      "modes": [
+        "Walk",
+        "Simulate"
+      ],
+      "model": "Claude Opus 5.5",
+      "controls": "Walk and dig with keyboard or touch. Hold Tab for tools. Requires WebGPU.",
+      "phone": "touch",
+      "repo": "https://github.com/Zicore/swash",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Zicore/swash/blob/339d120f44c268ef43c3d9b30b94b7cc63fcadc8/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Zicore/swash"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "3aaa3f6ae115",
+      "url": "https://spawnite.com/games/too-close",
+      "terms": [
+        "Pixel369",
+        "storm chasing",
+        "trucks"
+      ],
+      "name": "Too Close",
+      "place": "Tornado alley",
+      "maker": "David Zarinski",
+      "checked": "2026-12-27",
+      "summary": "Chase a tornado in a truck and score more points the closer you get without being thrown",
+      "sources": [
+        "https://x.com/Pixel369/status/2135591660533002438",
+        "https://github.com/spawnite/arcade/tree/main/too-close",
+        "https://browsergaming.com/games/too-close/"
+      ],
+      "modes": [
+        "Drive",
+        "Survive"
+      ],
+      "controls": "Play alone with computer opponents or invite friends to a private match. Touch and gamepads are supported.",
+      "phone": "touch",
+      "post": "https://x.com/Pixel369/status/2135591660533002438",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Pixel369/status/2135591660533002438"
+      },
+      "model": "Claude",
+      "multi": true,
+      "added": "2026-12-27"
+    },
+    {
+      "id": "4dd2d9474f20",
+      "url": "https://psycho-dvrk.itch.io/leviatan",
+      "terms": [
+        "Leviatan",
+        "moving city",
+        "psycho_dvrk"
+      ],
+      "name": "Leviatán: Ciudad Ambulante",
+      "place": "Hostile planet",
+      "maker": "Psycho Dvrk",
+      "checked": "2026-12-27",
+      "summary": "Pilot a walking city across a hostile planet",
+      "sources": [
+        "https://x.com/psycho_dvrk/status/2105995787499114584"
+      ],
+      "modes": [
+        "Operate",
+        "Survive"
+      ],
+      "controls": "Use a computer to play the browser prototype.",
+      "phone": "desktop",
+      "post": "https://x.com/psycho_dvrk/status/2105995787499114584",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/psycho_dvrk/status/2105995787499114584"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "23830bca57f3",
+      "url": "https://crashterra.vercel.app/",
+      "terms": [
+        "survival",
+        "first person",
+        "iamchuck504"
+      ],
+      "name": "Crashterra: Last Survivor",
+      "place": "Crater",
+      "maker": "Chuck",
+      "checked": "2026-12-27",
+      "summary": "Survive waves of enemies in a crater and reach the beacon uplink",
+      "sources": [
+        "https://x.com/iamchuck504/status/2128704731690512676"
+      ],
+      "modes": [
+        "Survive",
+        "Combat"
+      ],
+      "post": "https://x.com/iamchuck504/status/2128704731690512676",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/iamchuck504/status/2128704731690512676"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d51941bdc597",
+      "url": "https://opengame.io/g/ed929itaj3",
+      "terms": [
+        "OpenGame",
+        "squad"
+      ],
+      "name": "Beyond Death",
+      "place": "Battlefield",
+      "maker": "Scribblor",
+      "checked": "2026-12-27",
+      "summary": "Play cards to decide which of five soldiers make it back from battle",
+      "sources": [
+        "https://x.com/scribblor/status/2133921347881545919"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "post": "https://x.com/scribblor/status/2133921347881545919",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/scribblor/status/2133921347881545919"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "2060157afa1c",
+      "url": "https://guerradelcentavo.com/",
+      "terms": [
+        "bus",
+        "passengers",
+        "Sebastian_Parra"
+      ],
+      "name": "Guerra del Centavo",
+      "place": "City bus route",
+      "maker": "Sebastian Parra",
+      "checked": "2026-12-27",
+      "summary": "Pick up passengers, collect fares and stop when the bell rings",
+      "sources": [
+        "https://x.com/Sebastian_Parra/status/2128964170251124930"
+      ],
+      "modes": [
+        "Drive",
+        "Transit"
+      ],
+      "post": "https://x.com/Sebastian_Parra/status/2128964170251124930",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Sebastian_Parra/status/2128964170251124930"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "81c55882048f",
+      "url": "https://boss-ko.pages.dev/",
+      "terms": [
+        "Anthropic",
+        "satire",
+        "youtubedubbing"
+      ],
+      "name": "Boss KO!",
+      "place": "Appeals arena",
+      "maker": "李志博",
+      "checked": "2026-12-27",
+      "summary": "Take on a final boss in a parody of the Claude ban appeal process",
+      "sources": [
+        "https://x.com/youtubedubbing/status/2134294223012929589"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "post": "https://x.com/youtubedubbing/status/2134294223012929589",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/youtubedubbing/status/2134294223012929589"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d8602a756a06",
+      "url": "https://waterinfor.github.io/Game-PING_PONG/web/",
+      "terms": [
+        "乒乓球挑战",
+        "brick breaker",
+        "GuidLinux"
+      ],
+      "name": "PING-PONG: Circular Brick Challenge",
+      "place": "Circular arena",
+      "maker": "waterinfor",
+      "checked": "2026-12-27",
+      "summary": "Break bricks with a paddle around the edge of a circular court",
+      "sources": [
+        "https://github.com/waterinfor/Game-PING_PONG",
+        "https://x.com/GuidLinux/status/2120141738363035696"
+      ],
+      "modes": [
+        "Solve",
+        "Sport"
+      ],
+      "repo": "https://github.com/waterinfor/Game-PING_PONG",
+      "post": "https://x.com/GuidLinux/status/2120141738363035696",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/waterinfor/Game-PING_PONG/blob/9bbb3f561c76b3442d8d3fdf8cd56744eea9684a/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/waterinfor/Game-PING_PONG"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "43e17c03a4cf",
+      "url": "https://11i.xyz/vectornox/afterglow-the-dawn-chorus",
+      "terms": [
+        "eight letters",
+        "iuiu"
+      ],
+      "name": "Afterglow: The Dawn Chorus",
+      "place": "Star bridge",
+      "maker": "vectornox",
+      "checked": "2026-12-27",
+      "summary": "Join two foxes on a bridge of stars in a multiplayer arcade game",
+      "sources": [
+        "https://x.com/vectornox/status/2134564393744814337"
+      ],
+      "modes": [
+        "Arcade"
+      ],
+      "multi": true,
+      "post": "https://x.com/vectornox/status/2134564393744814337",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/vectornox/status/2134564393744814337"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "be3c100ded72",
+      "url": "https://joburg-street-walk.vercel.app/",
+      "terms": [
+        "Joburg",
+        "Jozi",
+        "FredandRods"
+      ],
+      "name": "Joburg Street Walk",
+      "place": "Johannesburg",
+      "maker": "Fred & Rods",
+      "country": "South Africa",
+      "center": [
+        -26.204,
+        28.047
+      ],
+      "checked": "2026-12-27",
+      "summary": "Walk through a small part of Johannesburg that doubles as a creator’s portfolio",
+      "sources": [
+        "https://x.com/FredandRods/status/2136943449467494577"
+      ],
+      "modes": [
+        "Walk"
+      ],
+      "post": "https://x.com/FredandRods/status/2136943449467494577",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/FredandRods/status/2136943449467494577"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e81075144226",
+      "url": "https://crown-willow-26.pages.dev/?src=x",
+      "terms": [
+        "batting",
+        "six-ball challenge",
+        "drkvctr"
+      ],
+      "name": "Crown Willow 26",
+      "place": "Cricket pitch",
+      "maker": "Dark Vector Cognition",
+      "checked": "2026-12-27",
+      "summary": "Chase 12 runs in six balls with two wickets in the playable cricket demo",
+      "sources": [
+        "https://x.com/drkvctr/status/2136153639337009546"
+      ],
+      "modes": [
+        "Sport"
+      ],
+      "controls": "Select Play Match on a computer.",
+      "phone": "desktop",
+      "post": "https://x.com/drkvctr/status/2136153639337009546",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/drkvctr/status/2136153639337009546"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "271b31f767ed",
+      "url": "https://juniorvazprof-lgtm.github.io/Miniplanet/mini-planet.html",
+      "terms": [
+        "Mini Planet zombies",
+        "Zona Gelada",
+        "scrutonfilo"
+      ],
+      "name": "Little Planet 3D",
+      "place": "Mini planet",
+      "maker": "AIByteCrafter",
+      "checked": "2026-12-27",
+      "summary": "Hold off waves of zombies on a tiny planet",
+      "sources": [
+        "https://x.com/scrutonfilo/status/2131748101949903080"
+      ],
+      "modes": [
+        "Survive"
+      ],
+      "post": "https://x.com/scrutonfilo/status/2131748101949903080",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/scrutonfilo/status/2131748101949903080"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "ce0444610317",
+      "url": "https://airulesyou.win/",
+      "terms": [
+        "AI统治用户",
+        "roguelike",
+        "Ozp_sound"
+      ],
+      "name": "AI Rules You",
+      "place": "Block world",
+      "maker": "Kuji",
+      "checked": "2026-12-27",
+      "summary": "Choose an AI character and collect upgrades as waves of monsters attack",
+      "sources": [
+        "https://x.com/Ozp_sound/status/2115270326074675548"
+      ],
+      "modes": [
+        "Survive",
+        "Combat"
+      ],
+      "phone": "touch",
+      "post": "https://x.com/Ozp_sound/status/2115270326074675548",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Ozp_sound/status/2115270326074675548"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "add561bda338",
+      "url": "https://quimmedes.github.io/tidebloom/",
+      "terms": [
+        "tidebloom",
+        "quimedesu"
+      ],
+      "name": "Cookie Hunter",
+      "place": "Cookie Hunter",
+      "maker": "Ark",
+      "checked": "2026-12-27",
+      "summary": "Try Ark’s Cookie Hunter in the browser",
+      "sources": [
+        "https://x.com/quimedesu/status/2135149632497836227"
+      ],
+      "modes": [
+        "Arcade"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/quimedesu/status/2135149632497836227",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/quimedesu/status/2135149632497836227"
+      },
+      "controls": "Requires WebGPU or WebGL 2.",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a549f4bad4f4",
+      "url": "https://cinderwake.io/",
+      "terms": [
+        "Emberwright",
+        "RPG",
+        "Steamfen"
+      ],
+      "name": "Cinderwake",
+      "place": "Ash Plains",
+      "maker": "u/Affectionate_Bid6719",
+      "checked": "2026-12-27",
+      "summary": "Steer a fire mage through swarms on the Ash Plains and choose new powers to survive until dawn",
+      "sources": [
+        "https://www.reddit.com/r/playmygame/comments/1xgzlto/game_title_cinderwake_a_free_survivorsstyle_arpg/",
+        "https://discourse.threejs.org/t/cinderwake-a-survivors-style-arpg-in-the-browser-three-js-webgpu-tsl/96133"
+      ],
+      "modes": [
+        "Survive",
+        "Combat"
+      ],
+      "controls": "Move with WASD or the arrows, or drag on a phone. Spells fire automatically.",
+      "phone": "touch",
+      "post": "https://www.reddit.com/r/playmygame/comments/1xgzlto/game_title_cinderwake_a_free_survivorsstyle_arpg/",
+      "evidence": {
+        "kind": "post",
+        "url": "https://www.reddit.com/r/playmygame/comments/1xgzlto/game_title_cinderwake_a_free_survivorsstyle_arpg/"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "df6c87477b56",
+      "url": "https://jogo-multiplayer-demo.onrender.com/",
+      "terms": [
+        "multiplayer demo",
+        "Portuguese",
+        "Monexpto"
+      ],
+      "name": "Meu Jogo",
+      "place": "Multiplayer arena",
+      "maker": "Mone Siri",
+      "checked": "2026-12-27",
+      "summary": "Share a room with up to four players in a Portuguese-language shooter",
+      "sources": [
+        "https://x.com/Monexpto/status/2132884433770598403"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "multi": true,
+      "controls": "Share the room code, choose a character and press Atirar to shoot. The first load can take a minute.",
+      "phone": "touch",
+      "post": "https://x.com/Monexpto/status/2132884433770598403",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Monexpto/status/2132884433770598403"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "1d74c6aa0dea",
+      "url": "https://skelgames.com/skel-worlds/bedwars",
+      "terms": [
+        "bedwars",
+        "multiplayer"
+      ],
+      "name": "Skel Worlds: Bed Wars",
+      "place": "Skel Worlds",
+      "maker": "TheBilliCreator",
+      "checked": "2026-12-27",
+      "summary": "Join friends in the browser beta of Bed Wars",
+      "sources": [
+        "https://x.com/TheBilliCreator/status/2110702251480437223"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "GPT-6.1",
+      "multi": true,
+      "post": "https://x.com/TheBilliCreator/status/2110702251480437223",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/TheBilliCreator/status/2110702251480437223"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "2c94c25555b4",
+      "url": "https://weskergs.itch.io/beat-the-clock",
+      "terms": [
+        "alarm clock",
+        "rhythm game",
+        "WeskerAlbefz"
+      ],
+      "name": "Beat the Clock",
+      "place": "Office commute",
+      "maker": "Wesker Albert Sun",
+      "checked": "2026-12-27",
+      "summary": "Time a single button through ten levels of an increasingly strange workday",
+      "sources": [
+        "https://x.com/WeskerAlbefz/status/2135565025083351249"
+      ],
+      "modes": [
+        "Rhythm"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Use one button to play through the workday.",
+      "phone": "touch",
+      "post": "https://x.com/WeskerAlbefz/status/2135565025083351249",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/WeskerAlbefz/status/2135565025083351249"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "f4175b01c240",
+      "url": "https://11i.xyz/johnkutt/hot-spud",
+      "terms": [
+        "iuiu",
+        "multiplayer",
+        "Kuttansirji"
+      ],
+      "name": "Hot Spud!",
+      "place": "Kitchen",
+      "maker": "johnkutt",
+      "checked": "2026-12-27",
+      "summary": "Pass a ticking potato between four chefs before time runs out",
+      "sources": [
+        "https://x.com/Kuttansirji/status/2134565243338813694"
+      ],
+      "modes": [
+        "Arcade"
+      ],
+      "multi": true,
+      "post": "https://x.com/Kuttansirji/status/2134565243338813694",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Kuttansirji/status/2134565243338813694"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a611d2e180de",
+      "url": "https://tidemote.com/",
+      "terms": [
+        "evolution",
+        "cellular life",
+        "tyhallada",
+        "thallada"
+      ],
+      "name": "Tidemote",
+      "place": "Digital ecosystem",
+      "maker": "Tyler Hallada",
+      "checked": "2026-12-27",
+      "summary": "Watch artificial life evolve in a WebGPU ecosystem",
+      "sources": [
+        "https://github.com/thallada/tidemote",
+        "https://x.com/tyhallada/status/2133751225753460778",
+        "https://github.com/thallada/tidemote/commit/53549aedda2bca8c97589d085a9ad8f164be0c4f"
+      ],
+      "modes": [
+        "Simulate"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Requires WebGPU.",
+      "repo": "https://github.com/thallada/tidemote",
+      "post": "https://x.com/tyhallada/status/2133751225753460778",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/thallada/tidemote"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "65be20dbbad8",
+      "url": "https://senshoshogigame.netlify.app/",
+      "terms": [
+        "戦国将棋バトル",
+        "Japanese chess",
+        "sstudioofc"
+      ],
+      "name": "Sensho Shogi",
+      "place": "Sengoku board",
+      "maker": "Studio S",
+      "checked": "2026-12-27",
+      "summary": "Set up a shogi-style battle against the computer",
+      "sources": [
+        "https://x.com/sstudioofc/status/2114017044249321757"
+      ],
+      "modes": [
+        "Strategy"
+      ],
+      "phone": "touch",
+      "post": "https://x.com/sstudioofc/status/2114017044249321757",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sstudioofc/status/2114017044249321757"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "c72e8a1ca5ab",
+      "url": "https://qomogames.com/preview",
+      "terms": [
+        "我的一方水世界",
+        "fish",
+        "PitilessRome"
+      ],
+      "name": "Aqua Life",
+      "place": "Aquarium",
+      "maker": "Rome",
+      "checked": "2026-12-27",
+      "summary": "Build a planted aquarium or a reef and watch clownfish shelter in anemones",
+      "sources": [
+        "https://x.com/PitilessRome/status/2128701305728450761"
+      ],
+      "modes": [
+        "Simulate"
+      ],
+      "post": "https://x.com/PitilessRome/status/2128701305728450761",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/PitilessRome/status/2128701305728450761"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "452f0e5b8bbd",
+      "url": "https://jsmith0475.github.io/Starwright/",
+      "terms": [
+        "space flight",
+        "engineering",
+        "drjerryasmith",
+        "jsmith0475"
+      ],
+      "name": "Starwright",
+      "place": "Launch site",
+      "maker": "Jerry Smith",
+      "checked": "2026-12-27",
+      "summary": "Build a rocket, launch it and bring the crew home",
+      "sources": [
+        "https://github.com/jsmith0475/Starwright",
+        "https://x.com/drjerryasmith/status/2123914142847549463",
+        "https://github.com/jsmith0475/Starwright/blob/main/README.md"
+      ],
+      "modes": [
+        "Fly",
+        "Simulate"
+      ],
+      "model": "Claude",
+      "repo": "https://github.com/jsmith0475/Starwright",
+      "post": "https://x.com/drjerryasmith/status/2123914142847549463",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/jsmith0475/Starwright/blob/4739a7a12052dabf6e7a00f3295c18a4e9ec579d/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/jsmith0475/Starwright"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "567b913fe199",
+      "url": "https://playsidecut.com/",
+      "terms": [
+        "snowboarding",
+        "super__regional"
+      ],
+      "name": "Sidecut",
+      "place": "Mountain slopes",
+      "maker": "Super Regional",
+      "checked": "2026-12-27",
+      "summary": "Steer a snowboard across terrain lined with trees, rails and lifts",
+      "sources": [
+        "https://x.com/super__regional/status/2136934285009723707",
+        "https://www.promptshipped.com/app/sidecut-snowboarding-browser-game-built-with-claude"
+      ],
+      "modes": [
+        "Snowboard"
+      ],
+      "controls": "Look toward the landing to steer.",
+      "post": "https://x.com/super__regional/status/2136934285009723707",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/super__regional/status/2136934285009723707"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "69d974ad7edd",
+      "url": "https://velvetwing-five-gardens.festivepause16.chatgpt.site/",
+      "terms": [
+        "thread",
+        "puzzle",
+        "holyfengoo"
+      ],
+      "name": "Velvetwing: Five Gardens",
+      "place": "Flower gardens",
+      "maker": "holyfeng",
+      "checked": "2026-12-27",
+      "summary": "Trace a path through each garden that visits every flower exactly once",
+      "sources": [
+        "https://x.com/holyfengoo/status/2135034987724546508"
+      ],
+      "modes": [
+        "Solve"
+      ],
+      "controls": "Use touch to trace a path and undo a move when needed.",
+      "phone": "touch",
+      "post": "https://x.com/holyfengoo/status/2135034987724546508",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/holyfengoo/status/2135034987724546508"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "c684cf3d9751",
+      "url": "https://as-big-as-a-page.bossxu0720.chatgpt.site/",
+      "terms": [
+        "纸的那头",
+        "drawing",
+        "BossXuStudio"
+      ],
+      "name": "As Big as a Page",
+      "place": "Sketchbook",
+      "maker": "BossXu",
+      "checked": "2026-12-27",
+      "summary": "Interact with a world made from a child’s pencil drawings",
+      "sources": [
+        "https://x.com/BossXuStudio/status/2136295139693998344"
+      ],
+      "modes": [
+        "Draw"
+      ],
+      "post": "https://x.com/BossXuStudio/status/2136295139693998344",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/BossXuStudio/status/2136295139693998344"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "1405f2ede8c3",
+      "url": "https://flxrnc.github.io/black-ice/",
+      "terms": [
+        "ice skating",
+        "winter"
+      ],
+      "name": "Black Ice",
+      "place": "Winter rink",
+      "maker": "flxrnc",
+      "checked": "2026-12-27",
+      "summary": "Follow the aurora and a glowing fox across a winter rink",
+      "sources": [
+        "https://github.com/flxrnc/black-ice",
+        "https://github.com/flxrnc/black-ice/blob/main/README.md"
+      ],
+      "modes": [
+        "Skate"
+      ],
+      "model": "Claude Opus 5.6",
+      "repo": "https://github.com/flxrnc/black-ice",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/flxrnc/black-ice"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "bce6ef71780f",
+      "url": "https://porto-ride.vercel.app/",
+      "terms": [
+        "Portugal",
+        "cycling",
+        "Douro"
+      ],
+      "name": "Porto Ride",
+      "place": "Porto",
+      "maker": "talktorobson",
+      "country": "Portugal",
+      "center": [
+        41.15,
+        -8.61
+      ],
+      "checked": "2026-12-27",
+      "summary": "Ride a bike from Ribeira toward Foz and cross the Dom Luís I Bridge",
+      "sources": [
+        "https://github.com/talktorobson/porto-ride",
+        "https://github.com/talktorobson/porto-ride/blob/main/game/index.html"
+      ],
+      "modes": [
+        "Cycle"
+      ],
+      "controls": "Steer with one thumb on a phone.",
+      "phone": "touch",
+      "repo": "https://github.com/talktorobson/porto-ride",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/talktorobson/porto-ride"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "8724d18e9b56",
+      "url": "https://ridecambridge.com/",
+      "terms": [
+        "Ride Cambridge",
+        "punting",
+        "England",
+        "cycling"
+      ],
+      "name": "Ride Around Cambridge",
+      "place": "Cambridge",
+      "maker": "abdumajid_3001",
+      "country": "United Kingdom",
+      "center": [
+        52.205,
+        0.119
+      ],
+      "checked": "2026-12-27",
+      "summary": "Cycle through Cambridge or take a punt along the River Cam",
+      "sources": [
+        "https://x.com/abdumajid_3001/status/2136543442633105584",
+        "https://ridecambridge.com/story",
+        "https://ridecambridge.com/about",
+        "https://browsergaming.com/games/ride-around-cambridge/"
+      ],
+      "modes": [
+        "Cycle",
+        "Sail"
+      ],
+      "controls": "W to pedal, A/D to steer, Shift to sprint and B for the bell. The maker tested Android Chrome.",
+      "phone": "limited",
+      "post": "https://x.com/abdumajid_3001/status/2136543442633105584",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/abdumajid_3001/status/2136543442633105584"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "40f9c76bd021",
+      "url": "https://tokelde.com/games/sky-horde/",
+      "terms": [
+        "zombie shooter"
+      ],
+      "name": "Sky Horde",
+      "place": "Island at dusk",
+      "maker": "tokelde",
+      "checked": "2026-12-27",
+      "summary": "Hold off waves of zombies as they climb out of the island at dusk",
+      "sources": [
+        "https://x.com/tokelde/status/2116623743929966709",
+        "https://www.promptshipped.com/app/sky-horde-zombie-shooter-browser-game-built-with-claude"
+      ],
+      "modes": [
+        "Survive",
+        "Combat"
+      ],
+      "controls": "Move with WASD, run with Shift, jump with Space and aim with the mouse.",
+      "post": "https://x.com/tokelde/status/2116623743929966709",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tokelde/status/2116623743929966709"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9645f6f202f6",
+      "url": "https://sunset-clash.vercel.app/",
+      "terms": [
+        "fighting",
+        "local multiplayer"
+      ],
+      "name": "Sunset Clash",
+      "place": "Sunset shrine",
+      "maker": "czarr122123",
+      "checked": "2026-12-27",
+      "summary": "Choose one of five fighters and challenge the roster or a friend on the same keyboard",
+      "sources": [
+        "https://x.com/czarr122123/status/2135106708943061141",
+        "https://vibl.io/p/sunset-clash"
+      ],
+      "modes": [
+        "Combat"
+      ],
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "controls": "Use one keyboard for a two-player match.",
+      "phone": "desktop",
+      "post": "https://x.com/czarr122123/status/2135106708943061141",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/czarr122123/status/2135106708943061141"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "180ed8a25da3",
+      "url": "https://tirri-rush.pages.dev/",
+      "terms": [
+        "New Delhi",
+        "India",
+        "tuk tuk",
+        "e-rickshaw"
+      ],
+      "name": "Tirri Rush",
+      "place": "Delhi",
+      "maker": "jha-om",
+      "country": "India",
+      "center": [
+        28.63,
+        77.22
+      ],
+      "checked": "2026-12-27",
+      "summary": "Ferry passengers from Chandni Chowk to Connaught Place in an electric rickshaw",
+      "sources": [
+        "https://github.com/jha-om/tirri-rush"
+      ],
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "controls": "W/S for the pedals and A/D to steer. Touch controls are available.",
+      "phone": "touch",
+      "repo": "https://github.com/jha-om/tirri-rush",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/jha-om/tirri-rush"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "42e418e54a0b",
+      "url": "https://app.usecrayon.ai/play/992c2130-43da-416b-a577-aed9514d3057",
+      "terms": [
+        "aniketjart",
+        "Crayon",
+        "mantas"
+      ],
+      "name": "Skywake",
+      "place": "Dawn Reef",
+      "maker": "Aniket J",
+      "checked": "2026-12-27",
+      "summary": "Fly across Dawn Reef to free trapped manta rays",
+      "sources": [
+        "https://x.com/aniketjart/status/2120378493729222700",
+        "https://ai8games.com/games/skywake/"
+      ],
+      "modes": [
+        "Fly",
+        "Explore"
+      ],
+      "controls": "Fly with WASD or the arrows and hold Shift for a boost. Touch controls are available.",
+      "phone": "touch",
+      "post": "https://x.com/aniketjart/status/2120378493729222700",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/aniketjart/status/2120378493729222700"
+      },
+      "model": "Claude Fable 5.2 + Claude Opus 5.5",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e6d305b251ab",
+      "url": "https://world-night-ride.pages.dev/",
+      "terms": [
+        "世界夜騎",
+        "Hong Kong",
+        "Tsing Ma Bridge",
+        "Bangkok",
+        "Shanghai",
+        "Kuala Lumpur",
+        "Seoul",
+        "London"
+      ],
+      "name": "World Night Ride",
+      "place": "Taipei",
+      "maker": "u/Zestyclose_Score4262",
+      "country": "Taiwan",
+      "checked": "2026-12-27",
+      "summary": "Ride a motorcycle past Taipei 101 and try the night roads of Hong Kong or Bangkok",
+      "sources": [
+        "https://www.reddit.com/r/ClaudeAI/comments/1yt8zb4/i_built_a_browser_motorcycle_game_with_claude/",
+        "https://www.reddit.com/r/SideProject/comments/1yt8rb2/i_turned_real_roads_in_5_cities_into_a_browser/"
+      ],
+      "modes": [
+        "Ride"
+      ],
+      "model": "Claude Opus 5.6",
+      "controls": "Requires WebGPU.",
+      "post": "https://www.reddit.com/r/ClaudeAI/comments/1yt8zb4/i_built_a_browser_motorcycle_game_with_claude/",
+      "evidence": {
+        "kind": "post",
+        "url": "https://www.reddit.com/r/ClaudeAI/comments/1yt8zb4/i_built_a_browser_motorcycle_game_with_claude/"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9bdb01baa255",
+      "url": "https://playtierrafirme.com/trinidad/",
+      "terms": [
+        "Spanish warship",
+        "naval history",
+        "ship model",
+        "3D"
+      ],
+      "name": "Santísima Trinidad",
+      "place": "Tierra Firme",
+      "maker": "u/bimbimejia93",
+      "checked": "2026-12-27",
+      "summary": "Explore a detailed 3D model of the Spanish warship Santísima Trinidad",
+      "sources": [
+        "https://www.reddit.com/r/aigamedev/comments/1yk4271/",
+        "https://github.com/hoveychen/aigamedev-gems/blob/main/threads/1yk4271.json"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "model": "GPT-6.3 Astra",
+      "post": "https://www.reddit.com/r/aigamedev/comments/1yk4271/",
+      "evidence": {
+        "kind": "post",
+        "url": "https://www.reddit.com/r/aigamedev/comments/1yk4271/"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "43a0ca99b6de",
+      "url": "https://bench-portal.pages.dev/games/pixel-art-sunken-temple-diorama/",
+      "terms": [
+        "superalesha",
+        "alesha-pro",
+        "pixel art",
+        "diorama",
+        "Three.js"
+      ],
+      "name": "Jungle Cenote Temple",
+      "place": "Canopy Atlas",
+      "maker": "Alexey Fateev",
+      "checked": "2026-12-27",
+      "summary": "Orbit a jungle temple and zoom in on its waterfalls, jade pool and scarlet macaw",
+      "sources": [
+        "https://x.com/superalesha/status/2135196210420171024",
+        "https://github.com/alesha-pro/bench-portal/blob/main/games/pixel-art-sunken-temple-diorama/game.json",
+        "https://github.com/alesha-pro/bench-portal/blob/main/games/pixel-art-sunken-temple-diorama/index.html"
+      ],
+      "modes": [
+        "Explore",
+        "Orbit"
+      ],
+      "model": "GPT-6.2 Astra",
+      "controls": "Drag to orbit and scroll to zoom. Use Field controls to turn on rain.",
+      "post": "https://x.com/superalesha/status/2135196210420171024",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/superalesha/status/2135196210420171024"
+      },
+      "added": "2026-12-27"
     }
   ],
   "featured": [

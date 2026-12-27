@@ -100,6 +100,7 @@
   const scopes = {
     live:playable, touch: w => live(w) || w.phone === "touch",
     multi: w => !!w.multi,
+    new: w => !!catalog.latest && w.added === catalog.latest && catalogById.has(w.id),
   };
   // Use primary input, not width. A narrow desktop still gets the full tour.
   const coarse=matchMedia("(pointer: coarse)");
@@ -186,7 +187,8 @@
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const desktop=!live(w) && w.phone==="desktop";
     const cover=worldImage(w);
-    const device=desktop?"Desktop only":coarse.matches && creator && !scopes.touch(w)?"Touch unverified":"";
+    const device=w.status==="paused"?"Temporarily unavailable":w.contentAdvisory ||
+      (desktop?"Desktop only":coarse.matches && creator && !scopes.touch(w)?"Touch unverified":"");
     const place=w.place===w.name?"":w.place;
     const caption=plain([place,device || (input.value.trim() || !place || !cover ? w.maker : "")]
       .filter((value,index,all)=>value && value!==w.name && all.indexOf(value)===index).join(" · "));
@@ -275,7 +277,7 @@
         rows.push(...pictured,...textOnly);
         const links=section(textOnly,"links",offset+pictured.length);
         const noun=playable(items[0])?"games":"sites";
-        const extra=pictured.length && textOnly.length>8
+        const extra=pictured.length && textOnly.length>8 && !filters.some(b=>b.getAttribute("aria-pressed")==="true")
           ? '<details class="more"><summary>Browse '+textOnly.length+' more '+noun+'</summary>'+links+'</details>' : links;
         return '<section class="shelf" role="group" aria-label="'+title+'"><h2>'+title+
           ' <span>'+items.length+'</span></h2>'+section(pictured,"gallery",offset)+extra+'</section>';
@@ -393,7 +395,7 @@
   });
   // Outbound discovery never grants permission to frame a catalog entry.
   const originals = new Map(catalog.worlds.filter(w=>/^https:\/\//.test(w.url) &&
-    !w.interstitial && !w.unconfirmed && (!w.status || w.status==="published")).map(w=>[new URL(w.url).href,w]));
+    !w.interstitial && !w.unconfirmed && !w.contentAdvisory && (!w.status || w.status==="published")).map(w=>[new URL(w.url).href,w]));
   const choices=()=>[...originals].filter(([,w])=>!coarse.matches || w.phone==="touch").map(([url])=>url);
   const outbound=Travel.deck(choices);
   const randomLink=$("randomOriginal");
@@ -459,6 +461,7 @@
     if(open)offerOriginal();
     document.querySelector("main").inert=open;
     if(!open){
+      clearNewLink();
       if(returnToDirectory){
         reportSearch();
         returnToDirectory();
@@ -606,6 +609,7 @@
   };
   for(const b of filters)b.onclick=()=>{
     b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
+    if(b.dataset.scope==="new" && b.getAttribute("aria-pressed")==="false")clearNewLink();
     render();
   };
   $("passportTab").onclick=()=>switchTab(true);
@@ -662,6 +666,7 @@
       if(!pass){
         input.value="";
         filters.forEach(b=>b.setAttribute("aria-pressed","false"));
+        clearNewLink();
       }
       switchTab(false);
       (matchMedia("(pointer: fine)").matches ? input : $("worldsTab")).focus({preventScroll:true});
@@ -731,7 +736,25 @@
     if(e.key==="Tab" && (e.target!==$("liveNext") || !$("retry").hidden) && e.target.closest?.("button,a"))return;
     player.keydown(e);
   });
+  // Open the current batch in the same directory and preserve the active
+  // game. This fragment never supplies an iframe URL or a player approval.
+  function clearNewLink(){
+    if(location.hash==="#new"){
+      try { history.replaceState(history.state,"",location.pathname+location.search); } catch {}
+    }
+  }
+  function latest(){
+    if(location.hash!=="#new")return false;
+    input.value="";
+    for(const b of filters)b.setAttribute("aria-pressed",String(b.dataset.scope==="new"));
+    $("tune").setAttribute("aria-expanded","true");
+    savedTop=0;
+    rendered=false;
+    setMenu(true);
+    return true;
+  }
   window.addEventListener("hashchange",()=>{
+    if(latest())return;
     if(Travel.catalogRoute(location.hash)){location.replace(catalogPage+location.hash);return;}
     const id=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
     if(id)visit(id);
@@ -740,4 +763,5 @@
   const opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
   if(hosted.has(opening))visit(opening);
   else player.start(opening);
+  latest();
 })();
