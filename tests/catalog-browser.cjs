@@ -154,7 +154,11 @@ async function check(browser, mobile) {
     await act(page.locator('[data-scope="live"]'));
     assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id))));
     await act(page.locator('[data-scope="touch"]'));
-    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id) && w.phone === "touch")));
+    // Only direct routes run in this offline checkout. A "touch" catalog
+    // label alone does not establish working controls in our iframe.
+    const {touch}=require("../src/device-passes.js");
+    const verified=latest.filter(w=>approved.has(w.id) && touch[w.id]==="creator");
+    assert.deepEqual(await displayed(),catalogIds(verified));
     await act(page.locator('[data-scope="new"]'));
     assert(!page.url().endsWith("#new"));
     assert(await results.count() > 0);

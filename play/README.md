@@ -6,6 +6,8 @@ Home visits shuffle eligible openers without replacement. Harbin remains availab
 
 Click the running tab or press Escape to browse the full directory. The current game stays mounted in its own view. Resume, Escape and the logo take you back. Games can continue running while you browse. In search, Tab accepts the gray completion. Up and Down move between matches, Enter opens the selection and Escape returns to the world. On phones the directory shows the touch games first. Other games follow in a separate section. Selecting the current game resumes it. Random opens a catalog original in another tab. Use Next world if a creator game captures Tab. **Touch** includes tour builds with tested touch controls and other worlds marked touch in the catalog. The map opens in a separate tab to keep your game running.
 
+This page keeps at most 32 recent preference scores in memory. A fast skip after a verified start reduces the weight of similar worlds. A longer foreground stay or a deliberate return increases it. A creator's frame load counts only as exposure. Early departures from those frames never count against a game. Loading a local game, browsing the directory and background time do not contribute. Reloading clears these scores. Global Privacy Control and Do Not Track turn off learning. No new event leaves the browser.
+
 The passport records successful local starts on this browser only. A creator frame load cannot confirm gameplay and earns no stamp. Clear stamps from the passport. Share uses a link to the selected world on HTTP(S). When running a downloaded HTML file it shares the creator’s URL so a local path stays private.
 
 ## Shared links
@@ -123,9 +125,44 @@ Islamabad terrain attribution from the creator
 
 > produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. This game is not endorsed by them.
 
+### Creator gameplay captures
+
+These 480 × 270 frames came from the games themselves during desktop play checks. They retain each game's original UI. Map data where applicable © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Tinygyn includes Google map data. Tiny Warsaw also credits the City of Warsaw for its 2025 imagery.
+
+- [Anzol de Estrelas](https://anzoldeestrelas.com/) by Simba. [Creator source](https://x.com/SimbasJungles/status/2106421521057018347).
+- [Beachy Beachy Ball](https://beachybeachyball.michaelkolesidis.com/) by Michael Kolesidis. [Creator source](https://github.com/michaelkolesidis/beachy-beachy-ball).
+- [Black Hole Square](https://quinten.github.io/black-hole-square/) by Quinten. [Creator source](https://github.com/Quinten/black-hole-square).
+- [Casablanca by bike](https://mastafafoufa.com/ride/casablanca/) by Mastafa Foufa. [Creator source](https://x.com/mastafafoufa/status/2135864336061276302).
+- [City Tour](https://www.joelstrait.com/citytour/) by Joel Strait. [Creator source](https://github.com/jstrait/city-tour).
+- [CMU Simulator](https://cmu-simulator.vercel.app/) by Jonathan Gong. [Creator source](https://x.com/randomuserforj/status/2127802987892404545).
+- [Digital Gallery](https://steve245270533.github.io/gallery/) by Steve245270533. [Creator source](https://github.com/Steve245270533/gallery).
+- [Doon Valley](https://dehradun.pages.dev/) by Mehul Agrawal. [Creator source](https://x.com/agrawal_mehul/status/2136445114117750865).
+- [ER-6 Terrain Explorer](https://fable-rover.vercel.app/) by @DilumSanjaya. [Creator source](https://x.com/DilumSanjaya/status/2120561077385867663).
+- [Final Boss](https://katherinebernstein.github.io/final-boss/) by Katherine Bernstein. [Creator source](https://astra-games.ycombinator.com/g/final-boss-6b).
+- [Fly, Roadster!](https://roadster.ubd.gg/) by UBD Games. [Creator source](https://neongamewall.com/game/fly-roadster).
+- [Formula Drip](https://katherinebernstein.github.io/formula-drip/) by Katherine Bernstein. [Creator source](https://astra-games.ycombinator.com/g/formula-drip-fz).
+- [Highwater](https://highwater-jade.vercel.app/) by Movez. [Creator source](https://x.com/0xMovez/status/2134292419390697744).
+- [L1TTL3 PAWS](https://killedbyapixel.github.io/JS13K2025/) by Frank Force. [Creator source](https://github.com/KilledByAPixel/JS13K2025).
+- [Office Printer](https://katherinebernstein.github.io/office-printer/) by Katherine Bernstein. [Creator source](https://astra-games.ycombinator.com/g/office-printer-64).
+- [Press It All](https://pressitall.pages.dev/) by SATURN. [Creator source](https://github.com/saturndec/press-it-all).
+- [Price Sticker: After Hours](https://price-sticker-after-hours.vercel.app/) by @seanpennino. [Creator source](https://astra-games.ycombinator.com/g/price-sticker-after-hours-hf).
+- [Retro Flight Simulator](https://ruben3d.github.io/retroflightsim/dist/) by Ruben Moreno. [Creator source](https://github.com/ruben3d/retroflightsim).
+- [Sandspiel](https://sandspiel.club/) by Max Bittker. [Creator source](https://github.com/MaxBittker/sandspiel).
+- [SP13KTRA](https://killedbyapixel.github.io/SP13KTRA/) by Frank Force. [Creator source](https://github.com/KilledByAPixel/SP13KTRA).
+- [Space Huggers](https://killedbyapixel.github.io/SpaceHuggers/) by Frank Force. [Creator source](https://github.com/KilledByAPixel/SpaceHuggers).
+- [Speedflipple](https://speedflipple.com/) by Speedflipple. [Creator source](https://neongamewall.com/game/speedflipple).
+- [Sunwind](https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/) by Token Gremlin. [Creator source](https://neongamewall.com/game/sunwind).
+- [The General from France](https://lafayette.benjaminguillet.com/) by Ben Guillet. [Creator source](https://astra-games.ycombinator.com/g/the-general-from-france-1v).
+- [The Human Atlas](https://the-human-atlas.openai.chatgpt.site/) by @aarti_bagul. [Creator source](https://astra-games.ycombinator.com/g/the-human-atlas-7y).
+- [Tiny Warsaw](https://tinywarsaw.app/) by @OrestesGaolin. [Creator source](https://x.com/OrestesGaolin/status/2114423799382679687).
+- [tinygyn](https://tinygyn.com/) by @xthomasms. [Creator source](https://x.com/xthomasms/status/2113641952931377428).
+- [Until the Sun Sets Twice](https://katherinebernstein.github.io/until-the-sun-sets-twice/) by Katherine Bernstein. [Creator source](https://astra-games.ycombinator.com/g/until-the-sun-sets-twice-4m).
+
 ### Coverage checks
 
 Each shelf rotates once per page. The first five favor two recent arrivals and avoid the last five where possible. NEFU Campus Explorer stays out of the first five when alternatives are available. The opener cycle and Tab deck also defer NEFU during their first five automatic draws. Explicit selections and links stay available.
+
+The [weekly review](../.github/workflows/discover.yml) also searches recent public game repositories, deduplicates their homepage and source against the inventory, and flags creator approvals due within ten days. It samples three existing games, up to six unapproved listings and up to four new leads on desktop and emulated touch. The read-only job retains review artifacts for fourteen days. Leads receive no clicks. Check the [December 26 review](../docs/creator-review.md) for interpretation and renewal steps.
 
 Catalog pushes queue new and changed launch URLs in batches of up to 20. Each Tuesday, GitHub Actions revisits up to eight missing previews from the latest intake. Inspect the seven-day review artifacts before promoting any frames. Once approved, new covers enter the rotation without editing a ranked list. Game eligibility still requires its own review.
 

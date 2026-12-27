@@ -5,6 +5,14 @@ const fs=require("node:fs");
 const {parseCatalog,urlFor}=require("./capture.cjs");
 const catalog=parseCatalog(fs.readFileSync("data/catalog.js","utf8"));
 const creators=require("../src/hosted-list.js");
+const {validity}=require("../src/hosted.js");
+function expiring(items,now=Date.now()){
+  const horizon=now+10*86400000;
+  return items.map(item=>({id:item.id,deadline:validity(item).expires,source:item.proof.source}))
+    .filter(r=>r.deadline<=horizon)
+    .sort((a,b)=>a.deadline-b.deadline)
+    .map(r=>({...r,deadline:new Date(r.deadline).toISOString()}));
+}
 const index=[...catalog.worlds,...creators];
 const key=s=>s?.toLowerCase().replace(/\/$/,"");
 const git=/^https:\/\/github\.com\/([a-z0-9_.-]+\/[a-z0-9_.-]+)$/i;
@@ -48,16 +56,17 @@ async function main(){
     try{repos.push(...(await api("search/repositories?sort=updated&per_page=50&q="+encodeURIComponent(q))).items)}
     catch{missed++}
   }
-  const report={at:new Date().toISOString(),incoming:incoming.length,observations,suggestions:select(repos),missed};
+  const report={at:new Date().toISOString(),incoming:incoming.length,observations,suggestions:select(repos),renewals:expiring(creators),missed};
   fs.mkdirSync("test-results",{recursive:true});
   fs.writeFileSync("test-results/discovery.json",JSON.stringify(report,null,2)+"\n");
+  if(report.renewals.length)console.log("::warning::"+report.renewals.length+" creator reviews expire within ten days or are overdue. Check discovery.json before renewing.");
   console.log("Review inbox",report.incoming,observations.length,report.suggestions.length,missed);
   for(const row of observations.filter(x=>x.stars>=25))console.log("candidate",row.id,row.stars);
   for(const row of report.suggestions)console.log("suggest",row.repo,row.stars);
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-    "### Discovery review\n\n"+report.incoming+" recent external listings, "+observations.filter(v=>v.stars>=25).length+
+    "### Discovery review\n\n"+report.renewals.length+" renewals due within ten days or overdue. "+report.incoming+" recent external listings, "+observations.filter(v=>v.stars>=25).length+
     " meet the repository audience threshold. "+report.suggestions.length+" additional project leads. "+missed+" lookups incomplete. See the private discovery artifact for URLs. Check authorship, embedding and controls before release.\n");
   if(!repos.length&&!observations.length)throw Error("Discovery unavailable");
 }
 if(require.main===module)main().catch(()=>{console.error("Discovery incomplete");process.exitCode=1});
-module.exports={select};
+module.exports={select,expiring};

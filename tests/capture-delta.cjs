@@ -73,3 +73,11 @@ test("discovery deduplicates projects and keeps new leads outside the active pla
   assert(!batch.at(-1).known);
   assert.equal(new Set(batch.map(w=>w.id)).size,batch.length);
 });
+
+test("weekly discovery flags expiring reviews without extending them",()=>{
+  const {expiring}=require("../scripts/discover.cjs");
+  const review={id:"sample",checked:"2026-12-26",proof:{date:"2026-12-26",provider:"X",source:"post"}};
+  assert.equal(expiring([review],Date.parse("2026-12-27"))[0].deadline,"2027-01-03T00:00:00.000Z");
+  assert.equal(expiring([review],Date.parse("2027-01-04")).length,1);
+  assert.equal(expiring([review],Date.parse("2026-12-01")).length,0);
+});
