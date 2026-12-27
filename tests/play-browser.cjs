@@ -18,6 +18,12 @@ async function check(browser, mobile) {
   });
   // Deterministically pick the first unseen title for the pin fixtures.
   await context.addInitScript(()=>{if(self===top)Math.random=()=>0;});
+  const policy=Object.fromEntries(require("../src/player.js").lineup.filter(g=>!g.disabled).map(g=>[g.id,"pin"]));
+  // A sixth eligible destination exercises the five-draw campus deferral.
+  policy[require("../src/hosted-list.js")[0].id]="creator";
+  await context.route(new URL("/src/device-passes.js",url).href,route=>route.fulfill({
+    contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"
+  }));
   const page = await context.newPage();
   page.setDefaultTimeout(45000);
   // Keep the native share sheet closed, even when the test host supports it.

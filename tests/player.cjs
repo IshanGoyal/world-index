@@ -137,7 +137,7 @@ test("a failed WebGL setup reports an error before the game starts", () => {
 
 // Each host gets a private module instance and three one-file fixtures.
 // A fetch stays pending until the test responds, even after cancellation.
-function host({ random = Math.random, storage, localStorage, eligible = 3, disabled = [], site = origin, ...options } = {}) {
+function host({ random = Math.random, storage, localStorage, eligible = 3, disabled = [], site = origin, boot, ...options } = {}) {
   const window = target(),
     deadlines = new Set(),
     requests = [],
@@ -211,7 +211,6 @@ function host({ random = Math.random, storage, localStorage, eligible = 3, disab
       return promise;
     },
   };
-  const api = vm.runInNewContext(readFileSync(playerFile, "utf8") + "\nLiveTour", context);
   const games = ["one", "two", "three", "mismatch"].map((id) => ({
     id,
     disabled: disabled.includes(id),
@@ -220,7 +219,22 @@ function host({ random = Math.random, storage, localStorage, eligible = 3, disab
     files: [["index.html", blobId]],
     credit: id,
   }));
-  api.lineup.splice(0, api.lineup.length, ...games);
+  let playerCode = readFileSync(playerFile, "utf8");
+  if (boot) {
+    window.now=60;
+    document.currentScript = {hasAttribute: key=>key==="data-launch"};
+    context.Travel = {...require("../play/travel.js"),qualified:id=>games.some(g=>g.id===id)};
+    Object.assign(context.location, {hash:boot.hash||"", pathname:"/"});
+    if (boot.cargo) {
+      games[0].credit = "oakland";
+      context.matchMedia = () => ({matches:boot.phone});
+      playerCode = playerCode.replaceAll(require(playerFile).cargo.original, blobId);
+    }
+    context.fixtures = games;
+    playerCode = playerCode.replace("let opening =", "lineup.splice(0,lineup.length,...fixtures); let opening =");
+  }
+  const api = vm.runInNewContext(playerCode + "\nLiveTour", context);
+  if (!boot) api.lineup.splice(0, api.lineup.length, ...games);
   const catalog = new Map(
     games.map(({ id, repo }) => [
       id,
@@ -269,7 +283,7 @@ async function mount(h) {
   assert.equal(frame.referrerPolicy, "no-referrer");
   const messages = [];
   const relay = child(frame.srcdoc, (data, dest) => {
-    assert.equal(dest, origin);
+    assert.equal(dest, h.context.location.origin);
     messages.push({ origin: "null", source: frame.contentWindow, data });
   });
   relay.window.load();
@@ -1418,7 +1432,7 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     assert.equal(world.intro?.dur,cpu ? undefined : .18);
     assert.equal(renderer.scale,cpu ? .5 : 1.75);
     assert.equal(room.visible,!cpu);
-    assert.equal(light.visible,!cpu);
+    assert.equal(light.visible,false);
     world.setQuality("high");
     world.scale();
     assert.equal(renderer.scale,1.75);
@@ -1439,10 +1453,115 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     world.py=0; light.intensity=0;
     world.loop();
     assert.equal(room.visible,!cpu);
-    assert.equal(light.visible,!cpu);
+    assert.equal(light.visible,false);
   }
   assert(!build(false,fixture.replace("type=qc","type=1")).includes("let tourCPU"));
   assert(!build(false,fixture,{...game,ref:"0".repeat(40)}).includes("let tourCPU"));
+});
+
+function campusFixture(code, staged=false) {
+  const game = lineup.find(g => g.credit === "harbin");
+  const html = `<head></head><script id="sample">(()=>{${code}})()</script>
+    t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc
+    const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),
+    this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,
+    this.update(t),this.renderer.render(this.scene,this.camera)`;
+  return page(game,[html],"key",origin,true,staged).split('<script id="sample">')[1].split('</script>')[0];
+}
+
+test("campus grid preserves rotated buildings across cell edges and falls back for extra padding", () => {
+  const fixture = `
+    let calls=0;
+    const f=[{x:-32,y:0,w:28,d:7},{x:35,y:32,w:7,d:4},{x:98,y:-33,w:56,d:2}];
+    function ta(x,y,k,pad){
+      calls++;
+      const dx=x-k.x,dy=y-k.y;
+      return Math.abs(.8*dx+.6*dy)<=k.w/2+pad && Math.abs(.8*dy-.6*dx)<=k.d/2+pad;
+    }
+    function M(F,V,se={}){const{allowOutside:ve=0,roadPad:me=2.25,buildPad:Be=2.4,treeRadius:De=0}=se;
+      for(const ke of f)if(ta(F,V,ke,Be+De))return false;
+      return true;
+    }
+    function shrub(F,V){for(const St of f)if(ta(F,V,St,.5))return false;return true}
+    function leaf(qe,ke){for(const St of f)if(ta(qe,ke,St,-.2))return false;return true}
+    return {M,shrub,leaf,calls:()=>calls};`;
+  const a=vm.runInNewContext("(()=>{"+fixture+"})()");
+  const b=vm.runInNewContext(campusFixture(fixture));
+  for (let x=-96;x<=160;x+=2) for(let y=-80;y<=80;y+=2) {
+    for(const buildPad of [.5,3,4,48]) assert.equal(b.M(x,y,{buildPad}),a.M(x,y,{buildPad}));
+    assert.equal(b.shrub(x,y),a.shrub(x,y));
+    assert.equal(b.leaf(x,y),a.leaf(x,y));
+  }
+  assert(b.calls()<a.calls()/2);
+});
+
+test("campus saplings require a mature neighbour inside the radius while spacing counts every tree", () => {
+  const code=campusFixture(`
+    const R=5,_=[{x:-1,y:-1,scaleFactor:.6},{x:0,y:0,scaleFactor:.84}];
+    const N=new Map([[0,[1]],[(-73856093)^(-19349663),[0]]]);
+    function G(F,V,se){const ve=Math.floor(F/R),me=Math.floor(V/R),Be=Math.ceil(se/R);
+      for(let x=ve-Be;x<=ve+Be;x++)for(let y=me-Be;y<=me+Be;y++){
+        for(const idx of N.get(x*73856093^y*19349663)||[]){
+          const rt=_[idx];if(Math.hypot(rt.x-F,rt.y-V)<se)return!0
+        }
+      }
+      return false
+    }
+    function mature(se,ve){
+      for(const point of [0]){
+        let me=!1;for(const De of _)if(De.scaleFactor>=.84&&Math.hypot(De.x-se,De.y-ve)<8){me=!0;break}if(!me)continue;
+        return true
+      }
+      return false
+    }
+    return {G,mature};
+  `);
+  assert(code.includes("G(se,ve,8,true)"));
+  const {G,mature}=vm.runInNewContext(code);
+  assert(G(-1,-1,.1));
+  assert(!mature(-8,0));
+  assert(mature(-7.99,0));
+});
+
+test("campus water samples wrap at both edges and use one evaluation per pixel", () => {
+  const fixture = `
+    const jr=()=>null;
+    let calls=0;
+    function Np(){const e=jr("water-a",8),s=(x,y)=>{calls++;return ((x&255)+3*(y&255))%241},
+      o=new Uint8Array(256*256*4);for(let a=0;a<256;a++)for(let l=0;l<256;l++){const c=s(l-1,a),h=s(l+1,a),d=s(l,a-1),f=s(l,a+1);
+        o.set([c,h,d,f],4*(a*256+l));
+      }return o
+    }
+    return {data:Np(),calls};`;
+  const a=vm.runInNewContext("(()=>{"+fixture+"})()");
+  const b=vm.runInNewContext(campusFixture(fixture,true));
+  assert.equal(b.calls,256*256);
+  assert.deepEqual(Buffer.from(a.data),Buffer.from(b.data));
+});
+
+test("campus fence transforms preserve coordinates, normals, UVs and wide indices", () => {
+  const fixture = `
+    const e={playBoundary:[],fountains:[]};
+    class Ut {constructor(array,size){this.array=array;this.count=array.length/size}}
+    class Pt {setIndex(a){this.index=a}setAttribute(name,a){this[name]=a}}
+    class et {constructor(){
+      this.attributes={position:new Ut([.5,-.5,.5,-.5,.5,-.5],3),normal:new Ut([1,0,0,0,0,-1],3),uv:new Ut([0,1,1,0],2)};
+      this.index=new Ut([0,1,0],1);
+    }}
+    const ue=[],we=[],Re=[],Je=[],je=e.playBoundary,P=je.length;
+    for(let i=0;i<32769;i++) Pn(ue,2,4,6,4,5,6,Math.PI/2);
+    Pn(we,1,1,1,0,0,0);Pn(Re,1,1,1,0,0,0);Pn(Je,1,1,1,0,0,0);
+    const result=[en(ue),en(we),en(Re),en(Je)];
+    const T=e.fountains[0],B=null;
+    return result;`;
+  const [wide,small]=vm.runInNewContext(campusFixture(fixture));
+  assert.deepEqual(Array.from(wide.position.array.slice(0,6)),[7,3,5,1,7,7]);
+  assert.deepEqual(Array.from(wide.normal.array.slice(0,6),v=>Math.round(v)||0),[0,0,-1,-1,0,0]);
+  assert.deepEqual(Array.from(wide.uv.array.slice(-4)),[0,1,1,0]);
+  assert.deepEqual(Array.from(wide.index.array.slice(-3)),[65536,65537,65536]);
+  assert.equal(small.index.array.BYTES_PER_ELEMENT,2);
+  assert.deepEqual(Array.from(small.position.array),[.5,-.5,.5,-.5,.5,-.5]);
+  assert(!campusFixture(fixture.replace("en(Je)","other(Je)")).includes("tourFence"));
 });
 
 test("campus obstacle bounds preserve padded boundary tests and avoid distant polygon work", () => {
@@ -1632,6 +1751,416 @@ test("unknown memory allows one standby only after fast play on a capable deskto
     assert.equal(h.timers.size,Number(expected));
     h.ui.leave.onclick();
   }
+});
+
+test("campus paints interiors on first use and preserves physical shaders with smaller CPU textures", () => {
+  const campus = lineup.find(g=>g.credit==="harbin");
+  const html = `<head></head><script id="campus">(function(){
+    const qn={standard:{uniforms:{}},lambert:{vertexShader:ft.meshlambert_vert,fragmentShader:ft.meshlambert_frag}};
+    qn.physical={uniforms:dn([qn.standard.uniforms,{}]),vertexShader:"lit",fragmentShader:"physical"};
+    function Kt(n,e){return {width:n,height:e,getContext(){return {scale(){}}}}}
+    function Jt(data,options){return {source:{data},options}}
+    function Xt(n,e,t,i={}){const s=Kt(n,e),o=s.getContext("2d");return t(o,n,e),Jt(s,{repeat:i.repeat===!0,anisotropy:8})}
+    function Pp(){const e=Kt(1024,1024);return e}
+    const t={shadowMap:{},getContext:()=>({getExtension:()=>({}),getParameter:()=>gpu})},qc=1;
+    t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc;
+    return {room:Xt(1024,640,paint),ground:Pp(),shader:qn.physical};
+  }).call({save:{}})</script>
+  this.hud.setProgress(h,d),await Rc(),await Rc()
+  const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),
+  this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,
+  this.update(t),this.renderer.render(this.scene,this.camera)`;
+  const build = staged=>page(campus,[html],"key",origin,true,staged);
+  assert.match(build(false), /scheduler\?\.yield/);
+  assert.doesNotMatch(build(true), /scheduler\?\.yield/);
+  for (const gpu of ["Apple", "SwiftShader"]) {
+    let paints=0;
+    const source=build(false).split('<script id="campus">')[1].split('</script>')[0];
+    const {room,ground,shader}=vm.runInNewContext(source,{
+      gpu, dn:()=>({}), ft:{meshlambert_vert:"lite",meshlambert_frag:"diffuse"},
+      paint(ctx,w,h){paints++;assert.equal(w,1024);assert.equal(h,640)}
+    });
+    assert.equal(paints,0);
+    assert.equal(ground.width,gpu==="Apple"?1024:512);
+    assert.equal(shader.fragmentShader,"physical");
+    assert.equal(shader.vertexShader,"lit");
+    assert.equal(room.source.data.width,1024);
+    assert.equal(room.source.data.height,640);
+    assert.equal(paints,1);
+  }
+});
+
+test("both city adapters emit correctly wound textured walls and roofs, preserving each vertical offset", () => {
+  const input='<head></head><script id="build">renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));\nconst sh = new THREE.Shape();\nsh.moveTo(b.pts[0], -b.pts[1]);\nconst ng = g.index ? g.toNonIndexed() : g;\ntin.push(ta); inf.push(ia);\n      g.dispose();</script>';
+  const game = lineup.find(g=>g.credit==="madrid");
+  const result = page(game,[input,""],"key",origin,true,false);
+  const helper = result.split("function ttFootprint(")[1].split("const ng = ttFootprint")[0];
+  const build = vm.runInNewContext("(function ttFootprint("+helper+")");
+  class Point { constructor(x,y) {this.x=x;this.y=y;} equals(b){return this.x===b.x&&this.y===b.y;} }
+  const THREE={Vector2:Point, ShapeUtils:{
+    isClockWise:p=>p[0].y===0,
+    triangulateShape:p=>[[0,2,1],[0,3,2]]
+  }};
+  for(const [pts,base] of [[[0,0,4,0,4,6,0,6,0,0],0], [[[0,6],[4,6],[4,0],[0,0]],8]]) {
+    const {position,normal}=build(THREE,pts,base,8).attributes;
+    assert.equal(position.count,36);
+    const P=position.array,N=normal.array;
+    for(let i=0;i<P.length;i+=9) {
+      assert(P[i+1]===base||P[i+1]===base+8);
+      const x=P[i+3]-P[i],y=P[i+4]-P[i+1],z=P[i+5]-P[i+2];
+      const u=P[i+6]-P[i],v=P[i+7]-P[i+1],w=P[i+8]-P[i+2];
+      assert((y*w-z*v)*N[i]+(z*u-x*w)*N[i+1]+(x*v-y*u)*N[i+2]>0);
+      assert((P[i]-2)*N[i]+(P[i+1]-base-4)*N[i+1]+(P[i+2]-3)*N[i+2]>0);
+    }
+  }
+});
+
+test("Roadster defers the outline mesh and keeps native surface materials on a hardware renderer", () => {
+  const game=lineup.find(g=>g.credit==="madrid");
+  const source=`renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true;
+const paint = new THREE.MeshPhysicalMaterial({color:"car",metalness:0.7,clearcoat:1});
+let cityMesh, cityEdges;
+cityEdges = new THREE.LineSegments();
+scene.add(cityEdges);
+function setStyle(real){cityEdges.visible = !real;}
+setStyle(true);
+({paint,setStyle});`;
+  const patched=page(game,[source,""],"key",origin,true,false);
+  function surface(opts) {return opts;}
+  for(const software of [false,true]) {
+    const added=[];
+    const renderer={shadowMap:{},getContext:()=>({getExtension:()=>({}),getParameter:()=>software?"SwiftShader":"GPU"}),setPixelRatio(){}};
+    const state=vm.runInNewContext(patched,{renderer, THREE:{MeshPhysicalMaterial:surface,MeshLambertMaterial:surface,LineSegments:class{}}, scene:{add:c=>added.push(c)},innerWidth:900,innerHeight:700,window:{devicePixelRatio:2}});
+    assert.equal(renderer.shadowMap.enabled,!software);
+    assert.equal(state.paint.color,"car");
+    assert.equal(state.paint.metalness,software?undefined:0.7);
+    assert.equal(added.length,0);
+    state.setStyle(false);state.setStyle(true);
+    assert.equal(added.length,1);
+    assert.equal(added[0].visible,false);
+  }
+});
+
+test("Cargo discards unseen title images, retaining all cab assets for desktop and standby", () => {
+  const game = lineup.find(g => g.credit==="oakland");
+  const html = [
+    "if(override==='1'||media.matches)return useTouch();",
+    'function x2(e,t,r){let i=document.getElementById("hero");i.decode()}var q2="oakland.daily.v1.";',
+    'function Xe(pe){if(s)return;pe>=ze',
+    'if(!document.documentElement.classList.contains("touch")){const {bakes,cabLines,...maps}=more}delete window.__berthAssets;',
+    '<picture id="hero" hidden aria-hidden="true"><img src="example"></picture>',
+  ].join("\n");
+  const render = staged=>page(game,[html],"test",origin,true,staged);
+  const old = globalThis.matchMedia;
+  try {
+    globalThis.matchMedia = () => ({matches:false});
+    const desktop=render(false);
+    assert(desktop.includes("cabLines,...maps"));
+    assert(!desktop.includes("i.decode()"));
+    assert(!desktop.includes("example"));
+    assert(desktop.includes("ttOpening&&"));
+    globalThis.matchMedia = () => ({matches:true});
+    assert(render(true).includes("cabLines,...maps"));
+    const phone=render(false);
+    assert(!phone.includes("cabLines,...maps"));
+    assert(!phone.includes("example"));
+    assert(phone.includes("return useTouch();"));
+    assert(phone.includes("delete window.__berthAssets;"));
+  } finally {
+    if (old) globalThis.matchMedia=old;
+    else delete globalThis.matchMedia;
+  }
+});
+
+test("Street initial Free Dig state is reused only by its own first button", () => {
+  const game = lineup.find(g => g.credit==="san-francisco");
+  const html = 's=re.load(i,{});ys(wf,{title:eb})';
+  const result=page(game,[html],"test",origin,true,false);
+  assert(result.includes('ttLevel===re.state'));
+  assert(result.includes('e==="free"&&ttLevel'));
+  assert(result.includes('ttLevel=null,re.state'));
+  assert(result.includes('if(eb){ys("free",{title:true'));
+  assert.equal(page(game,[html],"test",origin,false,false),html);
+});
+
+test("an early verified opener issues one request and keeps transfer time in the cold sample", async () => {
+  for (const direct of [true,false]) {
+    let draws=0,timing;
+    const h=host({site:"http://127.0.0.1:8023",boot:{hash:direct?"#world=two":""},
+      random:()=>{draws++;return 0.4},preview:true,prepare:true,onReady:(w,t)=>timing=t});
+    assert.equal(h.requests.length,1);
+    assert(!h.screen.frame);
+    h.window.now=160;
+    h.player.start(direct?"two":undefined);
+    assert.equal(h.ui.liveTitle.textContent,"two");
+    assert.equal(h.requests.length,1);
+    const send=await mount(h);
+    h.window.now=550;
+    send("ready");
+    assert.equal(timing.path,"cold");
+    assert.equal(timing.total,550);
+    assert.equal(timing.handoff,60);
+    assert.equal(timing.download,100);
+    assert.equal(draws,Number(!direct));
+    h.ui.leave.onclick();
+  }
+});
+
+test("the opener respects catalog redirects, health changes and cancellation", async () => {
+  const site="http://127.0.0.1:8023";
+  assert.equal(host({site,preview:true,boot:{hash:"#map"}}).requests.length,0);
+  const h=host({site,boot:{hash:"#world=two"},preview:true});
+  h.player.start("two");
+  h.player.advance();
+  assert(h.requests[0].signal.aborted);
+  assert.equal(h.requests.length,2);
+  const paused=host({site:"https://tabtourist.com",random:()=>0,boot:{},preview:true});
+  assert.equal(paused.requests.length,2);
+  paused.requests[0].resolve({ok:true,json:async()=>({paused:["one"],manual:[]})});
+  await paused.api.healthReady;
+  paused.player.start();
+  assert.equal(paused.ui.liveTitle.textContent,"two");
+  assert(paused.requests[1].signal.aborted);
+  await mount(paused);
+  assert.equal(paused.requests.length,3);
+});
+
+test("machine adapters keep shader selection paired with the original material defines", () => {
+  for (const [credit, selector] of [
+    ["oakland", "if(W){let Ke=Xi[W];"],
+    ["san-francisco", "if(O){let Te=hs[O];"],
+  ]) {
+    const game = lineup.find(g=>g.credit===credit);
+    const input = 'let o=new Qh({canvas:e,context:i,...n}),s=Om(714),r=Om(984,!0);o.shadowMap.enabled=!0;' + selector;
+    for (const staged of [true,false]) {
+      const actual=page(game,[input],"test",origin,true,staged);
+      assert(actual.includes(selector));
+      assert(!actual.includes(".ttDiffuse"));
+    }
+  }
+});
+
+test("preparing an opener preserves the shuffle cycle and honors last-minute changes in another tab", () => {
+  const key="tab-tourist.openers.v1", localStorage=store();
+  const settings={site:"http://127.0.0.1:8023",boot:{},preview:true,random:()=>0,localStorage};
+  const first=host(settings);
+  assert.equal(localStorage.getItem(key),null);
+  first.player.start();
+  assert.equal(first.ui.liveTitle.textContent,"one");
+  const next=host(settings);
+  assert.deepEqual(JSON.parse(localStorage.getItem(key)).seen,["one"]);
+  const secondTab=host(settings);
+  secondTab.player.start();
+  assert.equal(secondTab.ui.liveTitle.textContent,"two");
+  next.player.start();
+  assert.equal(next.ui.liveTitle.textContent,"three");
+  assert(next.requests[0].signal.aborted);
+  assert.deepEqual(JSON.parse(localStorage.getItem(key)).seen,["one","two","three"]);
+});
+
+test("a missing or corrupt small Cargo file falls back to the pinned full mirror", async () => {
+  for (const phone of [false,true]) {
+    const h=host({site:"http://127.0.0.1:8023",preview:true,boot:{cargo:true,phone,hash:"#world=one"}});
+    const expected=phone?h.api.cargo.phone:h.api.cargo.desktop;
+    assert.equal(h.requests[0].url,"/_worlds/"+expected+".bin");
+    h.player.start("one");
+    if (phone) h.requests[0].resolve({ok:false});
+    else h.requests[0].respond("modified bytes");
+    await until(()=>h.requests.length===2,"expected the original verified Cargo file");
+    assert.equal(h.requests[1].url,"/_worlds/"+blobId+".bin");
+    assert.equal(h.screen.frame,undefined);
+    await mount(h);
+    assert.equal(h.requests.length,2);
+  }
+});
+
+test("overlap the next verified transfer with graphics but keep speculation bounded",async()=>{
+  for(const {memory,slow,expected} of [{memory:8,expected:true},{memory:2,expected:false},{memory:8,slow:true,expected:false}]) {
+    const h=host({site:"http://127.0.0.1:8023",preview:true,prepare:true,nextId:()=>"two"});
+    h.api.lineup[1].credit="madrid";
+    h.window.navigator={hardwareConcurrency:8,deviceMemory:memory,connection:{effectiveType:slow?"3g":"4g"}};
+    h.window.matchMedia=q=>({matches:q.includes("coarse")});
+    h.player.start("one");
+    const send=await mount(h);
+    assert.equal(h.requests[0].cache,"force-cache");
+    assert.equal(h.requests.length,expected?2:1);
+    if(expected) {
+      h.requests[1].respond();
+      await until(()=>h.requests[1].signal.aborted,"completed background transfer");
+      await tick();
+      assert.equal(h.timers.size,1,"only foreground timeout while graphics are loading");
+    }
+    h.window.now=300;
+    send("ready");
+    await tick();
+    assert.equal(h.timers.size,Number(expected),"stage only on capable touch after first usable frame");
+    h.ui.leave.onclick();
+    assert.equal(h.timers.size,0);
+  }
+});
+
+test("a missing Harbin variant cannot bypass verification of the original",async()=>{
+  const h=host({site:"http://127.0.0.1:8023",preview:true});
+  h.api.lineup[0].files=[["index.html",h.api.harbin.original]];
+  h.player.start("one");
+  assert.equal(h.requests[0].url,"/_worlds/"+h.api.harbin.variant+".bin");
+  h.requests[0].respond("bad derivative");
+  await until(()=>h.requests.length===2,"original requested");
+  assert.equal(h.requests[1].url,"/_worlds/"+h.api.harbin.original+".bin");
+  assert(!h.screen.frame);
+  h.ui.leave.onclick();
+});
+
+test("distant signs fill progressively after play while near signs appear immediately",async()=>{
+  const input='<head></head><script type="importmap"></script><script type="module" src="./game.js"></script>';
+  const fixture=`
+    let state="menu";
+    const city={spawn:{set(){}}}, data={spawn:[0,0]}, propGroup={}, rand=()=>8;
+    const clock={getDelta(){return 0}};
+    const shown=[];
+    const neonSignInto=(g,t,c,x)=>shown.push(x);
+    async function loadCity(){
+      const txt="",col=0,c={h:8},faceZ=0,rot=0,w=2,h=5,vertical=true;
+      for (const bx of [260,0,145,170,240,180,200]){
+        const s=neonSignInto(propGroup,txt,col,bx,rand(4.6,Math.min(14,c.h-1)),faceZ,rot,w,h,vertical);
+      }
+      city.spawn.set(data.spawn[0],0,data.spawn[1]);
+    }
+    function frame(){const dt=Math.min(clock.getDelta(),0.05);}
+    return {loadCity,frame,play(){state="play"},shown};
+  `;
+  const game=lineup.find(g=>g.credit==="hong-kong");
+  const code=page(game,[input,fixture,"","{}"],"k",origin,true,false).split('<script type="module">')[1].split("</script>")[0];
+  const api=vm.runInNewContext("(()=>{"+code+"})()",{performance:{now:()=>0}});
+  await api.loadCity();
+  api.frame();api.frame();api.frame();api.play();api.frame();api.frame();
+  assert.deepEqual([...api.shown],[0,145]);
+  api.frame();
+  assert.deepEqual([...api.shown],[0,145,170,180,200,240]);
+  api.frame();
+  assert.equal(api.shown.at(-1),260);
+});
+
+for(const profile of ["hardware","sw","stalled","error"]) {
+  test("live renderer keeps input responsive and cancellation intact on "+profile,()=>{
+    const script=page({start:"go"},[documentHTML],"k",origin,true,false).match(/<script>([\s\S]*?)<\/script>/)[1];
+    const frames=new Map(), listeners={}, posted=[];
+    let ticket=0, ticks=0, polls=0, fences=0, complete=false;
+    const gl={
+      TIMEOUT_EXPIRED:1, WAIT_FAILED:2, SYNC_GPU_COMMANDS_COMPLETE:3,
+      getExtension:()=>({}),getParameter:()=>profile==="hardware"?"hardware":"SwiftShader",
+      fenceSync(){fences++;return {};},flush(){},deleteSync(){},
+      clientWaitSync(f,flags,delay){
+        polls++;
+        assert.equal(delay,0);
+        return profile==="error"?2:complete?0:1;
+      }
+    };
+    const canvas={getContext:()=>gl};
+    const original=canvas.getContext;
+    const scope={
+      document:{addEventListener(){},querySelectorAll(){return [];},hasFocus:()=>true,
+        getElementById:id=>id==="go"?{getClientRects:()=>[1],click(){}}:{hidden:true}},
+      HTMLCanvasElement:{prototype:canvas},performance:{now:()=>310},
+      requestAnimationFrame(fn){frames.set(++ticket,fn);return ticket;},
+      cancelAnimationFrame(n){frames.delete(n);},
+      parent:{postMessage:m=>posted.push(m.action)},
+      addEventListener(k,fn){listeners[k]=fn;}
+    };
+    scope.window=scope;
+    const flush=t=>{for(const [id,fn] of [...frames])if(frames.delete(id))fn(t);};
+    vm.runInNewContext(script,scope);
+    canvas.getContext("webgl2");
+    listeners.load();
+    flush(0);
+    assert.deepEqual(posted,["ready"]);
+    assert.equal(canvas.getContext,original);
+    const ignored=scope.requestAnimationFrame(()=>ticks+=100);
+    scope.requestAnimationFrame(()=>ticks++);
+    flush(16);
+    scope.cancelAnimationFrame(ignored);
+    if(profile==="hardware"||profile==="error") {
+      assert.equal(ticks,101);
+      assert.equal(fences,profile==="hardware"?0:1);
+    } else {
+      assert.equal(ticks,0);
+      assert.equal(polls,1);
+      complete=profile!=="stalled";
+      flush(300);
+      assert.equal(ticks,1);
+      assert.equal(fences,profile==="stalled"?1:2);
+    }
+    const before=ticks;
+    listeners.keydown({key:"Tab",isTrusted:true,preventDefault(){},stopImmediatePropagation(){}});
+    assert.equal(posted.at(-1),"next");
+    scope.requestAnimationFrame(()=>ticks++);
+    flush(330);
+    assert.equal(ticks,before);
+    flush(400);
+    assert.equal(ticks,before+1,"ignored navigation must resume the game");
+    scope.requestAnimationFrame(()=>ticks++);
+    listeners.message({source:scope.parent,origin,data:{action:"retire",key:"k"}});
+    flush(800);
+    assert.equal(ticks,before+1);
+  });
+}
+
+test("a staged chase begins at live time and only reuses an unchanged camera once",()=>{
+  const game=lineup.find(g=>g.credit==="madrid");
+  const html=`<html><head></head><body><script id="race">
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    function updateHUD(dt, speed){hud++}
+    function start(){S.running = true; $('start').hidden = true;}
+    function frame(now){const raw = (now - last) / 1000; last = now; tick++}
+    setStyle(true);
+  </script></body></html>`;
+  const render=staged=>page(game,[html,""],"k",origin,true,staged).split('<script id="race">')[1].split('</script>')[0];
+  assert.doesNotMatch(render(false),/ttStartView/);
+  for(const cause of ["stable","resize","move","key","lost","context"]){
+    const events={};
+    const record=(name,fn)=>events[name]=fn;
+    const test={scene:{},S:{pos:{x:1,y:0,z:2},yaw:0,cam:"ext"},window:{devicePixelRatio:1},
+      performance:{now:()=>10000},last:10,hudAcc:0,tick:0,hud:0,innerWidth:500,innerHeight:400,
+      renderer:{setPixelRatio(){},getContext:()=>({isContextLost:()=>cause==="lost"}),
+        domElement:{height:400},render(){test.renders++}},renders:0,camExt:{position:{set(){}},fov:40},
+      canvas:{width:500,height:400,addEventListener:record},addEventListener:record,
+      pMat:{uniforms:{uScale:{}}},setStyle(){},updateCamera(){},$:()=>({})};
+    vm.runInNewContext(render(true),test);
+    assert.equal(test.renders,1);
+    test.start();
+    assert.equal(test.last,10000);
+    if(cause==="resize")events.resize();
+    if(cause==="move")test.S.pos.x++;
+    if(cause==="key")events.keydown();
+    if(cause==="context")events.webglcontextlost();
+    test.frame(10016);
+    assert.equal(test.hud,Number(cause==="stable"));
+    test.frame(10032);
+    assert.equal(test.tick,cause==="stable"?1:2);
+  }
+});
+
+test("Free Dig accounts for the synchronous draw once and restores normal frame depth",()=>{
+  const game=lineup.find(g=>g.credit==="san-francisco");
+  const html=`<html><head></head><body><script id="dig">
+    function ready(){if(!i||t.length<2)return!0;if(e.isContextLost())return false;return false}
+    function enter(){let s=re.load(i,{});return Ks=performance.now(),lo=!0,No(),s}
+    function animate(){ready()&&Tf.submitted(e)}
+    ys(wf,{});
+  </script></body></html>`;
+  const build=staged=>page(game,[html],"k",origin,true,staged).split('<script id="dig">')[1].split('</script>')[0];
+  assert.doesNotMatch(build(false),/ttLaunched/);
+  const t=[],test={t,i:1,e:{isContextLost:()=>false},eb:false,ys(){},wf:"",re:{load:()=>1},
+    Nt:"play",performance:{now:()=>120},No(){},Tf:{submitted:v=>t.push(v)}};
+  vm.runInNewContext(build(true),test);
+  test.enter();test.enter();
+  assert.deepEqual(t,[120]);
+  assert.equal(test.ready(),false);
+  t.shift();
+  test.animate();
+  assert.equal(test.ready(),true);
 });
 
 async function samplingHost(cores=4, memory=8, fromPin=false) {

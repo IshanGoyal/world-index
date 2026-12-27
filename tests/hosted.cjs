@@ -395,3 +395,32 @@ test("only the selected SF post has independent attribution; the X cutoff and ex
     assert.throws(()=>compile([{...a,proof:{...proof,...change}}],now));
   assert.throws(()=>compile([{...fixture(),creatorSource:proof.source,proof}],now));
 });
+
+test("an unavailable local copy cannot silently load the untested remote route",async t=>{
+  const id="973a4e308ee5";
+  t.mock.method(Date,"now",()=>validity(approvals.find(a=>a.id===id)).checked);
+  const nodes={},get=id=>nodes[id]??=element(),events=[];
+  let frames=0;
+  Object.assign(global,{location:{hostname:own},window:{...element(),navigator:{},matchMedia:()=>({matches:true})},
+    CreatorMirror:{has:key=>key===id,document:async()=>{throw Error("digest mismatch");}},
+    document:{...element(),getElementById:get,head:element(),createElement(tag){
+      if(tag==="iframe")frames++;
+      return element();
+    }}});
+  t.after(()=>{for(const k of ["location","window","document","CreatorMirror"])delete global[k];});
+  const ui=create(worlds,pins,{status:(key,event)=>events.push([key,event]),touchVerified:key=>key===id});
+  t.after(()=>ui.close());
+  assert(ui.start(id));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(events,[[id,"error"]]);
+  assert.equal(frames,0);
+  assert.equal(ui.frameLoaded,false);
+  assert.equal(get("hostedPanel").hidden,false);
+  assert.match(get("hostedHint").textContent,/Drag/);
+  assert.match(get("hostedStatus").textContent,/original/);
+  ui.close();
+  assert(ui.start(id));
+  ui.close();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(events.length,1,"a canceled load cannot quarantine the next game");
+});

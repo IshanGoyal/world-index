@@ -1,0 +1,742 @@
+{
+  "run": "52051210521",
+  "desktop": [
+    {
+      "id": "578a079f09ec",
+      "source": "883c945be82dd6646456d1fab8532ccd1c35237f",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "5c0c18eb5431",
+      "source": "46200dbe5c43427e8b366e7fe9eacf3779ebcd76",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "d732d04c8f02",
+      "source": "a82d82b9c3828b111ec33c560c84d3c1a4b4d946",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "fadf3be5590b",
+      "source": "a8bfd728ce18a61726455ac066bbdab09cd51c81",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "573e980c10b0",
+      "source": "c5b28da63e86dee634e307f328340d35e6268fd2",
+      "delivery": "pin",
+      "result": "timeout"
+    },
+    {
+      "id": "78c8183ba14d",
+      "source": "https://pressitall.pages.dev/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "91d6ec148314",
+      "source": "https://strada-passo-sera.lexn8.chatgpt.site/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "9da46753e5fd",
+      "source": "https://tinygyn.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "c81cd424aab1",
+      "source": "https://akwa.jiordiviera.me/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "78bda92a7b2b",
+      "source": "https://katherinebernstein.github.io/office-printer/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "40d23613bf27",
+      "source": "https://fable-rover.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "3cea76e8b96a",
+      "source": "https://price-sticker-after-hours.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "dcbb67c3c4d1",
+      "source": "https://katherinebernstein.github.io/formula-drip/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "e3a013f0e138",
+      "source": "https://lafayette.benjaminguillet.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "0edb36d819f1",
+      "source": "https://uclasimulator.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "dcd5e1c8caad",
+      "source": "https://katherinebernstein.github.io/san-francisco-parking-simulator/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "a7597db7f759",
+      "source": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "973a4e308ee5",
+      "source": "https://recyclingsorter.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "521b762c406f",
+      "source": "https://cmu-simulator.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "437cab632505",
+      "source": "https://www.umasssimulator.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "a823bd2c501a",
+      "source": "https://maxmbay.github.io/la2point5/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "ea525ea1ee97",
+      "source": "https://katherinebernstein.github.io/until-the-sun-sets-twice/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "8d4664dc526e",
+      "source": "https://penn-state-simulator.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "34ff8537d734",
+      "source": "https://tinywarsaw.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "27700db72d06",
+      "source": "https://katherinebernstein.github.io/final-boss/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "757edc90a387",
+      "source": "https://georgetownsimulator.netlify.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "19db5f93604c",
+      "source": "https://mastafafoufa.com/ride/casablanca/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "a16ee7a62ec1",
+      "source": "https://bogo.town/en",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "ad68fceb7beb",
+      "source": "https://singaride.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "ec06ea8e9719",
+      "source": "https://skywing.dbilotti.chatgpt.site/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "6766f90ccc89",
+      "source": "https://the-human-atlas.openai.chatgpt.site/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "b76b7276fa0e",
+      "source": "https://roadster.ubd.gg/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "7da681e56ba3",
+      "source": "https://steve245270533.github.io/gallery/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "a877a82d3c01",
+      "source": "https://ruben3d.github.io/retroflightsim/dist/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "b34a5e54cfd5",
+      "source": "a22f5ea9b4c2bf8da20ba2e78fdb500813595aad15bcab184cf42ce0af834992",
+      "delivery": "mirror",
+      "result": "render-only"
+    },
+    {
+      "id": "0223f3dbc967",
+      "source": "https://sandspiel.club/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "acc26c5ac5f7",
+      "source": "https://cuberun.adamkarlsten.com",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "01a1f2ed759f",
+      "source": "https://killedbyapixel.github.io/SpaceHuggers/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "899763c321b2",
+      "source": "https://killedbyapixel.github.io/BounceBack/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "d7f06f2b7cfd",
+      "source": "https://killedbyapixel.github.io/JS13K2025/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "71b55df338bc",
+      "source": "https://3d-maze-mainak.netlify.app/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "47990716abb4",
+      "source": "https://www.joelstrait.com/citytour/",
+      "delivery": "creator",
+      "result": "confirmed"
+    },
+    {
+      "id": "5f7cef06cb26",
+      "source": "https://hxtnv.github.io/citygen/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "35b3b6dcfb42",
+      "source": "https://adarkroom.doublespeakgames.com/",
+      "delivery": "creator",
+      "result": "blank-sample"
+    },
+    {
+      "id": "80da6175ed3d",
+      "source": "https://beachybeachyball.michaelkolesidis.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "f4df86ff8d70",
+      "source": "https://speedflipple.com/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "554076d38d45",
+      "source": "https://anzoldeestrelas.com/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "a78044091925",
+      "source": "https://bridge-e-oo.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "b845ba1dff7a",
+      "source": "https://killedbyapixel.github.io/SP13KTRA/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "b3936d4fa7eb",
+      "source": "https://pillarvalley.expo.app/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "5792634e6849",
+      "source": "7d7651755b71e441c8ca9f8acba96da0705008b0065463a590238c28886e253c",
+      "delivery": "mirror",
+      "result": "confirmed"
+    },
+    {
+      "id": "cbaf088e183e",
+      "source": "https://evan-moon.github.io/solarsystemts/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "ea7dbffeecda",
+      "source": "https://winchxyz.github.io/moon-rover/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "3541ecddd2fd",
+      "source": "https://play-fall-line.netlify.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "d9504b65bcec",
+      "source": "https://dehradun.pages.dev/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "e1430a32a099",
+      "source": "https://3700.goncaloteixeira.eu/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "dc5cdf16edc7",
+      "source": "https://iamtechartist.github.io/yi-peng-game/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "6c67e2ca5074",
+      "source": "https://zhiyaowen999.github.io/vancouver-trails/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "a947f6997c9d",
+      "source": "https://tire-money.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "d968ef881ffb",
+      "source": "https://highwater-jade.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "9223373b6de0",
+      "source": "https://moh4696.github.io/wakebreak/",
+      "delivery": "creator",
+      "result": "timeout"
+    }
+  ],
+  "touch": [
+    {
+      "id": "578a079f09ec",
+      "source": "883c945be82dd6646456d1fab8532ccd1c35237f",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "5c0c18eb5431",
+      "source": "46200dbe5c43427e8b366e7fe9eacf3779ebcd76",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "d732d04c8f02",
+      "source": "a82d82b9c3828b111ec33c560c84d3c1a4b4d946",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "fadf3be5590b",
+      "source": "a8bfd728ce18a61726455ac066bbdab09cd51c81",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "573e980c10b0",
+      "source": "c5b28da63e86dee634e307f328340d35e6268fd2",
+      "delivery": "pin",
+      "result": "confirmed"
+    },
+    {
+      "id": "78c8183ba14d",
+      "source": "https://pressitall.pages.dev/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "91d6ec148314",
+      "source": "https://strada-passo-sera.lexn8.chatgpt.site/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "9da46753e5fd",
+      "source": "https://tinygyn.com/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "c81cd424aab1",
+      "source": "https://akwa.jiordiviera.me/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "78bda92a7b2b",
+      "source": "https://katherinebernstein.github.io/office-printer/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "40d23613bf27",
+      "source": "https://fable-rover.vercel.app/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "3cea76e8b96a",
+      "source": "https://price-sticker-after-hours.vercel.app/",
+      "delivery": "creator",
+      "result": "confirmed"
+    },
+    {
+      "id": "dcbb67c3c4d1",
+      "source": "https://katherinebernstein.github.io/formula-drip/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "e3a013f0e138",
+      "source": "https://lafayette.benjaminguillet.com/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "0edb36d819f1",
+      "source": "https://uclasimulator.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "dcd5e1c8caad",
+      "source": "https://katherinebernstein.github.io/san-francisco-parking-simulator/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "a7597db7f759",
+      "source": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
+      "delivery": "creator",
+      "result": "capture-timeout"
+    },
+    {
+      "id": "973a4e308ee5",
+      "source": "1a00cb162a391ec56db7f6eaeb7e39f01975a705a25f2892a6c198c0dcb552cb",
+      "delivery": "mirror",
+      "touchGameplay": true,
+      "result": "confirmed"
+    },
+    {
+      "id": "521b762c406f",
+      "source": "https://cmu-simulator.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "437cab632505",
+      "source": "https://www.umasssimulator.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "a823bd2c501a",
+      "source": "https://maxmbay.github.io/la2point5/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "ea525ea1ee97",
+      "source": "https://katherinebernstein.github.io/until-the-sun-sets-twice/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "8d4664dc526e",
+      "source": "https://penn-state-simulator.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "34ff8537d734",
+      "source": "https://tinywarsaw.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "27700db72d06",
+      "source": "https://katherinebernstein.github.io/final-boss/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "757edc90a387",
+      "source": "https://georgetownsimulator.netlify.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "19db5f93604c",
+      "source": "https://mastafafoufa.com/ride/casablanca/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "a16ee7a62ec1",
+      "source": "https://bogo.town/en",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "ad68fceb7beb",
+      "source": "https://singaride.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "ec06ea8e9719",
+      "source": "https://skywing.dbilotti.chatgpt.site/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "6766f90ccc89",
+      "source": "https://the-human-atlas.openai.chatgpt.site/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "b76b7276fa0e",
+      "source": "https://roadster.ubd.gg/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "7da681e56ba3",
+      "source": "https://steve245270533.github.io/gallery/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "a877a82d3c01",
+      "source": "https://ruben3d.github.io/retroflightsim/dist/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "b34a5e54cfd5",
+      "source": "a22f5ea9b4c2bf8da20ba2e78fdb500813595aad15bcab184cf42ce0af834992",
+      "delivery": "mirror",
+      "result": "render-only"
+    },
+    {
+      "id": "0223f3dbc967",
+      "source": "https://sandspiel.club/",
+      "delivery": "creator",
+      "result": "blank-sample"
+    },
+    {
+      "id": "acc26c5ac5f7",
+      "source": "https://cuberun.adamkarlsten.com",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "01a1f2ed759f",
+      "source": "https://killedbyapixel.github.io/SpaceHuggers/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "899763c321b2",
+      "source": "https://killedbyapixel.github.io/BounceBack/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "d7f06f2b7cfd",
+      "source": "https://killedbyapixel.github.io/JS13K2025/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "71b55df338bc",
+      "source": "https://3d-maze-mainak.netlify.app/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "47990716abb4",
+      "source": "https://www.joelstrait.com/citytour/",
+      "delivery": "creator",
+      "result": "confirmed"
+    },
+    {
+      "id": "5f7cef06cb26",
+      "source": "https://hxtnv.github.io/citygen/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "35b3b6dcfb42",
+      "source": "https://adarkroom.doublespeakgames.com/",
+      "delivery": "creator",
+      "touchGameplay": true,
+      "result": "blank-sample"
+    },
+    {
+      "id": "80da6175ed3d",
+      "source": "https://beachybeachyball.michaelkolesidis.com/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "f4df86ff8d70",
+      "source": "https://speedflipple.com/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "554076d38d45",
+      "source": "https://anzoldeestrelas.com/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "a78044091925",
+      "source": "https://bridge-e-oo.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "b845ba1dff7a",
+      "source": "https://killedbyapixel.github.io/SP13KTRA/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "b3936d4fa7eb",
+      "source": "https://pillarvalley.expo.app/",
+      "delivery": "creator",
+      "result": "blank-sample"
+    },
+    {
+      "id": "5792634e6849",
+      "source": "7d7651755b71e441c8ca9f8acba96da0705008b0065463a590238c28886e253c",
+      "delivery": "mirror",
+      "touchGameplay": true,
+      "result": "confirmed"
+    },
+    {
+      "id": "cbaf088e183e",
+      "source": "https://evan-moon.github.io/solarsystemts/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "ea7dbffeecda",
+      "source": "https://winchxyz.github.io/moon-rover/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "3541ecddd2fd",
+      "source": "https://play-fall-line.netlify.app/",
+      "delivery": "creator",
+      "result": "capture-timeout"
+    },
+    {
+      "id": "d9504b65bcec",
+      "source": "https://dehradun.pages.dev/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "e1430a32a099",
+      "source": "https://3700.goncaloteixeira.eu/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "dc5cdf16edc7",
+      "source": "https://iamtechartist.github.io/yi-peng-game/",
+      "delivery": "creator",
+      "result": "render-only"
+    },
+    {
+      "id": "6c67e2ca5074",
+      "source": "https://zhiyaowen999.github.io/vancouver-trails/",
+      "delivery": "creator",
+      "result": "capture-timeout"
+    },
+    {
+      "id": "a947f6997c9d",
+      "source": "https://tire-money.vercel.app/",
+      "delivery": "creator",
+      "result": "capture-timeout"
+    },
+    {
+      "id": "d968ef881ffb",
+      "source": "https://highwater-jade.vercel.app/",
+      "delivery": "creator",
+      "result": "timeout"
+    },
+    {
+      "id": "9223373b6de0",
+      "source": "https://moh4696.github.io/wakebreak/",
+      "delivery": "creator",
+      "result": "timeout"
+    }
+  ]
+}

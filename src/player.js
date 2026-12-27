@@ -134,8 +134,29 @@ const LiveTour = (() => {
     window.addEventListener("pageshow", e => { if (e.persisted) refreshHealth(); });
   }
 
-  async function source(game, [path, id, repo = game.repo, ref = game.ref], signal) {
+  // The optional Cargo entry files omit unseen assets from one exact build.
+  // Pin their bytes separately. Neither the manifest nor a URL chooses code.
+  const cargo = Object.freeze({
+    original: "ae14e20220ad016a850967923d6bced317cf811b",
+    desktop: "62e3ecd758db855740f3f190bdc59e291e50b04d",
+    phone: "ea0ce10fb448807821c5af1a928e5b9b8fff9fec",
+  });
+  const harbin = Object.freeze({
+    original: "cfc05273aabeb4a102dc03e83012914c0edd9a4c",
+    variant: "fb6055e907ab7ed8e34e53f442b0d753169aa142",
+  });
+  const smallScreen = () => !!globalThis.matchMedia?.("(pointer: coarse), (max-width: 600px)").matches;
+
+  function cargoEntry(game) {
+    if (game.credit==="oakland" && game.files[0][1]===cargo.original)
+      return smallScreen() ? cargo.phone : cargo.desktop;
+  }
+  async function source(game, [path, id, repo = game.repo, ref = game.ref], signal, entry) {
+    // Cache keys are immutable Git object IDs. Verify even a browser cache hit.
+    const variant = id === harbin.original ? harbin.variant : id === cargo.original ? entry : null;
+    const smaller = localMirror && variant ? "/_worlds/" + variant + ".bin" : null;
     const urls = [
+      ...(smaller ? [smaller] : []),
       ...(localMirror ? ["/_worlds/" + id + ".bin"] : []),
       `https://raw.githubusercontent.com/${repo}/${ref}/${path}`,
       `https://cdn.jsdelivr.net/gh/${repo}@${ref}/${path}`,
@@ -150,6 +171,7 @@ const LiveTour = (() => {
       let alarm = setTimeout(abort, 5000);
       try {
         const response = await fetch(url, {
+          ...(url.startsWith("/_worlds/") ? {cache:"force-cache"} : {}),
           signal: controller.signal, credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
         });
         if (!response.ok || controller.signal.aborted) continue;
@@ -174,7 +196,7 @@ const LiveTour = (() => {
           chunks.push(bytes);
         }
         if (controller.signal.aborted || size > max) continue;
-        const data = await verified(chunks, size, id);
+        const data = await verified(chunks, size, url === smaller ? variant : id);
         if (data && !controller.signal.aborted) return new TextDecoder().decode(data);
       } catch {
         // Try the same revision on the next host, never unverified content.
@@ -193,12 +215,8 @@ const LiveTour = (() => {
     const send = (action) => parent.postMessage({ key, action }, origin);
     // A primed scene stops at its own Start control. Never simulate a click,
     // start its audio or leave its render loop spinning before it is selected.
-    let promote, retired = false;
+    let promote, retired = false, onPlayable, yieldingUntil = 0;
     if (preview) {
-      if (!staged && window.requestAnimationFrame) {
-        const raf = window.requestAnimationFrame.bind(window);
-        window.requestAnimationFrame = fn => raf(t => { if (!retired) fn(t); });
-      }
       const audio = new Set();
       if (window.AudioContext) {
         const Original = window.AudioContext;
@@ -223,7 +241,7 @@ const LiveTour = (() => {
         for (const media of document.querySelectorAll("audio,video")) media.pause();
       });
     }
-    if (staged) {
+    if (staged || (preview && window.requestAnimationFrame && window.cancelAnimationFrame)) {
       const raf = window.requestAnimationFrame.bind(window);
       const cancel = window.cancelAnimationFrame.bind(window);
       // Remember only contexts created by the game itself. Calling getContext
@@ -237,15 +255,57 @@ const LiveTour = (() => {
         return ctx;
       }
       if (getContext) canvas.getContext = observe;
+      // A software rasterizer can queue seconds of draws ahead of a key.
+      // Keep at most one live game frame in flight. Poll once per display
+      // tick without blocking input. Never gate the initial scene or HUD.
+      let software, fence, submitted, checked, busy = false;
+      onPlayable = () => {
+        if (canvas?.getContext === observe) canvas.getContext = getContext;
+        for (const gl of contexts) {
+          try {
+            const ext = gl.getExtension("WEBGL_debug_renderer_info");
+            if (ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))) {
+              software = gl;
+              break;
+            }
+          } catch {}
+        }
+        contexts.clear();
+      };
+      function blocked(t) {
+        if (yieldingUntil && t < yieldingUntil) return true;
+        if (!software || !fence || submitted === t) return false;
+        if (checked === t) return busy;
+        checked = t;
+        try {
+          const status = software.clientWaitSync(fence, 0, 0);
+          busy = status === software.TIMEOUT_EXPIRED && t - submitted < 250;
+          if (!busy) {
+            software.deleteSync(fence);
+            fence = null;
+            if (status === software.WAIT_FAILED || status === software.TIMEOUT_EXPIRED) software = null;
+          }
+          return busy;
+        } catch { software = null; return false; }
+      }
       const queued = new Map();
       let paused = false, id = 0;
       const schedule = (ticket, fn) => {
         const task = {fn};
         queued.set(ticket, task);
         if (!paused) task.handle = raf(t => {
-          if (paused || retired) return;
+          if (paused || retired || queued.get(ticket) !== task) return;
+          if (blocked(t)) return schedule(ticket, fn);
           queued.delete(ticket);
           fn(t);
+          if (software && submitted !== t) {
+            try {
+              submitted = t;
+              fence = software.fenceSync(software.SYNC_GPU_COMMANDS_COMPLETE, 0);
+              if (fence) software.flush();
+              else software = null;
+            } catch { software = null; }
+          }
         });
       };
       window.requestAnimationFrame = fn => { schedule(++id, fn); return id; };
@@ -265,7 +325,6 @@ const LiveTour = (() => {
           const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
           if (sync) { pending.set(gl, sync); gl.flush(); }
         }
-        contexts.clear();
         function prepared() {
           if (!paused) return;
           for (const [gl, sync] of pending) {
@@ -356,7 +415,16 @@ const LiveTour = (() => {
         if (e.key !== "Tab" && e.key !== "Escape") return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (e.isTrusted && !e.repeat) send(e.key === "Escape" ? "exit" : e.shiftKey ? "previous" : "next");
+        if (preview && e.key==="Tab" && e.isTrusted && e.repeat && !e.shiftKey) {
+          send("repeat-next");
+          return;
+        }
+        if (e.isTrusted && !e.repeat) {
+          // Yield immediately, before the async retire message. A rejected
+          // trip (e.g. Shift+Tab at the first stop) resumes automatically.
+          if (preview && e.key === "Tab") yieldingUntil = performance.now() + 64;
+          send(e.key === "Escape" ? "exit" : e.shiftKey ? "previous" : "next");
+        }
       },
       true,
     );
@@ -416,6 +484,7 @@ const LiveTour = (() => {
             if (canvas && !canvas.hasAttribute("tabindex")) canvas.tabIndex = -1;
             if (canvas && document.activeElement === document.body && (!preview || document.hasFocus()))
               canvas.focus({ preventScroll: true });
+            onPlayable?.();
             send("ready");
             if (preview && canvas && canvas.width >= 200) watchScene();
           });
@@ -540,9 +609,9 @@ const LiveTour = (() => {
     });
   }
 
-  // Reuse the requested level where possible, prepainting GPU resources
-  // only in a staged desktop build. Unmatched games keep their own title.
-  function prepaint(game, html, script, staged) {
+  // Prepare GPU resources using the exact, pinned builds.
+  // Unmatched builds take the normal title-screen path.
+  function prepaint(game, html, script) {
     const original = {html, script};
     if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
       const load = "s=re.load(i,";
@@ -551,17 +620,78 @@ const LiveTour = (() => {
       // Build the requested Free Dig level once instead of generating a
       // throwaway title level too. Only standby prepaints the cab. In both
       // paths keep the real Free click, start, HUD and clock reset.
-      const prepare = staged ? "if(c1()){Ee.draw();ttPrepared=re.state}" : "ttPrepared=re.state";
       html = html.replace(load, 's=e==="free"&&ttPrepared&&ttPrepared===re.state?(ttPrepared=null,re.state):re.load(i,')
-        .replace(first, 'var ttPrepared;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});'+prepare+'}else ys(wf,{');
-    } else if (!staged) {
-      return original;
+        .replace(first, 'var ttPrepared;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});if(c1()){Ee.draw();ttPrepared=re.state}}else ys(wf,{');
+      // Free Dig draws synchronously when its controls go live. The
+      // native loop otherwise submits another scene before the first one
+      // has cleared the GPU. Include that initial draw in its own queue.
+      const submit = 'Ks=performance.now(),lo=!0,No(),s}';
+      const gate = 'if(!i||t.length<2)return!0;if(e.isContextLost())';
+      if (html.includes('var ttPrepared;') && html.includes(submit) && html.includes(gate) && html.includes('Tf.submitted(e)')) {
+        html=html.replace(submit,'Ks=performance.now(),lo=!0,No(),Nt==="play"&&!ttLaunched&&(ttLaunched=ttFirst=true,Tf.submitted(Ks)),s}')
+          .replace('var ttPrepared;', 'var ttPrepared,ttLaunched,ttFirst;')
+          .replace('Tf.submitted(e)', '(ttFirst=false,Tf.submitted(e))')
+          .replace(gate,'if(!i||t.length<(ttFirst?1:2))return!0;if(e.isContextLost())');
+      }
     } else if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
       // Replace the first desktop title draw with the real cab lens at t=0.
       // The title remains active. No playForTools(), focus, dispatch or audio.
       const first = ',ae(),We("loading").remove(),requestAnimationFrame(Xe)';
       if (!html.includes(first)) return original;
-      html = html.replace(first, ',(()=>{const F=n.telemetry();F.bank=_t(n.state.D,n.state.t);q.setCamera("cab");q.draw(F,0,0,he.update("cab",F));We("hud").hidden=true;Ne()})(),We("loading").remove(),requestAnimationFrame(Xe)');
+      const prepare = 'let ue=Promise.all([q.loaded,document.fonts.ready]).then(()=>!0);';
+      const start = 'function G(pe){R(),p=0,n.restart(pe),H("cab"),he.config(),ae()}';
+      const draw = 'q.draw(F,p,pe,ut),Ne()';
+      if (![prepare,start,draw,'function Xe(pe){if(s)return;pe>=ze'].every(token=>html.includes(token))) {
+        html = html.replace(first, ',(()=>{const F=n.telemetry();F.bank=_t(n.state.D,n.state.t);q.setCamera("cab");q.draw(F,0,0,he.update("cab",F));We("hud").hidden=true;Ne()})(),We("loading").remove(),requestAnimationFrame(Xe)');
+      } else {
+        // The native renderer loads textures asynchronously. A fence around
+        // the earlier, untextured draw cannot cover their upload or shaders.
+        // Hold the title button until we submit the fully textured cab and
+        // inset. The relay fences these draws before announcing primed.
+        html = html.replace(prepare, prepare+`
+          let ttCab=null, ttReuse=null;
+          function ttView(F,rect) {
+            if (!rect || !rect.width || !rect.height || !r.width || !r.height) return null;
+            try {
+              return JSON.stringify([r.width,r.height,r.clientWidth,r.clientHeight,
+                devicePixelRatio,E.tier,rect.left,rect.bottom,rect.width,rect.height,n.state,F]);
+            } catch { return null; }
+          }
+          function ttStage() {
+            const button=We("playShift");
+            button.disabled=true;
+            // Broken or stalled asset managers fall back to the native
+            // button path. A late load must never repaint an active job.
+            const timeout=setTimeout(()=>{button.disabled=false},2500);
+            ue.then(()=>{
+              if (!button.disabled || s || l!=="title") return;
+              const F=n.telemetry();
+              F.bank=_t(n.state.D,n.state.t);
+              const rect=he.update("cab",F);
+              const key=ttView(F,rect);
+              q.setCamera("cab");q.draw(F,0,0,rect);
+              We("hud").hidden=true;
+              Ne();
+              if (key && n.state.D===Et[0] && !n.state.started && window.__tris>0) ttCab=key;
+            }).catch(()=>{ttCab=null}).finally(()=>{clearTimeout(timeout);button.disabled=false});
+          }
+          `)
+          .replace(first, ',ttStage(),We("loading").remove(),requestAnimationFrame(Xe)')
+          // Preserve the real click, restart, physics, clock, focus and HUD.
+          // Reuse only the single unchanged, already drawn frame. Any resize,
+          // texture notification, different job or dirty scene redraws normally.
+          .replace(start, `function G(pe){
+            ttReuse=!v && pe===Et[0] ? ttCab : null;
+            ttCab=null;
+            R(),p=0,n.restart(pe),H("cab"),he.config(),ae()
+          }`)
+          .replace(draw, `
+            const same=ttReuse && V==="cab" && p===0 && !pe &&
+              ttReuse===ttView(F,ut) && r.getContext("webgl2")?.isContextLost()===false;
+            ttReuse=null;
+            if(!same) q.draw(F,p,pe,ut);
+            Ne()`);
+      }
     } else if (game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {
       const first = 'loadCity().then(()=>{';
       const loop = 'function frame(){\n  requestAnimationFrame(frame);';
@@ -629,11 +759,14 @@ const LiveTour = (() => {
         // the 16 indoor lights at zero intensity while the player is outside.
         // Keep collisions and door updates live. Draw the complete room well
         // before the player reaches it, using the game's existing lamp fades.
-        if (tourCPU && this.interiors) {
+        if (this.interiors) {
           this.tourRooms = () => {
             for (const def of this.interiors.defs) {
               for (const {light} of def.lights) light.visible = light.intensity > 0;
             }
+            // Only cull distant rooms on software renderers. Zero-intensity
+            // light sources contribute nothing on either rendering path.
+            if (!tourCPU) return;
             for (const room of this.interiors.root.children) {
               const dx = room.position.x - this.px, dz = room.position.z + this.py;
               room.visible = dx*dx + dz*dz < 90*90;
@@ -654,6 +787,44 @@ const LiveTour = (() => {
     const water = "Ui(F,V,ke)||zc(F,V,ke)<2.6+De";
     const sport = "Ui(F,V,ke.poly)||zc(F,V,ke.poly)<2+De";
     const building = "ta(F,V,ke,Be+De)";
+    // Restrict vegetation placement to nearby buildings. A rotated
+    // rectangle fits inside this square even with four metres of padding
+    // on each side. Retain the exact test and a full scan for larger pads.
+    const trees = "for(const ke of f)if(ta(F,V,ke,Be+De))";
+    const shrubs = "for(const St of f)if(ta(F,V,St,.5))";
+    const leaves = "for(const St of f)if(ta(qe,ke,St,-.2))";
+    if ([trees,shrubs,leaves,clearance].every(token => html.includes(token))) {
+      html = html.replace(clearance, `
+        const tourBlocks = new Map(), tourNone = [];
+        const tourCell = n => Math.floor(n/32);
+        for (const block of f) {
+          const radius = (block.w+block.d)/2 + 8;
+          for (let x=tourCell(block.x-radius); x<=tourCell(block.x+radius); x++)
+            for (let y=tourCell(block.y-radius); y<=tourCell(block.y+radius); y++) {
+              const key = x*65536+y;
+              if (!tourBlocks.has(key)) tourBlocks.set(key,[]);
+              tourBlocks.get(key).push(block);
+            }
+        }
+        function tourNearby(x,y,pad) {
+          if (pad>4) return f;
+          return tourBlocks.get(tourCell(x)*65536+tourCell(y)) || tourNone;
+        }
+        ${clearance}`)
+        .replace(trees,"for(const ke of tourNearby(F,V,Be+De))if(ta(F,V,ke,Be+De))")
+        .replace(shrubs,"for(const St of tourNearby(F,V,.5))if(ta(F,V,St,.5))")
+        .replace(leaves,"for(const St of tourNearby(qe,ke,-.2))if(ta(qe,ke,St,-.2))");
+    }
+    // The second planting pass looks for mature trees within eight metres.
+    // Query the live tree grid used for spacing instead of rescanning the grove.
+    const spacing = "function G(F,V,se){const ve=Math.floor(F/R)";
+    const distance = "if(Math.hypot(rt.x-F,rt.y-V)<se)return!0";
+    const mature = "let me=!1;for(const De of _)if(De.scaleFactor>=.84&&Math.hypot(De.x-se,De.y-ve)<8){me=!0;break}if(!me)continue;";
+    if ([spacing,distance,mature].every(token => html.includes(token))) {
+      html = html.replace(spacing,"function G(F,V,se,adult=false){const ve=Math.floor(F/R)")
+        .replace(distance,"if((!adult||rt.scaleFactor>=.84)&&Math.hypot(rt.x-F,rt.y-V)<se)return!0")
+        .replace(mature,"if(!G(se,ve,8,true))continue;");
+    }
     if ([clearance,water,sport,building,"function K(F){let V=1/0,se=-1/0"].every(token => html.includes(token))) {
       html = html.replace(clearance, `
         const tourBounds = new Map([...u,...m.map(item => item.poly)].map(poly => [poly,K(poly)]));
@@ -666,6 +837,121 @@ const LiveTour = (() => {
         .replace(sport, `tourNear(F,V,ke.poly,2+De)&&(${sport})`)
         .replace(building, `Math.max(Math.abs(F-ke.x),Math.abs(V-ke.y))<=(ke.w+ke.d)/2+2*(Be+De)+1&&${building}`);
     }
+    // The periodic water normal map takes four samples per pixel, each
+    // shared with three neighbours. Keep double precision until quantization.
+    const normals = "const c=s(l-1,a),h=s(l+1,a),d=s(l,a-1),f=s(l,a+1)";
+    const pixels = "o=new Uint8Array(256*256*4);for(let a=0;a<256;a++)for(let l=0;l<256;l++){";
+    if (html.includes('function Np(){const e=jr("water-a",8)') && html.includes(pixels+normals)) {
+      html = html.replace(pixels+normals, `o=new Uint8Array(256*256*4);
+        const heights=new Float64Array(256*256);
+        for(let y=0;y<256;y++) for(let x=0;x<256;x++) heights[y*256+x]=s(x,y);
+        for(let a=0;a<256;a++)for(let l=0;l<256;l++){
+          const c=heights[a*256+((l-1)&255)],h=heights[a*256+((l+1)&255)],
+            d=heights[((a-1)&255)*256+l],f=heights[((a+1)&255)*256+l]`);
+    }
+    // Build the four perimeter meshes directly from one native box. Reuse
+    // its face ordering, normals, UVs and indices. Other props still use Pn.
+    const fenceStart = "const ue=[],we=[],Re=[],Je=[],je=e.playBoundary,P=je.length;";
+    const fenceEnd = "const T=e.fountains[0],B=";
+    const from = html.indexOf(fenceStart), to = html.indexOf(fenceEnd,from);
+    if (from >= 0 && to > from) {
+      const fence = html.slice(from,to);
+      const lists = ["ue","we","Re","Je"];
+      if (lists.every(id=>fence.includes("Pn("+id+",") && fence.includes("en("+id+")"))) {
+        const batch = fence.replace(/\bPn\(/g,"tourPost(").replace(/\ben\(/g,"tourFence(");
+        html = html.slice(0,from) + `
+          function tourPost(list,w,h,d,x,y,z,angle=0) {
+            list.push({w,h,d,x,y,z,angle});
+          }
+          function tourFence(list) {
+            const unit = new et(1,1,1);
+            const {position,normal,uv} = unit.attributes, idx=unit.index.array;
+            const count=list.length*position.count;
+            const pos=new Float32Array(count*3), norm=new Float32Array(count*3);
+            const coords=new Float32Array(count*2);
+            const indices=new (count>=65536?Uint32Array:Uint16Array)(list.length*idx.length);
+            for (let j=0;j<list.length;j++) {
+              const {w,h,d,x,y,z,angle}=list[j], c=Math.cos(angle), s=Math.sin(angle);
+              const base=j*position.count;
+              coords.set(uv.array,base*2);
+              for (let k=0;k<idx.length;k++) indices[j*idx.length+k]=base+idx[k];
+              for (let k=0;k<position.array.length;k+=3) {
+                const u=Math.fround(position.array[k]*w), v=Math.fround(position.array[k+2]*d);
+                const p=base*3+k, nx=normal.array[k], nz=normal.array[k+2];
+                pos[p]=x+(c*u+s*v);
+                pos[p+1]=y+Math.fround(position.array[k+1]*h);
+                pos[p+2]=z+(-s*u+c*v);
+                norm[p]=c*nx+s*nz;
+                norm[p+1]=normal.array[k+1];
+                norm[p+2]=-s*nx+c*nz;
+              }
+            }
+            const mesh = new Pt();
+            mesh.setIndex(new Ut(indices,1));
+            mesh.setAttribute("position",new Ut(pos,3));
+            mesh.setAttribute("normal",new Ut(norm,3));
+            mesh.setAttribute("uv",new Ut(coords,2));
+            return mesh;
+          }
+          ` + batch + html.slice(to);
+      }
+    }
+    // The host owns progress. Yield between expensive loading phases without
+    // forcing a whole display refresh for each invisible progress bar update.
+    if (!staged) html = html.replace("this.hud.setProgress(h,d),await Rc(),await Rc()",
+      "this.hud.setProgress(h,d),await (globalThis.scheduler?.yield?.() ?? new Promise(done=>setTimeout(done,0)))");
+
+    // Classroom blackboards, bookshelves and posters keep their original
+    // painters and dimensions. The first actual texture upload paints once,
+    // including when several meshes share the same Three.js texture source.
+    html = html.replace('function Xt(n,e,t,i={}){const s=Kt(n,e),o=s.getContext("2d");return t(o,n,e),Jt(s,{repeat:i.repeat===!0,anisotropy:8})}', `
+      function Xt(n,e,t,i={}) {
+        const texture=Jt(null,{repeat:i.repeat===!0,anisotropy:8});
+        const source=texture.source;
+        Object.defineProperty(source,"data",{configurable:true,enumerable:true,get(){
+          const canvas=Kt(n,e);
+          t(canvas.getContext("2d"),n,e);
+          Object.defineProperty(source,"data",{value:canvas,writable:true,configurable:true,enumerable:true});
+          return canvas;
+        }});
+        return texture;
+      }`);
+
+    // Keep the renderer's own materials, uniforms and shader definitions paired.
+    const canvas = "function Kt(n,e){";
+    if (html.includes(canvas)) {
+      html = html.replace(canvas, `
+        let tourRaster=false;
+        function tourAtlas(w,h){
+          if(!tourRaster) return Kt(w,h);
+          const c=Kt(w/2,h/2);
+          c.getContext("2d").scale(.5,.5);
+          return c;
+        }
+        ${canvas}`)
+        .replace("this.tourAutoscale = tourCPU;", "this.tourAutoscale = tourRaster = tourCPU;")
+        .replace("t.anisotropy=o,t.minFilter=r,t.magFilter=a,t.generateMipmaps=l",
+          "t.anisotropy=tourRaster?1:o,t.minFilter=r,t.magFilter=a,t.generateMipmaps=l")
+        // Scale the large repeating surface textures only. Keep lettering,
+        // signs, the campus map and all room artwork at native resolution.
+        .replace("function Pp(){const e=Kt(1024,1024)", "function Pp(){const e=tourAtlas(1024,1024)")
+        .replace("function Op(){const t=Kt(2048,2048)", "function Op(){const t=tourAtlas(2048,2048)")
+        .replace('function Up(n,e,t){const o=Kt(1024,512),r=o.getContext("2d"),a=Kt(1024,512)',
+          'function Up(n,e,t){const o=tourAtlas(1024,512),r=o.getContext("2d"),a=tourAtlas(1024,512)');
+    }
+    // The pinned road index already includes the full road half-width plus
+    // eight metres on all sides. Vegetation requests at most 4.2 additional
+    // metres. The candidate's own cell therefore contains every possible hit.
+    const roads = "function y(F,V){const se=[];for(let me=Math.floor(F/p)-1;me<=Math.floor(F/p)+1;me++)for(let Be=Math.floor(V/p)-1;Be<=Math.floor(V/p)+1;Be++){const De=b.get(v(me,Be));if(De)for(const qe of De)se.push(g[qe])}return se}";
+    if (html.includes("const p=28,b=new Map,v=(F,V)=>F*92837111^V*689287499;") &&
+        html.includes("se=Math.min(F.ax,F.bx)-F.half-8,ve=Math.max(F.ax,F.bx)+F.half+8") &&
+        html.includes("me=Math.min(F.ay,F.by)-F.half-8,Be=Math.max(F.ay,F.by)+F.half+8")) {
+      html = html.replace(roads, `
+        const tourRoads = new Map(), tourEmpty=[];
+        for (const [key,ids] of b) tourRoads.set(key,ids.map(id=>g[id]));
+        function y(F,V){return tourRoads.get(v(Math.floor(F/p),Math.floor(V/p))) || tourEmpty}
+      `);
+    }
     return html;
   }
 
@@ -674,6 +960,30 @@ const LiveTour = (() => {
   function machineLaunch(game, html, staged) {
     const software = '(()=>{try{const x=i.getExtension("WEBGL_debug_renderer_info");return !!x&&/swiftshader|llvmpipe|software/i.test(i.getParameter(x.UNMASKED_RENDERER_WEBGL))}catch{return false}})()';
     if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
+      // Do not decode a 1.85 MB title picture that is covered by the host.
+      // Retain the hero node for cleanup and the game's animated title view
+      // if the player returns to the menu later in this session.
+      const plate = '<picture id="hero" hidden aria-hidden="true">';
+      const title = 'function x2(e,t,r){let i=document.getElementById("hero")';
+      const at = html.indexOf(plate), end = html.indexOf('</picture>', at);
+      const titleStart = html.indexOf(title), titleEnd = html.indexOf('var q2="oakland.daily.v1."', titleStart);
+      if (titleStart >= 0 && titleEnd > titleStart && at > titleEnd && end > at) {
+        html = (html.slice(0,titleStart) +
+          'function x2(){return {show(){},hide(){},resize(){},live(){return true},start(fn){fn()}}}' +
+          html.slice(titleEnd,at+plate.length) + html.slice(end))
+          .replace('function Xe(pe){if(s)return;pe>=ze', 'let ttOpening=true;function Xe(pe){if(s)return;if(ttOpening&&l==="title"){requestAnimationFrame(Xe);return}ttOpening=false;pe>=ze');
+      }
+      // The phone edition never changes back to desktop. Preserve its normal
+      // useTouch() setup and omit the unused desktop-only maps from srcdoc.
+      const desktop = 'if(!document.documentElement.classList.contains("touch")){const {bakes,cabLines,...maps}=';
+      const marker = 'delete window.__berthAssets;';
+      const start = html.indexOf(desktop), stop = html.indexOf(marker, start);
+      const choose = "if(override==='1'||media.matches)return useTouch();";
+      if (!staged && start >= 0 && stop > start && html.includes(choose) &&
+          smallScreen()) {
+        html = (html.slice(0,start) + html.slice(stop)).replace(choose, "return useTouch();");
+      }
+      {
       // Transform only the renderer script. The rest is mostly embedded
       // media and licenses. Recopying those for every replacement turns a
       // 1.56 MB script edit into repeated scans of a 9.66 MB document.
@@ -711,7 +1021,24 @@ const LiveTour = (() => {
           .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.8:Do.pixelRatio;function H()');
       }
       if (start >= 0) html = original.slice(0, start) + html + original.slice(end);
+      }
     } else if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
+      // Cold launch chooses Free Dig immediately. Build that exact state
+      // once, without constructing the unseen tutorial. Keep the native
+      // button and play transition. Suppress only the initial title photo.
+      const first = 'ys(wf,{', level = 's=re.load(i,';
+      if (!staged && html.includes(first) && html.includes(level)) {
+        html = html.replace(level, 's=e==="free"&&ttLevel&&ttLevel===re.state?(ttLevel=null,re.state):re.load(i,')
+          .replace(first, 'var ttLevel;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});ttLevel=re.state}else ys(wf,{');
+      }
+      // The initial menu is covered by the host for both cold and staged
+      // starts. Keep all artwork available when the player revisits it.
+      html = html.replace('<div class="frontArt" aria-hidden="true"></div>\n    <div class="frontShade"', '<div class="frontArt" aria-hidden="true" style="background-image:${Ee?"":"none"}"></div>\n    <div class="frontShade"');
+      // Material noise has a power-of-two grid. Fill it directly in the
+      // same seeded order, without the transient Array.from iterator.
+      const noise = 'let p=Float32Array.from({length:h*h},()=>r()-.5),x=(g,m)=>p[(g&h-1)+h*(m&h-1)];';
+      if (html.includes('function Om(e,t=!1,n=512)')) html = html.replace(noise,
+        'let p=new Float32Array(h*h),x=(g,m)=>p[(g&h-1)+h*(m&h-1)];for(let j=0;j<p.length;j++)p[j]=r()-.5;');
       // Keep the authored scene, material colors, work lights, HUD and
       // excavation geometry. Skip the dynamic shadow pass, its scene walk,
       // and the optional reflected asphalt and weathering shaders on CPU.
@@ -730,8 +1057,57 @@ const LiveTour = (() => {
     return html;
   }
 
+  // Both reviewed city maps extrude simple polygons without bevels or holes.
+  // Emit just the position and normal streams consumed by their own mergers.
+  // Keep Three's triangulator and each game's original floor and roof heights.
+  function ttFootprint(THREE, points, base, height) {
+    const p = [];
+    for (let i = 0; i < points.length; i++) {
+      const [x,z] = Array.isArray(points[i]) ? points[i] : [points[i],points[++i]];
+      if (!p.length || p.at(-1).x !== x || p.at(-1).y !== -z) p.push(new THREE.Vector2(x,-z));
+    }
+    if (p.length && p[0].equals(p.at(-1))) p.pop();
+    if (!THREE.ShapeUtils.isClockWise(p)) p.reverse();
+    const faces = THREE.ShapeUtils.triangulateShape(p, []);
+    const count = (p.length + faces.length) * 6;
+    const positions = new Float32Array(count * 3), normals = new Float32Array(count * 3);
+    const top = base + height;
+    let n = 0;
+    function put(a, y, nx, ny, nz) {
+      positions[n] = a.x; normals[n++] = nx;
+      positions[n] = y;   normals[n++] = ny;
+      positions[n] = -a.y; normals[n++] = nz;
+    }
+    for (const [i,j,k] of faces) {
+      for (const v of [i,j,k]) put(p[v], top, 0,1,0);
+      for (const v of [k,j,i]) put(p[v], base, 0,-1,0);
+    }
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i], b = p[(i+1)%p.length], dx = b.x-a.x, dz = a.y-b.y;
+      const len = Math.hypot(dx,dz) || 1, nx = dz/len, nz = -dx/len;
+      put(a,base,nx,0,nz); put(a,top,nx,0,nz); put(b,base,nx,0,nz);
+      put(b,base,nx,0,nz); put(a,top,nx,0,nz); put(b,top,nx,0,nz);
+    }
+    return {attributes:{position:{count,array:positions},normal:{array:normals}}};
+  }
+
+  // Preserve all maps, opacity, tint, emissive and light sources on CPU.
+  // Use diffuse lighting there to avoid separate metal and clearcoat shaders.
+  function cityMaterials(source, anchor) {
+    if (!source.includes(anchor)) return source;
+    return source.replaceAll("new THREE.MeshStandardMaterial(", "ttSurface(")
+      .replaceAll("new THREE.MeshPhysicalMaterial(", "ttSurfacePhysical(")
+      .replace(anchor, anchor + `
+        function ttDiffuse({roughness,metalness,envMapIntensity,clearcoat,clearcoatRoughness,...opts}){
+          return new THREE.MeshLambertMaterial(opts);
+        }
+        function ttSurface(opts){return ttSoftware?ttDiffuse(opts):new THREE.MeshStandardMaterial(opts);}
+        function ttSurfacePhysical(opts){return ttSoftware?ttDiffuse(opts):new THREE.MeshPhysicalMaterial(opts);}
+      `);
+  }
+
   function adapt(game, [html, script, three, map], preview, staged) {
-    if (preview) ({html, script} = prepaint(game, html, script, staged));
+    if (preview && staged) ({html, script} = prepaint(game, html, script));
     if (preview) html = machineLaunch(game, html, staged);
     if (preview && game.credit === "madrid" && game.ref === "883c945be82dd6646456d1fab8532ccd1c35237f") {
       // setStyle already paints the city. The embedded game has no web fonts.
@@ -745,21 +1121,108 @@ const LiveTour = (() => {
             const gl=renderer.getContext(), ext=gl.getExtension("WEBGL_debug_renderer_info");
             ttSoftware=!!ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
           } catch {}
-          renderer.setPixelRatio(ttSoftware ? 1 : Math.min(window.devicePixelRatio, 2));`)
+          renderer.setPixelRatio(ttSoftware ? Math.min(1,Math.sqrt(300000/Math.max(1,innerWidth*innerHeight))) : Math.min(window.devicePixelRatio, 2));`)
           .replace("(function env() {", "(function env() { if (ttSoftware) return;")
           .replace("sun.shadow.mapSize.set(2048, 2048);", "sun.shadow.mapSize.setScalar(ttSoftware ? 512 : 2048);")
           .replaceAll("maxT >= 4096 ? 4096 : 2048", "!ttSoftware && maxT >= 4096 ? 4096 : 2048")
           .replace("Math.min(8, renderer.capabilities.getMaxAnisotropy())", "ttSoftware ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy())")
           .replace("if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintPlan);", "");
+        html = cityMaterials(html, "renderer.outputEncoding = THREE.sRGBEncoding;")
+          .replace("renderer.shadowMap.enabled = true;", "renderer.shadowMap.enabled = !ttSoftware;")
+          .replace("const N = Math.round(PW * PH / 70);", "const N = ttSoftware?8192:Math.round(PW * PH / 70);")
+          .replace(/const sh = new THREE\.Shape\(\);\s+sh\.moveTo\(b\.pts\[0\][\s\S]{1,440}?const ng = g\.index \? g\.toNonIndexed\(\) : g;/,
+            () => `${ttFootprint}\nconst ng = ttFootprint(THREE,b.pts,0,b.h);`)
+          .replace("tin.push(ta); inf.push(ia);\n      g.dispose();", "tin.push(ta); inf.push(ia);");
+        // A 4K plan has 130,000 individual dust marks. Sample different native
+        // resolution patches from one grain atlas at the same density, retaining
+        // all roads, signage, the larger oil stains and the texture dimensions.
+        const dust = /for \(let i = 0; i < N; i\+\+\) \{ g\.fillStyle = Math\.random\(\) < 0\.5[^\n]*?g\.fillRect\(Math\.random\(\) \* PW, Math\.random\(\) \* PH, s, s\); \}/;
+        html = html.replace(dust, original => `
+          if (PW < 4096) { ${original} } else {
+            const grain = makeCanvas(1024,1024,(g,PW,PH)=>{
+              const N = Math.round(PW * PH / 70);
+              ${original}
+            });
+            for(let y=0;y<PH;y+=256) for(let x=0;x<PW;x+=256) {
+              const sx=1+Math.floor(Math.random()*766), sy=1+Math.floor(Math.random()*766);
+              g.drawImage(grain,sx,sy,256,256,x,y,256,256);
+            }
+            grain.width=grain.height=0;
+          }`);
+        // The alternate white model is only reachable through the style control.
+        // Avoid hashing every triangle for its outline before the first drive.
+        if (html.includes("cityEdges.visible = !real;") && html.includes("scene.add(cityEdges);")) {
+          html = html.replace("let cityMesh, cityEdges;", "let cityMesh, cityEdges, ttOutline;")
+            .replace("cityEdges = new THREE.LineSegments", "ttOutline = () => { cityEdges = new THREE.LineSegments")
+            .replace("scene.add(cityEdges);", "scene.add(cityEdges); };")
+            .replace("cityEdges.visible = !real;", "if(!real && !cityEdges) ttOutline(); if(cityEdges) cityEdges.visible = !real;");
+        }
         // Stage the actual chase view once before the relay's fence. No
         // animation loop, simulated inputs, or gameplay advance in standby.
-        if (staged) html = html.replace("setStyle(true);", `setStyle(true);
-          camExt.position.set(S.pos.x - Math.sin(S.yaw)*8, 2.6, S.pos.z - Math.cos(S.yaw)*8);
+        if (staged) {
+          const tick = "const raw = (now - last) / 1000; last = now;";
+          const launch = "S.running = true; $('start').hidden = true;";
+          const plan = `camExt.position.set(S.pos.x - Math.sin(S.yaw)*8, 2.6, S.pos.z - Math.cos(S.yaw)*8);
           updateCamera(0,0);
-          renderer.render(scene,camExt);`);
+          renderer.render(scene,camExt);`;
+          if ([tick,launch,"function updateHUD(dt, speed)","setStyle(true);"].every(t=>html.includes(t))) {
+            // A paused standby can be minutes old. Do not charge that
+            // time to physics or advance traffic on the first live tick.
+            // Reuse the existing camera only until the native start. Any
+            // input, resize or context loss takes the normal render path.
+            html = html.replace("setStyle(true);", `setStyle(true);
+              pMat.uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(camExt.fov * Math.PI / 360));
+              ${plan}
+              let ttStartView = [innerWidth,innerHeight,canvas.width,canvas.height,S.pos.x,S.pos.y,S.pos.z,S.yaw];
+              const ttInvalidate = () => {ttStartView=null;};
+              for (const type of ["keydown","pointerdown","resize"]) addEventListener(type,ttInvalidate,{capture:true,once:true});
+              canvas.addEventListener("webglcontextlost",ttInvalidate,{once:true});`)
+              .replace(launch, "last = performance.now(); "+launch)
+              .replace(tick, tick+`
+                if (ttStartView) {
+                  const same = S.running && S.cam === "ext" && !renderer.getContext().isContextLost() &&
+                    [innerWidth,innerHeight,canvas.width,canvas.height,S.pos.x,S.pos.y,S.pos.z,S.yaw].every((v,i)=>v===ttStartView[i]);
+                  ttStartView=null;
+                  if (same) { hudAcc=0.05; updateHUD(0,0); return; }
+                }`);
+          } else html=html.replace("setStyle(true);","setStyle(true);"+plan);
+        }
       }
     }
     if (preview && game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {
+      const ratio = "renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));";
+      if (script.includes(ratio)) {
+        script = script.replace(ratio, `
+          let ttSoftware=false;
+          try {
+            const gl=renderer.getContext(), ext=gl.getExtension("WEBGL_debug_renderer_info");
+            ttSoftware=!new URLSearchParams(location.search).has('hq') && !!ext &&
+              /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+          } catch {}
+          renderer.setPixelRatio(ttSoftware?Math.min(1,Math.sqrt(280000/Math.max(1,innerWidth*innerHeight))):Math.min(devicePixelRatio||1,1.75));`);
+        script = cityMaterials(script, "renderer.outputColorSpace=THREE.SRGBColorSpace;")
+          .replace("t.anisotropy=4;", "t.anisotropy=ttSoftware?1:4;")
+          .replace("let usePost=true;", "let usePost=!ttSoftware;")
+          .replace("init(w,h){", "init(w,h){if(!usePost)return;")
+          .replace("degraded=false,nvgMix=0", "degraded=ttSoftware,nvgMix=0")
+          .replace(/const shape=new THREE\.Shape\(\);\s+shape\.moveTo\(pts\[0\][\s\S]{1,430}?parts\.push\(geo\);/,
+            () => `${ttFootprint}\ntry{parts.push(ttFootprint(THREE,pts,b.h,b.h))}catch{continue}`);
+      }
+      // Keep the exact same triangles and road order without creating a
+      // BufferGeometry, two attributes and two temporary buffers per segment.
+      const ribbon = /const g=new THREE\.BufferGeometry\(\);\s+g\.setAttribute\('position',new THREE\.BufferAttribute\(new Float32Array\(\[([\s\S]{1,190}?)\]\),3\)\);[\s\S]{1,190}?roadParts\.push\(g\);/;
+      if (ribbon.test(script) && script.includes("mergeInto(roadParts)")) {
+        script = script.replace("const roadParts=[];", `
+          const roadXYZ=new Float32Array(data.roads.reduce((n,[,,pts])=>n+Math.max(0,pts.length-1)*18,0));
+          let roadEnd=0;`)
+          .replace(ribbon, (_,values) => "roadXYZ.set(["+values+"],roadEnd); roadEnd+=18;")
+          .replace("const roadMesh=new THREE.Mesh(mergeInto(roadParts),", `
+          const roads=new THREE.BufferGeometry(), normal=new Float32Array(roadEnd);
+          for(let y=1;y<roadEnd;y+=3) normal[y]=1;
+          roads.setAttribute("position",new THREE.BufferAttribute(roadXYZ.subarray(0,roadEnd),3));
+          roads.setAttribute("normal",new THREE.BufferAttribute(normal,3));
+          const roadMesh=new THREE.Mesh(roads,`);
+      }
       // The 118 lamp sites share a single glow. Text, tint and orientation
       // fully specify each neon texture. Neither cache outlives this game.
       script = script.replace("function glowSprite(", "let ttHalo; function glowSprite(")
@@ -774,22 +1237,37 @@ const LiveTour = (() => {
           function ttPaintSign(text,color,vertical){`)
         // Avoid compiling the empty menu's shaders before the map resolves.
         .replace("updateHUD();\nframe();", "updateHUD();\nrequestAnimationFrame(frame);")
-        .replace('loadCity().then(()=>{', `
-        if(!FORCE_HQ){
-          let software=false;
-          try {
-            const gl=renderer.getContext(), ext=gl.getExtension("WEBGL_debug_renderer_info");
-            software=ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
-          } catch {}
-          if(software){
-            degraded=true;usePost=false;
-            renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
-          }
-        }
-        loadCity().then(()=>{`)
         // On software WebGL keep signs, glow and character lighting but avoid
         // unrolling a shader loop over every sign across the entire district.
         .replace("scene.add(l);neonLights.push(l);", "if(!degraded){scene.add(l);neonLights.push(l);}");
+      // Hong Kong's fog obscures distant panels. Keep every collision,
+      // light, game object and nearby sign in the first frame. Build far
+      // decoration after two live frames, nearest first, with bounded work.
+      const sign = "const s=neonSignInto(propGroup,txt,col,bx,rand(4.6,Math.min(14,c.h-1)),faceZ,rot,w,h,vertical);";
+      const update = "const dt=Math.min(clock.getDelta(),0.05);";
+      const load = "async function loadCity(){";
+      if ([sign,update,load].every(token=>script.includes(token))) {
+        script = script.replace(load, `
+          const ttDistant=[];
+          let ttPlayableFrames=0;
+          function ttDecorate(){
+            if (state!=="play" || !ttDistant.length || ++ttPlayableFrames<3) return;
+            const start=performance.now();
+            for(let i=0;i<4 && ttDistant.length;i++) {
+              ttDistant.pop().draw();
+              if (performance.now()-start>1) break;
+            }
+          }
+          ${load}`)
+          .replace(sign, `
+            const height=rand(4.6,Math.min(14,c.h-1));
+            const distance=(bx-data.spawn[0])**2+(faceZ-data.spawn[1])**2;
+            const draw=()=>neonSignInto(propGroup,txt,col,bx,height,faceZ,rot,w,h,vertical);
+            if(distance>145*145) ttDistant.push({distance,draw}); else draw();`)
+          .replace("city.spawn.set(data.spawn[0],0,data.spawn[1]);",
+            "ttDistant.sort((a,b)=>b.distance-a.distance);city.spawn.set(data.spawn[0],0,data.spawn[1]);")
+          .replace(update,"ttDecorate();"+update);
+      }
       // The first teammate adds a spotlight on activation. Match that shader
       // layout without spawning an actor or starting its timers early.
       if (staged) script = script.replace("post.draw(renderer,scene,camera,0,0);", `
@@ -887,6 +1365,88 @@ const LiveTour = (() => {
     );
   }
 
+  const lastKey = "tab-tourist.last-world";
+  const openerKey = "tab-tourist.openers.v1";
+  function drawOpener(raw, available, sample, games, lastId, choose) {
+    let prior;
+    try { prior = JSON.parse(raw || "null"); } catch {}
+    // The saved IDs only subtract from the approved pool. A new game is
+    // unseen, and storage can never introduce a new game or change its order.
+    const valid = typeof prior?.last === "string" && Array.isArray(prior.seen) &&
+      prior.seen.includes(prior.last) && prior.seen.every(id => typeof id === "string");
+    const seen = new Set(valid ? games.concat(available).filter(g => prior.seen.includes(g.id)).map(g => g.id) : []);
+    const last = valid ? prior.last : null;
+    const allowed = available.filter(g => available.length === 1 || g.id !== last);
+    let pool = allowed.filter(g => !seen.has(g.id));
+    if (!pool.length) {
+      seen.clear();
+      pool = allowed;
+    }
+    // Manual travel is a preference only. Never skip the final unseen
+    // opener or repeat the last opener just because somebody pressed Tab.
+    if (pool.length > 1) pool = pool.filter(g => g.id !== lastId);
+    const choice=choose?.(pool.map(g=>g.id),sample,last,seen.size);
+    const game = pool.find(g=>g.id===choice) ?? pool[Math.floor(sample * pool.length)];
+    seen.add(game.id);
+    return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };
+  }
+
+  // Predict the same draw without consuming a slot. The authoritative draw
+  // rereads storage at start in case another tab just advanced the cycle.
+  function predict(games, sample) {
+    let lastId;
+    try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
+    for (const name of ["localStorage", "sessionStorage", null]) {
+      try {
+        const store = name && window[name];
+        if (name && !store) continue;
+        return drawOpener(store?.getItem(openerKey), games, sample, games, lastId).game;
+      } catch {}
+    }
+  }
+
+  function homePool(pins, creatorIds) {
+    const choices=pins.concat(creatorIds.map(id=>({id})));
+    return choices.length>1 ? choices.filter(g=>g.credit!=="harbin") : choices;
+  }
+
+  // Fetch the opener alongside the catalog and directory modules. This is
+  // still a cold visit. Revalidate eligibility and health before execution.
+  function begin(travel) {
+    if (!localMirror || document.hidden || travel.catalogRoute(location.hash)) return;
+    const available = lineup.filter(g => !g.disabled);
+    const id = travel.sharedId(available.map(g=>g.id), location.hash, location.pathname);
+    if (!available.length || (!id && /^#world=/.test(location.hash))) return;
+    // Creator entries can influence the draw but can never supply an asset
+    // URL. Only a selected, reviewed pin can start this early request.
+    const phone=window.matchMedia?.("(pointer: coarse)").matches===true;
+    const allowed=g=>!travel.qualified || travel.qualified(g.id,phone);
+    const pool = typeof HostedList === "undefined" ? available.filter(allowed) :
+      homePool(available.filter(allowed),HostedList.filter(allowed).map(row=>row.id));
+    if(!id && !pool.length)return;
+    const sample = id || pool.length === 1 ? 0 : Math.random();
+    const game = id ? available.find(g=>g.id===id) : predict(pool,sample);
+    if (!game || remote.has(game.id)) return;
+    // Preserve the draw even when it selects a creator. Redrawing only
+    // those visits would systematically overrepresent the five local games.
+    if (!available.includes(game)) return {sample,creator:true};
+    const controller = new AbortController();
+    const started = performance.now();
+    const entry = cargoEntry(game);
+    const files = Promise.all(game.files.map(file => source(game, file, controller.signal, entry)))
+      .catch(() => null);
+    const timer = setTimeout(() => {
+      if (opening?.controller === controller) {
+        opening = undefined;
+        controller.abort();
+      }
+    }, 30000);
+    return {game, files, controller, started, timer, id, sample, entry};
+  }
+  let opening = globalThis.document?.currentScript?.hasAttribute?.("data-launch") &&
+    typeof Travel !== "undefined" ? begin(Travel) : undefined;
+
+
   function page(game, files, key, origin, preview = false, staged = false) {
     return bind(game, adapt(game, files, preview, staged), key, origin, preview, staged);
   }
@@ -902,8 +1462,6 @@ const LiveTour = (() => {
     const games = ordered.length ? ordered : eligible;
     const modal = $("player"), next = $("liveNext");
     let screen = $("screen");
-    const lastKey = "tab-tourist.last-world";
-    const openerKey = "tab-tourist.openers.v1";
     let openerMemory = "", pendingOpener;
     const history = [];
     const canFocus = () => !preview || options.canFocus?.() !== false;
@@ -913,7 +1471,7 @@ const LiveTour = (() => {
       const target = preview && !active?.ready ? next : active?.frame ?? next;
       if (modal.open && canFocus()) target.focus({ preventScroll: true });
     };
-    let parked = false, parkRequested = false, lastReadyMs;
+    let parked = false, parkRequested = false, lastReadyMs, hasLaunched=false;
     let position = 0,
       offset = 0,
       lastId,
@@ -940,40 +1498,15 @@ const LiveTour = (() => {
       lastId = id;
       try { window.sessionStorage?.setItem(lastKey, id); } catch {}
     }
-    function drawOpener(raw, available, sample) {
-      let prior;
-      try { prior = JSON.parse(raw || "null"); } catch {}
-      // The saved IDs only subtract from the approved pool. A new game is
-      // unseen, and storage can never introduce a new game or change its order.
-      const valid = typeof prior?.last === "string" && Array.isArray(prior.seen) &&
-        prior.seen.includes(prior.last) && prior.seen.every(id => typeof id === "string");
-      const seen = new Set(valid ? games.concat(available).filter(g => prior.seen.includes(g.id)).map(g => g.id) : []);
-      const last = valid ? prior.last : null;
-      const allowed = available.filter(g => available.length === 1 || g.id !== last);
-      let pool = allowed.filter(g => !seen.has(g.id));
-      if (!pool.length) {
-        seen.clear();
-        pool = allowed;
-      }
-      // Manual travel is a preference only. Never skip the final unseen
-      // opener or repeat the last opener just because somebody pressed Tab.
-      if (pool.length > 1) pool = pool.filter(g => g.id !== lastId);
-      // The home shuffle can rank unseen starters. Its pick must still be
-      // a member of this draw, including after a late health update.
-      const choice = options.chooseOpener?.(pool.map(game => game.id), sample, last, seen.size);
-      const game = pool.find(g => g.id === choice) ?? pool[Math.floor(sample * pool.length)];
-      seen.add(game.id);
-      return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };
-    }
-    function randomStart(includeCreators = false) {
-      const available = games.filter(g => !paused(g));
-      if (includeCreators && options.startCreator)
-        for (const id of options.creatorIds()) available.push({id});
-      if (!available.length) return 0;
+    function randomStart(prediction, includeCreators = false) {
+      const valid = games.filter(g => !paused(g) && options.automatic?.(g.id)!==false);
+      const available = includeCreators && options.startCreator ?
+        homePool(valid,options.creatorIds()) : valid;
+      if (!available.length) return options.automatic ? -1 : 0;
       if (lastId == null) {
         try { lastId = window.sessionStorage?.getItem(lastKey); } catch {}
       }
-      const sample = available.length === 1 ? 0 : Math.random();
+      const sample = available.length === 1 ? 0 : (prediction ?? Math.random());
       // Read on every draw so a new tab shares the current cycle. A readable
       // but unwritable store must not shadow the session or memory fallback.
       for (const name of ["localStorage", "sessionStorage", null]) {
@@ -983,7 +1516,7 @@ const LiveTour = (() => {
           if (name && !store) continue;
           before = store?.getItem(openerKey) ?? openerMemory;
         } catch { continue; }
-        const { game, saved } = drawOpener(before, available, sample);
+        const { game, saved } = drawOpener(before, available, sample, games, lastId, options.chooseOpener);
         try { store?.setItem(openerKey, saved); } catch { continue; }
         openerMemory = saved;
         if (!games.includes(game)) {
@@ -1019,7 +1552,7 @@ const LiveTour = (() => {
     // Charge both strings in full, even when an engine shares backing data.
     const cache = new Map();
     let cacheSize = 0;
-    const limit = 32 * 1024 * 1024;
+    const limit = (window.navigator?.deviceMemory < 4 ? 12 : 32) * 1024 * 1024;
     function remember(game, entry) {
       if (cache.has(game)) {
         cacheSize -= cache.get(game).size;
@@ -1043,16 +1576,17 @@ const LiveTour = (() => {
       cache.set(game, entry);
       cacheSize += entry.size;
     }
-    async function read(game, controller) {
+    async function read(game, controller, first, selection = first?.entry ?? (preview ? cargoEntry(game) : undefined)) {
       if (cache.has(game)) {
         const entry = cache.get(game);
         cache.delete(game);
         cache.set(game, entry);
         return entry;
       }
-      const files = await Promise.all(game.files.map((file) => source(game, file, controller.signal)));
+      const files = await (first?.files ?? Promise.all(game.files.map(file => source(game, file, controller.signal,selection))));
+      if (!files) throw Error("Build unavailable");
       const entry = {files, size:files.reduce((sum, s) => sum + 2 * s.length, 0)};
-      if (preview && !controller.signal.aborted) remember(game, entry);
+      if (preview && selection!==cargo.phone && !controller.signal.aborted) remember(game, entry);
       return entry;
     }
     // Cache only the deterministic document. A visit still gets its own
@@ -1117,9 +1651,12 @@ const LiveTour = (() => {
     // background work only, never reuse of an already prepared document.
     function primePlan() {
       const nav = window.navigator;
+      const touch = options.nextId && ["madrid","san-francisco"].includes(upcoming?.game?.credit) &&
+        nav?.hardwareConcurrency>=8 && nav?.deviceMemory>=8 && nav?.connection?.effectiveType==="4g" &&
+        (active?.timing?.total ?? lastReadyMs)<1000 && window.matchMedia?.("(pointer: coarse)").matches;
       if (!preview || options.prepare !== true || document.hidden || !(nav?.hardwareConcurrency >= 4) ||
           nav.connection?.saveData || /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) ||
-          !window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches) return;
+          (!touch && !window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches)) return;
       if (nav.hardwareConcurrency < 8) {
         if (nav.deviceMemory >= 8 && window.requestAnimationFrame && window.cancelAnimationFrame &&
             window.requestIdleCallback && window.cancelIdleCallback) return "sample";
@@ -1169,6 +1706,8 @@ const LiveTour = (() => {
       job.raf = window.requestAnimationFrame(step);
     }
     function prepareScene(job, entry) {
+      if (job.entry===cargo.phone) return;
+      if (entry && job===upcoming && !parked && !active?.ready) {job.pending=entry;return;}
       if (!entry?.files || job !== upcoming || job.delay != null || job.idle != null ||
           job.stage || job.spent || active?.retired || !mayPrepare()) return;
       const plan = primePlan();
@@ -1219,7 +1758,7 @@ const LiveTour = (() => {
       if (
         active?.crashed || !mayPrepare() ||
         // Touch screens can prepare verified bytes on a fast connection.
-        // Only eligible desktops may allocate a second rendering context.
+        // Only a measured fast device may allocate a second context on touch.
         (!window.matchMedia?.("(pointer: fine)").matches &&
           !(options.nextId && window.navigator?.connection?.effectiveType === "4g" &&
             window.navigator?.deviceMemory >= 4)) ||
@@ -1242,8 +1781,8 @@ const LiveTour = (() => {
       if (!game || game.id === active?.id || paused(game) ||
           (cache.get(game)?.html != null && !primePlan())) return;
       const controller = new AbortController();
-      const job = upcoming = { game, controller };
-      job.files = read(game, controller).catch(() => null);
+      const job = upcoming = { game, controller,entry:preview?cargoEntry(game):undefined };
+      job.files = read(game, controller,undefined,job.entry).catch(() => null);
       if (preview && options.prepare) job.files.then(entry => prepareScene(job, entry));
     }
     if (preview && options.prepare) {
@@ -1355,9 +1894,12 @@ const LiveTour = (() => {
       clear(outcome);
       showRetry(paused(gameAt(position)) ? pausedMessage : reason + " Try again or skip ahead.");
     }
-    async function load(at, navigation = "start", explicit = false) {
+    async function load(at, navigation = "start", explicit = false, first, inputAt) {
       if (!modal.open) return;
-      const started = now();
+      // Include the navigation and shell in the initial cold clock.
+      const started = first || (preview && options.bootClock && navigation==="start" && !hasLaunched) ? 0 :
+        (navigation==="next" || navigation==="previous") && Number.isFinite(inputAt) ? inputAt : now();
+      hasLaunched = true;
       const destination = (at + games.length) % games.length;
       const game = gameAt(destination),
         w = byId.get(game.id);
@@ -1396,7 +1938,7 @@ const LiveTour = (() => {
       upcoming = null;
       cancelPending(cached);
       const session = (active = {
-        controller: cached?.controller ?? new AbortController(),
+        controller: first?.controller ?? cached?.controller ?? new AbortController(),
         id: game.id,
         started, navigation, explicit,
         path: cached?.stage ? (cached.primed ? "primed" : "preparing")
@@ -1407,16 +1949,21 @@ const LiveTour = (() => {
       });
       report(() => window.TourStats?.load(game.id, navigation));
       try {
-        session.requested = now();
+        session.requested = first?.started ?? now();
         let files = reuse ? null : cached && (await cached.files);
         if (active !== session) return;
         if (!reuse && !files) {
           if (cached) session.path = "cold";
-          files = await read(game, session.controller);
+          session.entry=first?.entry ?? (preview ? cargoEntry(game) : undefined);
+          files = await read(game, session.controller, first, session.entry);
         }
         if (active !== session) return;
         if (gate) await gate;
         if (active !== session) return;
+        if ((first?.entry ?? cached?.entry ?? session.entry) === cargo.phone && !smallScreen()) {
+          files = await read(game, session.controller);
+          if (active !== session) return;
+        }
         // Large scenes can spend longer compiling shaders in software than
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
@@ -1439,20 +1986,42 @@ const LiveTour = (() => {
           session.retireTimer = setTimeout(() => release(session), 15000);
         } else screen.replaceChildren(makeFrame(session, game, files, false));
         focus();
+        // Start the next verified transfer during this world's graphics work.
+        // Never compile a second scene until the foreground game is usable.
+        if (options.nextId && preview && !reuse) warm();
       } catch {
         if (active === session) fail(session.frame ? "startup_error" : "download_error");
       }
     }
     function start(id) {
+      const sample = opening?.sample;
+      let first = opening?.creator ? undefined : opening;
+      opening = undefined;
+      if (first) {
+        clearTimeout(first.timer);
+        if (!preview || modal.open || first.id !== id || !games.includes(first.game) || paused(first.game)) {
+          first.controller.abort();
+          first = undefined;
+        }
+      }
       if (modal.open || !games.length) return;
       const at = id == null ? 0 : games.findIndex((g) => g.id === id);
       if (at < 0) return;
       returnTo = document.activeElement === document.body ? $("skip") : document.activeElement;
-      const draw = id == null ? randomStart(true) : 0;
-      if (typeof draw === "string" && options.startCreator(draw)) return;
+      const draw = id == null ? randomStart(sample,true) : 0;
+      if(draw===-1) { first?.controller.abort(); options.onMenu?.(); return; }
+      if (typeof draw === "string") {
+        first?.controller.abort();
+        first = undefined;
+        if (options.startCreator(draw)) return;
+      }
       if (!modal.open) modal.showModal();
       offset = typeof draw === "number" ? draw : 0;
-      return load(at, "start", id != null);
+      if (first && gameAt(at) !== first.game) {
+        first.controller.abort();
+        first = undefined;
+      }
+      return load(at, "start", id != null, first);
     }
     function travel(at, navigation, explicit = false) {
       if (!modal.open) return;
@@ -1475,6 +2044,7 @@ const LiveTour = (() => {
     // The directory and the keyboard share one route controller. The
     // standalone catalog still uses its own pinned-only navigation.
     function park() {
+      hasLaunched=true;
       if (!modal.open) modal.showModal();
       cancelWarmup();
       clear();
@@ -1483,11 +2053,11 @@ const LiveTour = (() => {
       $("loading").hidden = true;
       $("retry").hidden = true;
     }
-    function visit(id, action) {
+    function visit(id, action, inputAt) {
       const at = games.findIndex(g => g.id === id);
       if (at < 0) return;
       if (!modal.open) return start(id);
-      return load((at - offset + games.length) % games.length, action, action === "start");
+      return load((at - offset + games.length) % games.length, action, action === "start", undefined, inputAt);
     }
     function advance() {
       if (modal.open && options.step) return options.step("next");
@@ -1544,6 +2114,9 @@ const LiveTour = (() => {
             options.onScene?.(active.id, photo);
           break;
         }
+        case "repeat-next":
+          if (preview && canFocus()) options.repeatNext?.();
+          break;
         case "next":
           if (canFocus()) advance();
           break;
@@ -1557,6 +2130,7 @@ const LiveTour = (() => {
           if (active.outcome === "ready") {
             // Report a late frame error once. A recoverable error needn't end play.
             if (!active.crashed) report(() => window.TourStats?.crash(active.id));
+            if(preview && !active.crashed)options.onCrash?.(byId.get(active.id));
             active.crashed = true;
           } else fail("startup_error", "This game couldn’t start in your browser.");
           break;
@@ -1578,6 +2152,10 @@ const LiveTour = (() => {
               release(selected);
               if (selected === active) warm();
             }, 150);
+          } else if (upcoming?.pending) {
+            const files=upcoming.pending;
+            upcoming.pending=null;
+            prepareScene(upcoming,files);
           } else warm();
           if (document.activeElement === next || document.activeElement === active.frame)
             focus();
@@ -1604,8 +2182,9 @@ const LiveTour = (() => {
         if (active.explicit || (options.step && !canFocus())) {
           load(position, "retry", true);
         } else if (rebase && available()) {
-          offset = randomStart();
-          load(0, "start");
+          const replacement=randomStart();
+          if(replacement===-1)advance();
+          else {offset=replacement;load(0,"start");}
         } else advance();
       } else if (modal.open && !parked && !active && !remote.has(gameAt(position).id)) {
         $("retry").hidden = false;
@@ -1650,10 +2229,11 @@ const LiveTour = (() => {
         ) {
           e.preventDefault();
           if (!e.repeat) e.shiftKey ? previous() : advance();
+          else if (preview && !e.shiftKey && e.isTrusted) options.repeatNext?.();
         }
       },
     };
   }
-  return { create, lineup, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
+  return { create, lineup, cargo, harbin, matches, page, relay, healthReady, paused: () => [...remote], manual: () => manual.slice() };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = LiveTour;

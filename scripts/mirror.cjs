@@ -2,7 +2,7 @@
 
 // Only mirror revisions whose code AND bundled assets have redistribution
 // evidence in TOUR.md. Adding a live player does not opt a build into hosting.
-// Serve the unchanged bytes as inert .bin files, never HTML or script routes.
+// Keep originals and optional reduced copies as inert, hash-addressed .bin files.
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const { existsSync, lstatSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } = require("node:fs");
@@ -78,6 +78,46 @@ async function source(record, tuple, remaining, budget, request, cap) {
   return null;
 }
 
+// Remove two large asset literals. Keep all code, attribution, and the
+// complete original mirror. A marker mismatch or wrong output hash must
+// never cause a different build to be served as a reviewed derivative.
+function cargoEntries(html) {
+  function strip(source, start, end, replacement) {
+    const index = source.indexOf(start);
+    const stop = source.indexOf(end,index+start.length);
+    assert(index >= 0 && stop > index + start.length && index === source.lastIndexOf(start));
+    return source.slice(0,index+start.length) + replacement + source.slice(stop);
+  }
+  const desktop = strip(html,'<picture id="hero" hidden aria-hidden="true">','</picture>',"");
+  const phone = strip(desktop,
+    'if(!document.documentElement.classList.contains("touch")){const {bakes,cabLines,...maps}=',
+    ';Object.assign(window.__berthAssets.bakes,bakes);','{bakes:{},cabLines:{}}');
+  return {desktop,phone};
+}
+
+function writeEntries(stage, verified, manifest) {
+  const { cargo, harbin } = require("../src/player.js");
+  if (verified.has(harbin.original)) {
+    const { variant, blob } = require("./harbin.cjs");
+    const bytes = variant(verified.get(harbin.original));
+    const hash = blob(bytes);
+    assert.equal(hash, harbin.variant, "Unreviewed Harbin variant");
+    writeFileSync(join(stage, hash + ".bin"), bytes, {flag:"wx"});
+    manifest.variants = { [harbin.original]:{ planting:{ hash, bytes:bytes.length } } };
+  }
+  if (!verified.has(cargo.original)) return;
+  const entries = cargoEntries(verified.get(cargo.original).toString("utf8"));
+  const metadata = {};
+  for (const [name, source] of Object.entries(entries)) {
+    const bytes = Buffer.from(source);
+    const hash = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+    assert.equal(hash, cargo[name], "Unreviewed Cargo variant");
+    writeFileSync(join(stage, hash + ".bin"), bytes, {flag:"wx"});
+    metadata[name] = {hash,bytes:bytes.length};
+  }
+  manifest.variants = { ...manifest.variants, [cargo.original]:metadata };
+}
+
 async function mirror(output, { data = inputs(), request = fetch, cap = limits } = {}) {
   // Review failures are fatal. A network failure only removes the affected
   // world from this optional cache. The player's verified source fallback stays.
@@ -123,6 +163,7 @@ async function mirror(output, { data = inputs(), request = fetch, cap = limits }
       report.files++;
       report.bytes += bytes.length;
     }
+    writeEntries(stage, verified, manifest);
     writeFileSync(join(stage, "manifest.json"), JSON.stringify(manifest) + "\n", { flag: "wx" });
     renameSync(stage, target);
   } finally {
@@ -131,4 +172,4 @@ async function mirror(output, { data = inputs(), request = fetch, cap = limits }
   return report;
 }
 
-module.exports = { enabled, mirror };
+module.exports = { enabled, mirror, cargoEntries, source };
