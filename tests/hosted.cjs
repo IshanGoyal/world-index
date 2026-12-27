@@ -308,6 +308,11 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     now=start-1;
     assert.equal(player.start(a.id),false);
     now=start;
+    if(a.mirrorOnly){
+      assert(!player.has(a.id));
+      assert(!player.start(a.id),"a missing mirror must not fall through to a web frame");
+      continue;
+    }
     const changed=new Map(worlds);
     changed.set(a.id,{...worlds.get(a.id),url:"https://other.dev/"});
     assert(!create(changed,pins).has(a.id));
@@ -605,15 +610,27 @@ test("in-page receipts are tied to a reviewed identity, device, source and contr
   const matches=approvals.filter(a=>a.proof.provider==="Tab Tourist");
   assert(matches.length);
   for(const game of matches){
-    const receipt=reviews.worlds[game.id];
+    const receipt=game.mirrorOnly?require("../review/potku-controls.json"):reviews.worlds[game.id];
     assert(receipt);
     const devices=["desktop","touch"].filter(device=>receipt[device]);
     const checks=require("../data/interaction-checks.json").find(r=>r.id===game.id);
-    assert.deepEqual(checks.devices,devices);
+    if(game.mirrorOnly){
+      assert(!checks,"a local-only receipt cannot qualify the original");
+      assert.throws(()=>checkEntry({...game,mirrorOnly:false}));
+      const builds=require("../data/creator-mirrors.json");
+      assert.equal(receipt.sha256,builds.find(g=>g.id===game.id).sha256);
+    }else assert.deepEqual(checks.devices,devices);
     for(const device of devices){
       const card=require("../review/tour-quality.json").find(w=>w.id===game.id)[device];
-      assert.equal(card.run,reviews.run);
-      assert.equal(card.route,"creator");
+      assert.equal(card.run,game.mirrorOnly?receipt.run:receipt[device].run||reviews.run);
+      assert.equal(card.route,game.mirrorOnly?"mirror":"creator");
+      if(game.mirrorOnly){
+        const report=require("../data/device-checks.json")[device].find(r=>r.id===game.id);
+        assert.equal(report.source,receipt.sha256);
+        assert.equal(report.result,"confirmed");
+        assert.equal(report.delivery,"mirror");
+        assert.equal(report.job,receipt[device].job);
+      }
       assert.equal(card.ms,receipt[device].ms);
     }
     for(const delta of [{controls:"Different tested action"}, {checked:"2026-12-25"},

@@ -1,10 +1,16 @@
 # Tab Tourist quality review
 
-On December 27, 2026, **41 desktop worlds and 41 touch worlds** qualify for random travel. There are 38 shared worlds, three desktop-only and three touch-only. Each of the 44 has a device-specific input response on the approved delivery route. Home, search, the globe and rankings use that same device list. Arcade stays separate. Shared links can reach originals in the archive.
+On December 27, 2026, **53 desktop worlds and 55 touch worlds** qualify for random travel. There are 44 shared, 9 desktop-only and 11 touch-only. At release the two lists contain 64 distinct destinations. Arcade stays separate.
 
-The [inventory by ID](coverage-20261227.csv) reconciles 532 records. It includes 44 tour worlds, 73 Arcade records and 415 worlds held outside both shuffles. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+The [inventory by ID](coverage-20261227.csv) reconciles 542 records. It includes 64 tour worlds, 73 Arcade records and 405 worlds held outside both shuffles. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
 
 ## Device review
+
+The [combined check](https://github.com/IshanGoyal/world-index/actions/runs/52171704371) tested 617 routes on each profile. The [follow-up](https://github.com/IshanGoyal/world-index/actions/runs/52173078718) retried inconclusive results and added 15 more leads. Chromium used software graphics and emulated touch. Only observed controls on the approved route can qualify a device. [Potkukelkka](potku-controls.json) is bound to the exact offline build. [Weekly checks](../OPERATIONS.md#reviewing-creator-games-for-play-here) retain valid dates independently for each profile. A failed attempt cannot advance a timestamp.
+
+The [device audit](controls-20261227.csv) covers 632 distinct routes across 2301 checks, including 357 [discovery candidates](candidates-dec27.json). It keeps the strongest observed signal from either batch on each device, preferring the later result on ties. 411 routes rendered on both profiles without a confirmed input in either batch. Those observations can guide future tests. Approval also requires a reviewed route, identity and gameplay cover. Earlier valid approvals remain in the roster until their own expiry. Job IDs link to the two runs above.
+
+## Earlier checks
 
 We retained current control passes and [checked the gaps in one run](https://github.com/IshanGoyal/world-index/actions/runs/52168108193). Chromium used software graphics and touch emulation. The 843 results cover 412 remaining external candidates on each profile plus 19 missing player checks. Of the 412, 52 had a prior [creator-site control pass](../docs/gameplay-audit-20261227.csv) and received targeted in-frame probes where the page allowed them. The other 360 received frame screening, including host holds. A canvas, screenshot or original-site pass alone cannot promote a game. The batch job columns link evidence by job ID in the run. Existing approvals are recorded in the scorecards.
 
@@ -26,6 +32,27 @@ Editorial scores are informational. Every approved world with a matching device 
 
 | Title | Collection | Desktop /100 | Touch /100 | Review notes |
 | --- | --- | --- | --- | --- |
+| [UCLA Campus World](https://tabtourist.com/#world=0edb36d819f1) | Worlds | 72 · Tour | 72 · Tour | Keyboard or mouse — The map destinations or navigation controls appeared. |
+| [Penn State Simulator](https://tabtourist.com/#world=8d4664dc526e) | Worlds | 44 · Unverified | 60 · Tour | Touch — The map destinations or navigation controls appeared. |
+| [Digital Gallery](https://tabtourist.com/#world=7da681e56ba3) | Worlds | 60 · Tour | 60 · Tour | Keyboard or mouse — The stationary viewpoint moved 2.273 scene units and returned to within 0.779 of its start. Touch — The view turned 35 degrees from rest and reversed 35 degrees while the page stayed fixed. |
+| [Potkukelkka](https://tabtourist.com/#world=9e2b7fa1b098) | Worlds | — · Tour | — · Tour | The offline sled changed direction and position on both devices with all network requests blocked. |
+| [Paseo Providencia](https://tabtourist.com/#world=1475643dfd6a) | Worlds | — · Unverified | — · Tour | Touch — The stationary speed display rose from 0 to 1 and then to 3 km/h. |
+| [Drive Around SF](https://tabtourist.com/#world=2610da100fe0) | Worlds | — · Unverified | — · Tour | Touch — The stationary speed display rose from 0 to 1 and then to 7 km/h. |
+| [Elbfahrt](https://tabtourist.com/#world=2acc3399ac96) | Worlds | — · Unverified | — · Tour | Touch — The stationary speed display rose from 0 to 10 and then to 16 km/h. |
+| [Riyadh 360](https://tabtourist.com/#world=372c27acf127) | Worlds | — · Tour | — · Unverified | Keyboard or mouse — The car accelerated from 0 to 60 كم/س on the speed display. |
+| [Limestone & Leaves](https://tabtourist.com/#world=40381d455dab) | Worlds | — · Tour | — · Unverified | Keyboard or mouse — The stationary viewpoint moved 8.614 scene units and returned to within 0.233 of its start. |
+| [NK GTA](https://tabtourist.com/#world=5691341cf20c) | Worlds | — · Tour | — · Unverified | Keyboard or mouse — The stationary viewpoint moved 0.216 scene units and returned to within 0.076 of its start. |
+| [Chicago Streets](https://tabtourist.com/#world=5c6072b4d952) | Worlds | — · Tour | — · Unverified | Keyboard or mouse — The stationary speed display rose from 0 to 9 and then to 19 mph. |
+| [Doha by bike](https://tabtourist.com/#world=643c05d9d08b) | Worlds | — · Tour | — · Tour | Keyboard or mouse — The stationary speed display rose from 0 to 1 and then to 2 km/h. Touch — The view turned 30 degrees from rest and reversed 30 degrees while the page stayed fixed. |
+| [Islamabad Open World](https://tabtourist.com/#world=89a604c802f4) | Worlds | — · Unverified | — · Tour | Touch — The stationary speed display rose from 0 to 33 and then to 57 km/h. |
+| [Santa Sleigh Delivery](https://tabtourist.com/#world=9decb6a08423) | Worlds | — · Tour | — · Unverified | Keyboard or mouse — The sleigh accelerated from 0 to 2 km/h on the speed display. |
+| [Trudering open world](https://tabtourist.com/#world=b025500c294d) | Worlds | — · Unverified | — · Tour | Touch — The aircraft instrument display appeared with a new flight gauge. |
+| [Carleton Campus Simulator](https://tabtourist.com/#world=c1d7f7be719a) | Worlds | — · Tour | — · Tour | Keyboard or mouse — The view turned 77 degrees from rest and reversed 77 degrees while the page stayed fixed. Touch — The viewpoint moved 2.666 and 2.777 scene units in the same direction, settling after each release. |
+| [Querétaro 3D](https://tabtourist.com/#world=cbfb93c86be8) | Worlds | — · Unverified | — · Tour | Touch — The stationary speed display rose from 0 to 15 and then to 27 km/h. |
+| [Tufts Campus Sim](https://tabtourist.com/#world=d055de5f3863) | Worlds | — · Tour | — · Unverified | Keyboard or mouse — The stationary speed display rose from 0 to 8 and then to 15 mph. |
+| [Warrior Walk](https://tabtourist.com/#world=db558d04d909) | Worlds | — · Unverified | — · Tour | Touch — The stationary viewpoint moved 3.705 scene units and returned to within 0.418 of its start. |
+| [Shibuya Afterglow](https://tabtourist.com/#world=e40ac4772d77) | Worlds | — · Tour | — · Tour | Keyboard or mouse — The stationary viewpoint moved 2.374 scene units and returned to within 0.958 of its start. Touch — The stationary viewpoint moved 6.449 scene units and returned to within 1.878 of its start. |
+| [Manipal Walk](https://tabtourist.com/#world=fc261a32603b) | Worlds | — · Unverified | — · Tour | Touch — The viewpoint moved 6.778 and 6.516 scene units in the same direction, settling after each release. |
 | [Dahod Drive](https://tabtourist.com/#world=d6199010485a) | Worlds | — · Tour | — · Tour | The dashboard changed from zero to a positive speed on both profiles. |
 | [Guerra del Centavo](https://tabtourist.com/#world=2060157afa1c) | Worlds | — · Tour | — · Tour | Both the gas pedal and keyboard input changed bus speed from the same cruising baseline. |
 | [GTA Latur](https://tabtourist.com/#world=19068000e4eb) | Worlds | — · Unverified | — · Tour | Holding GO on touch accelerated the rickshaw. Desktop only reached the scene in the frame check. |
@@ -64,7 +91,6 @@ Editorial scores are informational. Every approved world with a matching device 
 | [CMU Simulator](https://tabtourist.com/#world=521b762c406f) | Worlds | 76 · Tour | 76 · Tour | CMU’s Fence, band quest and campus feed provide memorable landmarks. The nighttime campus and map are polished, though its navigation mechanics feel familiar. |
 | [LA TwoPointFive](https://tabtourist.com/#world=a823bd2c501a) | Worlds | 76 · Tour | 60 · Unverified | Walking through Bunker Hill changed the position on the street display. The pixel skyline is distinctive at sunset, but the repeating windows and broad gray pavement feel sparse at street level. |
 | [NEFU Campus Explorer](https://tabtourist.com/#world=d732d04c8f02) | Worlds | 74 · Tour | 74 · Tour | Harbin’s campus has detailed buildings and a useful minimap, but the landmark hunt follows a familiar campus format. Several labels appeared as missing characters. |
-| [UCLA Campus World](https://tabtourist.com/#world=0edb36d819f1) | Worlds | 56 · Unverified | 72 · Tour | Powell Library has a recognizable brick entrance and a detailed campus map. The first walk gives little indication of what to do beyond following building markers. |
 | [Casablanca by bike](https://tabtourist.com/#world=19db5f93604c) | Worlds | 72 · Tour | 72 · Tour | Pedaling raised the speed on Rue de Tiznit. Ten stops provide a route, though even the moving view has large stretches of bare pavement and very little street detail. |
 | [Steel Crawlers](https://tabtourist.com/#world=e9f9dabc73c5) | Worlds | 72 · Tour | 72 · Tour | Driving through the foundry closes the distance to GRIT from 38 to 26 meters. The enclosed arena offers combat with little scope to explore. |
 | [Night Patrol](https://tabtourist.com/#world=573e980c10b0) | Worlds | 68 · Tour | 70 · Tour | Rain and night vision suit the patrol. Dark streets and large aiming controls obscure landmarks and make it hard to find a route. |
@@ -72,8 +98,6 @@ Editorial scores are informational. Every approved world with a matching device 
 | [ER-6 Terrain Explorer](https://tabtourist.com/#world=40d23613bf27) | Worlds | 60 · Unverified | 60 · Unverified | The unfolding rover and its instrument panel reward curiosity. On the terrain itself, widely spaced rocks give little sense of where to drive. |
 | [City Tour](https://tabtourist.com/#world=47990716abb4) | Worlds | 54 · Tour | 54 · Tour | The tour starts on command. The camera follows a scripted path over a grid of near-identical blocks with little scope to explore independently. |
 | [Georgetown Simulator](https://tabtourist.com/#world=757edc90a387) | Worlds | 52 · Unverified | 52 · Unverified | Jack the Bulldog and a 17-stop list give the Georgetown walk personality. Sparse lawns and blocky buildings make the space feel unfinished. |
-| [Penn State Simulator](https://tabtourist.com/#world=8d4664dc526e) | Worlds | 44 · Unverified | 44 · Unverified | A dark campus and a slow first walk make the map more informative than the scene. The first few steps offer little to discover. |
-| [Digital Gallery](https://tabtourist.com/#world=7da681e56ba3) | Worlds | 44 · Unverified | 44 · Unverified | A swan painting and a marble staircase make a striking entrance, but walking up to the pictures reveals few further interactions. |
 | [Retro Flight Simulator](https://tabtourist.com/#world=a877a82d3c01) | Worlds | 44 · Unverified | 44 · Unverified | The cockpit has plenty of instruments. The narrow runway view gives few landmarks to navigate by and occupies only a strip of the phone screen. |
 | [Solar System Simulator](https://tabtourist.com/#world=cbaf088e183e) | Worlds | 40 · Unverified | 40 · Unverified | The opening view compresses the planets and their labels into a tiny patch of sky. The controls offer little guidance on where to look first. |
 | [L1TTL3 PAWS](https://tabtourist.com/#world=d7f06f2b7cfd) | Arcade | 70 · Direct | 52 · Unverified | A gliding cat follows bright green hills on a timer. Portrait play shrinks the already narrow side view. |

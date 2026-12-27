@@ -10,7 +10,7 @@ const {mirrorCreators,releases,review,assemble}=require("../scripts/creator-mirr
 const client=fs.readFileSync(require.resolve("../src/creator-mirror.js"),"utf8");
 
 test("creator hosting requires reviewed source, all notices and a pinned output",()=>{
-  assert.deepEqual(releases.map(r=>r.id).sort(),["5792634e6849","973a4e308ee5","b34a5e54cfd5"]);
+  assert.deepEqual(releases.map(r=>r.id).sort(),["5792634e6849","973a4e308ee5","9e2b7fa1b098","b34a5e54cfd5"]);
   for(const r of releases){
     review(r);
     for(const change of [{id:"constructor"},{ref:"a".repeat(40)},{notices:r.notices.slice(1)},
@@ -78,4 +78,15 @@ test("Black Hole Square keeps supporter checks and starts without a supporter en
   assert(result.includes('z.Z.load("payed")?levels.wm:levels.sequence'));
   assert(!/save\("payed"|localStorage|serviceWorker|playSong|bass:/.test(result));
   assert.throws(()=>build(sample.replace(demo,demo+demo)),/Unexpected game markup/);
+});
+
+test("Potkukelkka uses only pinned procedural graphics, gameplay and both MIT notices",()=>{
+  const r=releases.find(r=>r.id==="9e2b7fa1b098");
+  review(r);
+  assert.equal(r.modules.length,6);
+  assert(r.modules.every(([file])=>!file.includes("audio")));
+  for(const change of [{modules:r.modules.slice(1)}, {modules:r.modules.concat([["public/audio.js","f".repeat(40)]])},
+      {sha256:"f".repeat(64)}, {entry:[r.entry[0],"0".repeat(40)]}, {notices:r.notices.slice(0,1)}])
+    assert.throws(()=>review({...r,...change}));
+  assert.throws(()=>assemble(r,new Map()),/three.core.js/);
 });

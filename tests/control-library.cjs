@@ -33,7 +33,9 @@ a611d2e180de c72e8a1ca5ab 69d974ad7edd bce6ef71780f 8724d18e9b56 9645f6f202f6 e6
 84aece4c4e21 e34b7c3b7f95 c51e0f809bf7 7da681e56ba3 a877a82d3c01 0edb36d819f1 19068000e4eb 437cab632505
 757edc90a387 a823bd2c501a cbaf088e183e e1430a32a099 e3a013f0e138
 `.trim().split(/\s+/));
-for(const id of require("../review/queue-dec27.json").targets)reviewed.add(id);
+const queueFile=path.join(root,"review/queue-dec27.json");
+if(require("node:fs").existsSync(queueFile))for(const id of require(queueFile).targets)reviewed.add(id);
+for(const g of hosted)if(!g.mirrorOnly)reviewed.add(g.id);
 const subjects=new Map(catalog.filter(w=>reviewed.has(w.id)).map(w=>[w.id,w]));
 for(const g of hosted)if(reviewed.has(g.id)){
   const w=subjects.get(g.id)||g.supplement;

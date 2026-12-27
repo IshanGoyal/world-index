@@ -15,7 +15,9 @@ const other=inputs().worlds.filter(w=>targets.includes(w.id)&&!games.some(g=>g.i
 const batch=renew?active:[...active,...inside.filter(g=>!active.includes(g)),...other,...extra.filter(w=>!games.some(g=>g.id===w.id))];
 if(new Set(batch.map(w=>w.id)).size!==batch.length)throw Error("Duplicate id");
 const order=process.env.RECHECK==="1"&&!renew ? require("../review/retry-dec27.json")[device] : null;
-const selected=order?batch.filter(g=>order.includes(g.id)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)):batch;
+const recovering=process.env.RECOVER_ONLY==="1";
+if(recovering&&(renew||order))throw Error("Recovery is independent of renewal and batch review");
+const selected=recovering?require("../scripts/review-gaps.cjs").gaps(batch,picks,device):order?batch.filter(g=>order.includes(g.id)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)):batch;
 const queue=selected.filter((_,i)=>i%shards===shard);
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
@@ -113,7 +115,27 @@ async function measure(browser,game,row,active){
   const dedicated=async()=>{if(await require("./device-probes.cjs").probe(f,game,mobile)==="confirmed"&&(!mobile||game.touchControls))
       return {action:"device-probes",result:"held or tapped control changed game state",controls:mobile?game.touchControls:game.controls};};
   const original=()=>!f.isDetached()&&f.url()===url.href&&!row.block;
-  if(game.hostedUrl&&picks[device].includes(game.id)&&game.proof?.provider!=="Tab Tourist")evidence=await dedicated();
+  // Prefer the exact gameplay transition that qualified a reviewed title.
+  // Never substitute a generic input if a dedicated transition fails.
+  if(renew && game.hostedUrl && picks[device].includes(game.id)){
+    const known={...game,known:true};
+    const {intakeControl,exercise,observe}=require("../scripts/creator-review.cjs");
+    const control=intakeControl(known,mobile);
+    if(control){
+      await page.waitForTimeout(["pedal","crack-dam"].includes(control)?15900:5400);
+      if(!original() || (await observe(f)).blocked || !await exercise(f,known,mobile))return;
+      const state=await observe(f);
+      if(!original() || state.blocked || !state.canvas)return;
+      const [action,result]={
+        "castle-horn":["Begin the siege and sound the horn.","The daytime scene changed to dusk."],
+        "crack-dam":["Choose Crack it on the intact dam.","The flood speed and Rebuild the dam appeared."],
+        "exit-car":[mobile?"Tap Get out.":"Press E in the car.","Get out disappeared and Get in appeared."],
+        pedal:["Hold Pedal from rest.","Cycling speed climbed above zero."]
+      }[control];
+      evidence={action,result,controls:mobile?game.touchControls:game.controls};
+    }
+  }
+  if(!evidence&&game.hostedUrl&&picks[device].includes(game.id)&&game.proof?.provider!=="Tab Tourist")evidence=await dedicated();
   if(!evidence&&game.hostedUrl&&original())evidence=await (test.probe||test)(f,game,mobile).catch(()=>null);
   if(!evidence&&original()&&(!game.hostedUrl||game.proof?.provider==="Tab Tourist"))evidence=await require("./ext-probes.cjs").probe(f,game,mobile).catch(()=>null);
   if(!evidence&&original()){
@@ -137,7 +159,7 @@ async function measure(browser,game,row,active){
     if(row.colors>4&&valid()){
       row.ms=Date.now()-start;
       row.proof=evidence;
-      if(!renew&&(game.lead||needed.includes(game.id)))await cover(page,game.id).catch(()=>{});
+      if(!renew&&!recovering&&(game.lead||needed.includes(game.id)))await cover(page,game.id).catch(()=>{});
     }
   }
 }
@@ -158,7 +180,7 @@ async function run(game){
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname))throw Error("Unresolved route");
       browser=await startChrome([rule,...rules]);
-      await bounded(measure(browser,game,row,active),game.id==="e1430a32a099"?185000:game.hostedUrl?125000:106000);
+      await bounded(measure(browser,game,row,active),(game.id==="e1430a32a099"||renew&&game.id==="62bf2fd44375")?185000:game.hostedUrl?125000:106000);
     }
   }catch(e){row.error=e.message==="deadline"?"timeout":e.name;}
   finally{
@@ -173,6 +195,12 @@ if(process.env.DRY)console.log(device,shard,active.length,inside.length,other.le
 else (async()=>{
   rules=await Promise.all(deps.map(resolveHost));
   await Promise.all([worker(),worker()]);
+  if(recovering&&process.env.GITHUB_STEP_SUMMARY){
+    const ready=reports.filter(r=>r.canvas&&r.document&&require("../scripts/renew.cjs").passed(r));
+    const names=ready.map(r=>r.id).filter(id=>/^[0-9a-f]{12}$/.test(id));
+    require("node:fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+      "\nReviewed "+reports.length+" missing "+device+" checks. "+names.length+" new responses to review. "+names.join(", ")+"\n");
+  }
   if(process.env.REPORT)require("node:fs").writeFileSync(process.env.REPORT,JSON.stringify(reports));
   process.exit(0);
 })().catch(e=>{console.error(e);process.exit(1);});

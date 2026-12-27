@@ -4299,7 +4299,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/pibahamondesw/paseo-providencia"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "302c9c35d3fc",

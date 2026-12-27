@@ -85,7 +85,7 @@ async function probe(browser) {
       const url = new URL(req.url());
       const publicSite = url.origin === origin &&
         (["document", "stylesheet", "script"].includes(req.resourceType()) ||
-         url.pathname === "/api/world-health" || url.pathname === "/api/x-views") &&
+         url.pathname === "/api/world-health" || url.pathname === "/api/x-views" || url.pathname === "/api/renewals") &&
         !url.pathname.startsWith("/_vercel/");
       const allowed = req.method() === "GET" &&
         (publicSite || (url.href === www && req.isNavigationRequest()));

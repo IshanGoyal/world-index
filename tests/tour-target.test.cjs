@@ -9,7 +9,7 @@ for (const path of [
   "/", "/src/player.js", "/data/catalog.js", "/assets/game.webp", "/world.svg",
   "/catalog.html#map", "/play/play.css", "/play/play.js", "/play/travel.js", "/play/art.js",
   "/play/art/runner.png", "/play/art/brand.webp", "/play/art/578a079f09ec.webp",
-  "/api/world-health", "/api/x-views", "/_worlds/6fb25fae002d92324003d0fbf0304790a2542da2.bin",
+  "/api/world-health", "/api/x-views", "/api/renewals", "/_worlds/6fb25fae002d92324003d0fbf0304790a2542da2.bin",
 ]) {
   assert(productionRequest("https://tabtourist.com" + path, "GET"));
   assert(!productionRequest("https://tabtourist.com" + path, "POST"));

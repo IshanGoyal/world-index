@@ -1,16 +1,47 @@
 "use strict";
 const assert=require("node:assert/strict");
-const {readFileSync,writeFileSync}=require("node:fs");
-const {join}=require("node:path");
 const {createHash}=require("node:crypto");
 const {Script}=require("node:vm");
-const release=require("./potku.json");
 const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'; connect-src \'none\'; frame-src \'none\'; worker-src \'none\'"><meta name="tt-mirror">';
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
-const inputs=r=>[r.entry,...r.modules,...r.notices];
-function assemble(r,files) {
+// Only the reviewed modules may be combined. None of the upstream build
+// scripts, audio code or hosted assets are build dependencies.
+function review(r) {
+  assert.equal(r.id,"9e2b7fa1b098");
+  assert.equal(r.sha256,"604eb97beb808ad4068f5a405a4d32e9cce32ef6f9543d9b05fec5f84ba05cc6");
+  assert.deepEqual(r.modules,[
+    [
+      "public/lib/three.core.js",
+      "95a00ecfe7659c7ebad1b6a70825c21bba37e744"
+    ],
+    [
+      "public/lib/three.module.js",
+      "ad13abf7d128bee607a7672646ca543327e258d3"
+    ],
+    [
+      "public/sim.js",
+      "e788e7327fb43a8772f62a153f24d30aa8c7509d"
+    ],
+    [
+      "public/world.js",
+      "1d65f06736320b84a7b97af1a12e4aac6fb044f5"
+    ],
+    [
+      "public/post.js",
+      "350d6a40837aba7aa2b01e6d494befa2a927e7ad"
+    ],
+    [
+      "public/main.js",
+      "14c2c85add778e86dddf03e2748801b0f285bf42"
+    ]
+  ]);
+  assert.deepEqual(r.entry,["public/index.html", "20c1d69bf91dead64f59415cfb648f20eead1e0b"]);
+  assert.deepEqual(r.notices,[["LICENSE", "7b70ca7d52629cc4d55427985c9e3920a7e5c519"], ["public/lib/THREE-LICENSE.txt", "8ada2a5f982916b0ba4b7a0aa7de347587e745d7"]]);
   assert.equal(r.repo,"timborovkov/potkukelkka");
   assert.equal(r.ref,"4ec00d362001815c57032a01b332f52ef5c8c17f");
+}
+function assemble(r,files) {
+  review(r);
   function get([file,sha]){
     const bytes=files.get(sha);
     assert(bytes && bytes.length<2*1024*1024,file);
@@ -69,20 +100,4 @@ function assemble(r,files) {
   if(r.sha256)assert.equal(sha256,r.sha256);
   return {bytes,notice,meta:{hash:blob(bytes),sha256,bytes:bytes.length}};
 }
-async function build(out,dir){
-  const files=new Map();
-  await Promise.all(inputs(release).map(async ([path,sha])=>{
-    if(dir)files.set(sha,readFileSync(join(dir,path)));
-    else {
-      const res=await fetch("https://raw.githubusercontent.com/"+release.repo+"/"+release.ref+"/"+path,{
-        redirect:"error",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(25000)});
-      assert.equal(res.status,200,path);
-      files.set(sha,Buffer.from(await res.arrayBuffer()));
-    }
-  }));
-  const result=assemble(release,files);
-  writeFileSync(out,result.bytes);
-  console.log(JSON.stringify(result.meta));
-}
-if(require.main===module)build(process.argv[2]||"potku.html",process.argv[3]).catch(err=>{console.error(err);process.exitCode=1;});
-module.exports={assemble,inputs,release};
+module.exports={assemble,review};

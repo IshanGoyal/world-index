@@ -65,13 +65,13 @@ const HostedPlayer = (() => {
     if (a.hostedUrl !== a.url && a.hostedUrl !== aliases.get(a.url)) throw Error("Unapproved creator alias");
   }
 
-  function extend(worlds, now=Date.now()) {
+  function extend(worlds, now=Date.now(), keepForRenewal=false) {
     for (const a of approvals) {
       const w=a.supplement;
       if (!w) continue;
       try { validate(a,"tabtourist.com"); } catch { continue; }
       const {checked,expires}=validity(a);
-      if (now < checked || now >= expires || w.id!==a.id || w.url!==a.url || w.name!==a.name ||
+      if (now < checked || (!keepForRenewal && now >= expires) || w.id!==a.id || w.url!==a.url || w.name!==a.name ||
           (w.repo||null)!==a.repo || w.maker!==a.maker ||
           worlds.some(v=>v.id===w.id || v.url===w.url || (w.repo && v.repo===w.repo) || (v.name===w.name && v.maker===w.maker))) continue;
       worlds.push({...w});
@@ -102,10 +102,38 @@ const HostedPlayer = (() => {
       games.set(a.id, { ...a, name:w.name, maker:w.maker, desktop:w.phone === "desktop" && !hooks.touchVerified?.(a.id),
         ...validity(a), host:host.hostname });
     }
+    const renewals=new Map();
+    function expiresAt(game) {
+      const device=hooks.touch?.()?"touch":"desktop";
+      return Math.max(game.expires,(renewals.get(game.id)?.[device]||0)+31*day);
+    }
+    // A timestamp has no authority to add a game, change its URL or swap
+    // devices. Bind even cached responses to this exact reviewed record.
+    async function renew(data) {
+      if(data?.version!==1 || !data.worlds || typeof data.worlds!=="object")return;
+      const now=Date.now();
+      await Promise.all(approvals.map(async a=>{
+        const g=games.get(a.id),entry=data.worlds[a.id];
+        if(!g || !entry || !/^[a-f0-9]{64}$/.test(entry.hash))return;
+        const bytes=new TextEncoder().encode(JSON.stringify(a));
+        const digest=await crypto.subtle.digest("SHA-256",bytes);
+        const key=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("");
+        if(key!==entry.hash)return;
+        const valid=renewals.get(a.id)||{};
+        for(const d of ["desktop","touch"]){
+          const at=entry[d];
+          if(Number.isSafeInteger(at)&&at>=g.checked&&at<=now&&now<at+31*day)
+            valid[d]=Math.max(valid[d]||0,at);
+        }
+        renewals.set(a.id,valid);
+      }));
+    }
     function has(id) {
       const g = games.get(id);
       const now = Date.now();
-      return !!g && now >= g.checked && now < g.expires && !unavailable(g.hostedUrl,now);
+      // A standalone gameplay receipt cannot authorize the creator's website.
+      return !!g && (!g.mirrorOnly || mirrored(id)) &&
+        now >= g.checked && now < expiresAt(g) && !unavailable(g.hostedUrl,now);
     }
     const $ = id => document.getElementById(id);
     const modal = $("hosted"), screen = $("hostedScreen"), details = $("hostedDetails"), status = $("hostedStatus");
@@ -174,7 +202,7 @@ const HostedPlayer = (() => {
       releaseBlank();
       const job=blank={id};
       const discard=()=>{if(blank===job)releaseBlank();};
-      job.timer=setTimeout(discard,Math.min(30000,games.get(id).expires-Date.now()));
+      job.timer=setTimeout(discard,Math.min(30000,expiresAt(games.get(id))-Date.now()));
       if(typeof MutationObserver!=="undefined"){
         job.observer=new MutationObserver(()=>{if(!ready())discard();});
         for(const node of [$("directory"),$("copy")])job.observer.observe(node,{attributeFilter:["hidden"]});
@@ -282,7 +310,7 @@ const HostedPlayer = (() => {
         status.textContent = unavailable(active.hostedUrl) ? "Creator site temporarily unavailable." : "Review expired. Open the original game.";
         return;
       }
-      expiry = setTimeout(guard, Math.min(day, active.expires - Date.now()));
+      expiry = setTimeout(guard, Math.min(day, expiresAt(active) - Date.now()));
     }
     function load() {
       if (!active || !modal.open) return;
@@ -464,7 +492,7 @@ const HostedPlayer = (() => {
       if (document.hidden) prepare(null);
       guard();
     });
-    return {start, close:leave, collapse:()=>expand(false), prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
+    return {start, renew, close:leave, collapse:()=>expand(false), prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
       get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};
   }

@@ -82,5 +82,55 @@
       ]
     ],
     "sha256": "7d7651755b71e441c8ca9f8acba96da0705008b0065463a590238c28886e253c"
+  },
+  {
+    "id": "9e2b7fa1b098",
+    "name": "Potkukelkka",
+    "hostedUrl": "https://potkukelkka.timb.dev/",
+    "repo": "timborovkov/potkukelkka",
+    "ref": "4ec00d362001815c57032a01b332f52ef5c8c17f",
+    "license": "MIT (game and bundled three.js)",
+    "credit": "Potkukelkka by Tim Borovkov. Original procedural Helsinki market and game code, with bundled three.js. Removed audio, external fonts and analytics. Added an isolated frame policy and local navigation support.",
+    "entry": [
+      "public/index.html",
+      "20c1d69bf91dead64f59415cfb648f20eead1e0b"
+    ],
+    "modules": [
+      [
+        "public/lib/three.core.js",
+        "95a00ecfe7659c7ebad1b6a70825c21bba37e744"
+      ],
+      [
+        "public/lib/three.module.js",
+        "ad13abf7d128bee607a7672646ca543327e258d3"
+      ],
+      [
+        "public/sim.js",
+        "e788e7327fb43a8772f62a153f24d30aa8c7509d"
+      ],
+      [
+        "public/world.js",
+        "1d65f06736320b84a7b97af1a12e4aac6fb044f5"
+      ],
+      [
+        "public/post.js",
+        "350d6a40837aba7aa2b01e6d494befa2a927e7ad"
+      ],
+      [
+        "public/main.js",
+        "14c2c85add778e86dddf03e2748801b0f285bf42"
+      ]
+    ],
+    "notices": [
+      [
+        "LICENSE",
+        "7b70ca7d52629cc4d55427985c9e3920a7e5c519"
+      ],
+      [
+        "public/lib/THREE-LICENSE.txt",
+        "8ada2a5f982916b0ba4b7a0aa7de347587e745d7"
+      ]
+    ],
+    "sha256": "604eb97beb808ad4068f5a405a4d32e9cce32ef6f9543d9b05fec5f84ba05cc6"
   }
 ]

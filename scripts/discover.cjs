@@ -7,9 +7,15 @@ const catalog=parseCatalog(fs.readFileSync("data/catalog.js","utf8"));
 const creators=require("../src/hosted-list.js");
 const {validity,unavailable}=require("../src/hosted.js");
 const pins=require("../src/player.js").lineup;
-function expiring(items,now=Date.now()){
+const renewals=require("../api/renewals.js");
+const picks=require("../src/tour-picks.js");
+function expiring(items,now=Date.now(),state){
   const horizon=now+10*86400000;
-  return items.map(item=>({id:item.id,deadline:validity(item).expires,source:item.proof.source}))
+  return items.map(item=>{
+    const active=["desktop","touch"].filter(d=>picks[d].includes(item.id));
+    const deadline=active.length?Math.min(...active.map(d=>renewals.expiry(item,d,state))):validity(item).expires;
+    return {id:item.id,deadline,source:item.proof.source};
+  })
     .filter(r=>r.deadline<=horizon)
     .sort((a,b)=>a.deadline-b.deadline)
     .map(r=>({...r,deadline:new Date(r.deadline).toISOString()}));
@@ -67,7 +73,7 @@ async function main(){
     try{repos.push(...(await api("search/repositories?sort=updated&per_page=50&q="+encodeURIComponent(q))).items)}
     catch{missed++}
   }
-  const report={at:new Date().toISOString(),incoming:incoming.length,observations,suggestions:select(repos),renewals:expiring(creators),missed};
+  const report={at:new Date().toISOString(),incoming:incoming.length,observations,suggestions:select(repos),renewals:expiring(creators,Date.now(),await renewals.read()),missed};
   fs.mkdirSync("test-results",{recursive:true});
   fs.writeFileSync("test-results/discovery.json",JSON.stringify(report,null,2)+"\n");
   if(report.renewals.length)console.log("::warning::"+report.renewals.length+" creator reviews expire within ten days or are overdue. Check discovery.json before renewing.");

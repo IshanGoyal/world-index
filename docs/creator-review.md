@@ -55,7 +55,7 @@ The first repository search returned 50 additional leads. The two recent externa
 
 ## Weekly review
 
-1. Check the discovery artifact for upcoming review deadlines. Verify public evidence and repeat the interaction check before renewing an approval. Never refresh a date on the strength of a document load.
+1. Check the discovery artifact for upcoming review deadlines. The weekly control check retains only the device and exact delivery it exercised. Keep public engagement dates unchanged. Reconfirm identity and repeat the interaction check on a changed route. Never refresh a date on the strength of a document load.
 2. Use queue.json to resolve each ID in review.jsonl to its candidate URL. Check any redirects, authorship, eligibility, content, rendering and a specific input followed by its visible response. Try the original on graphics-capable hardware when the runner cannot start it.
 3. Keep private interaction notes out of the published build. Use `scripts/hosted.cjs` on approved records. A full matrix refresh requires both complete device audits and `scripts/qualify.cjs`. For a reviewed original host, a direct gameplay check can qualify the exact URL, review date and devices in `data/interaction-checks.json`. Regenerate `src/device-passes.js` with `encode` in `scripts/qualify.cjs` using the existing matrix and the updated checks. Never transfer a host check to a local mirror.
 4. Inspect the actual scene for loading text, title screens, errors and attribution before adding a local WebP. The job cannot alter the release.

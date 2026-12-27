@@ -463,3 +463,18 @@ Images are frames captured in play or gameplay screenshots from the linked game 
 - [Yavatmal: Postal Ground](https://ajzz1234.github.io/yavatmal-postal-ground/) by ajzz1234. [In-game capture](https://ajzz1234.github.io/yavatmal-postal-ground/?mode=normal).
 - [Zhujiang New Town](https://blessxu.cn/project/zhujiang-city/) by dearfaint. [Published screenshot](https://raw.githubusercontent.com/dearfaint/slop-guangzhou/HEAD/docs/screenshots/night-river.jpg).
 - [Запоріжжя](https://www.vltansky.com/zp) by Vlad Tansky. [Published screenshot](https://github.com/vltansky/zp/blob/main/changes/2026-12-27-fab2bdc6-c456-4e44-a81a-0d36fd8ba631.jpg).
+
+## December 27 additions
+
+These 480 × 270 images come from live, in-frame gameplay after a control check. The original creators retain their work.
+
+- [Doha by bike](https://dohabybike.app/) by VJ (643c05d9d08b.webp)
+- [Shibuya Afterglow](https://sites.uravation.com/shibuya-afterglow/) by SuguruKun_ai (e40ac4772d77.webp)
+- [Drive Around SF](https://drivearoundsf.com/) by Kashish Gupta (2610da100fe0.webp)
+- [Limestone & Leaves](https://iusimiulator.netlify.app/) by Grant Seitz (40381d455dab.webp)
+- [Carleton Campus Simulator](https://carleton-campus-simulator.vercel.app/) by Riyan Ahmed (c1d7f7be719a.webp)
+- [Elbfahrt](https://elbfahrt.online/) by Achim Krüger (2acc3399ac96.webp)
+- [Querétaro 3D](https://queretaro-en-3d.vercel.app/) by Isaac Capitanachi (cbfb93c86be8.webp)
+- [Tufts Campus Sim](https://tuftssimulator.com/) by David (d055de5f3863.webp)
+- [Warrior Walk](https://merrimack-college-campuswalk.netlify.app/) by Boosh (db558d04d909.webp)
+- [Manipal Walk](https://manipal-walk.vercel.app/) by Syed Suhaan (fc261a32603b.webp)

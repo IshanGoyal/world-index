@@ -11,7 +11,7 @@ permissions:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
@@ -19,10 +19,24 @@ jobs:
       - run: node scripts/discover.cjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Deduplicate public creator, GitHub and itch.io leads
+        continue-on-error: true
+        run: node scripts/discovery-extra.cjs --limit=350 > test-results/new-destinations.json
       - name: Review a rotating sample on desktop and touch
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/creator-review.cjs
+      - name: Review missing controls within the existing Tuesday discovery run
+        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        timeout-minutes: 28
+        env:
+          RECOVER_ONLY: '1'
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          for device in desktop touch
+          do
+            DEVICE="$device" REPORT="test-results/recovery-$device.json" node tests/verify-playable.cjs
+          done
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

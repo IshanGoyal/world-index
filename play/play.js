@@ -29,7 +29,9 @@
   const worlds = catalog.worlds.slice();
   const catalogById = new Map(worlds.map(w=>[w.id,w]));
   const hasHosted = typeof HostedPlayer !== "undefined" && $("hosted");
-  if (hasHosted) HostedPlayer.extend(worlds);
+  const coarse=matchMedia("(pointer: coarse)");
+  const renewHere=location.origin==="https://tabtourist.com" && hasHosted;
+  if (hasHosted) HostedPlayer.extend(worlds, Date.now(), !!renewHere);
   const byId = new Map(worlds.map(w => [w.id,w]));
   const ids = LiveTour.lineup.filter(g=>!g.disabled && catalogById.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
   const catalogPage=location.protocol==="file:" ? "catalog.html" : "/catalog.html";
@@ -51,7 +53,7 @@
   const hosted = hasHosted
     ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
         step, repeatNext, menu:()=>setMenu(true),
-        touchVerified:id=>Travel.qualified(id,true),
+        touch:()=>coarse.matches, touchVerified:id=>Travel.qualified(id,true),
         status:(id,status)=>{
           // Retrying an embed is a new foreground request. Discard a pin
           // still preparing behind it and retain the same reserved ID.
@@ -101,7 +103,6 @@
     new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
   // Use primary input, not width. A narrow desktop still gets the full tour.
-  const coarse=matchMedia("(pointer: coarse)");
   // Search, rankings, globe and the random deck use one device policy.
   const canDraw=w=>!!w && !failedHere.has(w.id) && !unavailable(w) && Travel.isFeatured(w.id,coarse.matches);
   const inTour=w=>canDraw(w) && playable(w);
@@ -348,7 +349,34 @@
     }
     reviewTimer=setTimeout(refreshReviews,86400000-Date.now()%86400000+100);
   }
+  let nextReview=0, refreshTimer, initialReview;
+  async function retrieveReviews(first=false){
+    if(!renewHere || (!first && document.hidden) || Date.now()<nextReview)return;
+    clearTimeout(refreshTimer);
+    nextReview=Infinity;
+    let retry=300000;
+    try{
+      const r=await fetch("/api/renewals",{credentials:"omit",redirect:"error",signal:AbortSignal.timeout(4000)});
+      if(!r.ok || Number(r.headers.get("content-length"))>262144)return;
+      const raw=await r.text();
+      if(raw.length>262144)return;
+      await hosted.renew(JSON.parse(raw));
+      if(r.headers.get("X-Tour-Refresh")!=="retry")retry=3600000;
+      refreshReviews();
+    }catch{} // Existing approvals still expire at the last verified date.
+    finally{
+      nextReview=Date.now()+retry;
+      refreshTimer=setTimeout(()=>retrieveReviews(),retry);
+    }
+  }
   document.addEventListener("visibilitychange",refreshReviews);
+  if(renewHere){
+    document.addEventListener("visibilitychange",()=>retrieveReviews());
+    const aged=HostedPlayer.approvals.some(a=>Travel.isFeatured(a.id,coarse.matches)&&
+      Date.now()>=HostedPlayer.validity(a).expires);
+    const check=retrieveReviews(true);
+    if(aged)initialReview=check.finally(()=>{initialReview=undefined;});
+  }
   refreshReviews();
   // Random and Tab advance one in-page trip. Old creator links still
   // offer a return control, without adding the original to that trip.
@@ -365,6 +393,11 @@
     if(event)onward.focus({preventScroll:true});
   }
   function continueTrip(){
+    if(initialReview){
+      const prior=active,here=location.href;
+      initialReview.then(()=>{if(active===prior&&here===location.href)continueTrip();});
+      return;
+    }
     const id=trip.peek();
     if(!id || !visit(id,"next",performance.now()))notice("No other verified games on this device");
   }
@@ -794,13 +827,30 @@
   refreshVisits();
   setInterval(refreshVisits,60000);
   document.addEventListener("visibilitychange",refreshVisits);
-  const autoPlay=location.hash==="#play";
-  if(autoPlay) history.replaceState(null,"",location.pathname+location.search);
-  const opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
-  if(directoryLink() || originalFromLink())return;
-  if(hosted.has(opening))visit(opening);
-  else if(opening || (autoPlay && (autoPins().length || creatorPool().length)))player.start(opening);
-  else {player.park();setMenu(true);}
+  let opening;
+  function openInitialRoute(){
+    const autoPlay=location.hash==="#play";
+    if(autoPlay)history.replaceState(null,"",location.pathname+location.search);
+    opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
+    if(directoryLink() || originalFromLink())return;
+    if(hosted.has(opening))visit(opening);
+    else if(opening || (autoPlay && (autoPins().length || creatorPool().length)))player.start(opening);
+    else {player.park();setMenu(true);}
+  }
+  // A fresh deployment starts synchronously. After the baked dates age out,
+  // resolve the real device pool before the first draw or a shared launch.
+  if(initialReview && (location.hash==="#play" || Travel.sharedId([...byId.keys()],location.hash,location.pathname))){
+    const here=location.href;
+    let touched=false;
+    const interrupt=()=>{touched=true;};
+    const events=["keydown","pointerdown","hashchange"];
+    for(const name of events)window.addEventListener(name,interrupt,true);
+    initialReview.then(()=>{
+      for(const name of events)window.removeEventListener(name,interrupt,true);
+      if(!touched&&!active&&location.href===here)openInitialRoute();
+      else if(!active&&dir.hidden&&location.href===here)setMenu(true);
+    });
+  }else openInitialRoute();
   function refreshVisits(){
     if(document.hidden)return;
     visits.refresh(()=>{

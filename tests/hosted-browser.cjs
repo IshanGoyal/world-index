@@ -12,7 +12,7 @@ const {worlds}=require("../scripts/live-worlds.cjs").inputs();
 const origin="https://tour.test";
 const pins=lineup.filter(g=>!g.disabled);
 const now=Math.max(0,...approvals.map(a=>validity(a).checked))+23*3600000;
-const active=approvals.filter(a=>validity(a).expires>now && !unavailable(a.hostedUrl,now));
+const active=approvals.filter(a=>!a.mirrorOnly && validity(a).expires>now && !unavailable(a.hostedUrl,now));
 const available=[...worlds,...active.map(a=>a.supplement).filter(Boolean)];
 const phone=id=>available.find(w=>w.id===id)?.phone;
 const touchIds=pins.concat(active.filter(a=>phone(a.id)==="touch")).map(a=>a.id).sort();
