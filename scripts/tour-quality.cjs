@@ -7,6 +7,11 @@ const {lineup}=require("../src/player.js");
 const routes=require("../src/device-passes.js");
 const mirrors=require("../data/creator-mirrors.json");
 const games=[...lineup.filter(g=>!g.disabled),...require("../src/hosted-list.js")];
+// Keep archived scores and Arcade placement for held catalog listings.
+// They cannot enter a tour without a current in-page approval.
+const {unavailable}=require("../src/hosted.js");
+const held=new Map(require("./live-worlds.cjs").inputs().worlds
+  .filter(w=>unavailable(w.url,Infinity)).map(w=>[w.id,w.url]));
 const outcomes=new Set(["interaction-confirmed","render-only","capture-timeout","blank-sample",
   "timeout","direct-failed","unverified","not-eligible","unrated"]);
 const asset=g=>g.ref || mirrors.find(m=>m.id===g.id)?.sha256 || g.hostedUrl;
@@ -31,9 +36,10 @@ function select(rows) {
   const seen=new Set();
   for(const row of rows) {
     const game=byId.get(row.id);
-    assert(game && !seen.has(row.id),"Stale or duplicate review "+row.id);
+    assert(!seen.has(row.id) && (game || (held.has(row.id) && held.get(row.id)===row.source)),
+      "Stale or duplicate review "+row.id);
     seen.add(row.id);
-    assert.equal(asset(game),row.source,"Recheck revised delivery for "+row.id);
+    if(game)assert.equal(asset(game),row.source,"Recheck revised delivery for "+row.id);
     assert.equal(typeof row.arcade,"boolean");
     if(row.arcade)picks.arcade.push(row.id);
     for(const d of ["place","craft","agency","originality"])
@@ -48,7 +54,7 @@ function select(rows) {
       }
       const {score,featured}=rate(row,device,routes);
       assert.equal(check.score,score,"Stale score "+device+" "+row.id);
-      if(featured)picks[device].push(row.id);
+      if(game && featured)picks[device].push(row.id);
     }
   }
   return picks;

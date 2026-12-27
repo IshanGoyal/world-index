@@ -8,7 +8,16 @@ const routes=require("../src/device-passes.js");
 const picks=require("../src/tour-picks.js");
 test("the public tour matches the scores, technical checks and delivery routes",()=>{
   assert.equal(encode(select(rows)),fs.readFileSync(require.resolve("../src/tour-picks.js"),"utf8"));
-  assert.deepEqual(new Set(rows.map(w=>w.id)),new Set(games.map(w=>w.id)));
+  const approved=new Set(games.map(w=>w.id));
+  const reviewed=new Set(rows.map(w=>w.id));
+  // Fresh intake can launch directly while awaiting an editorial score.
+  for(const id of approved)if(!reviewed.has(id))
+    assert(!picks.desktop.includes(id) && !picks.touch.includes(id));
+  for(const row of rows)if(!approved.has(row.id)){
+    assert(require("../src/hosted.js").unavailable(row.source,Infinity));
+    assert(!picks.desktop.includes(row.id) && !picks.touch.includes(row.id));
+  }
+  assert.equal(reviewed.size,rows.length);
   for(const device of ["desktop","touch"]){
     for(const id of picks[device]){
       const row=rows.find(r=>r.id===id);

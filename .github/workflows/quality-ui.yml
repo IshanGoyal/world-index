@@ -26,7 +26,7 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           failed=0
-          REVIEW_IMAGES=1 NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/council-browser.cjs "${{ matrix.device }}" || failed=1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/council-browser.cjs "${{ matrix.device }}" || failed=1
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/catalog-browser.cjs "${{ matrix.device }}" || failed=1
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/play-browser.cjs "${{ matrix.device }}" || failed=1
           if [ "${{ matrix.device }}" = desktop ]; then

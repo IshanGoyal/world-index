@@ -164,6 +164,40 @@ async function check(browser, mobile) {
     await act(page.locator('[data-scope="new"]'));
     assert(!page.url().endsWith("#new"));
     assert(await results.count() > 0);
+
+    // A shared original opens its exact listing without starting an unrelated game.
+    // Intercept the external page so this regression has no live dependency.
+    await context.route("https://patch.gg/**",route=>route.fulfill({contentType:"text/html",body:"Creator site"}));
+    await page.goto("about:blank");
+    await page.goto(root + "/#world=a3e543f8f832", {waitUntil:"domcontentloaded"});
+    const original=page.locator('#results a[data-world="a3e543f8f832"]');
+    await original.waitFor();
+    assert.equal(await original.getAttribute("href"),"https://patch.gg/play/blendi/manhattan");
+    assert.equal(await page.locator("#screen iframe,#hostedScreen iframe").count(),0);
+    const onward=page.locator("#continueTour");
+    assert(await onward.isVisible());
+    assert(await page.locator("#close").isHidden());
+    await layout("Player");
+    const [popup]=await Promise.all([page.waitForEvent("popup"),act(original)]);
+    await popup.waitForLoadState();
+    assert.equal(popup.url(),"https://patch.gg/play/blendi/manhattan");
+    assert(await popup.evaluate(()=>window.opener===null));
+    await popup.close();
+    await page.bringToFront();
+    if(mobile)await act(onward);
+    else await page.keyboard.press("Tab");
+    await page.locator("#directory").waitFor({state:"hidden"});
+    await page.locator("#player[data-world]").waitFor();
+    assert(!page.url().includes("a3e543f8f832"));
+    const selectedWorld=await page.locator("#player").getAttribute("data-world");
+    assert(require("../src/device-passes.js")[mobile?"touch":"desktop"][selectedWorld]);
+
+    // A link selected during play preserves the existing tour and the Resume action.
+    await page.goto(root + "/#world=a3e543f8f832");
+    await original.waitFor();
+    await act(page.locator("#close"));
+    assert.equal(await page.locator("#player").getAttribute("data-world"),selectedWorld);
+    assert(await page.locator("#directory").isHidden());
     assert.deepEqual(errors,[]);
     console.log(mobile ? "Touch" : "Desktop", "catalog and player header passed");
   } finally {
