@@ -15,7 +15,15 @@ const origin = "http://127.0.0.1:8023";
 const documents = new Map(pages().map(({ file, html }) => ["/" + file, html]));
 const tour = lineup.filter(g => !g.disabled).map(g => worlds.find(w => w.id === g.id));
 const reviewTime = Math.max(...Hosted.approvals.map(a => Hosted.validity(a).checked));
-const openings = tour.concat(Hosted.approvals.filter(a=>Hosted.validity(a).expires>reviewTime)).map(w=>w.name).sort();
+const candidates=tour.concat(Hosted.approvals.filter(a=>Hosted.validity(a).expires>reviewTime));
+const openings=candidates.map(w=>w.name).sort();
+const decisions=require("../src/device-passes.js");
+// These routes serve an offline checkout. A mirror has no local bytes
+// here, so the full release lap in matrix-browser checks those routes.
+const allowed=touch=>{
+  const pass=touch?decisions.touch:decisions.desktop;
+  return candidates.filter(w=>["pin","creator"].includes(pass[w.id]));
+};
 const directory = worlds.slice();
 Hosted.extend(directory, reviewTime);
 const campus = Travel.search(directory, WorldSearch)("campus").map(w => w.id).sort();
@@ -50,8 +58,9 @@ async function arrival(context, path = "/") {
 }
 
 async function checkOpeners(context,touch) {
-  const expected=touch ? tour.concat(Hosted.approvals.filter(a=>Hosted.validity(a).expires>reviewTime &&
-    directory.find(w=>w.id===a.id)?.phone==="touch")).map(w=>w.name).sort() : openings;
+  const pool=allowed(touch);
+  const expected=pool.filter(w=>pool.length===1 || w.id!==nefu.id).map(w=>w.name).sort();
+  assert(expected.length);
   // Each new page gets fresh sessionStorage. Only shared browser storage
   // can prevent repeats across these independent opens.
   let previous;
@@ -59,7 +68,7 @@ async function checkOpeners(context,touch) {
     const cycle = [];
     for (let i = 0; i < expected.length; i++) {
       const name = await arrival(context);
-      assert.notEqual(name, previous, "Consecutive opening " + name);
+      if(expected.length>1)assert.notEqual(name, previous, "Consecutive opening " + name);
       cycle.push(name);
       previous = name;
     }
@@ -175,7 +184,7 @@ async function checkDirectory(context, touch) {
   await act('[data-scope="live"]');
   await act('[data-scope="touch"]');
   const matches = await ids();
-  for (const w of tour) assert(matches.includes(w.id), "Touch filter excluded " + w.name);
+  assert.deepEqual(matches,allowed(true).map(w=>w.id).sort(),"Touch filter must match verified routes");
   assert.equal(await page.locator("#results a[data-world]").count(), 0, "Play here exposed an external link");
 }
 

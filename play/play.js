@@ -208,7 +208,8 @@
     const place=w.place===w.name?"":w.place;
     const caption=plain([place,device || (input.value.trim() || !place || !(poster||cover) ? w.maker : "")]
       .filter((value,index,all)=>value && value!==w.name && all.indexOf(value)===index).join(" · "));
-    const label=[w.name,place,w.maker,device,creator?"play here, hosted by creator":internal?"play here":"opens creator site in a new tab"];
+    const externalHost=creator && !(typeof CreatorMirror!=="undefined" && CreatorMirror.has(w.id));
+    const label=[w.name,place,w.maker,device,externalHost?"play here, hosted by creator":internal?"play here":"opens creator site in a new tab"];
     const classes=["tile",cover||poster?"withCover":"",illustrated?"card":"",failed.has(w.id)?"noCover":""].filter(Boolean).join(" ");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="${classes}" role="option" aria-label="${plain([...new Set(label.filter(Boolean))].join(", "))}">
       ${illustrated?`<img class="postcard" src="${location.protocol==="file:"?"":"/"}${poster}" loading="lazy" decoding="async" alt="" width="416" height="234">`:""}

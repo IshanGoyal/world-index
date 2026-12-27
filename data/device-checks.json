@@ -1,5 +1,5 @@
 {
-  "run": "52044565468",
+  "run": "52045978431",
   "desktop": [
     {
       "id": "578a079f09ec",
@@ -29,31 +29,31 @@
       "id": "573e980c10b0",
       "source": "c5b28da63e86dee634e307f328340d35e6268fd2",
       "delivery": "pin",
-      "result": "confirmed"
+      "result": "timeout"
     },
     {
       "id": "78c8183ba14d",
       "source": "https://pressitall.pages.dev/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "timeout"
     },
     {
       "id": "91d6ec148314",
       "source": "https://strada-passo-sera.lexn8.chatgpt.site/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "9da46753e5fd",
       "source": "https://tinygyn.com/",
       "delivery": "creator",
-      "result": "direct-failed"
+      "result": "render-only"
     },
     {
       "id": "c81cd424aab1",
       "source": "https://akwa.jiordiviera.me/",
       "delivery": "creator",
-      "result": "direct-failed"
+      "result": "timeout"
     },
     {
       "id": "78bda92a7b2b",
@@ -83,7 +83,7 @@
       "id": "e3a013f0e138",
       "source": "https://lafayette.benjaminguillet.com/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "0edb36d819f1",
@@ -105,9 +105,9 @@
     },
     {
       "id": "973a4e308ee5",
-      "source": "https://recyclingsorter.com/",
-      "delivery": "creator",
-      "result": "timeout"
+      "source": "1a00cb162a391ec56db7f6eaeb7e39f01975a705a25f2892a6c198c0dcb552cb",
+      "delivery": "mirror",
+      "result": "capture-timeout"
     },
     {
       "id": "521b762c406f",
@@ -131,7 +131,7 @@
       "id": "ea525ea1ee97",
       "source": "https://katherinebernstein.github.io/until-the-sun-sets-twice/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "timeout"
     },
     {
       "id": "8d4664dc526e",
@@ -167,7 +167,7 @@
       "id": "a16ee7a62ec1",
       "source": "https://bogo.town/en",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "ad68fceb7beb",
@@ -203,7 +203,7 @@
       "id": "a877a82d3c01",
       "source": "https://ruben3d.github.io/retroflightsim/dist/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "b34a5e54cfd5",
@@ -215,19 +215,19 @@
       "id": "0223f3dbc967",
       "source": "https://sandspiel.club/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "acc26c5ac5f7",
       "source": "https://cuberun.adamkarlsten.com",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "01a1f2ed759f",
       "source": "https://killedbyapixel.github.io/SpaceHuggers/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "899763c321b2",
@@ -245,13 +245,13 @@
       "id": "71b55df338bc",
       "source": "https://3d-maze-mainak.netlify.app/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "47990716abb4",
       "source": "https://www.joelstrait.com/citytour/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "confirmed"
     },
     {
       "id": "5f7cef06cb26",
@@ -263,7 +263,7 @@
       "id": "35b3b6dcfb42",
       "source": "https://adarkroom.doublespeakgames.com/",
       "delivery": "creator",
-      "result": "confirmed"
+      "result": "blank-sample"
     },
     {
       "id": "80da6175ed3d",
@@ -275,13 +275,13 @@
       "id": "f4df86ff8d70",
       "source": "https://speedflipple.com/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "554076d38d45",
       "source": "https://anzoldeestrelas.com/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "a78044091925",
@@ -299,25 +299,25 @@
       "id": "b3936d4fa7eb",
       "source": "https://pillarvalley.expo.app/",
       "delivery": "creator",
-      "result": "capture-timeout"
+      "result": "render-only"
     },
     {
       "id": "5792634e6849",
-      "source": "e8af189c9caa3f3fb94d257107a1e752acb9ae120f5462c281e8bc49a0cddbe9",
+      "source": "7d7651755b71e441c8ca9f8acba96da0705008b0065463a590238c28886e253c",
       "delivery": "mirror",
-      "result": "render-only"
+      "result": "confirmed"
     },
     {
       "id": "cbaf088e183e",
       "source": "https://evan-moon.github.io/solarsystemts/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     },
     {
       "id": "ea7dbffeecda",
       "source": "https://winchxyz.github.io/moon-rover/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "render-only"
     }
   ],
   "touch": [
@@ -355,7 +355,7 @@
       "id": "78c8183ba14d",
       "source": "https://pressitall.pages.dev/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "timeout"
     },
     {
       "id": "91d6ec148314",
@@ -421,13 +421,14 @@
       "id": "a7597db7f759",
       "source": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
       "delivery": "creator",
-      "result": "timeout"
+      "result": "capture-timeout"
     },
     {
       "id": "973a4e308ee5",
       "source": "1a00cb162a391ec56db7f6eaeb7e39f01975a705a25f2892a6c198c0dcb552cb",
       "delivery": "mirror",
-      "result": "render-only"
+      "touchGameplay": true,
+      "result": "capture-timeout"
     },
     {
       "id": "521b762c406f",
@@ -463,7 +464,7 @@
       "id": "34ff8537d734",
       "source": "https://tinywarsaw.app/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "timeout"
     },
     {
       "id": "27700db72d06",
@@ -487,7 +488,7 @@
       "id": "a16ee7a62ec1",
       "source": "https://bogo.town/en",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "timeout"
     },
     {
       "id": "ad68fceb7beb",
@@ -505,13 +506,13 @@
       "id": "6766f90ccc89",
       "source": "https://the-human-atlas.openai.chatgpt.site/",
       "delivery": "creator",
-      "result": "capture-timeout"
+      "result": "timeout"
     },
     {
       "id": "b76b7276fa0e",
       "source": "https://roadster.ubd.gg/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "timeout"
     },
     {
       "id": "7da681e56ba3",
@@ -583,6 +584,7 @@
       "id": "35b3b6dcfb42",
       "source": "https://adarkroom.doublespeakgames.com/",
       "delivery": "creator",
+      "touchGameplay": true,
       "result": "blank-sample"
     },
     {
@@ -607,7 +609,7 @@
       "id": "a78044091925",
       "source": "https://bridge-e-oo.vercel.app/",
       "delivery": "creator",
-      "result": "capture-timeout"
+      "result": "timeout"
     },
     {
       "id": "b845ba1dff7a",
@@ -619,13 +621,14 @@
       "id": "b3936d4fa7eb",
       "source": "https://pillarvalley.expo.app/",
       "delivery": "creator",
-      "result": "render-only"
+      "result": "blank-sample"
     },
     {
       "id": "5792634e6849",
-      "source": "e8af189c9caa3f3fb94d257107a1e752acb9ae120f5462c281e8bc49a0cddbe9",
+      "source": "7d7651755b71e441c8ca9f8acba96da0705008b0065463a590238c28886e253c",
       "delivery": "mirror",
-      "result": "render-only"
+      "touchGameplay": true,
+      "result": "confirmed"
     },
     {
       "id": "cbaf088e183e",

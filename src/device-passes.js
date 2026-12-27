@@ -6,15 +6,16 @@ const DevicePasses = {
     "5c0c18eb5431": "pin",
     "d732d04c8f02": "pin",
     "fadf3be5590b": "pin",
-    "573e980c10b0": "pin",
-    "35b3b6dcfb42": "creator"
+    "47990716abb4": "creator",
+    "5792634e6849": "mirror"
   },
   "touch": {
     "578a079f09ec": "pin",
     "5c0c18eb5431": "pin",
     "d732d04c8f02": "pin",
     "fadf3be5590b": "pin",
-    "573e980c10b0": "pin"
+    "573e980c10b0": "pin",
+    "5792634e6849": "mirror"
   }
 };
 if (typeof module!=="undefined" && module.exports) module.exports=DevicePasses;

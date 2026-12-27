@@ -62,3 +62,15 @@ test("approved builds match the checked-in report and the actual delivery route"
     assert(!travel.qualified("constructor",mobile));
   }
 });
+
+test("touch admission is specific to the probe, tested route and exact bytes",()=>{
+  const {id,sha256:source}=require("../data/creator-mirrors.json").find(r=>r.name==="Presort");
+  const check=delta=>{
+    const entry={id,source,delivery:"mirror",result:"confirmed",touchGameplay:true,...delta};
+    const approvals=vm.runInNewContext(encode({desktop:[],touch:[entry]})+"\nDevicePasses");
+    return approvals.touch[id];
+  };
+  assert.equal(check({}),"mirror");
+  for(const change of [{touchGameplay:false},{result:"render-only"},{source:"old"},{delivery:"creator"}])
+    assert.equal(check(change),undefined);
+});

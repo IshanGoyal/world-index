@@ -30,11 +30,11 @@ function permitted(request) {
 
 const {probe,prepareProbe,touchGameplay}=require("./device-probes.cjs");
 
-async function colors(page) {
+async function colors(page,timeout=7000) {
   // Sample the composited screen, not just canvas dimensions. Never persist
   // images or raw creator text in the report. A nonblank view can be a menu.
   const {width,height}=page.viewportSize();
-  const shot=await page.screenshot({type:"png",timeout:7000,clip:{
+  const shot=await page.screenshot({type:"png",timeout,clip:{
     x:Math.floor(width*.25),y:Math.floor(height*.3),width:Math.floor(width*.5),height:Math.floor(height*.4)
   }});
   return page.evaluate(async encoded=>{
@@ -51,7 +51,7 @@ async function inspect(page,game,mobile,row,started) {
   let frame;
   if(game.hostedUrl){
     const box=page.locator("#hostedScreen iframe").first();
-    const local=await box.getAttribute("data-mirror",{timeout:6500});
+    const local=await box.getAttribute("data-mirror",{timeout:13000});
     if(local) {
       if(local!==game.id || (await box.getAttribute("sandbox")).includes("allow-same-origin"))throw Error("wrong mirror");
       frame=await (await box.elementHandle()).contentFrame();
@@ -87,11 +87,11 @@ async function inspect(page,game,mobile,row,started) {
   row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
-  row.colors=await colors(page).catch(()=>null);
+  row.colors=await colors(page,row.delivery==="mirror"?14000:7000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
     await page.waitForTimeout(500);
-    row.colors=await colors(page).catch(()=>null);
+    row.colors=await colors(page,row.delivery==="mirror"?14000:7000).catch(()=>null);
     if(row.colors>4)row.nonblankMs??=Math.round(performance.now()-started);
   }
   if(game.hostedUrl) {
@@ -126,17 +126,28 @@ async function rapid(context,mobile,roster) {
   const selection=async old=>(await page.waitForFunction(previous=>{
     const id=document.querySelector("#player")?.dataset.world;
     return id && id!==previous ? id : false;
-  },old,{timeout:4500,polling:10})).jsonValue();
+  },old,{timeout:16000,polling:10})).jsonValue();
   let first, failure;
   try {
-    page.setDefaultTimeout(5000);
+    page.setDefaultTimeout(18000);
+    // Read header geometry once while the shell is being parsed. A cold
+    // game can block a subsequent locator call on software WebGL.
+    await page.addInitScript(()=>{
+      if(window!==top)return;
+      document.addEventListener("readystatechange",()=>{
+        if(document.readyState!=="interactive")return;
+        const r=document.querySelector("#liveNext")?.getBoundingClientRect();
+        if(r?.width && r.height)window.nextPoint=[r.x+r.width/2,r.y+r.height/2];
+      });
+    });
     await page.goto(base+"/",{waitUntil:"domcontentloaded"});
     let current=first=await selection("");
     if(!roster.has(first) || (roster.size>1 && first===pins.find(p=>p.credit==="harbin")?.id))
       throw Error("unapproved opener");
     seen.add(current);
-    const point=await page.locator("#liveNext").evaluate(el=>{
-      const r=el.getBoundingClientRect();
+    const point=mobile && await page.evaluate(()=>{
+      if(window.nextPoint)return window.nextPoint;
+      const r=document.querySelector("#liveNext").getBoundingClientRect();
       return [r.x+r.width/2,r.y+r.height/2];
     });
     while((seen.size<roster.size || switches.length<roster.size) && switches.length<2*roster.size && Date.now()<deadline) {
@@ -240,7 +251,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?25000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?34000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
@@ -248,6 +259,10 @@ async function main(device) {
       }
     }
     if(rows.length!==all.size || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
+    const policy=require("../src/device-passes.js")[device];
+    const misses=rows.filter(r=>policy[r.id] && (r.outcome!=="interaction-confirmed" ||
+      policy[r.id] !== (r.type==="pin"?"pin":r.delivery))).map(r=>r.id);
+    if(misses.length)console.log("::warning::Recheck previously admitted "+device+" games "+misses.join(", "));
     console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows)}));
     if(process.env.GITHUB_STEP_SUMMARY) {
       const table=rows.map(r=>[r.id,r.action,r.outcome,r.playerMs,r.nonblankMs,r.input].map(v=>v??"—").join(" | "));

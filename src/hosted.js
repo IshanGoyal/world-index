@@ -175,6 +175,7 @@ const HostedPlayer = (() => {
         const failed=()=>{
           if(!current())return;
           clear();
+          guard();
           hooks.status?.(id,"error");
           expand(true);
           status.textContent="Local copy unavailable. Retry or open the original.";
@@ -296,8 +297,15 @@ const HostedPlayer = (() => {
       details.setAttribute("aria-label", "Controls for " + active.name + (active.desktop ? ", desktop only" : ""));
       $("deviceHint").hidden = !active.desktop;
       $("touchGames").hidden = !active.desktop;
-      $("hostedProvider").textContent = active.maker + " · Hosted on " + active.host;
-      $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + active.controls;
+      $("hostedProvider").textContent=active.maker+(mirrored(id)?" · Local copy":" · Hosted on "+active.host);
+      const touch=hooks.touchVerified?.(id) && window.matchMedia?.("(pointer: coarse)").matches;
+      const hint=touch && ({
+        "973a4e308ee5":"Start a shift. Drag each item into the matching bin.",
+        "dcd5e1c8caad":"Choose Drive, then choose a cruise speed. Brake to cancel.",
+        "5792634e6849":"Swipe left to start. Tap the arrow tiles to send them toward the black holes.",
+        "35b3b6dcfb42":"Tap light fire, then stoke it as the room warms up."
+      })[id];
+      $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + (hint || active.controls);
       $("hostedOriginal").href = active.url;
       $("hostedRetry").disabled = false;
       modal.show();
