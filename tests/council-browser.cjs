@@ -14,8 +14,8 @@ const WorldSearch = require("../src/search.js");
 const origin = "http://127.0.0.1:8023";
 const documents = new Map(pages().map(({ file, html }) => ["/" + file, html]));
 const tour = lineup.filter(g => !g.disabled).map(g => worlds.find(w => w.id === g.id));
-const openings = tour.map(w => w.name).sort();
 const reviewTime = Math.max(...Hosted.approvals.map(a => Hosted.validity(a).checked));
+const openings = tour.concat(Hosted.approvals.filter(a=>Hosted.validity(a).expires>reviewTime)).map(w=>w.name).sort();
 const directory = worlds.slice();
 Hosted.extend(directory, reviewTime);
 const campus = Travel.search(directory, WorldSearch)("campus").map(w => w.id).sort();
@@ -39,6 +39,7 @@ async function offline(route) {
 async function arrival(context, path = "/") {
   const page = await context.newPage();
   try {
+    await page.clock.setFixedTime(new Date(reviewTime));
     await page.goto(origin + path);
     const title = await page.locator("#liveTitle").textContent();
     assert(openings.includes(title), "Unrecognized arrival at " + path + " " + title);
@@ -54,7 +55,7 @@ async function checkOpeners(context) {
   let previous;
   for (let round = 1; round <= 2; round++) {
     const cycle = [];
-    for (let i = 0; i < tour.length; i++) {
+    for (let i = 0; i < openings.length; i++) {
       const name = await arrival(context);
       assert.notEqual(name, previous, "Consecutive opening " + name);
       cycle.push(name);
@@ -75,11 +76,11 @@ async function header(page, touch, browsing) {
       return { id: b.id, text: b.innerText, left, top, right, bottom, width, height };
     }));
   const byId = new Map(controls.map(c => [c.id, c]));
-  for (const id of browsing ? ["leave", "close"] : ["leave", "playHere", "share", "livePrev", "liveNext"])
+  for (const id of browsing ? ["leave", "close"] : ["leave", "share", "livePrev", "liveNext"])
     assert(byId.has(id), label + " missing " + id);
   if (!browsing) {
     assert.match(byId.get("liveNext").text, /Next\s+world/i, label + " Next world label");
-    assert.match(byId.get("playHere").text, /\d+/, label + " missing play count");
+    assert.equal(controls.length,4,label+" unexpected header actions");
   }
   for (const [i, c] of controls.entries()) {
     const key = label + " #" + c.id;
@@ -107,7 +108,7 @@ async function directoryTools(page) {
 async function checkDirectory(context, touch) {
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(reviewTime));
-  await page.goto(origin + "/");
+  await page.goto(origin + "/#world=" + nefu.id);
   // Offline routes reject every game source. The visitor must have a way
   // to reach that specific creator directly from the failed loading state.
   await page.locator("#retry").waitFor({ state: "visible" });

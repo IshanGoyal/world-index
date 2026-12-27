@@ -954,6 +954,24 @@ test("preview honors explicit order, real visit history, fast skips and stale me
   assert.equal(h.ui.liveTitle.textContent, "three");
 });
 
+test("Escape stays in the shell between frame creation and the ready handshake", async () => {
+  let browsing = false;
+  const h = host({preview:true, canFocus:()=>!browsing, onMenu(){
+    browsing = true;
+    h.ui.leave.focus();
+  }});
+  h.player.start("one");
+  const ready = await mount(h);
+  assert.equal(h.document.activeElement, h.ui.liveNext);
+  assert(h.press("Escape"));
+  assert(browsing);
+  ready("ready");
+  assert.equal(h.document.activeElement, h.ui.leave);
+  browsing = false;
+  h.player.focus();
+  assert.equal(h.document.activeElement, h.screen.frame);
+});
+
 test("preview menu keeps its focus on mount, ready and failure, and the world survives Escape", async () => {
   const events = [];
   let inMenu = false;

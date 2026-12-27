@@ -43,7 +43,11 @@ async function smoke(browser,mobile) {
     await page.goto(origin+"/#world="+pins[0].id,{waitUntil:"domcontentloaded"});
     assert.equal(await page.locator("#playHereCount").textContent(),String(pins.length+active.length));
     assert(await page.locator("#liveNext").evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
-    await act(page.locator("#playHere"));
+    await act(page.locator("#leave"));
+    assert.equal(await page.locator(".shelf").first().locator("a").count(),0);
+    assert.equal(await page.locator(".shelf").first().locator("button").count(),pins.length+active.length);
+    await act(page.locator("#tune"));
+    await act(page.locator('[data-scope="live"]'));
     await page.locator('[data-scope="live"][aria-pressed="true"]').waitFor();
     const shownCount=page.locator("#playHereMatches");
     const checkCount=async expected=>{
@@ -80,19 +84,30 @@ async function smoke(browser,mobile) {
       assert.equal(await game.textContent(),"1");
       assert.equal(context.pages().length,1);
       if(i===0){
+        const frameRect=await page.locator("#hostedScreen").boundingBox();
+        assert(await page.locator("#hostedPanel").isHidden());
+        await act(page.locator("#hostedDetails"));
+        assert.deepEqual(await page.locator("#hostedScreen").boundingBox(),frameRect);
         await act(page.locator("#hostedRetry"));
         await game.filter({hasText:"Play"}).waitFor();
         assert.equal(await page.locator("#hostedScreen iframe").count(),1);
       }
       if(!mobile && i===0){
-        await page.locator("#hostedExit").focus();
+        await page.locator("#hostedDetails").focus();
         await page.keyboard.press("Escape");
-      } else await act(page.locator("#hostedExit"));
+      } else await act(page.locator("#leave"));
       await page.locator("#directory").waitFor();
       assert.equal(await page.locator("#hostedScreen iframe").count(),1);
       assert(await page.locator("#hostedScreen").isHidden());
       assert.equal(await page.locator("#liveTitle").textContent(),a.name);
       assert.equal(await query.inputValue(),a.name);
+      assert.equal(await tile.getAttribute("aria-current"),"true");
+      const prior=calls.length;
+      await act(tile);
+      await game.waitFor();
+      assert.equal(calls.length,prior,"Resume reloaded a creator");
+      if(i>0)assert.equal(await game.textContent(),"1");
+      await act(page.locator("#leave"));
       assert.equal(await stamps(),saved);
     }
     const end=Math.max(now,...active.map(a=>validity(a).expires));

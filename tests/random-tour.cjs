@@ -73,7 +73,7 @@ function shell(opener,storage){
       value:"",removeAttribute(k){delete this[k];},firstElementChild:{},lastElementChild:{},dataset:{},children:[],events:{},classList:{toggle(){},add(){},remove(){}},
       setAttribute(k,v){this[k]=v;},getAttribute(k){return this[k];},
       addEventListener(k,fn){this.events[k]=fn;},
-      querySelector(){return {};},querySelectorAll(){return [];},
+      querySelector(selector){return selector==="img"?{}:null;},querySelectorAll(){return [];},
       append(...args){this.children.push(...args);},
       replaceChildren(...args){this.children=args;},
       focus(){document.activeElement=this;},
@@ -187,3 +187,21 @@ test("outbound picks cycle across the catalog only on demand",()=>{
   }
   assert.equal($("player").dataset.world,creators[0].id);
 });
+
+for (const first of [pins[0],creators[0].id]) {
+  test("selecting the active tile preserves the session in "+first,async()=>{
+    const {$,mounted}=shell(first);
+    await mounted();
+    const screen=$(pins.includes(first)?"screen":"hostedScreen");
+    const frame=screen.children[0];
+    const target={dataset:{world:first},closest(selector){return selector.startsWith("a")?null:this;}};
+    $("directory").hidden=false;
+    $("scroll").scrollTop=238;
+    $("query").value="active search";
+    $("results").onclick({target});
+    assert($("directory").hidden);
+    assert.equal($("query").value,"active search");
+    assert.equal($("scroll").scrollTop,238);
+    assert.equal(screen.children[0],frame,"game frame was replaced");
+  });
+}

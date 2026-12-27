@@ -1,7 +1,7 @@
 name: Test the player preview
 on:
   push:
-    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews, design/council-shuffle]
+    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews, design/council-shuffle, design/tourist-v2]
     paths:
       - "scripts/link-cards.cjs"
       - "tests/link-cards.cjs"
@@ -43,6 +43,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/council-browser.cjs "${{ matrix.device }}"
           if [ "${{ matrix.device }}" = desktop ]; then
             NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/hosted-browser.cjs
+            NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/random-tour-browser.cjs
           fi
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/catalog-browser.cjs "${{ matrix.device }}"
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/play-browser.cjs "${{ matrix.device }}"
