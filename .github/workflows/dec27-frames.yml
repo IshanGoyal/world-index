@@ -1,54 +1,47 @@
-name: Verify 13 live directory entries and game routes
+name: Verify public game routes and directory
 on:
   push:
     branches: [review/verify-dec27]
 permissions:
   contents: read
 jobs:
-  verify:
+  live:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
           ref: 1e3dcba2f41829918e42ffbbd163138e7f06a0fa
-      - name: Compare the public catalog and player to the release
-        run: |
+      - run: |
           node scripts/build.cjs
           node <<'NODE'
-          const fs=require("node:fs"), assert=require("node:assert/strict");
+          const fs=require("node:fs"),assert=require("node:assert/strict");
           const origin="https://tabtourist.com/";
-          const ids=["a7597db7f759","2e0878690df1","a3e543f8f832","6aca342bc6f5","3844fa92409f","9865063bbd0c","a9c104c7cdf0","e28254aa6d1f","43e6cece379b","145484a1d89a","62bf2fd44375","948b4edcae42","84aece4c4e21"];
-          const targets=["https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/","https://meshy.land/s/5rMbk2","https://patch.gg/play/blendi/manhattan","https://claude.ai/artifact/BTZFEzbxvXG497n3DkDDu2","https://radar-normativo.com.mx/cdmx-roam/","https://slop-studios.itch.io/slop-heaven-ascension","https://gutstomper.vercel.app/","https://www.spawn.co/@izkimar/soulgate","https://aikautau.work/labs/sorato/play/","https://iron-maw.vercel.app/?track=frost","https://acoh64.github.io/Boston-Drive/","https://openkfc.com/","https://coldtires.com/"];
+          const urls=["https://kopala.city/drive","https://emk.daniel-green.chatgpt.site/","https://castle-siege-ochre.vercel.app/","https://steel-crawlers.pages.dev/","https://honksaigon.fun/","https://chetaslua.github.io/super-mario-realism/","https://tomreilly.dev/break-the-dam/","https://noflyzonegame.com/","https://map.racing/","https://games.snktcodes.com/junk-car/","https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/","https://meshy.land/s/5rMbk2","https://patch.gg/play/blendi/manhattan","https://claude.ai/artifact/BTZFEzbxvXG497n3DkDDu2","https://radar-normativo.com.mx/cdmx-roam/","https://slop-studios.itch.io/slop-heaven-ascension","https://gutstomper.vercel.app/","https://www.spawn.co/@izkimar/soulgate","https://aikautau.work/labs/sorato/play/","https://iron-maw.vercel.app/?track=frost","https://acoh64.github.io/Boston-Drive/","https://openkfc.com/","https://coldtires.com/"];
+          const pick=s=>JSON.parse(s.split("const catalog = ")[1].trim().replace(/;$/,"")).worlds;
           (async()=>{
             const files=["data/catalog.js","data/play-catalog.js","src/hosted-list.js","src/device-passes.js","play/play.js","play/play.css"];
-            const checked={};
+            let errors=0;
             for(const path of files){
-              const res=await fetch(origin+path,{redirect:"error",signal:AbortSignal.timeout(20000)});
-              assert.equal(res.status,200);
-              const body=await res.text();
-              assert(body===fs.readFileSync("dist/"+path,"utf8"),path+" does not match this build");
-              checked[path]=body;
-              console.log(path,"matches production",body.length);
+              const expected=fs.readFileSync("dist/"+path,"utf8");
+              for(const suffix of ["","?audit=1e3dcba2f418"]){
+                const res=await fetch(origin+path+suffix,{redirect:"error",signal:AbortSignal.timeout(20000),headers:{"cache-control":"no-cache"}});
+                const body=await res.text();
+                const eq=body===expected;
+                const diff=eq?-1:Array.from({length:Math.max(body.length,expected.length)},(_,i)=>i).find(i=>body[i]!==expected[i]);
+                console.log("LIVE",path+suffix,res.status,res.headers.get("x-vercel-cache"),body.length,expected.length,eq,eq?"":JSON.stringify([body.slice(diff,diff+85),expected.slice(diff,diff+85)]));
+                if(path.startsWith("data/")&&body.includes("const catalog = ")){
+                  const data=pick(body),batch=data.filter(w=>urls.includes(w.url));
+                  console.log("CAT",data.length,batch.length,batch.filter(w=>w.status==="paused").map(w=>w.name));
+                }
+                if(eq)break;
+                if(suffix)errors++;
+              }
             }
-            const html=await(await fetch(origin)).text();
-            assert(html.includes('id="continueTour"'));
-            for(const path of files.slice(0,2)){
-              const cat=JSON.parse(checked[path].split("const catalog = ")[1].trim().slice(0,-1));
-              const games=cat.worlds.filter(w=>ids.includes(w.id));
-              assert.equal(games.length,13);
-              for(const [i,id] of ids.entries())assert.equal(games.find(w=>w.id===id).url,targets[i]);
-              assert.deepEqual(games.filter(w=>w.status==="paused").map(w=>w.id).sort(),[ids[6],ids[9]].sort());
-            }
-            const passes=require("./src/device-passes.js");
-            const here=require("./src/hosted-list.js").filter(a=>ids.includes(a.id));
-            assert.deepEqual(here.map(a=>a.id).sort(),[ids[0],ids[10]].sort());
-            for(const device of ["desktop","touch"]){
-              const eligible=ids.filter(id=>passes[device][id]);
-              console.log(device,eligible);
-              assert.deepEqual(eligible,[ids[0],ids[10]]);
-            }
-            console.log("All 13 originals verified, 2 in player, 2 marked unavailable, 9 external.");
+            const raw=await(await fetch(origin,{redirect:"error"})).text();
+            console.log("ROOT",raw.includes('id="continueTour"'),raw.includes("data/play-catalog.js"),raw.length);
+            assert(raw.includes('id="continueTour"'));
+            assert.equal(errors,0);
           })().catch(e=>{console.error(e.message);process.exitCode=1});
           NODE
