@@ -49,7 +49,7 @@ Use [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/anal
 | --- | --- |
 | search | After 800 ms idle or an earlier click to open a result. Group by results to see zero matches. Corrected means the engine suggested a correction. |
 | world_open | Click to open an original site. This cannot confirm that the external game ran. |
-| tour_stop | All stops by source, kind and action. Milestone counts unique destinations per document at 1, 2, 5, 10, 20, 30 and 50. Compare milestone 2 with 1 for continued exploration. |
+| tour_stop | All stops by source, kind and action. Milestone counts unique destinations per document at 1, 2, 5, 10, 20, 30, 50, 75 and 100. Compare milestone 2 with 1 for continued exploration. |
 | tour_exit | Foreground duration buckets, excluding directory time and including loading. Compare exits under 2s by title and signal (none, frame or ready). Page exits can be lost. |
 | creator_frame_load | A frame load event, possibly even a blocked response. No gameplay or readiness inference. |
 | creator_status | Slow at 1.9s, explicit frame error or retry. Slow can precede a successful load. |
@@ -83,3 +83,9 @@ The player expires reviews after day 30 and X snapshots after day 7, counted in 
 4. For scanner traffic or unusual load, compare request paths, response codes and firewall actions. The deployment rejects common secret and CMS probes and write methods to static resources. Preserve read access and the Vercel collection endpoints. Review any new routes before adding forms or APIs.
 
 See [the test walkthrough](tests/README.md) for offline checks and release rehearsal.
+
+## Checking a cold homepage
+
+With Playwright and full Chromium installed, run `node tests/home-cold.cjs desktop 15` and `node tests/home-cold.cjs touch 15` on a machine that supports Chromium sandboxing. Each run opens the production homepage in a new browser process. The clock starts before navigation and stops two animation frames after a real input produces the expected game state. The script reports failed samples and counts them as infinite latency when computing the median. Automated analytics calls are blocked.
+
+This measures fresh homepage visits. It excludes repeat visitors with saved opener history, the rest of the shuffle and direct world links. Review each new opener on both input types and add an interaction check before including it. Recent post engagement expires sooner than repository star counts. Renew the corresponding reviews without extending stale observations.

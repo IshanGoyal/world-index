@@ -101,7 +101,7 @@
   const scopes = {
     live:playable, touch: w => live(w) || w.phone === "touch",
     multi: w => !!w.multi,
-    new: w => !!catalog.latest && w.added === catalog.latest && catalogById.has(w.id),
+    new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
   // Use primary input, not width. A narrow desktop still gets the full tour.
   const coarse=matchMedia("(pointer: coarse)");

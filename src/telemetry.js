@@ -52,7 +52,7 @@
   // A long tour emits a stop, load and exit for most worlds. Reserve one
   // of the existing 100 events for each distinct-world milestone. Reaching
   // it releases exactly one slot immediately before the matching tour_stop.
-  const milestones = new Set([1,2,5,10,20,30,50].filter(n=>n<=titles.size));
+  const milestones = new Set([1,2,5,10,20,30,50,75,100].filter(n=>n<=titles.size));
   let budget = 100;
   let firstReady, reachedSecond = false;
   function track(name, data) {

@@ -17,11 +17,11 @@ const ids = [...pins,...creators.map(a=>a.id)];
 
 // The clock in shell() uses the newest review. Live eligibility still expires
 // independently, even if no further release has been made.
-test("at least 50 distinct playable destinations at review time",()=>{
+test("at least 100 distinct playable destinations at review time",()=>{
   const launches=new Set(creators.map(a=>new URL(a.hostedUrl).href));
   assert.equal(launches.size,creators.length,"duplicate creator destination");
   assert.equal(new Set(ids).size,ids.length,"duplicate shuffle identity");
-  assert(ids.length >= 50,"the release must include at least 50 in-page destinations");
+  assert(ids.length >= 100,"the release must include at least 100 in-page destinations");
 });
 
 test("a shuffle exhausts every valid destination, replans stale slots and retraces actual history",()=>{
@@ -45,7 +45,7 @@ test("a shuffle exhausts every valid destination, replans stale slots and retrac
   }
   assert(destinations.size>1);
   path.pop();
-  for(const id of path.slice(-100).reverse()){
+  for(const id of path.slice(-Math.max(100, ids.length)).reverse()){
     assert.equal(trip.back(),id);
     trip.arrive(id,"previous");
   }
@@ -391,5 +391,19 @@ test("touch random originals skip unverified and desktop entries",()=>{
     seen.add(link.href);
     link.events.click({type:"click"});
     $("close").onclick();
+  }
+});
+
+test("preferred homepage choices are active and covered by the right device reviews",()=>{
+  const {starters}=require("../play/travel.js");
+  for(const [device,eligible] of [["desktop",ids],["touch",touchPool]]){
+    const first=starters[device];
+    assert(first.length>=5);
+    assert.equal(new Set(first).size,first.length);
+    for (const id of first) assert(eligible.includes(id),device+" opening "+id);
+    const values=new Map(),store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+    const visits=first.map(()=>shell(undefined,store,device==="touch").$("player").dataset.world);
+    assert.deepEqual(new Set(visits),new Set(first));
+    assert(!first.includes(shell(undefined,store,device==="touch").$("player").dataset.world));
   }
 });
