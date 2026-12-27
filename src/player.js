@@ -540,8 +540,8 @@ const LiveTour = (() => {
     });
   }
 
-  // Prepare GPU resources using the exact, pinned desktop builds.
-  // Unmatched builds take the normal title-screen path.
+  // Reuse the requested level where possible, prepainting GPU resources
+  // only in a staged desktop build. Unmatched games keep their own title.
   function prepaint(game, html, script, staged) {
     const original = {html, script};
     if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
@@ -674,6 +674,13 @@ const LiveTour = (() => {
   function machineLaunch(game, html, staged) {
     const software = '(()=>{try{const x=i.getExtension("WEBGL_debug_renderer_info");return !!x&&/swiftshader|llvmpipe|software/i.test(i.getParameter(x.UNMASKED_RENDERER_WEBGL))}catch{return false}})()';
     if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
+      // Transform only the renderer script. The rest is mostly embedded
+      // media and licenses. Recopying those for every replacement turns a
+      // 1.56 MB script edit into repeated scans of a 9.66 MB document.
+      const original = html;
+      const end = html.indexOf("<!-- touch ready -->");
+      const start = end < 0 ? -1 : html.lastIndexOf("<script>", end);
+      if (start >= 0) html = html.slice(start,end);
       // The native play button already draws the cab. On cold entry, avoid a
       // full render from the unused berth camera. Keep the staged cab draw.
       if (!staged) html = html.replace(',ae(),We("loading").remove(),requestAnimationFrame(Xe)',
@@ -703,6 +710,7 @@ const LiveTour = (() => {
         html = html.replace(phone, 'const ttCPU='+software+';a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
           .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.8:Do.pixelRatio;function H()');
       }
+      if (start >= 0) html = original.slice(0, start) + html + original.slice(end);
     } else if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
       // Keep the authored scene, material colors, work lights, HUD and
       // excavation geometry. Skip the dynamic shadow pass, its scene walk,
@@ -1006,8 +1014,8 @@ const LiveTour = (() => {
       return (position + direction + games.length) % games.length;
     }
 
-    // Only verified source or its inert, keyless HTML can survive a visit.
-    // Never hold two copies of a large game in the cache.
+    // Only verified source and inert, keyless markup can survive a visit.
+    // Charge both strings in full, even when an engine shares backing data.
     const cache = new Map();
     let cacheSize = 0;
     const limit = 32 * 1024 * 1024;
@@ -1050,19 +1058,25 @@ const LiveTour = (() => {
         frame.height = screen.clientHeight;
       }
       frame.title = byId.get(game.id).name;
-      frame.srcdoc = entry.html == null
+      frame.srcdoc = staged || entry.html == null
         ? page(game, entry.files, target.key, location.origin, preview, staged)
         : bind(game, entry.html, target.key, location.origin, preview, false);
       return frame;
     }
-    function dropScene(job) {
+    function cancelPending(job) {
       if (!job) return;
       if (job.idle != null) window.cancelIdleCallback?.(job.idle);
-      if (job.delay) clearTimeout(job.delay);
+      if (job.raf != null) window.cancelAnimationFrame(job.raf);
+      if (job.delay != null) clearTimeout(job.delay);
+      job.raf = job.delay = job.idle = null;
+    }
+    function dropScene(job) {
+      if (!job) return;
+      cancelPending(job);
       if (job.limit) clearTimeout(job.limit);
       job.stage?.remove();
       job.stage = job.frame = null;
-      job.primed = false;
+      job.smooth = job.primed = false;
     }
     function cancelWarmup() {
       const job = upcoming;
@@ -1077,45 +1091,90 @@ const LiveTour = (() => {
     }
     // A creator closes just before promotion. Its frame-load flag gates
     // background work only, never reuse of an already prepared document.
-    function canPrime() {
+    function primePlan() {
       const nav = window.navigator;
-      // A quick real launch is a second capacity signal for four- to
-      // seven-core desktops or browsers without a memory hint. Never use
-      // that signal to override reported low memory or a touch layout.
+      if (!preview || options.prepare !== true || document.hidden || !(nav?.hardwareConcurrency >= 4) ||
+          nav.connection?.saveData || /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) ||
+          !window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches) return;
+      if (nav.hardwareConcurrency < 8) {
+        if (nav.deviceMemory >= 8 && window.requestAnimationFrame && window.cancelAnimationFrame &&
+            window.requestIdleCallback && window.cancelIdleCallback) return "sample";
+        return;
+      }
+      // Only larger desktops can use a quick launch in place of a missing
+      // memory hint. Never override a reported low-memory value.
       const fastLaunch = (active?.timing?.total ?? lastReadyMs) < 1500;
-      const memoryOK = nav?.deviceMemory >= 8 || (nav?.deviceMemory == null && fastLaunch);
-      const cpuOK = nav?.hardwareConcurrency >= 8 ||
-        (nav?.hardwareConcurrency >= 4 && nav.deviceMemory >= 8 && fastLaunch);
-      return preview && options.prepare === true && !document.hidden &&
-        cpuOK && memoryOK &&
-        !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) &&
-        window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches;
+      if (nav.deviceMemory >= 8 || (nav.deviceMemory == null && fastLaunch)) return "direct";
+    }
+    function canPrime() {
+      const plan = primePlan();
+      return plan === "direct" || (plan === "sample" && !!upcoming?.smooth);
+    }
+    // Only sample the host while one verified pin is already reserved.
+    // A busy foreground frame, hidden tab or late idle callback leaves
+    // the player on its single-context path. No samples leave this scope.
+    function sampleCapacity(job, mount) {
+      let first, previous, intervals = 0;
+      function visible() {
+        return job === upcoming && job.delay != null && !active?.crashed &&
+          mayPrepare() && primePlan() === "sample";
+      }
+      function step() {
+        job.raf = null;
+        const time = now();
+        if (!visible() || (previous != null && time - previous > 32)) return cancelPending(job);
+        first ??= time;
+        previous = time;
+        if (time - first < 600) {
+          if (++intervals > 200) return cancelPending(job);
+          job.raf = window.requestAnimationFrame(step);
+          return;
+        }
+        if (time - first > intervals * 20) return cancelPending(job);
+        job.idle = window.requestIdleCallback(deadline => {
+          job.idle = null;
+          if (!visible() || now() - previous > 45 || deadline.didTimeout ||
+              deadline.timeRemaining() < 10) return cancelPending(job);
+          cancelPending(job);
+          job.smooth = true;
+          mount();
+        });
+      }
+      job.spent = true;
+      job.delay = setTimeout(() => cancelPending(job), 2000);
+      job.raf = window.requestAnimationFrame(step);
     }
     function prepareScene(job, entry) {
-      if (!entry?.files || job !== upcoming || job.delay || job.stage || job.spent || !mayPrepare()) return;
-      if (!canPrime()) {
+      if (!entry?.files || job !== upcoming || job.delay != null || job.idle != null ||
+          job.stage || job.spent || !mayPrepare()) return;
+      const plan = primePlan();
+      if (!plan) {
         // Single-context devices may move the expensive, deterministic text
         // rewrites off the Tab path. The HTML stays inert until a user visit
         // binds a fresh key and installs the policy in a new opaque sandbox.
-        if (!preview || !options.prepare || !window.requestIdleCallback || job.idle != null ||
-            cache.get(job.game) !== entry) return;
+        if (!window.requestIdleCallback || entry.html != null ||
+            2 * entry.size > limit || cache.get(job.game) !== entry) return;
         job.idle = window.requestIdleCallback(deadline => {
           job.idle = null;
-          if (job !== upcoming || !mayPrepare() || canPrime() || document.hidden ||
+          if (job !== upcoming || active?.crashed || !mayPrepare() || primePlan() || document.hidden ||
               window.navigator?.connection?.saveData || cache.get(job.game) !== entry ||
               deadline.timeRemaining() < 12) return;
           try {
             const html = adapt(job.game, entry.files, true, false);
-            if (2 * html.length > limit) return;
-            remember(job.game, {html, size:2 * html.length});
-            job.files = Promise.resolve(cache.get(job.game));
+            const size = entry.size + 2 * html.length;
+            if (size > limit) return;
+            // Keep the verified inputs too. A later desktop visit can
+            // become eligible for prepainting after a quick first launch.
+            const prepared = {files:entry.files, html, size};
+            remember(job.game, prepared);
+            job.files = Promise.resolve(prepared);
           } catch { /* A failed optimization keeps the verified originals. */ }
         });
         return;
       }
       // Yield the first few frames to the current game. The title screen gets
       // its final dimensions before parsing, but cannot receive input.
-      job.delay = setTimeout(() => {
+      function mount() {
         job.delay = null;
         if (job !== upcoming || (!parked && !active?.ready) || active?.crashed || !mayPrepare() || !canPrime()) return;
         job.spent = true;
@@ -1130,7 +1189,9 @@ const LiveTour = (() => {
             if (job === upcoming) dropScene(job);
           }, 90000);
         } catch { dropScene(job); }
-      }, parked || active?.timing?.total < 1500 ? 120 : 350);
+      }
+      if (plan === "sample") sampleCapacity(job, mount);
+      else job.delay = setTimeout(mount, parked || active?.timing?.total < 1500 ? 120 : 350);
     }
     function warm() {
       if (
@@ -1152,11 +1213,12 @@ const LiveTour = (() => {
         // A menu can cover the player between the fetch and its timer.
         // Reuse the same request on resume without starting a second scene.
         const job = upcoming;
-        if (canPrime() && !job.delay && !job.spent)
+        if (primePlan() && job.delay == null && !job.spent)
           job.files.then(files => prepareScene(job, files));
         return;
       }
-      if (!game || game.id === active?.id || paused(game) || cache.get(game)?.html != null) return;
+      if (!game || game.id === active?.id || paused(game) ||
+          (cache.get(game)?.html != null && !primePlan())) return;
       const controller = new AbortController();
       const job = upcoming = { game, controller };
       job.files = read(game, controller).catch(() => null);
@@ -1310,8 +1372,7 @@ const LiveTour = (() => {
       if (upcoming?.game !== game) cancelWarmup();
       const cached = upcoming;
       upcoming = null;
-      if (cached?.delay) clearTimeout(cached.delay);
-      if (cached?.idle != null) window.cancelIdleCallback?.(cached.idle);
+      cancelPending(cached);
       const session = (active = {
         controller: cached?.controller ?? new AbortController(),
         id: game.id,

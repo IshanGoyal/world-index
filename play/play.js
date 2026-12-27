@@ -49,6 +49,9 @@
     ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
         step, menu:()=>setMenu(true),
         status:(id,status)=>{
+          // Retrying an embed is a new foreground request. Discard a pin
+          // still preparing behind it and retain the same reserved ID.
+          if(status==="retry" && hosted.open && active?.id===id)player.park();
           if(status==="error")launchError(id);
           window.TourStats?.creatorStatus?.(id,status);
         },
@@ -452,8 +455,8 @@
   }
   function prepareNext(){
     if(!active || document.hidden || !dir.hidden || !$("copy").hidden)return;
-    if(hosted.open && (!hosted.frameLoaded || !ids.includes(reserve())))return;
-    player.prepare();
+    if(hosted.open && !hosted.frameLoaded)return;
+    if(ids.includes(reserve()))player.prepare();
   }
   document.addEventListener("visibilitychange",prepareNext);
   function step(action){
@@ -507,6 +510,9 @@
     canPrepare:()=>hosted.frameLoaded && !document.hidden && dir.hidden && $("copy").hidden,
     onReady(w,timing){
       if(!document.hidden)mix.ready(w.id,timing.total);
+      // A connection hint for a creator doesn't require a second scene.
+      // This also covers phones where pin prefetch is unavailable.
+      if(!document.hidden && dir.hidden && $("copy").hidden)reserve();
       passport.stamp(w.id);
       if(!dir.hidden && !pass)markCurrent();
       if(!dir.hidden && pass)render();

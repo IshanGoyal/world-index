@@ -74,8 +74,9 @@ const Travel = (() => {
       const mobile = touch(), prepare = !opening && canPrime(), early = position < 5;
       const decay = [1, 0.6, 0.3];
       // Otherwise the rare activities disappear first, leaving a long run
-      // of similar stops. Start interleaving a group while there are still
-      // two alternatives per member. Blanks are not a shared location.
+      // of similar stops. Boost a group once there are fewer than two
+      // alternatives per member. Blanks are not a shared location.
+      const threshold = Math.max(1,pool.length/3);
       const activities = new Map(), countries = new Map();
       for (const id of pool) {
         const w = profile(id);
@@ -88,7 +89,7 @@ const Travel = (() => {
         const w = profile(id);
         let weight = 1;
         if (w) {
-          if (activities.get(w.modes[0]) > pool.length/3 || countries.get(w.country) > pool.length/3)
+          if (activities.get(w.modes[0]) > threshold || countries.get(w.country) > threshold)
             weight *= 4;
           // All pins exercise touch in the live check. Preserve every stop
           // but favor those controls early, then spread them across the lap.

@@ -86,14 +86,15 @@ const HostedPlayer = (() => {
     // Reserve one connection, never an executing hidden creator game.
     // No asset request, referrer, form submission or credentials.
     function prepare(id) {
-      const target = has(id) ? new URL(games.get(id).hostedUrl).origin : "";
-      if (connection?.href === target + "/") return;
+      const nav = window.navigator;
+      const allowed = nav && !document.hidden && nav.onLine !== false && !nav.webdriver &&
+        !nav.globalPrivacyControl && nav.doNotTrack !== "1" && window.doNotTrack !== "1" &&
+        !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType);
+      const target = allowed && has(id) ? new URL(games.get(id).hostedUrl).origin : "";
+      if (target && connection?.href === target + "/") return;
       connection?.remove();
       connection = null;
-      const nav = window.navigator;
-      if (!target || document.hidden || !nav || nav.webdriver || nav.globalPrivacyControl ||
-          nav.doNotTrack === "1" || nav.connection?.saveData ||
-          /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType)) return;
+      if (!target) return;
       connection = document.createElement("link");
       connection.rel = "preconnect";
       connection.href = target;

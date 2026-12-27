@@ -57,10 +57,6 @@ async function play(browser, mobile, results, probe = null) {
     return route.continue();
   });
   const page = await context.newPage();
-  if (comparison) console.log("Runner profile",await page.evaluate(()=>({
-    cores:navigator.hardwareConcurrency, memoryGB:navigator.deviceMemory,
-    finePointer:matchMedia("(pointer: fine)").matches
-  })));
   page.setDefaultTimeout(45000);
   let stage = "opening the map";
   let playerScript, legacy = false;
@@ -291,6 +287,10 @@ async function play(browser, mobile, results, probe = null) {
     }
     // Test a real pointer on the canvas, then reach a second city without it.
     await open("#map");
+    if (comparison) console.log("Runner profile",await page.evaluate(()=>({
+      cores:navigator.hardwareConcurrency, memoryGB:navigator.deviceMemory,
+      connection:navigator.connection?.effectiveType, finePointer:matchMedia("(pointer: fine)").matches
+    })));
     stage = "checking the map";
     const planet = page.locator("#planet");
     await page.waitForFunction(() => {

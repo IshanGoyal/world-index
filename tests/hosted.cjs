@@ -81,6 +81,51 @@ function element() {
   };
 }
 
+test("at most one anonymous origin hint survives eligibility and data preferences", t=>{
+  const game=approvals[0], {checked,expires}=validity(game);
+  let now=checked;
+  t.mock.method(Date,"now",()=>now);
+  const hints=new Set();
+  const nodes={}, nav={};
+  Object.assign(global,{location:{hostname:own},window:{...element(),navigator:nav},
+    document:{...element(),getElementById:id=>nodes[id]??=element(),
+      head:{append(link){hints.add(link);}},
+      createElement(tag){
+        assert.equal(tag,"link","preconnect may not create any frames");
+        return {set href(value){this.url=new URL(value).href;}, get href(){return this.url;},
+          remove(){hints.delete(this);}};
+      }}});
+  t.after(()=>{delete global.location;delete global.window;delete global.document;});
+  const ui=create(worlds,pins);
+  ui.prepare(game.id);
+  const [first]=hints;
+  assert.equal(first.href,new URL(game.hostedUrl).origin+"/");
+  assert.equal(first.rel,"preconnect");
+  assert.equal(first.crossOrigin,"anonymous");
+  ui.prepare(game.id);
+  assert.equal(hints.size,1);
+  assert(hints.has(first));
+  for(const option of [{onLine:false},{connection:{saveData:true}},{connection:{effectiveType:"3g"}},
+    {doNotTrack:"1"},{globalPrivacyControl:true},{webdriver:true}]){
+    window.navigator=option;
+    ui.prepare(game.id);
+    assert.equal(hints.size,0);
+    window.navigator=nav;
+    ui.prepare(game.id);
+    assert.equal(hints.size,1);
+  }
+  ui.prepare("https://example.com/");
+  assert.equal(hints.size,0);
+  ui.prepare(game.id);
+  document.hidden=true;
+  document.events.visibilitychange();
+  assert.equal(hints.size,0);
+  document.hidden=false;
+  now=expires;
+  ui.prepare(game.id);
+  assert.equal(hints.size,0);
+});
+
 test("slow creator frames stay unobstructed and never override manual controls", t=>{
   const game=approvals[0];
   t.mock.method(Date,"now",()=>validity(game).checked);
