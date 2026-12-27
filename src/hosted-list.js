@@ -4079,6 +4079,27 @@ const HostedList = [
     "touchControls": "Tap Explore in 3D and drag to look around. Use the year arrows to move between scenes."
   },
   {
+    "id": "07e0b6a6285e",
+    "name": "Castle Siege",
+    "maker": "askKlaus",
+    "url": "https://castle-siege-ochre.vercel.app/",
+    "hostedUrl": "https://castle-siege-ochre.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Begin the siege. Build defenses during the day, then select Sound the horn to start the next night.",
+    "creatorSource": "https://x.com/askKlaus/status/2137168091691823320",
+    "proof": {
+      "kind": "likes",
+      "value": 105,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/askKlaus/status/2137168091691823320",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    },
+    "touchControls": "Tap Begin the siege. Build by day, then tap Sound the horn. Turn sideways if the minimap covers building controls."
+  },
+  {
     "id": "e9f9dabc73c5",
     "name": "Steel Crawlers",
     "maker": "vib3coded",
@@ -4098,6 +4119,27 @@ const HostedList = [
       "window": "Post snapshot"
     },
     "touchControls": "Tap Deploy. Drag the lower-left stick to move. Use Fire, Rockets, Dash or Shield on the right."
+  },
+  {
+    "id": "04890dc6125d",
+    "name": "Honk Saigon",
+    "maker": "code_kartik",
+    "url": "https://honksaigon.fun/",
+    "hostedUrl": "https://honksaigon.fun/",
+    "repo": "https://github.com/KartikLabhshetwar/honk-saigon",
+    "checked": "2026-12-27",
+    "controls": "Choose Free ride and Play without X. Drive with WASD or the arrow keys. Use Space to brake, Shift to boost and H to honk.",
+    "creatorSource": "https://github.com/KartikLabhshetwar/honk-saigon",
+    "proof": {
+      "kind": "likes",
+      "value": 42,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/code_kartik/status/2135345529324466661",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    },
+    "touchControls": "Choose Free ride, then Play without X. Hold Gas to accelerate. Steer with Left and Right. Use Brake, Boost and Honk as needed."
   },
   {
     "id": "5e8af6c9793b",

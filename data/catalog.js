@@ -15479,8 +15479,8 @@ const catalog = {
       "maker": "askKlaus",
       "checked": "2026-12-27",
       "model": "Claude Opus 5.6",
-      "summary": "Build towers in daylight, then sound the horn and defend the castle through the night.",
-      "controls": "Place towers around the castle and sound the horn to start a wave.",
+      "summary": "Raise archer towers and spike barriers by day, then sound the horn to defend the gate against a column of footmen.",
+      "controls": "Choose Begin the siege. Build defenses during the day, then select Sound the horn to start the next night.",
       "sources": [
         "https://x.com/askKlaus/status/2137168091691823320"
       ],
@@ -15493,7 +15493,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/askKlaus/status/2137168091691823320"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "e9f9dabc73c5",
@@ -15550,7 +15551,7 @@ const catalog = {
       },
       "model": "Claude Opus 5.6",
       "summary": "Weave a motorbike taxi through rush-hour Saigon and deliver your passengers before they lose patience.",
-      "controls": "Choose Free ride. Use W to accelerate, A and D to steer, Space to brake and H to honk.",
+      "controls": "Choose Free ride and Play without X. Drive with WASD or the arrow keys. Use Space to brake, Shift to boost and H to honk.",
       "sources": [
         "https://github.com/KartikLabhshetwar/honk-saigon",
         "https://x.com/code_kartik/status/2135345529324466661",
@@ -15566,7 +15567,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/KartikLabhshetwar/honk-saigon"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "5e8af6c9793b",
