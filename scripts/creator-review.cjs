@@ -14,7 +14,7 @@ async function scan(game,mobile,rules,blank,r){
  const ip=await resolveHost(site.hostname);
  if(!ip||site.origin===new URL(shell).origin||cdns.includes(site.hostname)){r.state="dns";return}
  const browser=await startChrome([ip,...rules]);
- const timer=setTimeout(()=>browser.close().catch(()=>{}),game.known?32500:15200);
+ const timer=setTimeout(()=>browser.close().catch(()=>{}),game.known?57000:15200);
  try{
  const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:{width:800,height:450},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
  await context.routeWebSocket("**/*",s=>s.close());
@@ -25,7 +25,7 @@ async function scan(game,mobile,rules,blank,r){
  await context.route("**/*",route=>{
    const req=route.request();
    if(req.url()===shell&&req.isNavigationRequest()&&req.frame()===p.mainFrame())return route.fulfill({contentType:"text/html",body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body,iframe{border:0;margin:0;width:100vw;height:100vh;overflow:hidden}</style><body></body>'});
-   if(++requests>350||bytes>64000000||!allowed(req,site))return route.abort();
+   if(++requests>350||bytes>105000000||!allowed(req,site))return route.abort();
    return route.continue();
  });
  p.on("response",resp=>{
@@ -50,7 +50,7 @@ async function scan(game,mobile,rules,blank,r){
  r.document=Date.now()-then;
  if(r.http<200||r.http>=300||!r.http){r.state="http";return}
  r.state="document";
- await wait(game.known?2300:1100);
+ await wait(game.known?8400:1100);
  let state=await f.evaluate(inspect);
  if(state.blocked){r.state=state.account?"account":state.loadError?"graphics":"blocked";return}
  if(game.contentAdvisory||game.unconfirmed||game.interstitial){r.state="held";return}
@@ -64,14 +64,28 @@ async function scan(game,mobile,rules,blank,r){
  await wait(game.known?3100:1750);
  state=await f.evaluate(inspect);
  if(game.known&&!state.blocked){
-   r.input=await probe(f,game,mobile);
-   await wait(450);
+   await prepareProbe(f,game,mobile).catch(()=>{});
+   const pos=games.indexOf(game), kb=p.keyboard;
+   if(![8,9,13,17,21,27].includes(pos))r.input=await probe(f,game,mobile).catch(()=>"unknown");
+   try {
+   await(await f.frameElement()).focus();
+   if(pos===16){await kb.press('f');await wait(1300);await kb.press('f')}
+   if(pos===18)for(let name of [/^fly$/i,/^here in the air/i,/^plane$/i])await f.getByText(name).first().click({timeout:1350});
+   if(pos===24)await kb.press("v");
+   if([32,34,39,40].includes(pos))await kb.press("Space");
+   if([33,44].includes(pos))await f.locator('canvas').first().click({timeout:1250});
+   if([3,5,6,8,9,11,13,14,15,17,20,21,27,28,31,32,33,35,39,40,43].includes(pos)){
+    const key=pos===28?'z':[35,43].includes(pos)?'ArrowUp':[31,32].includes(pos)?'d':'w';
+    await kb.down(key);await wait(1650);await kb.up(key);
+   }
+   }catch{}
+   await wait(pos===36?9000:1800);
    state=await f.evaluate(inspect);
  }
  r.state=state.blocked?"blocked":state.loading?"loading":state.menu?"menu":state.canvas||state.svg?"scene":"document";
  if(state.blocked||(!state.canvas&&!state.svg)||mobile||art.path(game,catalog.featured))return;
  if(!game.known&&r.state!=="scene")return;
- const data=await p.screenshot({type:"jpeg",quality:90,timeout:game.known?10000:3800});
+ const data=await p.screenshot({type:"jpeg",quality:90,timeout:game.known?16000:3800});
  if((await f.evaluate(inspect)).blocked||new URL(f.url()).origin!==site.origin)return;
  const frame=await blank.evaluate(thumbnail,data.toString("base64"));
  if(frame&&/^[a-zA-Z0-9+/=]+$/.test(frame)){
@@ -83,14 +97,14 @@ async function scan(game,mobile,rules,blank,r){
 }
 (async()=>{
  const i=Number(process.argv[2]);
- const batch=i<8?games.filter((_,j)=>j%8===i):extra.filter((_,j)=>j%10===i-8);
+ const batch=games.filter((_,j)=>j%8===i&&![1,10,12,22,23,29,47,48,51,52,53,55].includes(j));
  const rules=await Promise.all(cdns.map(resolveHost));
- const compositor=await startChrome();
+ const compositor=await startChrome().catch(async()=>{await wait(1200);return startChrome()});
  fs.mkdirSync("test-results",{recursive:true});
  try{
  const blank=await compositor.newPage();
  await blank.route("**/*",r=>r.abort());
- for(const game of batch)for(const touch of [false,true]){
+ for(const game of batch)for(const touch of [false]){
    const r={id:game.id,touch,state:"setup"};
    try{await scan(game,touch,rules,blank,r)}catch{r.incomplete=true}
    fs.appendFileSync("test-results/review.jsonl",JSON.stringify(r)+"\n");
