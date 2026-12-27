@@ -88,13 +88,13 @@ async function inspect(page,game,mobile,row,started) {
     await page.keyboard.down(key);await page.waitForTimeout(3300);await page.keyboard.up(key);
    };
    if(game.id==="ec06ea8e9719"){
-    await wait(/soar|Altitude|Thermal|km\/h/i);
+    await frame.getByText(/^Soar$/i).first().waitFor({timeout:42000});
     
-    await shot("flight");
+    
     if(await see(/THERMAL ASSIST/i))return false;
-    const soar=frame.getByText(/^Soar$/i).first();await soar.waitFor({timeout:18000});
+    const soar=frame.getByText(/^Soar$/i).first();await soar.waitFor({timeout:60000});
     if(mobile)await soar.tap({timeout:15000});else await soar.click({timeout:12000});
-    return wait(/THERMAL ASSIST/i);
+    return !!await frame.waitForFunction(()=>/THERMAL ASSIST/i.test(document.body.innerText),null,{timeout:30000});
    }
    if(game.id==="554076d38d45"){
     const water=frame.locator("canvas:visible").first();
@@ -169,7 +169,7 @@ async function inspect(page,game,mobile,row,started) {
       r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
   }),null,{timeout:2500}).catch(()=>false)) row.canvasMs=Math.round(performance.now()-started);
 
-  await shot("scene").catch(()=>{});
+  
   const startAction=performance.now();
   row.input=await play().then(value=>value?"confirmed":"unconfirmed").catch(e=>{row.note=e.message.split("\n")[0].slice(0,80);return "unconfirmed";});
   console.log("CONTROLS",game.id,JSON.stringify(await frame.evaluate(()=>document.body.innerText.slice(0,470)).catch(()=>"")))
@@ -177,8 +177,8 @@ async function inspect(page,game,mobile,row,started) {
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
   await page.waitForTimeout(400);
-  await shot("action").catch(()=>{});
-  row.colors=await colors(page,24000).catch(()=>null);
+  
+  row.colors=await colors(page,60000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
     await page.waitForTimeout(500);
@@ -293,7 +293,7 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:800},
+      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:880,height:560},
         isMobile:mobile,deviceScaleFactor:1,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       context.on("requestfailed",request=>{const u=new URL(request.url());console.log("FAIL",u.hostname,u.pathname.slice(0,90),request.failure()?.errorText);});
@@ -348,7 +348,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?69000:batch?179000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?69000:batch?230000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";

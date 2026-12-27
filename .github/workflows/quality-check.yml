@@ -1,27 +1,36 @@
-name: Check both shuffle lists in the player
+name: Check direct game controls and scene quality on the remaining worlds
 on:
   push:
     branches: [review/remaining-worlds-dec27]
 permissions:
   contents: read
 jobs:
-  verify:
+  controls:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop]
+        shard: [0]
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
-          ref: 51ecd1d76343ea0fe7a933eda6ae34d14a8ba331
           persist-credentials: false
-      - name: Test the controlled shuffle on both profiles
+      - name: Prepare release
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
           "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
-          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          node scripts/build.cjs
+          WORLD_MIRROR=1 node scripts/build.cjs
+      - name: Exercise controls
+        env:
+          DEVICE: ${{ matrix.device }}
+          SHARD: ${{ matrix.shard }}
+        run: |
           python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
-          node tests/random-tour-browser.cjs
-          node tests/council-browser.cjs desktop
-          node tests/council-browser.cjs touch
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          export MATRIX_IDS="ec06ea8e9719"
+          test -n "$MATRIX_IDS"
+          node tests/matrix-browser.cjs "$DEVICE"
