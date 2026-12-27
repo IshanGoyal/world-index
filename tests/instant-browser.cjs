@@ -80,7 +80,7 @@ async function check(browser, budget) {
     // Include the wraparound. The opener must work both cold and as a
     // prepared destination without creating a duplicate passport stamp.
     const stops = large ? [...worlds, worlds[0]] : worlds.slice(0, 1);
-    let keyAt = performance.now();
+    let keyAt = performance.now(), wall = Date.now();
     await page.goto(root + "#world=" + stops[0].id, {waitUntil:"domcontentloaded"});
     const screen = page.locator("#screen iframe");
     const report = [], observed = [];
@@ -114,6 +114,7 @@ async function check(browser, budget) {
         assert.equal(await child.evaluate(() => window.tourTestFrames), 0);
         phase = "Tab to " + world.credit;
         keyAt = performance.now();
+        wall = Date.now();
         await page.keyboard.press("Tab");
       }
       // Wait for the new world's own mark, never the preceding visible frame.
@@ -125,8 +126,15 @@ async function check(browser, budget) {
       const observedMs = Math.round(performance.now() - keyAt);
       const result = await page.evaluate(() => {
         const mark = performance.getEntriesByName("world-ready").at(-1);
-        return {browserMs: mark.duration, ...mark.detail};
+        return {browserMs: mark.duration, readyWall:performance.timeOrigin + mark.startTime + mark.duration, ...mark.detail};
       });
+      // Same host clock. Keep protocol round trips visible alongside the
+      // game mark, including the pre-dispatch delay in both measurements.
+      const dispatchToMark = Math.round(result.readyWall - wall);
+      delete result.readyWall;
+      result.dispatchToMark = dispatchToMark;
+      result.beforePlayer = Math.round(dispatchToMark - result.total);
+      result.afterPlayer = observedMs - dispatchToMark;
       assert.equal(result.id, world.id);
       console.log("Arrival",world.credit,Math.round(result.handoff),Math.round(result.download),Math.round(result.graphics));
       assert.equal(result.path, i ? "primed" : "cold");

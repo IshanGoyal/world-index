@@ -11,7 +11,7 @@ MATRIX_OUT=/tmp/tabtourist-desktop.jsonl node tests/matrix-browser.cjs desktop
 MATRIX_OUT=/tmp/tabtourist-touch.jsonl node tests/matrix-browser.cjs touch
 ```
 
-Each invocation appends one JSON line per destination. Use a new output path per run. The performance branch also emits these rows with the prefix `MATRIX_ROW` in the cold browser jobs. Each device launches one player, tries a complete random lap and retains failures. The first launch and direct recovery routes are separate from Tab or touch transitions. An expired review is recorded and never extended. Touch is Chromium emulation. No device-farm claims follow from this test.
+Each invocation appends one JSON line per destination. Use a new output path per run. The performance branch also emits these rows with the prefix `MATRIX_ROW` in the cold browser jobs. Each device runs a rapid random lap, then opens each world directly in a fresh browser context with its own deadline. No direct visit is counted as a Tab or touch transition. The browser process can retain compiled shaders between visits. An expired review is recorded and never extended. Touch is Chromium emulation. No device-farm claims follow from this test.
 
 | Field | Interpretation |
 | --- | --- |
@@ -27,3 +27,25 @@ Each invocation appends one JSON line per destination. Use a new output path per
 | `time-budget`, `timeout`, `unverified` | Insufficient evidence. Investigate by world and device. |
 
 Review every missing or unconfirmed result alongside the percentiles. The summary's pin-only median cannot establish a 200 ms median for the full catalog. Run `tests/cold-browser.cjs` separately for paired first visits in fresh Chromium processes.
+
+## Performance targets
+
+Measure from the requested action through a playable frame with working input. Never reset the clock on retries or count an image, title, loading state, unconfirmed iframe, or selection change as success. Keep first visits, normal next actions, explicit picks and direct recovery separate. Publish both device profiles, the denominator, misses and timeouts alongside percentiles.
+
+For a fully prepared next scene the engineering target is a 100 ms median and 200 ms p95. These are design budgets. A single lap is a diagnostic, not a percentile guarantee.
+
+| Work | Typical allocation in ms | Slow path allocation in ms |
+| --- | ---: | ---: |
+| Receive and route input | 3 | 5 |
+| Resolve reservation, check eligibility and stop old work | 7 | 15 |
+| Promote existing frame and transfer focus | 10 | 20 |
+| Enter play, render and composite | 45 | 90 |
+| Deliver first responsive control | 15 | 30 |
+| Scheduling margin | 20 | 40 |
+| Total | 100 | 200 |
+
+The prepared browser test records the driver wait and the game's readiness measure. On a single runner the approximate split uses the driver wall clock, the browser time origin and the mark end. The difference before player work includes key dispatch and frame relay. The time after the mark includes test observation and protocol overhead. Those two diagnostics cannot replace the independent input check. The test still reports the whole driver wait and flags medians above 200 ms.
+
+Track warm hit rate separately. If only five of 30 stops support prepared play, an even shuffle gives one prepared opportunity in six at best, before hardware, network and dwell-time constraints. Report the all-destination result first. A subsecond cold median and ultimately a 200 ms cold start require smaller executable scenes and first-party or cooperating creator builds. The creator contract is in [creator-integration.md](../docs/creator-integration.md).
+
+The separate RAPID_SELECTION series sends real Tab presses or taps across the release without waiting for loads. It stops after reaching every world as a destination, two laps, a failure, or 45 seconds. No direct recovery is mixed into this series. Selection only establishes that the requested destination changed. Do not combine its timings with playability results.

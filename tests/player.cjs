@@ -1987,3 +1987,67 @@ test("distant signs fill progressively after play while near signs appear immedi
   api.frame();
   assert.equal(api.shown.at(-1),260);
 });
+
+for(const profile of ["hardware","sw","stalled","error"]) {
+  test("live renderer keeps input responsive and cancellation intact on "+profile,()=>{
+    const script=page({start:"go"},[documentHTML],"k",origin,true,false).match(/<script>([\s\S]*?)<\/script>/)[1];
+    const frames=new Map(), listeners={}, posted=[];
+    let ticket=0, ticks=0, polls=0, fences=0, complete=false;
+    const gl={
+      TIMEOUT_EXPIRED:1, WAIT_FAILED:2, SYNC_GPU_COMMANDS_COMPLETE:3,
+      getExtension:()=>({}),getParameter:()=>profile==="hardware"?"hardware":"SwiftShader",
+      fenceSync(){fences++;return {};},flush(){},deleteSync(){},
+      clientWaitSync(f,flags,delay){
+        polls++;
+        assert.equal(delay,0);
+        return profile==="error"?2:complete?0:1;
+      }
+    };
+    const canvas={getContext:()=>gl};
+    const original=canvas.getContext;
+    const scope={
+      document:{addEventListener(){},querySelectorAll(){return [];},hasFocus:()=>true,
+        getElementById:id=>id==="go"?{getClientRects:()=>[1],click(){}}:{hidden:true}},
+      HTMLCanvasElement:{prototype:canvas},performance:{now:()=>310},
+      requestAnimationFrame(fn){frames.set(++ticket,fn);return ticket;},
+      cancelAnimationFrame(n){frames.delete(n);},
+      parent:{postMessage:m=>posted.push(m.action)},
+      addEventListener(k,fn){listeners[k]=fn;}
+    };
+    scope.window=scope;
+    const flush=t=>{for(const [id,fn] of [...frames])if(frames.delete(id))fn(t);};
+    vm.runInNewContext(script,scope);
+    canvas.getContext("webgl2");
+    listeners.load();
+    flush(0);
+    assert.deepEqual(posted,["ready"]);
+    assert.equal(canvas.getContext,original);
+    const ignored=scope.requestAnimationFrame(()=>ticks+=100);
+    scope.requestAnimationFrame(()=>ticks++);
+    flush(16);
+    scope.cancelAnimationFrame(ignored);
+    if(profile==="hardware"||profile==="error") {
+      assert.equal(ticks,101);
+      assert.equal(fences,profile==="hardware"?0:1);
+    } else {
+      assert.equal(ticks,0);
+      assert.equal(polls,1);
+      complete=profile!=="stalled";
+      flush(300);
+      assert.equal(ticks,1);
+      assert.equal(fences,profile==="stalled"?1:2);
+    }
+    const before=ticks;
+    listeners.keydown({key:"Tab",isTrusted:true,preventDefault(){},stopImmediatePropagation(){}});
+    assert.equal(posted.at(-1),"next");
+    scope.requestAnimationFrame(()=>ticks++);
+    flush(330);
+    assert.equal(ticks,before);
+    flush(400);
+    assert.equal(ticks,before+1,"ignored navigation must resume the game");
+    scope.requestAnimationFrame(()=>ticks++);
+    listeners.message({source:scope.parent,origin,data:{action:"retire",key:"k"}});
+    flush(800);
+    assert.equal(ticks,before+1);
+  });
+}

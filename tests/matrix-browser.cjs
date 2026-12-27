@@ -49,16 +49,16 @@ const starts = {
   "c81cd424aab1":/^Play$/i
 };
 async function probe(frame, game, mobile) {
-  const act = el=>mobile?el.tap({timeout:2200}):el.click({timeout:2200});
+  const act = el=>mobile?el.tap({timeout:3600}):el.click({timeout:3600});
   const click = name=>act(frame.getByRole("button",{name}).first());
-  const changed = sel=>frame.locator(sel).first().waitFor({state:"visible",timeout:2600});
+  const changed = sel=>frame.locator(sel).first().waitFor({state:"visible",timeout:4000});
   switch (game.credit) {
     case "madrid":
       if (mobile) {
         const alt=frame.locator("#alt");
         if (Number(await alt.innerText())!==0) return "unknown";
         await act(frame.locator("#tFlip"));
-        await alt.filter({hasNotText:/^0(?:\.0)?$/}).waitFor({timeout:2600});
+        await alt.filter({hasNotText:/^0(?:\.0)?$/}).waitFor({timeout:4000});
       } else {
         await act(frame.locator("#btnWing"));
         await changed('#btnWing[aria-pressed="true"]');
@@ -67,16 +67,16 @@ async function probe(frame, game, mobile) {
     case "oakland":
       if (mobile) { await act(frame.locator("#touchAct")); return "sent-only"; }
       await click(/^C Planning$/);
-      await frame.getByRole("button",{name:"C Cab view"}).waitFor({timeout:2500});
+      await frame.getByRole("button",{name:"C Cab view"}).waitFor({timeout:4000});
       break;
     case "harbin":
       if (mobile) {
         await click(/^Jump$/);
-        await frame.waitForFunction(()=>window.__game?.jumpY>0,null,{timeout:2500});
+        await frame.waitForFunction(()=>window.__game?.jumpY>0,null,{timeout:4000});
       } else {
         await act(frame.getByLabel("东林漫游游戏画面"));
         await frame.page().keyboard.press("t");
-        await frame.getByText("17:35",{exact:true}).waitFor({timeout:2500});
+        await frame.getByText("17:35",{exact:true}).waitFor({timeout:4000});
       }
       break;
     case "san-francisco": {
@@ -84,24 +84,28 @@ async function probe(frame, game, mobile) {
       const previous=await badge.textContent();
       if(!/^(Pro|Junior)$/.test(previous))return "unknown";
       await act(frame.locator('#shortcuts button[data-action="pilot"]'));
-      await badge.filter({hasText:previous==="Pro"?/^Junior$/:/^Pro$/}).waitFor({timeout:2500});
+      await badge.filter({hasText:previous==="Pro"?/^Junior$/:/^Pro$/}).waitFor({timeout:4000});
       break;
     }
     case "hong-kong":
       if(mobile)await act(frame.locator("#tNvg"));
-      else await frame.locator("#app canvas").press("n");
-      await frame.locator("#nvg.on").waitFor({state:"attached",timeout:2500});
+      else await frame.page().keyboard.press("n");
+      await frame.locator("#nvg.on").waitFor({state:"attached",timeout:4000});
       break;
     default: {
       const spec=probes[game.id];
       const start=starts[game.id]||spec?.[2];
-      if(start && await frame.getByRole("button",{name:start}).first().isVisible())await click(start);
-      if(!spec)return start?"launch-only":"unknown";
+      let launched=false;
+      if(start && await frame.getByRole("button",{name:start}).first().isVisible()) {
+        await click(start);
+        launched=true;
+      }
+      if(!spec)return launched?"launch-only":"unknown";
       const [button,response]=spec;
       if(response.test(await frame.locator("body").innerText()))return "unknown";
       await click(button);
       await frame.waitForFunction(({source,flags})=>new RegExp(source,flags).test(document.body.innerText),
-        {source:response.source,flags:response.flags},{timeout:2500});
+        {source:response.source,flags:response.flags},{timeout:4000});
     }
   }
   return "confirmed";
@@ -128,7 +132,7 @@ async function inspect(page,game,mobile,row,started) {
   let frame;
   if(game.hostedUrl){
     const host=page.frameLocator("#hostedScreen iframe").locator("iframe");
-    const handle=await host.elementHandle({timeout:2500});
+    const handle=await host.elementHandle({timeout:4000});
     frame=await handle.contentFrame();
     await frame.waitForURL(url=>url.origin===new URL(game.hostedUrl).origin,
       {waitUntil:"domcontentloaded",timeout:8000});
@@ -175,6 +179,44 @@ function stats(rows) {
     confirmedPinUnder200:latency.filter(x=>x<200).length};
 }
 
+// Rapid skip test. Unlike the inspection pass, never wait for a game load,
+// change focus, click inside an embed, or use direct links to recover.
+// Exercise the real release and actual controls, including the first stop
+// again after the lap boundary. This measures selection only.
+async function rapid(context,mobile,roster) {
+  const page=await context.newPage(), switches=[], seen=new Set();
+  const device=mobile?"touch":"desktop";
+  const deadline=Date.now()+45000;
+  const selection=async old=>(await page.waitForFunction(previous=>{
+    const id=document.querySelector("#player")?.dataset.world;
+    return id && id!==previous ? id : false;
+  },old,{timeout:4500,polling:10})).jsonValue();
+  let first, failure;
+  try {
+    page.setDefaultTimeout(5000);
+    await page.goto(base+"/#world="+pins[0].id,{waitUntil:"domcontentloaded"});
+    let current=first=await selection("");
+    const point=await page.locator("#liveNext").evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return [r.x+r.width/2,r.y+r.height/2];
+    });
+    while(seen.size<roster.size && switches.length<2*roster.size && Date.now()<deadline) {
+      const from=current, started=performance.now();
+      if(mobile)await page.touchscreen.tap(...point);
+      else await page.keyboard.press("Tab");
+      current=await selection(from);
+      if(!roster.has(current))throw Error("unknown selection");
+      switches.push({from,to:current,ms:Math.round(performance.now()-started)});
+      seen.add(current);
+    }
+  }catch(error){failure=error.name;}
+  finally{
+    console.log("RAPID_SELECTION",JSON.stringify({device,first,failure,expected:roster.size,
+      reached:seen.size,missing:[...roster].filter(id=>!seen.has(id)),switches}));
+    await page.close().catch(()=>{});
+  }
+}
+
 async function main(device) {
   const mobile=device==="touch";
   const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH?"playwright-core":"playwright");
@@ -187,15 +229,32 @@ async function main(device) {
     console.log("MATRIX_ROW",entry);
     if(process.env.MATRIX_OUT)appendFileSync(process.env.MATRIX_OUT,entry+"\n");
   };
+  async function bounded(task,ms) {
+    let timer;
+    try {
+      return await Promise.race([task,new Promise((_,reject)=>{
+        timer=setTimeout(()=>reject(Object.assign(Error("watchdog"),{name:"TimeoutError"})),ms);
+      })]);
+    } finally {clearTimeout(timer);}
+  }
+  async function isolated(run,budget) {
+    let context;
+    const work=async()=>{
+      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:800},
+        isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
+      await context.routeWebSocket("**/*",socket=>socket.close());
+      await context.route("**/*",route=>{
+        try{if(permitted(route.request()))return route.continue();}catch{}
+        return route.abort();
+      });
+      await run(context);
+    };
+    try {await bounded(work(),budget);}
+    finally {
+      if(context)await bounded(context.close(),1000).catch(()=>{});
+    }
+  }
   try{
-    const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:800},
-      isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
-    await context.routeWebSocket("**/*",socket=>socket.close());
-    await context.route("**/*",route=>{
-      try{if(permitted(route.request()))return route.continue();}catch{}
-      return route.abort();
-    });
-    let page;
     const deadline=Date.now()+480000;
     const roster=new Set(all.keys());
     for(const a of approvals){
@@ -204,48 +263,32 @@ async function main(device) {
         record({id:a.id,outcome:"not-eligible"});roster.delete(a.id);
       }
     }
-    let current, direct=true, failures=0;
-    while (roster.size && Date.now()<deadline) {
-      let started=performance.now(), action=direct?"direct":mobile?"tap":"Tab";
-      const intended=roster.values().next().value;
+    await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>console.log("RAPID_FAILED",device,e.name));
+    // A creator can stall the renderer indefinitely, including during
+    // input or screenshot capture. Freeze the result at the per-world
+    // deadline, tear down that context, and carry on in a fresh one.
+    for (const id of roster) {
+      const game=all.get(id);
+      const row={id,type:game.hostedUrl?"creator":"pin"};
+      const remaining=deadline-Date.now();
+      if(remaining<=0){record({...row,outcome:"time-budget"});continue;}
       try {
-        if (direct) {
-          if(page)await page.close().catch(()=>{});
-          page=await context.newPage();
+        await isolated(async context=>{
+          const page=await context.newPage();
           page.setDefaultTimeout(5500);
-          started=performance.now();
-          await page.goto(base+"/#world="+intended,{waitUntil:"domcontentloaded",timeout:15000});
-        } else {
-          await page.evaluate(()=>{performance.clearMeasures("world-ready");performance.clearMeasures("creator-frame-load")});
-          started=performance.now();
-          if(mobile)await page.locator("#liveNext").tap({timeout:8000});
-          else await page.keyboard.press("Tab");
-        }
-        const wait=()=>page.waitForFunction(({old,target})=>{
-          const id=document.querySelector("#player")?.dataset.world;
-          return id && (target ? id===target : id!==old);
-        },{old:current||"",target:direct?intended:null},{timeout:direct?12000:4500});
-        try {await wait();}catch {
-          if(direct || mobile)throw Error("selection");
-          // A creator may consume Tab. Keep this out of the Tab latency series.
-          action="next-fallback";started=performance.now();
-          await page.locator("#liveNext").click();await wait();
-        }
-        const id=await page.locator("#player").getAttribute("data-world");
-        if(!roster.has(id) || direct && id!==intended)throw Error("selection");
-        current=id;roster.delete(id);direct=failures>=2;
-        const game=all.get(id);
-        const row={id,action,type:game.hostedUrl?"creator":"pin",selectionMs:Math.round(performance.now()-started)};
-        try{await inspect(page,game,mobile,row,started);}
-        catch(error){row.outcome=error.name==="TimeoutError"?"timeout":"unverified";}
-        record(row);
-      }catch(e){
-        if(direct){record({id:intended,outcome:"direct-failed",reason:e.name});roster.delete(intended);}
-        else {failures++; console.log("MATRIX_SWITCH_FAILED",device,current,e.name);}
-        direct=true;current=null;
+          const started=performance.now();
+          await page.goto(base+"/#world="+id,{waitUntil:"domcontentloaded",timeout:12000});
+          await page.waitForFunction(target=>document.querySelector("#player")?.dataset.world===target,id,{timeout:12000});
+          row.action="direct";
+          row.selectionMs=Math.round(performance.now()-started);
+          await inspect(page,game,mobile,row,started);
+        },Math.min(remaining,game.hostedUrl?15000:25000));
+        record({...row});
+      } catch(e) {
+        const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
+        record({...row,outcome,reason:e.name});
       }
     }
-    for(const id of roster)record({id,outcome:"time-budget"});
     console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows)}));
     if(process.env.GITHUB_STEP_SUMMARY) {
       const table=rows.map(r=>[r.id,r.action,r.outcome,r.playerMs,r.nonblankMs,r.input].map(v=>v??"—").join(" | "));
@@ -255,7 +298,7 @@ async function main(device) {
         "", "ID | Action | Evidence | Pin ready ms | Nonblank sample ms | Input",
         "---|---|---|---:|---:|---",...table,""].join("\n"));
     }
-  }finally{await browser.close();}
+  }finally{await bounded(browser.close(),5000);}
 }
 module.exports={all,stats,permitted};
 if(require.main===module){

@@ -215,12 +215,8 @@ const LiveTour = (() => {
     const send = (action) => parent.postMessage({ key, action }, origin);
     // A primed scene stops at its own Start control. Never simulate a click,
     // start its audio or leave its render loop spinning before it is selected.
-    let promote, retired = false;
+    let promote, retired = false, onPlayable, yieldingUntil = 0;
     if (preview) {
-      if (!staged && window.requestAnimationFrame) {
-        const raf = window.requestAnimationFrame.bind(window);
-        window.requestAnimationFrame = fn => raf(t => { if (!retired) fn(t); });
-      }
       const audio = new Set();
       if (window.AudioContext) {
         const Original = window.AudioContext;
@@ -245,7 +241,7 @@ const LiveTour = (() => {
         for (const media of document.querySelectorAll("audio,video")) media.pause();
       });
     }
-    if (staged) {
+    if (staged || (preview && window.requestAnimationFrame && window.cancelAnimationFrame)) {
       const raf = window.requestAnimationFrame.bind(window);
       const cancel = window.cancelAnimationFrame.bind(window);
       // Remember only contexts created by the game itself. Calling getContext
@@ -259,15 +255,57 @@ const LiveTour = (() => {
         return ctx;
       }
       if (getContext) canvas.getContext = observe;
+      // A software rasterizer can queue seconds of draws ahead of a key.
+      // Keep at most one live game frame in flight. Poll once per display
+      // tick without blocking input. Never gate the initial scene or HUD.
+      let software, fence, submitted, checked, busy = false;
+      onPlayable = () => {
+        if (canvas?.getContext === observe) canvas.getContext = getContext;
+        for (const gl of contexts) {
+          try {
+            const ext = gl.getExtension("WEBGL_debug_renderer_info");
+            if (ext && /swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))) {
+              software = gl;
+              break;
+            }
+          } catch {}
+        }
+        contexts.clear();
+      };
+      function blocked(t) {
+        if (yieldingUntil && t < yieldingUntil) return true;
+        if (!software || !fence || submitted === t) return false;
+        if (checked === t) return busy;
+        checked = t;
+        try {
+          const status = software.clientWaitSync(fence, 0, 0);
+          busy = status === software.TIMEOUT_EXPIRED && t - submitted < 250;
+          if (!busy) {
+            software.deleteSync(fence);
+            fence = null;
+            if (status === software.WAIT_FAILED || status === software.TIMEOUT_EXPIRED) software = null;
+          }
+          return busy;
+        } catch { software = null; return false; }
+      }
       const queued = new Map();
       let paused = false, id = 0;
       const schedule = (ticket, fn) => {
         const task = {fn};
         queued.set(ticket, task);
         if (!paused) task.handle = raf(t => {
-          if (paused || retired) return;
+          if (paused || retired || queued.get(ticket) !== task) return;
+          if (blocked(t)) return schedule(ticket, fn);
           queued.delete(ticket);
           fn(t);
+          if (software && submitted !== t) {
+            try {
+              submitted = t;
+              fence = software.fenceSync(software.SYNC_GPU_COMMANDS_COMPLETE, 0);
+              if (fence) software.flush();
+              else software = null;
+            } catch { software = null; }
+          }
         });
       };
       window.requestAnimationFrame = fn => { schedule(++id, fn); return id; };
@@ -287,7 +325,6 @@ const LiveTour = (() => {
           const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
           if (sync) { pending.set(gl, sync); gl.flush(); }
         }
-        contexts.clear();
         function prepared() {
           if (!paused) return;
           for (const [gl, sync] of pending) {
@@ -378,7 +415,12 @@ const LiveTour = (() => {
         if (e.key !== "Tab" && e.key !== "Escape") return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        if (e.isTrusted && !e.repeat) send(e.key === "Escape" ? "exit" : e.shiftKey ? "previous" : "next");
+        if (e.isTrusted && !e.repeat) {
+          // Yield immediately, before the async retire message. A rejected
+          // trip (e.g. Shift+Tab at the first stop) resumes automatically.
+          if (preview && e.key === "Tab") yieldingUntil = performance.now() + 64;
+          send(e.key === "Escape" ? "exit" : e.shiftKey ? "previous" : "next");
+        }
       },
       true,
     );
@@ -438,6 +480,7 @@ const LiveTour = (() => {
             if (canvas && !canvas.hasAttribute("tabindex")) canvas.tabIndex = -1;
             if (canvas && document.activeElement === document.body && (!preview || document.hasFocus()))
               canvas.focus({ preventScroll: true });
+            onPlayable?.();
             send("ready");
             if (preview && canvas && canvas.width >= 200) watchScene();
           });
