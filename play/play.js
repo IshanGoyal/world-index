@@ -111,8 +111,8 @@
   // All pinned builds exercise touch controls in tests/browser.cjs. When a
   // build is paused the tile opens the original, so its own rating applies.
   const scopes = {
-    external:w=>!playable(w), live:playable,
-    touch: w => playable(w) ? Travel.qualified(w.id,true) : !unavailable(w) && w.phone === "touch",
+    external:w=>!playable(w),
+    live:playable, touch: w => playable(w) ? Travel.qualified(w.id,true) : !unavailable(w) && w.phone === "touch",
     multi: w => !!w.multi,
     new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
@@ -197,7 +197,7 @@
       (desktop?"Desktop only":coarse.matches && creator && !scopes.touch(w)?"Touch unverified":"");
     const place=w.place===w.name?"":w.place;
     const mode=!cover ? w.modes?.[0] : "";
-    const caption=plain([place,mode,device || (input.value.trim() || !place || !cover ? w.maker : "")]
+    const caption=plain([unavailable(w)?device:"",place,mode,device || (input.value.trim() || !place || !cover ? w.maker : "")]
       .filter((value,index,all)=>value && value!==w.name && all.indexOf(value)===index).join(" · "));
     const externalHost=creator && !(typeof CreatorMirror!=="undefined" && CreatorMirror.has(w.id));
     const label=[w.name,place,w.maker,mode,device,externalHost?"play here, hosted by creator":internal?"play here":"opens creator site in a new tab"];

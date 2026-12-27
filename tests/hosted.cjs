@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {compile,checkEntry,subject,generate} = require("../scripts/hosted.cjs");
-const {approvals, create, extend, validate, validity} = require("../src/hosted.js");
+const {approvals, create, extend, validate, validity, unavailable} = require("../src/hosted.js");
 const pins = require("../scripts/live-worlds.json").map(p=>p.id);
 const read = file => fs.readFileSync(require("node:path").join(__dirname,"..",file),"utf8");
 const catalog = JSON.parse(read("data/catalog.js").split("const catalog = ")[1].trim().replace(/;$/,""));
@@ -261,7 +261,13 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     assert(!old.contentDocument.body.child && !get("hostedScreen").child);
     now=expires-1;
     window.events.pageshow({persisted:true});
-    assert(get("hostedScreen").child);
+    if(unavailable(a.hostedUrl,now)){
+      assert(!get("hostedScreen").child && !ui.has(a.id) && get("hostedRetry").disabled,
+        "A disabled deployment cannot be restored before its review expires");
+      assert(!ui.start(a.id));
+    }else{
+      assert(get("hostedScreen").child);
+    }
     now++;
     document.events.visibilitychange();
     assert(!get("hostedScreen").child && !ui.has(a.id) && get("hostedRetry").disabled);

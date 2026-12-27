@@ -209,6 +209,18 @@ async function checkDirectory(context, touch) {
   const driving=external.filter(w=>w.modes.some(mode=>mode==="Drive" || mode==="Race")).map(w=>w.id).sort();
   assert.deepEqual(await ids(),driving);
   assert.equal(await page.locator("#activity option:checked").textContent(),"Driving ("+driving.length+")");
+  assert(await page.locator("#filters").evaluate(n=>n.scrollWidth<=n.clientWidth),"filters overflow");
+  const compact=page.locator(".links .tile").first();
+  if(await compact.count()){
+    await compact.evaluate(n=>n.scrollIntoView({block:"center"}));
+    assert(await compact.isVisible(),"compact listing inaccessible");
+    if(process.env.REVIEW_IMAGES==="1"){
+      const data=(await page.screenshot({type:"jpeg",quality:74})).toString("base64");
+      console.log("::group::Creator sites by activity");
+      for(let i=0;i<data.length;i+=6000)console.log("filtered-proof "+data.slice(i,i+6000));
+      console.log("::endgroup::");
+    }
+  }
   await act("#passportTab");
   await act("#worldsTab");
   assert.deepEqual(await ids(),driving);

@@ -89,6 +89,9 @@ test("all listings are inventoried, including failures and held sites",async()=>
   assert.equal(new Set(rows.map(w=>w.id)).size,rows.length);
   assert(rows.every(w=>!(w.touch||w.desktop) || w.route==="in-page"));
   assert(rows.filter(w=>w.route==="paused").every(w=>!w.desktop && !w.touch));
+  for(const w of rows.filter(w=>require("../src/hosted.js").unavailable(w.url,Date.UTC(2026,11,27,19)))){
+    assert.equal(w.route,"paused");
+  }
   const fixtures=[200,302,404,503,403].map((status,i)=>({url:"https://example.org/"+i,status}));
   const checked=await review(fixtures,async url=>classify(fixtures[Number(new URL(url).pathname.slice(1))].status));
   assert.deepEqual(checked.map(w=>w.link),["responded","redirect","missing","review","restricted"]);

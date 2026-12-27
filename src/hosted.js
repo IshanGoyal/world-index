@@ -195,7 +195,7 @@ const HostedPlayer = (() => {
         clear();
         $("hostedRetry").disabled = true;
         expand(true);
-        status.textContent = "Review expired. Open the original game.";
+        status.textContent = unavailable(active.hostedUrl) ? "Creator site temporarily unavailable." : "Review expired. Open the original game.";
         return;
       }
       expiry = setTimeout(guard, Math.min(day, active.expires - Date.now()));

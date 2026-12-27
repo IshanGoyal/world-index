@@ -99,8 +99,12 @@ async function main(){
   console.log("COLLECTION",JSON.stringify(summary));
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
     "### Collection review\n\n"+summary.total+" titles, "+summary.playHere+" in-page listings and "+
-    summary.previews+" approved previews. "+(states.missing||0)+" original links returned 404 or 410. "+
-    "Check collection.json before changing any listing. A response does not establish playability.\n");
+    summary.previews+" approved previews. "+(summary.total-summary.previews)+" still need a preview.\n\n"+
+    summary.desktop+" desktop and "+summary.touch+" touch approvals. "+
+    count(r=>r.route==="paused")+" paused listings.\n\n"+
+    "| Original site result | Count |\n|---|---:|\n"+
+    Object.entries(states).map(([key,n])=>"| "+key+" | "+n+" |").join("\n")+
+    "\n\nCheck collection.json before changing any listing. A response does not establish playability.\n");
   if(!states.responded)throw Error("No reachable sites. Check the runner.");
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1});
