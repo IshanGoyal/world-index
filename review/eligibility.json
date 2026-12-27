@@ -442,12 +442,12 @@
     "6aca342bc6f5": ["fa75b77bde02ef6de6ee2880c54f73789cd97aae4ddc68e8bf20797a709dc443", "Frame blocked", "2026-12-27"],
     "3844fa92409f": ["b5c6fd30c8ba9ee3d567ff7132cbd766265fb854c1b0a01036d3ba2534ea9767", "Frame blocked", "2026-12-27"],
     "9865063bbd0c": ["080ac0574065d6ca72881fd6d9cb4721d5bd5f071a3df83617208ebad1cc289f", "Frame blocked", "2026-12-27"],
-    "a9c104c7cdf0": ["489e7ac79e12c38c415cbf45813b8abc325954e6e1713f12156754e0f80ae53a", "Graphics observed", "2026-12-27"],
+    "a9c104c7cdf0": ["489e7ac79e12c38c415cbf45813b8abc325954e6e1713f12156754e0f80ae53a", "Load error", "2026-12-27"],
     "e28254aa6d1f": ["ce9341b48c93bc792afdec8a25756dd2c1081db9d150b74b81c519bfbd42affa", "Frame blocked", "2026-12-27"],
     "43e6cece379b": ["ab98bd63a6e244c7bd1a12996286214a8210ecd903a53e0bff891ccc31ece02b", "Frame blocked", "2026-12-27"],
-    "145484a1d89a": ["ecee6db8e5d00ad75377204a50eb1d6038056b8ce0d3d44511f7f368f1b0338a", "Graphics observed", "2026-12-27"],
-    "62bf2fd44375": ["014769577b230926c15db4e554d8205bb312a27a71bf26719e48a6cc4e390c23", "Graphics observed", "2026-12-27"],
-    "948b4edcae42": ["1d2aa8853714271400ee13583792b49f43a30dd35d54a38846fd0bb571f127cc", "Page content only", "2026-12-27"],
+    "145484a1d89a": ["ecee6db8e5d00ad75377204a50eb1d6038056b8ce0d3d44511f7f368f1b0338a", "Load error", "2026-12-27"],
+    "62bf2fd44375": ["988863fe2dbbbb360116d149b4495882bcac1e6f71ede7a96b5f8a46d1411ea3", "Graphics observed", "2026-12-27"],
+    "948b4edcae42": ["1d2aa8853714271400ee13583792b49f43a30dd35d54a38846fd0bb571f127cc", "Timed out", "2026-12-27"],
     "84aece4c4e21": ["5b99c96735bf1e7e036447c5e702103ad4fed4ef11e0edfbdc0e7e601b0ac4d5", "Load error", "2026-12-27"]
   },
   "play": {

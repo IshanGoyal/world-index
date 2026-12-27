@@ -411,12 +411,28 @@
   const outbound=Travel.deck(choices,Math.random,choices,Travel.mixer(originals).next);
   const randomLink=$("randomOriginal");
   $("randomCount").textContent=choices().length;
+  const onward=$("continueTour");
+  let originalRoute="";
+  // Keep the creator launch a normal, isolated link. No navigation supplied
+  // by a hash or user input can become the address of a frame or a popup.
+  function offerReturn(event){
+    if(event && (event.type!=="click" || event.defaultPrevented || event.button ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey))return;
+    randomLink.hidden=true;
+    onward.hidden=false;
+    if(event)onward.focus({preventScroll:true});
+  }
+  function continueTrip(){
+    const id=trip.peek();
+    if(!id || !visit(id,"next",performance.now()))notice("No other verified games on this device");
+  }
+  onward.onclick=continueTrip;
   function offerOriginal(){
     const count=choices().length;
     $("randomCount").textContent=count;
     randomLink.setAttribute("aria-label","Random original from "+count+(coarse.matches?" touch":"")+" worlds, opens creator site in a new tab");
     const url=outbound.peek();
-    randomLink.hidden=dir.hidden || !url;
+    randomLink.hidden=dir.hidden || !onward.hidden || !url;
     if(url)randomLink.href=url;
     else randomLink.removeAttribute("href");
   }
@@ -427,6 +443,7 @@
     outbound.arrive(randomLink.href,"next");
     window.TourStats?.outbound?.(w.id);
     // Preserve the actual link until the browser has followed it.
+    offerReturn(event);
     setTimeout(offerOriginal,0);
   }
   randomLink.addEventListener("click",launchOriginal);
@@ -455,6 +472,8 @@
     setMenu(true);
   };
   function setMenu(open,resume=true) {
+    if(!open && resume && !active)return continueTrip();
+    if(!open || dir.hidden)onward.hidden=true;
     randomLink.hidden=true;
     if(open){
       player.capture();
@@ -464,7 +483,11 @@
     $("leave").setAttribute("aria-expanded",String(open));
     $("leave").setAttribute("aria-label",open?"Resume current world":"Search worlds and open passport");
     $("leave").title=open?"Resume (Esc)":"Explore worlds (Esc)";
-    $("close").hidden=!open;
+    $("close").hidden=!open || !active;
+    if(open && !active){
+      $("leave").title="Start tour (Esc)";
+      $("leave").setAttribute("aria-label","Start tour");
+    }
     document.querySelector(".controls").hidden=open;
     $("about").hidden=true;
     if(!open && !pass && !dir.hidden)savedTop=scroll.scrollTop;
@@ -711,7 +734,10 @@
     }
     if(e.target.closest("[data-world]"))reportSearch();
     const link=e.target.closest("a[data-world]");
-    if(link)window.TourStats?.open(link.dataset.world);
+    if(link){
+      window.TourStats?.open(link.dataset.world);
+      offerReturn(e);
+    }
     const target=e.target.closest("button[data-world]");
     if(target){
       if(!visit(target.dataset.world)){
@@ -744,6 +770,11 @@
   document.addEventListener("keydown",e=>{
     if(typing(e))return;
     if(!dir.hidden || !$("copy").hidden){
+      if(e.key==="Tab" && e.target===onward && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey){
+        e.preventDefault();
+        if(!e.repeat)continueTrip();
+        return;
+      }
       if(e.key==="Escape"){
         e.preventDefault();
         if(!e.repeat){
@@ -777,7 +808,8 @@
   // Open the current batch in the same directory and preserve the active
   // game. This fragment never supplies an iframe URL or a player approval.
   function clearNewLink(){
-    if(location.hash==="#new"){
+    if(location.hash==="#new" || (originalRoute && originalRoute===location.hash)){
+      originalRoute="";
       try { history.replaceState(history.state,"",location.pathname+location.search); } catch {}
     }
   }
@@ -792,14 +824,35 @@
     setMenu(true);
     return true;
   }
+  function originalFromLink(){
+    const id=Travel.sharedId([...catalogById.keys()],location.hash);
+    const w=catalogById.get(id);
+    if(!w || playable(w))return false;
+    originalRoute=location.hash;
+    if(!active)player.park();
+    input.value=w.name;
+    activity.value="";
+    for(const b of filters)b.setAttribute("aria-pressed","false");
+    savedTop=0;
+    rendered=false;
+    setMenu(true);
+    offerReturn();
+    const target=results.querySelector('a[data-world="'+id+'"]');
+    if(target){
+      choose(rows.indexOf(w));
+      target.focus({preventScroll:true});
+    }
+    return true;
+  }
   window.addEventListener("hashchange",()=>{
-    if(latest())return;
+    if(latest() || originalFromLink())return;
     if(Travel.catalogRoute(location.hash)){location.replace(catalogPage+location.hash);return;}
     const id=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
     if(id)visit(id);
   });
   if(location.hash==="#play") history.replaceState(null,"",location.pathname+location.search);
   const opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
+  if(originalFromLink())return;
   if(hosted.has(opening))visit(opening);
   else if(opening || autoPins().length || creatorPool().length)player.start(opening);
   else setMenu(true);

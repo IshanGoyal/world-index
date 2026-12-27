@@ -1911,46 +1911,6 @@ const HostedList = [
     "touchControls": "Choose Start run. Hold GO and steer with the left and right buttons."
   },
   {
-    "id": "a9c104c7cdf0",
-    "name": "GUTSTOMPER",
-    "maker": "vib3coded",
-    "url": "https://gutstomper.vercel.app/",
-    "hostedUrl": "https://gutstomper.vercel.app/",
-    "repo": null,
-    "checked": "2026-12-27",
-    "controls": "Choose Start Engine. Move with WASD, turn with Q or E and click to fire. Right-click to saw, Space to stomp and V to switch views. On touch, drag the left stick and use the action buttons on the right.",
-    "creatorSource": "https://x.com/vib3coded/status/2134009024295117196",
-    "proof": {
-      "kind": "likes",
-      "value": 282,
-      "unit": "likes",
-      "provider": "X",
-      "source": "https://x.com/vib3coded/status/2134009024295117196",
-      "date": "2026-12-27",
-      "window": "Post snapshot"
-    }
-  },
-  {
-    "id": "145484a1d89a",
-    "name": "IRON MAW",
-    "maker": "vib3coded",
-    "url": "https://iron-maw.vercel.app/?track=frost",
-    "hostedUrl": "https://iron-maw.vercel.app/?track=frost",
-    "repo": null,
-    "checked": "2026-12-27",
-    "controls": "Choose Start Race. Drive with WASD or the arrow keys, hold Shift for nitro and press E to fire. On touch, hold the up arrow to accelerate and tap the side arrows to steer.",
-    "creatorSource": "https://x.com/vib3coded/status/2136945531171577971",
-    "proof": {
-      "kind": "likes",
-      "value": 60,
-      "unit": "likes",
-      "provider": "X",
-      "source": "https://x.com/vib3coded/status/2136945531171577971",
-      "date": "2026-12-27",
-      "window": "Post snapshot"
-    }
-  },
-  {
     "id": "f4bfda3a1cda",
     "name": "Building Sunlight Simulator",
     "maker": "SeanWong17",
@@ -4075,6 +4035,27 @@ const HostedList = [
       "added": "2026-12-27",
       "signals": {}
     }
+  },
+  {
+    "id": "62bf2fd44375",
+    "name": "Boston Drive",
+    "maker": "acoh64",
+    "url": "https://acoh64.github.io/Boston-Drive/",
+    "hostedUrl": "https://acoh64.github.io/Boston-Drive/",
+    "repo": "https://github.com/acoh64/Boston-Drive",
+    "checked": "2026-12-27",
+    "controls": "Use WASD or the arrows to drive. Press E to get out or back in, Space for the handbrake and L for places. Allow time for the city to load.",
+    "creatorSource": "https://github.com/acoh64/Boston-Drive",
+    "proof": {
+      "kind": "likes",
+      "value": 51,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/acoh64/status/2136599620835041622",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    },
+    "touchControls": "Use the arrows to steer, Gas to accelerate and Brake to slow down. Tap Get out to walk or Get in to drive. Allow time for the city to load."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;
