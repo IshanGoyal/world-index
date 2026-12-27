@@ -21,3 +21,110 @@ test("X view changes need the same post one day apart",()=>{
   }
   assert.equal(result(sample(60,50),sample(36,70)).a.day,null);
 });
+
+const {collect,lookup,limited,run}=require("../scripts/x-daily.cjs");
+const {read,day,tolerance}=require("../scripts/x-data.cjs");
+const id="00000000000a", same="00000000000b";
+const batch=[{world_id:id,post_url},{world_id:same,post_url}];
+const prior={[id]:{post:pid,at:now-day,total:111,day:10}};
+const options={clock:()=>now,pause:async()=>{},fetchCount:async()=>125};
+test("one public measurement covers shared posts, retries do not erase growth",async()=>{
+  const a=await collect(batch,prior,{},options);
+  assert.equal(a.updated,1);
+  assert.equal(a.metrics[id].day,14);
+  assert.deepEqual(a.metrics[same],a.metrics[id]);
+  const b=await collect(batch,a.metrics,prior,options);
+  assert.equal(b.due,0);
+  assert.deepEqual(b.metrics,a.metrics);
+  const remapped=await collect([{world_id:id,post_url:post_url+"1"}],prior,{},options);
+  assert.equal(remapped.metrics[id].day,null);
+  assert.equal(remapped.metrics[id].total,125);
+});
+test("missed days, provider corrections, failures and rate limits",async()=>{
+  const missing=await collect(batch,prior,{}, {...options,fetchCount:async()=>null});
+  assert.equal(missing.metrics[id].total,111);
+  const partial=await collect(batch,prior,{}, {...options,fetchCount:async()=>limited});
+  assert.equal(partial.stopped,true);
+  assert.equal(partial.updated,0);
+  const late=await collect(batch,prior,{}, {...options,clock:()=>now+tolerance+1});
+  assert.equal(late.metrics[id].day,null);
+  const correction=await collect(batch,prior,{}, {...options,fetchCount:async()=>101});
+  assert.equal(correction.metrics[id].day,null);
+  assert.equal(read(JSON.stringify(prior),now+tolerance)[id].day,null);
+});
+test("only correct public X post IDs and unrounded integer counts are admitted",async()=>{
+  const fake=(tweet,status=200)=>async(url,opts)=>{
+    assert.equal(url,"https://api.fxtwitter.com/mrdoob/status/"+pid);
+    assert.equal(opts.redirect,"error");
+    assert.equal(opts.headers,undefined);
+    return Response.json({tweet},{status});
+  };
+  assert.equal(await lookup(post_url,fake({id:pid,views:0})),0);
+  assert.equal(await lookup(post_url,fake({},429)),limited);
+  assert.equal(await lookup("https://example.com/"+pid,fake({})),null);
+  for(const tweet of [{id:pid+"1",views:12},{id:pid,views:-1},{id:pid,views:"10K"},{id:pid,likes:99}])
+    assert.equal(await lookup(post_url,fake(tweet)),null);
+  for(const input of [[],{},null,{bad:prior[id]},{[id]:{...prior[id],at:now+1}},
+    {[id]:{...prior[id],total:"x"}},{[id]:{...prior[id],day:999}}])
+    assert.throws(()=>read(JSON.stringify(input),now));
+});
+test("endpoint rejects writes, drops extra fields and coalesces concurrent reads",async t=>{
+  const handler=require("../api/x-views.js");
+  let requests=0;
+  t.mock.method(globalThis,"fetch",async(url,options)=>{
+    assert.match(url,/^https:\/\/raw\.githubusercontent\.com\/IshanGoyal\/world-index\/x-views\/views\.json\?v=\d+$/);
+    assert.equal(options.redirect,"error");
+    requests++;
+    return Response.json({[id]:{...prior[id],at:Date.now()-10000,extra:"ignored"}});
+  });
+  const get=async method=>{
+    const res={setHeader(){},end(body){this.body=body;}};
+    await handler({method,url:"/api/x-views?target=ignored"},res);
+    return res;
+  };
+  assert.equal((await get("POST")).statusCode,405);
+  const [a,b]=await Promise.all([get("GET"),get("HEAD")]);
+  assert.equal(a.statusCode,200);
+  assert.equal(b.body,undefined);
+  assert.equal(JSON.parse(a.body)[id].extra,undefined);
+  assert.equal(requests,1);
+});
+test("writer refuses branch and pull request contexts",async()=>{
+  for(const env of [{GITHUB_REF:"refs/heads/demo",GITHUB_EVENT_NAME:"schedule"},
+    {GITHUB_REF:"refs/heads/main",GITHUB_EVENT_NAME:"pull_request"}])
+    await assert.rejects(run({...env,GITHUB_TOKEN:"test",GITHUB_REPOSITORY:"IshanGoyal/world-index",
+      GITHUB_SHA:"a".repeat(40)}),/Invalid refresh context/);
+});
+test("ranking prefers daily data, keeps it on outages and expires stale growth",async()=>{
+  let clock=now, online=false;
+  const paths=[];
+  const fetch=async path=>{
+    paths.push(path);
+    if(path.startsWith("/api/"))return online?Response.json({[id]:{...prior[id],at:now,total:129,day:18}}):Response.error();
+    return Response.json({[id]:{...prior[id],day:null}});
+  };
+  const ranking=require("node:vm").runInNewContext(
+    require("node:fs").readFileSync(require.resolve("../src/ranking.js"),"utf8")+";WorldRanking.create()",
+    {window:{fetch},fetch,location:{hostname:"tabtourist.com"},AbortSignal,Date:{now:()=>clock}});
+  const update=()=>{};
+  await ranking.refresh(update);
+  assert.equal(ranking.count({id},"total"),111);
+  online=true;
+  await ranking.refresh(update);
+  assert.equal(ranking.count({id},"day"),18);
+  online=false;
+  clock+=3600000;
+  await ranking.refresh(update);
+  assert.equal(ranking.count({id},"total"),129);
+  clock+=day;
+  await ranking.refresh(update);
+  assert.equal(ranking.count({id},"day"),null);
+  assert.equal(paths.filter(p=>p.startsWith("/data/")).length,1);
+});
+test("the release snapshot is tied to the reviewed public post IDs",()=>{
+  const targets=require("../scripts/x-targets.cjs")(require("../tracking/baseline.json"));
+  const data=read(JSON.stringify(require("../data/x-views.json")));
+  for(const w of targets){
+    if(data[w.world_id])assert.equal(require("../scripts/x-data.cjs").post(w.post_url),data[w.world_id].post);
+  }
+});

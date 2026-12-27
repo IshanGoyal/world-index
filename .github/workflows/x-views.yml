@@ -2,9 +2,9 @@ name: Refresh X views
 
 on:
   schedule:
-    # Second pass retries missing posts only. Keep both near the seed readings.
+    # Later passes retry missing posts only. Keep the first near the seed readings.
     - cron: '47 19 * * *'
-    - cron: '7 20 * * *'
+    - cron: '11,34 20 * * *'
   workflow_dispatch:
   push:
     branches: [main]
