@@ -14,7 +14,7 @@ async function visit(i,rules) {
   let browser,timer;
   try {
     if(!target)throw Error("dns");
-    browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,timeout:9500,
+    browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,timeout:39000,
       env:{HOME:process.env.HOME,PATH:process.env.PATH,LANG:"en_US.UTF-8"},
       args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic","--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
         "--host-resolver-rules="+[target,...rules,"MAP * ~NOTFOUND"].join(", ")]});
@@ -48,7 +48,7 @@ async function visit(i,rules) {
     }
     row.before=await state();
     const shot=async(label)=>{
-      const frame=await p.screenshot({type:"jpeg",quality:38,timeout:10000});
+      const frame=await p.screenshot({type:"jpeg",quality:38,timeout:23000});
       const data=frame.toString('base64');
       for(let j=0;j<data.length;j+=6800)console.log("SCENE "+i+" "+label+" "+(j/6800)+" "+data.slice(j,j+6800));
     };
@@ -71,6 +71,20 @@ async function visit(i,rules) {
     row.ready=await state();
     if(row.ready.blocked)return;
     const buttons=()=>f.locator('button:visible,[role=button]:visible,a[href]:visible').evaluateAll(els=>els.slice(0,30).map(e=>[e.id,e.innerText.trim().slice(0,40),e.getAttribute("aria-label")?.slice(0,40)]));
+    if (i===1) {
+      const ride=f.locator('button[data-action="free"]:visible').first(),gas=f.locator('button[data-t="up"]:visible').first();
+      await ride.waitFor({state:'visible',timeout:40000}).catch(()=>{});
+      row.ready=await state(); if(row.ready.blocked)return;
+      row.labels=await buttons();
+      if(!await ride.isVisible()){await shot("menu");return}
+      const press=async b=>{if(!await b.evaluate(e=>!e.closest("a,form")))throw Error("non-game element");const box=await b.boundingBox();if(!box)return;const x=box.x+box.width/2,y=box.y+box.height/2;if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y)};
+      row.start="Free ride";await press(ride);
+      const speed=f.locator('[data-k="speed"]:visible').first();await speed.waitFor({state:"visible",timeout:25000}).catch(()=>{});
+      await pause(2900);row.active=await state();if(row.active.blocked)return;row.activeLabels=await buttons();
+      if(!await speed.isVisible()){await shot("wait");return}
+      row.speed0=await speed.textContent();if(touch){const b=await gas.boundingBox();if(b){row.input="gas";await holdTouch(b.x+b.width/2,b.y+b.height/2,4500);}}else{row.input="W";await holdKey("w",4500)}
+      row.speed1=await speed.textContent();row.after=await state();if(!row.after.blocked)await shot("ride");return
+    }
     row.labels=await buttons();
     await shot("title");
     const start=f.locator("button:visible").filter({hasText:/^(play|start|play now|play game|new game|start game|start engine|let.s play|start mission|start ride|tap to play|tap to start|click to start|drive|enter|deploy)$/i}).first();
