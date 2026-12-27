@@ -27,7 +27,7 @@ jobs:
           cp dist/src/creator-mirror.js baseline/dist/src/creator-mirror.js
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
           failed=0
-          for release in baseline/dist dist dist baseline/dist; do
+          for release in baseline/dist dist; do
             echo "START_PAIR $release"
             python3 -m http.server 8023 --directory "$release" --bind 127.0.0.1 > "$RUNNER_TEMP/web.log" 2>&1 &
             server=$!

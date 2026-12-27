@@ -174,12 +174,17 @@ async function check(browser, budget) {
       stamps.unshift(world.id);
       assert.deepEqual(await passport(), stamps);
       phase = "using controls in " + world.credit;
+      // Test input immediately, before requesting a screenshot of a GPU-heavy frame.
+      await exercise(page, world.credit);
+      const responseMs=Math.round(performance.now()-keyAt);
+      console.log("CONTROL",JSON.stringify({world:world.credit,observedMs,responseMs,path:result.path}));
       if(staged) {
+        const screenshotAt=performance.now();
         const colors=await require("./matrix-browser.cjs").colors(page);
+        console.log("SHOT_MS",world.credit,Math.ceil(performance.now()-screenshotAt));
         console.log("Promoted scene",world.credit,colors);
         assert(colors>4,"empty promoted scene");
       }
-      await exercise(page, world.credit);
       report.push(result.browserMs);
       if(i) observed.push(observedMs);
       console.log("World", world.credit, budget + "GB", JSON.stringify({...result, observedMs,
