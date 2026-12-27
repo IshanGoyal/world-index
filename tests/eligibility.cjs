@@ -56,3 +56,14 @@ test("qualified entries need play evidence, review coverage and an asset decisio
   assert.throws(() => screen(data, r, focus), /quality evidence/);
   assert.throws(() => screen(d, load()[1], focus.filter(w => w.id !== id)), /priority check/);
 });
+
+test("a new frame observation keeps its date separate from the historical review", () => {
+  const [data, ledger, priority] = structuredClone(load());
+  const sample = data.worlds.find(w => w.name === "Fall Line");
+  const row = screen(data, ledger, priority).find(r => r.id === sample.id);
+  assert.equal(row.frameDate, "2026-12-27");
+  assert.equal(row.disposition, "external");
+  assert(!row.revision);
+  ledger.frames[sample.id][2] = "2026-02-30";
+  assert.throws(() => screen(data, ledger, priority), /invalid observation date/);
+});

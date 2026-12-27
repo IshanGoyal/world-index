@@ -55,13 +55,17 @@ const WorldPlaces = (() => {
     // Representative data/catalog.js centers for shared locations. A fixed
     // point keeps the pin in place even when a filter removes its source row.
     "Atlanta, United States": [33.7756, -84.3963],
+    "Bengaluru, India": [12.9116, 77.6389],
     "Berlin, Germany": [52.5174, 13.3951],
     "Boston, United States": [42.3505, -71.1054],
     "Buenos Aires, Argentina": [-34.6385, -58.3625],
     "Cambridge, United States": [42.377, -71.1167],
+    "Delhi, India": [28.5463, 77.1968],
     "Helsinki, Finland": [60.1666, 24.9435],
     "Ho Chi Minh City, Vietnam": [10.787, 106.711],
     "Hong Kong, China": [22.32, 114.169],
+    "Jakarta, Indonesia": [-6.1872, 106.8235],
+    "Kolkata, India": [22.5726, 88.3639],
     "Las Vegas, United States": [36.1126, -115.174],
     "Lisbon, Portugal": [38.7076, -9.1366],
     "London, United Kingdom": [51.5009, -0.1206],
@@ -122,7 +126,10 @@ const WorldPlaces = (() => {
         continue;
       }
       if (!byPlace.has(key)) {
-        byPlace.set(key, { id: slug(name), name, country, lat, lon, worlds: [] });
+        // The original Cambridge link is in Massachusetts. Keep both IDs
+        // stable even when a search leaves just one city on the map.
+        const id = key === "Cambridge, United Kingdom" ? "cambridge-uk" : slug(name);
+        byPlace.set(key, { id, name, country, lat, lon, worlds: [] });
       }
       byPlace.get(key).worlds.push(world);
     }

@@ -4,6 +4,9 @@
 // A launch, animation, URL change or image alone is never a control pass.
 const budget={timeout:3100};
 const starts={
+  "e1430a32a099":/^Explore on foot$/i,
+  "d968ef881ffb":/^Start journey$/i,
+  "9223373b6de0":/^Start run$/i,
   "c81cd424aab1":/^Play$/i,"78bda92a7b2b":/^(Start|Begin shift|Start shift)$/i,
   "dcbb67c3c4d1":/^Start(?: race)?$/i,"e3a013f0e138":/^Play early with reduced detail$/i,
   "0edb36d819f1":/^Play$/i,"dcd5e1c8caad":"#play","973a4e308ee5":"#goBtn",
@@ -253,6 +256,46 @@ async function check(frame,game,mobile) {
   }
   await prepareProbe(frame,game,mobile);
   switch(game.id){
+    // New entries are direct probes only until the next reviewed pair
+    // of reports. A launch button alone cannot establish playability.
+    case "3541ecddd2fd":
+      if(!mobile)return speed(frame,"w");
+      await click(/^Drop in$/i);
+      await visible(/^Tuck$/i);
+      await click(/^Tuck$/i);
+      return false; // Need the skier's velocity on touch.
+    case "d9504b65bcec":
+      if(mobile)return false;
+      if(await frame.getByText(/^Fast travel$/i).first().isVisible())return false;
+      await press(frame,"m");
+      await frame.getByText(/^Fast travel$/i).first().waitFor(budget);return true;
+    case "e1430a32a099":
+      if(mobile || !opened.has(frame))return false;
+      await press(frame,"3");
+      return speed(frame,"w");
+    case "dc5cdf16edc7":
+      if(mobile)return false;
+      await hold(frame,"Space",850);
+      return false; // No reviewed height signal.
+    case "6c67e2ca5074":
+      if(mobile){await click(/^Play$/i);return false;}
+      await click(/^Ride Mobi$/i);
+      return speed(frame,"ArrowUp");
+    case "a947f6997c9d":
+      if(mobile){await click(/^omw$/i);return false;}
+      await press(frame,"Enter");
+      return speed(frame,"w");
+    case "d968ef881ffb":{
+      if(!opened.has(frame))return false;
+      const advance=target(frame,/^Continue$/i);
+      if(await advance.isVisible())return false;
+      if(mobile)await click(/^Talk$/i);else await press(frame,"e");
+      await advance.waitFor(budget);return true;
+    }
+    case "9223373b6de0":
+      if(!opened.has(frame))return false;
+      if(mobile){await click(/^GO$/i);return false;}
+      return speed(frame,"w");
     case "5792634e6849":return puzzle(frame,mobile);
     case "973a4e308ee5":
       return sortOne(frame,mobile);

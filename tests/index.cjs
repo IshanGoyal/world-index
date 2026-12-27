@@ -45,9 +45,9 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 163, post: 65, showcase: 29 });
-assert.equal(summary.total, 257);
-assert.equal(summary.openSource, 102);
+assert.deepEqual(summary.byEvidence, { repo: 203, post: 192, showcase: 32 });
+assert.equal(summary.total, 427);
+assert.equal(summary.openSource, 118);
 const licensed = orig.find((w) => w.license);
 for (const override of [
   { maker: "" },
@@ -233,7 +233,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 77,
+  phone: 132,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -666,7 +666,7 @@ function ranking(sort, dir, hash) {
   }));
 }
 selectModel("gemini");
-assert.equal(itemCount(), 1);
+assert.equal(itemCount(), 4);
 assert.equal(elements.step.textContent, "01 / 01");
 assert(elements.scene.innerHTML.includes("Sete Colinas"));
 assert.equal(elements.preload.innerHTML, "");
@@ -910,14 +910,14 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 160);
-assert.equal(geo.unmapped.length, 26);
+assert.equal(geo.places.length, 172);
+assert.equal(geo.unmapped.length, 166);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
   [
-    ["san-francisco", 14],
-    ["new-york-city", 9],
+    ["san-francisco", 15],
+    ["new-york-city", 11],
     ["toronto", 7],
   ],
 );
@@ -944,9 +944,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "231 of 257 worlds mapped · 160 places");
+assert.equal(elements.mapTotals.textContent, "261 of 427 worlds mapped · 172 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "26 unmapped");
+assert.equal(elements.unplaced.textContent, "166 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -954,7 +954,7 @@ const choosePlace = (place) =>
   });
 choosePlace("san-francisco");
 assert.equal(ctx.location.hash, "#map=san-francisco");
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 14);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 15);
 for (const w of geo.places.find((p) => p.id === "san-francisco").worlds) {
   const playable = enabled.some((game) => game.id === w.id);
   assert.equal(elements.mapItems.innerHTML.includes(`data-live="${w.id}"`), playable);
@@ -964,7 +964,7 @@ assert.match(elements.mapItems.innerHTML, /target="_blank" rel="noopener norefer
 ctx.location.hash = "#map=new-york-city";
 ctx.window.hashchange();
 assert.match(elements.mapFocus.innerHTML, /New York City/);
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 9);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 11);
 choosePlace("");
 elements.unplaced.onclick({ detail: 1 });
 assert.match(elements.mapItems.innerHTML, /CamWalk/);
@@ -1042,3 +1042,26 @@ elements.home.onclick();
 assert.equal(timers.size, 0);
 assert.equal(reports.length, 2);
 console.log("Search debounce, early launch, cancelled search and outbound link attribution passed.");
+
+// A creator page or third-party forum thread must stay bound to the reviewed
+// game. The same domain cannot establish a new project's attribution.
+const bound = orig.filter(w => /^(?:https:\/\/(?:wasd\.fly|www\.authorjameseldridge\.com|www\.reddit\.com)\/)/.test(w.evidence.url));
+assert.equal(bound.length, 6);
+for (const w of bound) {
+  assert.equal(evidence(w), w.evidence.kind);
+  for (const change of [{ id: "000000000000" }, { maker: "Other" }, { name: "Another game" },
+    { url: w.url + "moved" }]) assert.throws(() => evidence({ ...w, ...change }));
+  const other = w.evidence.url + "other";
+  assert.throws(() => evidence({ ...w, sources: [...w.sources, other],
+    post: w.post && other, evidence: { ...w.evidence, url: other } }));
+}
+for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "United Kingdom"]]) {
+  const place = geo.places.find(p => p.id === id);
+  assert.equal(place.country, country);
+  assert.equal(Places.groups(place.worlds).places[0].id, id);
+}
+const latest = orig.filter(w => w.added === data.latest);
+assert.equal(latest.length, 170);
+assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
+assert.equal(new Set(orig.map(w => new URL(w.url).href)).size, N);
+console.log("Latest catalog entries, scoped source checks and both Cambridge links passed.");

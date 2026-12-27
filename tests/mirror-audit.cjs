@@ -6,12 +6,19 @@ const releases = require("../data/creator-mirrors.json");
 const roster = require("../src/hosted-list.js");
 const gitId = /^[a-f0-9]{40}$/;
 
-test("the mirror review covers each creator once, tied to the actual launch URL", () => {
+test("every creator has a source review or is explicitly excluded pending review", () => {
   assert.match(audit.hostedListBlob, gitId);
   const byId = new Map(audit.worlds.map(w => [w.id,w]));
   assert.equal(byId.size, audit.worlds.length, "duplicate review");
-  assert.equal(byId.size, roster.length, "review the new roster before classifying additional mirrors");
+  const pending=new Set(audit.pendingReview);
+  assert.equal(pending.size,audit.pendingReview.length);
+  assert.equal(byId.size+pending.size,roster.length);
+  for(const id of pending){
+    assert(!byId.has(id) && roster.some(g=>g.id===id));
+    assert(!releases.some(g=>g.id===id));
+  }
   for (const game of roster) {
+    if(pending.has(game.id))continue;
     const row = byId.get(game.id);
     assert(row, "missing mirror review for "+game.id);
     assert.equal(row.name, game.name);
