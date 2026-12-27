@@ -189,14 +189,14 @@ async function check(browser, mobile) {
     await page.locator("#directory").waitFor({state:"hidden"});
     await page.locator("#player[data-world]").waitFor();
     assert(!page.url().includes("a3e543f8f832"));
-    const current=await page.locator("#player").getAttribute("data-world");
-    assert(require("../src/device-passes.js")[mobile?"touch":"desktop"][current]);
+    const selectedWorld=await page.locator("#player").getAttribute("data-world");
+    assert(require("../src/device-passes.js")[mobile?"touch":"desktop"][selectedWorld]);
 
     // A link selected during play preserves the existing tour and the Resume action.
     await page.goto(root + "/#world=a3e543f8f832");
     await original.waitFor();
     await act(page.locator("#close"));
-    assert.equal(await page.locator("#player").getAttribute("data-world"),current);
+    assert.equal(await page.locator("#player").getAttribute("data-world"),selectedWorld);
     assert(await page.locator("#directory").isHidden());
     assert.deepEqual(errors,[]);
     console.log(mobile ? "Touch" : "Desktop", "catalog and player header passed");
