@@ -28,6 +28,13 @@ Read the `INTAKE` lines or the seven-day JSONL artifacts. The output uses input 
 
 Shared links for external games open the matching directory entry. Selecting the game opens the original site in an isolated tab. Return to Tab Tourist and use Next world to continue the tour, or Resume to return to a game already in progress. A creator launch never adds the destination to shuffle. Keep framing restrictions intact.
 
+The [expanded intake](https://github.com/IshanGoyal/world-index/actions/runs/52156107528) checked all 23 destinations again on desktop and emulated touch. It includes the 13 above and ten more, each with a [creator post check](https://github.com/IshanGoyal/world-index/actions/runs/52156185442) for the new listings. Preserve public titles as aliases for the creator's own title.
+
+- [Castle Siege](https://github.com/IshanGoyal/world-index/actions/runs/52157613729) and [the Kansas City timeline](https://github.com/IshanGoyal/world-index/actions/runs/52156498537) responded to both profiles. A phone in portrait can have building controls behind the Castle Siege minimap.
+- [Honk Saigon](https://github.com/IshanGoyal/world-index/actions/runs/52157322965) reached the street in Free ride and accelerated with W on desktop and [Gas on touch](https://github.com/IshanGoyal/world-index/actions/runs/52157793783). Steel Crawlers and Break the Dam responded to both profiles. Super Dario passed on desktop. Its [touch check](https://github.com/IshanGoyal/world-index/actions/runs/52157005701) did not clearly separate input from the opening camera movement.
+- Kopala City reached its entry screen. No Fly Zone asks for an age and terms decision. MAP.RACING needed accelerated graphics for the run. Junk Car exposed a working build bench, with no verified race. All four retain creator links.
+- Repeat intake now checks that sounding the horn changes day to night and cracking the dam exposes the rebuild control. Each check runs only on its exact reviewed address. Keep these direct launches separate from shuffle scores.
+
 ## December 26 audit
 
 [First run](https://github.com/IshanGoyal/world-index/actions/runs/52056175687) and [retry](https://github.com/IshanGoyal/world-index/actions/runs/52057027675) cover 162 recent external sites and 56 approved creator URLs, each in desktop and touch-emulated Chrome. The [separate device audit](https://github.com/IshanGoyal/world-index/actions/runs/52051210521) covers the five local games and actual delivery routes including three mirrors. It governs automatic travel.

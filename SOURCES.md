@@ -38,7 +38,7 @@ Run `node scripts/credits.cjs` to reproduce the counts and check the recorded li
 
 ## Availability and usage
 
-We haven't played every world. The source check and usage snapshot are dated. A launch site can change or go offline. Published controls and reports supply device information for 157 worlds. A development tool credit does not establish that a world runs a learned model.
+We haven't played every world. The source check and usage snapshot are dated. A launch site can change or go offline. Published controls and reports supply device information for 159 worlds. A development tool credit does not establish that a world runs a learned model.
 
 [Neon Gamewall](https://neongamewall.com/) counts arcade clicks. [VibeGameBox](https://vibegamebox.com/) counts plays and players separately. For each figure, follow the provider link in the details panel. These figures come from the source platforms. Tab Tourist separately uses Vercel to measure visits, search result counts, world opens, game startup outcomes and sampled page performance. We exclude search text and saved lists from our analytics. Bookmarks stay in your browser. See [the event definitions](OPERATIONS.md#reading-the-data).
 
