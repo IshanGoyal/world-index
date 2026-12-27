@@ -138,14 +138,17 @@ async function inspect(page,game,mobile,row,started) {
   await wait(1600);if(!await safe()){row.outcome="unverified";return}
   try{
     if(title==="d9504b65bcec"){
-      await until(async()=>/0\s*\/\s*30/.test(await hud()),87000);await note("begin");
+      await until(async()=>/Indian Bank|Enter Vikram/i.test(await hud())&&await frame.locator("#daylight").evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),100000);await note("begin");
       const day=frame.locator("#daylight"), stamp=()=>day.getAttribute("aria-label");
       const before=await stamp();row.before=before;await use(day);
       if(before&&await until(async()=>{const after=await stamp();return after&&before.split(":")[0]!==after.split(":")[0]},9000))await mark("change time of day");
       row.after=await stamp();
       if(!row.responseMs){
         await use("#radar");
-        if(await until(async()=>/close map|fast travel|choose a destination|destination|Tap a landmark|select a landmark/i.test(await hud()),7000))await mark("open fast travel map");
+        await note("travel");if(await until(async()=>/Paltan Bazaar/i.test(await hud()),10000)){
+          await use(frame.getByText(/Paltan Bazaar/i).first());await wait(2500);
+          if(await until(async()=>/Paltan Bazaar/i.test(await hud())&&!/Ghanta Ghar/i.test(await hud()),18000))await mark("fast travel to Paltan Bazaar")
+        }
       }
     }else if(title==="ad68fceb7beb"){
       await use(/^Start riding$/i);await wait(4400);
@@ -175,12 +178,14 @@ async function inspect(page,game,mobile,row,started) {
       }
     }else if(title==="e1430a32a099"){
       await until(async()=>await frame.getByRole("button",{name:/explore on foot/i}).first().isVisible(),52000);
-      await use("#ge");await wait(7500);
-      await until(async()=>!await frame.locator("#ge").isVisible() || await frame.locator("#bbi").evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),80000);
+      const active=async sel=>frame.locator(sel).first().evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});
+      await until(()=>active("#ge"),88000);await use("#ge");await wait(7500);
+      await until(async()=>await active("#bt")||await active("#bbi"),90000);
       await note("begin");
       if(!/km\/h|brake|reverse/i.test(await hud())){
-        if(mobile)await use(/^Drive\b/i);else await keyboard("3");
-        if(await until(async()=>/km\/h|brake|reverse/i.test(await hud()),7500))await mark("enter driving mode");
+        if(mobile){if(await active("#bt")){const b=frame.locator("#bt");let v=await b.getAttribute("aria-label")||await b.innerText();await use("#bt");if(v&&await until(async()=>v!==(await b.getAttribute("aria-label")||await b.innerText()),7000))await mark("change time of day")}
+        if(!row.responseMs)await use(/^Drive\b/i)}else await keyboard("3");
+        if(row.responseMs)await note("time");else if(await until(async()=>/km\/h|brake|reverse/i.test(await hud()),7500))await mark("enter driving mode");
         else {const b=frame.locator("#bt");let v=await b.getAttribute("aria-label")||await b.innerText();await use("#bt");if(v&&await until(async()=>v!==(await b.getAttribute("aria-label")||await b.innerText()),7000))await mark("change time of day") }
       }
     }else if(title==="c81cd424aab1"){

@@ -1,4 +1,4 @@
-name: Measure flight mode controls in Warsaw
+name: Confirm landscape and touch daylight controls after loading
 on:
   push:
     branches: [review/threshold-worlds-dec27]
@@ -11,8 +11,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {device: touch, game: '34ff8537d734'}
-          - {device: desktop, game: '34ff8537d734'}
+          - {device: touch, game: 'd9504b65bcec'}
+          - {device: touch, game: 'e1430a32a099'}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
