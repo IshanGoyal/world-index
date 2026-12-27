@@ -1385,7 +1385,7 @@ const LiveTour = (() => {
     // Manual travel is a preference only. Never skip the final unseen
     // opener or repeat the last opener just because somebody pressed Tab.
     if (pool.length > 1) pool = pool.filter(g => g.id !== lastId);
-    const choice=choose?.(pool.map(g=>g.id),sample,last);
+    const choice=choose?.(pool.map(g=>g.id),sample,last,seen.size);
     const game = pool.find(g=>g.id===choice) ?? pool[Math.floor(sample * pool.length)];
     seen.add(game.id);
     return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };

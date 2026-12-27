@@ -111,15 +111,7 @@
   const coarse=matchMedia("(pointer: coarse)");
   const canDraw=w=>!!w && !failedHere.has(w.id) && Travel.qualified(w.id,coarse.matches);
   const creatorPool=()=>hosted.ids().filter(id=>canDraw(byId.get(id)));
-  // All playable covers come first in their filter. Mix bright and dark scenes
-  // in the default view to make each destination recognisable at a glance.
-  const picks = [
-    "5a7bf1eb690e","a68536ab70a0","ad68fceb7beb","5c0c18eb5431","91d6ec148314","578a079f09ec","d3286bef41ff",
-    "fadf3be5590b","d732d04c8f02","965f971ca369","573e980c10b0",
-    "ea7dbffeecda","29773e3b3cd1","14886de2390d","a11f99943077",
-  ];
-  const order = new Map(picks.map((id,i)=>[id,i]));
-  const directory=worlds.slice().sort((a,b)=>(order.get(a.id)??100)-(order.get(b.id)??100));
+  const arrange=Travel.gallery(storage,catalog.latest);
   const photos = new Map(), failed = new Set();
   const scroll = $("scroll");
   let active, timer, suggestion="", selected=-1, pass=false, rows=[];
@@ -276,22 +268,26 @@
       // Keep each result in the same slot as covers arrive or fail.
       const here=rows.filter(playable), away=rows.filter(w=>!playable(w));
       rows=[];
-      const group=(items,title)=>{
+      const filtered=filters.some(b=>b.getAttribute("aria-pressed")==="true");
+      const group=(items,title,shelf)=>{
         if(!items.length)return "";
         const offset=rows.length;
-        const pictured=items.filter(worldImage), textOnly=items.filter(w=>!worldImage(w));
+        const images=items.filter(worldImage);
+        // A filtered deep link must not seed the next unfiltered rotation.
+        const pictured=arrange(shelf,images,filtered);
+        const textOnly=items.filter(w=>!worldImage(w));
         rows.push(...pictured,...textOnly);
         const links=section(textOnly,"links",offset+pictured.length);
         const noun=playable(items[0])?"games":"sites";
-        const extra=pictured.length && textOnly.length>8 && !filters.some(b=>b.getAttribute("aria-pressed")==="true")
+        const extra=pictured.length && textOnly.length>8 && !filtered
           ? '<details class="more"><summary>Browse '+textOnly.length+' more '+noun+'</summary>'+links+'</details>' : links;
         return '<section class="shelf" role="group" aria-label="'+title+'"><h2>'+title+
           ' <span>'+items.length+'</span></h2>'+section(pictured,"gallery",offset)+extra+'</section>';
       };
       const local=coarse.matches
-        ? group(here.filter(scopes.touch),"Touch games")+group(here.filter(w=>!scopes.touch(w)),"More games")
-        : group(here,"Play here");
-      results.innerHTML=local+group(away,"Open in a new tab");
+        ? group(here.filter(scopes.touch),"Touch games","touch")+group(here.filter(w=>!scopes.touch(w)),"More games","other")
+        : group(here,"Play here","desktop");
+      results.innerHTML=local+group(away,"Open in a new tab","external");
     }
     markCurrent();
     results.setAttribute("aria-label",pass?"Passport stamps":"Worlds");
@@ -317,7 +313,7 @@
     const before=rows;
     const enabled=filters.filter(b=>b.getAttribute("aria-pressed")==="true");
     $("tune").classList.toggle("filtered",!!enabled.length);
-    const filtered=directory.filter(w=>(catalogById.has(w.id) || hosted.has(w.id)) &&
+    const filtered=worlds.filter(w=>(catalogById.has(w.id) || hosted.has(w.id)) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
     rows=search(input.value,filtered);
     if(input.value.trim()) {

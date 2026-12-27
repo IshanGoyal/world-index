@@ -232,9 +232,12 @@ for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame
   });
 }
 
-test("pins and creator openings remain reachable on touch, with actual pin order at the low end of the draw",()=>{
+test("pins and creator openings remain reachable on touch, with NEFU deferred at the low end of the draw",()=>{
   const {$}=shell(undefined,undefined,true,0);
-  for(const id of pins){
+  const campus="d732d04c8f02";
+  const order=touchPool.filter(id=>id!==campus);
+  order.splice(5,0,campus);
+  for(const id of order.slice(0,6)){
     assert.equal($("player").dataset.world,id);
     $("liveNext").onclick();
   }

@@ -74,6 +74,23 @@ The gallery uses frames captured in the running [pinned builds](../TOUR.md) of R
 - [Operation Ironhold](https://github.com/StarKnightt/operation-ironhold/blob/main/screenshots/gameplay.jpg) by StarKnightt.
 - [Presort](https://github.com/snowmaker/recycling-sorter/blob/main/media/screenshot.jpg) by Jared Friedman, © 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+We captured these 480 × 270 scenes in the games linked below.
+
+- [Fall Line](https://play-fall-line.netlify.app/) by ashlikesai.
+- [Wakebreak](https://moh4696.github.io/wakebreak/) by Moh4696.
+- [Tire Money](https://tire-money.vercel.app/) by Florent.
+- [Vancouver Trails](https://zhiyaowen999.github.io/vancouver-trails/) by ZhiyaoWen999. Lions Gate Bridge, LidarBC. Contains information licensed under the [Open Government License – British Columbia](https://pub.data.gov.bc.ca/license/OGL-vbc2.0.pdf). [Terrain credits](https://github.com/ZhiyaoWen999/vancouver-trails#terrain-and-credits).
+- [Lantern Night](https://iamtechartist.github.io/yi-peng-game/) by Techartist.
+
+The following creator screenshots were cropped and resized for directory cards.
+
+- [Abyssal Garden](https://github.com/Noniv/abyssal-garden/blob/a596354eff400d458bc2aeb9bdf5e0a9734b2bcf/.github/screenshots/whale-fluke.jpg) by Maksymilian Dendura.
+- [INSTAR](https://github.com/SamG-Coder/instar/blob/a88453f13ce185239fd8788322b983846322cd96/docs/battle.jpg) by SamG-Coder.
+- [Larsen](https://github.com/trixxlab/Larsen/blob/786903e63b957f524cc136c71a3046184e93f408/images/concert.jpg) by trixxlab, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Looptown](https://github.com/cxkki/looptown/blob/f08aba3c5991483354fb63021234f1cce84e85d1/screenshot.jpg) by cxkki.
+- [Potkukelkka](https://github.com/timborovkov/potkukelkka/blob/4ec00d362001815c57032a01b332f52ef5c8c17f/screenshot.jpg) by Tim Borovkov.
+- [Abyss Rooms](https://github.com/peter322930-wq/abyss-rooms/blob/d5d7b4830497639e40a2e997faa7f0eafea56788/docs/mooncourt-boss.png) by peter322930-wq and the Wujie Server contributors.
+
 See [license notices](../TOUR.md) for the MIT projects.
 
 ### Additional directory credits
@@ -107,6 +124,10 @@ Islamabad terrain attribution from the creator
 > produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. This game is not endorsed by them.
 
 ### Coverage checks
+
+Each shelf rotates once per page. The first five favor two recent arrivals and avoid the last five where possible. NEFU Campus Explorer stays out of the first five when alternatives are available. The opener cycle and Tab deck also defer NEFU during their first five automatic draws. Explicit selections and links stay available.
+
+Catalog pushes queue new and changed launch URLs in batches of up to 20. Each Tuesday, GitHub Actions revisits up to eight missing previews from the latest intake. Inspect the seven-day review artifacts before promoting any frames. Once approved, new covers enter the rotation without editing a ranked list. Game eligibility still requires its own review.
 
 The directory shows a reviewed preview for the exact world or a compact text entry. Only a frame captured from that same game can replace its preview during a visit. The bay header is decorative and loads only when browsing. Long lists of titles without screenshots expand below the gallery. Search includes every title.
 
