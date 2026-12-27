@@ -97,6 +97,7 @@ test("slow creator frames stay unobstructed and never override manual controls",
   for(const manual of [false,true]){
     const box=screen.child;
     box.events.load();
+    assert.equal(ui.frameLoaded,false,"only the local wrapper has loaded");
     assert.equal(screen["aria-busy"],"true");
     if(manual)get("hostedDetails").onclick();
     const delayed=delays.shift();
@@ -104,15 +105,18 @@ test("slow creator frames stay unobstructed and never override manual controls",
     assert.equal(panel.hidden,!manual);
     assert.equal(more.textContent,"Still loading");
     box.contentDocument.body.child.events.load();
+    assert.equal(ui.frameLoaded,true);
     assert.equal(screen["aria-busy"],"false");
     assert.equal(more.textContent,"Controls");
     assert.equal(panel.hidden,!manual);
     get("hostedRetry").onclick();
+    assert.equal(ui.frameLoaded,false,"a retry must yield to the foreground request");
     delayed();
     assert.equal(more.textContent,"Controls","stale timer changed the new game");
   }
   assert.deepEqual(events,["slow","retry","slow","retry"]);
   ui.close();
+  assert.equal(ui.frameLoaded,false);
   assert.equal(screen["aria-busy"],"false");
 });
 
@@ -176,6 +180,8 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     const second=get("hostedScreen").child;
     assert.notEqual(second,box);
     child.events.error();
+    child.events.load();
+    assert.equal(ui.frameLoaded,false,"a stale response cannot enable speculation");
     assert.equal(get("hostedScreen").child,second);
     second.events.error();
     assert(!get("hostedPanel").hidden,"failed games expose recovery");

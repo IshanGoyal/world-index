@@ -82,7 +82,7 @@ const HostedPlayer = (() => {
     }
     const $ = id => document.getElementById(id);
     const modal = $("hosted"), screen = $("hostedScreen"), details = $("hostedDetails"), status = $("hostedStatus");
-    let active, wrapper, timer, expiry, connection;
+    let active, wrapper, timer, expiry, connection, frameLoaded=false;
     // Reserve one connection, never an executing hidden creator game.
     // No asset request, referrer, form submission or credentials.
     function prepare(id) {
@@ -116,6 +116,7 @@ const HostedPlayer = (() => {
       $("hostedMore").textContent = "Controls";
     }
     function clear() {
+      frameLoaded=false;
       clearTimeout(timer);
       clearTimeout(expiry);
       loading(false);
@@ -187,7 +188,10 @@ const HostedPlayer = (() => {
         child.addEventListener("error", failed);
         child.addEventListener("load", () => {
           if (wrapper !== box) return;
+          if (!has(active.id)) return guard();
           // Cross-origin load events also fire for blocked content.
+          // This only releases speculative work waiting on the foreground request.
+          frameLoaded=true;
           clearTimeout(timer);
           loading(false);
           status.textContent = "";
@@ -258,6 +262,7 @@ const HostedPlayer = (() => {
       guard();
     });
     return {start, close:leave, collapse:()=>expand(false), prepare, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
+      get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};
   }
 

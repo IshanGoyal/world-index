@@ -37,11 +37,29 @@
     return;
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
+  const mix=Travel.mixer(byId,{
+    pins:ids,
+    touch:()=>matchMedia("(pointer: coarse)").matches,
+    canPrime:()=>player.canPrime?.()
+  });
+  function launchError(id){
+    if(!document.hidden && window.navigator?.onLine!==false && !LiveTour.paused().includes(id)) mix.failed(id);
+  }
   const hosted = hasHosted
     ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
         step, menu:()=>setMenu(true),
-        status:(id,status)=>window.TourStats?.creatorStatus?.(id,status),
-        frame:(id,ms)=>window.TourStats?.frame?.(id,ms)
+        status:(id,status)=>{
+          if(status==="error")launchError(id);
+          window.TourStats?.creatorStatus?.(id,status);
+        },
+        frame:(id,ms)=>{
+          // Yield to the newly visible frame. Its load event says nothing
+          // about gameplay. A retry or another jump invalidates this work.
+          const resume=()=>{if(active?.id===id && hosted.frameLoaded)prepareNext();};
+          if(window.requestIdleCallback)window.requestIdleCallback(resume,{timeout:500});
+          else setTimeout(resume,100);
+          window.TourStats?.frame?.(id,ms);
+        }
       })
     : {count:0,has:()=>false,ids:()=>[],prepare(){},close(){},start:()=>false};
   const playable = w => live(w) || hosted.has(w.id);
@@ -383,6 +401,9 @@
       }
       if(hosted.open) $("liveNext").focus({preventScroll:true});
       else player.focus();
+      // A directory selection can replace the current game synchronously.
+      // Wait for that selection before resuming any background work.
+      Promise.resolve().then(prepareNext);
       return;
     }
     if(document.pointerLockElement)document.exitPointerLock?.();
@@ -423,12 +444,18 @@
 
   // The directory and both player types share one shuffle and one history.
   // Opening draws also use all approved stops. Shared URLs keep their destination.
-  const trip=Travel.deck(()=>[...ids.filter(id=>player.eligible(id)),...hosted.ids()]);
+  const trip=Travel.deck(()=>[...ids.filter(id=>player.eligible(id)),...hosted.ids()],Math.random,mix.next);
   function reserve(){
     const id=trip.peek();
     hosted.prepare(id);
     return id;
   }
+  function prepareNext(){
+    if(!active || document.hidden || !dir.hidden || !$("copy").hidden)return;
+    if(hosted.open && (!hosted.frameLoaded || !ids.includes(reserve())))return;
+    player.prepare();
+  }
+  document.addEventListener("visibilitychange",prepareNext);
   function step(action){
     if(!dir.hidden || !$("copy").hidden)return;
     const id=action==="previous"?trip.back():trip.peek();
@@ -456,13 +483,16 @@
     $("original").href=w.url;
     $("original").setAttribute("aria-label","Open "+w.name+" in a new tab");
     $("credits").hidden=true;
+    // Reserve a destination now, but do not compete with the foreground
+    // creator for bandwidth or graphics until its frame has loaded.
     reserve();
-    player.prepare();
     return true;
   }
   const player=LiveTour.create(catalogById,$,{
     preview:true,prepare:true,order:ids,canFocus:()=>!hosted.open && dir.hidden && $("copy").hidden,
     creatorIds:()=>hosted.ids(), startCreator:id=>visit(id),
+    chooseOpener:mix.opener,
+    onFail:w=>launchError(w.id),
     onScene:showScene,
     onRoster(){
       refreshCount();
@@ -474,8 +504,9 @@
     nextId:reserve,
     step,
     hasAlternatives:()=>hosted.count>0,
-    canPrepare:()=>dir.hidden && $("copy").hidden,
+    canPrepare:()=>hosted.frameLoaded && !document.hidden && dir.hidden && $("copy").hidden,
     onReady(w,timing){
+      if(!document.hidden)mix.ready(w.id,timing.total);
       passport.stamp(w.id);
       if(!dir.hidden && !pass)markCurrent();
       if(!dir.hidden && pass)render();

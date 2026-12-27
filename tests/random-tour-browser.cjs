@@ -217,6 +217,82 @@ async function run(browser, mobile, mirror) {
   } finally { await context.close(); }
 }
 
+// Hold back one subresource in an isolated creator fixture. The game can
+// already accept input while load is pending. It must get the device first.
+async function checkForeground(browser) {
+  const context = await browser.newContext({
+    viewport:{width:1280,height:800},serviceWorkers:"block",acceptDownloads:false
+  });
+  let release;
+  const gate = new Promise(resolve=>{release=resolve;});
+  try {
+    await isolate(context,false);
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    await page.addInitScript(now=>{
+      if(self!==top)return;
+      Date.now=()=>now;
+      Math.random=()=>0;
+      Object.defineProperties(navigator,{
+        hardwareConcurrency:{value:8},deviceMemory:{value:8},
+        connection:{value:{saveData:false,effectiveType:"4g"}}
+      });
+    },snapshot);
+    const guest=hosted[0], url=new URL(guest.hostedUrl).href;
+    const delayed=new URL("/test-only-delayed-image",url).href;
+    const files=[],guests=[];
+    page.on("request",request=>{
+      if(request.url().startsWith(origin+"/_worlds/"))files.push(request.url());
+      if(targets.has(request.url()))guests.push(request.url());
+    });
+    await page.route(delayed,async route=>{
+      await gate;
+      await route.fulfill({status:204});
+    });
+    await page.route(url,route=>route.fulfill({contentType:"text/html",
+      body:'<button>Play</button><img src="'+delayed+'"><script>'+
+        'document.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();document.querySelector("button").textContent="Captured";}}</script>'}));
+    await page.goto(origin+"/#world="+guest.id,{waitUntil:"domcontentloaded"});
+    const button=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").getByRole("button");
+    await button.click();
+    await page.keyboard.press("Tab");
+    await button.filter({hasText:"Captured"}).waitFor();
+    const current=()=>page.locator("#player").getAttribute("data-world");
+    assert.equal(await current(),guest.id);
+    assert.equal(await page.locator("#hostedScreen").getAttribute("aria-busy"),"true");
+    assert.deepEqual(files,[],"speculative pin competed with a loading creator");
+    await page.locator("#leave").click();
+    await page.locator("#directory").waitFor();
+    release();
+    await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
+    assert.deepEqual(files,[],"directory opening caused preparation");
+    const reserved=page.waitForRequest(req=>req.url().startsWith(origin+"/_worlds/"));
+    await page.locator("#close").click();
+    await reserved;
+    const standby=await page.locator("#standby[data-primed] iframe").elementHandle();
+    assert(await standby.evaluate(el=>el.parentElement.inert));
+    assert.deepEqual(guests,[url],"unexpected creator navigation");
+    // In-game Tab capture cannot prevent the visible Next control from working.
+    await page.locator("#liveNext").click();
+    await page.waitForFunction(id=>{
+      const timing=performance.getEntriesByName("world-ready").at(-1)?.detail;
+      return timing?.id===id && document.getElementById("player").dataset.world===id;
+    },pins[0].id);
+    assert.equal(await page.evaluate(()=>performance.getEntriesByName("world-ready").at(-1).detail.path),"primed");
+    assert(await standby.evaluate(el=>el===document.querySelector("#screen iframe")),"discarded a primed game");
+    await standby.dispose();
+    assert.equal(await page.locator("#hostedScreen iframe").count(),0);
+    await page.locator("#livePrev").click();
+    await button.waitFor();
+    assert.equal(await current(),guest.id);
+    assert.equal(await page.locator("#hostedScreen iframe").count(),1);
+    console.log("Foreground priority, resume, captured Tab, promotion and Back passed");
+  } finally {
+    release();
+    await context.close();
+  }
+}
+
 async function main() {
   checkRoster();
   const mode = process.argv[2];
@@ -241,6 +317,7 @@ async function main() {
   const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
     headless:true, args:["--use-angle=swiftshader"]});
   try {
+    await checkForeground(browser);
     for (const mobile of [false, true]) await run(browser, mobile, mode === "--mirror");
   } finally { await browser.close(); }
 }
