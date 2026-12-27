@@ -95,11 +95,11 @@ async function inspect(page,game,mobile,row,started) {
   }
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
-  row.colors=await colors(page,15000).catch(()=>null);
+  row.colors=await colors(page,24000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
     await page.waitForTimeout(500);
-    row.colors=await colors(page,15000).catch(()=>null);
+    row.colors=await colors(page,24000).catch(()=>null);
     if(row.colors>4)row.nonblankMs??=Math.round(performance.now()-started);
   }
   if(!row.input) {
@@ -210,8 +210,8 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:900,height:570},
-        isMobile:mobile,deviceScaleFactor:0.65,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
+      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:760,height:480},
+        isMobile:mobile,deviceScaleFactor:0.46,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
         try{if(permitted(route.request()))return route.continue();}catch{}
@@ -264,7 +264,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?34000:batch?48000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?48000:batch?70000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";

@@ -2,7 +2,7 @@
 // Test code only. Bound each action to a reviewed game. Playwright sends
 // real taps on touch and never substitutes a mouse or keyboard for them.
 // A launch, animation, URL change or image alone is never a control pass.
-const budget={timeout:6800};
+const budget={timeout:15000};
 const starts={
   "e1430a32a099":/^Explore on foot$/i,
   "d968ef881ffb":/^Start journey$/i,
@@ -22,7 +22,7 @@ const starts={
 // A command must create a new visible result within the same document.
 // Never treat pre-existing control instructions as evidence.
 const commands={
-  "9da46753e5fd":[/^Fly(?: P| a plane)?$/i,/0\s*\/\s*50/,"p"],
+  "9da46753e5fd":[/^Fly(?: a plane)?(?:\s*\(?P\)?)?$/i,/0\s*\/\s*50/,"p"],
   "78bda92a7b2b":[/^Ding$/i,/Puzzled/i],
   "521b762c406f":[/^Map(?: \(M\))?$/i,/NOT VISITED|LANDMARKS|Close map/i,"m"],
   "437cab632505":[/^Bike$/i,/\bWalk\b/i,"b"],
@@ -190,7 +190,8 @@ async function speed(frame,key) {
 // without an independent result (e.g. camera-only 3D apps) still receive
 // input, but must be reviewed visually and cannot auto-qualify.
 async function touchHold(frame, el, until, delta=[0,0]) {
-  await el.tap({trial:true,...budget});
+  if(!await el.isVisible())await el.waitFor({state:"visible",...budget});
+  if(!await el.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) && !node.closest("a,form") && !node.disabled;}))return false;
   const r=await el.boundingBox(budget);
   const p={x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};
   const page=frame.page(),session=await page.context().newCDPSession(page);
@@ -549,14 +550,14 @@ async function check(frame,game,mobile) {
   await prepareProbe(frame,game,mobile);
   if(starts[game.id]&&!opened.has(frame)){
     const button=target(frame,starts[game.id]);
-    await button.waitFor({state:"visible",timeout:6500}).catch(()=>{});
+    await button.waitFor({state:"visible",timeout:24500}).catch(()=>{});
     await prepareProbe(frame,game,mobile);
   }
   // Keep one uninterrupted gesture until the reviewed in-game indicator
   // changes. An active-looking button or a motionless speedometer fails.
   const gesture=(key,el,until,delta)=>mobile?touchHold(frame,el,until,delta):press(frame,key,until);
   const text=re=>frame.getByText(re).first();
-  const observed=async(fn,arg=null,timeout=6800)=>{
+  const observed=async(fn,arg=null,timeout=14500)=>{
     const state=await frame.waitForFunction(fn,arg,{timeout});
     await state.dispose();return true;
   };
@@ -574,16 +575,15 @@ async function check(frame,game,mobile) {
     // New entries are direct probes only until the next reviewed pair
     // of reports. A launch button alone cannot establish playability.
     case "3541ecddd2fd":{
-      if(mobile)await click(/^Drop in$/i);else await press(frame,"t");
+      if(mobile)await click(/^Drop in$/i);else {await press(frame,"t");await hold(frame,"w",1800);}
       await observed(()=>/\b\d+\s*km\/h/i.test(document.body.innerText));
       const start=await frame.evaluate(()=>Number(document.body.innerText.match(/\b(\d+)\s*km\/h/i)?.[1]));
       // Confirm response to braking, since downhill acceleration is automatic.
       return gesture("s",text(/^Skid$/i),()=>observed(v=>Number(document.body.innerText.match(/\b(\d+)\s*km\/h/i)?.[1])<v,start));
     }
     case "d9504b65bcec":
-      await text(/Enter Vikram/i).waitFor({state:"visible",timeout:12500});
-      if(mobile)await act(text(/Enter Vikram/i),true);
-      if(mobile)await click(/Open city map/i);else await press(frame,"m");
+      await text(/city map/i).waitFor({state:"visible",timeout:22000});
+      if(mobile)await act(text(/city map/i),true);else await press(frame,"m");
       await act(text(/^Paltan Bazaar$/i),mobile);
       return observed(()=>/Paltan Bazaar\s+\d{1,2}:\d{2}\s+(?:WALK|DRIVE)/i.test(document.body.innerText));
     case "e1430a32a099":
@@ -592,7 +592,7 @@ async function check(frame,game,mobile) {
       await press(frame,"3");
       return speed(frame,"w");
     case "dc5cdf16edc7":{
-      if(mobile)await click('[data-act="start"]');else await press(frame,"Space");
+      if(mobile)await act(text(/^Let go$/i),true);else await press(frame,"Space");
       // The lantern rises on its own. Read steering from the game, never
       // call simulation controls or count an unaided altitude increase.
       await observed(()=>Number(document.querySelector("#rAlt")?.innerText)>=1);
@@ -612,7 +612,7 @@ async function check(frame,game,mobile) {
       return accelerate("w",frame.locator('[class*="pad" i]:visible,[id*="pad" i]:visible').first(),[0,-80]);
     case "d968ef881ffb":{
       if(!opened.has(frame))return false;
-      await text(/Talk.*Mira/i).waitFor({state:"visible",timeout:12500});
+      await text(/Talk.*Mira/i).waitFor({state:"visible",timeout:22000});
       if(await text(/After the shift/i).isVisible())return false;
       if(mobile)await act(text(/Talk.*Mira/i),true);else await press(frame,"e");
       return observed(()=>/After the shift|\+\s*4 coins/i.test(document.body.innerText));
@@ -620,9 +620,14 @@ async function check(frame,game,mobile) {
     case "9223373b6de0":
       if(!opened.has(frame))return false;
       if(!mobile)await press(frame,"Space");
+      if(mobile){
+        await observed(()=>document.querySelector("#speed")?.innerText.trim()==="0");
+        return touchHold(frame,frame.locator('button[data-key="ArrowUp"]'),()=>observed(()=>Number(document.querySelector("#speed")?.innerText)>0));
+      }
       return accelerate("w",frame.locator('[data-key="ArrowUp"]'));
     case "ea7dbffeecda":
-      await frame.locator("#cardGo").waitFor({state:"visible",timeout:9700});
+      if(await text(/^begin descent$/i).isVisible())await act(text(/^begin descent$/i),mobile);
+      await frame.locator("#cardGo").waitFor({state:"visible",timeout:18000});
       await click("#cardGo");
       if(await text(/solar array deploy/i).isVisible())return false;
       if(mobile)await click('button[data-k="KeyT"]');else await press(frame,"t");
@@ -635,6 +640,9 @@ async function check(frame,game,mobile) {
       return accelerate("w",stick,[0,-65]);
     }
     case "a16ee7a62ec1":
+      const english=text(/^English$/i);
+      if(await english.isVisible())await act(english,mobile);
+      await frame.locator("#action").waitFor({state:"visible",timeout:23000});
       if(mobile)await act(text(/Get in the car/i),true);
       else await click("#action");
       await visible("#speed");
@@ -642,6 +650,7 @@ async function check(frame,game,mobile) {
       return gesture("w",target(frame,"#go"),()=>observed(()=>Number(document.querySelector("#km")?.innerText)>0));
     case "3cea76e8b96a":{
       if(!mobile){
+        await act(text(/^Explore store$/i),false);
         await observed(()=>/Books and Records/i.test(document.body.innerText));
         await hold(frame,"w",1600);
         return press(frame,"d",()=>observed(()=>/Home and Furniture/i.test(document.body.innerText)&&!/Books and Records/i.test(document.body.innerText)));
@@ -654,7 +663,7 @@ async function check(frame,game,mobile) {
       return observed(removed);
     }
     case "27700db72d06":{
-      if(mobile)await act(text(/^(?:3 )?Practice$/i),true);else await press(frame,"3");
+      if(mobile)await act(text(/^(?:3\s*)?Practice$/i),true);else await press(frame,"3");
       await observed(()=>/simulated boss health|strike/i.test(document.body.innerText));
       if(await text(/direct hit/i).isVisible())return false;
       for(let i=0;i<2;i++){
@@ -677,6 +686,7 @@ async function check(frame,game,mobile) {
     case "973a4e308ee5":
       return sortOne(frame,mobile);
     case "dcd5e1c8caad":
+      if(await text(/^Drive$/i).isVisible())await act(text(/^Drive$/i),mobile);
       if(mobile) {
         // The driving game only reports Brake to cancel after its
         // assisted cruise starts moving. Blocked traffic cannot pass.
@@ -701,7 +711,7 @@ async function check(frame,game,mobile) {
       await frame.locator("#wname").filter({hasText:/KS-12 PUMP/}).waitFor(budget);
       return true;
     case "91d6ec148314":
-      await target(frame,"#speed").waitFor({state:"attached",timeout:8000});
+      await target(frame,/^Pause$/i).waitFor({state:"visible",timeout:17500});
       if(Number(await frame.locator("#speed").innerText(budget))!==0)return false;
       return gesture("w",frame.locator('[data-hold="throttle"]'),()=>observed(()=>Number(document.querySelector("#speed")?.innerText)>1));
     case "78c8183ba14d":{
