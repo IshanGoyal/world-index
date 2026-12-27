@@ -1,0 +1,26 @@
+name: Review attribution for Boston Drive
+on:
+  push:
+    branches: [review/boston-drive-source]
+permissions:
+  contents: read
+jobs:
+  public-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check public post metadata and the published game link
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request as u
+          post='2136599620835041622'
+          for url in ['https://cdn.syndication.twimg.com/tweet-result?id='+post+'&lang=en','https://api.fxtwitter.com/acoh64/status/'+post,'https://api.vxtwitter.com/acoh64/status/'+post,'https://publish.twitter.com/oembed?url=https://twitter.com/acoh64/status/'+post]:
+            try:
+              r=u.urlopen(url,timeout=10)
+              obj=json.loads(r.read(1000000))
+              data=obj.get("tweet",obj)
+              text=json.dumps(data)
+              name=data.get('author',data.get('user',{})).get('screen_name',data.get('user_screen_name'))
+              print("Source",url.split("/")[2], "post matches",post in text, "creator matches",name and name.lower()=='acoh64',"Boston" in text, "game", "Boston-Drive" in text or "boston-drive" in text,"likes",int(data.get("likes",data.get("favorite_count",-1))))
+            except Exception as e:print("Unavailable",url.split("/")[2],getattr(e,'code',0))
+          PY
