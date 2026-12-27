@@ -1,0 +1,24 @@
+name: Review ten gameplay scenes
+on:
+  push:
+    branches: [review/ten-scenes]
+    paths: [scripts/ten-scenes.cjs, .github/workflows/ten-scenes.yml]
+permissions:
+  contents: read
+jobs:
+  ten:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: [0,1,2,3,4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Capture review candidates
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/ten-scenes.cjs "${{ matrix.group }}"
