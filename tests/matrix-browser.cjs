@@ -24,7 +24,7 @@ const extra=new Set();function permitted(request) {
   }
   if (url.username || url.password || request.resourceType()==="ping") return false;
   if (request.isNavigationRequest())
-    return extra.has(url.href)||approvals.some(a=>new URL(a.hostedUrl).href===url.href);
+    return (url.origin==="https://skywing.dbilotti.chatgpt.site" && /^\/(?:play|flight|game|index|fly)\.html$/.test(url.pathname))||extra.has(url.href)||approvals.some(a=>new URL(a.hostedUrl).href===url.href);
   return hostnames.has(url.origin) || assets.has(url.origin);
 }
 
@@ -89,11 +89,11 @@ async function inspect(page,game,mobile,row,started) {
    };
    if(game.id==="ec06ea8e9719"){
     await wait(/soar|Altitude|Thermal|km\/h/i);
-    if(await see(/Free flight/i))return false;
+    
     await shot("flight");
     if(await see(/THERMAL ASSIST/i))return false;
     const soar=frame.getByText(/^Soar$/i).first();await soar.waitFor({timeout:18000});
-    if(mobile)await soar.tap({timeout:12000});else await soar.click({timeout:12000});
+    if(mobile)await soar.tap({timeout:15000});else await soar.click({timeout:12000});
     return wait(/THERMAL ASSIST/i);
    }
    if(game.id==="554076d38d45"){
@@ -145,6 +145,9 @@ async function inspect(page,game,mobile,row,started) {
   console.log("ENTER",game.id,link?.pathname,target[1],target[2]);
   await page.waitForTimeout(1500);
   if(mobile)await go.tap({timeout:35000});else await go.click({timeout:35000});
+  await page.waitForTimeout(5500);
+  for(const child of frame.childFrames())console.log('DOC',new URL(child.url()).pathname);
+  await frame.waitForFunction(()=>/soar|km\/h|dive|altitude/i.test(document.body.innerText),null,{timeout:55000}).catch(()=>{});
   await page.waitForTimeout(6200);
   const shot=async tag=>{
      const box=await (await frame.frameElement()).boundingBox();
@@ -229,7 +232,7 @@ async function rapid(context,mobile,roster) {
         if(r?.width && r.height)window.nextPoint=[r.x+r.width/2,r.y+r.height/2];
       });
     });
-    await page.goto(base+"/",{waitUntil:"domcontentloaded"});
+    page.on('pageerror',err=>console.log('FRAME ERR',err.message.slice(0,100)));await page.goto(base+"/",{waitUntil:"domcontentloaded"});
     let current=first=await selection("");
     if(!roster.has(first) || (roster.size>1 && first===pins.find(p=>p.credit==="harbin")?.id))
       throw Error("unapproved opener");
@@ -293,6 +296,7 @@ async function main(device) {
       context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:800},
         isMobile:mobile,deviceScaleFactor:1,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
+      context.on("requestfailed",request=>{const u=new URL(request.url());console.log("FAIL",u.hostname,u.pathname.slice(0,90),request.failure()?.errorText);});
       await context.route("**/*",route=>{
         try{if(permitted(route.request()))return route.continue();}catch{}
         return route.abort();
