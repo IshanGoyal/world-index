@@ -1,0 +1,20 @@
+name: Inspect the valley, town and Boston streets from play
+on:
+  push:
+    branches: [review/valley-and-street]
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Time real inputs in isolated creator frames
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          node tests/rate-dam.cjs desktop air
+          node tests/rate-boston.cjs desktop
