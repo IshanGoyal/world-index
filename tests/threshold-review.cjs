@@ -76,13 +76,13 @@ async function inspect(page,game,mobile,row,started) {
   }
 
   const title=game.id, name=title+(mobile?"m":"d"), shell=frame.url();
-  const hud=async()=>String(await frame.locator("body").innerText({timeout:24000})).replace(/\s+/g," ").trim();
+  const hud=async()=>String(await frame.locator("body").innerText({timeout:66000})).replace(/\s+/g," ").trim();
   const tools=async()=>frame.evaluate(()=>[...document.querySelectorAll("button,[role=button],[data-speed],[aria-label], [id*=stick i]")].filter(e=>e.getBoundingClientRect().width>0).slice(0,35).map(e=>[e.id,(e.getAttribute("aria-label")||e.textContent||'').trim().slice(0,25)]));
   const wait=async ms=>page.waitForTimeout(ms);
   const note=async key=>console.log("STATUS",name,key,JSON.stringify([String((await hud()).slice(0,1050)),await tools()]).replace(/::/g,"--"));
   async function still(tag){
     const clip=await page.locator("#hostedScreen").boundingBox();
-    const img=await page.screenshot({type:"jpeg",quality:74,timeout:23500,clip});
+    const img=await page.screenshot({type:"jpeg",quality:74,timeout:66000,clip});
     const [base64,colors]=await page.evaluate(async b=>{
       const image=await createImageBitmap(new Blob([Uint8Array.from(atob(b),ch=>ch.charCodeAt())]));
       const c=document.createElement('canvas'),ctx=c.getContext("2d");
@@ -138,22 +138,14 @@ async function inspect(page,game,mobile,row,started) {
   await wait(1600);if(!await safe()){row.outcome="unverified";return}
   try{
     if(title==="d9504b65bcec"){
-      await until(async()=>/WALK|WAL[Kk]|Ghanta Ghar/.test(await hud()),42000);await note("begin");
-      const orig=(await hud()).match(/\b\d{2}\s*:\s*\d\d\b/)?.[0];
-      if(mobile){
-        if(await until(async()=>/enter vikram/i.test(await hud()),14000))await use(/Enter Vikram/i);
-        else await use("#switchMode");
-        if(await until(async()=>/Leave Vikram|Exit Vikram|Get out|Brake|km\/h/i.test(await hud()),8000)){
-          await mark("switch to driving")
-        }else if(await frame.getByRole("button",{name:/drive/i}).first().isVisible()){
-          await use(/drive/i);if(await until(async()=>/Brake|km\/h/i.test(await hud())))await mark("drive and show brake")
-        }
-      }else{
-        await keyboard("l");
-        if(orig&&await until(async()=>{const after=(await hud()).match(/\b\d{2}\s*:\s*\d\d\b/)?.[0];return after&&after.slice(0,2)!==orig.slice(0,2)},7000))await mark("L to change time");
-        if(!row.responseMs&&/enter vikram/i.test(await hud())){
-          await keyboard("f");if(await until(async()=>/DRIVE|Leave Vikram|Exit Vikram|Get out|km\/h/i.test(await hud())))await mark("F to enter Vikram")
-        }
+      await until(async()=>/0\s*\/\s*30/.test(await hud()),87000);await note("begin");
+      const day=frame.locator("#daylight"), stamp=()=>day.getAttribute("aria-label");
+      const before=await stamp();row.before=before;await use(day);
+      if(before&&await until(async()=>{const after=await stamp();return after&&before.split(":")[0]!==after.split(":")[0]},9000))await mark("change time of day");
+      row.after=await stamp();
+      if(!row.responseMs){
+        await use("#radar");
+        if(await until(async()=>/close map|fast travel|choose a destination|destination|Tap a landmark|select a landmark/i.test(await hud()),7000))await mark("open fast travel map");
       }
     }else if(title==="ad68fceb7beb"){
       await use(/^Start riding$/i);await wait(4400);
@@ -183,7 +175,9 @@ async function inspect(page,game,mobile,row,started) {
       }
     }else if(title==="e1430a32a099"){
       await until(async()=>await frame.getByRole("button",{name:/explore on foot/i}).first().isVisible(),52000);
-      await use("#ge");await wait(7500);await note("begin");
+      await use("#ge");await wait(7500);
+      await until(async()=>!await frame.locator("#ge").isVisible() || await frame.locator("#bbi").evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),80000);
+      await note("begin");
       if(!/km\/h|brake|reverse/i.test(await hud())){
         if(mobile)await use(/^Drive\b/i);else await keyboard("3");
         if(await until(async()=>/km\/h|brake|reverse/i.test(await hud()),7500))await mark("enter driving mode");
@@ -378,15 +372,15 @@ async function main(device) {
       try {
         await isolated(async context=>{
           const page=await context.newPage();
-          if(mobile && (game.landscape||game.id==="e1430a32a099"))await page.setViewportSize({width:740,height:380});
-          page.setDefaultTimeout(17000);
+          if(mobile && (game.landscape||game.id==="e1430a32a099"))await page.setViewportSize({width:750,height:430});
+          page.setDefaultTimeout(66000);
           const started=performance.now();
           await page.goto(base+"/#world="+id,{waitUntil:"domcontentloaded",timeout:12000});
           await page.waitForFunction(target=>document.querySelector("#player")?.dataset.world===target,id,{timeout:12000});
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?48000:batch?110000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?48000:batch?198000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";

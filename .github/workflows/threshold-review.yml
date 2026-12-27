@@ -1,4 +1,4 @@
-name: Exercise waterfront start prompts and the curb inspection button
+name: Measure city travel controls
 on:
   push:
     branches: [review/threshold-worlds-dec27]
@@ -11,9 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {device: desktop, game: 'ad68fceb7beb'}
-          - {device: touch, game: 'ad68fceb7beb'}
-          - {device: desktop, game: 'dcd5e1c8caad'}
+          - {device: touch, game: 'e1430a32a099'}
+          - {device: desktop, game: 'e1430a32a099'}
+          - {device: touch, game: 'd9504b65bcec'}
+          - {device: desktop, game: 'd9504b65bcec'}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
