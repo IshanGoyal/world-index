@@ -960,7 +960,7 @@ const LiveTour = (() => {
       if (pool.length > 1) pool = pool.filter(g => g.id !== lastId);
       // The home shuffle can rank unseen starters. Its pick must still be
       // a member of this draw, including after a late health update.
-      const choice = options.chooseOpener?.(pool.map(game => game.id), sample, last);
+      const choice = options.chooseOpener?.(pool.map(game => game.id), sample, last, seen.size);
       const game = pool.find(g => g.id === choice) ?? pool[Math.floor(sample * pool.length)];
       seen.add(game.id);
       return { game, saved: JSON.stringify({ seen: [...seen], last: game.id }) };

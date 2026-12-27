@@ -59,6 +59,7 @@ async function checkOpeners(context,touch) {
     const cycle = [];
     for (let i = 0; i < expected.length; i++) {
       const name = await arrival(context);
+      if(cycle.length<5 && expected.length>5)assert.notEqual(name,nefu.name);
       assert.notEqual(name, previous, "Consecutive opening " + name);
       cycle.push(name);
       previous = name;
@@ -123,6 +124,9 @@ async function checkDirectory(context, touch) {
   assert.equal(await original.getAttribute("href"), tour.find(w => w.name === selected).url);
   const act = selector => touch ? page.locator(selector).tap() : page.locator(selector).click();
   const sizes = touch ? [[320,568],[360,780],[375,667],[430,932],[667,375],[768,1024],[320,568],[844,390],[390,844]] : [[1024,768],[1280,800],[1440,900],[1536,768],[2048,1029]];
+  const top=()=>page.locator(".shelf").first().locator(".gallery button")
+    .evaluateAll(nodes=>nodes.slice(0,5).map(n=>n.dataset.world));
+  let originalTop;
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     await header(page, touch, false);
@@ -131,6 +135,11 @@ async function checkDirectory(context, touch) {
     await page.locator("#directory").waitFor();
     await header(page, touch, true);
     await directoryTools(page);
+    const currentTop=await top();
+    assert.equal(currentTop.length,5);
+    assert(!currentTop.includes(nefu.id));
+    originalTop??=currentTop;
+    assert.deepEqual(currentTop,originalTop,"opening the directory or resizing reshuffled it");
     assert.deepEqual(await page.locator("main").evaluate(e=>{
       const {x,y,width,height}=e.getBoundingClientRect();
       return {x,y,width,height};
@@ -162,6 +171,14 @@ async function checkDirectory(context, touch) {
     await page.locator("#directory").waitFor({ state: "hidden" });
   }
   assert(panoramas>0,"Directory did not request the panorama");
+  await page.reload();
+  await page.locator("#retry").waitFor({state:"visible"});
+  await act("#leave");
+  const next=await top();
+  assert.notEqual(next[0],originalTop[0],"the first game repeated");
+  const available=await page.locator(".shelf").first().locator(".gallery button").count();
+  assert.equal(next.filter(id=>originalTop.includes(id)).length,Math.max(0,10-(available-1)));
+  await act("#close");
   await act("#leave");
   const query = page.locator("#query");
   const results = page.locator("#results [data-world]");

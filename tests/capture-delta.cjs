@@ -33,3 +33,26 @@ test("reject executable, ambiguous or malformed catalog snapshots",()=>{
     'const catalog = {"worlds":[{"id":"abcdef123456"},{"id":"abcdef123456"}],"featured":[]};'
   ]) assert.throws(()=>parseCatalog(source));
 });
+
+test("a large intake is covered exactly once in bounded batches",()=>{
+  const {batches}=require("../scripts/capture-delta.cjs");
+  const list=Array.from({length:170},(_,i)=>i);
+  const groups=batches(list);
+  assert.equal(groups.length,9);
+  assert(groups.every(g=>g.length<=20));
+  assert.deepEqual(groups.flat(),list);
+  assert.deepEqual(batches([]),[]);
+});
+
+test("weekly review rotates through recent missing images and skips ineligible titles",()=>{
+  const {retry}=require("../scripts/capture-delta.cjs");
+  const latest="2026-12-27";
+  const worlds=Array.from({length:18},(_,i)=>({id:i.toString().padStart(12,"0"),added:latest,url:"https://example.com/"+i}));
+  const data={latest,featured:[],worlds:[...worlds,{...worlds[0],id:"578a079f09ec"},
+    {id:"old",added:"2026-12-25"},{id:"held",added:latest,status:"paused"},
+    {id:"r",added:latest,contentAdvisory:"Violence"}]};
+  const visits=[0,1,2].map(w=>retry(data,w));
+  assert(visits.every(v=>v.length===8 && v.every(x=>x.slow)));
+  assert.deepEqual([...new Set(visits.flat().map(w=>w.id))],worlds.map(w=>w.id));
+  assert.deepEqual(retry({...data,worlds:[]},0),[]);
+});

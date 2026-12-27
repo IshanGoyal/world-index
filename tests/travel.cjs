@@ -297,3 +297,58 @@ test("hinting Back neither consumes history nor changes the reserved shuffle",()
   assert.equal(trip.back(),"a");
   assert.equal(trip.peekBack(),undefined);
 });
+
+test("gallery rotates first five across visits, includes arrivals and preserves filtered order",()=>{
+  const store=new Map();
+  const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+  const campus={id:"d732d04c8f02"};
+  const worlds=[campus,...Array.from({length:14},(_,i)=>({id:String(i),added:i<5?"today":"before"}))];
+  const byId=items=>items.map(w=>w.id);
+  const original=byId(worlds);
+  let last=[];
+  for(let visit=0;visit<32;visit++){
+    const gallery=Travel.gallery(storage,"today",()=>0.25);
+    const prior=store.get("tabtourist.gallery.v1.desktop");
+    gallery("desktop",[campus,worlds[1]],true);
+    assert.equal(store.get("tabtourist.gallery.v1.desktop"),prior);
+    const all=gallery("desktop",worlds);
+    assert.deepEqual(new Set(all),new Set(worlds));
+    assert.equal(all.length,worlds.length);
+    const first=all.slice(0,5);
+    assert(!first.includes(campus));
+    assert(first.every(w=>!last.includes(w)));
+    assert(first.some(w=>w.added==="today") || worlds.every(w=>w.added!=="today" || last.includes(w)));
+    const subset=worlds.filter((_,i)=>i%2);
+    assert.deepEqual(gallery("desktop",subset),all.filter(w=>subset.includes(w)));
+    assert.deepEqual(gallery("desktop",worlds),all);
+    assert.deepEqual(byId(worlds),original);
+    last=first;
+  }
+});
+
+test("gallery handles tiny touch lists, unavailable storage and changed approvals",()=>{
+  const worlds=ids.map(id=>({id}));
+  const denied={getItem(){throw Error("blocked")},setItem(){throw Error("blocked")}};
+  const gallery=Travel.gallery(denied,"today",()=>0);
+  assert.deepEqual(gallery("touch",[]),[]);
+  assert.deepEqual(gallery("touch",[worlds[0]]),[worlds[0]]);
+  assert.deepEqual(gallery("touch",worlds.slice(1)),worlds.slice(1));
+  const saved=new Map();
+  const storage={getItem:k=>saved.get(k)??"broken",setItem:(k,v)=>saved.set(k,v)};
+  const first=Travel.gallery(storage,"today",()=>0)("touch",worlds);
+  const next=Travel.gallery(storage,"today",()=>0)("touch",worlds);
+  assert.notEqual(first[0],next[0]);
+  assert.equal(saved.size,1);
+  assert.deepEqual(Travel.gallery(storage,"today",()=>0)("desktop",worlds),first);
+});
+
+test("NEFU stays available after the first five automatic draws and as a fallback",()=>{
+  const id="d732d04c8f02";
+  const pool=[id,"a","b","c","d","e","f"];
+  const mix=Travel.mixer(new Map(pool.map(x=>[x,{}])),{pins:[id],canPrime:()=>true});
+  for(let i=0;i<=5;i++){
+    assert.equal(mix.next(pool,0,[],i),i<5?"a":id);
+    assert.equal(mix.opener(pool,0,null,i),i<5?"a":id);
+    assert.equal(mix.next([id],0,[],i),id);
+  }
+});
