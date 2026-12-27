@@ -17,19 +17,22 @@
   <script src="src/hosted-list.js" defer></script>
   <script src="src/device-passes.js" defer></script>
   <script src="src/creator-mirror.js" defer></script>
-  <script src="src/player.js" defer fetchpriority="high" data-launch></script>
+  <script src="src/player.js" defer fetchpriority="high"></script>
   <script src="data/catalog.js" defer fetchpriority="high"></script>
   <script src="src/search.js" defer></script>
   <script src="src/telemetry.js" defer></script>
-  <script src="play/art.js" defer></script>
+  <script src="src/models.js" defer></script>
   <script src="src/hosted.js" defer fetchpriority="high"></script>
+  <script src="src/ranking.js" defer></script>
+  <script src="src/places.js" defer></script>
+  <script src="src/globe.js" defer></script>
   <script src="play/play.js" defer fetchpriority="high"></script>
 </head>
 <body>
   <noscript>Enable JavaScript to play Tab Tourist.</noscript>
   <dialog id="player" aria-label="Tab Tourist player">
     <header>
-      <button id="leave" aria-controls="directory" aria-expanded="false" aria-label="Search worlds and open passport" title="Explore worlds (Esc)">
+      <button id="leave" aria-controls="directory" aria-expanded="false" aria-label="Search worlds" title="Explore worlds (Esc)">
         <span class="brandArt"><img src="play/art/brand.webp" alt="Tab Tourist" width="660" height="134"></span>
         <span data-icon="down"></span>
       </button>
@@ -80,13 +83,6 @@
     </main>
     <section id="directory" aria-label="World directory" hidden>
       <div id="tools">
-        <nav>
-          <button id="worldsTab" aria-pressed="true"><span data-icon="world"></span>Worlds</button>
-          <button id="arcadeTab" aria-pressed="false"><span data-icon="gamepad"></span>Arcade</button>
-          <button id="passportTab" aria-pressed="false"><span data-icon="book"></span>Passport</button>
-          <a id="atlas" href="catalog.html#map" target="_blank" rel="noopener noreferrer" aria-label="World map (opens in a new tab)" title="World map (opens in a new tab)" data-icon="map"></a>
-          <button id="info" aria-label="Controls and credits" aria-controls="about" title="Controls and credits" data-icon="info"></button>
-        </nav>
         <div id="finder">
           <div class="field">
             <span data-icon="search"></span>
@@ -97,8 +93,30 @@
             <button id="accept" aria-label="Accept suggestion" tabindex="-1" hidden><kbd>Tab</kbd></button>
             <button id="reset" aria-label="Clear search" data-icon="x" hidden></button>
           </div>
-          <button class="icon" id="tune" data-icon="sliders" aria-expanded="false" aria-controls="filters" aria-label="Filters" title="Filters"></button>
         </div>
+        <select id="model" aria-label="Built with">
+          <option value="">Built with</option>
+          <option value="claude">Claude</option>
+          <option value="gpt">GPT</option>
+          <option value="gemini">Gemini</option>
+        </select>
+        <button id="source" aria-pressed="false">Open source</button>
+        <button id="views" class="sort" aria-pressed="true" title="All-time X post views"><span>X views</span></button>
+        <button id="trending" class="sort" aria-pressed="false" title="Views in the last 24 hours"><span>Trending</span></button>
+        <div id="globe">
+          <button id="atlas" aria-label="Explore globe" aria-expanded="false" aria-controls="planet" data-icon="world"></button>
+          <dialog id="planet" aria-label="World globe" hidden>
+            <button id="closeGlobe" aria-label="Close globe" title="Close globe (Esc)" data-icon="x" hidden></button>
+            <canvas width="640" height="640" tabindex="0" aria-label="Choose a city with the arrow keys and press Enter to play, drag to rotate, use plus or minus to zoom, or tap a pin"></canvas>
+            <output id="pinLabel" hidden></output>
+            <div class="zoomControls">
+              <button id="zoomOut" aria-label="Zoom out" title="Zoom out (−)" disabled>−</button>
+              <button id="zoomReset" aria-label="Reset globe zoom" title="Reset zoom (0)" disabled>1×</button>
+              <button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+            </div>
+          </dialog>
+        </div>
+        <button id="tune" hidden aria-expanded="false"></button>
       </div>
       <div id="filters" hidden>
         <button data-scope="live" aria-pressed="false">Play here<span id="playHereCount"></span><span id="playHereMatches" hidden></span></button>
@@ -112,20 +130,11 @@
         <div id="results" role="listbox" aria-label="Worlds" tabindex="-1"></div>
         <footer>
           <span id="status" role="status"></span>
-          <button id="clearPass" hidden>Clear stamps</button>
+          <a href="https://github.com/IshanGoyal/world-index/tree/main/play#artwork" target="_blank" rel="noopener noreferrer">Credits</a>
+          <a id="original" hidden target="_blank" rel="noopener noreferrer">Original world</a>
+          <a id="credits" hidden target="_blank" rel="noopener noreferrer">Game credits</a>
+          <span id="liveHint" hidden></span>
         </footer>
-      </div>
-      <div id="about" hidden>
-        <button id="back" class="icon" aria-label="Back to directory" data-icon="back"></button>
-        <h2 id="gameName"></h2><p id="maker"></p><p id="liveHint"></p>
-        <p class="keyboard">Hold Tab to keep jumping. Tap once for a random unvisited world. Shift+Tab goes back. Esc opens the directory.</p>
-        <p class="phoneNote">Tap Next world to shuffle through featured worlds with touch controls.</p>
-        <p>Find puzzles and quick games in Arcade. Search Worlds to find a game in either collection.</p>
-        <p>Resume keeps your place. Changing worlds restarts the game.</p>
-        <p>If a game uses Tab, choose Next world. Random and diagonal arrows open original sites in a new tab. Only the five games that confirm startup can earn passport stamps.</p>
-        <div><a id="original" target="_blank" rel="noopener noreferrer">Original world</a>
-        <a id="credits" target="_blank" rel="noopener noreferrer">Credits</a></div>
-        <p>Under the Street, Cargo Ship Crane Operator, Grip School (made with Astra), Road Zipper and Bay Pilot by Jared Friedman, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Thumbnails cropped to fit. Map data © OpenStreetMap contributors. <a href="https://github.com/IshanGoyal/world-index/tree/main/play#artwork" target="_blank" rel="noopener noreferrer">Artwork credits</a>. Illustrated covers are original travel posters, separate from game screenshots.</p>
       </div>
     </section>
     <div id="notice" role="status" hidden></div>

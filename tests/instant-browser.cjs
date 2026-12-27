@@ -97,12 +97,11 @@ async function check(browser, budget) {
   const page = await context.newPage();
   page.setDefaultTimeout(60000);
   const passport = () => page.evaluate(() => JSON.parse(localStorage.getItem("tabtourist.passport.v1") || "[]"));
-  const stamps = [];
   let phase = "navigation";
   try {
     assert(worlds.length >= 3, "Need two consecutive switches to verify staging");
     // Include the wraparound. The opener must work both cold and as a
-    // prepared destination without creating a duplicate passport stamp.
+    // prepared destination.
     const stops = large ? [...worlds, worlds[0]] : worlds.slice(0, 1);
     let keyAt = performance.now(), wall = Date.now();
     await page.goto(root + "#world=" + stops[0].id, {waitUntil:"domcontentloaded"});
@@ -134,7 +133,7 @@ async function check(browser, budget) {
         assert.equal(await page.locator("iframe").count(), 2);
         assert(await screen.evaluate(el => document.activeElement === el), "standby stole game focus");
         assert.equal(await child.evaluate(() => document.hasFocus()), false);
-        assert.deepEqual(await passport(), stamps, "a hidden world earned a stamp");
+        assert.equal(await page.locator("#player").getAttribute("data-world"), stops[i-1].id, "standby replaced the active world");
         assert.equal(await child.evaluate(() => window.tourTestFrames), 0);
         phase = "Tab to " + world.credit;
         keyAt = performance.now();
@@ -173,9 +172,7 @@ async function check(browser, budget) {
         await doc.dispose();
         await staged.dispose();
       }
-      if (stamps.includes(world.id)) stamps.splice(stamps.indexOf(world.id),1);
-      stamps.unshift(world.id);
-      assert.deepEqual(await passport(), stamps);
+      assert.deepEqual(await passport(), [], "playback wrote a retired passport stamp");
       phase = "using controls in " + world.credit;
       if(staged) {
         // Readback happens after the switch timer stops. Give software
@@ -192,23 +189,21 @@ async function check(browser, budget) {
         peakFrames: await page.evaluate(() => tourTest.peak), control: controls[world.credit]}));
     }
     if (large) {
-      phase = "session cover";
+      phase = "directory resume";
       const last = stops.at(-1);
       assert.equal(await page.evaluate(() => !!document.pointerLockElement), false,
         "arriving by keyboard captured the mouse");
       await page.locator("#leave").click();
       await page.locator("#directory").waitFor({state:"visible",timeout:10000});
-      const card = page.locator('.tile[data-world="' + last.id + '"] img');
-      await card.waitFor();
-      await page.locator('.tile[data-world="' + last.id + '"] img[data-session]')
-        .waitFor({state:"attached", timeout:3000}).catch(() => {});
-      // A renderer may discard its framebuffer before capture. In that case
-      // the approved local cover must remain populated.
-      const cover = await card.evaluate(img => ({
-        session:img.hasAttribute("data-session"), width:img.naturalWidth, height:img.naturalHeight,
-      }));
-      assert(cover.width >= 200 && cover.height >= 100, "empty cover");
-      console.log("Directory cover", last.credit, JSON.stringify(cover));
+      const current = page.locator('#results [aria-current="true"]');
+      await current.waitFor();
+      assert.equal(await current.getAttribute("data-world"), last.id);
+      assert.equal(await current.locator(".resumeLabel").innerText(), "Resume");
+      const activeFrame = await screen.elementHandle();
+      await current.click();
+      await screen.waitFor();
+      assert(await activeFrame.evaluate(el => el === document.querySelector("#screen iframe")),
+        "resuming from the list replaced the active game");
       const warm = report.slice(1).sort((a,b) => a-b);
       observed.sort((a,b)=>a-b);
       const median = values=>(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2;

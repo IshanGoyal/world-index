@@ -11,7 +11,8 @@ function playerCatalog(source) {
     const evidence = w.evidence?.url;
     return {id, name, url, maker, repo, post, terms, country, place, modes, phone, multi,
       model, summary, controls, added, status, unconfirmed, interstitial, contentAdvisory,
-      imageSource: w.imageSource ? true : undefined,
+      imageSource:w.imageSource ? true : undefined,
+      center:w.center,
       license: w.license ? {spdx:w.license.spdx} : undefined,
       evidence: evidence && ![url,repo,post].includes(evidence) ? {url:evidence} : undefined};
   });
