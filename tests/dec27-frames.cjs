@@ -43,12 +43,24 @@ async function visit(i,rules) {
     if(f.url()!==site.href){row.failed="frame";return}
     await f.waitForLoadState("domcontentloaded",{timeout:3200}).catch(()=>{});await pause(2100);
     async function state(){
-      const {canvas,menu,account,loading,blocked,loadError}=await f.evaluate(inspect);
+      let {canvas,menu,account,loading,blocked,loadError}=await f.evaluate(inspect);
+      if(i===0&&account&&canvas&&!loadError&&f.url()===site.href){
+        const flags=await f.evaluate(()=>{
+          const shown=e=>{const b=e.getBoundingClientRect();return b.width&&b.height&&b.bottom>0&&b.right>0&&b.left<innerWidth&&b.top<innerHeight&&e.checkVisibility({opacityProperty:true,visibilityProperty:true})};
+          const fields=[...document.querySelectorAll("input:not([type=hidden]),textarea,[contenteditable=true],form")].filter(shown);
+          const map=e=>e.tagName==="INPUT"&&["text","search"].includes(e.type)&&!e.form&&/^place or km code$/i.test(e.placeholder);
+          const warning=/password|sign ?in|sign ?up|log ?in|nickname|username|your (?:name|email)|account|wallet|captcha|access denied|security checkpoint|forbidden/i.test(document.body.innerText);
+          return {fields:fields.length,map:fields.filter(map).length,warning};
+        });
+        row.fieldCheck=flags;
+        if(flags.fields===1&&flags.map===1&&!flags.warning){account=false;blocked=false}
+      }
       return {canvas,menu,account,loading,blocked,loadError,title:(await f.title()).slice(0,90),text:account?undefined:(await f.locator("body").innerText()).replace(/\s+/g," ").slice(0,1300)};
     }
-    row.before=await state(); if(row.before.blocked)return;
+    const siteStill=()=>{const u=new URL(f.url());return u.origin===site.origin&&u.pathname===site.pathname&&u.search===site.search};
+    row.before=await state(); if(row.before.blocked){await pause(4200);row.settled=await state();if(row.settled.blocked)return;}
     const shot=async(label)=>{
-      if(f.url()!==site.href||(await state()).blocked)return; const frame=await p.screenshot({type:"jpeg",quality:42,timeout:12000}).catch(()=>null); if(!frame)return;
+      if(!siteStill()||(await state()).blocked)return; const frame=await p.screenshot({type:"jpeg",quality:42,timeout:12000}).catch(()=>null); if(!frame)return;
       const data=frame.toString('base64');
       for(let j=0;j<data.length;j+=6800)console.log("SCENE "+i+" "+label+" "+(j/6800)+" "+data.slice(j,j+6800));
     };
@@ -60,7 +72,7 @@ async function visit(i,rules) {
        if(dx||dy)for(let j=1;j<=8;j++){await pause(70);await send("touchMove",x+dx*j/8,y+dy*j/8)}
        await pause(duration);await send("touchEnd");
     };
-    const act=el=>touch?el.tap({timeout:5000}):el.click({timeout:5000});
+    const act=el=>touch?el.tap({timeout:10000}):el.click({timeout:10000});
     const holdButton=async(text,ms)=>{
       const button=f.getByText(text,{exact:true}).first();
       const b=await button.boundingBox();if(!b)return;
@@ -68,46 +80,91 @@ async function visit(i,rules) {
     };
 
     const labels=()=>f.locator('button:visible,[role="button"]:visible').evaluateAll(els=>els.map(e=>[e.innerText?.trim()?.slice(0,50),e.ariaLabel?.slice(0,42),e.id?.slice(0,45)]).slice(0,32));
-    const okay=async()=>f.url()===site.href&&!(await state()).blocked;
+    const okay=async()=>siteStill()&&!(await state()).blocked;
     const safe=async el=>await el.isVisible()&&await el.evaluate(e=>!e.closest('a,form')&&!e.form&&!e.hasAttribute('form')&&!e.hasAttribute('href'));
-    await pause(3500);
-    row.ready=await state();if(!await okay())return;
-    row.labels=await labels();
-    await shot("before");
-    const start=f.getByRole("button",{name:/^(play|enter|play now|start|play game|start game|start driving|enter city|explore|begin|begin siege|launch game|start siege|start battle|play solo|free roam|single player|enter kansas city|drive|free drive|start tour|explore on foot)$/i}).first();
-    if(await okay()&&await safe(start)){row.start=await start.innerText();await act(start);await pause(4200);await shot('entered')}
-    for(let i=0;i<6;i++){const r=await state();if(!r.loading||r.blocked)break;await pause(2100)}
-    row.active=await state();if(!await okay())return;
-    row.controls=await labels();
-    if(!row.active.canvas)return;
-    const surface=f.locator('canvas:visible').first();
-    if(!await safe(surface))return;
-    await shot("idle");
-    if(!await okay())return;
-    if(!touch){
-       const shell=await f.frameElement();await shell.focus();await shell.dispose();
-       row.input="W";await holdKey("w",3100);
-    }else{
-       const gas=f.getByRole("button",{name:/^(accelerate|gas|throttle|forward|move forward|drive forward|▲|↑|walk forward|up)$/i}).first();
-       if(await safe(gas)){
-         const b=await gas.boundingBox();if(!b)return;
-         row.input="throttle";await holdTouch(b.x+b.width/2,b.y+b.height/2,3200)
-       }else{
-         const b=await surface.boundingBox();if(!b||b.width<250||b.height<230)return;
-         const x=b.width*.23,y=b.height*.75;
-         await surface.tap({position:{x,y},trial:true,timeout:1300});
-         if(!await okay())return;
-         row.input="drag";await holdTouch(b.x+x,b.y+y,2400,6,-80);
+    const interact=async el=>{
+      if(!await okay()||!await el.isVisible())return false;
+      const valid=await el.evaluate(e=>{
+         if(e.closest("form")||e.form||e.hasAttribute('form'))return false;
+         const link=e.closest("a[href]");
+         return !link||(!link.target&&link.origin===location.origin&&link.pathname===location.pathname&&link.search===location.search&&link.hash);
+      });
+      if(!valid)return false;
+      await act(el);return true;
+    };
+    const list=async()=>f.locator('a[href]:visible,button:visible,[role="button"]:visible').evaluateAll(els=>els.map(e=>[e.innerText?.trim()?.slice(0,65),e.ariaLabel?.slice(0,45),e.id?.slice(0,35),e.tagName,e.pathname?.slice(0,65),e.hash?.slice(0,65)]).slice(0,28));
+    await pause(3000);row.ready=await state();if(!await okay())return;
+    row.labels=await list();
+
+    const choose=async(name)=>{
+      for(const sel of [f.getByRole("button",{name}).first(), f.getByText(name).first()]){
+        if(await interact(sel))return true;
+      }
+      return false;
+    };
+    const look=async()=>{
+       const b={x:(touch?390:640)*.62,y:(touch?844:360)*.43};
+       const target=await f.evaluate(({x,y})=>{const n=document.elementFromPoint(x,y);return !!n&&!n.closest("a,form,input,button,textarea,select,[role='button']")},b);
+       if(!target||!await okay())return false;
+       if(touch)await holdTouch(b.x,b.y,420,-120,5);
+       else{
+         await p.mouse.move(b.x,b.y);await p.mouse.down();await p.mouse.move(b.x-125,b.y,{steps:8});await p.mouse.up();
        }
+       return true;
+    };
+    if(i===1){
+       row.start=await interact(f.locator('#cover-explore'));
+       await pause(2100);if(!await okay())return;
+       row.active=await state();row.controls=await list();await shot("entered");
+       if(!row.start)return;
+       if(await choose(/^Harrison Boulevard\b/i))row.place="Harrison";
+       else if(await choose(/^(Kansas City|Kauffman Stadium|Harrison|Ewing.s home|Farmhouse|Kauffman Center|The farm|19[12]\d .{0,20}(?:Missouri|Kansas))/i))row.place="Landmark";
+       await pause(4600);
+       for(let j=0;j<10;j++){const s=await state();if(s.blocked)return;if(s.canvas&&!s.loading&&!s.text.includes("Opening the view"))break;await pause(1100)}
+       row.idle=await state();row.views=await list();await shot("idle");if(!await okay())return;
+       row.input=await look()?"drag":null;
+       await pause(1400);row.after=await state();await shot("after");if(!await okay())return;
+       if(touch)row.secondary=await choose(/^(?:All views|Show all views|Views|All places|Free walk|Walk freely)\b/i);
+       else {const el=await f.frameElement();await el.focus();await el.dispose();row.secondary="V";await p.keyboard.press("v")}
+       await pause(1600);row.more=await state();row.picks=await list();await shot("views");
+       if(!await okay())return;
+       if(await choose(/^(Kauffman Stadium|Harrison Boulevard|Kauffman Center|The farm|The ballpark|The barn|The front door)\b/i)){
+          await pause(3200);row.changed=await state();await shot("new");
+       }
+       return;
     }
-    await pause(500);row.after=await state();await shot("after");
-    if(!touch&&await okay()){
-      row.secondary="A";await holdKey("a",1850);await pause(200);row.left=await state();await shot("left");
+
+    if(i===0){
+      const start=f.getByText(/^Free drive$/i).first();
+      for(let j=0;j<25;j++){
+        if(!await okay())return;
+        const status=await state();
+        if(!status.loading&&(!status.text.includes("Loading Kitwe")||await start.isVisible()))break;
+        await pause(1550);
+      }
+      row.mode=await state();row.options=await list();
+      await shot("ready");
+      row.start=await choose(/^Free drive\b/i);
+      await pause(3200);if(!await okay())return;
+      row.active=await state();row.controls=await list();await shot("entered");
+      if(!row.active.canvas)return;
+      if(touch){
+         const go=f.getByText("↑",{exact:true}).first();
+         if(await safe(go)){
+           const b=await go.boundingBox();
+           if(b){row.input="up";await holdTouch(b.x+b.width/2,b.y+b.height/2,5000)}
+         }
+      }else{
+         const el=await f.frameElement();await el.focus();await el.dispose();row.input="W";await holdKey("w",5600)
+      }
+      await pause(250);row.after=await state();await shot("after");
+      if(!await okay())return;
+      row.camera=await choose(/^Camera$/i);await pause(1000);row.next=await state();await shot("camera");
     }
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
 }
 (async()=>{
   const rules=(await Promise.all(["cdn.jsdelivr.net","unpkg.com","esm.sh","fonts.gstatic.com","fonts.googleapis.com","cdnjs.cloudflare.com","threejs.org"].map(hostRule))).filter(Boolean);
-  await visit(["kopala","kansas","castle"].indexOf(process.argv[3]),rules);
+  for (const i of [1,0])await visit(i,rules);
 })();
