@@ -72,11 +72,16 @@ async function verify(batch,device,rules,emit,visit=scan){
  async function worker(){
    while(next<batch.jobs.length){
      const {game,lines}=batch.jobs[next++];
-     const row={id:game.id,lines,device,known:!!game.known,state:"setup"};
-     try{await visit(game,device==="touch",rules,null,row)}
-     catch{row.incomplete=true}
-     row.outcome=outcome(row);
-     emit(row);
+     for(let attempt=1;attempt<=2;attempt++){
+       const row={id:game.id,lines,device,known:!!game.known,state:"setup",attempt};
+       try{await visit(game,device==="touch",rules,null,row)}
+       catch{row.incomplete=true}
+       row.outcome=outcome(row);
+       // Retry startup failures once. Never repeat an input or a refusal.
+       if(attempt===1 && !row.document && !row.http && ["dns","timeout","inconclusive"].includes(row.outcome))continue;
+       emit(row);
+       break;
+     }
    }
  }
  await Promise.all([worker(),worker()]);

@@ -30,48 +30,55 @@ async function observe(frame){
 function blockedState(state){
  return state.account?"account":state.loadError?"graphics":"blocked";
 }
-async function exercise(frame,game,mobile){
+async function exercise(frame,game,mobile,report={},pause=wait){
  const control=intakeControl(game,mobile);
  if(!control||frame.url()!==game.url)return false;
  const page=frame.page();
+ report.phase="ready";
  if(control==="exit-car"){
-   const exit=frame.locator("button#getOut").filter({hasText:/Get out/i});
-   const enter=frame.locator("#walkPanel #walkLabel").filter({hasText:/^Get in$/i});
-   await frame.locator("#boot").waitFor({state:"hidden",timeout:105000});
+   const exit=frame.getByText(/^Get out$/i).first();
+   const enter=frame.getByText(/^Get in$/i).first();
+   await exit.waitFor({state:"visible",timeout:100000});
+   // A transparent loading layer can linger after the city appears.
+   await frame.waitForFunction(()=>!/\d\s*%/.test(document.body.innerText),null,{polling:1000,timeout:48000});
    if(!(await exit.isVisible())||await enter.isVisible())return false;
    const state=await observe(frame);
    if(state.blocked||!state.canvas||frame.url()!==game.url)return false;
-   if(mobile)await exit.tap({timeout:12000});
-   else {
-     const host=await frame.frameElement();
-     try{await host.focus()}finally{await host.dispose()}
+   report.phase="leave-car";
+   if(mobile){
+     const b=await exit.boundingBox();
+     if(!b)return false;
+     await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);
+   }else{
+     const b=await frame.locator("canvas:visible").first().boundingBox();
+     if(!b)return false;
+     await page.mouse.click(b.x+b.width/2,b.y+b.height/2);
      await page.keyboard.press("e");
    }
-   await enter.waitFor({state:"visible",timeout:12000});
+   report.phase="walking";
+   await enter.waitFor({state:"visible",timeout:20000});
    return frame.url()===game.url&&!(await exit.isVisible());
  }
- const pedal=frame.getByRole("button",{name:/^Pedal$/i});
- await frame.getByText(/Opening the valley/i).first().waitFor({state:"hidden",timeout:13000});
- await pedal.tap({trial:true,timeout:4200});
+ const pedal=frame.getByText(/^Pedal$/i).first();
+ await pedal.waitFor({state:"visible",timeout:22000});
+ await frame.getByText(/Opening the valley/i).first().waitFor({state:"hidden",timeout:18000});
  const state=await observe(frame);
  if(state.blocked||!state.canvas)return false;
  const box=await pedal.boundingBox();
  if(!box||frame.url()!==game.url)return false;
- const speed=/\b(\d+(?:\.\d+)?)\s*km\/h\b/i;
- const before=await frame.locator("body").innerText();
- if(Number(before.match(speed)?.[1])!==0)return false;
+ const speed=async()=>Number((await frame.locator("body").innerText()).match(/\b(\d+(?:\.\d+)?)\s*km\/h\b/i)?.[1]);
+ if(await speed()!==0)return false;
+ report.phase="pedal";
  const session=await page.context().newCDPSession(page);
  try{
    await session.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
-   await frame.waitForFunction(pattern=>{
-     const current=document.body.innerText.match(new RegExp(pattern,"i"));
-     return Number(current?.[1])>0;
-   },speed.source,{timeout:6200});
-   return frame.url()===game.url;
+   await pause(4700);
  }finally{
    try{await session.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]})}
    finally{await session.detach()}
  }
+ report.phase="speed";
+ return (await speed())>0&&frame.url()===game.url;
 }
 async function scan(game,mobile,rules,blank,r){
  const site=urlFor(game.url);
@@ -79,7 +86,7 @@ async function scan(game,mobile,rules,blank,r){
  if(!ip||site.origin===new URL(shell).origin||cdns.includes(site.hostname)){r.state="dns";return}
  const browser=await startChrome([ip,...rules]);
  const control=!blank&&intakeControl(game,mobile);
- const limit=control==="exit-car"?155000:control==="pedal"?42000:game.known?32500:15200;
+ const limit=control==="exit-car"?205000:control==="pedal"?67000:game.known?32500:15200;
  const timer=setTimeout(()=>{r.timedOut=true;browser.close().catch(()=>{})},limit);
  try{
  const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:mobile?{width:390,height:844}:control==="exit-car"?{width:640,height:360}:{width:800,height:450},serviceWorkers:"block",acceptDownloads:false,permissions:[]});
@@ -101,7 +108,7 @@ async function scan(game,mobile,rules,blank,r){
  await context.route("**/*",route=>{
    const req=route.request();
    if(req.url()===shell&&req.isNavigationRequest()&&req.frame()===p.mainFrame())return route.fulfill({contentType:"text/html",body:'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body,iframe{border:0;margin:0;width:100vw;height:100vh;overflow:hidden}</style><body></body>'});
-   if(++requests>350||bytes>64000000||!allowed(req,site))return route.abort();
+   if(++requests>(control==="exit-car"?680:350)||bytes>(control==="exit-car"?124000000:64000000)||!allowed(req,site))return route.abort();
    return route.continue();
  });
  p.on("response",resp=>{
@@ -133,7 +140,7 @@ async function scan(game,mobile,rules,blank,r){
  if(state.blocked){r.state=blockedState(state);return}
  if(game.contentAdvisory||game.unconfirmed||game.interstitial){r.state="held";return}
  if(game.known&&f.url()!==site.href){r.state="changed";return}
- if(game.known)await prepareProbe(f,game,mobile).catch(()=>{});
+ if(game.known&&!control)await prepareProbe(f,game,mobile).catch(()=>{});
  else if(!game.lead){
    const b=f.getByRole("button",{name:/^(?:play|start|start game|begin|enter world|start driving|explore|single player|free roam|start run|dive in)$/i}).first();
    if(await b.isVisible()&&!await b.evaluate(e=>!!e.closest("a,form")||!!e.form||e.hasAttribute("form"))){
@@ -146,7 +153,8 @@ async function scan(game,mobile,rules,blank,r){
    if(f.url()!==site.href){r.state="changed";return}
    if(control){
      r.control=control;
-     r.input=await exercise(f,game,mobile).catch(()=>false)?"confirmed":"unconfirmed";
+     if(control==="pedal")await wait(10500);
+     r.input=await exercise(f,game,mobile,r).catch(()=>false)?"confirmed":"unconfirmed";
    }else r.input=await probe(f,game,mobile);
    await wait(450);
    if(f.url()!==site.href){r.state="changed";return}

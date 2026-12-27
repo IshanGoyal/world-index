@@ -76,16 +76,13 @@ test("Boston requires an observable change from Get out to Get in",async()=>{
    let exited=false;
    const actions=[];
    const exit=key=>{actions.push(key);exited=true};
-   const button={
-     isVisible:async()=>!exited,
-     tap:async()=>exit("tap")
-   };
+   const point={x:0,y:0,width:10,height:10};
+   const button={isVisible:async()=>!exited,waitFor:async()=>{},boundingBox:async()=>point};
    const label={isVisible:async()=>exited,waitFor:async()=>assert(exited)};
-   const frame={...scene(),url:()=>boston.url,
-     page:()=>({keyboard:{press:async key=>exit(key)}}),
-     frameElement:async()=>({focus:async()=>{},dispose:async()=>{}}),
-     locator:selector=>selector==="#boot"?{waitFor:async()=>{}}:
-       {filter:()=>selector==="button#getOut"?button:label}
+   const frame={...scene(),url:()=>boston.url,waitForFunction:async()=>{},
+     page:()=>({keyboard:{press:async key=>exit(key)},mouse:{click:async()=>{}},touchscreen:{tap:async()=>exit("tap")}}),
+     getByText:pattern=>({first:()=>pattern.test("Get out")?button:pattern.test("Get in")?label:{isVisible:async()=>false}}),
+     locator:()=>({first:()=>button})
    };
    assert(await exercise(frame,boston,mobile));
    assert.equal(await exercise(frame,boston,mobile),false);
@@ -99,15 +96,16 @@ test("Sunwind starts at rest and releases the pedal even on timeout",async()=>{
  const session={send:async(_,data)=>events.push(data.type),detach:async()=>events.push("detach")};
  const frame={...scene(),url:()=>sunwind.url,
    page:()=>({context:()=>({newCDPSession:async()=>session})}),
-   getByRole:()=>({tap:async options=>assert(options.trial),boundingBox:async()=>({x:5,y:5,width:10,height:10})}),
+   getByText:()=>({first:()=>({waitFor:async()=>{},isVisible:async()=>false,boundingBox:async()=>({x:5,y:5,width:10,height:10})})}),
    locator:()=>({innerText:async()=>speed+" KM/H"}),
    waitForFunction:async()=>{throw Error("timeout")}
  };
  assert.equal(await exercise(frame,sunwind,true),false);
  assert.deepEqual(events,[]);
  speed=0;
- await assert.rejects(exercise(frame,sunwind,true),/timeout/);
+ await assert.rejects(exercise(frame,sunwind,true,{},async()=>{throw Error("timeout")}),/timeout/);
  assert.deepEqual(events,["touchStart","touchEnd","detach"]);
+ assert(await exercise(frame,sunwind,true,{},async()=>{speed=3}));
 });
 
 test("unsafe, missing and oversized inputs fail explicitly before any scan",()=>{
@@ -148,7 +146,8 @@ test("each profile emits one sanitized result per destination even after an exce
      if(game.id===external.id)throw Error("private failure");
      Object.assign(r,{http:200,document:50,state:"scene"});
    });
-   assert.deepEqual(seen,batch.jobs.map(({game})=>[game.id,device==="touch"]));
+   assert.deepEqual(seen.filter(([id])=>id===external.id),[[external.id,device==="touch"],[external.id,device==="touch"]]);
+   assert.equal(seen.length,4);
    assert.equal(reports.length,3);
    assert.equal(reports.find(r=>r.id===external.id).outcome,"inconclusive");
    assert(!JSON.stringify(reports).match(/private|https:/));
