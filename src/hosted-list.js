@@ -38,7 +38,7 @@ const HostedList = [
         "soda can",
         "Press Lab"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Operate a hydraulic press and see how the object deforms under load.",
       "controls": "Hold to lower the press. Release to pause. Drag to orbit the object.",
       "checked": "2026-12-26",
@@ -83,7 +83,7 @@ const HostedList = [
         "Passo Sera",
         "scenic road"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Drive through the winding mountain roads of fictional Lago di Sera.",
       "controls": "Hold W to accelerate. Use A and D to steer. Press S to brake.",
       "checked": "2026-12-26",
@@ -149,7 +149,7 @@ const HostedList = [
         "taxi",
         "Cameroun"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Walk the streets of Akwa in Douala, talk to market vendors and explore the neighborhood from above.",
       "controls": "Choose Light and Play. Walk with WASD, run with Shift, talk with E and press V for an aerial view.",
       "checked": "2026-12-26",
@@ -194,7 +194,7 @@ const HostedList = [
         "paper jam",
         "workplace"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Take control of a fourth-floor office printer and decide how each print job goes.",
       "controls": "Start the shift and press Enter. Choose Feed to print, Pause to stop the paper or Ding to ring the bell.",
       "checked": "2026-12-26",
@@ -258,7 +258,7 @@ const HostedList = [
         "price tags",
         "after hours"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Explore an after-hours department store and hunt for price stickers across its departments.",
       "controls": "Use WASD to explore the shop. Approach a display to inspect its price sticker.",
       "checked": "2026-12-26",
@@ -303,7 +303,7 @@ const HostedList = [
         "droplet",
         "Rush Hour Cup"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Race a rain droplet across the passenger window of a car on a moving freeway.",
       "controls": "Use the up and down arrows to steer. Hold Space to cling to the glass and release it to race.",
       "checked": "2026-12-26",
@@ -378,8 +378,8 @@ const HostedList = [
     "url": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
     "hostedUrl": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
     "repo": null,
-    "checked": "2026-12-26",
-    "controls": "Hold W to pedal, use A and D to steer, and S to brake. Space toggles cruise.",
+    "checked": "2026-12-27",
+    "controls": "Hold W to pedal, A and D to steer and S to brake. Space toggles cruise. On touch, hold Pedal and steer with the arrows. If Tab opens the map, use Next world.",
     "creatorSource": "https://neongamewall.com/game/sunwind",
     "proof": {
       "kind": "visits",
@@ -389,31 +389,6 @@ const HostedList = [
       "source": "https://neongamewall.com/game/sunwind",
       "date": "2026-12-26",
       "window": "Total at snapshot"
-    },
-    "supplement": {
-      "id": "a7597db7f759",
-      "name": "Sunwind",
-      "maker": "Token Gremlin",
-      "repo": null,
-      "url": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
-      "place": "Aurelia Valley",
-      "country": "",
-      "modes": [
-        "Cycle"
-      ],
-      "terms": [
-        "bike",
-        "mountains",
-        "valley",
-        "cycling",
-        "trail"
-      ],
-      "phone": "desktop",
-      "summary": "Cycle a winding path through the fictional landscape of Aurelia Valley.",
-      "controls": "Hold W to pedal, use A and D to steer, and S to brake. Space toggles cruise.",
-      "checked": "2026-12-26",
-      "added": "2026-12-26",
-      "signals": {}
     }
   },
   {
@@ -453,7 +428,7 @@ const HostedList = [
         "conveyor",
         "recycling"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Work a shift at a recycling plant and sort a moving stream of materials into bins.",
       "controls": "Start a shift. Use keys 1 to 5 to sort the item on the belt into a bin.",
       "checked": "2026-12-26",
@@ -558,7 +533,7 @@ const HostedList = [
         "adventure",
         "photograph"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Explore Nina’s village, examine objects and follow her story from room to room.",
       "controls": "Press F to begin and interact. Move with WASD and follow the room prompts.",
       "checked": "2026-12-26",
@@ -644,7 +619,7 @@ const HostedList = [
         "practice",
         "Vesper"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Explore the throne room and prepare defenses before a hero arrives to challenge you.",
       "controls": "Select Begin preparations. Use WASD to walk and 3 for practice. Space strikes and G blocks.",
       "checked": "2026-12-26",
@@ -786,7 +761,7 @@ const HostedList = [
         "The Human Atlas",
         "Human anatomy"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Turn a human figure to see how the organs fit together.",
       "controls": "Drag to rotate. Click a body part to inspect it.",
       "checked": "2026-12-27",
@@ -829,7 +804,7 @@ const HostedList = [
         "Fly, Roadster!",
         "Road to Mars"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Steer a flying roadster between lanes on the way to Mars.",
       "controls": "Start the engine. Use the left and right arrows to change lanes and hold Space to fly.",
       "checked": "2026-12-27",
@@ -872,7 +847,7 @@ const HostedList = [
         "Digital Gallery",
         "Art gallery"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Climb the stairs and inspect the paintings in a virtual gallery.",
       "controls": "Click 进入展馆 to enter. Use WASD to walk and drag to look around.",
       "checked": "2026-12-27",
@@ -1000,7 +975,7 @@ const HostedList = [
         "Sandspiel",
         "Particle sandbox"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Pour water, grow plants and mix materials in a falling-sand sandbox.",
       "controls": "Pick a material on the right, then drag to paint it into the scene.",
       "checked": "2026-12-27",
@@ -1042,7 +1017,7 @@ const HostedList = [
         "CubeRun",
         "Neon highway"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Dodge obstacles on a neon highway as your speed builds.",
       "controls": "Click Start. Steer with A and D or the arrow keys.",
       "checked": "2026-12-27",
@@ -1169,7 +1144,7 @@ const HostedList = [
         "L1TTL3 PAWS",
         "Rolling islands"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Ride the slopes as a gliding cat and race the clock across the islands.",
       "controls": "Hold Space or the mouse button downhill and release to glide.",
       "checked": "2026-12-27",
@@ -1212,7 +1187,7 @@ const HostedList = [
         "3D Maze Game",
         "Stone maze"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Find a route through a stone maze with a small overhead map.",
       "controls": "Use the arrows to walk and turn. Check the map in the corner.",
       "checked": "2026-12-27",
@@ -1254,7 +1229,7 @@ const HostedList = [
         "City Tour",
         "River city"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Explore a new river city and follow its streets on an automatic tour.",
       "controls": "Drag to move the map or select Take a Tour for a street view.",
       "checked": "2026-12-27",
@@ -1297,7 +1272,7 @@ const HostedList = [
         "citygen",
         "Town workshop"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Shape a street grid and orbit the town it creates.",
       "controls": "Drag to orbit the town. Use the right panel to change its layout.",
       "checked": "2026-12-27",
@@ -1423,7 +1398,7 @@ const HostedList = [
         "Speedflipple",
         "Salt Caldera"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Race through checkpoints and time your boosts on a salt flat.",
       "controls": "Choose a track and hold W to start. Steer with A and D. Click to boost.",
       "checked": "2026-12-27",
@@ -1465,7 +1440,7 @@ const HostedList = [
         "Anzol de Estrelas",
         "Lagoa do Sossego"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Fish on a quiet lagoon with Vó Nazaré as your guide.",
       "controls": "Tap the water to cast. Tap again when the float sinks. Instructions are in Portuguese.",
       "checked": "2026-12-27",
@@ -1508,7 +1483,7 @@ const HostedList = [
         "Bridge-e-oo",
         "First Crossing"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Design a bridge within a budget and test how it bears a load.",
       "controls": "Drag between the yellow anchors to lay a road. Add timber supports and select Test.",
       "checked": "2026-12-27",
@@ -1551,7 +1526,7 @@ const HostedList = [
         "SP13KTRA",
         "Redshift circuit"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Race a hovering craft through a city of colored lights.",
       "controls": "Select a circuit and Play. Hold Up to accelerate, steer with Left and Right and brake with Space.",
       "checked": "2026-12-27",
@@ -1593,7 +1568,7 @@ const HostedList = [
         "Pillar Valley",
         "Pillar Valley"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Time each jump to cross a winding path of narrow pillars.",
       "controls": "Click when the orbiting disc lines up with the next pillar.",
       "checked": "2026-12-27",
@@ -1635,7 +1610,7 @@ const HostedList = [
         "Black Hole Square",
         "Black Hole Square"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Clear a board of moving tiles before you run out of moves.",
       "controls": "Swipe left to start. Click the arrow tiles to send them toward the black holes.",
       "checked": "2026-12-27",
@@ -1678,7 +1653,7 @@ const HostedList = [
         "Solar System Simulator",
         "Solar System"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Follow the planets around the Sun and view their orbits from different angles.",
       "controls": "Choose a planet in the bottom bar and drag to change your view.",
       "checked": "2026-12-27",
@@ -1721,7 +1696,7 @@ const HostedList = [
         "Regolith: The Silence at Anaxagoras",
         "Anaxagoras crater, Moon"
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "Drive a lunar rover, deploy its solar array and survey the ground beneath the crater.",
       "controls": "Begin Descent and acknowledge the mission. Press T for solar power, WASD to drive and G to scan. Use Next world if Tab opens the field guide.",
       "checked": "2026-12-27",
@@ -1885,6 +1860,46 @@ const HostedList = [
       "unit": "likes",
       "provider": "X",
       "source": "https://x.com/exploraX_/status/2135033368773382263",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "a9c104c7cdf0",
+    "name": "GUTSTOMPER",
+    "maker": "vib3coded",
+    "url": "https://gutstomper.vercel.app/",
+    "hostedUrl": "https://gutstomper.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Start Engine. Move with WASD, turn with Q or E and click to fire. Right-click to saw, Space to stomp and V to switch views. On touch, drag the left stick and use the action buttons on the right.",
+    "creatorSource": "https://x.com/vib3coded/status/2134009024295117196",
+    "proof": {
+      "kind": "likes",
+      "value": 282,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/vib3coded/status/2134009024295117196",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "145484a1d89a",
+    "name": "IRON MAW",
+    "maker": "vib3coded",
+    "url": "https://iron-maw.vercel.app/?track=frost",
+    "hostedUrl": "https://iron-maw.vercel.app/?track=frost",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Start Race. Drive with WASD or the arrow keys, hold Shift for nitro and press E to fire. On touch, hold the up arrow to accelerate and tap the side arrows to steer.",
+    "creatorSource": "https://x.com/vib3coded/status/2136945531171577971",
+    "proof": {
+      "kind": "likes",
+      "value": 60,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/vib3coded/status/2136945531171577971",
       "date": "2026-12-27",
       "window": "Post snapshot"
     }

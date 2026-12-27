@@ -51,7 +51,7 @@ function encode(report, interactions=[]) {
       const source=g.credit?g.ref:r.delivery==="mirror"?mirror?.sha256:g.hostedUrl;
       if(!source || source!==r.source || (g.credit?"pin":mirror?"mirror":"creator")!==r.delivery)continue;
       // An auxiliary button on a keyboard-only title is not phone support.
-      if(device==="touch" && !g.credit && w?.phone!=="touch" && !(r.touchGameplay && touchGameplay.has(g.id))) continue;
+      if(device==="touch" && !g.credit && (mirror || w?.phone!=="touch") && !(r.touchGameplay && touchGameplay.has(g.id))) continue;
       approved[device][g.id]=r.delivery;
     }
   }
