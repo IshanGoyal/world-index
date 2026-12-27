@@ -5,6 +5,8 @@ const TourArt = (() => {
   const covers=new Set([
     "5c6072b4d952",
     "c25366c6e0a1",
+    "5f7cef06cb26",
+    "acc26c5ac5f7",
     "b3936d4fa7eb",
     "a78044091925",
     "cbaf088e183e",

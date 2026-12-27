@@ -88,7 +88,9 @@ async function launch(game, build) {
     }, shot.toString("base64"));
     console.log("SCENE",game.credit,build,colors,"sampled colors");
     if (game.credit === "oakland" && game.files[0][1] === cargo.original) {
-      const expected=build==="base" ? cargo.original : touch ? cargo.phone : cargo.desktop;
+      // Both the base and the candidate now ship device-specific builds.
+      // Reject an unexpected full download on either side of the comparison.
+      const expected=touch ? cargo.phone : cargo.desktop;
       assert.deepEqual(cargoRequests,["/_worlds/"+expected+".bin"]);
       console.log("CARGO_BYTES",build,readFileSync("dist/_worlds/"+expected+".bin").length);
     }

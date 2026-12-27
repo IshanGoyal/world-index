@@ -60,7 +60,10 @@ async function arrival(context, path = "/") {
 
 async function checkOpeners(context,touch) {
   const pool=allowed(touch);
-  const expected=pool.filter(w=>pool.length===1 || w.id!==nefu.id).map(w=>w.name).sort();
+  const quick=Travel.starters[touch?"touch":"desktop"];
+  const preferred=pool.filter(w=>quick.includes(w.id));
+  assert(preferred.length>=5,"Too few reviewed starters for the rotation");
+  const expected=preferred.map(w=>w.name).sort();
   assert(expected.length);
   // Each new page gets fresh sessionStorage. Only shared browser storage
   // can prevent repeats across these independent opens.
