@@ -1,4 +1,4 @@
-name: Check public drive menu without touching sign-in
+name: Verify Castle Siege nightfall in a single job
 on:
   push:
     branches: [review/dec27-cities]
@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        viewport: [desktop, touch]
-        group: [publicdrive]
+        viewport: [combined]
+        group: [castle]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:

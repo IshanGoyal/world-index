@@ -3,12 +3,12 @@ const {chromium}=require("playwright");
 const {publicIP,urlFor,allowed,inspect}=require("../scripts/capture.cjs");
 const {resolve4}=require("node:dns").promises;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
-const touch=process.argv[2]==="touch";
-const targets=["https://kopala.city/drive","https://emk.daniel-green.chatgpt.site/","https://castle-siege-ochre.vercel.app/"];
+
+const targets=[null,null,"https://castle-siege-ochre.vercel.app/"];
 async function hostRule(host) {
   try {const ips=await resolve4(host); if(ips.length && ips.every(publicIP)) return "MAP "+host+" "+ips[0];}catch{}
 }
-async function visit(i,rules) {
+async function visit(i,rules,touch) {
   const site=urlFor(targets[i]), target=await hostRule(site.hostname);
   const row={i,touch};
   let browser,timer;
@@ -19,7 +19,7 @@ async function visit(i,rules) {
       args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic","--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
         "--host-resolver-rules="+[target,...rules,"MAP * ~NOTFOUND"].join(", ")]});
     timer=setTimeout(()=>browser.close().catch(()=>{}),180000);
-    const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:640,height:360},hasTouch:touch,isMobile:touch,acceptDownloads:false,serviceWorkers:"block",permissions:[]});
+    const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:1024,height:576},hasTouch:touch,isMobile:touch,acceptDownloads:false,serviceWorkers:"block",permissions:[]});
     await ctx.routeWebSocket("**/*",s=>s.close());
     let bytes=0,count=0;
     await ctx.route("**/*",route=>{
@@ -44,36 +44,14 @@ async function visit(i,rules) {
     await f.waitForLoadState("domcontentloaded",{timeout:3200}).catch(()=>{});await pause(2100);
     async function state(){
       let {canvas,menu,account,loading,blocked,loadError}=await f.evaluate(inspect);
-      if(i===0&&account&&canvas&&!loadError&&f.url()===site.href){
-        const flags=await f.evaluate(()=>{
-          const shown=e=>{const b=e.getBoundingClientRect();return b.width&&b.height&&b.bottom>0&&b.right>0&&b.left<innerWidth&&b.top<innerHeight&&e.checkVisibility({opacityProperty:true,visibilityProperty:true})};
-          const fields=[...document.querySelectorAll("input:not([type=hidden]),textarea,[contenteditable=true],form")].filter(shown);
-          const text=document.body.innerText.replace(/\s+/g," ").trim();
-          const sample=/password|sign ?in|sign ?up|log ?in|nickname|username|your (?:name|email)|account|wallet|captcha|access denied|security checkpoint|forbidden/ig;
-          const labels=[...document.querySelectorAll("a,button,[role=button]")].filter(shown).filter(e=>!e.closest('form'));
-          const menu=labels.some(e=>/^Free drive$/i.test(e.innerText.trim()));
-          const hud=labels.some(e=>/^Camera$/i.test(e.innerText.trim()))&&/\bkm\/h\b/.test(text);
-          const sign=labels.filter(e=>/^(?:log in|sign in|sign up|login|signup|signin)$/i.test(e.innerText.trim()));
-          const signText=sign.map(e=>e.innerText.trim()).join(" ");
-          const allFlags=(text.match(sample)||[]).map(s=>s.toLowerCase()).sort();
-          const signFlags=(signText.match(sample)||[]).map(s=>s.toLowerCase()).sort();
-          const optional=sign.length>0&&JSON.stringify(allFlags)===JSON.stringify(signFlags)&&!/required|please (?:log|sign)|(?:sign|log) ?in to (?:play|continue|enter)|unavailable|denied|password|sign.?in required|captcha|not supported|must (?:log|sign)|verification/i.test(text);
-          const dialog=[...document.querySelectorAll('dialog,[role=dialog],[role=alertdialog],[aria-modal=true]')].some(shown);
-          const labelsOnly=labels.map(e=>e.innerText.slice(0,28)).filter(t=>/^(free|story|city|coppe|drive|place|camera|market|sign|log|home|go|play|guest|continue|skip|welcome|start|more|reset|map)/i.test(t)).slice(0,12);
-          return {fields:fields.length,menu,hud,sign:sign.length,allFlags,signFlags,optional,dialog,labelsOnly};
-        });
-        if(!row.firstCheck)row.firstCheck=flags;
-        row.fieldCheck=flags;
-        if(!flags.fields&&!flags.dialog&&flags.optional&&(flags.menu||flags.hud)){account=false;blocked=false}
-      }
       return {canvas,menu,account,loading,blocked,loadError,title:(await f.title()).slice(0,90),text:account?undefined:(await f.locator("body").innerText()).replace(/\s+/g," ").slice(0,1300)};
     }
     const siteStill=()=>{const u=new URL(f.url());return u.origin===site.origin&&u.pathname===site.pathname&&u.search===site.search};
-    row.before=await state(); if(row.before.blocked){for(let j=0;j<13;j++){await pause(1600);row.settled=await state();if(!row.settled.blocked)break;if(row.fieldCheck?.fields||row.fieldCheck?.dialog||row.settled.loadError)return}if(row.settled.blocked)return;}
+    row.before=await state(); if(row.before.blocked){await pause(4200);row.settled=await state();if(row.settled.blocked)return;}
     const shot=async(label)=>{
       if(!siteStill()||(await state()).blocked)return; const frame=await p.screenshot({type:"jpeg",quality:34,timeout:20000}).catch(()=>null); if(!frame)return;
       const data=frame.toString('base64');
-      for(let j=0;j<data.length;j+=6800)console.log("SCENE "+i+" "+label+" "+(j/6800)+" "+data.slice(j,j+6800));
+      for(let j=0;j<data.length;j+=6800)console.log("SCENE "+(touch?'T':'D')+i+" "+label+" "+(j/6800)+" "+data.slice(j,j+6800));
     };
     const holdKey=async(key,ms=2400)=>{await p.keyboard.down(key);await pause(ms);await p.keyboard.up(key)};
     const holdTouch=async(x,y,duration=2300,dx=0,dy=0)=>{
@@ -123,37 +101,30 @@ async function visit(i,rules) {
        }
        return true;
     };
-    if(i===0){
-      const start=f.getByText(/^Free drive$/i).first();
-      for(let j=0;j<25;j++){
-        if(!await okay())return;
-        const status=await state();
-        if(!status.loading&&(!status.text.includes("Loading Kitwe")||await start.isVisible()))break;
-        await pause(1550);
-      }
-      row.mode=await state();row.options=await list();
-      await shot("ready");
-      row.start=await choose(/^Free drive$/i);if(!row.start)return;
-      await pause(3200);if(!await okay())return;
-      row.active=await state();row.controls=await list();await shot("entered");
-      if(!row.active.canvas)return;
-      if(touch){
-         const go=f.getByText("↑",{exact:true}).first();
-         if(await safe(go)){
-           const b=await go.boundingBox();
-           if(b){row.input="up";await holdTouch(b.x+b.width/2,b.y+b.height/2,5000)}
-         }
-      }else{
-         const el=await f.frameElement();await el.focus();await el.dispose();row.input="W";await holdKey("w",5600)
-      }
-      await pause(250);row.after=await state();await shot("after");
+    if(i===2){
+      row.start=await choose(/^Begin the siege$/i);
+      await pause(2800);if(!row.start||!await okay())return;
+      row.tutorial=await choose(/^Skip the lesson$/i);
+      await pause(1100);if(!await okay())return;
+      row.active=await state();await shot("day");
       if(!await okay())return;
-      row.camera=await choose(/^Camera$/i);await pause(1000);row.next=await state();await shot("camera");
+      const horn=f.getByRole("button",{name:/^Sound the horn and begin the night$/i});
+      if(await safe(horn))row.input=await interact(horn).catch(()=>false);
+      if(!row.input&&!touch&&await okay()){
+        const el=await f.frameElement();await el.focus();await el.dispose();
+        await p.keyboard.press("n");row.input="N";
+      }
+      await pause(3200);if(!await okay())return;row.after=await state();await shot("night");
+      if(!await okay())return;
+      if(await choose(/^(?:Begin (?:the )?night|Yes|Start night|Continue|Sound the horn)$/i).catch(()=>false))row.confirm=true;
+      await pause(3300);if(!await okay())return;
+      row.more=await state();await shot("battle");
+      return;
     }
   }catch(e){row.failed=e.name;row.note=String(e.message).split("\n")[0].slice(0,105)}
   finally{clearTimeout(timer);await browser?.close().catch(()=>{});console.log("RESULT "+JSON.stringify(row).replace(/::/g,"--"))}
 }
 (async()=>{
   const rules=(await Promise.all(["cdn.jsdelivr.net","unpkg.com","esm.sh","fonts.gstatic.com","fonts.googleapis.com","cdnjs.cloudflare.com","threejs.org"].map(hostRule))).filter(Boolean);
-  for (const i of [0])await visit(i,rules);
+  for (const touch of [false,true])await visit(2,rules,touch);
 })();
