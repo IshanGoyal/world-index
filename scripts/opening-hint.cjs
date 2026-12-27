@@ -6,13 +6,18 @@ const {resolve} = require("node:path");
 const {approvals,validate,validity,allowHint} = require("../src/hosted.js");
 const {starters} = require("../play/travel.js");
 const passes = require("../src/device-passes.js");
-const {drawOpener,predict,lastKey,openerKey} = require("../src/player.js");
+const {drawOpener,predict,lastKey,openerKey,lineup} = require("../src/player.js");
 
 // Keep source order identical to HostedPlayer. Recheck the catalog join at
 // build time. A review is not permission to contact an arbitrary launch URL.
 function candidates(slim) {
   const {worlds}=JSON.parse(slim.split("const catalog = ")[1].trim().replace(/;$/,""));
-  const entries=[];
+  // Include local games first, in player order. A local draw consumes the
+  // same sample without contacting any third-party origin.
+  const entries=lineup.filter(g=>!g.disabled).map(({id})=>({
+    id,desktop:starters.desktop.includes(id)&&passes.desktop[id]==="pin",
+    touch:starters.touch.includes(id)&&passes.touch[id]==="pin"
+  })).filter(g=>g.desktop||g.touch);
   for (const a of approvals) {
     const allowed=device=>starters[device].includes(a.id) && passes[device][a.id]==="creator";
     const desktop=allowed("desktop"),touch=allowed("touch");
@@ -35,11 +40,12 @@ function connect(rows) {
         !["/","/index.html"].includes(location.pathname) || !allowHint())return;
     const device=window.matchMedia("(pointer: coarse)").matches?"touch":"desktop";
     const now=Date.now();
-    const eligible=rows.filter(row=>row[device] && row.checked<=now && now<row.expires);
+    const eligible=rows.filter(row=>row[device] && (!row.origin || (row.checked<=now && now<row.expires)));
     if(!eligible.length)return;
     const sample=Math.random();
     const game=predict(eligible,sample);
     if(!game)return;
+    if(!game.origin)return {sample};
     const link=document.createElement("link");
     link.rel="preconnect";
     link.crossOrigin="anonymous";

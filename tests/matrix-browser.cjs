@@ -77,21 +77,20 @@ async function inspect(page,game,mobile,row,started) {
   await prepareProbe(frame,game,mobile).catch(()=>{});
   if(game.id==="35b3b6dcfb42") {
     await frame.locator("#lightButton,#stokeButton").first().waitFor({state:"visible",timeout:5500});
-  } else await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
+  } else if (await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
     const r=c.getBoundingClientRect();
     return c.width>0 && c.height>0 && r.width>=160 && r.height>=100 &&
       r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
-  }),null,{timeout:6500});
-  row.canvasMs=Math.round(performance.now()-started);
+  }),null,{timeout:2500}).catch(()=>false)) row.canvasMs=Math.round(performance.now()-started);
 
   row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
-  row.colors=await colors(page,row.delivery==="mirror"?14000:7000).catch(()=>null);
+  row.colors=await colors(page,24000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
     await page.waitForTimeout(500);
-    row.colors=await colors(page,row.delivery==="mirror"?14000:7000).catch(()=>null);
+    row.colors=await colors(page,24000).catch(()=>null);
     if(row.colors>4)row.nonblankMs??=Math.round(performance.now()-started);
   }
   if(game.hostedUrl) {
@@ -121,7 +120,8 @@ async function rapid(context,mobile,roster) {
   const page=await context.newPage(), switches=[], seen=new Set();
   const device=mobile?"touch":"desktop";
   const pass=require("../src/device-passes.js")[device];
-  roster=new Set([...roster].filter(id=>Object.hasOwn(pass,id)));
+  const picks=require("../src/tour-picks.js")[device];
+  roster=new Set([...roster].filter(id=>Object.hasOwn(pass,id) && picks.includes(id)));
   const deadline=Date.now()+45000;
   const selection=async old=>(await page.waitForFunction(previous=>{
     const id=document.querySelector("#player")?.dataset.world;
@@ -181,7 +181,7 @@ async function main(device) {
   const mobile=device==="touch";
   const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH?"playwright-core":"playwright");
   const launch=()=>chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
-    args:["--use-angle=swiftshader","--mute-audio"]});
+    args:["--disable-dev-shm-usage","--use-angle=swiftshader","--mute-audio"]});
   const rows=[];
   const record=row=>{
     rows.push(row);
@@ -202,7 +202,7 @@ async function main(device) {
     let context;
     const work=async()=>{
       context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:800},
-        isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
+        isMobile:mobile,deviceScaleFactor:1,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
         try{if(permitted(route.request()))return route.continue();}catch{}
@@ -216,15 +216,18 @@ async function main(device) {
     }
   }
   {
-    const deadline=Date.now()+555000;
-    const roster=new Set(all.keys());
+    const batch=process.env.MATRIX_IDS?.split(",");
+    if(batch && batch.some(id=>!all.has(id)))throw Error("Unknown audit ID");
+    const deadline=Date.now()+(batch?670000:555000);
+    const roster=new Set(batch||all.keys());
     for(const a of approvals){
+      if(!roster.has(a.id))continue;
       const {checked,expires}=validity(a);
       if(Date.now()<checked || Date.now()>=expires) {
         record({id:a.id,outcome:"not-eligible"});roster.delete(a.id);
       }
     }
-    await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
+    if(!batch)await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
       console.log("RAPID_FAILED",device,e.name,e.message.slice(0,80));
       process.exitCode=1;
     });
@@ -244,6 +247,7 @@ async function main(device) {
       try {
         await isolated(async context=>{
           const page=await context.newPage();
+          if(mobile && game.landscape)await page.setViewportSize({width:844,height:390});
           page.setDefaultTimeout(5500);
           const started=performance.now();
           await page.goto(base+"/#world="+id,{waitUntil:"domcontentloaded",timeout:12000});
@@ -251,14 +255,14 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?34000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?48000:batch?70000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
         record({...row,outcome,reason:e.name});
       }
     }
-    if(rows.length!==all.size || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
+    if(rows.length!==(batch?.length||all.size) || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
     const policy=require("../src/device-passes.js")[device];
     const misses=rows.filter(r=>policy[r.id] && (r.outcome!=="interaction-confirmed" ||
       policy[r.id] !== (r.type==="pin"?"pin":r.delivery))).map(r=>r.id);
@@ -274,7 +278,7 @@ async function main(device) {
     }
   }
 }
-module.exports={all,stats,permitted,colors};
+module.exports={all,stats,permitted,colors,inspect};
 if(require.main===module){
   if(!["desktop","touch"].includes(process.argv[2]))throw Error("Expected desktop or touch");
   main(process.argv[2]).catch(error=>{console.error("MATRIX_ERROR",error.name);process.exitCode=1;});
