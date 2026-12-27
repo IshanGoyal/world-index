@@ -137,7 +137,7 @@ async function checkCurated(browser,mobile){
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
-    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
     const seen=[];
     for(let i=0;i<expected.length*2;i++){
       if(i){
@@ -269,9 +269,10 @@ async function run(browser, mobile, mirror) {
       assert(new Set(visited).size>=3);
       console.log("HELD_TAB",JSON.stringify(visited));
     }
-    // Exercise a creator as the very first world on an unadorned homepage.
+    // Exercise a creator as the very first world via the explicit shuffle link.
     await page.addInitScript(()=>{ if(self===top)Math.random=()=>0.999999; });
-    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await page.goto("about:blank");
+    await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
     await creator.locator("button[data-fixture]").waitFor();
     const opener=await selected.getAttribute("data-world");
     assert(creators.has(opener) && ids.includes(opener));
