@@ -1,35 +1,26 @@
-name: Check world intake and creator return flow
+name: Confirm touch acceleration on the public Free Ride course
 on:
   push:
     branches: [review/verify-dec27]
 permissions:
   contents: read
 jobs:
-  checks:
+  screens:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
-        suite: [directory, hosted]
+        viewport: [guest]
+        group: [saigon]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-          ref: b5d6a0ac94fc7a22bdc384cffcf85505628dfbab
-      - if: matrix.suite == 'offline'
-        run: node scripts/check.cjs
-      - if: matrix.suite != 'offline'
+      - name: Observe public game frames with a fresh profile per origin
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
-          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          node scripts/build.cjs
-          python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          if [[ "${{ matrix.suite }}" == "hosted" ]]; then
-            node tests/hosted-browser.cjs
-          else
-            node tests/catalog-browser.cjs
-          fi
+          for device in touch; do
+            NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/rider-qa.cjs "$device" "${{ matrix.group }}"
+
+          done
