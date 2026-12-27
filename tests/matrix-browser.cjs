@@ -34,17 +34,17 @@ async function colors(page,timeout=7000) {
   // Sample the composited screen, not just canvas dimensions. Never persist
   // images or raw creator text in the report. A nonblank view can be a menu.
   const {width,height}=page.viewportSize();
-  const shot=await page.screenshot({type:"png",timeout,clip:{
-    x:Math.floor(width*.25),y:Math.floor(height*.3),width:Math.floor(width*.5),height:Math.floor(height*.4)
-  }});
+  const cdp=await page.context().newCDPSession(page);
+  const {data}=await cdp.send("Page.captureScreenshot",{format:"png",fromSurface:true,optimizeForSpeed:true});
+  await cdp.detach();
   return page.evaluate(async encoded=>{
     const image=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),ch=>ch.charCodeAt())]));
     const c=document.createElement("canvas"),ctx=c.getContext("2d");
-    c.width=48;c.height=32;ctx.drawImage(image,0,0,48,32);image.close();
+    c.width=48;c.height=32;ctx.drawImage(image,image.width*.25,image.height*.3,image.width*.5,image.height*.4,0,0,48,32);image.close();
     const p=ctx.getImageData(0,0,48,32).data, values=new Set();
     for(let i=0;i<p.length;i+=4)values.add((p[i]>>3)*1024+(p[i+1]>>3)*32+(p[i+2]>>3));
     return values.size;
-  },shot.toString("base64"));
+  },data);
 }
 
 async function inspect(page,game,mobile,row,started) {
@@ -211,7 +211,7 @@ async function main(device) {
     let context;
     const work=async()=>{
       context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:760,height:480},
-        isMobile:mobile,deviceScaleFactor:0.46,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
+        isMobile:mobile,deviceScaleFactor:0.55,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       await context.route("**/*",route=>{
         try{if(permitted(route.request()))return route.continue();}catch{}

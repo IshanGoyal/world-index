@@ -577,7 +577,7 @@ async function check(frame,game,mobile) {
     // New entries are direct probes only until the next reviewed pair
     // of reports. A launch button alone cannot establish playability.
     case "9da46753e5fd":{
-      const flying=()=>/0\s*\/\s*50/.test(document.body.innerText);
+      const flying=()=>[...document.querySelectorAll("button")].some(n=>n.offsetWidth && /^(Land|Biplane)/i.test(n.innerText||n.ariaLabel||""));
       if(await frame.evaluate(flying))return false;
       if(mobile)await act(text(/^Fly a plane/i),true);
       else await press(frame,"p");
@@ -591,10 +591,16 @@ async function check(frame,game,mobile) {
       return gesture("s",text(/^Skid$/i),()=>observed(v=>Number(document.body.innerText.match(/\b(\d+)\s*km\/h/i)?.[1])<v,start));
     }
     case "d9504b65bcec":
-      await text(/city map/i).waitFor({state:"visible",timeout:22000});
-      if(mobile)await act(text(/city map/i),true);else await press(frame,"m");
-      await act(text(/^Paltan Bazaar$/i),mobile);
-      return observed(()=>/Paltan Bazaar\s+\d{1,2}:\d{2}\s+(?:WALK|DRIVE)/i.test(document.body.innerText));
+      await text(/Enter Vikram/i).waitFor({state:"visible",timeout:26500});
+      if(mobile){
+        await act(text(/Enter Vikram/i),true);
+        await observed(()=>/\bDRIVE\b/.test(document.body.innerText));
+        await act(target(frame,/city map/i),true);
+      }else await press(frame,"m");
+      await act(text(/Paltan Bazaar/i),mobile);
+      return observed(()=>/Paltan Bazaar/i.test(document.body.innerText) &&
+        ![...document.querySelectorAll("button")].some(x=>x.offsetWidth&&/Paltan Bazaar/i.test(x.innerText)) &&
+        /\b(WALK|DRIVE)\b/.test(document.body.innerText));
     case "e1430a32a099":
       if(!opened.has(frame))return false;
       if(mobile){await act(text(/^Drive(?: 3)?$/i),true);return tryTouch(frame);}
@@ -646,12 +652,17 @@ async function check(frame,game,mobile) {
       return accelerate("w",target(frame,/^Pedal$/i));
     case "ad68fceb7beb":{
       const stick=frame.locator('[aria-label*="steer" i]:visible,[class*="joystick" i]:visible,[id*="stick" i]:visible').first();
-      return accelerate("w",stick,[0,-65]);
+      const moving=expected=>{
+        const match=document.body.innerText.match(/\b(\d+)\s*(?:km\s*\/\s*h|kmh|kph)\b/i);
+        return !!match && (expected?Number(match[1])>1:Number(match[1])===0);
+      };
+      await observed(moving,false,26000);
+      return gesture("w",stick,()=>observed(moving,true),[0,-65]);
     }
     case "a16ee7a62ec1":
       const english=text(/^English$/i);
       if(await english.isVisible())await act(english,mobile);
-      await frame.locator("#action").waitFor({state:"visible",timeout:23000});
+      if(!mobile)await frame.locator("#action").waitFor({state:"visible",timeout:23000});
       if(mobile)await act(text(/Get in the car/i),true);
       else await click("#action");
       await visible("#speed");
