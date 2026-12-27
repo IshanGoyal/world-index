@@ -1,61 +1,46 @@
-name: Verify public game routes and directory
+name: Verify the earlier posts and repeat player controls
 on:
   push:
     branches: [review/verify-dec27]
 permissions:
   contents: read
 jobs:
-  live:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 7
     steps:
+      - name: Compare public creator and game metadata
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request as u,concurrent.futures as cf,urllib.parse as p
+          rows=[["2131553197080576035","TokenGremlin","https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/"],["2132144933675155575","MeshyAI","https://meshy.land/s/5rMbk2"],["2136870345030377703","BlendiByl","https://patch.gg/play/blendi/manhattan"],["2135111025188065743","dummerspast39","https://claude.ai/artifact/BTZFEzbxvXG497n3DkDDu2"],["2136608170965414009","QuetzalRG","https://radar-normativo.com.mx/cdmx-roam/"],["2134259239598137558","hakimieiqbal","https://slop-studios.itch.io/slop-heaven-ascension"],["2134009024295117196","vib3coded","https://gutstomper.vercel.app/"],["2135164356388180388","Izkimar","https://www.spawn.co/@izkimar/soulgate"],["2132769390605345234","aikautau","https://aikautau.work/labs/sorato/play/"],["2136945531171577971","vib3coded","https://iron-maw.vercel.app/?track=frost"],["2136599620835041622","acoh64","https://acoh64.github.io/Boston-Drive/"],["2135771575643496575","Comedian1926","https://openkfc.com/"],["2136082715292377197","createwithtommy","https://coldtires.com/"]]
+          def check(row):
+            post,author,game=row
+            for provider in ["api.fxtwitter.com","api.vxtwitter.com","cdn.syndication.twimg.com"]:
+              try:
+                url="https://"+provider+("/"+author+"/status/"+post if "twitter.com" in provider else "/tweet-result?id="+post+"&lang=en")
+                obj=json.loads(u.urlopen(url,timeout=12).read(1000000))
+                data=obj.get("tweet",obj)
+                wh=data.get('author',data.get('user',{})).get('screen_name',data.get('user_screen_name',''))
+                match=str(data.get('id',data.get('id_str',data.get('tweetID',''))))==post
+                links=[i.get('expanded_url','') for i in data.get('entities',{}).get('urls',[])][:3]
+                msg=str(data.get('text','')).replace("::"," ").replace("\n"," ")[:255]
+                report=[post,provider,match,str(wh).lower()==author.lower(),p.urlsplit(game).netloc in json.dumps(data),int(data.get('likes',data.get('favorite_count',-1))),int(data.get('retweets',data.get('retweet_count',-1)))]
+                print("POST",json.dumps(report,ensure_ascii=False).replace("::","--"),flush=True)
+              except Exception as e: print("SKIP",post,provider,getattr(e,'code',0),flush=True)
+          with cf.ThreadPoolExecutor(max_workers=4) as pool: list(pool.map(check,rows))
+          PY
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-          ref: c5c7a2da7a6fdd79a97b9da21c46ab1e550ce2ed
-      - run: |
-          node scripts/build.cjs
-          node <<'NODE'
-          const fs=require("node:fs"),assert=require("node:assert/strict");
-          const origin="https://tabtourist.com/";
-          const urls=["https://kopala.city/drive","https://emk.daniel-green.chatgpt.site/","https://castle-siege-ochre.vercel.app/","https://steel-crawlers.pages.dev/","https://honksaigon.fun/","https://chetaslua.github.io/super-mario-realism/","https://tomreilly.dev/break-the-dam/","https://noflyzonegame.com/","https://map.racing/","https://games.snktcodes.com/junk-car/","https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/","https://meshy.land/s/5rMbk2","https://patch.gg/play/blendi/manhattan","https://claude.ai/artifact/BTZFEzbxvXG497n3DkDDu2","https://radar-normativo.com.mx/cdmx-roam/","https://slop-studios.itch.io/slop-heaven-ascension","https://gutstomper.vercel.app/","https://www.spawn.co/@izkimar/soulgate","https://aikautau.work/labs/sorato/play/","https://iron-maw.vercel.app/?track=frost","https://acoh64.github.io/Boston-Drive/","https://openkfc.com/","https://coldtires.com/"];
-          const pick=s=>JSON.parse(s.split("const catalog = ")[1].trim().replace(/;$/,"")).worlds;
-          (async()=>{
-            const files=["data/catalog.js","data/play-catalog.js","src/hosted-list.js","src/device-passes.js","play/play.js","play/play.css"];
-            let errors=0;
-            for(const path of files){
-              const expected=fs.readFileSync("dist/"+path,"utf8");
-              for(const suffix of ["","?audit=c5c7a2da7a6f"]){
-                const res=await fetch(origin+path+suffix,{redirect:"error",signal:AbortSignal.timeout(20000),headers:{"cache-control":"no-cache"}});
-                let body=await res.text();
-                if(path==="data/play-catalog.js" && body.includes("const PlayTransfers = ")){
-                  const [catalog,manifest]=body.split("const PlayTransfers = ");
-                  const transfers=JSON.parse(manifest.trim().slice(0,-1));
-                  assert(Object.entries(transfers).every(([k,v])=>/^[0-9a-f]{40}$/.test(k)&&/^[0-9a-f]{40}$/.test(v)));
-                  body=catalog;
-                }
-                const eq=body===expected;
-                const diff=eq?-1:Array.from({length:Math.max(body.length,expected.length)},(_,i)=>i).find(i=>body[i]!==expected[i]);
-                console.log("LIVE",path+suffix,res.status,res.headers.get("x-vercel-cache"),body.length,expected.length,eq,eq?"":JSON.stringify([body.slice(diff,diff+85),expected.slice(diff,diff+85)]));
-                if(path.startsWith("data/")&&body.includes("const catalog = ")){
-                  const data=pick(body),batch=data.filter(w=>urls.includes(w.url));
-                  console.log("CAT",data.length,batch.length,batch.filter(w=>w.status==="paused").map(w=>w.name));
-                  if(eq){
-                    assert.equal(batch.length,23);
-                    assert.equal(new Set(batch.map(w=>w.id)).size,23);
-                    const eligible=require("./src/hosted-list.js");
-                    const passes=require("./src/device-passes.js");
-                    console.log("VERIFIED",batch.filter(w=>eligible.some(g=>g.id===w.id)).map(w=>w.name));
-                    for(const d of ["desktop","touch"])console.log("QUALIFIED",d,batch.filter(w=>passes[d][w.id]).map(w=>w.name));
-                  }
-                }
-                if(eq)break;
-                if(suffix)errors++;
-              }
-            }
-            const raw=await(await fetch(origin,{redirect:"error"})).text();
-            console.log("ROOT",raw.includes('id="continueTour"'),raw.includes("data/play-catalog.js"),raw.length);
-            assert(raw.includes('id="continueTour"'));
-            assert.equal(errors,0);
-          })().catch(e=>{console.error(e.message);process.exitCode=1});
-          NODE
+          ref: e8455cb721c091299cd264312092de470244a1d0
+      - name: Repeat the Castle Siege and Break the Dam intake checks
+        env:
+          INTAKE_TEXT: |
+            07e0b6a6285e
+            18ba18bc42fe
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          node scripts/verify-intake.cjs desktop
+          node scripts/verify-intake.cjs touch
