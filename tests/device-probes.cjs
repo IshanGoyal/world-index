@@ -22,7 +22,6 @@ const starts={
 // A command must create a new visible result within the same document.
 // Never treat pre-existing control instructions as evidence.
 const commands={
-  "9da46753e5fd":[/^Fly(?: a plane)?(?:\s*\(?P\)?)?$/i,/0\s*\/\s*50/,"p"],
   "78bda92a7b2b":[/^Ding$/i,/Puzzled/i],
   "521b762c406f":[/^Map(?: \(M\))?$/i,/NOT VISITED|LANDMARKS|Close map/i,"m"],
   "437cab632505":[/^Bike$/i,/\bWalk\b/i,"b"],
@@ -191,7 +190,7 @@ async function speed(frame,key) {
 // input, but must be reviewed visually and cannot auto-qualify.
 async function touchHold(frame, el, until, delta=[0,0]) {
   if(!await el.isVisible())await el.waitFor({state:"visible",...budget});
-  if(!await el.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) && !node.closest("a,form") && !node.disabled;}))return false;
+  if(!await el.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) && !node.closest("a,form") && !node.disabled;}))throw Error("Control obscured or disabled");
   const r=await el.boundingBox(budget);
   const p={x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};
   const page=frame.page(),session=await page.context().newCDPSession(page);
@@ -516,11 +515,14 @@ async function check(frame,game,mobile) {
         await visible("#touchRail");
         return true;
       }
-      // Do the job. Toggling the planning camera is insufficient.
-      await wait(()=>window.__game?.screen==="game"&&!window.__game.state.carry&&window.__game.telemetry().ready);
-      await press(frame,"Space");
-      await wait(()=>window.__game.state.started&&!!window.__game.state.carry);
-      return true;
+      // Hoisting must actually shorten the cable.
+      {
+        const length=await frame.evaluate(()=>window.__game?.state?.L);
+        if(!Number.isFinite(length))return false;
+        await press(frame,"ArrowUp",()=>frame.waitForFunction(old=>
+          window.__game.state.started && window.__game.state.L<old-.02,length,budget));
+        return true;
+      }
     case "harbin":
       if(mobile){
         if(await frame.evaluate(()=>window.__game?.jumpY>0))return false;
@@ -574,6 +576,13 @@ async function check(frame,game,mobile) {
   switch(game.id){
     // New entries are direct probes only until the next reviewed pair
     // of reports. A launch button alone cannot establish playability.
+    case "9da46753e5fd":{
+      const flying=()=>/0\s*\/\s*50/.test(document.body.innerText);
+      if(await frame.evaluate(flying))return false;
+      if(mobile)await act(text(/^Fly a plane/i),true);
+      else await press(frame,"p");
+      return observed(flying);
+    }
     case "3541ecddd2fd":{
       if(mobile)await click(/^Drop in$/i);else {await press(frame,"t");await hold(frame,"w",1800);}
       await observed(()=>/\b\d+\s*km\/h/i.test(document.body.innerText));
@@ -592,15 +601,15 @@ async function check(frame,game,mobile) {
       await press(frame,"3");
       return speed(frame,"w");
     case "dc5cdf16edc7":{
-      if(mobile)await act(text(/^Let go$/i),true);else await press(frame,"Space");
+      await act(text(/^Let go$/i),mobile);
       // The lantern rises on its own. Read steering from the game, never
       // call simulation controls or count an unaided altitude increase.
       await observed(()=>Number(document.querySelector("#rAlt")?.innerText)>=1);
-      const pos=await frame.evaluate(()=>window.__ln.app.game.p.x);
+      const pos=await frame.evaluate(()=>window.__ln.app.game.x);
       const sky=frame.locator("#gl");
-      await gesture("d",sky,()=>observed(x=>window.__ln.app.game.p.x>x+.4,pos),[100,-25]);
-      const right=await frame.evaluate(()=>window.__ln.app.game.p.x);
-      return gesture("a",sky,()=>observed(x=>window.__ln.app.game.p.x<x-.4,right),[-100,-25]);
+      await gesture("d",sky,()=>observed(x=>window.__ln.app.game.x>x+.4,pos),[100,-25]);
+      const right=await frame.evaluate(()=>window.__ln.app.game.x);
+      return gesture("a",sky,()=>observed(x=>window.__ln.app.game.x<x-.4,right),[-100,-25]);
     }
     case "6c67e2ca5074":{
       if(await text(/Mobi unlocked/i).isVisible())return false;
@@ -634,7 +643,7 @@ async function check(frame,game,mobile) {
       return observed(()=>/solar array deploy(?:ing|ed)/i.test(document.body.innerText));
     case "19db5f93604c":
     case "a7597db7f759":
-      return accelerate("w",text(/^Pedal$/i));
+      return accelerate("w",target(frame,/^Pedal$/i));
     case "ad68fceb7beb":{
       const stick=frame.locator('[aria-label*="steer" i]:visible,[class*="joystick" i]:visible,[id*="stick" i]:visible').first();
       return accelerate("w",stick,[0,-65]);

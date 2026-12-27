@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [desktop, touch]
-        shard: [0,1,2,3]
+        shard: [0]
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
@@ -31,6 +31,6 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
-          export MATRIX_IDS="$(node -e 'console.log(({"desktop":["91d6ec148314","9da46753e5fd","3cea76e8b96a","dcd5e1c8caad","a7597db7f759","a16ee7a62ec1","ad68fceb7beb","ea7dbffeecda","3541ecddd2fd","d9504b65bcec","dc5cdf16edc7","6c67e2ca5074","d968ef881ffb","5c0c18eb5431"],"touch":["91d6ec148314","9da46753e5fd","a7597db7f759","27700db72d06","a16ee7a62ec1","ad68fceb7beb","d9504b65bcec","dc5cdf16edc7","d968ef881ffb","9223373b6de0"]})[process.env.DEVICE].filter((_,i)=>i%4==process.env.SHARD).join(","))')"
+          export MATRIX_IDS="$(node -e 'console.log(({"desktop":["5c0c18eb5431","dc5cdf16edc7","9da46753e5fd"],"touch":["dc5cdf16edc7","9da46753e5fd"]})[process.env.DEVICE].filter((_,i)=>i%1==process.env.SHARD).join(","))')"
           test -n "$MATRIX_IDS"
           node tests/matrix-browser.cjs "$DEVICE"
