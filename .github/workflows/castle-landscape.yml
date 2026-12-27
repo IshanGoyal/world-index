@@ -1,0 +1,22 @@
+name: Test tower placement and the horn on both devices
+on:
+  push:
+    branches: [review/castle-placement]
+permissions:
+  contents: read
+jobs:
+  place:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, touch]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Confirm touch build options, tower placement and night start
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/landscape-check.cjs ${{ matrix.device }}
