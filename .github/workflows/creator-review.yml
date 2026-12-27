@@ -1,7 +1,7 @@
 name: Check creator frames
 on:
   push:
-    branches: [review/scene-replay]
+    branches: [review/final-captures]
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        batch: [0,1,2,3,4,5,6,7]
+        batch: [0,1,2,3,4,5]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
