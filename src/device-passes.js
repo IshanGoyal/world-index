@@ -6,7 +6,6 @@ const DevicePasses = {
     "5c0c18eb5431": "pin",
     "d732d04c8f02": "pin",
     "fadf3be5590b": "pin",
-    "973a4e308ee5": "mirror",
     "47990716abb4": "creator",
     "5792634e6849": "mirror"
   },
