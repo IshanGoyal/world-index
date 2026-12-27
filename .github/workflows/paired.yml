@@ -1,0 +1,42 @@
+name: Compare prepared switches on the same runner
+on:
+  push:
+    branches: [qa/launch-gameplay-dec27]
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          path: baseline
+          ref: d267d0156525520f07a146217d0cbff33546cb4d
+          persist-credentials: false
+      - name: Compare the two shells using identical verified world bytes and controls
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
+          WORLD_MIRROR=1 node scripts/build.cjs
+          (cd baseline && WORLD_MIRROR=0 node scripts/build.cjs)
+          cp dist/src/creator-mirror.js baseline/dist/src/creator-mirror.js
+          node <<'EOF'
+          const fs=require('node:fs');
+          const originals=new Map();
+          for(const g of require('./baseline/src/player.js').lineup)for(const [path,h,repo=g.repo,ref=g.ref] of g.files) {
+            originals.set('https://raw.githubusercontent.com/'+repo+'/'+ref+'/'+path,h);
+          }
+          const request=async url=>new Response(fs.readFileSync('dist/_worlds/'+originals.get(url)+'.bin'));
+          require('./baseline/scripts/mirror.cjs').mirror('baseline/dist',{request}).then(console.log);
+          EOF
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/web1.log" 2>&1 &
+          candidate=$!
+          python3 -m http.server 8024 --directory baseline/dist --bind 127.0.0.1 > "$RUNNER_TEMP/web2.log" 2>&1 &
+          base=$!
+          trap 'kill "$candidate" "$base"' EXIT
+          node tests/launch-compare.cjs
