@@ -148,6 +148,107 @@ test("at most one anonymous origin hint survives eligibility and data preference
   assert.equal(hints.size,0);
 });
 
+test("only an idle, empty, reserved creator shell can be promoted in place", t=>{
+  const [a,b,c]=approvals;
+  let now=Math.max(...[a,b,c].map(g=>validity(g).checked));
+  t.mock.method(Date,"now",()=>now);
+  const nodes={}, get=id=>nodes[id]??=element();
+  const desktop={...element(),matches:true}, nav={deviceMemory:8,hardwareConcurrency:8,connection:element()};
+  const screen=get("hostedScreen"), frames=new Set(), idle=new Set(), requests=[];
+  for(const id of ["directory","copy","loading"])get(id).hidden=true;
+  screen.append=box=>{box.parentNode=screen;frames.add(box);};
+  screen.replaceChildren=box=>{for(const old of frames)old.remove();if(box)screen.append(box);};
+  function newBox(){
+    const body={childNodes:[],append(...args){this.childNodes.push(...args);requests.push(args[1].src);}};
+    return {...element(),contentDocument:{URL:"about:srcdoc",body,createElement:element},
+      remove(){frames.delete(this);this.isConnected=false;},
+      removeAttribute(k){if(k==="tabindex")delete this.tabIndex;}};
+  }
+  const deadline={timeRemaining:()=>20};
+  const flush=()=>{
+    assert.equal(idle.size,1);
+    const [run]=idle;
+    idle.clear();
+    run(deadline);
+    return [...frames].at(-1);
+  };
+  let expire;
+  t.mock.method(global,"setTimeout",(fn,ms)=>{if(ms===30000)expire=fn;});
+  Object.assign(global,{location:{hostname:own},
+    window:{...element(),navigator:nav,matchMedia:()=>desktop,
+      requestIdleCallback:fn=>{idle.add(fn);return fn;},cancelIdleCallback:fn=>idle.delete(fn)},
+    document:{...element(),getElementById:get,head:element(),
+      createElement:tag=>tag==="iframe"?newBox():{remove(){}}}});
+  const ui=create(worlds,pins);
+  t.after(()=>{ui.close();delete global.location;delete global.window;delete global.document;});
+  ui.warm(b.id);
+  assert.equal(idle.size,0,"unreserved warmup");
+  ui.prepare(b.id);
+  assert.equal(frames.size,0);
+  const attempt=()=>{ui.prepare(b.id);ui.warm(b.id);assert.equal(idle.size,0);};
+  for(const [key,value] of [["deviceMemory",4],["hardwareConcurrency",4],["onLine",false],["doNotTrack","1"]]){
+    const before=nav[key];nav[key]=value;attempt();nav[key]=before;
+  }
+  desktop.matches=false;attempt();desktop.matches=true;
+  get("loading").hidden=false;attempt();get("loading").hidden=true;
+  nav.connection.saveData=true;attempt();nav.connection.saveData=false;
+  assert(ui.start(a.id));
+  const [current]=frames;
+  current.events.load();
+  attempt();
+  current.contentDocument.body.childNodes[1].events.load();
+  ui.prepare(b.id);ui.warm(b.id);
+  const [late]=idle;
+  ui.prepare(c.id);
+  assert.equal(idle.size,0);
+  late(deadline);
+  assert.equal(frames.size,1,"stale callback mounted a frame");
+  ui.prepare(b.id);ui.warm(b.id);ui.warm(b.id);
+  const blank=flush(), doc=blank.contentDocument;
+  blank.events.load();ui.warm(b.id);
+  assert.equal(idle.size,0);
+  assert.equal(frames.size,2);
+  assert(blank.hidden && blank.inert && blank.tabIndex===-1 && !blank.focused);
+  assert.equal(blank.srcdoc.match(/frame-src ([^"]+)/)[1],b.hostedUrl);
+  assert(!/<script|<iframe|<img|<link/.test(blank.srcdoc));
+  assert.deepEqual(doc.body.childNodes,[]);
+  assert.deepEqual(requests,[a.hostedUrl]);
+  assert(ui.start(b.id));
+  assert(!current.isConnected && frames.size===1 && frames.has(blank));
+  assert(!blank.inert && !blank.hidden && blank.tabIndex===undefined);
+  assert.equal(blank.contentDocument,doc);
+  const child=doc.body.childNodes[1];
+  assert.equal(child.sandbox,"allow-scripts allow-same-origin allow-pointer-lock");
+  assert.equal(child.credentialless,"");
+  assert.equal(child.referrerPolicy,"no-referrer");
+  assert.deepEqual(requests,[a.hostedUrl,b.hostedUrl]);
+  child.events.load();
+  for(const cancel of [()=>ui.prepare(null),()=>ui.prepare(a.id),()=>expire(),
+    ()=>{document.hidden=true;document.events.visibilitychange();document.hidden=false;},
+    ()=>{desktop.matches=false;desktop.events.change();desktop.matches=true;},
+    ()=>{nav.connection.saveData=true;nav.connection.events.change();nav.connection.saveData=false;}]){
+    ui.prepare(c.id);ui.warm(c.id);
+    const stale=flush();
+    cancel();stale.events.load();
+    assert.equal(frames.size,1);
+    assert(!stale.isConnected && frames.has(blank));
+  }
+  ui.prepare(c.id);ui.warm(c.id);
+  const incomplete=flush();
+  assert(ui.start(c.id));
+  incomplete.events.load();
+  assert(!incomplete.isConnected && frames.size===1);
+  assert.deepEqual(requests,[a.hostedUrl,b.hostedUrl],"unfinished shell navigated a child");
+  const [fresh]=frames;
+  fresh.events.load();fresh.contentDocument.body.childNodes[1].events.load();
+  ui.prepare(a.id);ui.warm(a.id);
+  const expiring=flush();
+  expiring.events.load();
+  now=validity(a).expires;
+  assert(!ui.start(a.id));
+  assert(!expiring.isConnected);
+});
+
 test("slow creator frames stay unobstructed and never override manual controls", t=>{
   const game=approvals[0];
   t.mock.method(Date,"now",()=>validity(game).checked);

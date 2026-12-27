@@ -1,0 +1,66 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const {readFileSync} = require("node:fs");
+const {resolve} = require("node:path");
+const {approvals,validate,validity,allowHint} = require("../src/hosted.js");
+const {starters} = require("../play/travel.js");
+const passes = require("../src/device-passes.js");
+const {drawOpener,predict,lastKey,openerKey} = require("../src/player.js");
+
+// Keep source order identical to HostedPlayer. Recheck the catalog join at
+// build time. A review is not permission to contact an arbitrary launch URL.
+function candidates(slim) {
+  const {worlds}=JSON.parse(slim.split("const catalog = ")[1].trim().replace(/;$/,""));
+  const entries=[];
+  for (const a of approvals) {
+    const allowed=device=>starters[device].includes(a.id) && passes[device][a.id]==="creator";
+    const desktop=allowed("desktop"),touch=allowed("touch");
+    if (!desktop && !touch)continue;
+    validate(a,"tabtourist.com");
+    const w=worlds.find(row=>row.id===a.id) || a.supplement;
+    assert(w && w.id===a.id && w.url===a.url && w.name===a.name && w.maker===a.maker &&
+      (w.repo||null)===a.repo && !w.unconfirmed && !w.interstitial && (!w.status || w.status==="published"));
+    entries.push({id:a.id,origin:new URL(a.hostedUrl).origin,desktop,touch,...validity(a)});
+  }
+  return entries;
+}
+
+// The only speculative operation is an anonymous connection for the one
+// predicted destination. No iframe, game request, storage write or redirect.
+// The player consumes only the random sample and rechecks everything at launch.
+function connect(rows) {
+  try {
+    if (location.origin!=="https://tabtourist.com" || location.hash ||
+        !["/","/index.html"].includes(location.pathname) || !allowHint())return;
+    const device=window.matchMedia("(pointer: coarse)").matches?"touch":"desktop";
+    const now=Date.now();
+    const eligible=rows.filter(row=>row[device] && row.checked<=now && now<row.expires);
+    if(!eligible.length)return;
+    const sample=Math.random();
+    const game=predict(eligible,sample);
+    if(!game)return;
+    const link=document.createElement("link");
+    link.rel="preconnect";
+    link.crossOrigin="anonymous";
+    link.href=game.origin;
+    document.head.append(link);
+    return {sample,link};
+  } catch {}
+}
+
+function home(body,slim) {
+  const inline=`const TourOpening=(()=>{"use strict";
+const lastKey=${JSON.stringify(lastKey)},openerKey=${JSON.stringify(openerKey)};
+${allowHint}
+${drawOpener}
+${predict}
+return (${connect})(${JSON.stringify(candidates(slim))});})();`;
+  const css=readFileSync(resolve(__dirname,"../play/play.css"),"utf8")
+    .replaceAll('url("art/','url("/play/art/');
+  assert(!/<\/script/i.test(inline) && !/<\/style/i.test(css));
+  const marker='<link rel="stylesheet" href="play/play.css">';
+  assert(body.includes(marker));
+  return body.replace(marker,()=>`<script>${inline}</script>\n  <style>${css}</style>`);
+}
+module.exports={home,candidates};

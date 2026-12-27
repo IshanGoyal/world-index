@@ -391,36 +391,35 @@ test("compact player catalog preserves identity, search fields, artwork and laun
   }
 });
 
-test("local preferences ignore startup, hidden time, frame skips, failures and automatic returns",()=>{
-  let time=0;
-  const byId=new Map(ids.map(id=>[id,{modes:[id==="c"?"Fly":"Drive"]}]));
-  const p=Travel.preferences(byId,()=>time);
-  p.start("a","home");time+=33000;p.start("b","shuffle");p.ready("b",true);
-  time+=1000;p.start("a","shuffle");
-  assert.equal(p.affinity("a"),1);
-  p.ready("a");p.pause(true);time+=58000;p.pause(false);time+=2100;
-  p.start("c","shuffle");p.ready("c");time+=65000;p.failed("c");p.start("a","shuffle");
-  assert.equal(p.affinity("a"),0.65);
-  assert(p.affinity("b")<1);
-  assert.equal(p.affinity("c"),1);
-  p.ready("a");time+=6500;p.start("b","shuffle");
-  assert(p.affinity("a")<0.7);
-  p.start("a","back");p.ready("a");time+=6500;p.start("c","shuffle");
-  assert(p.affinity("a")>1);
-  p.ready("c");time+=35000;p.start("a","shuffle");
-  assert(p.affinity("c")>1);
-  const disabled=Travel.preferences(byId,()=>time,false);
-  disabled.start("a","home");disabled.ready("a");time+=60000;disabled.start("b","shuffle");
-  assert.equal(disabled.affinity("a"),1);
+test("playtime and behavioral scores cannot personalize either shuffle",()=>{
+  assert.equal(Travel.preferences, undefined);
+  const score = () => assert.fail("The shuffle requested behavioral data");
+  const byId = new Map(ids.map(id=>[id,{id}]));
+  const mix = Travel.mixer(byId,{affinity:score});
+  assert.equal(mix.next(ids,0.30,[],0),"a");
+  const gallery = Travel.gallery(null,"today",()=>0.5,score);
+  assert.equal(gallery("desktop",[...byId.values()]).length,ids.length);
 });
-test("preference weights can change order without adding, removing or repeating a world",()=>{
-  const byId=new Map(ids.map(id=>[id,{}]));
-  const mix=Travel.mixer(byId,{affinity:id=>id==="b"?1.5:0.65});
-  assert.equal(mix.next(ids,0.30,[],0),"b");
-  const deck=Travel.deck(()=>ids,()=>0.3,()=>ids,mix.next);
-  const seen=new Set();
-  for(let i=0;i<3;i++){const id=deck.peek();seen.add(id);deck.arrive(id,"next");}
-  assert.equal(seen.size,3);
+
+test("the fifth pick still accounts for the first, and can replan if eligibility changes",()=>{
+  const [start,sameMode,samePlace,sameMaker,sameSetting,other,last]=Travel.highlights;
+  const byId=new Map([
+    [start,{modes:["Build"],place:"Park",maker:"F",terms:["Orbital"]}],
+    [sameMode,{modes:["Build"]}], [samePlace,{place:"Park"}],
+    [sameMaker,{maker:"F"}], [sameSetting,{terms:["Solar system"]}],
+    [other,{}], [last,{}]
+  ]);
+  let roster=[...byId.keys()];
+  const mix=Travel.mixer(byId);
+  const trip=Travel.deck(()=>roster,()=>0,undefined,mix.next);
+  for(const id of [start,"direct-1","direct-2","direct-3"])trip.arrive(id,"next");
+  assert.equal(trip.peek(),other);
+  roster=roster.filter(id=>id!==other);
+  assert.equal(trip.peek(),last);
+  roster=[sameMode,samePlace,sameMaker,sameSetting];
+  assert.equal(trip.peek(),sameMode,"relax diversity when no distinct choices survive");
+  roster=["a","b"];
+  assert.equal(trip.peek(),"a","a missing shortlist must not stop a trip");
 });
 
 test("new campus previews stay discoverable below five alternatives",()=>{

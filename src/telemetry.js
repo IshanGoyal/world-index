@@ -49,41 +49,59 @@
   const outcomes = new Set([
     "ready", "skipped", "download_error", "startup_error", "download_timeout", "graphics_timeout",
   ]);
-  // A long tour emits a stop, load and exit for most worlds. Reserve one
-  // of the existing 100 events for each distinct-world milestone. Reaching
-  // it releases exactly one slot immediately before the matching tour_stop.
+  // Keep the conversion counts comparable even on long tours. Reserve one
+  // event for each distinct-world milestone and one for the first share.
   const milestones = new Set([1,2,5,10,20,30,50,75,100].filter(n=>n<=titles.size));
-  let budget = 100;
+  let budget = 100, shared = false;
   let firstReady, reachedSecond = false;
   function track(name, data) {
-    if (budget <= milestones.size) return;
+    if (budget <= milestones.size + (shared ? 0 : 1)) return;
     budget--;
     try {
       if (data.world) data.title = titles.get(data.world);
       window.va("event", { name, data });
     } catch {}
   }
-  // Only accumulate foreground time outside the directory. This measures
-  // exposure to the stop (including loading), never creator gameplay.
+  const bucket = n => n<100?"under_100ms":n<200?"100-200ms":n<500?"200-500ms":n<1000?"500ms-1s":
+    n<2000?"1-2s":n<5000?"2-5s":"5s+";
+  const duration = ms => ms < 2000 ? "under_2s" : ms < 10000 ? "2-10s" :
+    ms < 30000 ? "10-30s" : ms < 60000 ? "30-60s" : "60s+";
+  const latency = ms => ms < 2000 ? "under_2s" : ms < 5000 ? "2-5s" :
+    ms < 15000 ? "5-15s" : "15s+";
+  // Exposure includes loading. Never bridge an input interval across a
+  // hidden page, a trip to the directory or a back/forward cache restore.
   const seen = new Set();
-  let stop, browsing = false;
+  let stop, browsing = false, suspended = false;
   function updateClock() {
     if (!stop) return;
     const now = performance.now();
     if (stop.since != null) stop.ms += Math.max(0, now - stop.since);
-    stop.since = browsing || document.hidden ? null : now;
+    stop.since = browsing || document.hidden || suspended ? null : now;
+    if (stop.since == null) stop.lastInput = null;
   }
   function leave(reason) {
     if (!stop) return;
     updateClock();
-    const {world, kind, ms, signal} = stop;
+    const {world, kind, ms, signal, readyAt, firstInput, activeMs} = stop;
     stop = null;
-    const visible = ms < 2000 ? "under_2s" : ms < 10000 ? "2-10s" :
-      ms < 30000 ? "10-30s" : ms < 60000 ? "30-60s" : "60s+";
-    track("tour_exit", {world, kind, reason, visible, signal});
+    const event = {world, kind, reason, visible:duration(ms), signal,
+      quickSkip:reason === "shuffle" && ms < 4000};
+    if (readyAt != null) {
+      event.active = firstInput == null ? "none" : duration(activeMs);
+      if (firstInput != null) event.firstInput = latency(firstInput - readyAt);
+    }
+    track("tour_exit", event);
   }
   document.addEventListener?.("visibilitychange", updateClock);
-  window.addEventListener?.("pagehide", e => { if (!e.persisted) leave("pagehide"); });
+  window.addEventListener?.("pagehide", e => {
+    if (!e.persisted) return leave("pagehide");
+    suspended = true;
+    updateClock();
+  });
+  window.addEventListener?.("pageshow", () => {
+    suspended = false;
+    updateClock();
+  });
   window.TourStats = Object.freeze({
     stop(world, kind, action, source) {
       if (!titles.has(world) || !actions.has(action) || !["pin","creator"].includes(kind) ||
@@ -91,7 +109,7 @@
       leave(source);
       const fresh = !seen.has(world);
       seen.add(world);
-      stop = {world, kind, ms:0, signal:"none"};
+      stop = {world, kind, source, ms:0, activeMs:0, signal:"none"};
       updateClock();
       const event = {world, kind, action, source, fresh};
       if (fresh && milestones.delete(seen.size)) event.milestone = String(seen.size);
@@ -101,17 +119,32 @@
       browsing = !!open;
       updateClock();
     },
+    // The verified player relays at most one trusted pulse per second.
+    // Count only short gaps bracketed by input, with no idle tail. Pulses
+    // never leave the page. Send buckets on the existing exit event only.
+    interact(world) {
+      if (stop?.readyAt == null || stop.world !== world) return;
+      updateClock();
+      if (stop.since == null) return;
+      stop.firstInput ??= stop.ms;
+      if (stop.lastInput != null && stop.ms - stop.lastInput <= 2500)
+        stop.activeMs += stop.ms - stop.lastInput;
+      stop.lastInput = stop.ms;
+    },
     creatorStatus(world, status) {
       if (stop?.kind !== "creator" || stop.world !== world ||
           !["slow","error","retry"].includes(status)) return;
-      if (status === "retry") stop.signal = "none";
+      if (status === "retry") { stop.signal = "none"; stop.source = "retry"; }
       track("creator_status", {world, status});
     },
     outbound(world) {
       if (titles.has(world)) track("random_original", {world});
     },
     share(world, method) {
-      if (titles.has(world) && ["native","copy"].includes(method)) track("world_share",{world,method});
+      if (!titles.has(world) || !["native","copy"].includes(method)) return;
+      const first = !shared;
+      shared = true;
+      track("world_share", {world, method, first});
     },
     search(count, correction) {
       if (!Number.isSafeInteger(count) || count < 0) return;
@@ -126,14 +159,15 @@
     },
     result(world, outcome, ms, timing) {
       if (!titles.has(world) || !outcomes.has(outcome) || !Number.isFinite(ms)) return;
-      if (stop?.kind === "pin" && stop.world === world && outcome === "ready") stop.signal = "ready";
-      const elapsed = ms < 2000 ? "under_2s" : ms < 5000 ? "2-5s" : ms < 15000 ? "5-15s" : "15s+";
-      const metrics = {world, outcome, elapsed};
+      if (stop?.kind === "pin" && stop.world === world && outcome === "ready") {
+        updateClock();
+        stop.signal = "ready";
+        stop.readyAt ??= stop.ms;
+      }
+      const metrics = {world, outcome, elapsed:latency(ms)};
       if (timing && actions.has(timing.action) &&
           ["primed","preparing","cached","prefetch","cold"].includes(timing.path) &&
           [timing.download,timing.graphics].every(n=>Number.isFinite(n)&&n>=0)) {
-        const bucket = n => n<100?"under_100ms":n<200?"100-200ms":n<500?"200-500ms":n<1000?"500ms-1s":
-          n<2000?"1-2s":n<5000?"2-5s":"5s+";
         Object.assign(metrics, {action:timing.action, path:timing.path,
           transfer:bucket(timing.download), graphics:bucket(timing.graphics), switchTime:bucket(ms)});
         // Count the first two distinct playable arrivals once per document.
@@ -150,10 +184,17 @@
     },
     // A frame event may even be a blocked response. Keep it out of
     // playable arrivals, passport stamps and the pinned readiness metric.
-    frame(world, ms) {
+    frame(world, ms, path) {
       if (!titles.has(world) || !Number.isFinite(ms) || ms < 0) return;
-      if (stop?.kind === "creator" && stop.world === world) stop.signal = "frame";
-      track("creator_frame_load",{world,elapsed:ms<2000?"under_2s":"2s+"});
+      const metrics = {world,elapsed:ms<2000?"under_2s":"2s+",frameTime:bucket(ms)};
+      if (["external","shell","mirror","cached"].includes(path)) metrics.path=path;
+      if (stop?.kind === "creator" && stop.world === world) {
+        metrics.source=stop.source;
+        if (stop.source==="home" && stop.signal==="none" && !document.hidden && !browsing && !suspended)
+          metrics.homeFrame=bucket(performance.now());
+        stop.signal = "frame";
+      }
+      track("creator_frame_load",metrics);
     },
     crash(world) {
       if (titles.has(world)) track("world_crash", { world });

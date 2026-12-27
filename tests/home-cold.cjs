@@ -112,7 +112,7 @@ async function check(page, frame, id) {
 }
 
 async function visit(sample){
-  const browser=await chromium.launch({channel:"chromium",headless:true,chromiumSandbox:true,
+  const browser=await chromium.launch({channel:"chrome",headless:true,chromiumSandbox:true,env:{PATH:process.env.PATH,HOME:process.env.HOME},
     args:["--mute-audio","--disable-background-networking"]});
   const row={sample,device,ms:null};
   const timeout=setTimeout(()=>browser.close().catch(()=>{}),12000);
@@ -131,12 +131,14 @@ async function visit(sample){
     const start=performance.now();
     const response=await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
     assert.equal(response.status(),200);
+    row.documentMs=Math.ceil(performance.now()-start);
     row.id=await page.locator("#player[data-world]").getAttribute("data-world");
     const url=games.get(row.id);
     if(!url)throw Error("Unsupported or unexpected opener");
     const match=f=>f.url()===url&&f.parentFrame()?.parentFrame()===page.mainFrame();
     const game=page.frames().find(match)||await page.waitForEvent("framenavigated",{predicate:match});
     await game.waitForLoadState("domcontentloaded");
+    row.gameDocumentMs=Math.ceil(performance.now()-start);
     row.change=await check(page,game,row.id);
     await game.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
     const elapsed=performance.now()-start;
@@ -161,5 +163,6 @@ async function visit(sample){
   const median=(times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2;
   console.log(JSON.stringify({device,n,confirmed:times.filter(Number.isFinite).length,under1s:times.filter(t=>t<1000).length,
     medianMs:Number.isFinite(median)?median:null,p90Ms:times[Math.ceil(n*.9)-1]??null}));
+  console.log(JSON.stringify({device,under200ms:times.filter(t=>t<=200).length,all:n}));
   if(median>=1000||rows.some(row=>row.failure))process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});
