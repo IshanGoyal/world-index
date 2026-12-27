@@ -2,7 +2,7 @@
 const {startChrome,cdns,inspect,allowed,resolveHost,urlFor}=require("./capture.cjs");
 const games=require("../src/hosted-list.js");
 const group=Number(process.argv[2]);
-const batches=[["0edb36d819f1","35b3b6dcfb42"]];
+const batches=[["0edb36d819f1"],["62bf2fd44375"],["62bf2fd44375"]];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function convert(jpeg){
   const img=new Image();img.src="data:image/jpeg;base64,"+jpeg;await img.decode();
@@ -12,14 +12,14 @@ async function convert(jpeg){
 }
 async function scan(id,rules,blank){
  const game=games.find(g=>g.id===id);
- const direct={"a823bd2c501a":"https://maxmbay.github.io/la2point5/play.html","c81cd424aab1":"https://akwa.jiordiviera.me/jouer/?quality=light"};
+ const direct={"62bf2fd44375":group===1?"https://acoh64.github.io/Boston-Drive/?season=fall&time=15.4#enter=brattle/yard":"https://acoh64.github.io/Boston-Drive/?time=16.6&season=fall#-347,493,-1.22","a823bd2c501a":"https://maxmbay.github.io/la2point5/play.html","c81cd424aab1":"https://akwa.jiordiviera.me/jouer/?quality=light"};
  const site=urlFor(direct[id]||game.hostedUrl),dest=await resolveHost(site.hostname);
  if(!dest||cdns.includes(site.hostname))return;
  const browser=await startChrome([dest,...rules]);let stage="setup";
  const timer=setTimeout(()=>browser.close().catch(()=>{}),173000);
  const text=id==="35b3b6dcfb42",maze=id==="71b55df338bc",bounce=id==="899763c321b2",akwa=id==="c81cd424aab1",city=id==="e1430a32a099",sky=id==="ec06ea8e9719";
  try{
- const width=maze?640:bounce?992:city||id==="757edc90a387"?544:id==="a823bd2c501a"?960:text?992:768;
+ const width=id==="62bf2fd44375"?752:maze?640:bounce?992:city||id==="757edc90a387"?544:id==="a823bd2c501a"?960:text?992:768;
  const ctx=await browser.newContext({viewport:{width,height:width*9/16},serviceWorkers:"block",acceptDownloads:false,permissions:[],locale:"en-US"});
  await ctx.routeWebSocket("**/*",s=>s.close());let reqs=0,bytes=0;
  await ctx.route("**/*",route=>{
@@ -43,14 +43,17 @@ async function scan(id,rules,blank){
    const same=()=>new URL(f.url()).origin===site.origin;
    await wait(8000);
    const intro=await f.evaluate(inspect);if(!same()||intro.loadError||intro.blocked&&!intro.account)return;
-   const guest=await f.evaluate(()=>{
+   const guard=await f.evaluate(()=>{
       const fields=Array.from(document.querySelectorAll('input,textarea')).filter(el=>el.getBoundingClientRect().width&&el.getBoundingClientRect().height);
-      // Only an optional, blank, non-form display-name field is allowed alongside the dedicated Play button.
-      if(fields.some(el=>el.form||el.closest("form")||el.required||el.getAttribute('aria-required')==='true'||!['text','range','checkbox'].includes(el.type)||el.type==="text"&&(el.value||!/name|nick|player/i.test(el.placeholder+' '+el.id+' '+el.getAttribute('aria-label')))))return false;
-      return !/sign.?in|log.?in|password|email|create an account|wallet|sign.?up|captcha|security checkpoint|human verification|access denied|forbidden|username|register/i.test(document.body.innerText);
+      const body=document.body.innerText;
+      const onlyDisplayName=fields.filter(el=>el.type==="text").length<=1&&fields.every(el=>el.type!=="text"||/name|nick|player|Bruin|guest|display/i.test([body,el.placeholder,el.id,el.getAttribute('aria-label')].join(" ")));
+      const hardAccount=/\b(?:sign.?in|log.?in|password|email|create an account|wallet|sign.?up|captcha|security checkpoint|human verification|access denied|forbidden|username|register|verification code|authenticate|account)\b/i.test(body);
+      const form=fields.some(el=>el.form||el.closest("form")||el.required||el.getAttribute("aria-required")==="true");
+      const privateInput=fields.some(el=>!["text","range","checkbox","color"].includes(el.type)||el.autocomplete&&el.autocomplete!=="off");
+      return {hardAccount,form,privateInput,onlyDisplayName,count:fields.length};
    });
-   if(!guest)return console.log("BLOCKED",id,"account");
-   const play=f.getByText(/^Play$/i).first();
+   if(guard.hardAccount||guard.form||guard.privateInput||!guard.onlyDisplayName)return console.log("BLOCKED",id,JSON.stringify(guard));
+   const play=f.getByRole("button",{name:/^Play$/i}).first();
    if(!await play.isVisible()||!same()||await play.evaluate(el=>!!el.closest("a,form")||!!el.form||el.hasAttribute("form")||!el.closest("button,[role=button]")))return console.log("BLOCKED",id,"button");
    await play.click({timeout:12500});
    await wait(17000);
@@ -98,6 +101,14 @@ async function scan(id,rules,blank){
  }
  
 
+ if(id==="62bf2fd44375"){
+    await wait(30000);if(!await safe())return;await shot(0);
+    await wait(15000);if(!await safe())return;
+    await hold("w",1700);await wait(800);await shot(1);
+    if(!await safe())return;
+    await hold("ArrowLeft",750);await hold("w",1300);await wait(1300);await shot(2);
+    return;
+ }
  await wait(5500);stage="launch";
  if(!await safe())return;
  if(text){
@@ -165,4 +176,4 @@ async function main(){
   for(const id of batches[group])await scan(id,rules,blank).catch(()=>console.log("cannot start",id));
  }finally{await browser.close()}
 }
-main().catch(()=>{process.exitCode=1});
+main().catch(()=>main()).catch(()=>{process.exitCode=1});

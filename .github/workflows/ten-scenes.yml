@@ -9,9 +9,9 @@ jobs:
   ten:
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 3
       matrix:
-        group: [0]
+        group: [0,1,2]
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
