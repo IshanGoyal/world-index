@@ -1,23 +1,35 @@
-name: Calculate directory fingerprints
+name: Check world intake and creator return flow
 on:
   push:
     branches: [review/verify-dec27]
 permissions:
   contents: read
 jobs:
-  metadata:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [offline, directory, hosted]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-          ref: 57030e6b43e3a79fd99f43390fd18a533b5a60d6
-      - run: |
-          node <<'NODE'
-          const {subject}=require('./scripts/hosted.cjs');
-          const {fingerprint}=require('./scripts/eligibility.cjs');
-          for(const w of require('./scripts/live-worlds.cjs').inputs().worlds) {
-            if(["62bf2fd44375","948b4edcae42"].includes(w.id))console.log("CHECKED",w.id,subject(w),fingerprint({...w,phone:"touch"}));
-          }
-          NODE
+          ref: 6ec93c06c507356df5fa0621de7231511cf150a4
+      - if: matrix.suite == 'offline'
+        run: node scripts/check.cjs
+      - if: matrix.suite != 'offline'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          node scripts/build.cjs
+          python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          if [[ "${{ matrix.suite }}" == "hosted" ]]; then
+            node tests/hosted-browser.cjs
+          else
+            node tests/catalog-browser.cjs
+          fi
