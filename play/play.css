@@ -266,8 +266,8 @@ h1, h2, p { margin: 0; }
   padding-top:18px;
   padding-bottom:16px;
 }
-nav { gap:24px; height:44px; color:var(--muted); }
-nav button { gap:8px; font-size:16px; font-weight:630; letter-spacing:-.025em; height:44px; }
+nav { gap:24px; height:44px; color:var(--muted); flex:none; }
+nav button { gap:8px; font-size:16px; font-weight:630; letter-spacing:-.025em; height:44px; min-width:44px; }
 nav svg { width:18px; height:18px; }
 #atlas { display:grid; place-items:center; height:44px; width:44px; margin-left:-4px; }
 #info { margin-left:-20px; width:44px; height:44px; }
@@ -498,6 +498,10 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
   #accept kbd, #about .keyboard { display:none; }
   #accept::after { content:"Accept";font-size:12px;font-weight:600;color:var(--accent); }
   #activity, #filters button, #clearPass { min-height:44px; }
+}
+/* Leave room for the map and credits without shrinking the tap targets. */
+@media (max-width:460px), (max-height:500px) and (max-width:760px) {
+  nav button[aria-pressed] [data-icon] { display:none; }
 }
 @media (max-width:360px) {
   .browsing header,#tools,#scroll,#filters { --gutter:12px; }

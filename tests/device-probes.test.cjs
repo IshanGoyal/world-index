@@ -76,7 +76,8 @@ test("Ironhold requires the weapon change and never borrows a keyboard on touch"
 test("existing text, unknown games, no response and navigations do not qualify",async()=>{
   for(const options of [{visibleResult:true},{responsive:false},{stale:true},{}]){
     const {frame}=fixture(options);
-    assert.equal(await probe(frame,{id:"3cea76e8b96a"},true),Object.keys(options).length?"unconfirmed":"confirmed");
+    // City Tour requires a new result after tapping the HUD control.
+    assert.equal(await probe(frame,{id:"47990716abb4"},true),Object.keys(options).length?"unconfirmed":"confirmed");
   }
   const {frame,events}=fixture();
   assert.equal(await probe(frame,{id:"unreviewed"},true),"unconfirmed");
@@ -124,5 +125,131 @@ test("Black Hole Square requires two navigations and an actual tile move",async(
     assert.equal(closed,mobile?2:0);
     assert(disposed);
     assert.equal(ctx.fillText,native);
+  }
+});
+
+// Run the exact browser predicates against an isolated simulated HUD. Input
+// changes the state only when the test explicitly models a responsive game.
+function dashboard({initial="",responses={},fields={},sim={},blocked=false,buttons=[]}={}) {
+  const events=[];
+  let detached=false;
+  const body={innerText:initial,dataset:{mode:"play"}};
+  const document={body,querySelector:s=>fields[s],querySelectorAll:s=>s==="button"?buttons:[]};
+  const signal=key=>{
+    events.push(key);
+    const next=responses[key];
+    if(typeof next==="function")next(body,events);
+    else if(typeof next==="string")body.innerText=next;
+  };
+  const control={
+    first(){return this;},isVisible:async()=>true,
+    click:async()=>signal("click"),tap:async o=>{if(!o?.trial)signal("tap");},
+    boundingBox:async()=>({x:50,y:50,width:30,height:50}),
+    waitFor:async()=>{},innerText:async()=>body.innerText,
+    evaluate:async fn=>vm.runInNewContext("("+fn+")(el)",{
+      el:{closest:()=>null,getBoundingClientRect:()=>({left:50,top:50,width:30,height:50}),contains:()=>!blocked},
+      document:{elementFromPoint:()=>({})}
+    })
+  };
+  const page={
+    keyboard:{
+      down:async k=>signal(k),up:async k=>signal("release "+k),
+      press:async k=>signal(k)
+    },
+    context:()=>({newCDPSession:async()=>({
+      send:async (_,arg)=>signal(arg.type),detach:async()=>{detached=true;}
+    })})
+  };
+  const evaluate=(fn,arg)=>vm.runInNewContext("("+fn+")(arg)",{document,window:sim,arg});
+  const frame={
+    isDetached:()=>false,url:()=>"about:srcdoc",page:()=>page,
+    frameElement:async()=>({focus:async()=>{},dispose:async()=>{}}),
+    getByText:()=>control,getByRole:()=>control,locator:()=>control,
+    evaluate:async(fn,arg)=>evaluate(fn,arg),
+    waitForFunction:async(fn,arg)=>{
+      assert(evaluate(fn,arg));return {dispose:async()=>{}};
+    }
+  };
+  return {frame,events,detached:()=>detached};
+}
+
+test("cycling requires movement from rest, and always releases the device control",async()=>{
+  for(const mobile of [true,false])for(const [initial,next,pass] of [
+    ["0 km/h","7 km/h",true],["0 km/h","0 km/h",false],
+    ["0 km/h","0 km/h · limit 30 km/h",false],
+    ["0 km/h · limit 30 km/h","0 km/h · limit 30 km/h",false],
+    ["5 km/h","7 km/h",false]
+  ]){
+    const f=dashboard({initial,responses:{w:next,touchStart:next}});
+    assert.equal(await probe(f.frame,{id:"a7597db7f759"},mobile),pass?"confirmed":"unconfirmed");
+    const attempted=initial==="0 km/h";
+    assert.deepEqual(f.events,attempted?(mobile?["touchStart","touchEnd"]:["w","release w"]):[]);
+    assert.equal(f.detached(),mobile&&attempted);
+  }
+});
+
+test("desktop crane must shorten its cable during hoist",async()=>{
+  for(const moved of [true,false]){
+    const game={state:{started:false,L:24}};
+    const f=dashboard({sim:{__game:game},responses:{ArrowUp:()=>{
+      game.state.started=true;
+      if(moved)game.state.L=23.8;
+    }}});
+    assert.equal(await probe(f.frame,{credit:"oakland"},false),moved?"confirmed":"unconfirmed");
+    assert.deepEqual(f.events,["ArrowUp","release ArrowUp"]);
+  }
+});
+
+test("excavator response depends on measured tooth speed",async()=>{
+  for(const mobile of [false,true])for(const moved of [true,false]){
+    const speed={textContent:"0.0"};
+    const move=()=>{if(moved)speed.textContent="0.6";};
+    const f=dashboard({fields:{"#live-speed":speed},responses:{w:move,touchMove:move}});
+    assert.equal(await probe(f.frame,{credit:"san-francisco"},mobile),moved?"confirmed":"unconfirmed");
+    assert.equal(f.events.at(-1),mobile?"touchEnd":"release w");
+  }
+});
+
+test("a rising lantern with no steering cannot qualify",async()=>{
+  for(const reverse of [true,false]){
+    const p={x:0},alt={innerText:"2"};
+    const f=dashboard({sim:{__ln:{app:{game:p}}},fields:{"#rAlt":alt},responses:{
+      d:()=>{p.x=1;alt.innerText="7";},
+      a:()=>{if(reverse)p.x=-1;alt.innerText="17";}
+    }});
+    assert.equal(await probe(f.frame,{id:"dc5cdf16edc7"},false),reverse?"confirmed":"unconfirmed");
+    assert.deepEqual(f.events,["click","d","release d","a","release a"]);
+  }
+});
+
+test("arcade answers require a newly scored guess",async()=>{
+  for(const mobile of [false,true])for(const available of [true,false]){
+    const answer="Margin of error: 25 years";
+    const f=dashboard({initial:available?"Start game":answer,responses:{[mobile?"tap":"click"]:(body,events)=>{
+      if(events.length===2)body.innerText=answer;
+    }}});
+    assert.equal(await probe(f.frame,{id:"cc0b834577d2"},mobile),available?"confirmed":"unconfirmed");
+    assert.equal(f.events.length,available?2:1);
+  }
+});
+
+test("an obscured touch control receives no gesture",async()=>{
+  const f=dashboard({initial:"0 km/h",blocked:true,responses:{touchStart:"5 km/h"}});
+  let error;
+  assert.equal(await probe(f.frame,{id:"a7597db7f759"},true,e=>{error=e;}),"unconfirmed");
+  assert.match(error.message,/obscured/i);
+  assert.deepEqual(f.events,[]);
+});
+
+test("tinygyn requires a newly visible flight control",async()=>{
+  for(const mobile of [true,false])for(const state of ["flying","hidden","stale","no change"]){
+    const button={offsetWidth:state==="stale"?21:0,ariaLabel:mobile?"Land":"Biplane"};
+    const command=mobile?"tap":"p";
+    const f=dashboard({buttons:[button],responses:{[command]:()=>{
+      if(state==="flying")button.offsetWidth=21;
+      if(state==="no change")button.ariaLabel="Fly a plane P";
+    }}});
+    assert.equal(await probe(f.frame,{id:"9da46753e5fd"},mobile),state==="flying"?"confirmed":"unconfirmed");
+    assert.deepEqual(f.events,state==="stale"?[]:[command]);
   }
 });
