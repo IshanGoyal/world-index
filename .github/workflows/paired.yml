@@ -1,0 +1,40 @@
+name: Compare prepared switches on the same runner
+on:
+  push:
+    branches: [qa/paired-warm-dec27]
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          path: baseline
+          ref: 57030e6b43e3a79fd99f43390fd18a533b5a60d6
+          persist-credentials: false
+      - name: Compare the two shells using identical verified world bytes and controls
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
+          WORLD_MIRROR=1 node scripts/build.cjs
+          (cd baseline && WORLD_MIRROR=0 node scripts/build.cjs)
+          cp -R dist/_worlds baseline/dist/
+          cp dist/src/creator-mirror.js baseline/dist/src/creator-mirror.js
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          failed=0
+          for release in baseline/dist dist dist baseline/dist; do
+            echo "START_PAIR $release"
+            python3 -m http.server 8023 --directory "$release" --bind 127.0.0.1 > "$RUNNER_TEMP/web.log" 2>&1 &
+            server=$!
+            trap 'kill "$server" || true' EXIT
+            node tests/paired.cjs || failed=1
+            kill "$server"
+            wait "$server" || true
+            trap - EXIT
+          done
+          exit "$failed"
