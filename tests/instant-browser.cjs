@@ -36,6 +36,11 @@ async function exercise(page, credit) {
       break;
     case "san-francisco":
       await game.getByRole("button", {name:"Change camera"}).click();
+      const badge=game.locator("#pilot-badge strong");
+      const current=await badge.textContent();
+      assert.match(current,/^(Pro|Junior)$/);
+      await game.locator('#shortcuts button[data-action="pilot"]').click();
+      await badge.filter({hasText:current==="Pro"?/^Junior$/:/^Pro$/}).waitFor();
       break;
     case "hong-kong":
       await page.keyboard.press("n");
@@ -153,6 +158,11 @@ async function check(browser, budget) {
       stamps.unshift(world.id);
       assert.deepEqual(await passport(), stamps);
       phase = "using controls in " + world.credit;
+      if(staged) {
+        const colors=await require("./matrix-browser.cjs").colors(page);
+        console.log("Promoted scene",world.credit,colors);
+        assert(colors>4,"empty promoted scene");
+      }
       await exercise(page, world.credit);
       report.push(result.browserMs);
       if(i) observed.push(observedMs);

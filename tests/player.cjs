@@ -2051,3 +2051,59 @@ for(const profile of ["hardware","sw","stalled","error"]) {
     assert.equal(ticks,before+1);
   });
 }
+
+test("a staged chase begins at live time and only reuses an unchanged camera once",()=>{
+  const game=lineup.find(g=>g.credit==="madrid");
+  const html=`<html><head></head><body><script id="race">
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    function updateHUD(dt, speed){hud++}
+    function start(){S.running = true; $('start').hidden = true;}
+    function frame(now){const raw = (now - last) / 1000; last = now; tick++}
+    setStyle(true);
+  </script></body></html>`;
+  const render=staged=>page(game,[html,""],"k",origin,true,staged).split('<script id="race">')[1].split('</script>')[0];
+  assert.doesNotMatch(render(false),/ttStartView/);
+  for(const cause of ["stable","resize","move","key","lost","context"]){
+    const events={};
+    const record=(name,fn)=>events[name]=fn;
+    const test={scene:{},S:{pos:{x:1,y:0,z:2},yaw:0,cam:"ext"},window:{devicePixelRatio:1},
+      performance:{now:()=>10000},last:10,hudAcc:0,tick:0,hud:0,innerWidth:500,innerHeight:400,
+      renderer:{setPixelRatio(){},getContext:()=>({isContextLost:()=>cause==="lost"}),
+        domElement:{height:400},render(){test.renders++}},renders:0,camExt:{position:{set(){}},fov:40},
+      canvas:{width:500,height:400,addEventListener:record},addEventListener:record,
+      pMat:{uniforms:{uScale:{}}},setStyle(){},updateCamera(){},$:()=>({})};
+    vm.runInNewContext(render(true),test);
+    assert.equal(test.renders,1);
+    test.start();
+    assert.equal(test.last,10000);
+    if(cause==="resize")events.resize();
+    if(cause==="move")test.S.pos.x++;
+    if(cause==="key")events.keydown();
+    if(cause==="context")events.webglcontextlost();
+    test.frame(10016);
+    assert.equal(test.hud,Number(cause==="stable"));
+    test.frame(10032);
+    assert.equal(test.tick,cause==="stable"?1:2);
+  }
+});
+
+test("Free Dig accounts for the synchronous draw once and restores normal frame depth",()=>{
+  const game=lineup.find(g=>g.credit==="san-francisco");
+  const html=`<html><head></head><body><script id="dig">
+    function ready(){if(!i||t.length<2)return!0;if(e.isContextLost())return false;return false}
+    function enter(){let s=re.load(i,{});return Ks=performance.now(),lo=!0,No(),s}
+    function animate(){if(ready()){Tf.submitted(e)}}
+    ys(wf,{});
+  </script></body></html>`;
+  const build=staged=>page(game,[html],"k",origin,true,staged).split('<script id="dig">')[1].split('</script>')[0];
+  assert.doesNotMatch(build(false),/ttLaunched/);
+  const t=[],test={t,i:1,e:{isContextLost:()=>false},eb:false,ys(){},wf:"",re:{load:()=>1},
+    Nt:"play",performance:{now:()=>120},No(){},Tf:{submitted:v=>t.push(v)}};
+  vm.runInNewContext(build(true),test);
+  test.enter();test.enter();
+  assert.deepEqual(t,[120]);
+  assert.equal(test.ready(),false);
+  t.shift();
+  test.animate();
+  assert.equal(test.ready(),true);
+});

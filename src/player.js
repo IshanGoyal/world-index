@@ -618,6 +618,17 @@ const LiveTour = (() => {
       // first Free click, retaining the native start, HUD and clock reset.
       html = html.replace(load, 's=e==="free"&&ttPrepared&&ttPrepared===re.state?(ttPrepared=null,re.state):re.load(i,')
         .replace(first, 'var ttPrepared;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});if(c1()){Ee.draw();ttPrepared=re.state}}else ys(wf,{');
+      // Free Dig draws synchronously when its controls go live. The
+      // native loop otherwise submits another scene before the first one
+      // has cleared the GPU. Include that initial draw in its own queue.
+      const submit = 'Ks=performance.now(),lo=!0,No(),s}';
+      const gate = 'if(!i||t.length<2)return!0;if(e.isContextLost())';
+      if (html.includes('var ttPrepared;') && html.includes(submit) && html.includes(gate) && html.includes('Tf.submitted(e)')) {
+        html=html.replace(submit,'Ks=performance.now(),lo=!0,No(),Nt==="play"&&!ttLaunched&&(ttLaunched=ttFirst=true,Tf.submitted(Ks)),s}')
+          .replace('var ttPrepared;', 'var ttPrepared,ttLaunched,ttFirst;')
+          .replace('Tf.submitted(e)', 'ttFirst=false,Tf.submitted(e)')
+          .replace(gate,'if(!i||t.length<(ttFirst?1:2))return!0;if(e.isContextLost())');
+      }
     } else if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
       // Replace the first desktop title draw with the real cab lens at t=0.
       // The title remains active. No playForTools(), focus, dispatch or audio.
@@ -1134,10 +1145,34 @@ const LiveTour = (() => {
         }
         // Stage the actual chase view once before the relay's fence. No
         // animation loop, simulated inputs, or gameplay advance in standby.
-        if (staged) html = html.replace("setStyle(true);", `setStyle(true);
-          camExt.position.set(S.pos.x - Math.sin(S.yaw)*8, 2.6, S.pos.z - Math.cos(S.yaw)*8);
+        if (staged) {
+          const tick = "const raw = (now - last) / 1000; last = now;";
+          const launch = "S.running = true; $('start').hidden = true;";
+          const plan = `camExt.position.set(S.pos.x - Math.sin(S.yaw)*8, 2.6, S.pos.z - Math.cos(S.yaw)*8);
           updateCamera(0,0);
-          renderer.render(scene,camExt);`);
+          renderer.render(scene,camExt);`;
+          if ([tick,launch,"function updateHUD(dt, speed)","setStyle(true);"].every(t=>html.includes(t))) {
+            // A paused standby can be minutes old. Do not charge that
+            // time to physics or advance traffic on the first live tick.
+            // Reuse the existing camera only until the native start. Any
+            // input, resize or context loss takes the normal render path.
+            html = html.replace("setStyle(true);", `setStyle(true);
+              pMat.uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(camExt.fov * Math.PI / 360));
+              ${plan}
+              let ttStartView = [innerWidth,innerHeight,canvas.width,canvas.height,S.pos.x,S.pos.y,S.pos.z,S.yaw];
+              const ttInvalidate = () => {ttStartView=null;};
+              for (const type of ["keydown","pointerdown","resize"]) addEventListener(type,ttInvalidate,{capture:true,once:true});
+              canvas.addEventListener("webglcontextlost",ttInvalidate,{once:true});`)
+              .replace(launch, "last = performance.now(); "+launch)
+              .replace(tick, tick+`
+                if (ttStartView) {
+                  const same = S.running && S.cam === "ext" && !renderer.getContext().isContextLost() &&
+                    [innerWidth,innerHeight,canvas.width,canvas.height,S.pos.x,S.pos.y,S.pos.z,S.yaw].every((v,i)=>v===ttStartView[i]);
+                  ttStartView=null;
+                  if (same) { hudAcc=0.05; updateHUD(0,0); return; }
+                }`);
+          } else html=html.replace("setStyle(true);","setStyle(true);"+plan);
+        }
       }
     }
     if (preview && game.credit === "hong-kong" && game.ref === "c5b28da63e86dee634e307f328340d35e6268fd2") {

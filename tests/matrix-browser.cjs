@@ -300,7 +300,7 @@ async function main(device) {
     }
   }finally{await bounded(browser.close(),5000);}
 }
-module.exports={all,stats,permitted};
+module.exports={all,stats,permitted,colors};
 if(require.main===module){
   if(!["desktop","touch"].includes(process.argv[2]))throw Error("Expected desktop or touch");
   main(process.argv[2]).catch(error=>{console.error("MATRIX_ERROR",error.name);process.exitCode=1;});
