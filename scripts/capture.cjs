@@ -74,7 +74,7 @@ async function resolveHost(host) {
 function startChrome(rules=[]) {
   // System Chrome has a sandbox profile on hosted Ubuntu. Never disable it.
   const env = {PATH:process.env.PATH, HOME:process.env.HOME, LANG:"en_US.UTF-8"};
-  return require("playwright").chromium.launch({channel:"chrome",chromiumSandbox:true, env, timeout:10000,
+  return require("playwright").chromium.launch({channel:"chrome",chromiumSandbox:true, env, timeout:24000,
     args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic",
       "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
       "--host-resolver-rules="+[...rules.filter(Boolean),"MAP * ~NOTFOUND"].join(", ")]});
