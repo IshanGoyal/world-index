@@ -116,7 +116,8 @@ async function run(browser, mobile, mirror) {
     const page = await context.newPage();
     page.on("pageerror", e => errors.push(e.message));
     page.setDefaultTimeout(mirror ? 120000 : 6000);
-    await page.clock.setFixedTime(new Date(snapshot));
+    // Override only the eligibility clock. A fake Performance API hides actual arrival measures.
+    await page.addInitScript(now => { if (self === top) Date.now = () => now; },snapshot);
     const selected = page.locator("#player");
     const creator = page.frameLocator("#hostedScreen iframe").frameLocator("iframe");
     const forward = page.locator("#liveNext"), back = page.locator("#livePrev");
@@ -145,7 +146,15 @@ async function run(browser, mobile, mirror) {
         await page.waitForFunction(id => {
           const mark = performance.getEntriesByName("world-ready").at(-1);
           return mark?.detail?.id === id && document.getElementById("loading").hidden;
-        }, id);
+        }, id).catch(async err => {
+          console.error("Missing pin readiness",id,await page.evaluate(()=>({
+            loader:document.querySelector("#loadText")?.textContent,
+            hidden:document.querySelector("#loading")?.hidden,
+            marks:performance.getEntriesByName("world-ready").length,
+            frames:document.querySelectorAll("#screen iframe").length
+          })),errors);
+          throw err;
+        });
         await page.locator("#screen iframe").waitFor();
       }
       const ms = performance.now() - started;
