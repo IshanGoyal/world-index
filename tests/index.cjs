@@ -45,9 +45,9 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 205, post: 203, showcase: 32 });
-assert.equal(summary.total, 440);
-assert.equal(summary.openSource, 120);
+assert.deepEqual(summary.byEvidence, { repo: 207, post: 211, showcase: 32 });
+assert.equal(summary.total, 450);
+assert.equal(summary.openSource, 121);
 const licensed = orig.find((w) => w.license);
 for (const override of [
   { maker: "" },
@@ -219,6 +219,17 @@ for (const [q, first] of [
   ["Boston Drive", "Boston Drive"],
   ["OpenKFC (KaiFeng City)", "OpenKFC"],
   ["Cold Tires", "Cold Tires"],
+  ["Kopala City (Copper City Drive)","Kopala City"],
+  ["Kansas City 1916 to Today","The Ewing Marion Kauffman Story"],
+  ["Castle Siege","Castle Siege"],
+  ["Steel Crawlers","Steel Crawlers"],
+  ["Honk Saigon","Honk Saigon"],
+  ["Super Dario: The Crown Conduit","Super Dario: The Crown Conduit"],
+  ["Break the Dam","Break the Dam"],
+  ["No Fly Zone","No Fly Zone"],
+  ["MAP.RACING","MAP.RACING"],
+  ["Junk Car","Junk Car"],
+  ["Super Mario 3D","Super Dario: The Crown Conduit"],
   ["https://iron-maw.vercel.app/?track=frost", "IRON MAW"],
   ["koenj", "Kōenji Station"],
   ["sf scooter", "Ride Around SF"],
@@ -247,7 +258,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 153,
+  phone: 155,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -924,8 +935,8 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 173);
-assert.equal(geo.unmapped.length, 175);
+assert.equal(geo.places.length, 175);
+assert.equal(geo.unmapped.length, 182);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
@@ -958,9 +969,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "265 of 440 worlds mapped · 173 places");
+assert.equal(elements.mapTotals.textContent, "268 of 450 worlds mapped · 175 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "175 unmapped");
+assert.equal(elements.unplaced.textContent, "182 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -1075,7 +1086,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 183);
+assert.equal(latest.length, 193);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));

@@ -4056,6 +4056,26 @@ const HostedList = [
       "window": "Post snapshot"
     },
     "touchControls": "Use the arrows to steer, Gas to accelerate and Brake to slow down. Tap Get out to walk or Get in to drive. Allow time for the city to load."
+  },
+  {
+    "id": "18ba18bc42fe",
+    "name": "Break the Dam",
+    "maker": "tomreilly_ai",
+    "url": "https://tomreilly.dev/break-the-dam/",
+    "hostedUrl": "https://tomreilly.dev/break-the-dam/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Click the concrete to crack the dam. Adjust the lake level and use Follow the water to watch the flood. Choose Rebuild the dam to try again.",
+    "creatorSource": "https://x.com/tomreilly_ai/status/2137197920810086766",
+    "proof": {
+      "kind": "likes",
+      "value": 27,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/tomreilly_ai/status/2137197920810086766",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

@@ -15387,6 +15387,353 @@ const catalog = {
       },
       "added": "2026-12-27",
       "controls": "Requires compatible graphics and sign-in. Choose a stage and race the clock."
+    },
+    {
+      "id": "e34b7c3b7f95",
+      "url": "https://kopala.city/drive",
+      "terms": [
+        "pcmachona",
+        "Copper City Drive",
+        "Chisokone Market",
+        "Copper Run",
+        "Market Courier",
+        "Peter Machona",
+        "Kopala City (Copper City Drive)"
+      ],
+      "name": "Kopala City",
+      "place": "Kitwe",
+      "maker": "pcmachona",
+      "checked": "2026-12-27",
+      "country": "Zambia",
+      "center": [
+        -12.81,
+        28.21
+      ],
+      "summary": "Drive through Kitwe, step out near Nkana Trust or take a delivery to Chisokone Market.",
+      "controls": "Choose a drive or explore the city on foot.",
+      "sources": [
+        "https://x.com/pcmachona/status/2135100233923354740"
+      ],
+      "modes": [
+        "Drive",
+        "Walk"
+      ],
+      "post": "https://x.com/pcmachona/status/2135100233923354740",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/pcmachona/status/2135100233923354740"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "bf1a3bd6c89f",
+      "url": "https://emk.daniel-green.chatgpt.site/",
+      "terms": [
+        "dgrreen",
+        "Kansas City 1916",
+        "Kansas City 1916 to Today",
+        "Daniel Green",
+        "Missouri",
+        "time travel",
+        "history"
+      ],
+      "name": "The Ewing Marion Kauffman Story",
+      "place": "Kansas City",
+      "maker": "dgrreen",
+      "checked": "2026-12-27",
+      "country": "United States",
+      "center": [
+        39.0997,
+        -94.5786
+      ],
+      "model": "GPT-6.3 Astra",
+      "summary": "Follow Ewing Kauffman’s story through a notebook of 3D places in Kansas City, from 1916 to today.",
+      "controls": "Choose a chapter in the notebook and enter a scene to explore.",
+      "sources": [
+        "https://x.com/dgrreen/status/2134804701053100490"
+      ],
+      "modes": [
+        "Explore",
+        "Walk"
+      ],
+      "post": "https://x.com/dgrreen/status/2134804701053100490",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/dgrreen/status/2134804701053100490"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "07e0b6a6285e",
+      "url": "https://castle-siege-ochre.vercel.app/",
+      "terms": [
+        "askKlaus",
+        "tower defense",
+        "siege",
+        "fortress",
+        "Three.js"
+      ],
+      "name": "Castle Siege",
+      "place": "Castle walls",
+      "maker": "askKlaus",
+      "checked": "2026-12-27",
+      "model": "Claude Opus 5.6",
+      "summary": "Build towers in daylight, then sound the horn and defend the castle through the night.",
+      "controls": "Place towers around the castle and sound the horn to start a wave.",
+      "sources": [
+        "https://x.com/askKlaus/status/2137168091691823320"
+      ],
+      "modes": [
+        "Build",
+        "Defend"
+      ],
+      "post": "https://x.com/askKlaus/status/2137168091691823320",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/askKlaus/status/2137168091691823320"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e9f9dabc73c5",
+      "url": "https://steel-crawlers.pages.dev/",
+      "terms": [
+        "vib3coded",
+        "Steel Crawlers Iron Wastes",
+        "mech",
+        "spider",
+        "Scrap Pit",
+        "Molten Foundry"
+      ],
+      "name": "Steel Crawlers",
+      "place": "Iron Wastes",
+      "maker": "vib3coded",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Pilot a mechanical spider through the Molten Foundry. Flank six rival crews and race to ten knockouts.",
+      "controls": "Choose Scrap Pit and select Deploy to enter the foundry.",
+      "sources": [
+        "https://x.com/vib3coded/status/2137193914981372226"
+      ],
+      "modes": [
+        "Fight",
+        "Shoot"
+      ],
+      "post": "https://x.com/vib3coded/status/2137193914981372226",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/vib3coded/status/2137193914981372226"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "04890dc6125d",
+      "url": "https://honksaigon.fun/",
+      "terms": [
+        "code_kartik",
+        "Saigon",
+        "Kartik Labhshetwar",
+        "motorbike",
+        "scooter",
+        "taxi"
+      ],
+      "name": "Honk Saigon",
+      "place": "Ho Chi Minh City",
+      "maker": "code_kartik",
+      "checked": "2026-12-27",
+      "country": "Vietnam",
+      "license": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/KartikLabhshetwar/honk-saigon/blob/main/LICENSE"
+      },
+      "model": "Claude Opus 5.6",
+      "summary": "Weave a motorbike taxi through rush-hour Saigon and deliver your passengers before they lose patience.",
+      "controls": "Choose Free ride. Use W to accelerate, A and D to steer, Space to brake and H to honk.",
+      "sources": [
+        "https://github.com/KartikLabhshetwar/honk-saigon",
+        "https://x.com/code_kartik/status/2135345529324466661",
+        "https://browsergaming.com/games/honk-saigon/"
+      ],
+      "modes": [
+        "Drive",
+        "Ride"
+      ],
+      "post": "https://x.com/code_kartik/status/2135345529324466661",
+      "repo": "https://github.com/KartikLabhshetwar/honk-saigon",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/KartikLabhshetwar/honk-saigon"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "5e8af6c9793b",
+      "url": "https://chetaslua.github.io/super-mario-realism/",
+      "terms": [
+        "chetaslua",
+        "Super Mario 3D",
+        "Super Dario",
+        "platformer",
+        "Krag Ironjaw",
+        "aqueduct"
+      ],
+      "name": "Super Dario: The Crown Conduit",
+      "place": "Crown Conduit",
+      "maker": "chetaslua",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Collect three power cores across an aqueduct, a viaduct and a foundry before facing Krag Ironjaw.",
+      "controls": "Choose Start shift. Move with A and D, use W and S to change depth, Space to jump, Shift to sprint and F to fire.",
+      "sources": [
+        "https://github.com/ChetasLua/super-mario-realism",
+        "https://x.com/chetaslua/status/2136831453707305115"
+      ],
+      "modes": [
+        "Jump",
+        "Explore"
+      ],
+      "post": "https://x.com/chetaslua/status/2136831453707305115",
+      "repo": "https://github.com/ChetasLua/super-mario-realism",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ChetasLua/super-mario-realism"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "18ba18bc42fe",
+      "url": "https://tomreilly.dev/break-the-dam/",
+      "terms": [
+        "tomreilly_ai",
+        "flood",
+        "water",
+        "physics",
+        "simulation",
+        "Tom Reilly"
+      ],
+      "name": "Break the Dam",
+      "place": "Reservoir",
+      "maker": "tomreilly_ai",
+      "checked": "2026-12-27",
+      "model": "Claude Opus 5.6",
+      "summary": "Set the reservoir level, choose where the dam cracks and follow the water into the town below.",
+      "controls": "Click the concrete to crack the dam. Adjust the lake level and use Follow the water to watch the flood. Choose Rebuild the dam to try again.",
+      "sources": [
+        "https://x.com/tomreilly_ai/status/2137197920810086766"
+      ],
+      "modes": [
+        "Simulate",
+        "Explore"
+      ],
+      "post": "https://x.com/tomreilly_ai/status/2137197920810086766",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tomreilly_ai/status/2137197920810086766"
+      },
+      "added": "2026-12-27",
+      "phone": "limited"
+    },
+    {
+      "id": "c51e0f809bf7",
+      "url": "https://noflyzonegame.com/",
+      "terms": [
+        "rameerez",
+        "FPV",
+        "drone",
+        "quadcopter",
+        "Amsterdam",
+        "Swiss Cheese",
+        "The Hospital"
+      ],
+      "name": "No Fly Zone",
+      "place": "Drone tracks",
+      "maker": "rameerez",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Pilot a first-person racing drone through 12 tracks, from Amsterdam to the corridors of a hospital.",
+      "controls": "Review the age and terms prompt before starting. Choose a track and fly through the gates. Turn your phone sideways for touch controls.",
+      "phone": "limited",
+      "sources": [
+        "https://x.com/rameerez/status/2137204191105777756"
+      ],
+      "modes": [
+        "Fly",
+        "Race"
+      ],
+      "post": "https://x.com/rameerez/status/2137204191105777756",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rameerez/status/2137204191105777756"
+      },
+      "added": "2026-12-27",
+      "contentAdvisory": "Requires age 14+ and acceptance of terms"
+    },
+    {
+      "id": "49c84452f9ff",
+      "url": "https://map.racing/",
+      "terms": [
+        "RichardLindhout",
+        "map racing",
+        "webRidge",
+        "police chase",
+        "canals",
+        "boat",
+        "Richard Lindhout"
+      ],
+      "name": "MAP.RACING",
+      "place": "Amsterdam",
+      "maker": "RichardLindhout",
+      "checked": "2026-12-27",
+      "country": "Netherlands",
+      "summary": "Race along real streets, outrun police or take a speedboat under the bridges of Amsterdam.",
+      "controls": "Choose a starting location, such as Start in Amsterdam, then select a vehicle.",
+      "sources": [
+        "https://x.com/RichardLindhout/status/2134989356381405451"
+      ],
+      "modes": [
+        "Drive",
+        "Race",
+        "Fly"
+      ],
+      "post": "https://x.com/RichardLindhout/status/2134989356381405451",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/RichardLindhout/status/2134989356381405451"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "1000af746049",
+      "url": "https://games.snktcodes.com/junk-car/",
+      "terms": [
+        "snktcodes",
+        "junkyard",
+        "building",
+        "toy car",
+        "drill motor",
+        "tin cans"
+      ],
+      "name": "Junk Car",
+      "place": "Backyard circuits",
+      "maker": "snktcodes",
+      "checked": "2026-12-27",
+      "model": "Claude Opus 5.6",
+      "summary": "Build a car from tin cans, tape and a drill motor. Race five rivals and rework the design after a crash.",
+      "controls": "Assemble the chassis, wheels and motor, then enter a race. Return to the garage to rebuild.",
+      "sources": [
+        "https://x.com/snktcodes/status/2137194634405421152",
+        "https://www.reddit.com/r/playmygame/comments/1yuujms/junk_car_build_a_car_from_junk_then_race_it_in/"
+      ],
+      "modes": [
+        "Build",
+        "Race"
+      ],
+      "post": "https://x.com/snktcodes/status/2137194634405421152",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/snktcodes/status/2137194634405421152"
+      },
+      "added": "2026-12-27"
     }
   ],
   "featured": [

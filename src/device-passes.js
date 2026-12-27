@@ -110,7 +110,8 @@ const DevicePasses = {
     "1b80f37552a0": "creator",
     "d8c6a3bd4e72": "creator",
     "221c941bad9f": "creator",
-    "62bf2fd44375": "creator"
+    "62bf2fd44375": "creator",
+    "18ba18bc42fe": "creator"
   },
   "touch": {
     "578a079f09ec": "pin",
