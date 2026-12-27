@@ -36,7 +36,7 @@ async function check(browser, mobile) {
   try {
     await page.goto(root + "/catalog.html", { waitUntil:"domcontentloaded" });
     await rows.first().waitFor();
-    assert.equal(worlds.length,257);
+    assert.equal(worlds.length,427);
     await inventory();
     await layout("List");
     assert.equal(await rows.locator(".worldLink[href]").count(),worlds.length);
@@ -130,6 +130,34 @@ async function check(browser, mobile) {
       assert.equal(await current.textContent(), full, "shortened in-game title for " + slug);
       assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), "https://tabtourist.com/" + slug);
     }
+    const latest = worlds.filter(w => w.added === "2026-12-27");
+    const hosted = require("../src/hosted-list.js");
+    const { validity } = require("../src/hosted.js");
+    const clock = Math.max(...hosted.map(a => validity(a).checked));
+    const approved = new Set(hosted.filter(a => validity(a).expires > clock).map(a => a.id));
+    await page.clock.setFixedTime(new Date(clock));
+    await page.goto(root + "/#new", { waitUntil:"domcontentloaded" });
+    await page.locator('#directory [data-scope="new"][aria-pressed="true"]').waitFor();
+    const results = page.locator("#results [data-world]");
+    const catalogIds = items => items.map(w => w.id).sort();
+    const displayed = () => results.evaluateAll(els => els.map(e => e.dataset.world).sort());
+    assert.deepEqual(await displayed(), catalogIds(latest));
+    const links = await results.evaluateAll(nodes => nodes.map(el =>
+      [el.dataset.world,el.tagName,el.getAttribute("href"),el.getAttribute("rel"),el.getAttribute("target")]));
+    const byId = new Map(latest.map(w => [w.id,w]));
+    for (const [id,tag,href,rel,target] of links) {
+      if (approved.has(id)) assert.equal(tag,"BUTTON");
+      else assert.deepEqual([tag,href,rel,target],["A",byId.get(id).url,"noopener noreferrer","_blank"]);
+    }
+    assert.equal(await page.locator("#results details:not([open])").count(),0);
+    assert(await page.locator("#directory").evaluate(el=>el.scrollWidth<=el.clientWidth));
+    await act(page.locator('[data-scope="live"]'));
+    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id))));
+    await act(page.locator('[data-scope="touch"]'));
+    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id) && w.phone === "touch")));
+    await act(page.locator('[data-scope="new"]'));
+    assert(!page.url().endsWith("#new"));
+    assert(await results.count() > 0);
     assert.deepEqual(errors,[]);
     console.log(mobile ? "Touch" : "Desktop", "catalog and player header passed");
   } finally {

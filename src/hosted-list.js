@@ -1728,6 +1728,166 @@ const HostedList = [
       "added": "2026-12-27",
       "signals": {}
     }
+  },
+  {
+    "id": "3541ecddd2fd",
+    "name": "Fall Line",
+    "maker": "ashlikesai",
+    "url": "https://play-fall-line.netlify.app/",
+    "hostedUrl": "https://play-fall-line.netlify.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Press T for a gate race or W to drop in. Hold W to tuck, A or D to carve, S to skid and Space to jump. On touch, tap Drop in and use Push, Skid, Tuck or Pop.",
+    "creatorSource": "https://x.com/ashlikesai/status/2131855358566027424",
+    "proof": {
+      "kind": "likes",
+      "value": 118,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/ashlikesai/status/2131855358566027424",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "d9504b65bcec",
+    "name": "Doon Valley",
+    "maker": "Mehul Agrawal",
+    "url": "https://dehradun.pages.dev/",
+    "hostedUrl": "https://dehradun.pages.dev/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Press M to open the city map and pick a landmark to fast travel. Select Walk and choose Drive to switch to a car. Hold W to accelerate and press L to change the time.",
+    "creatorSource": "https://x.com/agrawal_mehul/status/2136445114117750865",
+    "proof": {
+      "kind": "likes",
+      "value": 73,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/agrawal_mehul/status/2136445114117750865",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "e1430a32a099",
+    "name": "3700: São João da Madeira",
+    "maker": "Gonçalo Teixeira",
+    "url": "https://3700.goncaloteixeira.eu/",
+    "hostedUrl": "https://3700.goncaloteixeira.eu/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Explore on foot. Walk with WASD. Press 2 to cycle, 3 to drive or 4 to fly. Hold W to pedal or accelerate, and S to brake in the car.",
+    "creatorSource": "https://x.com/gteixeiraa20/status/2136496347347910860",
+    "proof": {
+      "kind": "likes",
+      "value": 71,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/gteixeiraa20/status/2136496347347910860",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "dc5cdf16edc7",
+    "name": "Lantern Night",
+    "maker": "Techartist",
+    "url": "https://iamtechartist.github.io/yi-peng-game/",
+    "hostedUrl": "https://iamtechartist.github.io/yi-peng-game/",
+    "repo": "https://github.com/iamtechartist/yi-peng-game",
+    "checked": "2026-12-27",
+    "controls": "Press Space to release your lantern. Hold Space to stoke it, steer with A or D and hold Shift to slow your climb.",
+    "creatorSource": "https://x.com/techartist_/status/2111499671705367019",
+    "proof": {
+      "kind": "likes",
+      "value": 60,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/techartist_/status/2111499671705367019",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "6c67e2ca5074",
+    "name": "Vancouver Trails",
+    "maker": "ZhiyaoWen999",
+    "url": "https://zhiyaowen999.github.io/vancouver-trails/",
+    "hostedUrl": "https://zhiyaowen999.github.io/vancouver-trails/",
+    "repo": "https://github.com/ZhiyaoWen999/vancouver-trails",
+    "checked": "2026-12-27",
+    "controls": "Choose Ride Mobi to cycle. Press Up to move or B to switch back. On touch, tap Play to walk, drag to look and pinch to zoom.",
+    "creatorSource": "https://x.com/WWWWzy3/status/2136020770715508858",
+    "proof": {
+      "kind": "likes",
+      "value": 50,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/WWWWzy3/status/2136020770715508858",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "a947f6997c9d",
+    "name": "Tire Money",
+    "maker": "Florent",
+    "url": "https://tire-money.vercel.app/",
+    "hostedUrl": "https://tire-money.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Press Enter to start and hold W to accelerate. On touch, tap omw and drag up on the left to steer and go.",
+    "creatorSource": "https://x.com/MaybeFlorent/status/2135116987042824579",
+    "proof": {
+      "kind": "likes",
+      "value": 27,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/MaybeFlorent/status/2135116987042824579",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "d968ef881ffb",
+    "name": "Highwater",
+    "maker": "Movez",
+    "url": "https://highwater-jade.vercel.app/",
+    "hostedUrl": "https://highwater-jade.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Start journey. Use E or tap Talk by Mira. Press M or tap Lower Works to open the map. Use Next world if the game captures Tab.",
+    "creatorSource": "https://x.com/0xMovez/status/2134292419390697744",
+    "proof": {
+      "kind": "likes",
+      "value": 78,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/0xMovez/status/2134292419390697744",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
+  },
+  {
+    "id": "9223373b6de0",
+    "name": "Wakebreak",
+    "maker": "Moh4696",
+    "url": "https://moh4696.github.io/wakebreak/",
+    "hostedUrl": "https://moh4696.github.io/wakebreak/",
+    "repo": "https://github.com/Moh4696/wakebreak",
+    "checked": "2026-12-27",
+    "controls": "Select Start run. Use W and the arrow keys to ride through the gates. On touch, hold GO and steer with the left and right buttons.",
+    "creatorSource": "https://x.com/exploraX_/status/2135033368773382263",
+    "proof": {
+      "kind": "likes",
+      "value": 36,
+      "unit": "likes",
+      "provider": "X",
+      "source": "https://x.com/exploraX_/status/2135033368773382263",
+      "date": "2026-12-27",
+      "window": "Post snapshot"
+    }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

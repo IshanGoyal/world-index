@@ -11,17 +11,17 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Task | Expected result |
 | --- | --- |
 | Start on the home page | A random game launches immediately. Click the logo, search, then resume the same game. |
-| Open the detailed index at /catalog.html | Ride Around SF, 32 featured previews, all 257 rows. No horizontal page scroll. |
+| Open the detailed index at /catalog.html | Ride Around SF, 32 featured previews, all 427 rows. No horizontal page scroll. |
 | Resize from 745 to 746, 880 to 881 and 1070 to 1071 pixels | The wordmark, preview controls and all four sort controls stay usable. Check long titles. |
 | Search `Jared Friedman` at 1241, 1280, 1440 and 1500 pixels | The headers stay aligned with their paired sort controls. Long model credits wrap. |
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
 | Choose a creator | The credits dialog opens with the source and controls. No bookmark or info buttons appear in the list. |
 | Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
-| Combine the model and open-source filters | Model listed shows 75 worlds. Turning on Open source narrows the results to 22. Both filters survive reload. |
+| Combine the model and open-source filters | Model listed shows 157 worlds. Turning on Open source narrows the results to 33. Both filters survive reload. |
 | Switch between list and gallery | Keep the same query, order, filters and loaded rows. Random draws from current results. |
 | Press Tab on arrival in the detailed index | A random game starts at 1 of the enabled worlds. Play it. Press Tab while the game has focus. The same browser tab switches to the next stop. |
 | Verify the [direct play link](https://tabtourist.com/#play) | Use Next through the enabled worlds. Confirm one active game in the viewport. A capable desktop can also stage an inert next scene. Check wraparound. Exit and start a new tour. If another game is available, the tour should skip the world you just left. |
-| Choose Map and select San Francisco | 14 worlds. Zoom, drag, reset, then try New York City from the list. Reload the link and verify 9 worlds. |
+| Choose Map and select San Francisco | 15 worlds. Zoom, drag, reset, then try New York City from the list. Reload the link and verify 11 worlds. |
 | Search and filter on the map | Counts match the index. The unmapped list contains only results without a single reliable location. Clear the filters and close the map to return to previews. |
 | Switch while loading | Press Tab twice quickly. No earlier request can replace the last game. Exit while loading and confirm it stays closed. |
 | Launch from the credits panel | Search for Under the Street. Choose Play here in the tour. Check the Free dig controls. Exit and check the original query and row. |
@@ -30,9 +30,9 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Test the touch controls | Swipe the featured image in each direction. Vertical scrolling does not advance previews. Tap Play tour, Next and the close button. Test the Harbin movement pad and camera drag on a touch device. |
 | Sort by each header twice | Check the up and down carets against row order. Unreported visits and models stay last. Existing #rank=trending links show daily visits. |
 | Share Night Patrol | The link ends in /night-patrol. Reload and confirm the game, title and Shift + Tab hint. Old #world links still work. |
-| Scroll the full index | All 257 entries are available with no paging. The column headers stay visible. Back to top returns to the directory. |
+| Scroll the full index | All 427 entries are available with no paging. The column headers stay visible. Back to top returns to the directory. |
 | Use the keyboard | Slash focuses search. Enter opens the first match. Escape dismisses the panel before clearing search. |
-| Select Open source | 102 results. Reload and confirm the switch stays on. Check the repository and code license in the creator credits. |
+| Select Open source | 118 results. Reload and confirm the switch stays on. Check the repository and code license in the creator credits. |
 | Type `london biek` | Best match shows Boris Bikes first. Accepting the correction preserves the filter. |
 | Follow a world from the list, gallery or tour | A separate tab opens. The original tab keeps the results. Selecting a creator opens details in place. |
 
