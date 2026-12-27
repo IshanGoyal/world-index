@@ -448,7 +448,17 @@
     "145484a1d89a": ["ecee6db8e5d00ad75377204a50eb1d6038056b8ce0d3d44511f7f368f1b0338a", "Load error", "2026-12-27"],
     "62bf2fd44375": ["988863fe2dbbbb360116d149b4495882bcac1e6f71ede7a96b5f8a46d1411ea3", "Graphics observed", "2026-12-27"],
     "948b4edcae42": ["1d2aa8853714271400ee13583792b49f43a30dd35d54a38846fd0bb571f127cc", "Timed out", "2026-12-27"],
-    "84aece4c4e21": ["5b99c96735bf1e7e036447c5e702103ad4fed4ef11e0edfbdc0e7e601b0ac4d5", "Load error", "2026-12-27"]
+    "84aece4c4e21": ["5b99c96735bf1e7e036447c5e702103ad4fed4ef11e0edfbdc0e7e601b0ac4d5", "Load error", "2026-12-27"],
+    "e34b7c3b7f95": ["98ff0d30d5fe908a0a289df97d3da160ee819ce3a7b5aa6062bb8c73ce8bee56", "Page content only", "2026-12-27"],
+    "bf1a3bd6c89f": ["3c55eab2c0582276652080d55c7c37f2eae845f9d9e121636f19520db7dc3725", "Graphics observed", "2026-12-27"],
+    "07e0b6a6285e": ["7c5c547b4aa4099c31f23ed2b8d078b7cb4dbb34b30a3e6528c89cf36abd20eb", "Canvas only", "2026-12-27"],
+    "e9f9dabc73c5": ["809284b5cfe72ff09822b9f127a3e49b94a3d4ecac72756e0b4ed7597ccc67ad", "Graphics observed", "2026-12-27"],
+    "04890dc6125d": ["2a570e21375dff75f368c6f3d6de556996c928f1f62a504df91eeddf9bcbab0c", "Canvas only", "2026-12-27"],
+    "5e8af6c9793b": ["faa654af26b28726f3eb678ef063ddf88363cfd3ee11b3daa45cdd7a191e881f", "Graphics observed", "2026-12-27"],
+    "18ba18bc42fe": ["245a89750ceede4be38e7fb069d4e1c6d482b76343178b888f40c2f6e22e09a8", "Graphics observed", "2026-12-27"],
+    "c51e0f809bf7": ["7fb0219f2274e3b4f7bc105ca347a66397885de1fe9d3055fb99023bc655bec7", "Page content only", "2026-12-27"],
+    "49c84452f9ff": ["0ecccc8c6f5fe2f972306b4337790a7fecf92174485080675b3f538225a2dd5b", "Page content only", "2026-12-27"],
+    "1000af746049": ["bbd192bc5812b1922b282bda7c91bc3267ce188a77f123f10da5715bd162da4c", "Canvas only", "2026-12-27"]
   },
   "play": {
     "a16ee7a62ec1": {
