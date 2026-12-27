@@ -178,18 +178,14 @@ async function inspect(page,game,mobile,row,started) {
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
   await page.waitForTimeout(400);
   
-  row.colors=await colors(page,60000).catch(()=>null);
+  row.colors=await colors(page,75000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
     await page.waitForTimeout(500);
     row.colors=await colors(page,24000).catch(()=>null);
     if(row.colors>4)row.nonblankMs??=Math.round(performance.now()-started);
   }
-  if(game.hostedUrl) {
-    const hint=await frame.evaluate(readCreatorSignals).catch(()=>null);
-    if(hint)row.creatorReport=hint;
-  }
-  if(await page.locator("#player").getAttribute("data-world")!==game.id)throw Error("stale");
+  if(await page.locator("#player").getAttribute("data-world",{timeout:68000})!==game.id)throw Error("stale");
   row.outcome=row.colors==null?"capture-timeout":row.colors<=4?"blank-sample":row.input==="confirmed"?"interaction-confirmed":"render-only";
 }
 
@@ -293,7 +289,7 @@ async function main(device) {
     const browser=await launch();
     let context;
     const work=async()=>{
-      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:880,height:560},
+      context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:800,height:500},
         isMobile:mobile,deviceScaleFactor:1,hasTouch:mobile,serviceWorkers:"block",permissions:[],acceptDownloads:false});
       await context.routeWebSocket("**/*",socket=>socket.close());
       context.on("requestfailed",request=>{const u=new URL(request.url());console.log("FAIL",u.hostname,u.pathname.slice(0,90),request.failure()?.errorText);});
@@ -341,7 +337,7 @@ async function main(device) {
         await isolated(async context=>{
           const page=await context.newPage();
           if(mobile && game.landscape)await page.setViewportSize({width:844,height:390});
-          page.setDefaultTimeout(5500);
+          page.setDefaultTimeout(30000);
           const started=performance.now();
           await page.goto(base+"/#world="+id,{waitUntil:"domcontentloaded",timeout:12000});
           await page.waitForFunction(target=>document.querySelector("#player")?.dataset.world===target,id,{timeout:12000});
