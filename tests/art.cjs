@@ -10,9 +10,11 @@ const catalog = runInNewContext(readFileSync(path.join(__dirname,"../data/catalo
 
 test("every playable build has a reviewed cover and all covers resolve locally",()=>{
   const approved=new Set();
-  for(const world of catalog.worlds) {
+  const supplements=require("../src/hosted-list.js").map(g=>g.supplement).filter(Boolean);
+  for(const world of [...catalog.worlds,...supplements]) {
     const file=art.path(world,catalog.featured);
     if(!file)continue;
+    assert.match(file,new RegExp("^(?:play/art|assets|assets/tour)/"+world.id+"\\.webp$"));
     const absolute=path.resolve(__dirname,"..",file);
     assert(existsSync(absolute),world.name+" is missing its cover");
     assert(!approved.has(absolute),"preview assigned to two different worlds");
@@ -29,20 +31,10 @@ test("every playable build has a reviewed cover and all covers resolve locally",
   console.log(approved.size+" covers, "+lineup.length+" playable, "+catalog.worlds.length+" searchable");
 });
 
-test("every current playable has a unique, lightweight illustrated cover",()=>{
-  const hosted=require("../src/hosted-list.js");
-  const used=new Set();
-  for(const game of [...lineup,...hosted]){
-    const file=art.postcard(game.id);
-    assert(file && !used.has(file),game.name+" needs a cover");
-    used.add(file);
-    const bytes=readFileSync(path.resolve(__dirname,"..",file));
-    assert.equal(bytes.toString("ascii",8,12),"WEBP");
-    assert.equal(bytes.readUInt32LE(4)+8,bytes.length);
-    if(file.startsWith("play/art/postcard-"))assert(bytes.length<48000);
-  }
+test("unreviewed games have no stand-in and the bay header stays separate",()=>{
+  assert.equal(art.path({id:"000000000000"},[]),"");
+  assert.equal(art.path({id:"../bad"},[]),"");
   const banner=readFileSync(path.join(__dirname,"../play/art/bay-evening.webp"));
   assert.equal(banner.toString("ascii",8,12),"WEBP");
   assert(banner.length<100000);
-  assert.equal(art.postcard("../bad"),"");
 });
