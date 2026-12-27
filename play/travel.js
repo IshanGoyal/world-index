@@ -61,10 +61,17 @@ const Travel = (() => {
   // here so a title match, popularity score or new listing cannot opt in.
   const highlights = Object.freeze([
     ...quick,
-    "578a079f09ec", "5c0c18eb5431", "fadf3be5590b", "573e980c10b0", // Roadster, Crane, Street, Night Patrol
-    "5792634e6849", "47990716abb4", "91d6ec148314", // Black Hole Square, City Tour, Strada
-    "0223f3dbc967", "ec06ea8e9719", "b3936d4fa7eb", // Sandspiel, Skywing, Pillar Valley
-    "78c8183ba14d", "a78044091925", "cbaf088e183e", // Press It All, Bridge-e-oo, Solar System Simulator
+    "578a079f09ec", // Roadster Thrust
+    "5c0c18eb5431", // Cargo Ship Crane Operator
+    "fadf3be5590b", // Under the Street
+    "573e980c10b0", // Night Patrol
+    "5792634e6849", // Black Hole Square
+    "47990716abb4", // City Tour
+    "91d6ec148314", // Strada
+    "a78044091925", // Bridge-e-oo
+    "cbaf088e183e", // Solar System Simulator
+    "5f7cef06cb26", // citygen
+    "dcbb67c3c4d1", // Formula Drip
   ]);
 
   // A listing can match multiple activities. Count it once per group,
@@ -137,7 +144,7 @@ const Travel = (() => {
   // the first two draws are small arcade games or puzzles.
   const destinations3D = new Set([
     "578a079f09ec", "5c0c18eb5431", "fadf3be5590b", "573e980c10b0",
-    "47990716abb4", "91d6ec148314", "ec06ea8e9719", "cbaf088e183e"
+    "47990716abb4", "91d6ec148314", "cbaf088e183e"
   ]);
   function mixer(byId, {pins=[], canPrime=()=>false, startersForDevice=()=>[]}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();

@@ -86,6 +86,8 @@ test("first five come from a varied, device-reviewed pool, even with a repeated 
     assert(ids.includes(id) && byId.has(id),"stale highlight "+id);
     assert(approvals.desktop[id] || approvals.touch[id],"unreviewed highlight "+id);
     assert.notEqual(id,"d732d04c8f02");
+    // A Dark Room is a text adventure. Every graphical pick needs a real image.
+    if(id!=="35b3b6dcfb42")assert(require("../play/art.js").path(byId.get(id),[]),"missing artwork "+id);
   }
   for(const device of ["desktop","touch"]){
     const roster=ids.filter(id=>Object.hasOwn(approvals[device],id));

@@ -1,7 +1,7 @@
 name: Test the player preview
 on:
   push:
-    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews, design/council-shuffle, design/tourist-v2, design/tourist-touch, design/device-directory, design/sunset-postcards, design/gameplay-previews, design/rotate-previews, design/discovery-cycle, perf/first-five-dec27, design/full-collection]
+    branches: [design/tab-tourist, perf/instant-tour, design/directory-craft, design/share-previews, design/council-shuffle, design/tourist-v2, design/tourist-touch, design/device-directory, design/sunset-postcards, design/gameplay-previews, design/rotate-previews, design/discovery-cycle, perf/first-five-dec27, design/full-collection, design/verified-stops]
     paths:
       - "scripts/link-cards.cjs"
       - "tests/link-cards.cjs"

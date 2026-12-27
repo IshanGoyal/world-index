@@ -1,17 +1,14 @@
 # Opening five
 
-The December 27 review lists 19 candidates for a new trip, with 18 desktop passes and 19 touch passes. Availability can shrink as reviews expire, games pause or delivery changes.
+The December 27 review lists 17 candidates for a new trip, with 16 desktop passes and 17 touch passes. Availability can shrink as reviews expire, games pause or delivery changes.
 
 **First stop.** Hexagonal Pipes, Catch the Cat, Spacecraft Journey, Tether, A Dark Room and Invaders each have a specific input and observable result in [the cold-load check](../tests/home-cold.cjs). All six have [dated play checks](../data/interaction-checks.json) for both inputs. The browser rotates through eligible starters before repeating one when storage is available. Shared links still open their named world.
 
 **Next four.** [Travel](../play/travel.js) draws from the six above plus these choices. Each has a distinct action a visitor can try. The selection is editorial. The device check is mandatory.
 
-| What the visitor can do | Additional choices |
-| --- | --- |
-| Drive, fly or steer | Roadster Thrust, Strada, Skywing |
-| Operate machinery | Cargo Ship Crane Operator, Under the Street, Press It All |
-| Build, paint or solve | Bridge-e-oo, Sandspiel, Black Hole Square |
-| Explore or time a move | City Tour, Solar System Simulator, Pillar Valley, Night Patrol |
+The additional choices are Roadster Thrust, Cargo Ship Crane Operator, Under the Street, Night Patrol, Black Hole Square, City Tour, Strada, Bridge-e-oo, Solar System Simulator, citygen, Formula Drip.
+
+The December 27 recheck sampled nearly uniform frames for Pillar Valley and Sandspiel on touch. Skywing and Press It All timed out. These four remain discoverable later in the tour while their device and availability checks qualify. A timeout on the test machine leaves the result inconclusive. The alternatives had existing desktop and touch passes before this visual review. A new render alone never grants a pass.
 
 The player applies [device passes](../src/device-passes.js), the actual delivery route, current approvals and health first. Night Patrol qualifies only for touch in this review. A creator pass cannot approve a mirrored copy. NEFU is held until at least the sixth draw whenever five alternatives exist.
 
