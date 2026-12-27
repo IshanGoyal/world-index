@@ -18,7 +18,8 @@ const pins = lineup.filter(game => !game.disabled);
 // Test the checked-in release as of its newest review, even on a later CI
 // run. This is a regression check, not a statement of current eligibility.
 const snapshot = Math.max(...approvals.map(a => validity(a).checked))+23*3600000;
-const hosted = approvals.filter(a => validity(a).expires > snapshot && !unavailable(a.hostedUrl,snapshot));
+// Source-only browser fixtures do not publish standalone builds.
+const hosted = approvals.filter(a => !a.mirrorOnly && validity(a).expires > snapshot && !unavailable(a.hostedUrl,snapshot));
 const targets = new Map(hosted.map(a => [new URL(a.hostedUrl).href, a.id]));
 const ids = [...pins, ...hosted].map(w => w.id);
 const allIds=ids;

@@ -89,7 +89,15 @@ Keep the operator’s JSON array of receipts outside the repository. Every entry
 
 Run `node scripts/hosted.cjs ../approvals.json` and review the change to `src/hosted-list.js`. Only that generated file ships with the site. Remove a broken game from the private list and regenerate to withdraw it. An empty array disables all creator games. Run `node scripts/check.cjs` and `node scripts/build.cjs` with a clean output directory. Run `node tests/hosted-browser.cjs` in a disposable Playwright environment to verify the interface with mocked network responses. Confirm the selected game independently on the target devices.
 
-The player expires reviews after day 30 and X snapshots after day 7, counted in UTC. Verify both again before renewing. Changes to a catalog identity or an approved destination require a new review. The tour health monitor and passport cover only pinned games. Creator frames cannot report trusted startup events. Browsers with credentialless iframe support use ephemeral storage. In others, the creator’s storage and cookies follow browser settings.
+The original review expires after day 30 or, for an X snapshot, after day 7 in UTC. A later in-player control check can keep an existing tour approval active for 31 days from that device's last successful input. Audience counts retain their original dates. A changed address, creator identity, set of instructions or standalone build requires a fresh review.
+
+Tuesday discovery reviews up to 12 missing control checks per device. It rotates through games that passed on the other device first and uses the remaining slots for candidates. Inspect the two recovery reports in the discovery artifact. An input response still needs review of the route, creator, controls and preview before publication. Discovery cannot write to a branch or extend a date.
+
+The weekly control job runs Wednesday at 10:28 UTC. Its two read-only Chrome jobs exercise desktop and emulated touch with the player restrictions. A separate publisher updates only `renewals.json` on the existing `tour-health` branch when there is new evidence. It checks the main revision before writing. Review the unconfirmed device IDs in the job log before their last good checks expire. If a report is missing or a release overtakes the run, no renewal is published. The workflow can also be dispatched on main.
+
+The player loads `/api/renewals` from its own origin. Timestamps apply only to the same approved record, including the exact standalone digest. Expired, paused, changed and unapproved entries cannot use a stale result. If GitHub is temporarily unavailable, the endpoint falls back to its last verified snapshot and the release receipts without changing their dates. Investigate any approaching expiries in the discovery report, then replay the controls before restoring a missing device.
+
+The tour health monitor and passport cover only pinned games. Creator frames cannot report trusted startup events. Browsers with credentialless iframe support use ephemeral storage. In others, the creator’s storage and cookies follow browser settings.
 
 ## Responding to a failure
 

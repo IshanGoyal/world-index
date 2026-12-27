@@ -10,25 +10,28 @@ const devices=require("../src/device-passes.js");
 const pins=require("../src/player.js").lineup;
 const inventory=parseCatalog(fs.readFileSync(require.resolve("../data/catalog.js"),"utf8"));
 
-function collection(now=Date.now()){
+const renewals=require("../api/renewals.js");
+function collection(now=Date.now(),state){
   const rows=inventory.worlds.slice();
-  hosted.extend(rows,now);
+  hosted.extend(rows,now,!!state);
   const own=new Map(pins.filter(p=>!p.disabled).map(p=>[p.id,p]));
   const reviews=new Map(hosted.approvals.map(a=>[a.id,a]));
   return rows.map(w=>{
     const review=reviews.get(w.id);
     const period=review && hosted.validity(review);
+    const end=d=>review?renewals.expiry(review,d,state):0;
     const published=(!w.status || w.status==="published") && !hosted.unavailable(w.url,now);
     const internal=!!(published && !w.unconfirmed && !w.interstitial &&
-      (own.has(w.id) || (period && review.url===w.url && period.checked<=now && now<period.expires)));
+      (own.has(w.id) || (period && review.url===w.url && period.checked<=now && now<Math.max(end("desktop"),end("touch")))));
     return {
       id:w.id,name:w.name,maker:w.maker,place:w.place,url:w.url,modes:w.modes,
       preview:art.path(w,inventory.featured)||null,
       route:!published?"paused":internal?"in-page":"original",
-      desktop:internal && !!devices.desktop[w.id],
-      touch:internal && !!devices.touch[w.id],
+      desktop:internal && !!devices.desktop[w.id] && (!review || now<end("desktop")),
+      touch:internal && !!devices.touch[w.id] && (!review || now<end("touch")),
       originalPhone:w.phone||"unknown",
-      renewal:period?new Date(period.expires).toISOString():null
+      renewal:period?new Date(Math.min(...["desktop","touch"].filter(d=>devices[d][w.id]).map(end).concat(
+        devices.desktop[w.id]||devices.touch[w.id]?[]:[period.expires]))).toISOString():null
     };
   });
 }
@@ -83,7 +86,7 @@ async function review(rows,probe=check){
 
 async function main(){
   const at=new Date();
-  const rows=await review(collection(at.getTime()));
+  const rows=await review(collection(at.getTime(),await renewals.read()));
   const count=f=>rows.filter(f).length;
   const states={};
   for(const row of rows){

@@ -1,0 +1,79 @@
+name: Renew verified device controls
+on:
+  schedule:
+    - cron: "28 10 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tab-tourist-weekly-controls
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: >-
+      github.repository == 'IshanGoyal/world-index' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, touch]
+    outputs:
+      desktop: ${{ steps.check.outputs.desktop }}
+      touch: ${{ steps.check.outputs.touch }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Test renewal rules without network access
+        run: node --test tests/renew.cjs
+      - name: Install only the browser driver on the disposable Chrome runner
+        run: npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+      - name: Exercise creator controls and pinned offline mirrors in the player sandbox
+        id: check
+        env:
+          DEVICE: ${{ matrix.device }}
+          SHARD: '0'
+          SHARDS: '1'
+          RENEW_ONLY: '1'
+          REPORT: ${{ runner.temp }}/renew-${{ matrix.device }}.json
+        run: |
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/verify-playable.cjs
+          node scripts/renew.cjs report
+
+  publish:
+    # A fresh runner reads the two bounded reports as data. Only this job
+    # may write and its writer targets renewals.json on tour-health alone.
+    needs: review
+    if: >-
+      success() && github.repository == 'IshanGoyal/world-index' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: tab-tourist-health-writer
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/renew.cjs
+            /src/hosted-list.js
+            /src/tour-picks.js
+      - name: Refresh successful device checks without changing the roster
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DESKTOP_RESULT: ${{ needs.review.outputs.desktop }}
+          TOUCH_RESULT: ${{ needs.review.outputs.touch }}
+        run: node scripts/renew.cjs publish

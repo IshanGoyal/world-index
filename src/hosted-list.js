@@ -878,7 +878,7 @@ const HostedList = [
       "added": "2026-12-27",
       "signals": {}
     },
-    "touchControls": "Tap 进入展馆 to enter. Push the round stick at the bottom to walk toward an artwork."
+    "touchControls": "Drag on the right side of the scene to turn the view."
   },
   {
     "id": "a877a82d3c01",
@@ -4247,6 +4247,631 @@ const HostedList = [
       "window": "In-page controls"
     },
     "touchControls": "Hold the forward button to accelerate the vehicle."
+  },
+  {
+    "id": "9e2b7fa1b098",
+    "name": "Potkukelkka",
+    "maker": "Tim Borovkov",
+    "url": "https://potkukelkka.timb.dev/",
+    "hostedUrl": "https://potkukelkka.timb.dev/",
+    "repo": "https://github.com/timborovkov/potkukelkka",
+    "checked": "2026-12-27",
+    "controls": "Select Start, hold W to kick and steer with A or D. Press S to brake.",
+    "creatorSource": "https://github.com/timborovkov/potkukelkka",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328084963",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "mirrorOnly": true,
+    "mirrorSha256": "604eb97beb808ad4068f5a405a4d32e9cce32ef6f9543d9b05fec5f84ba05cc6",
+    "touchControls": "Tap Start, then drag left or right to steer. The sled kicks automatically. Hold Brake to slow down."
+  },
+  {
+    "id": "1475643dfd6a",
+    "name": "Paseo Providencia",
+    "maker": "pibahamondesw",
+    "url": "https://providencia.pedro-bahamondes.com/",
+    "hostedUrl": "https://providencia.pedro-bahamondes.com/",
+    "repo": "https://github.com/pibahamondesw/paseo-providencia",
+    "checked": "2026-12-27",
+    "controls": "Hold the forward control to accelerate.",
+    "creatorSource": "https://github.com/pibahamondesw/paseo-providencia",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328085391",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold the forward control to accelerate."
+  },
+  {
+    "id": "2610da100fe0",
+    "name": "Drive Around SF",
+    "maker": "Kashish Gupta",
+    "url": "https://drivearoundsf.com/",
+    "hostedUrl": "https://drivearoundsf.com/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Hold the forward control to accelerate.",
+    "creatorSource": "https://x.com/kashgupta_/status/2136923931600920919",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328085438",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold the forward control to accelerate.",
+    "supplement": {
+      "id": "2610da100fe0",
+      "name": "Drive Around SF",
+      "maker": "Kashish Gupta",
+      "repo": null,
+      "url": "https://drivearoundsf.com/",
+      "place": "San Francisco",
+      "country": "US",
+      "modes": [
+        "Drive"
+      ],
+      "terms": [
+        "missions"
+      ],
+      "post": "https://x.com/kashgupta_/status/2136923931600920919",
+      "center": [
+        37.7993,
+        -122.4084
+      ],
+      "phone": "touch",
+      "summary": "Drive and drift through seven neighborhoods from North Beach to the Mission, freely or against the clock",
+      "controls": "Hold the forward control to accelerate.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "2acc3399ac96",
+    "name": "Elbfahrt",
+    "maker": "Achim Krüger",
+    "url": "https://elbfahrt.online/",
+    "hostedUrl": "https://elbfahrt.online/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Hold the forward control to accelerate.",
+    "creatorSource": "https://x.com/AchKrueger/status/2135315688504082826",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532776",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold the forward control to accelerate.",
+    "supplement": {
+      "id": "2acc3399ac96",
+      "name": "Elbfahrt",
+      "maker": "Achim Krüger",
+      "repo": null,
+      "url": "https://elbfahrt.online/",
+      "place": "Hamburg",
+      "country": "DE",
+      "modes": [
+        "Walk",
+        "Drive",
+        "Sail"
+      ],
+      "terms": [
+        "multiplayer",
+        "missions"
+      ],
+      "post": "https://x.com/AchKrueger/status/2135315688504082826",
+      "center": [
+        53.5502,
+        10.0013
+      ],
+      "phone": "touch",
+      "summary": "The city on foot, by car and on the water, with jobs and multiplayer for up to six",
+      "controls": "Hold the forward control to accelerate.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "372c27acf127",
+    "name": "Riyadh 360",
+    "maker": "Aymn74",
+    "url": "https://aymn74.github.io/riyadh-360/",
+    "hostedUrl": "https://aymn74.github.io/riyadh-360/",
+    "repo": "https://github.com/Aymn74/riyadh-360",
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to accelerate the car.",
+    "creatorSource": "https://github.com/Aymn74/riyadh-360",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328085420",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "40381d455dab",
+    "name": "Limestone & Leaves",
+    "maker": "Grant Seitz",
+    "url": "https://iusimiulator.netlify.app/",
+    "hostedUrl": "https://iusimiulator.netlify.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
+    "creatorSource": "https://github.com/ivo/roamhere/blob/4f7f1585296a62402e6fa43b34ccfb615f92501d/worlds.json",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328085660",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "supplement": {
+      "id": "40381d455dab",
+      "name": "Limestone & Leaves",
+      "maker": "Grant Seitz",
+      "repo": null,
+      "url": "https://iusimiulator.netlify.app/",
+      "place": "Bloomington",
+      "country": "US",
+      "modes": [
+        "Walk",
+        "Fly"
+      ],
+      "terms": [],
+      "center": [
+        39.1682,
+        -86.523
+      ],
+      "phone": "desktop",
+      "summary": "An autumn afternoon at Indiana University, on foot or in the air",
+      "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "5691341cf20c",
+    "name": "NK GTA",
+    "maker": "oskarrough",
+    "url": "https://nkgta.0sk.ar",
+    "hostedUrl": "https://nkgta.0sk.ar",
+    "repo": "https://github.com/oskarrough/nkgta",
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
+    "creatorSource": "https://github.com/oskarrough/nkgta",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532612",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "5c6072b4d952",
+    "name": "Chicago Streets",
+    "maker": "nickjturner",
+    "url": "https://nickjturner.github.io/ChicagoStreets/",
+    "hostedUrl": "https://nickjturner.github.io/ChicagoStreets/",
+    "repo": "https://github.com/nickjturner/ChicagoStreets",
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to accelerate.",
+    "creatorSource": "https://github.com/nickjturner/ChicagoStreets",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532531",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "643c05d9d08b",
+    "name": "Doha by bike",
+    "maker": "VJ",
+    "url": "https://dohabybike.app/",
+    "hostedUrl": "https://dohabybike.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to accelerate.",
+    "creatorSource": "https://x.com/stacksatsvj/status/2136888965810790735",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532576",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag on the right side of the scene to turn the view.",
+    "supplement": {
+      "id": "643c05d9d08b",
+      "name": "Doha by bike",
+      "maker": "VJ",
+      "repo": null,
+      "url": "https://dohabybike.app/",
+      "place": "Doha",
+      "country": "QA",
+      "modes": [
+        "Cycle",
+        "Drive"
+      ],
+      "terms": [
+        "missions"
+      ],
+      "post": "https://x.com/stacksatsvj/status/2136888965810790735",
+      "center": [
+        25.319,
+        51.527
+      ],
+      "phone": "touch",
+      "summary": "Ride a bicycle or take a car along the Corniche, look for the sights or deliver parcels",
+      "controls": "Hold W and Up Arrow to accelerate.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "89a604c802f4",
+    "name": "Islamabad Open World",
+    "maker": "AnoushahWasif",
+    "url": "https://anoushahwasif.github.io/islamabad-open-world/",
+    "hostedUrl": "https://anoushahwasif.github.io/islamabad-open-world/",
+    "repo": "https://github.com/AnoushahWasif/islamabad-open-world",
+    "checked": "2026-12-27",
+    "controls": "Hold the forward control to accelerate.",
+    "creatorSource": "https://github.com/AnoushahWasif/islamabad-open-world",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532513",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold the forward control to accelerate."
+  },
+  {
+    "id": "9decb6a08423",
+    "name": "Santa Sleigh Delivery",
+    "maker": "harpreetsahota204",
+    "url": "https://harpreetsahota204.github.io/xmas_game/",
+    "hostedUrl": "https://harpreetsahota204.github.io/xmas_game/",
+    "repo": "https://github.com/harpreetsahota204/xmas_game",
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to accelerate the sleigh.",
+    "creatorSource": "https://github.com/harpreetsahota204/xmas_game",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328085420",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "b025500c294d",
+    "name": "Trudering open world",
+    "maker": "marcelpetrick",
+    "url": "https://marcelpetrick.github.io/trudering-open-world/",
+    "hostedUrl": "https://marcelpetrick.github.io/trudering-open-world/",
+    "repo": "https://github.com/marcelpetrick/trudering-open-world",
+    "checked": "2026-12-27",
+    "controls": "Select the plane to switch to the aircraft.",
+    "creatorSource": "https://github.com/marcelpetrick/trudering-open-world",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532705",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Select the plane to switch to the aircraft."
+  },
+  {
+    "id": "c1d7f7be719a",
+    "name": "Carleton Campus Simulator",
+    "maker": "Riyan Ahmed",
+    "url": "https://carleton-campus-simulator.vercel.app/",
+    "hostedUrl": "https://carleton-campus-simulator.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Drag across the scene with the mouse to turn the view.",
+    "creatorSource": "https://x.com/riyanahhmed/status/2132614852774404569",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328085660",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Push the stick up to move.",
+    "supplement": {
+      "id": "c1d7f7be719a",
+      "name": "Carleton Campus Simulator",
+      "maker": "Riyan Ahmed",
+      "repo": null,
+      "url": "https://carleton-campus-simulator.vercel.app/",
+      "place": "Ottawa",
+      "country": "CA",
+      "modes": [
+        "Walk"
+      ],
+      "terms": [],
+      "post": "https://x.com/riyanahhmed/status/2132614852774404569",
+      "center": [
+        45.3876,
+        -75.696
+      ],
+      "phone": "touch",
+      "summary": "The campus of Carleton University, with buildings that you can enter",
+      "controls": "Drag across the scene with the mouse to turn the view.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "cbfb93c86be8",
+    "name": "Querétaro 3D",
+    "maker": "Isaac Capitanachi",
+    "url": "https://queretaro-en-3d.vercel.app/",
+    "hostedUrl": "https://queretaro-en-3d.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Hold the forward control to accelerate.",
+    "creatorSource": "https://github.com/ivo/roamhere/blob/4f7f1585296a62402e6fa43b34ccfb615f92501d/worlds.json",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532776",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold the forward control to accelerate.",
+    "supplement": {
+      "id": "cbfb93c86be8",
+      "name": "Querétaro 3D",
+      "maker": "Isaac Capitanachi",
+      "repo": null,
+      "url": "https://queretaro-en-3d.vercel.app/",
+      "place": "Querétaro",
+      "country": "MX",
+      "modes": [
+        "Drive",
+        "Transit"
+      ],
+      "terms": [],
+      "center": [
+        20.5931,
+        -100.38
+      ],
+      "phone": "touch",
+      "summary": "Drive past the aqueduct and through the historic centre in a pickup, a car or a bus. In Spanish",
+      "controls": "Hold the forward control to accelerate.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "d055de5f3863",
+    "name": "Tufts Campus Sim",
+    "maker": "David",
+    "url": "https://tuftssimulator.com/",
+    "hostedUrl": "https://tuftssimulator.com/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to accelerate.",
+    "creatorSource": "https://github.com/ivo/roamhere/blob/4f7f1585296a62402e6fa43b34ccfb615f92501d/worlds.json",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532237",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "supplement": {
+      "id": "d055de5f3863",
+      "name": "Tufts Campus Sim",
+      "maker": "David",
+      "repo": null,
+      "url": "https://tuftssimulator.com/",
+      "place": "Medford",
+      "country": "US",
+      "modes": [
+        "Walk",
+        "Cycle"
+      ],
+      "terms": [
+        "multiplayer"
+      ],
+      "center": [
+        42.4085,
+        -71.1183
+      ],
+      "phone": "desktop",
+      "summary": "The Medford and Somerville campus on foot or by bike, with other players",
+      "controls": "Hold W and Up Arrow to accelerate.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "db558d04d909",
+    "name": "Warrior Walk",
+    "maker": "Boosh",
+    "url": "https://merrimack-college-campuswalk.netlify.app/",
+    "hostedUrl": "https://merrimack-college-campuswalk.netlify.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Push the stick up to move, then drag down to reverse.",
+    "creatorSource": "https://github.com/ivo/roamhere/blob/4f7f1585296a62402e6fa43b34ccfb615f92501d/worlds.json",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532601",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Push the stick up to move, then drag down to reverse.",
+    "supplement": {
+      "id": "db558d04d909",
+      "name": "Warrior Walk",
+      "maker": "Boosh",
+      "repo": null,
+      "url": "https://merrimack-college-campuswalk.netlify.app/",
+      "place": "North Andover",
+      "country": "US",
+      "modes": [
+        "Walk"
+      ],
+      "terms": [],
+      "center": [
+        42.668,
+        -71.1225
+      ],
+      "phone": "touch",
+      "summary": "Merrimack College at full scale on an October afternoon, with ten helmets to find",
+      "controls": "Push the stick up to move, then drag down to reverse.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "e40ac4772d77",
+    "name": "Shibuya Afterglow",
+    "maker": "SuguruKun_ai",
+    "url": "https://sites.uravation.com/shibuya-afterglow/",
+    "hostedUrl": "https://sites.uravation.com/shibuya-afterglow/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
+    "creatorSource": "https://x.com/SuguruKun_ai/status/2131953259095204072",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328085467",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Push the stick up to move, then drag down to reverse.",
+    "supplement": {
+      "id": "e40ac4772d77",
+      "name": "Shibuya Afterglow",
+      "maker": "SuguruKun_ai",
+      "repo": null,
+      "url": "https://sites.uravation.com/shibuya-afterglow/",
+      "place": "Tokyo",
+      "country": "JP",
+      "modes": [
+        "Walk",
+        "Drive"
+      ],
+      "terms": [],
+      "post": "https://x.com/SuguruKun_ai/status/2131953259095204072",
+      "center": [
+        35.6769,
+        139.7639
+      ],
+      "phone": "touch",
+      "summary": "Night drive in Shibuya",
+      "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
+  },
+  {
+    "id": "fc261a32603b",
+    "name": "Manipal Walk",
+    "maker": "Syed Suhaan",
+    "url": "https://manipal-walk.vercel.app/",
+    "hostedUrl": "https://manipal-walk.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Drag up on the lower left to move.",
+    "creatorSource": "https://github.com/ivo/roamhere/blob/4f7f1585296a62402e6fa43b34ccfb615f92501d/worlds.json",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532705",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag up on the lower left to move.",
+    "supplement": {
+      "id": "fc261a32603b",
+      "name": "Manipal Walk",
+      "maker": "Syed Suhaan",
+      "repo": null,
+      "url": "https://manipal-walk.vercel.app/",
+      "place": "Manipal",
+      "country": "IN",
+      "modes": [
+        "Walk"
+      ],
+      "terms": [],
+      "center": [
+        13.3525,
+        74.7928
+      ],
+      "phone": "touch",
+      "summary": "The campus town in the monsoon. Leave the hostel at 8:50 and reach the lecture before the rain",
+      "controls": "Drag up on the lower left to move.",
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "signals": {}
+    }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

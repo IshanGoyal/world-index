@@ -4,6 +4,7 @@
 // A launch, animation, URL change or image alone is never a control pass.
 const budget={timeout:15000};
 const starts={
+  "9e2b7fa1b098":"#go:enabled",
   "e1430a32a099":/^Explore on foot$/i,
   "d968ef881ffb":/^Start journey$/i,
   "9223373b6de0":/^Start run$/i,
@@ -702,6 +703,27 @@ async function check(frame,game,mobile) {
       if(mobile)return tryTouch(frame);
       await observed(()=>/\b15\s*m\b/i.test(document.body.innerText));
       return press(frame,"w",()=>observed(()=>/\b(?:1[01234]|[5-9])\s*m\b/i.test(document.body.innerText)&&!/\b15\s*m\b/i.test(document.body.innerText)));
+    case "9e2b7fa1b098":{
+      if(frame.url()!=="about:srcdoc")return false;
+      if(!opened.has(frame))await prepareProbe(frame,game,mobile);
+      const before=await frame.evaluate(()=>{
+        const g=window.kicksled;
+        if(!document.querySelector('meta[name="tt-mirror"]') || g?.mode!=="play" || g.auto)return;
+        const {x,z,steer}=g.sim.sled;
+        return Math.abs(steer)<.1?{x,z}:null;
+      });
+      if(!before)return false;
+      const moved=()=>observed(({x,z})=>{
+        const g=window.kicksled,s=g.sim.sled;
+        return !g.auto && g.mode==="play" && s.kick===1 && s.steer>.3 && Math.hypot(s.x-x,s.z-z)>.4;
+      },before);
+      if(mobile)return touchHold(frame,frame.locator("#view"),moved,[105,0]);
+      return press(frame,"w",async()=>{
+        const kb=frame.page().keyboard;
+        await kb.down("d");
+        try {return await moved();} finally {await kb.up("d");}
+      });
+    }
     case "5792634e6849":return puzzle(frame,mobile);
     case "973a4e308ee5":
       return sortOne(frame,mobile);
@@ -919,5 +941,5 @@ async function probe(frame,game,mobile,onError) {
 }
 // Only overrides for catalog entries previously marked desktop-only.
 // Membership is insufficient, the current device run must pass as well.
-const touchGameplay=new Set(["5792634e6849","973a4e308ee5","554076d38d45","a78044091925","dcd5e1c8caad","35b3b6dcfb42","78c8183ba14d"]);
-module.exports={probe,prepareProbe,touchGameplay};
+const touchGameplay=new Set(["9e2b7fa1b098","5792634e6849","973a4e308ee5","554076d38d45","a78044091925","dcd5e1c8caad","35b3b6dcfb42","78c8183ba14d"]);
+module.exports={probe,prepareProbe,touchGameplay,touchHold};
