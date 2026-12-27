@@ -88,14 +88,14 @@ test("first five come from a varied, device-reviewed pool, even with a repeated 
     assert.notEqual(id,"d732d04c8f02");
   }
   for(const device of ["desktop","touch"]){
-    const roster=ids.filter(id=>Object.hasOwn(approvals[device],id));
+    const roster=ids.filter(id=>Object.hasOwn(approvals[device],id) && starters[device].includes(id));
     const eligible=highlights.filter(id=>roster.includes(id));
-    assert(eligible.length>=15);
+    assert(eligible.length>=10);
     const mix=mixer(byId,{pins,startersForDevice:()=>starters[device]});
     let seed=915781;
     const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/2**32);
-    const used=new Set(),sets=new Map();
-    for(let i=0;i<600;i++){
+    const used=new Set(),sets=new Map(),routes=new Map();
+    for(let i=0;i<3600;i++){
       const trip=deck(()=>roster,random,undefined,mix.next);
       const first=mix.opener(roster,random());
       assert(starters[device].includes(first));
@@ -113,18 +113,28 @@ test("first five come from a varied, device-reviewed pool, even with a repeated 
         used.add(id);
       }
       const rows=stops.map(id=>byId.get(id));
-      assert(rows.slice(0,3).some(w=>["Madrid","Oakland","San Francisco","Hong Kong","River city",
-        "Lago di Sera","New York","Solar System"].includes(w.place)),"no explorable destination in three stops");
+      assert(stops.slice(0,3).some(id=>["5c0c18eb5431","fadf3be5590b","91d6ec148314","a7597db7f759",
+        "9da46753e5fd","a16ee7a62ec1","6c67e2ca5074","d968ef881ffb","3541ecddd2fd","ea7dbffeecda"].includes(id)),
+        "no explorable destination in three stops");
       for(const field of [w=>w.modes[0],w=>w.place,w=>w.maker])
         assert.equal(new Set(rows.map(field)).size,5,device+" repeated activity, place or creator");
       if(!sets.has(first))sets.set(first,new Set());
       sets.get(first).add(stops.slice(1).sort().join(","));
+      if(!routes.has(first))routes.set(first,new Set());
+      routes.get(first).add(stops.join(","));
     }
-    console.log(device,"distinct first-five sets",new Set([...sets].flatMap(([id,options])=>
-      [...options].map(rest=>[id,...rest.split(",")].sort().join(",")))).size);
+    const combinations=new Set([...sets].flatMap(([id,options])=>
+      [...options].map(rest=>[id,...rest.split(",")].sort().join(",")))).size;
+    console.log(device,"distinct first-five sets",combinations);
+    assert(combinations>=150,"first five feel repetitive");
     assert.deepEqual(used,new Set(eligible));
     assert.equal(sets.size,starters[device].length);
-    for(const options of sets.values())assert(options.size>=25,"too few distinct sets per starter");
+    // Test both membership and ordering. Same-creator and same-activity
+    // exclusions limit how many unordered groups a smaller pool supports.
+    for(const [id,options] of sets){
+      assert(options.size>=20,"too few distinct sets for "+id);
+      assert(routes.get(id).size>=100,"too few different routes for "+id);
+    }
   }
 });
 
@@ -169,7 +179,7 @@ test("seeded full tours vary activity and geography without saving repeated acti
   }
 });
 
-function shell(opener,storage,coarse=false,sample,evidence){
+function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,touch:touchPool}){
   const profile=typeof coarse==="object"?coarse:null;
   const location=new URL("https://test.example/"+(opener?"#world="+opener:""));
   function node(){
@@ -207,7 +217,9 @@ function shell(opener,storage,coarse=false,sample,evidence){
   const html="<html><head></head><body>Test world</body></html>";
   const data=new TextEncoder().encode(html).buffer;
   const fixture=(list)=>Object.fromEntries(list.map(id=>[id,pins.includes(id)?"pin":"creator"]));
-  const context=vm.createContext({DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
+  // Full-roster stress tests deliberately visit every frame. Separate release
+  // tests below exercise the shipped scorecard and device lists together.
+  const context=vm.createContext({TourPicks:picks,DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
     matchMedia:window.matchMedia,crypto,Blob,AbortController,TextDecoder,btoa,unescape,
     Date:class extends Date {static now(){return now;}},
     ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
@@ -287,14 +299,14 @@ for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame
 test("pins and creator openings remain reachable on touch, with NEFU deferred at the low end of the draw",()=>{
   const {$}=shell(undefined,undefined,true,0);
   const campus="d732d04c8f02";
-  const preferred=require("../play/travel.js").starters.touch;
+  const preferred=touchPool;
   const active=touchPool.filter(id=>id!==campus && preferred.includes(id));
   const first=active[0] ?? touchPool[0];
   assert.equal($("player").dataset.world,first);
   const seen=new Set();
   for(let i=0;i<5;i++){
     const id=$("player").dataset.world;
-    assert(touchPool.includes(id) && highlights.includes(id) && !seen.has(id));
+    assert(touchPool.includes(id) && !seen.has(id));
     assert.notEqual(id,campus);
     seen.add(id);
     $("liveNext").onclick();
@@ -305,10 +317,10 @@ test("pins and creator openings remain reachable on touch, with NEFU deferred at
   assert.equal(shell(creators.at(-1).id,undefined,true,0).$("player").dataset.world,creators.at(-1).id);
 });
 
-test("fresh home visits cycle through quick openings and keep explicit links intact",()=>{
+test("fresh home visits cycle through all fixture openings and keep explicit links intact",()=>{
   const values=new Map(), store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
   const harbin=lineup.find(g=>g.credit==="harbin").id;
-  const openers=starters.desktop;
+  const openers=ids;
   const opens=openers.map(()=>shell(undefined,store).$("player").dataset.world);
   assert.deepEqual(new Set(opens),new Set(openers));
   assert.equal(shell(harbin,store).$("player").dataset.world,harbin);
@@ -437,8 +449,9 @@ const touchPool=pins.concat(creators.filter(a=>(a.supplement||catalog.find(w=>w.
 
 test("touch opens and shuffles only marked worlds but preserves explicit starts and Back",async()=>{
   const values=new Map(),store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
-  const opened=starters.touch.map(()=>shell(undefined,store,true).$("player").dataset.world);
-  assert.deepEqual(new Set(opened),new Set(starters.touch));
+  const eligibleOpeners=touchPool;
+  const opened=eligibleOpeners.map(()=>shell(undefined,store,true).$("player").dataset.world);
+  assert.deepEqual(new Set(opened),new Set(eligibleOpeners));
   const excluded=creators.find(a=>!touchPool.includes(a.id)).id;
   const {$,mounted}=shell(excluded,store,true);
   const current=()=>$("player").dataset.world;
@@ -462,8 +475,9 @@ test("touch opens and shuffles only marked worlds but preserves explicit starts 
 });
 
 test("touch random originals skip unverified and desktop entries",()=>{
-  const {$}=shell(pins[0],undefined,true);
-  const allowed=new Set(catalog.filter(w=>w.phone==="touch").map(w=>new URL(w.url).href));
+  const picks=require("../src/tour-picks.js");
+  const {$}=shell(pins[0],undefined,true,undefined,require("../src/device-passes.js"),picks);
+  const allowed=new Set([...catalog,...creators].filter(w=>picks.touch.includes(w.id)).map(w=>new URL(w.url).href));
   const link=$("randomOriginal"), count=+$("randomCount").textContent, seen=new Set();
   assert(count>0 && count<=allowed.size);
   for(let i=0;i<count;i++){
@@ -475,16 +489,18 @@ test("touch random originals skip unverified and desktop entries",()=>{
   }
 });
 
-test("homepage choices remain in the fast pool over multiple reloads",()=>{
+test("homepage choices remain in the curated pool over multiple reloads",()=>{
   for(const [device,eligible] of [["desktop",ids],["touch",touchPool]]){
     const first=starters[device];
     assert(first.length>5);
     assert.equal(new Set(first).size,first.length);
     for (const id of first) assert(eligible.includes(id),device+" opening "+id);
     const values=new Map(),store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+    const visit=()=>shell(undefined,store,device==="touch",undefined,require("../src/device-passes.js"),
+      require("../src/tour-picks.js")).$("player").dataset.world;
     let previous;
     for(let round=0;round<3;round++){
-      const visits=first.map(()=>shell(undefined,store,device==="touch").$("player").dataset.world);
+      const visits=first.map(visit);
       assert.notEqual(visits[0],previous);
       assert.deepEqual(new Set(visits),new Set(first));
       previous=visits.at(-1);
@@ -492,17 +508,14 @@ test("homepage choices remain in the fast pool over multiple reloads",()=>{
   }
 });
 
-test("missing fast starters fall back to eligible pins without blocking later creator visits",()=>{
+test("missing featured starters never fall through to a generic game",()=>{
   const creator=creators.find(a=>!starters.desktop.includes(a.id)).id;
   const desktop={[pins[0]]:"pin",[pins[1]]:"pin",[creator]:"creator"};
-  const {$}=shell(undefined,undefined,false,0.999999,{desktop,touch:{}});
-  const stops=[];
-  for(let i=0;i<3;i++){
-    stops.push($("player").dataset.world);
-    $("liveNext").onclick();
-  }
-  assert(pins.includes(stops[0]));
-  assert.deepEqual(new Set(stops),new Set(Object.keys(desktop)));
+  const picks=require("../src/tour-picks.js");
+  const {$}=shell(undefined,undefined,false,0.999999,{desktop,touch:{}},picks);
+  const eligible=Object.keys(desktop).filter(id=>picks.desktop.includes(id));
+  if(!eligible.length)assert(!$("player").dataset.world);
+  else assert(eligible.includes($("player").dataset.world));
 });
 
 test("missing evidence fails closed and explicit links cannot widen the draw",async()=>{
@@ -542,5 +555,37 @@ test("a failed creator drops out of the remaining automatic trip", async()=>{
     $("liveNext").onclick();
     assert.notEqual($("player").dataset.world,id);
     await mounted();
+  }
+});
+
+test("shipping tour keeps Arcade and direct-only choices out of Next and restores them on Back",async()=>{
+  const picks=require("../src/tour-picks.js"),evidence=require("../src/device-passes.js");
+  for(const device of ["desktop","touch"]){
+    const pool=picks[device];
+    const extra=ids.find(id=>!picks.arcade.includes(id)&&!pool.includes(id));
+    for(const manual of [extra,picks.arcade[0]]){
+      assert(manual);
+      const {$,mounted}=shell(manual,undefined,device==="touch",undefined,evidence,picks);
+      const current=()=>$("player").dataset.world;
+      assert.equal(current(),manual);
+      await mounted();
+      $("liveNext").onclick();
+      assert(pool.includes(current()));
+      await mounted();
+      $("livePrev").onclick();
+      assert.equal(current(),manual);
+      const fresh=shell(manual,undefined,device==="touch",undefined,evidence,picks);
+      for(let lap=0;lap<2;lap++){
+        const seen=new Set();
+        for(const _ of pool){
+          await fresh.mounted();
+          fresh.$("liveNext").onclick();
+          const id=fresh.$("player").dataset.world;
+          assert(pool.includes(id),"Unexpected "+device+" draw "+id);
+          seen.add(id);
+        }
+        assert.deepEqual(seen,new Set(pool));
+      }
+    }
   }
 });

@@ -50,28 +50,29 @@ const Travel = (() => {
     /\b(office|gallery|museum|department store)\b/i,
   ];
   const campusId="d732d04c8f02";
-  // These lists only narrow the player's live, device-qualified candidates.
-  // Every cold starter has an input probe in tests/home-cold.cjs.
-  const quick = Object.freeze([
-    "4839bf7f1714", "56f98d549a44", "6ebae4e10e97", // Pipes, Catch the Cat, Spacecraft Journey
-    "efd8d69221a1", "35b3b6dcfb42", "bb0a32917f2d", // Tether, A Dark Room, Invaders
-  ]);
-  const starters = Object.freeze({desktop:quick, touch:quick});
-  // The first four jumps can also land in a larger scene. Keep actual IDs
-  // here so a title match, popularity score or new listing cannot opt in.
-  const highlights = Object.freeze([
-    ...quick,
-    "578a079f09ec", "5c0c18eb5431", "fadf3be5590b", "573e980c10b0", // Roadster, Crane, Street, Night Patrol
-    "5792634e6849", "47990716abb4", "91d6ec148314", // Black Hole Square, City Tour, Strada
-    "0223f3dbc967", "ec06ea8e9719", "b3936d4fa7eb", // Sandspiel, Skywing, Pillar Valley
-    "78c8183ba14d", "a78044091925", "cbaf088e183e", // Press It All, Bridge-e-oo, Solar System Simulator
-  ]);
+  // Missing scores must never expand the tour. Device checks, expiration
+  // and session failures still apply independently of editorial selection.
+  const picks = typeof TourPicks !== "undefined" ? TourPicks :
+    typeof module !== "undefined" && module.exports ? require("../src/tour-picks.js") : {};
+  const featured = Object.freeze({
+    desktop: Object.freeze(picks.desktop || []),
+    touch: Object.freeze(picks.touch || []),
+  });
+  const arcade = new Set(picks.arcade);
+  const isArcade = id => arcade.has(id);
+  function isFeatured(id,touch) {
+    return (touch ? featured.touch : featured.desktop).includes(id) &&
+      !isArcade(id) && qualified(id,touch);
+  }
+  // Draw without replacement from the whole curated set, never a fixed five.
+  const starters = featured;
+  const highlights = Object.freeze([...new Set([...featured.desktop,...featured.touch])]);
 
-  // Give visitors a place to explore within three stops, even when
-  // the first two draws are small arcade games or puzzles.
+  // Prefer a distinct place to explore in the first three stops.
   const destinations3D = new Set([
-    "578a079f09ec", "5c0c18eb5431", "fadf3be5590b", "573e980c10b0",
-    "47990716abb4", "91d6ec148314", "ec06ea8e9719", "cbaf088e183e"
+    "5c0c18eb5431", "fadf3be5590b", "91d6ec148314", "a7597db7f759",
+    "9da46753e5fd", "a16ee7a62ec1", "6c67e2ca5074", "d968ef881ffb",
+    "3541ecddd2fd", "ea7dbffeecda"
   ]);
   function mixer(byId, {pins=[], canPrime=()=>false, startersForDevice=()=>[]}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();
@@ -101,7 +102,7 @@ const Travel = (() => {
       if (opening) {
         const preferred = new Set(startersForDevice());
         const fast = pool.filter(id => preferred.has(id));
-        // Rotate through quick starters first, then continue the same
+        // Rotate through reviewed starters first, then continue the same
         // no-repeat cycle. Tab, Back and shared links never use this list.
         if (fast.length) return fast[Math.floor(sample * fast.length)] ?? fast.at(-1);
       }
@@ -381,6 +382,6 @@ const Travel = (() => {
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
-  return { gallery, qualified, mixer, starters, highlights, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { highlights, gallery, qualified, featured, isFeatured, isArcade, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;
