@@ -96,9 +96,17 @@ async function isolate(context, mirror) {
       return route.fulfill({path:join(root, "dist", pathname)});
     if (!mirror && files.has(pathname))
       return route.fulfill({contentType:"application/octet-stream", body:files.get(pathname)});
+    // Full-list fixtures exercise every routing edge independently of which
+    // real games passed. The live matrix uses the actual release gate.
+    if(pathname==="/src/device-passes.js"){
+      const roster=values=>Object.fromEntries(values.map(id=>[id,creators.has(id)?"creator":"pin"]));
+      return route.fulfill({contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:roster(ids),touch:roster(touchIds)})+";"});
+    }
     if (!mirror && pathname === "/src/player.js") {
-      const script = readFileSync(join(root, pathname), "utf8") +
-        "\nfor (const game of LiveTour.lineup) game.files = " + JSON.stringify(manifest) + "[game.id];";
+      // The opener now reads its files while player.js is evaluating.
+      // Install fixture IDs before that first fetch, just like subsequent draws.
+      const script = readFileSync(join(root, pathname), "utf8").replace("let opening =",
+        "for (const game of lineup) game.files = " + JSON.stringify(manifest) + "[game.id]; let opening =");
       return route.fulfill({contentType:"application/javascript", body:script});
     }
     if (pathname === "/" || /^\/(src|play|data|assets)\/(?:[\w-]+\/)*[\w-]+\.\w+$/.test(pathname))
@@ -204,6 +212,24 @@ async function run(browser, mobile, mirror) {
         maxMs:Math.max(...rows.map(r => r.ms)), creatorGameplay:"unverified"}));
     }
     results.forEach(checkDuration);
+    if(!mobile && !mirror) {
+      const visited=[];
+      const currentId=()=>selected.getAttribute("data-world");
+      // Playwright marks additional down events without an up as repeats.
+      // Let each new frame own focus, just like an actual held key.
+      for(let i=0;i<6;i++) {
+        const old=await currentId();
+        await page.keyboard.down("Tab");
+        await page.waitForFunction(id=>document.querySelector("#player").dataset.world!==id,old,{timeout:2500});
+        visited.push(await currentId());
+        await page.waitForTimeout(240);
+      }
+      await page.keyboard.up("Tab");
+      await page.waitForTimeout(480);
+      assert.equal(await currentId(),visited.at(-1));
+      assert(new Set(visited).size>=3);
+      console.log("HELD_TAB",JSON.stringify(visited));
+    }
     // Exercise a creator as the very first world on an unadorned homepage.
     await page.addInitScript(()=>{ if(self===top)Math.random=()=>0.999999; });
     await page.goto(origin+"/",{waitUntil:"domcontentloaded"});

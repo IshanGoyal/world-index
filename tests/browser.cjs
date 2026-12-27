@@ -39,6 +39,12 @@ async function play(browser, mobile, results, probe = null) {
   await context.route("**/*", (route) => {
     const req = route.request();
     const url = new URL(req.url());
+    // The health monitor must exercise every pin, even one quarantined
+    // from shuffle. The separate release lap uses the real device policy.
+    if (url.origin===new URL(base).origin && url.pathname==="/src/device-passes.js") {
+      const policy=Object.fromEntries(require("../src/player.js").lineup.filter(p=>!p.disabled).map(p=>[p.id,"pin"]));
+      return route.fulfill({contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"});
+    }
     // Isolate the five pinned builds just as in the transition benchmark.
     // A zero draw in the full deck can now select a creator before NEFU.
     if (url.href === base + "src/hosted-list.js" && req.method()==="GET")
@@ -472,6 +478,14 @@ if (require.main === module) (async () => {
     }
   } finally {
     await browser.close();
+  }
+  // Run the destination audits once, outside timed head-to-head runs.
+  if (!production && process.env.GITHUB_ACTIONS==="true" &&
+      (process.env.GITHUB_HEAD_REF==="perf/subsecond-start" || process.env.GITHUB_REF==="refs/heads/main") && ["desktop","touch"].includes(process.argv[2])) {
+    const audit=require("node:child_process").spawnSync(process.execPath,
+      [require.resolve("./matrix-browser.cjs"),process.argv[2]],
+      {stdio:"inherit",timeout:590000,killSignal:"SIGKILL"});
+    assert.equal(audit.status,0,"device coverage audit incomplete");
   }
 })();
 else module.exports = { play };

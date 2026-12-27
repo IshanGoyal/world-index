@@ -2,7 +2,7 @@
 
 [Browse 427 worlds](https://tabtourist.com/catalog.html) · [Open source](https://tabtourist.com/catalog.html#open=1) · [How we check sources](SOURCES.md)
 
-[See the 170 new worlds](https://tabtourist.com/#new) · [Play the tour](https://tabtourist.com/#play). The December 27 UTC release includes 111 in-page worlds, with five pinned games and 106 reviewed creator worlds. 33 are eligible for the touch shuffle at release. The detailed catalog and the in-player roster overlap. The tour also includes independently reviewed creator games that have no separate entry in the detailed index. The live count changes as reviews expire or games become unavailable. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
+[See the 170 new worlds](https://tabtourist.com/#new) · [Play the tour](https://tabtourist.com/#play). The December 27 UTC release includes 111 in-page worlds, with five pinned games and 106 reviewed creator worlds. At release, 108 qualify for desktop shuffle and 34 for touch. Other titles can be selected directly. The detailed catalog and the in-player roster overlap. The tour also includes independently reviewed creator games that have no separate entry in the detailed index. The live count changes as reviews expire or games become unavailable. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
 
 [Explore the map](https://tabtourist.com/#map). The two biggest clusters are [San Francisco](https://tabtourist.com/#map=san-francisco) with 15 worlds and [New York City](https://tabtourist.com/#map=new-york-city) with 11. Pick any dot or place to see its games. Search and filters update the map too.
 

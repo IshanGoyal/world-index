@@ -26,6 +26,11 @@ async function smoke(browser,mobile) {
   const calls=[],errors=[];
   await context.route("**/*",async route=>{
     const uri=new URL(route.request().url());
+    if(uri.origin===origin && uri.pathname==="/src/device-passes.js"){
+      const desktop=Object.fromEntries([...pins,...active].map(g=>[g.id,g.credit?"pin":"creator"]));
+      const touch=Object.fromEntries(touchIds.map(id=>[id,desktop[id]]));
+      return route.fulfill({contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop,touch})+";"});
+    }
     if(targets.has(uri.href)) {
       calls.push(uri.href);
       return route.fulfill({contentType:"text/html",body:fixture});

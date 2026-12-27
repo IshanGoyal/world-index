@@ -72,7 +72,7 @@ const HostedPlayer = (() => {
           w.name !== a.name || w.maker !== a.maker || (w.repo||null) !== a.repo ||
           w.unconfirmed || w.interstitial || (w.status && w.status !== "published")) continue;
       const host = new URL(a.hostedUrl);
-      games.set(a.id, { ...a, name:w.name, maker:w.maker, desktop:w.phone === "desktop",
+      games.set(a.id, { ...a, name:w.name, maker:w.maker, desktop:w.phone === "desktop" && !hooks.touchVerified?.(a.id),
         ...validity(a), host:host.hostname });
     }
     function has(id) {
@@ -83,6 +83,18 @@ const HostedPlayer = (() => {
     const $ = id => document.getElementById(id);
     const modal = $("hosted"), screen = $("hostedScreen"), details = $("hostedDetails"), status = $("hostedStatus");
     let active, wrapper, timer, expiry, connection, frameLoaded=false;
+    let fetching, mirrorKey;
+    const mirrored=id=>typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
+    // The local game runs without the parent's origin or network. Only this
+    // session's active opaque window can use its travel key.
+    window.addEventListener("message",e=>{
+      if (!mirrorKey || !wrapper || !active || !modal.open || document.hidden ||
+          e.source!==wrapper.contentWindow || e.origin!=="null" || e.data?.key!==mirrorKey ||
+          !has(active.id)) return;
+      if(e.data.action==="repeat-next")hooks.repeatNext?.();
+      else if(e.data.action==="exit")hooks.menu?.();
+      else if(e.data.action==="next" || e.data.action==="previous")hooks.step?.(e.data.action);
+    });
     // Reserve one connection, never an executing hidden creator game.
     // No asset request, referrer, form submission or credentials.
     function prepare(id) {
@@ -90,7 +102,7 @@ const HostedPlayer = (() => {
       const allowed = nav && !document.hidden && nav.onLine !== false && !nav.webdriver &&
         !nav.globalPrivacyControl && nav.doNotTrack !== "1" && window.doNotTrack !== "1" &&
         !nav.connection?.saveData && !/^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType);
-      const target = allowed && has(id) ? new URL(games.get(id).hostedUrl).origin : "";
+      const target = allowed && has(id) && !mirrored(id) ? new URL(games.get(id).hostedUrl).origin : "";
       if (target && connection?.href === target + "/") return;
       connection?.remove();
       connection = null;
@@ -117,6 +129,8 @@ const HostedPlayer = (() => {
       $("hostedMore").textContent = "Controls";
     }
     function clear() {
+      fetching?.abort();
+      fetching=mirrorKey=null;
       frameLoaded=false;
       clearTimeout(timer);
       clearTimeout(expiry);
@@ -153,6 +167,50 @@ const HostedPlayer = (() => {
       $("liveNext").focus({preventScroll:true});
       loading(true);
       const started = performance.now();
+      if(mirrored(active.id)){
+        const id=active.id;
+        const controller=fetching=new AbortController();
+        const current=()=>fetching===controller && modal.open && active?.id===id && has(id);
+        // A successful local review cannot qualify an upstream build.
+        const failed=()=>{
+          if(!current())return;
+          clear();
+          guard();
+          hooks.status?.(id,"error");
+          expand(true);
+          status.textContent="Local copy unavailable. Retry or open the original.";
+        };
+        timer=setTimeout(failed,12000);
+        status.textContent="Loading locally…";
+        CreatorMirror.document(id,controller.signal).then(html=>{
+          if(!current())return;
+          const marker='<meta name="tt-mirror">';
+          if(!html.includes(marker))throw Error("No local frame policy");
+          const box=wrapper=document.createElement("iframe");
+          box.title=active.name+" by "+active.maker;
+          box.referrerPolicy="no-referrer";
+          box.setAttribute("sandbox",id==="b34a5e54cfd5"?"allow-scripts allow-pointer-lock":"allow-scripts");
+          box.setAttribute("data-mirror",id);
+          box.setAttribute("allow","camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; clipboard-read 'none'; clipboard-write 'none'");
+          mirrorKey=crypto.randomUUID();
+          const script="("+CreatorMirror.relay.toString()+")("+JSON.stringify(mirrorKey)+","+JSON.stringify(location.origin)+")";
+          box.srcdoc=html.replace(marker,()=>marker+"<script>"+script+"</script>");
+          box.addEventListener("error",failed,{once:true});
+          box.addEventListener("load",()=>{
+            if(!current())return;
+            frameLoaded=true;
+            clearTimeout(timer);
+            loading(false);
+            status.textContent="";
+            if(document.activeElement===$("liveNext") && !document.hidden)box.focus({preventScroll:true});
+            hooks.frame?.(id,performance.now()-started);
+          },{once:true});
+          $("hostedProvider").textContent=active.maker+" · Local copy";
+          screen.replaceChildren(box);
+        }).catch(failed);
+        return;
+      }
+      $("hostedProvider").textContent=active.maker+" · Hosted on "+active.host;
       status.textContent = "Loading from " + active.host + "…";
       // One scriptless, local container per launch. Its CSP permits the
       // selected external origin only, even after a redirect. In particular
@@ -224,6 +282,9 @@ const HostedPlayer = (() => {
       timer = setTimeout(() => {
         if (wrapper !== box) return;
         hooks.status?.(active.id,"slow");
+        timer=setTimeout(()=>{
+          if(wrapper===box && !frameLoaded && active)hooks.status?.(active.id,"error");
+        },10100);
         $("hostedMore").textContent = "Still loading";
         status.textContent = "Still loading. Retry, open the original or jump ahead.";
       }, 1900);
@@ -238,8 +299,15 @@ const HostedPlayer = (() => {
       details.setAttribute("aria-label", "Controls for " + active.name + (active.desktop ? ", desktop only" : ""));
       $("deviceHint").hidden = !active.desktop;
       $("touchGames").hidden = !active.desktop;
-      $("hostedProvider").textContent = active.maker + " · Hosted on " + active.host;
-      $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + active.controls;
+      $("hostedProvider").textContent=active.maker+(mirrored(id)?" · Local copy":" · Hosted on "+active.host);
+      const touch=hooks.touchVerified?.(id) && window.matchMedia?.("(pointer: coarse)").matches;
+      const hint=touch && ({
+        "973a4e308ee5":"Start a shift. Drag each item into the matching bin.",
+        "dcd5e1c8caad":"Choose Drive, then choose a cruise speed. Brake to cancel.",
+        "5792634e6849":"Swipe left to start. Tap the arrow tiles to send them toward the black holes.",
+        "35b3b6dcfb42":"Tap light fire, then stoke it as the room warms up."
+      })[id];
+      $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + (hint || active.controls);
       $("hostedOriginal").href = active.url;
       $("hostedRetry").disabled = false;
       if (!modal.open) modal.show();

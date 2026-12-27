@@ -1,0 +1,86 @@
+[
+  {
+    "id": "973a4e308ee5",
+    "name": "Presort",
+    "hostedUrl": "https://recyclingsorter.com/",
+    "repo": "snowmaker/recycling-sorter",
+    "ref": "69d4d2c64dc93c977b435c5912c9c06219dd7bc7",
+    "license": "MIT, art and sound CC BY 4.0",
+    "credit": "Recycling Sorter by Jared Friedman. Original art and sound under CC BY 4.0. Added an isolated frame policy and local navigation support.",
+    "entry": [
+      "web/index.html",
+      "0198f7e027eb409d44e5c969f7404aa66210d534"
+    ],
+    "notices": [
+      [
+        "LICENSE",
+        "d3c92700cc186b2cd6891e5e147fa8676d001956"
+      ],
+      [
+        "LICENSE-ASSETS.md",
+        "7f254cfbf69e6e498a7ba9ac8fe3e49f4c8bc52a"
+      ],
+      [
+        "CREDITS.md",
+        "7e8def7c2cf2ff0b598aa7a8f649381c9d5e9440"
+      ],
+      [
+        "web/vendor/THREE-LICENSE.txt",
+        "cf781430404b0ae0ba7d8dea3457a3515dd7c9b9"
+      ]
+    ],
+    "sha256": "1a00cb162a391ec56db7f6eaeb7e39f01975a705a25f2892a6c198c0dcb552cb"
+  },
+  {
+    "id": "b34a5e54cfd5",
+    "name": "Operation Ironhold",
+    "hostedUrl": "https://starknightt.github.io/operation-ironhold/",
+    "repo": "StarKnightt/operation-ironhold",
+    "ref": "93ecc95b826b3a1ae02877c430f19a2276690b74",
+    "license": "MIT",
+    "credit": "Operation Ironhold by StarKnightt. Inlined three.js r128, added an isolated frame policy and local navigation support.",
+    "entry": [
+      "index.html",
+      "a5496cd49637dae7d6f6f14ac2a7f674afa8161f"
+    ],
+    "notices": [
+      [
+        "LICENSE",
+        "f16a4bdcb7fcb66a470fbc52538972b271b5ab9d"
+      ],
+      [
+        "LICENSE",
+        "5303437e406ed22d8cb0b4c12398870792a25878",
+        "mrdoob/three.js",
+        "r128"
+      ]
+    ],
+    "library": [
+      "build/three.min.js",
+      "b14f47c0908bab15e890b468d53bb07db0be3a18",
+      "mrdoob/three.js",
+      "r128"
+    ],
+    "sha256": "a22f5ea9b4c2bf8da20ba2e78fdb500813595aad15bcab184cf42ce0af834992"
+  },
+  {
+    "id": "5792634e6849",
+    "name": "Black Hole Square",
+    "hostedUrl": "https://quinten.github.io/black-hole-square/",
+    "repo": "Quinten/black-hole-square",
+    "ref": "4a760a0f3d182c833e345937a0fe4b7704afd737",
+    "license": "MIT",
+    "credit": "Black Hole Square by Quinten Clause. Added an isolated frame policy and local navigation support. Free puzzle sequence only. Removed audio cues, installation, service worker and payment metadata. Progress is kept in memory for the current session.",
+    "entry": [
+      "public/index.html",
+      "785dcbf0aadd83e480200f887c8776d3397d7845"
+    ],
+    "notices": [
+      [
+        "LICENSE",
+        "fdea1f5af7b29d90ba3bde316ca65afb93459241"
+      ]
+    ],
+    "sha256": "7d7651755b71e441c8ca9f8acba96da0705008b0065463a590238c28886e253c"
+  }
+]

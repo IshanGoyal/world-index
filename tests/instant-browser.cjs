@@ -36,6 +36,11 @@ async function exercise(page, credit) {
       break;
     case "san-francisco":
       await game.getByRole("button", {name:"Change camera"}).click();
+      const badge=game.locator("#pilot-badge strong");
+      const current=await badge.textContent();
+      assert.match(current,/^(Pro|Junior)$/);
+      await game.locator('#shortcuts button[data-action="pilot"]').click();
+      await badge.filter({hasText:current==="Pro"?/^Junior$/:/^Pro$/}).waitFor();
       break;
     case "hong-kong":
       await page.keyboard.press("n");
@@ -78,6 +83,10 @@ async function check(browser, budget) {
   }, budget);
   // Isolate the pin performance benchmark. The separate random-tour gate
   // uses the complete release list, real shuffling and both focus directions.
+  const policy=Object.fromEntries(worlds.map(g=>[g.id,"pin"]));
+  await context.route("**/src/device-passes.js",route=>route.fulfill({
+    contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"
+  }));
   await context.route("**/src/hosted-list.js",route=>route.fulfill({
     contentType:"text/javascript",body:"const HostedList=[];"
   }));
@@ -92,10 +101,10 @@ async function check(browser, budget) {
     // Include the wraparound. The opener must work both cold and as a
     // prepared destination without creating a duplicate passport stamp.
     const stops = large ? [...worlds, worlds[0]] : worlds.slice(0, 1);
-    let keyAt = performance.now();
+    let keyAt = performance.now(), wall = Date.now();
     await page.goto(root + "#world=" + stops[0].id, {waitUntil:"domcontentloaded"});
     const screen = page.locator("#screen iframe");
-    const report = [];
+    const report = [], observed = [];
     page.on("pageerror",e=>console.log("Browser error",e.name,e.message.slice(0,100)));
     page.on("console",msg=>{
       if (msg.type()==="error")console.log("Render error",msg.text().slice(0,115));
@@ -126,19 +135,27 @@ async function check(browser, budget) {
         assert.equal(await child.evaluate(() => window.tourTestFrames), 0);
         phase = "Tab to " + world.credit;
         keyAt = performance.now();
+        wall = Date.now();
         await page.keyboard.press("Tab");
       }
       // Wait for the new world's own mark, never the preceding visible frame.
       await page.waitForFunction(id => !document.querySelector("#retry").hidden ||
         (document.querySelector("#loading").hidden &&
          performance.getEntriesByName("world-ready").at(-1)?.detail?.id === id),
-      world.id, {timeout, polling:100});
+      world.id, {timeout, polling:"raf"});
       assert(await page.locator("#retry").isHidden(), "game failed to start");
       const observedMs = Math.round(performance.now() - keyAt);
       const result = await page.evaluate(() => {
         const mark = performance.getEntriesByName("world-ready").at(-1);
-        return {browserMs: mark.duration, ...mark.detail};
+        return {browserMs: mark.duration, readyWall:performance.timeOrigin + mark.startTime + mark.duration, ...mark.detail};
       });
+      // Same host clock. Keep protocol round trips visible alongside the
+      // game mark, including the pre-dispatch delay in both measurements.
+      const dispatchToMark = Math.round(result.readyWall - wall);
+      delete result.readyWall;
+      result.dispatchToMark = dispatchToMark;
+      result.beforePlayer = Math.round(dispatchToMark - result.total);
+      result.afterPlayer = observedMs - dispatchToMark;
       assert.equal(result.id, world.id);
       console.log("Arrival",world.credit,Math.round(result.handoff),Math.round(result.download),Math.round(result.graphics));
       assert.equal(result.path, i ? "primed" : "cold");
@@ -157,8 +174,14 @@ async function check(browser, budget) {
       stamps.unshift(world.id);
       assert.deepEqual(await passport(), stamps);
       phase = "using controls in " + world.credit;
+      if(staged) {
+        const colors=await require("./matrix-browser.cjs").colors(page);
+        console.log("Promoted scene",world.credit,colors);
+        assert(colors>4,"empty promoted scene");
+      }
       await exercise(page, world.credit);
       report.push(result.browserMs);
+      if(i) observed.push(observedMs);
       console.log("World", world.credit, budget + "GB", JSON.stringify({...result, observedMs,
         peakFrames: await page.evaluate(() => tourTest.peak), control: controls[world.credit]}));
     }
@@ -181,6 +204,13 @@ async function check(browser, budget) {
       assert(cover.width >= 200 && cover.height >= 100, "empty cover");
       console.log("Directory cover", last.credit, JSON.stringify(cover));
       const warm = report.slice(1).sort((a,b) => a-b);
+      observed.sort((a,b)=>a-b);
+      const median = values=>(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2;
+      const summary = {n:warm.length, playerMedian:Math.round(median(warm)),
+        observedMedian:median(observed),observedUnder200:observed.filter(t=>t<=200).length,
+        observedMax:observed.at(-1), observed};
+      console.log("PREPARED_BUDGET",JSON.stringify(summary));
+      if(summary.observedMedian>200)console.log("::warning::Prepared switch median exceeds 200 ms");
       console.log("Original four switches (ms)", report.slice(1,5).join(", "));
       console.log("SwiftShader warm switches", warm.length, "under 2s", warm.filter(ms => ms < 2000).length,
         "times (ms)", warm.join(", "));
@@ -225,9 +255,11 @@ async function check(browser, budget) {
 
 (async () => {
   // Exercise the shipped shell with isolated creator fixtures before checking real pins.
-  for (const suite of ["random-tour-browser", "hosted-browser"])
-    require("node:child_process").execFileSync(process.execPath,
-      [require.resolve("./" + suite + ".cjs")], {stdio:"inherit"});
+  for (const suite of ["random-tour-browser", "hosted-browser"]) {
+    try {require("node:child_process").execFileSync(process.execPath,
+      [require.resolve("./" + suite + ".cjs")], {stdio:"inherit"});}
+    catch(error){console.error(error);process.exitCode=1;}
+  }
   const browser = await chromium.launch({args:["--use-angle=swiftshader"]});
   try {
     for (const budget of [8,4]) {

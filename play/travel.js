@@ -335,6 +335,13 @@ const Travel = (() => {
     };
   }
 
-  return { gallery, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  function qualified(id,touch) {
+    if(typeof DevicePasses==="undefined")return false;
+    const list=touch?DevicePasses.touch:DevicePasses.desktop;
+    if(!Object.hasOwn(list,id))return false;
+    const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
+    return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
+  }
+  return { gallery, qualified, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;
