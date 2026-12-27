@@ -99,9 +99,11 @@
       </div>
       <div id="filters" hidden>
         <button data-scope="live" aria-pressed="false">Play here<span id="playHereCount"></span><span id="playHereMatches" hidden></span></button>
+        <button data-scope="external" aria-pressed="false">Creator sites</button>
         <button data-scope="touch" aria-pressed="false">Touch</button>
         <button data-scope="multi" aria-pressed="false">Multiplayer</button>
         <button data-scope="new" aria-pressed="false" title="Worlds in the latest catalog update">New</button>
+        <select id="activity" aria-label="Filter by activity"></select>
       </div>
       <div id="scroll">
         <div id="results" role="listbox" aria-label="Worlds" tabindex="-1"></div>

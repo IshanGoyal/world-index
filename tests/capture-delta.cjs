@@ -44,15 +44,15 @@ test("a large intake is covered exactly once in bounded batches",()=>{
   assert.deepEqual(batches([]),[]);
 });
 
-test("weekly review rotates through recent missing images and skips ineligible titles",()=>{
+test("weekly review rotates through every age of missing image and skips ineligible titles",()=>{
   const {retry}=require("../scripts/capture-delta.cjs");
   const latest="2026-12-27";
-  const worlds=Array.from({length:18},(_,i)=>({id:i.toString().padStart(12,"0"),added:latest,url:"https://example.com/"+i}));
+  const worlds=Array.from({length:85},(_,i)=>({id:i.toString().padStart(12,"0"),added:i%2?latest:"2026-10-01",url:"https://example.com/"+i}));
   const data={latest,featured:[],worlds:[...worlds,{...worlds[0],id:"578a079f09ec"},
-    {id:"old",added:"2026-12-25"},{id:"held",added:latest,status:"paused"},
+    {id:"held",added:latest,status:"paused"},
     {id:"r",added:latest,contentAdvisory:"Violence"}]};
   const visits=[0,1,2].map(w=>retry(data,w));
-  assert(visits.every(v=>v.length===8 && v.every(x=>x.slow)));
+  assert(visits.every(v=>v.length===32 && v.every(x=>x.slow)));
   assert.deepEqual([...new Set(visits.flat().map(w=>w.id))],worlds.map(w=>w.id));
   assert.deepEqual(retry({...data,worlds:[]},0),[]);
 });
@@ -80,4 +80,19 @@ test("weekly discovery flags expiring reviews without extending them",()=>{
   assert.equal(expiring([review],Date.parse("2026-12-27"))[0].deadline,"2027-01-03T00:00:00.000Z");
   assert.equal(expiring([review],Date.parse("2027-01-04")).length,1);
   assert.equal(expiring([review],Date.parse("2026-12-01")).length,0);
+});
+
+test("all listings are inventoried, including failures and held sites",async()=>{
+  const {collection,review,classify}=require("../scripts/collection.cjs");
+  const rows=collection(Date.UTC(2026,11,27,19));
+  assert(rows.length>=catalog.worlds.length);
+  assert.equal(new Set(rows.map(w=>w.id)).size,rows.length);
+  assert(rows.every(w=>!(w.touch||w.desktop) || w.route==="in-page"));
+  assert(rows.filter(w=>w.route==="paused").every(w=>!w.desktop && !w.touch));
+  for(const w of rows.filter(w=>require("../src/hosted.js").unavailable(w.url,Date.UTC(2026,11,27,19)))){
+    assert.equal(w.route,"paused");
+  }
+  const fixtures=[200,302,404,503,403].map((status,i)=>({url:"https://example.org/"+i,status}));
+  const checked=await review(fixtures,async url=>classify(fixtures[Number(new URL(url).pathname.slice(1))].status));
+  assert.deepEqual(checked.map(w=>w.link),["responded","redirect","missing","review","restricted"]);
 });

@@ -171,7 +171,7 @@ The [weekly review](../.github/workflows/discover.yml) also searches recent publ
 
 Catalog pushes queue new and changed launch URLs in batches of up to 20. Each Tuesday, GitHub Actions revisits up to eight missing previews from the latest intake. Inspect the seven-day review artifacts before promoting any frames. Once approved, new covers enter the rotation without editing a ranked list. Game eligibility still requires its own review.
 
-The directory shows a reviewed preview for the exact world or a compact text entry. Only a frame captured from that same game can replace its preview during a visit. The bay header is decorative and loads only when browsing. Long lists of titles without screenshots expand below the gallery. Search includes every title.
+The directory shows a reviewed preview for the exact world or a compact text entry. Only a frame captured from that same game can replace its preview during a visit. The bay header is decorative and loads only when browsing. Compact listings and gallery rows share the same directory and keyboard order. Activity filters include every matching title once, even if it has several related tags. Search includes every title.
 
 For an in-player addition, use Node with Playwright and a local server on port 8023. Run `node tests/capture-playable.cjs` to produce candidates for the missing games. Inspect the actual scene and attribution before adding its WebP to `play/art/` and its ID to `play/art.js`. Reject loading screens, unrelated art, errors and blank renders.
 
@@ -239,3 +239,8 @@ These directory thumbnails show in-game screens from the desktop interaction che
 - [Link Up](https://github.com/gd4Ark/linkup) by gd4Ark.
 - [1255 Burgomaster](https://github.com/Areso/1255-burgomaster) by Areso.
 - [Tap Tap Tap](https://github.com/MahdiF/taptaptap) by MahdiF.
+
+### December 27 directory scenes
+
+- [Chicago Streets](https://github.com/nickjturner/ChicagoStreets) by nickjturner. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- [Slop Pardubice](https://github.com/selakavon/slop-pardubice) by selakavon. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).

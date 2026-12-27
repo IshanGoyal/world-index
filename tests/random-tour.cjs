@@ -8,11 +8,11 @@ const vm = require("node:vm");
 const {readFileSync} = require("node:fs");
 const {setTimeout:tick} = require("node:timers/promises");
 const {deck,link,address,mixer,starters,highlights} = require("../play/travel.js");
-const {approvals,validity,extend} = require("../src/hosted.js");
+const {approvals,validity,extend,unavailable} = require("../src/hosted.js");
 const {lineup} = require("../src/player.js");
 const now = Math.max(...approvals.map(a=>validity(a).checked));
 const pins = lineup.filter(g=>!g.disabled).map(g=>g.id);
-const creators = approvals.filter(a=>validity(a).expires>now);
+const creators = approvals.filter(a=>validity(a).expires>now && !unavailable(a.hostedUrl,now));
 const ids = [...pins,...creators.map(a=>a.id)];
 
 // The clock in shell() uses the newest review. Live eligibility still expires

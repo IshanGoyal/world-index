@@ -32,6 +32,18 @@ const HostedPlayer = (() => {
     return Date.parse(value);
   }
 
+  // Two checks returned DEPLOYMENT_DISABLED. Keep the listing and its
+  // original URL. Do not invalidate other URLs by the same maker.
+  // A successful original-site recheck is flagged in the inventory report.
+  const disabledSites=new Set([
+    "https://gutstomper.vercel.app/",
+    "https://iron-maw.vercel.app/?track=frost",
+    "https://rising-tide-kestrel.vercel.app/"
+  ]);
+  function unavailable(url,now=Date.now()){
+    return disabledSites.has(url) && now>=Date.UTC(2026,11,27,18,40);
+  }
+
   function validity(a) {
     const input = date(a.checked), proof = date(a.proof?.date);
     // Through day 30 (day 7 for X), inclusive, in UTC.
@@ -93,7 +105,7 @@ const HostedPlayer = (() => {
     function has(id) {
       const g = games.get(id);
       const now = Date.now();
-      return !!g && now >= g.checked && now < g.expires;
+      return !!g && now >= g.checked && now < g.expires && !unavailable(g.hostedUrl,now);
     }
     const $ = id => document.getElementById(id);
     const modal = $("hosted"), screen = $("hostedScreen"), details = $("hostedDetails"), status = $("hostedStatus");
@@ -267,7 +279,7 @@ const HostedPlayer = (() => {
         clear();
         $("hostedRetry").disabled = true;
         expand(true);
-        status.textContent = "Review expired. Open the original game.";
+        status.textContent = unavailable(active.hostedUrl) ? "Creator site temporarily unavailable." : "Review expired. Open the original game.";
         return;
       }
       expiry = setTimeout(guard, Math.min(day, active.expires - Date.now()));
@@ -457,6 +469,6 @@ const HostedPlayer = (() => {
       get open(){return modal.open;}};
   }
 
-  return {create, extend, validate, validity, allowHint, approvals:approvals.map(a=>({...a}))};
+  return {create, extend, validate, validity, unavailable, allowHint, approvals:approvals.map(a=>({...a}))};
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = HostedPlayer;

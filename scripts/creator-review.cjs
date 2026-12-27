@@ -7,8 +7,10 @@ const art=require("../play/art.js");
 const {createHash}=require("node:crypto");
 const catalog=parseCatalog(fs.readFileSync("data/catalog.js","utf8"));
 const wait=n=>new Promise(r=>setTimeout(r,n));
-const games=list.map(g=>({...g,url:g.hostedUrl,known:true}));
-const extra=catalog.worlds.filter(w=>w.added===catalog.latest&&!games.some(a=>a.id===w.id));
+const {rotate,externalCandidates}=require("./discover.cjs");
+const {unavailable}=require("../src/hosted.js");
+const games=list.filter(w=>!unavailable(w.hostedUrl)).map(g=>({...g,url:g.hostedUrl,known:true}));
+const extra=externalCandidates();
 const shell="https://tabtourist.com/";
 async function scan(game,mobile,rules,blank,r){
  const site=urlFor(game.url);
@@ -83,18 +85,15 @@ async function scan(game,mobile,rules,blank,r){
  }finally{clearTimeout(timer);await browser.close().catch(()=>{})}
 }
 // Read-only. Unknown projects get a frame check without any clicks.
-function rotate(items,count,week){
- if(!items.length)return [];
- return Array.from({length:Math.min(count,items.length)},(_,i)=>items[(week*count+i)%items.length]);
-}
 function sample(report,week=Math.floor(Date.now()/604800000)){
  const popular=new Set(report.observations.filter(r=>r.stars>=25).map(r=>r.id));
- const priority=extra.filter(g=>popular.has(g.id));
- const rest=extra.filter(g=>!popular.has(g.id));
+ // Keep the baseline rotation independent of fluctuating repo popularity.
+ const rest=rotate(extra,4,week);
+ const priority=extra.filter(g=>popular.has(g.id) && !rest.includes(g));
  const leads=rotate(report.suggestions,4,week).map(({link})=>({
    url:urlFor(link).href,lead:true,id:createHash("sha256").update(link).digest("hex").slice(0,12)
  }));
- return [...rotate(games,3,week),...rotate(priority,2,week),...rotate(rest,4,week),...leads];
+ return [...rotate(games,3,week),...rotate(priority,2,week),...rest,...leads];
 }
 async function main(){
  const report=JSON.parse(fs.readFileSync("test-results/discovery.json","utf8"));
