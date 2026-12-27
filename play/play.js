@@ -297,11 +297,11 @@
         else more.push(w);
       }
       const pane=arcade?"arcade-":"";
+      const promoted=group(picks,"In the shuffle",coarse.matches?"featured-touch":"featured-desktop");
       const local=coarse.matches
         ? group(more.filter(scopes.touch),"Touch games",pane+"touch")+group(more.filter(w=>!scopes.touch(w)),"More games",pane+"other")
         : group(more,"Play here",pane+"desktop");
-      results.innerHTML=group(picks,"In the shuffle",coarse.matches?"featured-touch":"featured-desktop")+
-        local+group(games,"Arcade","new-arcade")+group(away,"Open in a new tab",pane+"external");
+      results.innerHTML=promoted+local+group(games,"Arcade","new-arcade")+group(away,"Open in a new tab",pane+"external");
     }
     markCurrent();
     results.setAttribute("aria-label",pass?"Passport stamps":arcade?"Arcade games":"Worlds");
