@@ -190,6 +190,7 @@ function host({ random = Math.random, storage, localStorage, eligible = 3, disab
     location: { origin: site, hostname: new URL(site).hostname, replace(url){window.redirect = url;} },
     setInterval(fn) { window.refresh = fn; },
     setTimeout(fn, ms) {
+      fn.delayMs = ms;
       (ms === 5000 ? deadlines : timers).add(fn);
       return fn;
     },
@@ -2336,4 +2337,83 @@ test("a touch prefetch adapts only text while idle and binds a fresh key per vis
   assert.equal(adaptations,prepared);
   assert.equal(h.requests.length,2);
   h.ui.leave.onclick();
+});
+
+test("pinned switches overlap the download with retirement but never allocate a third scene", async () => {
+  const h = host({preview:true, prepare:true});
+  h.window.navigator = {hardwareConcurrency:8, deviceMemory:8};
+  h.window.matchMedia = () => ({matches:true});
+  const create = h.document.createElement;
+  const slots = [h.screen];
+  function slot(node) {
+    node.before = child => slots.push(child);
+    node.remove = () => slots.splice(slots.indexOf(node),1);
+    return node;
+  }
+  slot(h.screen);
+  h.document.createElement = tag => tag === "div" ? slot({
+    setAttribute(k,v){this[k]=v;}, removeAttribute(k){delete this[k];},
+    append(frame){this.frame=frame;},
+  }) : create(tag);
+  async function runTimer(ms) {
+    await until(()=>[...h.timers].some(fn=>fn.delayMs===ms),"expected "+ms+" ms timer");
+    const timer = [...h.timers].find(fn=>fn.delayMs===ms);
+    h.timers.delete(timer);
+    timer();
+  }
+  h.player.open("one");
+  const send = await mount(h);
+  send("ready");
+  h.window.now = 600;
+  h.requests[1].respond();
+  await runTimer(0); // the download already covered the foreground grace period
+  const next = slots[1].frame;
+  const key = next.srcdoc.match(/"https:\/\/tour.example","([a-f0-9-]+)"/)?.[1];
+  assert(key);
+  const relay = action => h.window.message({origin:"null", source:next.contentWindow, data:{action,key}});
+  relay("primed");
+  h.player.advance();
+  assert.equal(slots[1].id,"screen");
+  assert.equal(slots[0].id,"retiring");
+  assert.equal(h.ui.loading.hidden,false);
+  send("ready");
+  assert.equal(h.ui.loading.hidden,false,"the retired game cannot confirm the new one");
+  relay("ready");
+  assert.equal(h.ui.loading.hidden,true);
+  assert.equal(h.requests.length,3,"start fetching before releasing the old GPU slot");
+  h.requests[2].respond();
+  await tick();
+  assert.equal(slots.length,2);
+  assert.deepEqual([...h.timers].map(fn=>fn.delayMs),[150]);
+  h.window.now += 150;
+  await runTimer(150);
+  assert.equal(slots.length,1);
+  await runTimer(0);
+  assert.equal(slots.length,2);
+  assert.equal(slots[1].frame.title,"three");
+  assert.equal(h.requests.length,3);
+});
+
+test("a manual revisit reuses inert markup and rotates the session key", async () => {
+  const h=host({preview:true,prepare:true});
+  h.window.navigator={connection:{saveData:true}};
+  h.player.open("one");
+  const game=h.api.lineup[0];
+  game.credit="madrid";
+  let passes=0;
+  Object.defineProperty(game,"ref",{get(){passes++;return "a".repeat(40);}});
+  const first=await mount(h);
+  first("ready");
+  const html=h.screen.frame.srcdoc, initial=passes;
+  assert(initial>0);
+  h.player.visit("two","start");
+  const second=await mount(h);
+  second("ready");
+  h.player.visit("one","previous");
+  await until(()=>h.screen.frame?.title==="one","cached document missing");
+  assert.equal(passes,initial);
+  assert.equal(h.requests.length,2);
+  assert.notEqual(h.screen.frame.srcdoc,html);
+  first("ready");
+  assert(!h.ui.loading.hidden);
 });

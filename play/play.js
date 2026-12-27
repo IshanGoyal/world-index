@@ -133,7 +133,12 @@
   // the DOM, so a slow or missing image cannot displace another result.
   function attach(node, w) {
     const img=photos.get(w.id);
-    if(!img || !node || node.classList.contains("card"))return;
+    if(!img || !node)return;
+    if(node.classList.contains("card")){
+      const shown=node.querySelector("img");
+      if(shown && shown!==img)shown.replaceWith(img);
+      return;
+    }
     node.classList.remove("noCover");
     node.prepend(img);
     node.classList.add("card");
@@ -178,8 +183,7 @@
       photos.set(id,img);
       failed.delete(id);
       const item=results.querySelector('.tile[data-world="'+id+'"]');
-      if(item?.classList.contains("card"))item.querySelector("img")?.replaceWith(img);
-      else if(item)attach(item,byId.get(id));
+      attach(item,byId.get(id));
     } catch { /* Existing, reviewed art stays in place. */ }
     finally { if(captures.get(id)===img)captures.delete(id); }
   }
@@ -270,14 +274,17 @@
     if(more)more.open=true;
     current.scrollIntoView({block:"nearest"});
   }
-  function showRows(previous) {
+  let showingSearch=false;
+  function showRows(saved) {
     const count=rows.length;
     const list=!!input.value.trim() && !pass;
+    showingSearch=list;
     // Search uses one list in score order. Artwork never changes which world
     // Enter opens, or how far the user moves with an arrow key.
     const section=(group,kind,offset)=>group.length
       ? '<div role="group" class="'+kind+'">'+group.map((w,i)=>tile(w,i+offset)).join("")+"</div>" : "";
-    if(pass)results.innerHTML='<div class="stamps">'+rows.map(stamp).join("")+'</div>';
+    if(saved)results.replaceChildren(...saved.nodes);
+    else if(pass)results.innerHTML='<div class="stamps">'+rows.map(stamp).join("")+'</div>';
     else if(list)results.innerHTML=section(rows,"searchResults",0);
     else {
       // Keep each result in the same slot as covers arrive or fail.
@@ -312,16 +319,22 @@
     $("playHereCount").hidden=!matches.hidden;
     matches.textContent=matches.hidden?"":"("+count+")";
     $("clearPass").hidden=!pass || !count;
-    choose(previous?rows.findIndex(w=>w.id===previous):list && count?0:-1);
+    choose(saved ? saved.selected : list && count ? 0 : -1);
     rendered=true;
   }
-  function render() {
+  function render(refining=false) {
+    if(pass){
+      rows=passport.visited().map(id=>byId.get(id));
+      scroll.scrollTop=0;
+      return showRows();
+    }
+    const before=rows;
     const enabled=filters.filter(b=>b.getAttribute("aria-pressed")==="true");
     $("tune").classList.toggle("filtered",!!enabled.length);
     const filtered=directory.filter(w=>(catalogById.has(w.id) || hosted.has(w.id)) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
-    rows=pass?passport.visited().map(id=>byId.get(id)):search(input.value,filtered);
-    if(input.value.trim() && !pass) {
+    rows=search(input.value,filtered);
+    if(input.value.trim()) {
       const term=WorldSearch.norm(input.value);
       const ranks=new Map();
       for(const w of rows) {
@@ -335,6 +348,13 @@
       rows.sort((a,b)=>ranks.get(a)-ranks.get(b));
     }
     scroll.scrollTop=0;
+    // Further letters can leave the same ordered matches. Keep the decoded
+    // covers and only update keyboard selection and completion in that case.
+    if(refining && showingSearch && input.value.trim() && rows.length===before.length &&
+        rows.every((w,i)=>w===before[i])) {
+      choose(rows.length?0:-1);
+      return;
+    }
     showRows();
   }
   // Reviews turn over on UTC days. Recheck long-lived or restored tabs.
@@ -352,8 +372,19 @@
   }
   document.addEventListener("visibilitychange",refreshReviews);
   refreshReviews();
+  // A passport visit temporarily detaches the existing directory. Restore
+  // its nodes only if the query, device and eligible destinations still match.
+  let savedDirectory;
+  function directoryKey() {
+    return JSON.stringify([input.value,coarse.matches,filters.map(b=>b.getAttribute("aria-pressed")),
+      ids.filter(id=>player.has(id)),hosted.ids()]);
+  }
   function switchTab(book) {
-    if(book && !pass)savedTop=scroll.scrollTop;
+    if(book && !pass){
+      savedTop=scroll.scrollTop;
+      if(rendered && rows.length)
+        savedDirectory={key:directoryKey(),rows,selected,nodes:[...results.children]};
+    }
     const returning=pass && !book;
     pass=book;
     $("worldsTab").setAttribute("aria-pressed",String(!pass));
@@ -362,8 +393,14 @@
     $("filters").hidden=pass || $("tune").getAttribute("aria-expanded")!=="true";
     confirmClear=false;
     $("clearPass").textContent="Clear stamps";
-    render();
-    if(returning)scroll.scrollTop=savedTop;
+    if(returning && rendered && savedDirectory && savedDirectory.key===directoryKey()){
+      rows=savedDirectory.rows;
+      showRows(savedDirectory);
+    } else render();
+    if(returning){
+      savedDirectory=undefined;
+      scroll.scrollTop=savedTop;
+    }
   }
   window.addEventListener("storage",e=>{
     if(e.storageArea!==storage || !passport.refresh(e.key) || dir.hidden || !pass)return;
@@ -424,7 +461,7 @@
     rendered=false;
     setMenu(true);
   };
-  function setMenu(open) {
+  function setMenu(open,resume=true) {
     window.TourStats?.browse?.(open);
     randomLink.hidden=true;
     if(open){
@@ -449,10 +486,11 @@
         returnToDirectory();
         returnToDirectory=undefined;
       }
+      // A new selection takes focus itself. Avoid briefly reactivating
+      // the old game or starting a second reservation on its way out.
+      if(!resume)return;
       if(hosted.open) $("liveNext").focus({preventScroll:true});
       else player.focus();
-      // A directory selection can replace the current game synchronously.
-      // Wait for that selection before resuming any background work.
       Promise.resolve().then(prepareNext);
       return;
     }
@@ -540,10 +578,11 @@
     const w=byId.get(id);
     if(!w || !playable(w))return false;
     if(document.pointerLockElement)document.exitPointerLock?.();
-    if(!dir.hidden)setMenu(false);
-    if(id===active?.id && resumable())return true;
-    hosted.close();
+    const resume=id===active?.id && resumable();
+    if(!dir.hidden)setMenu(false,resume);
+    if(resume)return true;
     if(live(w)){
+      hosted.close();
       hosted.prepare(null);
       player.visit(id,action,inputAt);
       return true;
@@ -624,7 +663,7 @@
     render();
   }
   $("accept").onclick=accept;
-  input.oninput=()=>{render();settleSearch();};
+  input.oninput=()=>{render(true);settleSearch();};
   input.addEventListener("compositionstart",()=>{composing=true;updateGhost();});
   input.addEventListener("compositionend",()=>{composing=false;updateGhost();});
   input.addEventListener("selectionchange",updateGhost);
@@ -643,6 +682,18 @@
       e.preventDefault();$("result-"+Math.max(0,selected))?.click();
     }
   };
+  // On an intentional press, let the existing anonymous hint get a head
+  // start. Never open a frame on hover, focus or a directory scroll.
+  function hint(id) {
+    if(id!==active?.id && hosted.has(id))hosted.prepare(id);
+  }
+  results.addEventListener("pointerdown",e=>{
+    if(e.button===0 && e.pointerType!=="touch" && !dir.hidden)
+      hint(e.target.closest("button[data-world]")?.dataset.world);
+  });
+  $("livePrev").addEventListener("pointerdown",e=>{
+    if(e.button===0 && dir.hidden && $("copy").hidden)hint(trip.peekBack());
+  });
   results.onclick=e=>{
     if(e.target.id==="again"){
       if(!pass){

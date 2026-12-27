@@ -254,6 +254,82 @@ test("fresh home visits exhaust the approved opener pool and keep explicit links
   assert.equal(shell(opens[1],store).$("player").dataset.world,opens[1]);
 });
 
+test("a creator switch keeps one dialog, rejects late events and never resumes the previous game",async()=>{
+  const [one,two,three]=creators;
+  const {$,mounted}=shell(one.id);
+  const oldControl=await mounted();
+  const screen=$("hostedScreen"), dialog=$("hosted"), results=$("results");
+  const old=screen.children[0].contentDocument.body.children[1];
+  let focuses=0;
+  $("liveNext").focus=()=>focuses++;
+  dialog.show=dialog.close=()=>assert.fail("the creator dialog must stay open between games");
+  function select(id){
+    $("directory").hidden=false;
+    const target={dataset:{world:id},closest:s=>s.startsWith("a")?null:target};
+    results.onclick({target});
+    assert.equal($("player").dataset.world,id);
+    assert.equal(screen.children.length,1);
+    assert.equal(screen["aria-busy"],"true");
+    assert.equal($("hostedTitle").textContent,creators.find(c=>c.id===id).name);
+  }
+  select(two.id);
+  assert.equal(focuses,1,"do not refocus the outgoing game");
+  const second=screen.children[0];
+  select(three.id);
+  second.events.load();
+  assert.equal(second.contentDocument.body.children.length,0);
+  old.events.error();
+  old.events.load();
+  oldControl("previous");
+  assert.equal(screen["aria-busy"],"true");
+  assert.equal($("player").dataset.world,three.id);
+  await mounted();
+  assert.equal(screen["aria-busy"],"false");
+});
+
+test("search updates completion without rebuilding an unchanged list",()=>{
+  const {$}=shell(creators[0].id);
+  const input=$("query"), results=$("results");
+  $("directory").hidden=false;
+  let writes=0, html="";
+  Object.defineProperty(results,"innerHTML",{get:()=>html,set:s=>{html=s;writes++;}});
+  const query=text=>{
+    input.value=text;
+    input.selectionStart=input.selectionEnd=text.length;
+    input.oninput();
+  };
+  query("Koenji Station");
+  assert.match(html,/Kōenji Station/);
+  const original=writes;
+  query("Koenji Station ");
+  assert.equal(writes,original);
+  assert.equal($("ghost").firstElementChild.textContent,"Koenji Station ");
+  query("Tokyo");
+  assert(writes>original);
+});
+
+test("passport round trips restore the same directory nodes and respect a changed query",()=>{
+  const {$}=shell(creators[0].id);
+  const input=$("query"), results=$("results");
+  $("directory").hidden=false;
+  input.value="Tokyo";
+  input.oninput();
+  const node={};
+  results.children=[node];
+  $("scroll").scrollTop=128;
+  $("passportTab").onclick();
+  results.children=[];
+  $("worldsTab").onclick();
+  assert.equal(results.children[0],node);
+  assert.equal($("scroll").scrollTop,128);
+  $("passportTab").onclick();
+  results.children=[];
+  input.value="Madrid";
+  $("worldsTab").onclick();
+  assert.equal(results.children.length,0);
+  assert.match(results.innerHTML,/Madrid/);
+});
+
 test("outbound picks cycle across the catalog only on demand",()=>{
   const {$}=shell(creators[0].id);
   const link=$("randomOriginal"), seen=new Set(), count=+$("randomCount").textContent;

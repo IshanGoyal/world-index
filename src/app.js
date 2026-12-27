@@ -115,6 +115,10 @@ const tour = WorldTour.create(worlds, featured);
 const stage = $("featured");
 const player = LiveTour.create(byId, $, {
   preview: true,
+  prepare: true,
+  onChange(_world, _action, primed) {
+    $("loading").classList.toggle("quick", primed);
+  },
   onRoster() {
     updateRoster();
     if (state.map) render();
@@ -174,16 +178,17 @@ function setTourKeys(on) {
   touring = on;
   if (on) stage.focus({ preventScroll: true });
 }
-function paintStop({ world: w, index, total, next, caption }) {
+function paintStop({ world: w, index, total, previous, next, caption }) {
   if (!w || stage.hidden) {
     setTourKeys(false);
     lastStop = null;
+    $("preload").innerHTML = "";
     return;
   }
   $("previous").disabled = $("forward").disabled = total < 2;
   $("step").textContent =
     `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-  const stamp = [w.id, index, total].join("/");
+  const stamp = [w.id, index, total, previous?.id, next?.id].join("/");
   if (lastStop === stamp) return;
   lastStop = stamp;
   const meta = [shorter(w), w.modes[0]].filter(Boolean).map(esc).join("<i></i>");
@@ -199,10 +204,12 @@ function paintStop({ world: w, index, total, next, caption }) {
   $("enter").setAttribute("aria-label", `Enter ${w.name} in a new tab`);
   $("announce").textContent =
     `${index + 1} of ${total}. ${w.name} by ${w.maker}. ${shorter(w)}. ${caption || ""}`;
-  // Only preload the next local screenshot. Navigating stays instant without
-  // contacting the creator's site or downloading the entire collection.
-  $("preload").innerHTML =
-    total > 1 ? `<img src="${tour.photo(next)}" alt="" fetchpriority="low">` : "";
+  // Both arrows can wrap. Keep only distinct adjacent local images warm.
+  const connection = window.navigator?.connection;
+  const warm = total > 1 && !document.hidden && !connection?.saveData &&
+    !/^(slow-2g|2g|3g)$/.test(connection?.effectiveType);
+  $("preload").innerHTML = warm ? [...new Set([next, previous])]
+    .map(card => '<img src="' + tour.photo(card) + '" alt="" fetchpriority="low">').join("") : "";
 }
 function moveTour(delta, keyboard = false) {
   if (stage.hidden || tour.current().total < 2) return;
@@ -313,6 +320,7 @@ function gallery(rows) {
 }
 $("model").innerHTML = option("", "All models") +
   WorldModels.filters.map(({key, label}) => option(key, label)).join("");
+let displayed;
 function render() {
   current = find(worlds, state);
   const { rows } = current;
@@ -335,6 +343,12 @@ function render() {
   $("random").disabled = !count;
   $("top").hidden = count <= 12;
   for (const view of ["list", "grid"]) $(view).setAttribute("aria-pressed", String(state.view === view));
+  // Keep the current DOM, decoded images and focus when map navigation
+  // or a filter refinement leaves every row and sort header unchanged.
+  const layout = [state.view, state.sort, state.dir].join("/");
+  if (displayed?.layout === layout && displayed.rows.length === count &&
+      rows.every((world, i) => world === displayed.rows[i])) return;
+  displayed = {layout, rows};
   $("results").innerHTML = count ? (state.view === "grid" ? gallery(rows) : listing(rows))
     : '<div class="empty"><h2>No matches</h2><button class="text-btn" id="recover">See all worlds</button></div>';
 }

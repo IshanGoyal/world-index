@@ -291,7 +291,9 @@ const HostedPlayer = (() => {
       screen.replaceChildren(box);
     }
     function start(id) {
-      if (modal.open || !has(id)) return false;
+      // Replace the isolated frame in place. Closing and reopening the
+      // dialog forces a second focus and layout pass on every creator jump.
+      if (!has(id) || (modal.open && active?.id === id)) return false;
       active = games.get(id);
       $("hostedTitle").textContent = active.name;
       details.setAttribute("aria-label", "Controls for " + active.name + (active.desktop ? ", desktop only" : ""));
@@ -308,7 +310,7 @@ const HostedPlayer = (() => {
       $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + (hint || active.controls);
       $("hostedOriginal").href = active.url;
       $("hostedRetry").disabled = false;
-      modal.show();
+      if (!modal.open) modal.show();
       load();
       return true;
     }

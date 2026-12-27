@@ -143,16 +143,18 @@ const Travel = (() => {
       current = id;
       planned = undefined;
     }
-    function back() {
+    function previous(consume) {
       // An explicit selection may be outside the random pool. Back still retraces it.
       const valid = new Set(backEligible());
-      while (past.length) {
-        const id = past.pop();
-        if (id !== current && valid.has(id)) return id;
+      for (let i=past.length-1; i>=0; --i) {
+        const id = past[i];
+        if (id === current || !valid.has(id)) continue;
+        if (consume) past.length = i;
+        return id;
       }
-      return undefined;
+      if (consume) past.length = 0;
     }
-    return { peek, arrive, back };
+    return { peek, arrive, peekBack:()=>previous(false), back:()=>previous(true) };
   }
 
   function link(href, id) {

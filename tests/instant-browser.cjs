@@ -61,10 +61,22 @@ async function check(browser, budget) {
       deviceMemory: {get: () => value},
       connection: {get: () => ({saveData:false, effectiveType:"4g"})},
     });
-    const sample = window.tourTest = {peak:0, stoleFocus:false};
-    new MutationObserver(() => {
+    const sample = window.tourTest = {peak:0, stoleFocus:false, swaps:[]};
+    new MutationObserver(records => {
       sample.peak = Math.max(sample.peak, document.querySelectorAll("iframe").length);
-    }).observe(document, {childList:true, subtree:true});
+      // Sample the first committed state before the next paint. A later
+      // ready message must not hide a stale frame or a transition delay.
+      for (const {attributeName, target} of records) {
+        if (attributeName !== "id" || target.id !== "retiring") continue;
+        const loading = getComputedStyle(document.getElementById("loading"));
+        sample.swaps.push({
+          outgoing:getComputedStyle(target).opacity,
+          incoming:getComputedStyle(document.getElementById("screen")).opacity,
+          cover:loading.backgroundColor,
+          animation:loading.animationName,
+        });
+      }
+    }).observe(document, {childList:true, subtree:true, attributeFilter:["id"]});
     window.addEventListener("blur", () => {
       if (document.activeElement?.closest("#standby")) sample.stoleFocus = true;
     });
@@ -212,6 +224,10 @@ async function check(browser, budget) {
     const sample = await page.evaluate(() => window.tourTest);
     assert.equal(sample.peak, large ? 2 : 1, "unexpected number of simultaneous frames");
     assert(!sample.stoleFocus, "standby stole focus");
+    assert.equal(sample.swaps.length, large ? worlds.length : 0);
+    for (const swap of sample.swaps) assert.deepEqual(swap, {
+      outgoing:"0", incoming:"1", cover:"rgba(0, 0, 0, 0)", animation:"none",
+    }, "prepared promotion must show the incoming scene immediately");
     assert.equal(context.pages().length, 1);
     console.log("Hardware profile", budget, "cores and GB", JSON.stringify(sample));
   } catch (error) {

@@ -15,6 +15,7 @@ const DevicePasses = {
     "d732d04c8f02": "pin",
     "fadf3be5590b": "pin",
     "573e980c10b0": "pin",
+    "973a4e308ee5": "mirror",
     "5792634e6849": "mirror"
   }
 };
