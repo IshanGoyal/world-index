@@ -18,7 +18,7 @@ function collection(now=Date.now()){
   return rows.map(w=>{
     const review=reviews.get(w.id);
     const period=review && hosted.validity(review);
-    const published=!w.status || w.status==="published";
+    const published=(!w.status || w.status==="published") && !hosted.unavailable(w.url,now);
     const internal=!!(published && !w.unconfirmed && !w.interstitial &&
       (own.has(w.id) || (period && review.url===w.url && period.checked<=now && now<period.expires)));
     return {
@@ -46,6 +46,7 @@ async function check(url){
   let site;
   try{site=urlFor(url)}catch{return {state:"unsupported"}}
   const rule=await resolveHost(site.hostname);
+  if(!rule)return {state:"dns"};
   const ip=rule.split(" ")[2];
   if(!publicIP(ip))return {state:"dns"};
   return new Promise(resolve=>{
@@ -88,6 +89,7 @@ async function main(){
   for(const row of rows){
     const key=row.link.state;
     states[key]=(states[key]||0)+1;
+    if(key==="responded" && row.route==="paused")console.log("::warning::Original site responded again. Recheck controls for "+row.id+" before resuming.");
     if(key!=="responded")console.log("CHECK",row.id,key,row.link.status||0);
   }
   const summary={total:rows.length,playHere:count(r=>r.route==="in-page"),

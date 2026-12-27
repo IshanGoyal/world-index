@@ -102,6 +102,68 @@ const Travel = (() => {
     return {start,ready,pause,failed,affinity};
   }
 
+  // A listing can match multiple activities. Count it once per group,
+  // even when its tags include both Drive and Race.
+  const activities = new Map([
+    ["Driving", ["Drive","Race"]],
+    ["Exploring", ["Walk","Explore","Map"]],
+    ["Flying", ["Fly","Orbit"]],
+    ["Transit", ["Transit","Train"]],
+    ["Cycling & riding", ["Cycle","Ride","Skate"]],
+    ["On the water", ["Sail","Swim","Dive","Surf","Fish"]],
+    ["Sports", ["Snowboard","Ski","Sport","Sports","Run","Jump","Swing"]],
+    ["Action", ["Survive","Combat","Shoot","Fight","Action","Defend"]],
+    ["Puzzles & strategy", ["Strategy","Solve","Puzzle"]],
+    ["Simulation", ["Operate","Simulate","Simulation","Manage"]],
+    ["Creating", ["Build","Draw"]],
+    ["Arcade", ["Arcade","Rhythm"]],
+  ]);
+  const category = new Map([...activities].flatMap(([label,tags])=>tags.map(tag=>[tag,label])));
+  function byActivity(items) {
+    const groups=new Map([["",items],...[...activities.keys()].map(label=>[label,[]])]);
+    for(const item of items){
+      for(const label of new Set((item.modes||[]).map(mode=>category.get(mode)))){
+        if(label)groups.get(label).push(item);
+      }
+    }
+    return groups;
+  }
+
+  // Twelve fills whole rows at all four column counts. Interleave compact
+  // listings so worlds without a scene are also visible as people browse.
+  function sections(pictures,links){
+    const blocks=[];
+    let cursor=0;
+    const groups=Math.ceil(pictures.length/12);
+    const step=groups?Math.min(12,2*Math.ceil(links.length/(2*groups))):0;
+    for(let i=0;i<pictures.length;i+=12){
+      blocks.push({kind:"gallery",items:pictures.slice(i,i+12)});
+      if(cursor<links.length && i+12<pictures.length){
+        blocks.push({kind:"links",items:links.slice(cursor,cursor+step)});
+        cursor+=step;
+      }
+    }
+    if(cursor<links.length)blocks.push({kind:"links",items:links.slice(cursor)});
+    return blocks;
+  }
+
+  // Separate similar neighbors across the directory. Limit the lookahead
+  // so that the original randomized order still matters.
+  function spread(list,start){
+    for(let i=start;i<list.length;i++){
+      const prev=list[i-1];
+      const mode=category.get(prev.modes?.[0]);
+      for(let j=i;j<Math.min(i+10,list.length);j++){
+        const w=list[j];
+        if((w.place && w.place===prev.place) || (w.maker && w.maker===prev.maker) ||
+            (mode && mode===category.get(w.modes?.[0])))continue;
+        [list[i],list[j]]=[list[j],list[i]];
+        break;
+      }
+    }
+    return list;
+  }
+
   function mixer(byId, {pins=[], canPrime=()=>false, startersForDevice=()=>[], affinity=()=>1}={}) {
     const local = new Set(pins), profiles = new Map(), launches = new Map();
     function profile(id) {
@@ -135,6 +197,10 @@ const Travel = (() => {
         // no-repeat cycle. Tab, Back and shared links never use this list.
         if (fast.length) return fast[Math.floor(sample * fast.length)] ?? fast.at(-1);
       }
+      // Suppress a third similar activity anywhere in the lap. Keep
+      // intervals positive so a specialized pool still draws fairly.
+      const family=category.get(recent[0]?.modes[0]);
+      const repeated=family && family===category.get(recent[1]?.modes[0]);
       const decay = [1, 0.6, 0.3];
       // Otherwise the rare activities disappear first, leaving a long run
       // of similar stops. Boost a group once there are fewer than two
@@ -157,6 +223,8 @@ const Travel = (() => {
           // A frame load is never a readiness signal. Only the pinned
           // player reports ready, and only eligible devices can prime it.
           weight *= launches.get(id) ?? (prepare && local.has(id) ? (early ? 4 : 1.5) : 1);
+          if(repeated && category.get(w.modes[0])===family)weight*=0.08;
+          if(recent[0] && ((w.place && w.place===recent[0].place) || (w.maker && w.maker===recent[0].maker)))weight*=0.1;
           for (let i=0; i<recent.length; i++) weight *= 1 - decay[i]*overlap(w,recent[i]);
         }
         return total += weight;
@@ -357,7 +425,7 @@ const Travel = (() => {
         shuffle(first);
         if(first.length>1 && first[0].id===last[0])first.push(first.shift());
         const rest=shuffle([...pool.filter(w=>!first.includes(w)),...held]);
-        order=new Map([...first,...rest].map((w,i)=>[w.id,i]));
+        order=new Map(spread([...first,...rest],first.length).map((w,i)=>[w.id,i]));
         orders.set(shelf,order);
         try { storage?.setItem(key,JSON.stringify(first.map(w=>w.id))); } catch {}
       }
@@ -399,6 +467,6 @@ const Travel = (() => {
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
-  return { preferences, gallery, qualified, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { byActivity, sections, preferences, gallery, qualified, mixer, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

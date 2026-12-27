@@ -2,6 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const hosted = require("../src/hosted.js");
 const art = require("../play/art.js");
 
 const {parseCatalog, capture} = require("./capture.cjs");
@@ -21,21 +22,21 @@ function delta(before, after) {
 
 // Each visit has a deadline. Bound each worker independently so a slow
 // first page cannot consume the time reserved for the rest of a large import.
-function batches(list) {
+function batches(list,size=20) {
   const groups=[];
-  for(let i=0;i<list.length;i+=20)groups.push(list.slice(i,i+20));
+  for(let i=0;i<list.length;i+=size)groups.push(list.slice(i,i+size));
   return groups;
 }
 
-// Revisit a rotating slice of recent titles, without re-requesting reviewed
-// covers. Start a new rotation automatically when the latest batch changes.
+// New URLs are still checked on push. Four bounded groups of eight revisit
+// unpictured titles across all vintages, including player-only supplements.
 function retry(catalog,week) {
-  if(!catalog.latest)return [];
-  const pending=catalog.worlds.filter(w=>w.added===catalog.latest &&
-    !art.path(w,catalog.featured) && !w.contentAdvisory && !w.interstitial &&
-    !w.unconfirmed && (!w.status || w.status==="published"));
-  return pending.slice(0,8).map((_,i)=>{
-    const w=pending[(week*8+i)%pending.length];
+  const pending=catalog.worlds.filter(w=>!art.path(w,catalog.featured) &&
+    !w.contentAdvisory && !w.interstitial && !w.unconfirmed && !hosted.unavailable(w.url) &&
+    (!w.status || w.status==="published"));
+  const limit=32;
+  return pending.slice(0,limit).map((_,i)=>{
+    const w=pending[(week*limit+i)%pending.length];
     return {id:w.id,url:w.url,missing:true,probe:false,slow:true};
   });
 }
@@ -44,9 +45,10 @@ async function main() {
   const read = file => parseCatalog(fs.readFileSync(path.resolve(__dirname,"..",file),"utf8"));
   const after=read("data/catalog.js");
   const weekly=process.env.GITHUB_EVENT_NAME==="schedule";
+  if(weekly)hosted.extend(after.worlds);
   const list=weekly?retry(after,Math.floor(Date.now()/604800000)):
     delta(read("test-results/baseline/data/catalog.js"),after);
-  const groups=batches(list);
+  const groups=batches(list,weekly?8:20);
   if(process.argv[2]==="--count"){
     console.log("count="+list.length);
     console.log("batches="+JSON.stringify(groups.map((_,i)=>i)));

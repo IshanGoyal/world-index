@@ -1,4 +1,4 @@
-name: Review newly indexed worlds
+name: Review new and missing world previews
 on:
   push:
     branches: [main]
@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: data/catalog.js
           sparse-checkout-cone-mode: false
-      - name: Select new and changed launch URLs
+      - name: Select changed launches or the weekly preview batch
         id: delta
         run: |
           node --test tests/capture.cjs tests/capture-delta.cjs

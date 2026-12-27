@@ -75,6 +75,7 @@
         }
       })
     : {count:0,has:()=>false,ids:()=>[],prepare(){},close(){},start:()=>false};
+  const unavailable=w=>w.status==="paused" || (hasHosted && HostedPlayer.unavailable(w.url));
   const playable = w => live(w) || hosted.has(w.id);
   function refreshCount() {
     const count=worlds.filter(playable).length;
@@ -104,12 +105,14 @@
     if(input.value.trim() && window.TourStats)searchTimer=setTimeout(reportSearch,800);
   }
   const dir=$("directory"), input=$("query"), results=$("results");
+  const activity=$("activity");
   const filters = [...document.querySelectorAll("[data-scope]")];
   const playFilter = filters.find(b=>b.dataset.scope==="live");
   // All pinned builds exercise touch controls in tests/browser.cjs. When a
   // build is paused the tile opens the original, so its own rating applies.
   const scopes = {
-    live:playable, touch: w => playable(w) ? Travel.qualified(w.id,true) : w.phone === "touch",
+    external:w=>!playable(w), live:playable,
+    touch: w => playable(w) ? Travel.qualified(w.id,true) : !unavailable(w) && w.phone === "touch",
     multi: w => !!w.multi,
     new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
@@ -190,13 +193,14 @@
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const desktop=!live(w) && w.phone==="desktop" && !scopes.touch(w);
     const cover=worldImage(w);
-    const device=w.status==="paused"?"Temporarily unavailable":w.contentAdvisory ||
+    const device=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
       (desktop?"Desktop only":coarse.matches && creator && !scopes.touch(w)?"Touch unverified":"");
     const place=w.place===w.name?"":w.place;
-    const caption=plain([place,device || (input.value.trim() || !place || !cover ? w.maker : "")]
+    const mode=!cover ? w.modes?.[0] : "";
+    const caption=plain([place,mode,device || (input.value.trim() || !place || !cover ? w.maker : "")]
       .filter((value,index,all)=>value && value!==w.name && all.indexOf(value)===index).join(" · "));
     const externalHost=creator && !(typeof CreatorMirror!=="undefined" && CreatorMirror.has(w.id));
-    const label=[w.name,place,w.maker,device,externalHost?"play here, hosted by creator":internal?"play here":"opens creator site in a new tab"];
+    const label=[w.name,place,w.maker,mode,device,externalHost?"play here, hosted by creator":internal?"play here":"opens creator site in a new tab"];
     const classes=["tile",cover?"withCover":"",failed.has(w.id)?"noCover":""].filter(Boolean).join(" ");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="${classes}" role="option" aria-label="${plain([...new Set(label.filter(Boolean))].join(", "))}">
       <span class="meta"><strong>${plain(w.name)}</strong>${caption?`<small>${caption}</small>`:""}</span>
@@ -216,8 +220,6 @@
     if(!active || pass || !resumable())return;
     const item=results.querySelector('button[data-world="'+active.id+'"]');
     if(!item)return;
-    const group=item.closest("details");
-    if(group)group.open=true;
     item.setAttribute("aria-current","true");
     item.setAttribute("aria-description","Resume current game");
     item.querySelector(".meta").insertAdjacentHTML("beforeend",'<span class="resumeLabel">Resume</span>');
@@ -254,8 +256,6 @@
     current.classList.add("active");
     current.setAttribute("aria-selected","true");
     input.setAttribute("aria-activedescendant",current.id);
-    const more=current.closest("details");
-    if(more)more.open=true;
     current.scrollIntoView({block:"nearest"});
   }
   let showingSearch=false;
@@ -274,21 +274,20 @@
       // Keep each result in the same slot as covers arrive or fail.
       const here=rows.filter(playable), away=rows.filter(w=>!playable(w));
       rows=[];
-      const filtered=filters.some(b=>b.getAttribute("aria-pressed")==="true");
+      const filtered=!!activity.value || filters.some(b=>b.getAttribute("aria-pressed")==="true");
       const group=(items,title,shelf)=>{
         if(!items.length)return "";
-        const offset=rows.length;
         const images=items.filter(worldImage);
         // A filtered deep link must not seed the next unfiltered rotation.
         const pictured=arrange(shelf,images,filtered);
-        const textOnly=items.filter(w=>!worldImage(w));
-        rows.push(...pictured,...textOnly);
-        const links=section(textOnly,"links",offset+pictured.length);
-        const noun=playable(items[0])?"games":"sites";
-        const extra=pictured.length && textOnly.length>8 && !filtered
-          ? '<details class="more"><summary>Browse '+textOnly.length+' more '+noun+'</summary>'+links+'</details>' : links;
+        const textOnly=arrange(shelf+"-links",items.filter(w=>!worldImage(w)),filtered);
+        const contents=Travel.sections(pictured,textOnly).map(block=>{
+          const offset=rows.length;
+          rows.push(...block.items);
+          return section(block.items,block.kind,offset);
+        }).join("");
         return '<section class="shelf" role="group" aria-label="'+title+'"><h2>'+title+
-          ' <span>'+items.length+'</span></h2>'+section(pictured,"gallery",offset)+extra+'</section>';
+          ' <span>'+items.length+'</span></h2>'+contents+'</section>';
       };
       const local=coarse.matches
         ? group(here.filter(scopes.touch),"Touch games","touch")+group(here.filter(w=>!scopes.touch(w)),"More games","other")
@@ -318,10 +317,17 @@
     }
     const before=rows;
     const enabled=filters.filter(b=>b.getAttribute("aria-pressed")==="true");
-    $("tune").classList.toggle("filtered",!!enabled.length);
+    const selectedActivity=activity.value || "";
+    $("tune").classList.toggle("filtered",!!enabled.length || !!selectedActivity);
+    activity.classList.toggle("filtered",!!selectedActivity);
     const filtered=worlds.filter(w=>(catalogById.has(w.id) || hosted.has(w.id)) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
-    rows=search(input.value,filtered);
+    const groups=Travel.byActivity(search(input.value,filtered));
+    activity.innerHTML=[...groups].map(([label,items])=>{
+      const state=label===selectedActivity?" selected":label && !items.length?" disabled":"";
+      return '<option value="'+plain(label)+'"'+state+'>'+plain(label || "All activities")+' ('+items.length+')</option>';
+    }).join("");
+    rows=groups.get(selectedActivity);
     if(input.value.trim()) {
       const term=WorldSearch.norm(input.value);
       const ranks=new Map();
@@ -364,7 +370,7 @@
   // its nodes only if the query, device and eligible destinations still match.
   let savedDirectory;
   function directoryKey() {
-    return JSON.stringify([input.value,coarse.matches,filters.map(b=>b.getAttribute("aria-pressed")),
+    return JSON.stringify([input.value,activity.value,coarse.matches,filters.map(b=>b.getAttribute("aria-pressed")),
       ids.filter(id=>player.has(id)),hosted.ids()]);
   }
   function switchTab(book) {
@@ -403,9 +409,9 @@
   });
   // Outbound discovery never grants permission to frame a catalog entry.
   const originals = new Map(catalog.worlds.filter(w=>/^https:\/\//.test(w.url) &&
-    !w.interstitial && !w.unconfirmed && !w.contentAdvisory && (!w.status || w.status==="published")).map(w=>[new URL(w.url).href,w]));
+    !unavailable(w) && !w.interstitial && !w.unconfirmed && !w.contentAdvisory && (!w.status || w.status==="published")).map(w=>[new URL(w.url).href,w]));
   const choices=()=>[...originals].filter(([,w])=>!coarse.matches || w.phone==="touch").map(([url])=>url);
-  const outbound=Travel.deck(choices);
+  const outbound=Travel.deck(choices,Math.random,choices,Travel.mixer(originals).next);
   const randomLink=$("randomOriginal");
   $("randomCount").textContent=choices().length;
   function offerOriginal(){
@@ -433,16 +439,18 @@
   let returnToDirectory;
   $("touchGames").onclick=()=>{
     reportSearch();
-    const query=input.value, top=savedTop, expanded=$("tune").getAttribute("aria-expanded");
+    const query=input.value, previousActivity=activity.value, top=savedTop, expanded=$("tune").getAttribute("aria-expanded");
     const pressed=filters.map(b=>b.getAttribute("aria-pressed"));
     returnToDirectory=()=>{
       input.value=query;
+      activity.value=previousActivity;
       savedTop=top;
       $("tune").setAttribute("aria-expanded",expanded);
       filters.forEach((b,i)=>b.setAttribute("aria-pressed",pressed[i]));
       rendered=false;
     };
     input.value="";
+    activity.value="";
     savedTop=0;
     $("tune").setAttribute("aria-expanded","true");
     for(const b of filters)b.setAttribute("aria-pressed",String(["live","touch"].includes(b.dataset.scope)));
@@ -639,8 +647,13 @@
     $("filters").hidden=!$("filters").hidden;
     $("tune").setAttribute("aria-expanded",String(!$("filters").hidden));
   };
+  activity.onchange=()=>render();
   for(const b of filters)b.onclick=()=>{
     b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
+    if(b.dataset.scope==="external" || b.dataset.scope==="live"){
+      const other=b.dataset.scope==="external"?"live":"external";
+      filters.find(x=>x.dataset.scope===other).setAttribute("aria-pressed","false");
+    }
     if(b.dataset.scope==="new" && b.getAttribute("aria-pressed")==="false")clearNewLink();
     render();
   };
@@ -697,6 +710,7 @@
     if(e.target.id==="again"){
       if(!pass){
         input.value="";
+        activity.value="";
         filters.forEach(b=>b.setAttribute("aria-pressed","false"));
         clearNewLink();
       }
@@ -779,6 +793,7 @@
   function latest(){
     if(location.hash!=="#new")return false;
     input.value="";
+    activity.value="";
     for(const b of filters)b.setAttribute("aria-pressed",String(b.dataset.scope==="new"));
     $("tune").setAttribute("aria-expanded","true");
     savedTop=0;

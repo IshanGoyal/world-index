@@ -139,7 +139,7 @@ async function check(browser, mobile) {
         const {checked,expires}=HostedPlayer.validity(a);
         return Date.now()>=checked && Date.now()<expires;
       });
-      const hosted=new Set(current.map(a=>a.id));
+      const hosted=new Set(current.filter(a=>!HostedPlayer.unavailable(a.hostedUrl)).map(a=>a.id));
       const inventory=[...catalog.worlds,...current.filter(a=>a.supplement).map(a=>a.supplement)];
       const byId=new Map(inventory.map(w=>[w.id,w]));
       const mismatched=entries.filter(node=>{
