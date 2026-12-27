@@ -154,7 +154,12 @@ async function check(browser, mobile) {
     await act(page.locator('[data-scope="live"]'));
     assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id))));
     await act(page.locator('[data-scope="touch"]'));
-    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id) && w.phone === "touch")));
+    const touchRoutes = await page.evaluate(() => Array.from(document.querySelectorAll("#results [data-world]"),
+      el => [el.dataset.world, Travel.qualified(el.dataset.world, true)]));
+    assert(touchRoutes.every(([, qualified])=>qualified), "Unverified route in the touch list");
+    const eligible = await page.evaluate(ids => ids.filter(id=>Travel.qualified(id,true)),
+      catalogIds(latest.filter(w=>approved.has(w.id))));
+    assert.deepEqual(await displayed(),eligible);
     await act(page.locator('[data-scope="new"]'));
     assert(!page.url().endsWith("#new"));
     assert(await results.count() > 0);

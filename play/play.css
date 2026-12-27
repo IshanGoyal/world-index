@@ -551,6 +551,9 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
 }
 #hostedTitle { min-width:0; font-weight:600; color:var(--text); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 #deviceHint { font-size:12px; white-space:nowrap; }
+@media (orientation:landscape) {
+  #deviceHint[data-rotate="true"] { display:none; }
+}
 #hostedMore { margin-left:auto; color:var(--ice); font-weight:550; white-space:nowrap; }
 #hostedDetails > [data-icon] { flex:none; }
 #hostedDetails svg, .hostedActions a svg { width:16px; height:16px; }

@@ -91,6 +91,16 @@ async function smoke(browser,mobile) {
       await game.waitFor();
       assert.equal(calls.at(-1),new URL(a.hostedUrl).href);
       assert.equal(await page.locator("#hostedTitle").textContent(),a.name);
+      const hint=mobile && a.touchControls ? a.touchControls :
+        (phone(a.id)==="desktop"?"Desktop only. ":"")+a.controls;
+      assert.equal(await page.locator("#hostedHint").textContent(),hint);
+      if(mobile && a.landscape){
+        assert.equal(await page.locator("#deviceHint").textContent(),"Rotate phone");
+        assert(await page.locator("#deviceHint").isVisible());
+        await page.setViewportSize({width:780,height:360});
+        assert(await page.locator("#deviceHint").isHidden());
+        await page.setViewportSize({width:360,height:780});
+      }
       const controlName="Controls for "+a.name+(phone(a.id)==="desktop"?", desktop only":"");
       assert(await page.getByRole("button",{name:controlName,exact:true}).isVisible());
       assert.equal(await page.locator("#hostedOriginal").getAttribute("href"),a.url);
