@@ -15161,7 +15161,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/vib3coded/status/2134009024295117196"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "status": "paused"
     },
     {
       "id": "e28254aa6d1f",
@@ -15263,7 +15264,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/vib3coded/status/2136945531171577971"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "status": "paused"
     },
     {
       "id": "62bf2fd44375",
@@ -15284,8 +15286,8 @@ const catalog = {
       "checked": "2026-12-27",
       "country": "United States",
       "summary": "Drive a Highlander through Boston, park on Beacon Hill or leave the car behind and ride the T.",
-      "controls": "Drive with WASD or the arrows. Space is the handbrake. Press B for challenges or L for places. Mobile offers a smaller city.",
-      "phone": "limited",
+      "controls": "Use WASD or the arrows to drive. E switches between driving and walking. Space is the handbrake and L opens places. On touch, use Gas, Brake and the steering arrows. Allow time for the city to load.",
+      "phone": "touch",
       "sources": [
         "https://github.com/acoh64/Boston-Drive",
         "https://x.com/acoh64/status/2136599620835041622"

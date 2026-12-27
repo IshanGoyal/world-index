@@ -1,6 +1,6 @@
 # Tab Tourist quality review
 
-December 27, 2026. We attempted all 113 titles on desktop Chromium and with Chromium touch emulation. The 13 desktop and 12 touch picks include 9 that passed on both. 24 other worlds remain available by direct selection. The 73 Arcade titles never enter the automatic tour. Two of those listings, GUTSTOMPER and IRON MAW, are temporarily unavailable. Their launch holds leave 111 titles eligible for an in-page launch.
+December 27, 2026. We attempted all 113 titles on desktop Chromium and with Chromium touch emulation. The 13 desktop and 12 touch picks include 9 that passed on both. 24 other worlds remain available by direct selection. The 73 Arcade titles never enter the automatic tour. Two of those listings, GUTSTOMPER and IRON MAW, are temporarily unavailable. That leaves 111 from this review eligible for in-page launch. Boston Drive entered after testing and remains direct-only pending its editorial review, bringing the current total to 112.
 
 ## Reading the scores
 

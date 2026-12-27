@@ -1,4 +1,34 @@
-# Creator review, December 26
+# Creator review
+
+## Check an incoming batch
+
+Start [Verify incoming worlds](../.github/workflows/verify-intake.yml) with the `batch` input or push `review/intake.txt` to a dedicated `intake/**` branch. A push starts checks when that file changes. Use a fresh branch or dispatch the same text again to recheck a batch. Keep submitted files out of release PRs. Only submit public links. Branch files are visible in Git history.
+
+Paste one row per game. A row can be a public HTTPS URL, an existing 12-character world ID or a line such as `- Title by @maker (100 likes) - https://game.example.org/ | https://x.com/maker/status/123`. The runner ignores social links and treats likes as unverified. Each batch accepts up to 24 distinct launches and 32 KiB. If the batch exceeds either limit or has an unsupported row, split or correct the text and resubmit. The runner validates the full batch before opening a browser.
+
+Desktop and touch-emulated Chrome run in parallel. Each job checks every unique destination, including resubmissions, and uses at most two browsers at once. A catalog URL and its approved player alias share one launch. Query strings and fragments remain distinct. New and external destinations get a passive frame check. Only exact matches in the reviewed player list can run the corresponding control probe.
+
+For a local check from the repository root, use Chrome and Playwright with the same settings as CI. Set `INTAKE_TEXT` or supply the text file and run both commands.
+
+```sh
+node scripts/verify-intake.cjs desktop
+node scripts/verify-intake.cjs touch
+```
+
+Read the `INTAKE` lines or the seven-day JSONL artifacts. The output uses input line numbers and IDs instead of raw links or page content. Each profile should have one row per unique destination. Retry a job with missing rows. A successful run means the checks finished, and individual games can still fail.
+
+- `http-error` reports the status, including 402. `redirect` records a redirect response. Verify the final destination separately.
+- `frame-policy` requires a framing header and browser refusal. Look for an official embed or a licensed standalone release. Keep the original link when neither is available.
+- `dns`, `timeout` and `inconclusive` need another attempt or an independent check. A menu or `scene-only` result leaves the controls unverified.
+- `control-confirmed` records a title-specific response in a visible scene. Inspect it before review. The job never publishes games or changes rotation eligibility.
+
+## December 27 intake
+
+[Desktop and touch intake](https://github.com/IshanGoyal/world-index/actions/runs/52153783052) covered 13 unique submissions. [Sandbox tests](https://github.com/IshanGoyal/world-index/actions/runs/52153240787) confirmed Boston Drive switched from driving to walking with E and with a tap. The city can take over a minute to load with software graphics. Sunwind Cycling retains its approval. GUTSTOMPER and IRON MAW returned HTTP 402 both [directly](https://github.com/IshanGoyal/world-index/actions/runs/52153610021) and inside the player. Both listings stay searchable as temporarily unavailable until a fresh review. Cold Tires needs a compatible graphics device. [OpenKFC's lower-graphics option](https://github.com/IshanGoyal/world-index/actions/runs/52153742828) did not reach a verified input response.
+
+Shared links for external games open the matching directory entry. Selecting the game opens the original site in an isolated tab. Return to Tab Tourist and use Next world to continue the tour, or Resume to return to a game already in progress. A creator launch never adds the destination to shuffle. Keep framing restrictions intact.
+
+## December 26 audit
 
 [First run](https://github.com/IshanGoyal/world-index/actions/runs/52056175687) and [retry](https://github.com/IshanGoyal/world-index/actions/runs/52057027675) cover 162 recent external sites and 56 approved creator URLs, each in desktop and touch-emulated Chrome. The [separate device audit](https://github.com/IshanGoyal/world-index/actions/runs/52051210521) covers the five local games and actual delivery routes including three mirrors. It governs automatic travel.
 
@@ -20,7 +50,7 @@ The first repository search returned 50 additional leads. The two recent externa
 
 1. Check the discovery artifact for upcoming review deadlines. Verify public evidence and repeat the interaction check before renewing an approval. Never refresh a date on the strength of a document load.
 2. Use queue.json to resolve each ID in review.jsonl to its candidate URL. Check any redirects, authorship, eligibility, content, rendering and a specific input followed by its visible response. Try the original on graphics-capable hardware when the runner cannot start it.
-3. Keep private interaction notes out of the published build. Use scripts/hosted.cjs on the approved records. Run both complete device audits and scripts/qualify.cjs before widening automatic travel. Preserve the reviewed delivery type.
+3. Keep private interaction notes out of the published build. Use `scripts/hosted.cjs` on approved records. A full matrix refresh requires both complete device audits and `scripts/qualify.cjs`. For a reviewed original host, a direct gameplay check can qualify the exact URL, review date and devices in `data/interaction-checks.json`. Regenerate `src/device-passes.js` with `encode` in `scripts/qualify.cjs` using the existing matrix and the updated checks. Never transfer a host check to a local mirror.
 4. Inspect the actual scene for loading text, title screens, errors and attribution before adding a local WebP. The job cannot alter the release.
 
 The weekly samples are a bounded recheck, not a complete device audit. Physical phones were not tested in these runs.

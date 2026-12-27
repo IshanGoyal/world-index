@@ -6,7 +6,7 @@ const {resolve} = require("node:path");
 const suites = [
   "tour-quality", "matrix.test", "device-probes.test","creator-mirror","mirror-audit","device-policy", "machines-perf", "harbin", "index", "models", "player", "telemetry", "tour-target.test", "live-worlds",
   "availability.test", "link-cards", "opening-hint", "art", "travel", "random-tour", "hosted", "eligibility", "capture", "capture-delta",
-  "mirror.test", "delivery.test", "tour-health.test",
+  "mirror.test", "delivery.test", "tour-health.test", "verify-intake",
 ];
 execFileSync(process.execPath, ["--test", ...suites.map(name => "tests/" + name + ".cjs")], {
   cwd:resolve(__dirname, ".."),
