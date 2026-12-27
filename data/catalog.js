@@ -14912,6 +14912,467 @@ const catalog = {
         "url": "https://x.com/superalesha/status/2135196210420171024"
       },
       "added": "2026-12-27"
+    },
+    {
+      "id": "a7597db7f759",
+      "url": "https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/",
+      "terms": [
+        "TokenGremlin",
+        "Sunwind Cycling",
+        "Aurelia",
+        "bike",
+        "mountains",
+        "trail",
+        "sunflowers",
+        "Sunwind Cycling (Aurelia)"
+      ],
+      "name": "Sunwind",
+      "place": "Aurelia Valley",
+      "maker": "Token Gremlin",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Ride past windmills and sunflower fields under a floating castle in Aurelia Valley.",
+      "controls": "Hold W to pedal, A and D to steer and S to brake. Space toggles cruise. On touch, hold Pedal and steer with the arrows. If Tab opens the map, use Next world.",
+      "phone": "touch",
+      "sources": [
+        "https://x.com/TokenGremlin/status/2131553197080576035",
+        "https://neongamewall.com/game/sunwind"
+      ],
+      "modes": [
+        "Cycle"
+      ],
+      "post": "https://x.com/TokenGremlin/status/2131553197080576035",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/TokenGremlin/status/2131553197080576035"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "2e0878690df1",
+      "url": "https://meshy.land/s/5rMbk2",
+      "terms": [
+        "MeshyAI",
+        "Egret Harbor",
+        "Meshy",
+        "seaside station",
+        "tram",
+        "pier"
+      ],
+      "name": "Egret Pier 071",
+      "place": "Egret Harbor",
+      "maker": "Kaio",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Walk from a seaside station through a tram and out to the end of the pier.",
+      "controls": "Choose Play now. Move with WASD or the touch stick and drag to look around.",
+      "phone": "touch",
+      "sources": [
+        "https://x.com/MeshyAI/status/2132144933675155575",
+        "https://meshy.land/g/egret-pier-071-lhqhyzcdewto",
+        "https://www.meshy.ai/3d-games/egret-pier-071-lhqhyzcdewto"
+      ],
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "post": "https://x.com/MeshyAI/status/2132144933675155575",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/MeshyAI/status/2132144933675155575"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a3e543f8f832",
+      "url": "https://patch.gg/play/blendi/manhattan",
+      "terms": [
+        "BlendiByl",
+        "NYC",
+        "New York",
+        "Central Park",
+        "SoHo",
+        "Yellow cab",
+        "Times Square"
+      ],
+      "name": "Manhattan",
+      "place": "New York City",
+      "maker": "Blendi",
+      "checked": "2026-12-27",
+      "country": "United States",
+      "model": "GPT-6.3 Astra",
+      "summary": "Drive a yellow cab on Fifth Avenue, deliver packages by bike or fly over Central Park.",
+      "controls": "Click the city, move with WASD, press V for a car or U for activities. Use a desktop with hardware acceleration. The city can take a minute to load.",
+      "phone": "desktop",
+      "sources": [
+        "https://x.com/BlendiByl/status/2136870345030377703",
+        "https://patch.gg/games/blendi/manhattan"
+      ],
+      "modes": [
+        "Walk",
+        "Drive",
+        "Cycle",
+        "Fly"
+      ],
+      "post": "https://x.com/BlendiByl/status/2136870345030377703",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/BlendiByl/status/2136870345030377703"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "6aca342bc6f5",
+      "url": "https://claude.ai/artifact/BTZFEzbxvXG497n3DkDDu2",
+      "terms": [
+        "dummerspast39",
+        "Neon street shooter",
+        "FPS",
+        "cyberpunk",
+        "first person"
+      ],
+      "name": "Blackout District",
+      "place": "Kvartal 9",
+      "maker": "Binkg",
+      "checked": "2026-12-27",
+      "model": "Claude Opus 5.6",
+      "summary": "Fight through a rain-soaked street under the neon signs of Kvartal 9.",
+      "controls": "Select Play. Move with WASD, use the mouse to aim and fire and press R to reload. Touch startup can fail.",
+      "phone": "limited",
+      "sources": [
+        "https://x.com/dummerspast39/status/2135111025188065743",
+        "https://neongamewall.com/game/blackout-district"
+      ],
+      "modes": [
+        "Shoot"
+      ],
+      "post": "https://x.com/dummerspast39/status/2135111025188065743",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/dummerspast39/status/2135111025188065743"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "3844fa92409f",
+      "url": "https://radar-normativo.com.mx/cdmx-roam/",
+      "terms": [
+        "QuetzalRG",
+        "CDMX",
+        "Ciudad de México",
+        "México DF",
+        "taxi",
+        "Vocho"
+      ],
+      "name": "CDMX Roam",
+      "place": "Mexico City",
+      "maker": "Quetzali Ramírez Guillen",
+      "checked": "2026-12-27",
+      "country": "Mexico",
+      "summary": "Walk Mexico City or take the wheel of a pink taxi, a city bus or a Volkswagen Beetle.",
+      "sources": [
+        "https://x.com/QuetzalRG/status/2136608170965414009"
+      ],
+      "modes": [
+        "Walk",
+        "Drive"
+      ],
+      "post": "https://x.com/QuetzalRG/status/2136608170965414009",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/QuetzalRG/status/2136608170965414009"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "9865063bbd0c",
+      "url": "https://slop-studios.itch.io/slop-heaven-ascension",
+      "terms": [
+        "hakimieiqbal",
+        "SLOP HEAVEN",
+        "Hakimi Eiqbal",
+        "dragon",
+        "bell tower",
+        "valley"
+      ],
+      "name": "SLOP HEAVEN: ASCENSION",
+      "place": "Slop Heaven",
+      "maker": "Slop Studios",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Glide toward the bell tower, ride a cable down the valley or call a dragon and fly over the falls.",
+      "controls": "Select Run game. Move with WASD and drag to look around. Space jumps or glides, E calls the dragon and F mounts it.",
+      "phone": "desktop",
+      "sources": [
+        "https://x.com/hakimieiqbal/status/2134259239598137558"
+      ],
+      "modes": [
+        "Walk",
+        "Fly",
+        "Ride"
+      ],
+      "post": "https://x.com/hakimieiqbal/status/2134259239598137558",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hakimieiqbal/status/2134259239598137558"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "a9c104c7cdf0",
+      "url": "https://gutstomper.vercel.app/",
+      "terms": [
+        "vib3coded",
+        "Foundry Rampage",
+        "mech",
+        "walker",
+        "buzz saw"
+      ],
+      "name": "GUTSTOMPER",
+      "place": "Iron Keep",
+      "maker": "vib3coded",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Pilot a saw-armed mech through three waves of enemies in a burning foundry and destroy the Iron Keep.",
+      "controls": "Choose Start Engine. Move with WASD, turn with Q or E and click to fire. Right-click to saw, Space to stomp and V to switch views.",
+      "phone": "limited",
+      "sources": [
+        "https://x.com/vib3coded/status/2134009024295117196",
+        "https://browsergaming.com/games/gutstomper/"
+      ],
+      "modes": [
+        "Shoot",
+        "Fight"
+      ],
+      "post": "https://x.com/vib3coded/status/2134009024295117196",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/vib3coded/status/2134009024295117196"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "e28254aa6d1f",
+      "url": "https://www.spawn.co/@izkimar/soulgate",
+      "terms": [
+        "Izkimar",
+        "Drowned King",
+        "MMORPG",
+        "RPG",
+        "survivors",
+        "bullet heaven",
+        "Spawn"
+      ],
+      "name": "Soulgate",
+      "place": "Wolfstone Ring",
+      "maker": "Izkimar",
+      "checked": "2026-12-27",
+      "multi": true,
+      "model": "Claude Opus 5.6",
+      "summary": "Dodge swarms, choose abilities and team up for an underwater fight against the Drowned King.",
+      "controls": "Move to dodge while abilities fire automatically. Press P for party invitations. Requires WebGPU.",
+      "sources": [
+        "https://x.com/Izkimar/status/2135164356388180388",
+        "https://x.com/Izkimar/status/2135455979231719443"
+      ],
+      "modes": [
+        "Fight",
+        "Explore"
+      ],
+      "post": "https://x.com/Izkimar/status/2135164356388180388",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Izkimar/status/2135164356388180388"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "43e6cece379b",
+      "url": "https://aikautau.work/labs/sorato/play/",
+      "terms": [
+        "aikautau",
+        "OpenStreetMap",
+        "OSM",
+        "airplane",
+        "3D buildings",
+        "Yokohama",
+        "Kanazawa",
+        "Venice"
+      ],
+      "name": "Sorato",
+      "place": "World map",
+      "maker": "aikautau",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Fly over Yokohama, Kanazawa or Venice and see the buildings drawn from OpenStreetMap.",
+      "sources": [
+        "https://x.com/aikautau/status/2132769390605345234",
+        "https://x.com/aikautau/status/2132968350943002806"
+      ],
+      "modes": [
+        "Fly"
+      ],
+      "post": "https://x.com/aikautau/status/2132769390605345234",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/aikautau/status/2132769390605345234"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "145484a1d89a",
+      "url": "https://iron-maw.vercel.app/?track=frost",
+      "terms": [
+        "vib3coded",
+        "Iron Maw",
+        "Iron Frost",
+        "scrap racing",
+        "combat racing",
+        "winter"
+      ],
+      "name": "IRON MAW",
+      "place": "Iron Frost",
+      "maker": "vib3coded",
+      "checked": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "summary": "Race through the icy turns of Iron Frost in an armed scrap car.",
+      "controls": "Choose Start Race. Drive with WASD or the arrow keys, hold Shift for nitro and press E to fire. On touch, hold the up arrow to accelerate and tap the side arrows to steer.",
+      "phone": "touch",
+      "sources": [
+        "https://x.com/vib3coded/status/2136945531171577971",
+        "https://neongamewall.com/game/iron-maw"
+      ],
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "post": "https://x.com/vib3coded/status/2136945531171577971",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/vib3coded/status/2136945531171577971"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "62bf2fd44375",
+      "url": "https://acoh64.github.io/Boston-Drive/",
+      "terms": [
+        "acoh64",
+        "Cambridge",
+        "Somerville",
+        "Massachusetts",
+        "MBTA",
+        "Bluebike",
+        "Highlander",
+        "Beacon Hill"
+      ],
+      "name": "Boston Drive",
+      "place": "Boston",
+      "maker": "acoh64",
+      "checked": "2026-12-27",
+      "country": "United States",
+      "summary": "Drive a Highlander through Boston, park on Beacon Hill or leave the car behind and ride the T.",
+      "controls": "Drive with WASD or the arrows. Space is the handbrake. Press B for challenges or L for places. Mobile offers a smaller city.",
+      "phone": "limited",
+      "sources": [
+        "https://github.com/acoh64/Boston-Drive",
+        "https://x.com/acoh64/status/2136599620835041622"
+      ],
+      "modes": [
+        "Drive",
+        "Walk",
+        "Cycle",
+        "Ride"
+      ],
+      "post": "https://x.com/acoh64/status/2136599620835041622",
+      "repo": "https://github.com/acoh64/Boston-Drive",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/acoh64/Boston-Drive/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/acoh64/Boston-Drive"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "948b4edcae42",
+      "url": "https://openkfc.com/",
+      "terms": [
+        "Comedian1926",
+        "KaiFeng City",
+        "Northern Song",
+        "Bianjing",
+        "Bian River",
+        "Zhou Bridge",
+        "开封",
+        "汴京",
+        "OpenKFC (KaiFeng City)"
+      ],
+      "name": "OpenKFC",
+      "place": "Kaifeng",
+      "maker": "Comedian1926",
+      "checked": "2026-12-27",
+      "country": "China",
+      "center": [
+        34.798,
+        114.307
+      ],
+      "summary": "Explore Northern Song Kaifeng at street level or fly above Zhou Bridge and the Bian River.",
+      "controls": "Use WASD or the arrow keys to travel. In flight, Space ascends and Q descends.",
+      "phone": "limited",
+      "sources": [
+        "https://github.com/Comedian1926/OpenKFC",
+        "https://x.com/Comedian1926/status/2135771575643496575"
+      ],
+      "modes": [
+        "Walk",
+        "Explore",
+        "Fly"
+      ],
+      "post": "https://x.com/Comedian1926/status/2135771575643496575",
+      "repo": "https://github.com/Comedian1926/OpenKFC",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/Comedian1926/OpenKFC/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Comedian1926/OpenKFC"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "84aece4c4e21",
+      "url": "https://coldtires.com/",
+      "terms": [
+        "createwithtommy",
+        "gravel",
+        "snow",
+        "ice",
+        "night rally",
+        "rally racing"
+      ],
+      "name": "Cold Tires",
+      "place": "Rally stages",
+      "maker": "Tommaso",
+      "checked": "2026-12-27",
+      "summary": "Race the clock on gravel, snow and ice, with night stages and a rally leaderboard.",
+      "sources": [
+        "https://x.com/createwithtommy/status/2136082715292377197"
+      ],
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "post": "https://x.com/createwithtommy/status/2136082715292377197",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/createwithtommy/status/2136082715292377197"
+      },
+      "added": "2026-12-27",
+      "controls": "Requires compatible graphics and sign-in. Choose a stage and race the clock."
     }
   ],
   "featured": [
