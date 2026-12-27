@@ -33,6 +33,14 @@ test("every pinned build has a cover and all reviewed covers are local and disti
     approved.add(absolute);
     if(hosted.has(world.id))hostedCovers++;
   }
+  const picks=require("../src/tour-picks.js");
+  for(const id of new Set([...picks.desktop,...picks.touch])){
+    const world=worlds.find(w=>w.id===id);
+    assert(world,"Missing tour world "+id);
+    const cover=art.path(world,catalog.featured);
+    assert(cover && approved.has(path.resolve(__dirname,"..",cover)),
+      world.name+" cannot enter the automatic rotation without a reviewed gameplay image");
+  }
   for(const game of lineup){
     assert(approved.has(path.resolve(__dirname,"../play/art",game.id+".webp")),game.repo+" has no cover");
   }
