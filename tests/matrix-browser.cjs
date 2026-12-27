@@ -74,7 +74,20 @@ async function inspect(page,game,mobile,row,started) {
     row.playerMs=Math.round(total);
     frame=await (await page.locator("#screen iframe").elementHandle()).contentFrame();
   }
+  if(game.hostedUrl)await page.waitForTimeout(4000);
   await prepareProbe(frame,game,mobile).catch(()=>{});
+  if(game.hostedUrl)await page.waitForTimeout(3000);
+  const shot=async tag=>{
+     const capture=await page.screenshot({type:"jpeg", quality:78, timeout:15000});
+     const sample=await page.evaluate(async data=>{
+       const b=await createImageBitmap(new Blob([Uint8Array.from(atob(data),ch=>ch.charCodeAt())]));
+       const canvas=document.createElement('canvas');
+       canvas.width=b.width>b.height?480:203;canvas.height=Math.round(canvas.width*b.height/b.width);
+       canvas.getContext('2d').drawImage(b,0,0,canvas.width,canvas.height);b.close();
+       return canvas.toDataURL("image/webp",.82).split(",")[1];
+     },capture.toString('base64'));
+     if(/^UklGR/.test(sample))for(let i=0;i<sample.length;i+=5000)console.log("VIEW",game.id,tag,sample.slice(i,i+5000));
+  };
   if(game.id==="35b3b6dcfb42") {
     await frame.locator("#lightButton,#stokeButton").first().waitFor({state:"visible",timeout:5500});
   } else if (await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
@@ -83,9 +96,14 @@ async function inspect(page,game,mobile,row,started) {
       r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
   }),null,{timeout:2500}).catch(()=>false)) row.canvasMs=Math.round(performance.now()-started);
 
-  row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
+  await shot("scene").catch(()=>{});
+  const startAction=performance.now();
+  row.input=await probe(frame,game,mobile,e=>row.note=e.message.split("\n")[0].slice(0,80)).catch(()=>"unconfirmed");
+  row.testMs=Math.round(performance.now()-startAction);
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
+  await page.waitForTimeout(400);
+  await shot("action").catch(()=>{});
   row.colors=await colors(page,24000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
@@ -255,7 +273,7 @@ async function main(device) {
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
           await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?48000:batch?70000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
+        },Math.min(remaining,local(id)?69000:batch?104000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
         record({...row});
       } catch(e) {
         const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
