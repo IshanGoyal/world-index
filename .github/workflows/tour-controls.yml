@@ -1,4 +1,4 @@
-name: Measure live reviewed-world launches using the device-specific tour
+name: Recheck real homepage controls with software WebGL and failure classification
 on:
   push:
     branches: [qa/tour-control-budget]
@@ -20,4 +20,4 @@ jobs:
       - name: Measure fresh Chrome visits through a gameplay change
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/home-cold.cjs "${{ matrix.device }}" 5
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/home-cold.cjs "${{ matrix.device }}" 3

@@ -17,7 +17,7 @@ const sites=new Set([origin,...[...approved].map(url=>new URL(url).origin),
 
 async function visit(sample){
   const browser=await chromium.launch({channel:"chrome",headless:true,chromiumSandbox:true,env:{PATH:process.env.PATH,HOME:process.env.HOME},
-    args:["--mute-audio","--disable-background-networking"]});
+    args:["--use-angle=swiftshader","--mute-audio","--disable-background-networking"]});
   const row={sample,device,ms:null};
   const timeout=setTimeout(()=>browser.close().catch(()=>{}),65000);
   try{
@@ -35,11 +35,20 @@ async function visit(sample){
     const start=performance.now();
     const response=await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
     assert.equal(response.status(),200);
-    row.documentMs=Math.ceil(performance.now()-start);
+    row.homeMs=Math.ceil(performance.now()-start);
     row.id=await page.locator("#player[data-world]").getAttribute("data-world");
     const game=all.get(row.id);
     assert(game && picks[device].includes(row.id),"Unexpected opener");
     await inspect(page,game,touch,row,start);
+    if(row.input!=="confirmed"){
+      const frame=page.frames().find(r=>r.url()===game.hostedUrl);
+      if(frame)row.signal=await frame.evaluate(()=>({
+        canvas:document.querySelectorAll("canvas").length,
+        webglUnavailable:/webgl.*(unavailable|disabled|enable|not supported|required)|hardware acceleration|no webgl|graphics.*unavailable/i.test(document.body.innerText),
+        stalled:/loading|preparing/i.test(document.body.innerText),
+        controls:document.querySelectorAll("button").length
+      })).catch(()=>null);
+    }
     row.gameDocumentMs=row.documentMs??row.playerMs;
     assert.equal(await page.locator("#player").getAttribute("data-world"),row.id);
     assert.equal(row.outcome,"interaction-confirmed");

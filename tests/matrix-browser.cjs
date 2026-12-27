@@ -83,7 +83,11 @@ async function inspect(page,game,mobile,row,started) {
       r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
   }),null,{timeout:2500}).catch(()=>false)) row.canvasMs=Math.round(performance.now()-started);
 
-  row.input=await probe(frame,game,mobile).catch(()=>"unconfirmed");
+  row.input=await probe(frame,game,mobile,e=>{
+    row.probeError=e.name;
+    row.stage=/intercepts pointer/.test(e.message)?"obstructed":/not stable/.test(e.message)?"unstable":
+      /waitForFunction/.test(e.message)?"response":/waiting for locator/.test(e.message)?"target":"other";
+  }).catch(()=>"unconfirmed");
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
   row.colors=await colors(page,24000).catch(()=>null);
