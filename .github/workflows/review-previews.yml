@@ -1,7 +1,7 @@
 name: Review playable preview art
 on:
   push:
-    branches: [design/tab-tourist]
+    branches: [design/review-frames]
     paths: ["tests/capture-playable.cjs"]
 permissions:
   contents: read
@@ -20,4 +20,4 @@ jobs:
           python3 -m http.server 8023 --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/capture-playable.cjs
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/capture-playable.cjs --refresh

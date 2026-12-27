@@ -8,11 +8,11 @@ const path = require("node:path");
 const fs = require("node:fs");
 
 (async () => {
-  const missing = lineup.filter(g => !fs.existsSync(path.resolve(__dirname,"../play/art",g.id+".webp")));
+  const missing = lineup.filter(g => process.argv.includes("--refresh") || !fs.existsSync(path.resolve(__dirname,"../play/art",g.id+".webp")));
   if(!missing.length) return;
   const browser = await chromium.launch({args:["--use-angle=swiftshader"]});
   try {
-    for(const g of missing){
+    for(const g of missing.reverse()){
       const page = await browser.newPage({viewport:{width:960,height:604},serviceWorkers:"block"});
       try{
         await page.goto("http://127.0.0.1:8023/#world="+g.id);
@@ -21,9 +21,9 @@ const fs = require("node:fs");
         const box = await game.boundingBox();
         if(!box || box.width < 480 || box.height < 250)throw Error("Expected a playable scene");
         const frame = await (await game.elementHandle()).contentFrame();
-        await frame.evaluate(async()=>{for(let i=0;i<6;i++)await new Promise(resolve=>requestAnimationFrame(()=>resolve()))});
+        await frame.evaluate(async()=>{for(let i=0;i<18;i++)await new Promise(resolve=>requestAnimationFrame(()=>resolve()))});
         const file = g.id+".jpg";
-        const data = await page.screenshot({path:file, clip:box, type:"jpeg",quality:90,timeout:90000});
+        const data = await page.screenshot({path:file, clip:box, type:"jpeg",quality:88,timeout:90000});
         if(process.env.GITHUB_ACTIONS){
           console.log("::group::Review "+file+" from "+g.repo+"@"+g.ref);
           const b=data.toString("base64");
