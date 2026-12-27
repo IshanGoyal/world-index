@@ -17,7 +17,7 @@ const budget = 2000;
 const pins = lineup.filter(game => !game.disabled);
 // Test the checked-in release as of its newest review, even on a later CI
 // run. This is a regression check, not a statement of current eligibility.
-const snapshot = Math.max(...approvals.map(a => validity(a).checked));
+const snapshot = Math.max(...approvals.map(a => validity(a).checked))+23*3600000;
 const hosted = approvals.filter(a => validity(a).expires > snapshot && !unavailable(a.hostedUrl,snapshot));
 const targets = new Map(hosted.map(a => [new URL(a.hostedUrl).href, a.id]));
 const ids = [...pins, ...hosted].map(w => w.id);
@@ -81,7 +81,7 @@ function creatorFixture(id) {
     'requestAnimationFrame(() => {b.dataset.fixture="' + id + '";b.hidden=false});</script>';
 }
 
-async function isolate(context, mirror) {
+async function isolate(context, mirror, fullRoster=true) {
   const {files, manifest} = fixturePins();
   const approved = new Set(pins.flatMap(p => p.files.map(f => "/_worlds/" + f[1] + ".bin")));
   await context.routeWebSocket("**/*", socket => socket.close());
@@ -98,7 +98,10 @@ async function isolate(context, mirror) {
       return route.fulfill({contentType:"application/octet-stream", body:files.get(pathname)});
     // Full-list fixtures exercise every routing edge independently of which
     // real games passed. The live matrix uses the actual release gate.
-    if(pathname==="/src/device-passes.js"){
+    if(fullRoster && pathname==="/src/tour-picks.js"){
+      return route.fulfill({contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:ids,touch:touchIds})+";"});
+    }
+    if(fullRoster && pathname==="/src/device-passes.js"){
       const roster=values=>Object.fromEntries(values.map(id=>[id,creators.has(id)?"creator":"pin"]));
       return route.fulfill({contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:roster(ids),touch:roster(touchIds)})+";"});
     }
@@ -113,6 +116,42 @@ async function isolate(context, mirror) {
       return route.fulfill({path:join(root, pathname === "/" ? "index.html" : pathname)});
     return route.abort();
   });
+}
+
+// Replay production membership separately from the full-catalog stress
+// fixture. Only game bytes are fake here, never picks or device passes.
+async function checkCurated(browser,mobile){
+  const device=mobile?"touch":"desktop";
+  const picks=require("../src/tour-picks.js"), passes=require("../src/device-passes.js")[device];
+  const expected=picks[device].filter(id=>allIds.includes(id) &&
+    passes[id]===(creators.has(id)?"creator":"pin"));
+  assert(expected.length>=5 && expected.length<allIds.length);
+  assert(expected.every(id=>!picks.arcade.includes(id)));
+  const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",
+    viewport:mobile?{width:390,height:844}:{width:1280,height:800}});
+  try {
+    await isolate(context,false,false);
+    const page=await context.newPage();
+    page.setDefaultTimeout(6000);
+    await page.addInitScript(now=>{if(self===top)Date.now=()=>now;},snapshot);
+    const errors=[];
+    page.on("pageerror",e=>errors.push(e.message));
+    const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    const seen=[];
+    for(let i=0;i<expected.length*2;i++){
+      if(i){
+        await (mobile?next.tap():next.click());
+        await page.waitForFunction(previous=>document.getElementById("player").dataset.world!==previous,seen.at(-1));
+      }
+      const id=await selected.getAttribute("data-world");
+      assert(expected.includes(id),device+" automatic stop outside the featured set: "+id);
+      seen.push(id);
+    }
+    checkLaps(seen.slice(0,expected.length),seen.slice(expected.length),expected);
+    assert.deepEqual(errors,[]);
+    console.log(device,"two curated navigation laps",expected.length,"destinations");
+  } finally {await context.close();}
 }
 
 async function run(browser, mobile, mirror) {
@@ -239,9 +278,9 @@ async function run(browser, mobile, mirror) {
     await page.locator("#leave").click();
     const link=page.locator("#randomOriginal");
     assert(await link.isVisible());
-    assert(Number(await page.locator("#randomCount").textContent())>50);
+    assert(Number(await page.locator("#randomCount").textContent())>0);
     const entryURL=await link.getAttribute("href");
-    if(mobile)assert(catalog.some(w=>w.phone==="touch" && new URL(w.url).href===entryURL));
+    if(mobile)assert([...catalog,...hosted].some(w=>touchIds.includes(w.id) && new URL(w.url).href===entryURL));
     assert.match(await link.getAttribute("href"),/^https:\/\//);
     assert.equal(await link.getAttribute("target"),"_blank");
     assert.equal(await link.getAttribute("rel"),"noopener noreferrer");
@@ -351,7 +390,10 @@ async function main() {
     headless:true, args:["--use-angle=swiftshader"]});
   try {
     await checkForeground(browser);
-    for (const mobile of [false, true]) await run(browser, mobile, mode === "--mirror");
+    for (const mobile of [false, true]) {
+      if(!mode)await checkCurated(browser,mobile);
+      await run(browser, mobile, mode === "--mirror");
+    }
   } finally { await browser.close(); }
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});

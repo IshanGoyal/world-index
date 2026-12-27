@@ -19,8 +19,16 @@ async function check(browser, mobile) {
   // Deterministically pick the first unseen title for the pin fixtures.
   await context.addInitScript(()=>{if(self===top)Math.random=()=>0;});
   const policy=Object.fromEntries(require("../src/player.js").lineup.filter(g=>!g.disabled).map(g=>[g.id,"pin"]));
-  // A sixth eligible destination exercises the five-draw campus deferral.
-  policy[require("../src/hosted-list.js")[0].id]="creator";
+  // Madrid is an explicit link outside the automatic tour. Fix just the
+  // eligible sequence for this focus/transition test. The council sweep
+  // exercises production scores, shelf membership and real opener cycles.
+  const {arcade}=require("../src/tour-picks.js");
+  const creator=require("../src/hosted-list.js").find(w=>!arcade.includes(w.id));
+  policy[creator.id]="creator";
+  const picks=["5c0c18eb5431","fadf3be5590b",creator.id];
+  await context.route(new URL("/src/tour-picks.js",url).href,route=>route.fulfill({
+    contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:picks,touch:picks,arcade})+";"
+  }));
   await context.route(new URL("/src/device-passes.js",url).href,route=>route.fulfill({
     contentType:"text/javascript",body:"const DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"
   }));
@@ -131,16 +139,16 @@ async function check(browser, mobile) {
     await withinViewport(page.locator("#close"),"return to game");
     assert(await screen.isHidden(),"game should have its own view");
     assert(await next.isHidden(),"travel controls should leave with the game");
-    await page.waitForFunction(()=>!document.querySelector(".gallery .tile:not(.card)"));
-    const audit = await page.evaluate(()=>{
+    const inspectCollection=arcade=>{
       const entries=Array.from(document.querySelectorAll('#results [data-world]'));
       const images=Array.from(document.querySelectorAll('#results img'));
       const current=HostedList.filter(a=>{
         const {checked,expires}=HostedPlayer.validity(a);
         return Date.now()>=checked && Date.now()<expires;
       });
-      const hosted=new Set(current.filter(a=>!HostedPlayer.unavailable(a.hostedUrl)).map(a=>a.id));
-      const inventory=[...catalog.worlds,...current.filter(a=>a.supplement).map(a=>a.supplement)];
+      const inSection=w=>Travel.isArcade(w.id)===arcade;
+      const hosted=new Set(current.filter(a=>inSection(a) && !HostedPlayer.unavailable(a.hostedUrl)).map(a=>a.id));
+      const inventory=[...catalog.worlds,...current.filter(a=>a.supplement).map(a=>a.supplement)].filter(inSection);
       const byId=new Map(inventory.map(w=>[w.id,w]));
       const mismatched=entries.filter(node=>{
         const w=byId.get(node.dataset.world);
@@ -152,7 +160,7 @@ async function check(browser, mobile) {
       const expected=inventory.filter(w=>TourArt.path(w,catalog.featured)).length;
       return {
         mismatched,count:entries.length, unique:new Set(entries.map(n=>n.dataset.world)).size,
-        expected:catalog.worlds.length+current.filter(a=>a.supplement).length,
+        expected:inventory.length,
         hostedIds:[...hosted].sort(),
         hostedPhotos:inventory.filter(w=>hosted.has(w.id) && TourArt.path(w,catalog.featured)).length,
         photos:images.length, required:expected,
@@ -160,12 +168,25 @@ async function check(browser, mobile) {
         placeholders:document.querySelectorAll(".placeholder, .thumb:empty, #shade").length,
         fits:document.getElementById("scroll").scrollWidth<=innerWidth
       };
-    });
-    assert.deepEqual(audit.mismatched,[]);
-    assert.equal(audit.count,audit.expected);
-    assert.equal(audit.unique,audit.expected);
-    assert.equal(audit.photos,audit.required);
-    assert(audit.fits && !audit.empty && !audit.placeholders);
+    };
+    async function auditCollection(arcade) {
+      await page.waitForFunction(()=>!document.querySelector(".gallery .tile:not(.card)"));
+      return page.evaluate(inspectCollection,arcade);
+    }
+    const audit=await auditCollection(false);
+    await withinViewport(page.locator("#arcadeTab"),"Arcade tab");
+    await act(page.locator("#arcadeTab"));
+    const arcadeAudit=await auditCollection(true);
+    assert(arcadeAudit.count>0);
+    assert(await page.locator("#randomOriginal").isHidden());
+    await act(page.locator("#worldsTab"));
+    for(const pane of [audit,arcadeAudit]){
+      assert.deepEqual(pane.mismatched,[]);
+      assert.equal(pane.count,pane.expected);
+      assert.equal(pane.unique,pane.expected);
+      assert.equal(pane.photos,pane.required);
+      assert(pane.fits && !pane.empty && !pane.placeholders);
+    }
     console.log(label,"verified",audit.photos,"decoded covers across",audit.count,"results");
     await proof("directory");
     await act(page.locator('#results [aria-current="true"]'));
@@ -231,7 +252,7 @@ async function check(browser, mobile) {
 
     step = "rapid skips through a pending download";
     started = clock();
-    // Back did not reset the shuffle. NEFU is deferred, so the next pin is Under the Street.
+    // Back did not reset the shuffle. The next featured pin is Under the Street.
     await act(next);
     await selected(street);
     assert.equal(await screen.count(), 0, "previous frame survived a pending switch");
