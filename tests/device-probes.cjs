@@ -920,4 +920,4 @@ async function probe(frame,game,mobile,onError) {
 // Only overrides for catalog entries previously marked desktop-only.
 // Membership is insufficient, the current device run must pass as well.
 const touchGameplay=new Set(["5792634e6849","973a4e308ee5","554076d38d45","a78044091925","dcd5e1c8caad","35b3b6dcfb42","78c8183ba14d"]);
-module.exports={probe,prepareProbe,touchGameplay};
+module.exports={probe,prepareProbe,touchGameplay,touchHold};
