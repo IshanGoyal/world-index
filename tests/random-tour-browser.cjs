@@ -24,7 +24,7 @@ const ids = [...pins, ...hosted].map(w => w.id);
 const creators = new Set(hosted.map(a => a.id));
 
 function checkRoster() {
-  assert(ids.length >= 30, "fewer than 30 worlds in the release snapshot");
+  assert(ids.length >= 50, "fewer than 50 worlds in the release snapshot");
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(targets.size, hosted.length);
   for (const id of ids) assert.match(id, /^[a-f0-9]{12}$/);

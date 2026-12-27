@@ -2,7 +2,7 @@
 
 [Browse 257 worlds](https://tabtourist.com/catalog.html) · [Open source](https://tabtourist.com/catalog.html#open=1) · [How we check sources](SOURCES.md)
 
-[Play the tour](https://tabtourist.com/#play). Each visit draws from the five pinned games and all currently approved creator games. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
+[Play the tour](https://tabtourist.com/#play). The December 27 UTC release includes 53 in-page worlds, with five pinned games and 48 reviewed creator worlds. The live count changes as reviews expire or games become unavailable. The browser cycles through the available starters before repeating one. A shared world link always opens that destination.
 
 [Explore the map](https://tabtourist.com/#map). The two biggest clusters are [San Francisco](https://tabtourist.com/#map=san-francisco) with 14 worlds and [New York City](https://tabtourist.com/#map=new-york-city) with 9. Pick any dot or place to see its games. Search and filters update the map too.
 

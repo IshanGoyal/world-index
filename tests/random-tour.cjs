@@ -15,6 +15,15 @@ const pins = lineup.filter(g=>!g.disabled).map(g=>g.id);
 const creators = approvals.filter(a=>validity(a).expires>now);
 const ids = [...pins,...creators.map(a=>a.id)];
 
+// The clock in shell() uses the newest review. Live eligibility still expires
+// independently, even if no further release has been made.
+test("at least 50 distinct playable destinations at review time",()=>{
+  const launches=new Set(creators.map(a=>new URL(a.hostedUrl).href));
+  assert.equal(launches.size,creators.length,"duplicate creator destination");
+  assert.equal(new Set(ids).size,ids.length,"duplicate shuffle identity");
+  assert(ids.length >= 50,"the release must include at least 50 in-page destinations");
+});
+
 test("a shuffle exhausts every valid destination, replans stale slots and retraces actual history",()=>{
   let roster=ids.slice(), n=1;
   const trip=deck(()=>roster,()=>((n=Math.imul(n,1664525)+1013904223>>>0)/2**32));
@@ -138,7 +147,7 @@ function shell(opener,storage){
 }
 
 for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame",pins[1]]]){
-  test(mode+" traverses two complete laps and retraces the last 30 stops",async()=>{
+  test(mode+" traverses two complete laps and retraces a full lap",async()=>{
     const {$,key,mounted}=shell(first);
     const path=[first];
     const current=()=>$("player").dataset.world;
