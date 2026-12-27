@@ -4,9 +4,9 @@ Serve the repository root with a static HTTP server and open `/`. The detailed c
 
 The player chooses a stop from the five [reviewed builds](../TOUR.md) and currently approved creator games at random without replacement across ordinary visits and new tabs. The browser stores the previous opener and the IDs already drawn this cycle. A shared link like [Madrid](https://tabtourist.com/roadster-thrust) starts at that world. Once inside a game, press Tab to advance or Shift+Tab to retrace your visits. In Under the Street, X toggles X-ray. Changing worlds restarts the game.
 
-Click the running tab or press Escape to browse the full directory. The current game stays mounted in its own view. Resume, Escape and the logo take you back. Games can continue running while you browse. In search, Tab accepts the gray completion. Up and Down move between matches, Enter opens the selection and Escape returns to the world. Pink launches a tour world. Blue marks creator-hosted games that can also appear on arrival or during the shuffle. Use Next world when a game captures Tab. Random opens a catalog original in a separate tab. **Play here** shows both kinds of playable worlds. **Touch** includes tour builds with tested touch controls and other worlds marked touch in the catalog. The map opens in a separate tab to keep your game running.
+Click the running tab or press Escape to browse the full directory. The current game stays mounted in its own view. Resume, Escape and the logo take you back. Games can continue running while you browse. In search, Tab accepts the gray completion. Up and Down move between matches, Enter opens the selection and Escape returns to the world. The first section contains all eligible games, including reviewed creator games. Selecting the current game resumes it. Random opens a catalog original in another tab. Use Next world if a creator game captures Tab. **Touch** includes tour builds with tested touch controls and other worlds marked touch in the catalog. The map opens in a separate tab to keep your game running.
 
-The passport records successful starts on this browser only. Clear stamps from the passport. Share uses a link to the selected world on HTTP(S). When running a downloaded HTML file it shares the creator’s URL so a local path stays private.
+The passport records successful local starts on this browser only. A creator frame load cannot confirm gameplay and earns no stamp. Clear stamps from the passport. Share uses a link to the selected world on HTTP(S). When running a downloaded HTML file it shares the creator’s URL so a local path stays private.
 
 ## Shared links
 
@@ -26,6 +26,10 @@ The build writes one set of Open Graph and large card tags per destination into 
  Keep new paths in play/travel.js and the route allowlists in vercel.json in sync with the verified lineup. Only the public preview image can appear on a shared card. Session images remain in memory on the visitor’s device.
 
 ## Switching worlds
+
+After the initial selection, the homepage shuffles all currently eligible destinations, including creator games. It reserves one destination at a time and keeps up to 100 visits in memory for Back. Creator links use #world= followed by the approved ID. A creator can handle Tab internally, so the parent keeps Next world visible. On eligible connections the browser may preconnect to the next approved host, but no creator frame runs until that game is selected. Open Controls for instructions, retry and the original link. The panel opens on a slow load or an error. A frame load event only measures navigation.
+
+Run the [random tour checks](../tests/random-tour.md) for both input methods and the [directory tests](../tests/council-browser.cjs) for responsive layouts.
 
 A desktop can prepare one extra scene with a fine pointer, a viewport at least 960 pixels wide and at least eight logical processors. This requires at least 8 GB of reported device memory. Browsers that omit the memory hint can also qualify after a launch under 1.5 seconds. A reported value below 8 GB always keeps one scene. Data saver and slow connections disable prefetch. Hiding the tab cancels unused preparation. Returning to an earlier world can reuse its verified files from the bounded memory cache. It always starts a fresh game.
 

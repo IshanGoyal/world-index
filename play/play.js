@@ -3,6 +3,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const paths = {
+    retry:"M4 10a8 8 0 1 1 2 8M4 4v6h6",
     down:"M6 9l6 6 6-6", forward:"M5 12h14m-6-6 6 6-6 6", back:"M19 12H5m6-6-6 6 6 6",
     share:"M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3",
     x:"M6 6l12 12M6 18 18 6", search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6",
@@ -45,7 +46,9 @@
     : {count:0,has:()=>false,ids:()=>[],prepare(){},close(){},start:()=>false};
   const playable = w => live(w) || hosted.has(w.id);
   function refreshCount() {
-    $("playHereCount").textContent=worlds.filter(playable).length;
+    const count=worlds.filter(playable).length;
+    $("leave").setAttribute("aria-description",count+" playable worlds");
+    $("playHereCount").textContent=count;
   }
   refreshCount();
   const badges = {
@@ -92,14 +95,14 @@
   let active, timer, suggestion="", selected=-1, pass=false, rows=[];
   let confirmClear=false, rendered=false, savedTop=0;
   function worldImage(w) {
-    if(failed.has(w.id)) return "";
     return TourArt.path(w, featured);
   }
-  // Only an already decoded image gets space in the gallery. Broken files
-  // become regular links, with their identity and keyboard action intact.
+  // Cover slots are sized before the request. Only decoded images enter
+  // the DOM, so a slow or missing image cannot displace another result.
   function attach(node, w) {
     const img=photos.get(w.id);
     if(!img || !node || node.classList.contains("card"))return;
+    node.classList.remove("noCover");
     node.prepend(img);
     node.classList.add("card");
   }
@@ -108,7 +111,7 @@
     const id=w.id;
     const node=$("result-"+index);
     if(photos.has(id)){attach(node,w);return;}
-    if(waiting.has(id))return;
+    if(waiting.has(id) || failed.has(id))return;
     const path=worldImage(w);
     if(!path)return;
     const img=new Image();
@@ -122,15 +125,9 @@
       const item=results.querySelector('.tile[data-world="'+id+'"]');
       if(item)attach(item,w);
     }).catch(()=>{
+      if(photos.has(id))return;
       failed.add(id);
-      if(!pass && !input.value.trim() && rows.includes(w)){
-        const top=scroll.scrollTop;
-        const focused=document.activeElement?.dataset?.world;
-        const previous=rows[selected]?.id;
-        showRows(previous);
-        scroll.scrollTop=top;
-        if(focused)results.querySelector('[data-world="'+focused+'"]')?.focus({preventScroll:true});
-      }
+      results.querySelector('.tile[data-world="'+id+'"]')?.classList.add("noCover");
     }).finally(()=>waiting.delete(id));
   }
   // The current trip can supply its own covers. Keep them in memory and
@@ -147,7 +144,7 @@
       await img.decode();
       if(img.naturalWidth!==400 || img.naturalHeight!==225 || captures.get(id)!==img)return;
       photos.set(id,img);
-      if(failed.delete(id) && !pass && !dir.hidden && !input.value.trim())showRows(rows[selected]?.id);
+      failed.delete(id);
       const item=results.querySelector('.tile[data-world="'+id+'"]');
       if(item?.classList.contains("card"))item.querySelector("img")?.replaceWith(img);
       else if(item)attach(item,byId.get(id));
@@ -159,11 +156,30 @@
     const internal=live(w)||creator;
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
-    const caption=plain(w.place+(input.value.trim() || !worldImage(w) ? " · "+w.maker : ""));
-    return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="tile" role="option" aria-label="${plain(w.name+", "+w.place+(creator?", play here, hosted by creator":internal?", play here":", opens creator site in a new tab"))}" title="${plain(w.name+" by "+w.maker+(creator?" · Play here, hosted by creator":internal?" · Play here":" · Opens in new tab"))}">
+    const desktop=!live(w) && w.phone==="desktop";
+    const showMaker=input.value.trim() || !worldImage(w);
+    const caption=plain([w.place,desktop?"Desktop only":showMaker?w.maker:""].filter(Boolean).join(" · "));
+    return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="tile${worldImage(w)?" withCover":""}${failed.has(w.id)?" noCover":""}" role="option" aria-label="${plain(w.name+", "+w.place+(desktop?", desktop only":"")+(creator?", play here, hosted by creator":internal?", play here":", opens creator site in a new tab"))}" title="${plain(w.name+" by "+w.maker+(creator?" · Play here, hosted by creator":internal?" · Play here":" · Opens in new tab"))}">
       <span class="meta"><strong>${plain(w.name)}</strong><small>${caption}</small></span>
       <span class="route${creator?" creator":""}">${svg(internal?"play":"out")}</span>
     </${tag}>`;
+  }
+  function resumable(){
+    return hosted.open || (player.isPlaying() && $("loading").hidden);
+  }
+  function markCurrent(){
+    const old=results.querySelector('[aria-current="true"]');
+    if(old){
+      old.removeAttribute("aria-current");
+      old.removeAttribute("aria-description");
+      old.querySelector(".resumeLabel")?.remove();
+    }
+    if(!active || pass || !resumable())return;
+    const item=results.querySelector('button[data-world="'+active.id+'"]');
+    if(!item)return;
+    item.setAttribute("aria-current","true");
+    item.setAttribute("aria-description","Resume current game");
+    item.querySelector(".meta").insertAdjacentHTML("beforeend",'<span class="resumeLabel">Resume</span>');
   }
   function stamp(w,i) {
     if (!live(w)) return tile(w,i);
@@ -209,11 +225,21 @@
     if(pass)results.innerHTML='<div class="stamps">'+rows.map(stamp).join("")+'</div>';
     else if(list)results.innerHTML=section(rows,"searchResults",0);
     else {
-      const pictured=rows.filter(worldImage);
-      const textOnly=rows.filter(w=>!worldImage(w));
-      rows=[...pictured,...textOnly];
-      results.innerHTML=section(pictured,"gallery",0)+section(textOnly,"links",pictured.length);
+      // Keep each result in the same slot as covers arrive or fail.
+      const here=rows.filter(playable), away=rows.filter(w=>!playable(w));
+      rows=[];
+      const group=(items,title)=>{
+        if(!items.length)return "";
+        const offset=rows.length;
+        const pictured=items.filter(worldImage), textOnly=items.filter(w=>!worldImage(w));
+        rows.push(...pictured,...textOnly);
+        return '<section class="shelf" role="group" aria-label="'+title+'"><h2>'+title+
+          ' <span>'+items.length+'</span></h2>'+section(pictured,"gallery",offset)+
+          section(textOnly,"links",offset+pictured.length)+'</section>';
+      };
+      results.innerHTML=group(here,"Play here")+group(away,"Open in a new tab");
     }
+    markCurrent();
     results.setAttribute("aria-label",pass?"Passport stamps":"Worlds");
     if(!pass)rows.forEach((w,i)=>{if(worldImage(w))hydrate(w,i);});
     if(!count)results.innerHTML=`<div class="empty">${pass?"Play a world to collect its stamp.":"No matching worlds."}<button id="again">${pass?"Explore worlds":"Clear search and filters"}</button></div>`;
@@ -222,6 +248,7 @@
     // announces changes to assistive technology, even below the fold.
     const matches=$("playHereMatches");
     matches.hidden=pass || playFilter.getAttribute("aria-pressed")!=="true";
+    $("playHereCount").hidden=!matches.hidden;
     matches.textContent=matches.hidden?"":"("+count+")";
     $("clearPass").hidden=!pass || !count;
     choose(previous?rows.findIndex(w=>w.id===previous):list && count?0:-1);
@@ -311,8 +338,11 @@
   function setMenu(open) {
     window.TourStats?.browse?.(open);
     randomLink.hidden=!open || !originals.size;
-    if(open)offerOriginal();
-    if(open)player.capture();
+    if(open){
+      offerOriginal();
+      player.capture();
+      hosted.collapse?.();
+    }
     $("copy").hidden=true;
     $("leave").setAttribute("aria-expanded",String(open));
     $("leave").setAttribute("aria-label",open?"Resume current world":"Search worlds and open passport");
@@ -331,6 +361,7 @@
     }
     if(document.pointerLockElement)document.exitPointerLock?.();
     if(!rendered || pass)switchTab(false);
+    else markCurrent();
     scroll.scrollTop=savedTop;
     (matchMedia("(pointer: fine)").matches ? input : $("worldsTab")).focus({preventScroll:true});
   }
@@ -362,10 +393,6 @@
       $("gameName").textContent=w.name;
       $("loadOriginal").href=w.url;
       $("notice").hidden=true;
-      if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-        $("liveNext").animate?.([{transform:"scale(.96)"},{transform:"scale(1)"}],{duration:145,easing:"ease-out"});
-        $("leave").querySelector("img").animate?.([{transform:"translateY(0)"},{transform:"translateY(-2px)"},{transform:"translateY(0)"}],{duration:180});
-      }
   }
 
   // The directory and both player types share one shuffle and one history.
@@ -387,6 +414,7 @@
     if(!w || !playable(w))return false;
     if(document.pointerLockElement)document.exitPointerLock?.();
     if(!dir.hidden)setMenu(false);
+    if(id===active?.id && resumable())return true;
     hosted.close();
     if(live(w)){
       hosted.prepare(null);
@@ -423,21 +451,13 @@
     canPrepare:()=>dir.hidden && $("copy").hidden,
     onReady(w,timing){
       passport.stamp(w.id);
+      if(!dir.hidden && !pass)markCurrent();
       if(!dir.hidden && pass)render();
       performance.clearMeasures?.("world-ready");
       try {performance.measure("world-ready",{start:Math.max(0,performance.now()-timing.total),detail:{id:w.id,...timing}});} catch {}
     }
   });
   $("leave").onclick=()=>setMenu(dir.hidden);
-  $("playHere").onclick=()=>{
-    reportSearch();
-    input.value="";
-    for(const b of filters)b.setAttribute("aria-pressed",String(b.dataset.scope==="live"));
-    $("tune").setAttribute("aria-expanded","true");
-    rendered=false;
-    savedTop=0;
-    setMenu(true);
-  };
   $("close").onclick=()=>setMenu(false);
   for(const id of ["liveNext","livePrev"]) $(id).addEventListener("click",()=>{
     if(!dir.hidden)setMenu(false);
@@ -452,7 +472,7 @@
     render();
   };
   $("passportTab").onclick=()=>switchTab(true);
-  $("worldsTab").onclick=()=>switchTab(false);
+  $("worldsTab").onclick=()=>{if(pass)switchTab(false);else input.focus();};
   $("info").onclick=()=>{
     $("about").hidden=false;
     $("back").focus();
@@ -547,8 +567,13 @@
       if(e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey)return;
       if(e.key==="Escape"){
         e.preventDefault();
-        if(!e.repeat)setMenu(true);
-      } else if(e.key==="Tab" && !e.target.closest?.("input,textarea,select,[contenteditable],#hosted button,#hosted a")){
+        if(!e.repeat){
+          if(!$("hostedPanel").hidden){
+            hosted.collapse();
+            $("liveNext").focus({preventScroll:true});
+          } else setMenu(true);
+        }
+      } else if(e.key==="Tab" && (e.target===$("liveNext") || !e.target.closest?.("input,textarea,select,[contenteditable],button,a"))){
         e.preventDefault();
         if(!e.repeat)step(e.shiftKey?"previous":"next");
       }

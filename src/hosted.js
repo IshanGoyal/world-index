@@ -81,7 +81,7 @@ const HostedPlayer = (() => {
       return !!g && now >= g.checked && now < g.expires;
     }
     const $ = id => document.getElementById(id);
-    const modal = $("hosted"), screen = $("hostedScreen"), exit = $("hostedExit"), status = $("hostedStatus");
+    const modal = $("hosted"), screen = $("hostedScreen"), details = $("hostedDetails"), status = $("hostedStatus");
     let active, wrapper, timer, expiry, connection;
     // Reserve one connection, never an executing hidden creator game.
     // No asset request, referrer, form submission or credentials.
@@ -101,6 +101,11 @@ const HostedPlayer = (() => {
       document.head.append(connection);
     }
 
+    function expand(open) {
+      $("hostedPanel").hidden = !open;
+      details.setAttribute("aria-expanded", String(open));
+    }
+    details.onclick = () => expand($("hostedPanel").hidden);
     function clear() {
       clearTimeout(timer);
       clearTimeout(expiry);
@@ -121,6 +126,7 @@ const HostedPlayer = (() => {
       if (!has(active.id)) {
         clear();
         $("hostedRetry").disabled = true;
+        expand(true);
         status.textContent = "Review expired. Open the original game.";
         return;
       }
@@ -131,6 +137,8 @@ const HostedPlayer = (() => {
       clear();
       guard();
       if (!has(active.id)) return;
+      expand(false);
+      $("liveNext").focus({preventScroll:true});
       const started = performance.now();
       status.textContent = "Loading from " + active.host + "…";
       // One scriptless, local container per launch. Its CSP permits the
@@ -149,6 +157,7 @@ const HostedPlayer = (() => {
         guard();
         if (!has(active.id)) return;
         hooks.status?.(active.id,"error");
+        expand(true);
         status.textContent = "Couldn’t load the game. Retry or open original.";
       };
       box.addEventListener("error", failed);
@@ -169,7 +178,7 @@ const HostedPlayer = (() => {
           if (wrapper !== box) return;
           // Cross-origin load events also fire for blocked content.
           clearTimeout(timer);
-          status.textContent = "If the game uses Tab, choose Next world.";
+          status.textContent = "";
           const elapsed = performance.now() - started;
           try {
             performance.clearMeasures("creator-frame-load");
@@ -199,6 +208,7 @@ const HostedPlayer = (() => {
         if (wrapper !== box) return;
         hooks.status?.(active.id,"slow");
         status.textContent = "Still loading. Retry, open the original or jump ahead.";
+        expand(true);
       }, 1900);
       screen.replaceChildren(box);
     }
@@ -206,22 +216,21 @@ const HostedPlayer = (() => {
       if (modal.open || !has(id)) return false;
       active = games.get(id);
       $("hostedTitle").textContent = active.name;
+      $("deviceHint").hidden = !active.desktop;
       $("hostedProvider").textContent = active.maker + " · Hosted on " + active.host;
       $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + active.controls;
       $("hostedOriginal").href = active.url;
       $("hostedRetry").disabled = false;
       modal.show();
-      $("liveNext").focus({preventScroll:true});
       load();
       return true;
     }
-    exit.onclick = () => hooks.menu ? hooks.menu() : leave();
     $("hostedRetry").onclick = () => {
       if (!active || !has(active.id)) return;
       hooks.status?.(active.id,"retry");
       load();
     };
-    modal.addEventListener("cancel", event => {event.preventDefault();exit.onclick();});
+    modal.addEventListener("cancel", event => {event.preventDefault();hooks.menu ? hooks.menu() : leave();});
     modal.addEventListener("close", () => {if (!modal.open) leave();});
     window.addEventListener("pagehide", () => {
       prepare(null);
@@ -234,7 +243,7 @@ const HostedPlayer = (() => {
       if (document.hidden) prepare(null);
       guard();
     });
-    return {start, close:leave, prepare, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
+    return {start, close:leave, collapse:()=>expand(false), prepare, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
       get open(){return modal.open;}};
   }
 

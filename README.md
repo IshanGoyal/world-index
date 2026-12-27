@@ -8,7 +8,7 @@
 
 The homepage opens a game immediately. Press **Tab** or **Next world** to travel and **Shift+Tab** to retrace your visits. Switching games starts a fresh session. Press **Escape** or choose the mascot to search, filter and view your passport. **Resume** returns to the same running game.
 
-Select **Play here** to see the [five tour stops](TOUR.md) and reviewed creator games together. A pink play icon marks a tour stop. Blue games load from the creator in a sandboxed frame during the shuffle or by direct selection. The creator receives the request and handles the controls. **Back to worlds** closes the game and restores your search. Only tour stops earn passport stamps. The directory’s **Random** link opens a random catalog original in a new tab without repeating a pick until you cycle through the catalog.
+The directory lists games you can **Play here** first. Tab shuffles the [five local games](TOUR.md) and eligible creator games together. Creator games run in sandboxed frames and connect directly to their hosts. Choose **Controls** for instructions, retry and the original link. If a game captures Tab, use **Next world**. Only local games confirm startup and earn passport stamps. A diagonal arrow opens the original site separately. The directory’s **Random** link opens a catalog original in a new tab without repeating a pick until you cycle through the catalog.
 
 [Map, source filters and rankings](https://tabtourist.com/catalog.html#map) remain available in the detailed index.
 

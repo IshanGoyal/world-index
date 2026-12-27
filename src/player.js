@@ -1439,7 +1439,9 @@ const LiveTour = (() => {
       const rebase = pendingOpener && active?.navigation === "start" && !active.explicit &&
         !active.ready && remote.has(active.id);
       if (rebase) undoPendingOpener();
-      if (modal.open && !available() && !options.hasAlternatives?.()) {
+      // A direct creator link may stay open during a local outage. An ordinary
+      // homepage visit still falls back to the catalog if all pins are down.
+      if (modal.open && !available() && !(parked && options.hasAlternatives?.())) {
         leave();
         if (preview) location.replace("/catalog.html");
       } else if (active && remote.has(active.id)) {
