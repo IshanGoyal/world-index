@@ -18,6 +18,8 @@ const shell="https://tabtourist.com/";
 function intakeControl(game,mobile){
  if(!game.known||game.lead||game.url!==game.hostedUrl)return;
  if(game.id==="62bf2fd44375"&&game.url==="https://acoh64.github.io/Boston-Drive/")return "exit-car";
+ if(game.id==="07e0b6a6285e"&&game.url==="https://castle-siege-ochre.vercel.app/")return "castle-horn";
+ if(game.id==="18ba18bc42fe"&&game.url==="https://tomreilly.dev/break-the-dam/")return "crack-dam";
  if(mobile&&game.id==="a7597db7f759"&&game.url==="https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/")return "pedal";
 }
 async function observe(frame){
@@ -37,6 +39,35 @@ async function exercise(frame,game,mobile,report={},pause=wait){
  if(!control||frame.url()!==game.url)return false;
  const page=frame.page();
  report.phase="ready";
+ if(control==="castle-horn"||control==="crack-dam"){
+   const guarded=async()=>{
+     const state=await observe(frame);
+     return frame.url()===game.url&&state.canvas&&!state.blocked;
+   };
+   const choose=async name=>{
+     const button=frame.getByRole("button",{name}).first();
+     await button.waitFor({state:"visible",timeout:14500});
+     if(!await guarded()||!await button.evaluate(el=>el.tagName==="BUTTON"&&!el.closest("form,a")&&!el.form))return false;
+     if(mobile)await button.tap({timeout:6000});
+     else await button.click({timeout:6000});
+     return true;
+   };
+   const visible=pattern=>frame.getByText(pattern).first().isVisible();
+   if(control==="castle-horn"){
+     if(!await choose(/^Begin the siege$/i)||!await choose(/^Skip the lesson$/i))return false;
+     report.phase="day";
+     if(!await visible(/Build and mend/i)||await visible(/Dusk falls/i))return false;
+     if(!await choose(/^Sound the horn and begin the night$/i))return false;
+     report.phase="night";
+     await frame.getByText(/Dusk falls/i).first().waitFor({state:"visible",timeout:15000});
+     return await guarded()&&!await visible(/Build and mend/i);
+   }
+   report.phase="dam";
+   if(await visible(/Rebuild the dam/i)||!await choose(/^Crack it$/i))return false;
+   report.phase="flood";
+   await frame.getByText(/Rebuild the dam/i).first().waitFor({state:"visible",timeout:18000});
+   return await guarded()&&!await visible(/^Crack it$/i);
+ }
  if(control==="exit-car"){
    const exit=frame.getByText(/Get out/i).first();
    const enter=frame.getByText(/Get in\b/i).first();
@@ -144,7 +175,7 @@ async function scan(game,mobile,rules,blank,r){
  if(game.contentAdvisory||game.unconfirmed||game.interstitial){r.state="held";return}
  if(game.known&&f.url()!==site.href){r.state="changed";return}
  if(game.known&&!control)await prepareProbe(f,game,mobile).catch(()=>{});
- else if(!game.lead){
+ else if(!game.lead&&!control){
    const b=f.getByRole("button",{name:/^(?:play|start|start game|begin|enter world|start driving|explore|single player|free roam|start run|dive in)$/i}).first();
    if(await b.isVisible()&&!await b.evaluate(e=>!!e.closest("a,form")||!!e.form||e.hasAttribute("form"))){
      await (mobile?b.tap({timeout:900}):b.click({timeout:900})).then(()=>r.start=true).catch(()=>{});

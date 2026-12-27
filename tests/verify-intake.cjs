@@ -46,12 +46,14 @@ const {intakeControl,exercise,observe}=require("../scripts/creator-review.cjs");
 const route=(id,url)=>({id,url,hostedUrl:url,known:true});
 const boston=route("62bf2fd44375","https://acoh64.github.io/Boston-Drive/");
 const sunwind=route("a7597db7f759","https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/");
+const castle=route("07e0b6a6285e","https://castle-siege-ochre.vercel.app/");
+const dam=route("18ba18bc42fe","https://tomreilly.dev/break-the-dam/");
 test("extra controls require the reviewed ID, exact player address and appropriate device",()=>{
  assert.equal(intakeControl(boston,false),"exit-car");
  assert.equal(intakeControl(boston,true),"exit-car");
  assert.equal(intakeControl(sunwind,true),"pedal");
  assert.equal(intakeControl(sunwind,false),undefined);
- for(const game of [boston,sunwind]){
+ for(const game of [boston,sunwind,castle,dam]){
    for(const change of [{id:listed.id},{known:false},{lead:true},{url:game.url+"?x=1"},
        {url:listed.url,hostedUrl:listed.url},{hostedUrl:external.url}]){
      assert.equal(intakeControl({...game,...change},true),undefined);
@@ -153,4 +155,27 @@ test("each profile emits one sanitized result per destination even after an exce
    assert(!JSON.stringify(reports).match(/private|https:/));
  }
  await assert.rejects(verify(batch,"bogus",[],()=>{}),/desktop or touch/);
+});
+
+test("submitted games require a visible in-game change on the same host",async()=>{
+ for(const mobile of [false,true])for(const game of [castle,dam]){
+   const expected=game===castle?["Begin the siege","Skip the lesson","Sound the horn and begin the night"]:["Crack it"];
+   for(const mode of ["ok","changed","unchanged","blocked","form"]){
+     const actions=[];
+     const done=()=>actions.length===expected.length;
+     const labels=()=>done()&&mode!=="unchanged"?(game===castle?"Dusk falls":"Rebuild the dam"):(game===castle?"Build and mend":"Crack it");
+     const frame={
+       page:()=>({}),url:()=>done()&&mode==="changed"?external.url:game.url,
+       evaluate:async()=>({canvas:true,blocked:mode==="blocked"}),
+       getByText:pattern=>({first:()=>({isVisible:async()=>pattern.test(labels()),waitFor:async()=>{}})}),
+       getByRole:(role,{name})=>({first:()=>({
+         evaluate:async check=>check({tagName:"BUTTON",closest:()=>mode==="form"}),
+         waitFor:async()=>{assert.equal(role,"button");assert(name.test(expected[actions.length]))},
+         tap:async()=>actions.push("tap"),click:async()=>actions.push("click")
+       })})
+     };
+     assert.equal(await exercise(frame,game,mobile),mode==="ok");
+     assert.deepEqual(actions,["blocked","form"].includes(mode)?[]:expected.map(()=>mobile?"tap":"click"));
+   }
+ }
 });

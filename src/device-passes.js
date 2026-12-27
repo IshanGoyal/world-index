@@ -112,7 +112,9 @@ const DevicePasses = {
     "221c941bad9f": "creator",
     "62bf2fd44375": "creator",
     "bf1a3bd6c89f": "creator",
+    "07e0b6a6285e": "creator",
     "e9f9dabc73c5": "creator",
+    "04890dc6125d": "creator",
     "5e8af6c9793b": "creator",
     "18ba18bc42fe": "creator"
   },
@@ -191,7 +193,9 @@ const DevicePasses = {
     "221c941bad9f": "creator",
     "62bf2fd44375": "creator",
     "bf1a3bd6c89f": "creator",
+    "07e0b6a6285e": "creator",
     "e9f9dabc73c5": "creator",
+    "04890dc6125d": "creator",
     "18ba18bc42fe": "creator"
   }
 };
