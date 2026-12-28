@@ -119,7 +119,17 @@ const DevicePasses = {
     "5e8af6c9793b": "creator",
     "18ba18bc42fe": "creator",
     "2060157afa1c": "creator",
-    "d6199010485a": "creator"
+    "d6199010485a": "creator",
+    "9e2b7fa1b098": "mirror",
+    "372c27acf127": "creator",
+    "40381d455dab": "creator",
+    "5691341cf20c": "creator",
+    "5c6072b4d952": "creator",
+    "643c05d9d08b": "creator",
+    "9decb6a08423": "creator",
+    "c1d7f7be719a": "creator",
+    "d055de5f3863": "creator",
+    "e40ac4772d77": "creator"
   },
   "touch": {
     "578a079f09ec": "pin",
@@ -204,7 +214,19 @@ const DevicePasses = {
     "18ba18bc42fe": "creator",
     "19068000e4eb": "creator",
     "2060157afa1c": "creator",
-    "d6199010485a": "creator"
+    "d6199010485a": "creator",
+    "9e2b7fa1b098": "mirror",
+    "1475643dfd6a": "creator",
+    "2610da100fe0": "creator",
+    "2acc3399ac96": "creator",
+    "643c05d9d08b": "creator",
+    "89a604c802f4": "creator",
+    "b025500c294d": "creator",
+    "c1d7f7be719a": "creator",
+    "cbfb93c86be8": "creator",
+    "db558d04d909": "creator",
+    "e40ac4772d77": "creator",
+    "fc261a32603b": "creator"
   }
 };
 if (typeof module!=="undefined" && module.exports) module.exports=DevicePasses;

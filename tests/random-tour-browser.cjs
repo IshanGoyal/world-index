@@ -18,7 +18,8 @@ const pins = lineup.filter(game => !game.disabled);
 // Test the checked-in release as of its newest review, even on a later CI
 // run. This is a regression check, not a statement of current eligibility.
 const snapshot = Math.max(...approvals.map(a => validity(a).checked))+23*3600000;
-const hosted = approvals.filter(a => validity(a).expires > snapshot && !unavailable(a.hostedUrl,snapshot));
+// Source-only browser fixtures do not publish standalone builds.
+const hosted = approvals.filter(a => !a.mirrorOnly && validity(a).expires > snapshot && !unavailable(a.hostedUrl,snapshot));
 const targets = new Map(hosted.map(a => [new URL(a.hostedUrl).href, a.id]));
 const ids = [...pins, ...hosted].map(w => w.id);
 const allIds=ids;
@@ -144,7 +145,7 @@ async function checkRelease(browser,mobile){
     const key="tab-tourist.shuffle.v1."+device;
     const lap=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
     const list=()=>page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort());
-    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
     assert.deepEqual(await list(),expected.slice().sort(),"home and automatic trips must agree");
     assert.equal(await page.locator('[data-scope="external"],#results a[data-world]').count(),0);
     const arcadeButton=page.locator('[data-scope="arcade"]');
@@ -153,6 +154,13 @@ async function checkRelease(browser,mobile){
     await page.goto("about:blank");
     await page.goto(origin+"/#arcade",{waitUntil:"domcontentloaded"});
     assert.deepEqual(await list(),arcade.slice().sort(),"shared Arcade page disagrees with the filter");
+    await act(page.locator("#atlas"));
+    const canvas=page.locator("#planet canvas");
+    await canvas.press("ArrowRight");
+    assert(await page.locator("#globeScope").isVisible());
+    assert(!["","No mapped cities"].includes(await page.locator("#pinLabel").textContent()));
+    await act(page.locator("#closeGlobe"));
+    assert.deepEqual(await list(),arcade.slice().sort(),"globe changed arcade results");
     await act(arcadeButton);
     assert.deepEqual(await list(),expected.slice().sort());
     assert.equal(await lap(),null,"browsing consumed a draw");
@@ -170,7 +178,7 @@ async function checkRelease(browser,mobile){
         // A full navigation must preserve the same incomplete lap.
         if(i===2){
           await page.goto("about:blank");
-          await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
+          await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
         }else await act(next);
         await page.waitForFunction(previous=>document.getElementById("player").dataset.world!==previous,seen.at(-1));
       }

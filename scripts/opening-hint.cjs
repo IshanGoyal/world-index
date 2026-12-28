@@ -19,14 +19,15 @@ function candidates(slim) {
     touch:starters.touch.includes(id)&&passes.touch[id]==="pin"
   })).filter(g=>g.desktop||g.touch);
   for (const a of approvals) {
-    const allowed=device=>starters[device].includes(a.id) && passes[device][a.id]==="creator";
+    const allowed=device=>starters[device].includes(a.id) &&
+      passes[device][a.id]===(a.mirrorOnly?"mirror":"creator");
     const desktop=allowed("desktop"),touch=allowed("touch");
     if (!desktop && !touch)continue;
     validate(a,"tabtourist.com");
     const w=worlds.find(row=>row.id===a.id) || a.supplement;
     assert(w && w.id===a.id && w.url===a.url && w.name===a.name && w.maker===a.maker &&
       (w.repo||null)===a.repo && !w.unconfirmed && !w.interstitial && (!w.status || w.status==="published"));
-    entries.push({id:a.id,origin:new URL(a.hostedUrl).origin,desktop,touch,...validity(a)});
+    entries.push({id:a.id,origin:a.mirrorOnly?undefined:new URL(a.hostedUrl).origin,desktop,touch,...validity(a)});
   }
   return entries;
 }
@@ -40,7 +41,7 @@ function connect(rows) {
         !["/","/index.html"].includes(location.pathname) || !allowHint())return;
     const device=window.matchMedia("(pointer: coarse)").matches?"touch":"desktop";
     const now=Date.now();
-    const eligible=rows.filter(row=>row[device] && (!row.origin || (row.checked<=now && now<row.expires)));
+    const eligible=rows.filter(row=>row[device] && (row.checked===undefined || (row.checked<=now && now<row.expires)));
     if(!eligible.length)return;
     const sample=Math.random();
     let saved;

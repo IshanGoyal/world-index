@@ -10,18 +10,26 @@ const {source} = require("./mirror.cjs");
 const {approvals,validity,validate} = require("../src/hosted.js");
 const releases = require("../data/creator-mirrors.json");
 const limits = {file:4*1024*1024,attemptMs:6000};
+const potku = require("./potku.cjs");
 const expected = {
+  "9e2b7fa1b098":["timborovkov/potkukelkka","4ec00d362001815c57032a01b332f52ef5c8c17f",
+    "LICENSE","public/lib/THREE-LICENSE.txt"],
   "973a4e308ee5":["snowmaker/recycling-sorter","69d4d2c64dc93c977b435c5912c9c06219dd7bc7",
     "LICENSE","LICENSE-ASSETS.md","CREDITS.md","web/vendor/THREE-LICENSE.txt"],
   "b34a5e54cfd5":["StarKnightt/operation-ironhold","93ecc95b826b3a1ae02877c430f19a2276690b74",
     "LICENSE","LICENSE"],
   "5792634e6849":["Quinten/black-hole-square","4a760a0f3d182c833e345937a0fe4b7704afd737","LICENSE"]
 };
-function inputs(r) {return [r.entry,...(r.library?[r.library]:[]),...r.notices];}
+function inputs(r) {return [r.entry,...(r.modules||[]),...(r.library?[r.library]:[]),...r.notices];}
 function review(r) {
   assert(Object.hasOwn(expected,r.id),"Missing mirror review");
   assert.deepEqual([r.repo,r.ref,...r.notices.map(f=>f[0])],expected[r.id],"Revision or notices changed");
+  if (r.id==="9e2b7fa1b098") {
+    potku.review(r);
+    assert(!r.library);
+  } else assert(!r.modules);
   const game = approvals.find(a=>a.id===r.id);
+  if (r.id==="9e2b7fa1b098") assert(game?.mirrorOnly && game.mirrorSha256===r.sha256,"Missing local-only approval");
   validate(game,"tabtourist.com");
   assert.equal(game.repo,"https://github.com/"+r.repo);
   assert.equal(game.hostedUrl,r.hostedUrl);
@@ -48,6 +56,7 @@ function once(html,target,replacement){
 }
 const policy = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'; connect-src \'none\'; frame-src \'none\'; worker-src \'none\'"><meta name="tt-mirror">';
 function assemble(r,buffers) {
+  if (r.id==="9e2b7fa1b098") return potku.assemble(r,buffers);
   const get = tuple => new TextDecoder("utf-8",{fatal:true}).decode(buffers.get(tuple[1]));
   let html = once(get(r.entry),"<head>","<head>"+policy);
   if (r.id==="b34a5e54cfd5") {
@@ -98,6 +107,29 @@ function assemble(r,buffers) {
   return {bytes,notice,meta:{hash,sha256,bytes:bytes.length}};
 }
 
+// The same integrity checks apply to a scheduled isolated recheck and a
+// production export. Source fetches are separate from browser execution.
+async function verifiedBuild(r,request=fetch,budget={bytes:16*1024*1024,until:performance.now()+20000}) {
+  review(r);
+  const files=new Map();
+  const queue=inputs(r);
+  // Verify the entry first. Batch remaining dependencies within the
+  // existing size and time limits to fit multi-module releases.
+  const load=async tuple=>{
+    const bytes=await source(r,tuple,limits.file,budget,request,limits);
+    if(bytes)files.set(tuple[1],bytes);
+    return !!bytes;
+  };
+  if(!await load(queue.shift()))return null;
+  while(queue.length){
+    const results=await Promise.all(queue.splice(0,3).map(load));
+    if(!results.every(Boolean))return null;
+  }
+  const build=assemble(r,files);
+  assert.equal(build.meta.sha256,r.sha256,"Unreviewed mirror output");
+  return build;
+}
+
 async function mirrorCreators(output,{request=fetch,now=Date.now()}={}) {
   const dir=join(output,"_worlds"), path=join(output,"src","creator-mirror.js");
   assert(lstatSync(dir).isDirectory() && lstatSync(path).isFile());
@@ -109,15 +141,12 @@ async function mirrorCreators(output,{request=fetch,now=Date.now()}={}) {
   assert.equal(new Set(releases.map(r=>r.id)).size,releases.length);
   await Promise.all(releases.map(async r=>{
     const {checked,expires}=review(r);
-    if(now<checked || now>=expires){unavailable.push(r.id);return;}
-    const files=new Map();
-    for(const tuple of inputs(r)){
-      const bytes=await source(r,tuple,limits.file,budget,request,limits);
-      if(!bytes){unavailable.push(r.id);return;}
-      files.set(tuple[1],bytes);
-    }
-    const build=assemble(r,files);
-    assert.equal(build.meta.sha256,r.sha256,"Unreviewed mirror output");
+    // A standalone build is inert until the player has a current device
+    // receipt. Keep the exact pinned bytes available for weekly renewals.
+    const pinned=approvals.some(a=>a.id===r.id && a.mirrorOnly && a.mirrorSha256===r.sha256);
+    if(now<checked || (now>=expires&&!pinned)){unavailable.push(r.id);return;}
+    const build=await verifiedBuild(r,request,budget);
+    if(!build){unavailable.push(r.id);return;}
     writeFileSync(join(dir,build.meta.hash+".bin"),build.bytes,{flag:"wx"});
     credits.push(build.notice);
     map[r.id]=build.meta;
@@ -127,4 +156,4 @@ async function mirrorCreators(output,{request=fetch,now=Date.now()}={}) {
   writeFileSync(path,once(client,marker,JSON.stringify(ordered)));
   return {worlds:Object.keys(map).length,available:Object.keys(ordered),unavailable};
 }
-module.exports={mirrorCreators,releases,review,assemble,inputs};
+module.exports={verifiedBuild,mirrorCreators,releases,review,assemble,inputs};

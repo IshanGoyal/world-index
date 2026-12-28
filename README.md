@@ -1,10 +1,10 @@
 # Tab Tourist
 
-[Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/) · [Arcade](https://tabtourist.com/#arcade) · [Device checks](review/tour-quality.md)
+[Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/#directory) · [Arcade](https://tabtourist.com/#arcade) · [Device checks](review/tour-quality.md)
 
-The December 27 review cleared 41 desktop worlds and 41 touch worlds, 44 distinct destinations in all. The homepage, search, globe and rankings show the same worlds available to shuffle on your device. A review may expire or a host may go offline.
+The December 27 review cleared 53 desktop worlds and 55 touch worlds, 64 distinct destinations in all. The homepage, search, globe and rankings show the same worlds available to shuffle on your device. A review may expire or a host may go offline.
 
-Choose **Random** or press **Tab** from the empty homepage search. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **Escape** opens search and **Resume** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. **Controls** includes the original link.
+The homepage starts a world immediately. If a search or collection has no mapped cities, the globe shows all mapped worlds available on your device. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **Escape** opens search and **Resume** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. **Controls** includes the original link.
 
 The [source index](https://tabtourist.com/catalog.html) retains 450 catalog listings for review, including sites that cannot run inside the player. Some approved games come from separately reviewed creator submissions. The [inventory](review/coverage-20261227.csv) reconciles both sets.
 

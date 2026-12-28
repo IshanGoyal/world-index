@@ -79,8 +79,14 @@ function sfProof(a) {
 // A successful workflow, an original-site visit or an input alone cannot add
 // an approval. The release still requires an explicit hosted-list entry.
 function embeddedReview(a,world) {
-  const review=require("../review/embedded-controls.json");
-  const entry=review.worlds[a.id];
+  const review=a.mirrorOnly?require("../review/potku-controls.json"):require("../review/embedded-controls.json");
+  const entry=a.mirrorOnly?review:review.worlds[a.id];
+  if(a.mirrorOnly){
+    const mirror=require("../data/creator-mirrors.json").find(m=>m.id===a.id);
+    if(!mirror || entry.id!==a.id || entry.sha256!==mirror.sha256 || a.mirrorSha256!==mirror.sha256 ||
+        mirror.hostedUrl!==a.hostedUrl || a.repo!=="https://github.com/"+mirror.repo)return false;
+  }
+  world=world||a.supplement;
   if(!world || !entry || entry.subject!==subject(a) || a.hostedUrl!==world.url ||
       entry.creator!==a.creatorSource || a.checked!==review.checked)return false;
   const {kind,unit,value,date,source,window}=a.proof;
@@ -88,10 +94,15 @@ function embeddedReview(a,world) {
   const first=entry[profiles[0]];
   if(!first || kind!=="interaction" || unit!=="device profiles" || value!==profiles.length ||
     date!==review.checked || window!=="In-page controls" ||
-    source!=="https://github.com/IshanGoyal/world-index/actions/runs/"+review.run+"/job/"+first.job ||
+    source!=="https://github.com/IshanGoyal/world-index/actions/runs/"+(first.run||review.run)+"/job/"+first.job ||
     a.controls!==first.controls || a.touchControls!==entry.touch?.controls)return false;
   return profiles.every(device=>{
     const r=entry[device];
+    if(a.mirrorOnly){
+      const {before,after}=r;
+      if(before?.mode!=="play" || after?.mode!=="play" || !(Math.abs(before.steer)<0.1) ||
+          after.kick!==1 || !(after.steer>0.3) || !(Math.hypot(after.x-before.x,after.z-before.z)>0.4))return false;
+    }
     return Number.isSafeInteger(r.job) && r.job>0 && r.colors>4 && r.ms>0 &&
       text(r.action,5) && text(r.result,8) && text(r.controls,8);
   });
@@ -128,7 +139,10 @@ function checkEntry(a) {
   assert(sourceURL(creatorSource) && creatorSource!==url,"Missing creator evidence");
   assert(!pins.has(id),"Cannot replace a pinned world");
   const w=worlds.get(id);
-  if (a.touchControls) {
+  if(a.mirrorOnly)assert.equal(a.proof.provider,"Tab Tourist");
+  if(a.id==="9e2b7fa1b098")assert.equal(a.mirrorOnly,true,"Potkukelkka requires the verified local build");
+  // Touch evidence for a standalone copy is specific to its reviewed hash.
+  if (a.touchControls && !a.mirrorOnly) {
     assert.equal((w || a.supplement)?.phone, "touch", "Touch instructions require a matching phone review");
   }
   if (w) {
@@ -168,6 +182,7 @@ function compile(records, now=Date.now()) {
     const {kind,value,unit,provider,source,date,window}=row.proof;
     const proof={kind,value,unit,provider,source,date,window};
     const a={id,name,maker,url,hostedUrl,repo,checked,controls,creatorSource,proof};
+    if(row.mirrorOnly===true){a.mirrorOnly=true;a.mirrorSha256=row.mirrorSha256;}
     if(row.supplement) a.supplement=extra(row);
     if(row.touchReview) {
       const r=row.touchReview;

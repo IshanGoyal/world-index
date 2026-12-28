@@ -12,7 +12,7 @@ const {worlds}=require("../scripts/live-worlds.cjs").inputs();
 const origin="https://tour.test";
 const pins=lineup.filter(g=>!g.disabled);
 const now=Math.max(0,...approvals.map(a=>validity(a).checked))+23*3600000;
-const active=approvals.filter(a=>validity(a).expires>now && !unavailable(a.hostedUrl,now));
+const active=approvals.filter(a=>!a.mirrorOnly && validity(a).expires>now && !unavailable(a.hostedUrl,now));
 const available=[...worlds,...active.map(a=>a.supplement).filter(Boolean)];
 const phone=id=>available.find(w=>w.id===id)?.phone;
 const touchIds=pins.concat(active.filter(a=>phone(a.id)==="touch")).map(a=>a.id).sort();
@@ -80,7 +80,7 @@ async function smoke(browser,mobile) {
     await query.fill(archived.name);
     assert.equal(await original.count(),0);
     await page.goto("about:blank");
-    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
     assert.equal(await page.locator("#playHereCount").textContent(),String(pool.length));
     const playable=page.locator("#results button[data-world]");
     assert.deepEqual(await rows(),pool);

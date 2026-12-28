@@ -113,7 +113,7 @@
     "a043cc9692f4": ["94ef6781a2b58b75ac54701ebb30fd1a0c8de5d629df7aadf703fee2446f9660", "Graphics observed"],
     "0a4a02d0e30d": ["87ab6c25dc32c7263854ade239226adbbbad2bf97d2672cdb16bdd38e0e241fb", "Frame blocked"],
     "93467250f0aa": ["35001c4b6144dd319766695334e144e9772adaf86932dd7da93093207f5892f1", "Frame blocked"],
-    "1475643dfd6a": ["05b99bb1fcbb943c881ed0ba86d8c4dd379000e15272732c8972c2dcc3760c8a", "Page content only"],
+    "1475643dfd6a": ["4819e0df9c1013a5a35718a6f1641be2e74debdee39613304a0989393f37ec6c","Graphics observed","2026-12-27"],
     "302c9c35d3fc": ["45fa6ec31a58dda408fe11a6d74d9ca05b4f8ff92b1f44068574b5b47b774af1", "Canvas only"],
     "1f2f511c6a02": ["c4896e136d37ba356f7f3d76ff0c7bd3fc5fa46b7e67f3d8f62f10698bd78a8c", "Frame blocked"],
     "0039301e0023": ["cdc5f1d9aa093ea48d84edbba01a77d316df2fe85a279d1690a179e06a9fd7df", "Canvas only"],

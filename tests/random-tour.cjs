@@ -17,7 +17,7 @@ const ids = [...pins,...creators.map(a=>a.id)];
 
 // The clock in shell() uses the newest review. Live eligibility still expires
 // independently, even if no further release has been made.
-test("at least 100 distinct playable destinations at review time",()=>{
+test("at least 100 distinct in-page destinations across the tour, direct links and Arcade",()=>{
   const launches=new Set(creators.map(a=>new URL(a.hostedUrl).href));
   assert.equal(launches.size,creators.length,"duplicate creator destination");
   assert.equal(new Set(ids).size,ids.length,"duplicate shuffle identity");
@@ -136,14 +136,14 @@ test("blocked, corrupted, or stale storage cannot break the lap or expand its ro
   }
 });
 
-function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,touch:touchPool}){
+function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,touch:touchPool},renewal){
   const profile=typeof coarse==="object"?coarse:null;
-  const location=new URL("https://test.example/"+(opener?"#world="+opener:opener===null?"":"#play"));
+  const location=new URL((renewal?"https://tabtourist.com/":"https://test.example/")+(opener?"#world="+opener:opener===null?"#directory":""));
   function node(){
     return {
       value:"",removeAttribute(k){delete this[k];},firstElementChild:{},lastElementChild:{},dataset:{},children:[],events:{},classList:{toggle(){},add(){},remove(){}},
       setAttribute(k,v){this[k]=v;},getAttribute(k){return this[k];},
-      addEventListener(k,fn){this.events[k]=fn;},
+      addEventListener(k,fn){this.events[k]=fn;},removeEventListener(k,fn){if(this.events[k]===fn)delete this.events[k];},
       querySelector(selector){return selector==="img"?{}:null;},querySelectorAll(){return [];},
       append(...args){this.children.push(...args);},
       replaceChildren(...args){this.children=args;},
@@ -177,14 +177,23 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   const history={replaceState(_state,_title,value){location.href=new URL(value,location).href;}};
   const html="<html><head></head><body>Test world</body></html>";
   const data=new TextEncoder().encode(html).buffer;
-  const fixture=(list)=>Object.fromEntries(list.map(id=>[id,pins.includes(id)?"pin":"creator"]));
+  const localOnly=new Set(creators.filter(a=>a.mirrorOnly).map(a=>a.id));
+  const fixture=(list)=>Object.fromEntries(list.map(id=>[id,pins.includes(id)?"pin":localOnly.has(id)?"mirror":"creator"]));
+  // Verify routing and the opaque-frame relay. A stub cannot execute game code.
+  const mirrors={has:id=>localOnly.has(id),document:async()=>'<meta name="tt-mirror">',relay(){}};
+  const subscribe=window.addEventListener.bind(window);
+  window.addEventListener=(event,handler)=>{
+    const existing=window.events[event];
+    subscribe(event,event==="message" && existing ? e=>{existing(e);handler(e);} : handler);
+  };
   // Full-roster stress tests deliberately visit every frame. Separate release
   // tests below exercise the shipped scorecard and device lists together.
-  const context=vm.createContext({WorldGlobe:{create:()=>({update(){},close(){}})},TourPicks:picks,DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
-    matchMedia:window.matchMedia,crypto,Blob,AbortController,TextDecoder,btoa,unescape,
-    Date:class extends Date {static now(){return now;}},
+  const context=vm.createContext({CreatorMirror:mirrors,WorldGlobe:{create:()=>({update(){},close(){}})},TourPicks:picks,DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
+    matchMedia:window.matchMedia,crypto,Blob,AbortController,AbortSignal,TextEncoder,TextDecoder,btoa,unescape,
+    Date:class extends Date {static now(){return renewal?.now??now;}},
     ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
     fetch:async(_url,{signal})=>{
+      if(renewal&&_url==="/api/renewals")return new Response(JSON.stringify(renewal.data));
       if(_url==="/data/x-views.json" && profile?.readings)return window.fetch();
       if(profile)await new Promise(finish=>requests.push({finish,signal}));
       return {ok:true,arrayBuffer:async()=>data};
@@ -206,6 +215,17 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     const id=$("player").dataset.world;
     const pin=pins.includes(id);
     assert.equal(!!$("hosted").open,!pin);
+    if(mirrors.has(id)){
+      await tick(0);
+      const box=$("hostedScreen").children[0];
+      assert.equal(box["data-mirror"],id);
+      assert.equal(box.sandbox,"allow-scripts");
+      assert.equal(box.src,undefined);
+      box.events.load();
+      const token=box.srcdoc.match(/\("([a-f0-9-]+)","https:\/\/test\.example"\)/)?.[1];
+      assert(token);
+      return action=>window.events.message({origin:"null",source:box.contentWindow,data:{key:token,action}});
+    }
     assert.equal($("hostedScreen").children.length,Number(!pin));
     if(pin){
       const end=performance.now()+5000;
@@ -358,7 +378,7 @@ test("the default directory matches every world reachable by shuffle on its devi
   }
 });
 
-test("home shows one list and combines search with model and license filters",()=>{
+test("directory shows one list and combines search with model and license filters",()=>{
   const {$}=shell(null);
   assert.equal($("directory").hidden,false);
   assert.equal($("player").dataset.world,undefined);
@@ -488,7 +508,7 @@ for (const first of [pins[0],creators[0].id]) {
 }
 
 const catalog=require("../scripts/live-worlds.cjs").inputs().worlds;
-const touchPool=pins.concat(creators.filter(a=>(a.supplement||catalog.find(w=>w.id===a.id)).phone==="touch").map(a=>a.id));
+const touchPool=pins.concat(creators.filter(a=>a.mirrorOnly?a.touchControls:(a.supplement||catalog.find(w=>w.id===a.id)).phone==="touch").map(a=>a.id));
 
 test("touch opens and shuffles only marked worlds but preserves explicit starts and Back",async()=>{
   const values=new Map(),store={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
@@ -664,3 +684,22 @@ test("Next visits the complete reviewed shuffle once per lap on each device",asy
     }
   }
 });
+
+test("weekly results restore expired creator routes before a shared link or first draw",async()=>{
+  const picks=require("../src/tour-picks.js"), evidence=require("../src/device-passes.js");
+  const {hash}=require("../scripts/renew.cjs");
+  const later=now+40*86400000;
+  for(const touch of [false,true]){
+    const device=touch?"touch":"desktop";
+    const app=creators.find(a=>a.supplement && picks[device].includes(a.id));
+    const state={now:later,data:{version:1,worlds:{[app.id]:{hash:hash(app),[device]:later-86400000}}}};
+    for(const opener of [app.id,undefined]){
+      const test=shell(opener,undefined,touch,.99999,evidence,picks,state);
+      assert(!test.$("player").dataset.world,"do not consume a pin before fresh dates arrive");
+      for(let i=0;i<50&&!test.$("player").dataset.world;i++)await tick(5);
+      assert.equal(test.$("player").dataset.world,app.id);
+      assert.equal(+test.$("playHereCount").textContent,1+pins.filter(id=>picks[device].includes(id)).length);
+    }
+  }
+});
+

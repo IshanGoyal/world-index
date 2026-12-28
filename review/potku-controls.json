@@ -1,0 +1,56 @@
+{
+  "id": "9e2b7fa1b098",
+  "run": 52171704371,
+  "checked": "2026-12-27",
+  "subject": "8705448388b3f02a6e79b588d14ec304b8ef1303b041eb02c57d9a00fb1a1e8a",
+  "creator": "https://github.com/timborovkov/potkukelkka",
+  "sha256": "604eb97beb808ad4068f5a405a4d32e9cce32ef6f9543d9b05fec5f84ba05cc6",
+  "desktop": {
+    "job": 161328084963,
+    "ms": 20531,
+    "colors": 569,
+    "action": "Click Start and hold W and D.",
+    "result": "The moving sled steered right and changed position on the market square.",
+    "controls": "Select Start, hold W to kick and steer with A or D. Press S to brake.",
+    "before": {
+      "x": 0,
+      "z": 34,
+      "a": 3.141592653589793,
+      "steer": 0,
+      "kick": 0,
+      "mode": "play"
+    },
+    "after": {
+      "x": 0.056449144190120745,
+      "z": 33.501868392325306,
+      "a": 2.833678037316743,
+      "steer": 0.9670543985781628,
+      "kick": 1,
+      "mode": "play"
+    }
+  },
+  "touch": {
+    "job": 161328084963,
+    "ms": 12733,
+    "colors": 628,
+    "action": "Tap Start and drag right in the square.",
+    "result": "The moving sled steered right and changed position on the market square.",
+    "controls": "Tap Start, then drag left or right to steer. The sled kicks automatically. Hold Brake to slow down.",
+    "before": {
+      "x": 3.6446543805722385e-17,
+      "z": 33.702391384756005,
+      "a": 3.141592653589793,
+      "steer": 0,
+      "kick": 1,
+      "mode": "play"
+    },
+    "after": {
+      "x": 0.007358044673020618,
+      "z": 32.59906054138844,
+      "a": 3.0355356593954417,
+      "steer": 0.5402693346446228,
+      "kick": 1,
+      "mode": "play"
+    }
+  }
+}
