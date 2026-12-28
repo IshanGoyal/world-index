@@ -16297,6 +16297,51 @@ const catalog = {
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "phone": "touch"
+    },
+    {
+      "id": "396661983eb0",
+      "url": "https://ravine.diffusion-0070.chatgpt.site/",
+      "terms": [
+        "konstipaulus",
+        "Konstantin Paulus",
+        "Diffusion Studio",
+        "waterfall",
+        "rainforest",
+        "jungle",
+        "tropical forest",
+        "WebGPU",
+        "procedural",
+        "plunge pool",
+        "rust",
+        "WebAssembly"
+      ],
+      "name": "Ravine",
+      "place": "Rainforest waterfall",
+      "maker": "Konstantin Paulus",
+      "checked": "2026-12-27",
+      "summary": "Fly over a rainforest waterfall, follow the spray down the limestone cliffs and dive into the pool below.",
+      "controls": "Desktop with hardware WebGPU required. Select Enter scene. Use WASD to move, the mouse to look, Space to rise and Shift to descend.",
+      "phone": "desktop",
+      "model": "GPT-6.3 Astra",
+      "sources": [
+        "https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+        "https://threejsai.com/daily/konstantin-paulus-builds-ravine-in-rust-and/"
+      ],
+      "modes": [
+        "Fly",
+        "Explore",
+        "Dive"
+      ],
+      "repo": "https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/diffusionstudio/procedural-webgpu-vegitation/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/diffusionstudio/procedural-webgpu-vegitation"
+      },
+      "added": "2026-12-27"
     }
   ],
   "featured": [

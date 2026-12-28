@@ -9,6 +9,7 @@
     "573e980c10b0": "c5b28da63e86dee634e307f328340d35e6268fd2"
   },
   "frames": {
+    "396661983eb0": ["54fcaa92cbf48bdc3f7805e2845028988e8d0a135e41d8ce2ecd642d2ddcadbd", "WebGPU required", "2026-12-27"],
     "e1aa32ca10ed": ["907fea6429b05e328f30f49851064af3cd928994b057c9940d779eece88d226b", "Graphics observed", "2026-12-27"],
     "e47ebf8f04ed": ["1b68ab4a0a8d6c07d64d3e70319ebf80366d52d89d19df3c64237b47c48c7df8", "WebGPU required", "2026-12-27"],
     "50b9a7c1a680": ["4c5453c1bd389ea2591240609f7855c07809b66a0f9d6256f34788a5c46676ea", "Graphics observed", "2026-12-27"],
