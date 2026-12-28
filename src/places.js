@@ -84,8 +84,11 @@ const WorldPlaces = (() => {
     "Vancouver, Canada": [49.2609, -123.114],
   };
 
+  const regions = new Intl.DisplayNames(["en"], { type: "region" });
   function primary(world) {
     let { place: name, country } = world;
+    // Creator submissions may use ISO codes for the same cities as the catalog.
+    if (/^[A-Z]{2}$/.test(country)) country = regions.of(country);
     if (country === "United States" && name === "New York") name = "New York City";
     if (country === "United States" && name === "Washington") name = "Washington, D.C.";
     if (country === "Spain" && name === "Donostia / San Sebastián") name = "San Sebastián";

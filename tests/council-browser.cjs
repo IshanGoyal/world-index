@@ -48,7 +48,7 @@ async function offline(route) {
   return route.abort();
 }
 
-async function arrival(context, path = "/") {
+async function arrival(context, path = "/#play") {
   const page = await context.newPage();
   try {
     await page.clock.setFixedTime(new Date(reviewTime));
@@ -92,7 +92,7 @@ async function header(page, touch, browsing) {
       return { id: b.id, text: b.innerText, left, top, right, bottom, width, height };
     }));
   const byId = new Map(controls.map(c => [c.id, c]));
-  for (const id of browsing ? ["leave", "close"] : ["leave", "share", "livePrev", "liveNext"])
+  for (const id of browsing ? ["leave", "atlas", "listView", "tourView"] : ["leave", "share", "livePrev", "liveNext"])
     assert(byId.has(id), label + " missing " + id);
   if (!browsing) {
     assert.match(byId.get("liveNext").text, /Next\s+world/i, label + " Next world label");
@@ -109,9 +109,16 @@ async function header(page, touch, browsing) {
   }
 }
 
-async function directoryTools(page) {
-  assert.equal(await page.locator("#atlas").getAttribute("target"), "_blank", "Map replaced the live tour");
-  const targets=await page.locator("#tools nav button,#tools nav a").evaluateAll(controls=>
+async function directoryTools(page, act) {
+  const current=await page.locator("#player").getAttribute("data-world");
+  assert(current);
+  await act("#atlas");
+  await page.locator("#planet canvas").waitFor();
+  assert.equal(await page.locator("#player").getAttribute("data-world"),current,"Globe replaced the running tour");
+  await act("#listView");
+  await page.locator("#query").waitFor();
+  assert.equal(await page.locator("#player").getAttribute("data-world"),current,"List replaced the running tour");
+  const targets=await page.locator("#viewsNav button").evaluateAll(controls=>
     controls.every(button=>{
       const { left,top,width,height,right }=button.getBoundingClientRect();
       return width>=44 && height>=44 && left>=0 && right<=innerWidth &&
@@ -154,7 +161,7 @@ async function checkDirectory(context, touch) {
     await act("#leave");
     await page.locator("#directory").waitFor();
     await header(page, touch, true);
-    await directoryTools(page);
+    await directoryTools(page, act);
     const currentTop=await top();
     assert.equal(currentTop.length,5);
     if(!touch || featured(true).length>5)assert(!currentTop.includes(nefu.id));
@@ -191,7 +198,7 @@ async function checkDirectory(context, touch) {
       return b.width>100 && label.y-b.y>=b.width*0.55 && label.right<=b.right+1;
     })), "Play cards must reserve a complete cover at "+width);
     assert(await page.locator("#directory").evaluate(d=>d.scrollWidth<=d.clientWidth), "Directory overflow at " + width);
-    await act("#close");
+    await act("#tourView");
     await page.locator("#directory").waitFor({ state: "hidden" });
   }
   assert(panoramas>0,"Directory did not request the panorama");
@@ -203,7 +210,7 @@ async function checkDirectory(context, touch) {
   const available=await page.locator(".shelf").first().locator(".gallery button").count();
   const deferred=available>5 && featured(touch).some(w=>w.id===nefu.id);
   assert.equal(next.filter(id=>originalTop.includes(id)).length,Math.max(0,10-(deferred?available-1:available)));
-  await act("#close");
+  await act("#tourView");
   await act("#leave");
   const query = page.locator("#query");
   const results = page.locator("#results [data-world]");
@@ -288,7 +295,7 @@ async function checkDirectory(context, touch) {
   await act('[data-scope="live"]');
   await act('[data-scope="touch"]');
   assert.deepEqual(await ids(),allowed(true).filter(w=>Travel.isArcade(w.id)).map(w=>w.id).sort(),"Touch filter must match verified Arcade routes");
-  await act("#close");
+  await act("#tourView");
   await page.goto(origin+"/#arcade");
   await page.locator('#arcadeTab[aria-pressed="true"]').waitFor();
   assert.deepEqual(await ids(),arcadeIds,"Arcade deep link missed a title");

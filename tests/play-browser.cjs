@@ -140,7 +140,7 @@ async function check(browser, mobile) {
     await act(logo);
     await panel.waitFor();
     await withinViewport(query, "directory search");
-    await withinViewport(page.locator("#close"),"return to game");
+    await withinViewport(page.locator("#tourView"),"return to game");
     assert(await screen.isHidden(),"game should have its own view");
     assert(await next.isHidden(),"travel controls should leave with the game");
     const inspectCollection=arcade=>{
@@ -205,7 +205,7 @@ async function check(browser, mobile) {
     assert.equal(await query.inputValue(), "San Francisco", "Tab did not accept autocomplete");
     assert(await panel.isVisible(), "search Tab closed the directory");
     await selected(madrid);
-    await act(page.locator("#close"));
+    await act(page.locator("#tourView"));
     await panel.waitFor({state:"hidden"});
     assert(await screen.isVisible());
     await act(logo);
@@ -270,7 +270,7 @@ async function check(browser, mobile) {
     await playing(oakland,clock());
     await act(logo);
     await query.fill("");
-    await act(page.locator("#close"));
+    await act(page.locator("#tourView"));
 
     console.log(label, "rapid skips retained a single Oakland frame");
     await act(logo);

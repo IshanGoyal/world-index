@@ -1,17 +1,63 @@
 "use strict";
 const WorldGlobe = {
-  create($,pick,choose) {
-    const root=$("globe"), button=$("atlas"), panel=$("planet"), label=$("pinLabel");
+  create($,onCity) {
+    const panel=$("planet"), label=$("pinLabel"), menu=$("cityMenu");
     const canvas=panel.querySelector("canvas");
     const ctx=canvas.getContext("2d");
     const rad=Math.PI/180;
-    let yaw=0, pitch=.42, frame, last, drag, expanded=false, points=[], land=[], visible=[], hover;
+    let yaw=1.84, pitch=.60, frame, last, drag, selected, points=[], land=[], visible=[], hover;
+    let ordered=[];
+    const touch=matchMedia("(pointer: coarse)");
     const pointers=new Map();
     let zoom=1, pixels, pinch;
     const mapWidth=3600, mapHeight=1460;
     const onLand=(lat,lon)=>pixels[Math.floor((84-lat)*10)*mapWidth+Math.floor(((lon+180)%360+360)%360*10)]>90;
     const limit=24, clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
     const motion=matchMedia("(prefers-reduced-motion: reduce)");
+    let spinning=!motion.matches,dirty=true;
+    motion.addEventListener?.("change",()=>{spinning=!motion.matches;});
+    let flight,previous,scrollGoal,glide,resumeAt=0,pulse,focus=0;
+    const pose=()=>({yaw,pitch,zoom,focus});
+    function interrupt(){
+      flight=glide=scrollGoal=pulse=null;
+      resumeAt=performance.now()+4000;
+    }
+    function fly(to){
+      interrupt();
+      const from=pose();
+      to.yaw=yaw+Math.atan2(Math.sin(to.yaw-yaw),Math.cos(to.yaw-yaw));
+      flight={from,to,start:performance.now()};
+      dirty=true;
+    }
+    function advance(t){
+      const dt=clamp(t-last,0,50);
+      if(flight){
+        const {from,to,start}=flight;
+        const f=motion.matches?1:clamp((t-start)/600,0,1);
+        const mix=k=>from[k]+(to[k]-from[k])*f*f*(3-2*f);
+        yaw=mix("yaw");pitch=mix("pitch");zoom=mix("zoom");focus=mix("focus");
+        if(f===1)flight=null;
+        dirty=true;
+      }
+      if(scrollGoal){
+        const {value,at,x,y}=scrollGoal;
+        const done=motion.matches || Math.abs(value-zoom)<.002;
+        setZoom(done?value:value+(zoom-value)*Math.exp(-dt/65),at,x,y);
+        if(done)scrollGoal=null;
+      }
+      if(glide){
+        const decay=Math.exp(-dt/215);
+        yaw+=glide.x*215*(1-decay);
+        pitch=clamp(pitch+glide.y*215*(1-decay),-Math.PI/2,Math.PI/2);
+        glide.x*=decay;glide.y*=decay;
+        if(motion.matches || Math.hypot(glide.x,glide.y)<.000025){
+          glide=null;resumeAt=t+4000;
+        }
+        dirty=true;
+      }
+      if(pulse && t-pulse>1800)pulse=null;
+      if(pulse)dirty=true;
+    }
     function vector(lat,lon){
       const r=Math.cos(lat*rad);
       return [r*Math.sin(lon*rad),Math.sin(lat*rad),r*Math.cos(lon*rad)];
@@ -19,6 +65,7 @@ const WorldGlobe = {
     // Sample the local Natural Earth layer into a spherical point cloud.
     const image=new Image();
     image.onload=()=>{
+      dirty=true;
       const mask=document.createElement("canvas");
       mask.width=mapWidth;mask.height=mapHeight;
       const g=mask.getContext("2d");
@@ -27,8 +74,8 @@ const WorldGlobe = {
       // Retain only the coastline mask, not the full RGBA image.
       pixels=new Uint8Array(mapWidth*mapHeight);
       for(let i=0;i<pixels.length;i++)pixels[i]=data[i*4+3];
-      for(let lat=-61;lat<84;lat+=1.55){
-        for(let lon=-180;lon<180;lon+=1.55/Math.cos(lat*rad)){
+      for(let lat=-61;lat<84;lat+=1.22){
+        for(let lon=-180;lon<180;lon+=1.22/Math.cos(lat*rad)){
           if(onLand(lat,lon))
             land.push(vector(lat,lon));
         }
@@ -36,11 +83,16 @@ const WorldGlobe = {
     };
     // Fit the sphere to the shorter side. Zoomed maps can use the entire
     // viewport, with the same projection for drawing and picking.
-    let scale=1, left=0, top=0;
+    let scale=1, left=0, top=0, compact=false;
     function resize(){
       if(panel.hidden)return;
       const w=canvas.clientWidth,h=canvas.clientHeight;
       if(!w || !h)return;
+      // A short portrait window still needs the full width for titles.
+      // Keep the panel position and the camera axis in sync on rotation.
+      compact=w<560 || (w<=1024 && window.innerHeight>=w);
+      menu.dataset.layout=compact?"bottom":"side";
+      dirty=true;
       scale=Math.min(w,h)/640;
       left=(w/scale-640)/2;
       top=(h/scale-640)/2;
@@ -50,57 +102,131 @@ const WorldGlobe = {
       ctx.setTransform(scale*density,0,0,scale*density,left*scale*density,top*scale*density);
       visible=[];
     }
-    new ResizeObserver(resize).observe(canvas);
+    // Keep the pin centered in the space left by the actual sheet. A lone
+    // world needs much less room than a full ranking.
+    function menuOffset(){
+      return compact?(canvas.clientHeight-menu.offsetTop)/2:(canvas.clientWidth-menu.offsetLeft)/2;
+    }
+    function fitMenu(){
+      if(!selected)return;
+      if(flight)flight.to.focus=menuOffset();
+      else focus=menuOffset();
+      dirty=true;
+    }
+    new ResizeObserver(()=>{resize();fitMenu();}).observe(canvas);
+    new ResizeObserver(fitMenu).observe(menu);
     function coords(x,y){
       const r=canvas.getBoundingClientRect();
       return [(x-r.left)/scale-left,(y-r.top)/scale-top];
     }
     function draw(t){
       if(panel.hidden)return;
-      if(zoom===1 && !motion.matches && !drag && !hover)yaw-=Math.min(50,t-last)*.00018;
+      advance(t);
+      const rotating=t>=resumeAt && !flight && !glide && zoom===1 && spinning && !selected && !drag && !hover;
+      if(!dirty && (!rotating || t-last<15)){
+        frame=requestAnimationFrame(draw);
+        return;
+      }
+      dirty=false;
+      if(rotating)yaw-=Math.min(50,t-last)*.000042;
       last=t;
       const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch);
       const radius=292*zoom;
+      const cx=320-(compact?0:focus/scale);
+      const cy=320-(compact?focus/scale:0);
       function project([x,y,z]){
         const depth=z*c-x*s;
-        return [320+radius*(x*c+z*s),320-radius*(y*v-depth*u),depth*v+y*u];
+        return [cx+radius*(x*c+z*s),cy-radius*(y*v-depth*u),depth*v+y*u];
       }
       ctx.clearRect(-left-1,-top-1,642+2*left,642+2*top);
-      const gradient=ctx.createRadialGradient(200,155,15,320,320,radius+3);
-      gradient.addColorStop(0,"#324d70");gradient.addColorStop(.92,"#111d36");gradient.addColorStop(1,"#446692");
-      ctx.fillStyle=gradient;
-      ctx.beginPath();ctx.arc(320,320,radius+1,0,7);ctx.fill();
-      ctx.fillStyle="#9acbef";
+      function circle(x,y,r,color){
+        ctx.fillStyle=color;
+        ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+      }
+      const halo=ctx.createRadialGradient(cx,cy,radius,cx,cy,radius+42);
+      halo.addColorStop(0,"#60b6ff55");halo.addColorStop(.35,"#3c94ed19");halo.addColorStop(1,"#228bff00");
+      circle(cx,cy,radius+42,halo);
+      const ocean=ctx.createRadialGradient(cx-radius*.31,cy-radius*.46,0,cx,cy,radius+1);
+      ocean.addColorStop(0,"#203f63");ocean.addColorStop(.88,"#091a33");
+      ocean.addColorStop(.975,"#153659");ocean.addColorStop(1,"#82c6ff");
+      circle(cx,cy,radius+1,ocean);
+      // Other pins cannot be opened while the sheet is up. Fade them over
+      // the first part of the camera move, reversing it on dismissal.
+      const otherPins=clamp(1-focus/64,0,1);
+      const dots=[[],[],[],[]];
+      function dot(x,y,z){
+        const light=clamp(.63*z+.18*(cx-x+cy-y)/radius+.18,0,.99);
+        dots[Math.floor(4*light)].push(x,y);
+      }
       // At close range sample the land mask in screen space to keep dot
       // spacing and pin size stable while the distance between cities grows.
-      if(zoom>1.5 && pixels){
-        for(let y=4-top;y<640+top;y+=9)for(let x=4-left;x<640+left;x+=9){
-          const a=(x-320)/radius,b=(320-y)/radius;
+      function paint(alpha){
+        ctx.globalAlpha=alpha*(.7+.3*otherPins);
+        dots.forEach((layer,i)=>{
+          ctx.fillStyle=["#427199","#5187ac","#70a6c9","#a2cfed"][i];
+          ctx.beginPath();
+          for(let j=0;j<layer.length;j+=2){
+            ctx.moveTo(layer[j]+1.25,layer[j+1]);
+            ctx.arc(layer[j],layer[j+1],1.25,0,2*Math.PI);
+          }
+          ctx.fill();
+          layer.length=0;
+        });
+      }
+      const detail=pixels?clamp((zoom-1.25)/.55,0,1):0;
+      if(detail>0){
+        for(let y=4-top;y<640+top;y+=6)for(let x=4-left;x<640+left;x+=6){
+          const a=(x-cx)/radius,b=(cy-y)/radius;
           if(a*a+b*b>=1)continue;
           const z=Math.sqrt(1-a*a-b*b);
           const lat=Math.asin(clamp(b*v+z*u,-1,1))/rad;
           if(lat>84 || lat<=-62)continue;
           const lon=(Math.atan2(a,z*v-b*u)-yaw)/rad;
-          if(onLand(lat,lon)){
-            ctx.globalAlpha=.22+.72*z;
-            ctx.fillRect(x-2,y-2,4,4);
-          }
+          if(onLand(lat,lon))dot(x,y,z);
         }
-      }else for(const point of land){
-        const [x,y,z]=project(point);
-        if(z<=0)continue;
-        ctx.globalAlpha=.22+.72*z;
-        ctx.fillRect(x-2,y-2,4,4);
+        paint(detail);
+      }
+      if(detail<1){
+        for(const point of land){
+          const [x,y,z]=project(point);
+          if(z>0)dot(x,y,z);
+        }
+        paint(1-detail);
       }
       ctx.globalAlpha=1;
+      // Anchor clusters at the busiest city so the target stays on land.
       visible=[];
-      for(const place of points){
+      const spacing=touch.matches || canvas.clientWidth<=500?44:34;
+      const candidates=selected?[selected,...(otherPins?ordered.filter(p=>p!==selected):[])]:ordered;
+      for(const place of candidates){
         const [x,y,z]=project(place.xyz);
         if(z<=0 || x< -left || y< -top || x>640+left || y>640+top)continue;
-        visible.push({x,y,place});
-        ctx.fillStyle=hover===place?"white":"#ffc675";
-        ctx.beginPath();ctx.arc(x,y,hover===place?11:zoom>1?7:5.5,0,7);ctx.fill();
+        const near=visible.find(p=>Math.hypot(p.x-x,p.y-y)*scale<spacing);
+        if(near){
+          near.members.push(place);
+          near.count+=place.worlds.length;
+        }else visible.push({x,y,place,members:[place],count:place.worlds.length});
       }
+      for(const {x,y,place,count} of visible){
+        const active=selected===place;
+        ctx.globalAlpha=active?1:otherPins;
+        const r=(active?6:count>1?11:4)/scale;
+        const glow=ctx.createRadialGradient(x,y,0,x,y,r+12/scale);
+        glow.addColorStop(0,"#ffb64acf");glow.addColorStop(1,"#ff971000");
+        circle(x,y,r+12/scale,glow);
+        if(active || (pulse && place===ordered[0])){
+          ctx.lineWidth=2/scale;
+          const f=active?0:clamp((t-pulse)/1800,0,1);
+          ctx.strokeStyle=active?"#ff8ec4":"rgba(255,193,92,"+(1-f)+")";
+          ctx.beginPath();ctx.arc(x,y,(active?12:14+20*f)/scale,0,7);ctx.stroke();
+        }
+        circle(x,y,r,active || hover===place?"#fff6d9":"#ffc369");
+        if(!active && count>1){
+          ctx.fillStyle="#2e1c10";ctx.font="600 "+11/scale+"px system-ui";
+          ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(count),x,y);
+        }
+      }
+      ctx.globalAlpha=1;
       if(hover){
         const pin=visible.find(p=>p.place===hover);
         if(pin){
@@ -108,28 +234,18 @@ const WorldGlobe = {
           const y=canvas.offsetTop+(pin.y+top)*scale;
           const half=label.offsetWidth/2+5;
           label.style.left=Math.max(half,Math.min(panel.clientWidth-half,x))+"px";
-          label.style.top=(y<40?y+38:y-9)+"px";
+          label.style.top=(y<40?y+47:y-17)+"px";
         }
       }
       frame=requestAnimationFrame(draw);
     }
-    function open(full=false){
-      if(!panel.hidden && (!full || expanded))return;
-      expanded=full;
+    function open(){
+      if(!panel.hidden)return;
+      if(!image.src && !motion.matches)pulse=performance.now();
       if(!image.src)image.src=location.protocol==="file:"?"assets/continents.svg":"/assets/continents.svg";
-      button.setAttribute("aria-expanded","true");
-      cancelAnimationFrame(frame);
+      canvas.classList.remove("keyboard");
       panel.hidden=false;
-      $("closeGlobe").hidden=!full;
-      panel.classList.toggle("expanded",full);
-      if(full){
-        // A hover preview must not move focus or make the list inert.
-        panel.removeAttribute("open");
-        panel.showModal();
-        canvas.focus({preventScroll:true});
-      }else panel.setAttribute("open","");
       resize();
-      highlight(null);
       last=performance.now();
       frame=requestAnimationFrame(draw);
     }
@@ -137,50 +253,66 @@ const WorldGlobe = {
       if(panel.hidden)return;
       cancelAnimationFrame(frame);
       panel.hidden=true;
-      if(expanded)panel.close();
-      else panel.removeAttribute("open");
-      panel.classList.remove("expanded");
-      expanded=false;
-      drag=hover=pinch=null;
-      pointers.clear();canvas.style.cursor="grab";
-      button.setAttribute("aria-expanded","false");
-      label.hidden=true;
+      drag=pinch=null;
+      pointers.clear();
+      select(null);
     }
     function highlight(place){
+      dirty=true;
       hover=place;
       label.hidden=!place && points.length>0;
-      label.textContent=place?.name || (points.length?"":"No mapped cities");
+      const group=visible.find(p=>p.place===place);
+      label.textContent=group?.members.length>1 && zoom<2?
+        group.members.length+" cities":place?.name || (points.length?"":"No mapped cities");
       if(!points.length){label.style.left="50%";label.style.top="54%";}
     }
-    function update(rows,allTour){
-      let {places}=WorldPlaces.groups(rows);
-      const fallback=!places.length;
-      if(fallback)places=WorldPlaces.groups(allTour()).places;
-      $("globeScope").hidden=!fallback || !places.length;
-      // A single matching city can otherwise sit on the far side of the globe.
-      if(places.length===1){
-        yaw=-places[0].lon*rad;
-        pitch=places[0].lat*rad;
-      }
-      points=places.map(p=>({
-        name:p.name,world:choose(p.worlds),lat:p.lat,lon:p.lon,xyz:vector(p.lat,p.lon)
-      })).sort((a,b)=>a.name.localeCompare(b.name));
+    const cities=$("cities");
+    function update(rows){
+      const {places}=WorldPlaces.groups(rows);
+      points=places.map(p=>({...p,xyz:vector(p.lat,p.lon)}))
+        .sort((a,b)=>a.name.localeCompare(b.name));
+      ordered=points.slice().sort((a,b)=>b.worlds.length-a.worlds.length);
+      cities.replaceChildren(new Option("Find a city",""),
+        ...points.map((p,i)=>new Option(p.name===p.country?p.name:p.name+", "+p.country,String(i))));
       visible=[];
       highlight(null);
+      if(selected)select(points.find(p=>p.id===selected.id),neighbors.map(n=>points.find(p=>n.id===p.id)).filter(Boolean));
     }
+    cities.onchange=()=>{
+      const place=points[cities.value];
+      select(place);
+    };
     function hit(e){
       const [x,y]=coords(e.clientX,e.clientY);
-      let best=Math.max(9,(e.pointerType==="touch"?17:10)/scale), place;
+      let best=(e.pointerType==="touch"?22:14)/scale, place;
       for(const p of visible){
         const d=Math.hypot(p.x-x,p.y-y);
         if(d<best){best=d;place=p.place;}
       }
       return place;
     }
-    function select(place){
-      if(!place)return;
-      close();
-      pick(place.world);
+    const nearby=$("nearby");
+    let neighbors=[];
+    nearby.onchange=()=>select(neighbors[nearby.value],neighbors);
+    function select(place,choices=[]){
+      neighbors=choices;
+      nearby.hidden=choices.length<2;
+      if(!nearby.hidden){
+        nearby.replaceChildren(...choices.map((p,i)=>new Option(p.name,String(i))));
+        nearby.value=String(choices.indexOf(place));
+      }
+      const moving=place && selected?.id!==place.id;
+      if(moving && !selected)previous={...pose(),focus:0};
+      selected=place;
+      highlight(null);
+      cities.value=place?String(points.indexOf(place)):"";
+      onCity(place);
+      if(moving){
+        fly({yaw:-place.lon*rad,pitch:place.lat*rad,zoom:Math.min(limit,Math.max(previous.zoom*1.12,1.38)),focus:menuOffset()});
+      }else if(!place && previous){
+        fly(previous);
+        previous=null;
+      }
     }
     // Inverse orthographic projection. Keep the same point on Earth
     // under the cursor or the midpoint of a two-finger pinch.
@@ -189,41 +321,47 @@ const WorldGlobe = {
       const a=(px-320)/(292*zoom), b=(320-py)/(292*zoom);
       const z=Math.sqrt(1-a*a-b*b);
       if(!Number.isFinite(z))return null;
+      const depth=z*Math.cos(pitch)-b*Math.sin(pitch);
       return {lat:Math.asin(clamp(b*Math.cos(pitch)+z*Math.sin(pitch),-1,1)),
-        lon:Math.atan2(a,z*Math.cos(pitch)-b*Math.sin(pitch))-yaw};
+        lon:Math.atan2(a,depth)-yaw,sign:depth<0?-1:1};
     }
     function setZoom(value,at,x,y){
       zoom=clamp(value,1,limit);
       if(at){
         const [px,py]=coords(x,y);
         const a=(px-320)/(292*zoom), b=(320-py)/(292*zoom);
-        const depth=Math.sqrt(Math.max(0,Math.cos(at.lat)**2-a*a));
+        // Beyond a visible pole the anchor is on the far side of its latitude circle.
+        const depth=at.sign*Math.sqrt(Math.max(0,Math.cos(at.lat)**2-a*a));
         yaw=Math.atan2(a,depth)-at.lon;
         pitch=clamp(Math.atan2(Math.sin(at.lat),depth)-Math.atan2(b,Math.sqrt(Math.max(0,1-a*a-b*b))),-Math.PI/2,Math.PI/2);
       }
       highlight(null);
-      $("zoomIn").disabled=zoom===limit;
-      $("zoomOut").disabled=$("zoomReset").disabled=zoom===1;
-      $("zoomReset").textContent=Number(zoom.toFixed(1))+"×";
       if(drag)drag.moved=true;
     }
-    $("zoomIn").onclick=()=>setZoom(zoom*2);
-    $("zoomOut").onclick=()=>setZoom(zoom/2);
-    $("zoomReset").onclick=()=>setZoom(1);
     canvas.addEventListener("wheel",e=>{
       e.preventDefault();
-      if(pointers.size)return;
+      if(pointers.size || selected)return;
+      const base=scrollGoal?.value??zoom;
+      interrupt();focus=0;
       const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?320:1);
       const factor=Math.exp(clamp(-delta*(e.ctrlKey ? .015 : .003),-.7,.7));
-      setZoom(zoom*factor,anchor(e.clientX,e.clientY),e.clientX,e.clientY);
-      highlight(hit(e));
+      scrollGoal={value:clamp(base*factor,1,limit),at:anchor(e.clientX,e.clientY),x:e.clientX,y:e.clientY};
     },{passive:false});
-    panel.addEventListener("keydown",e=>{
-      if(e.ctrlKey || e.metaKey || e.altKey)return;
-      const action={"+":"zoomIn","=":"zoomIn","-":"zoomOut","0":"zoomReset"}[e.key];
-      if(action){e.preventDefault();$(action).click();}
-    });
     canvas.onkeydown=e=>{
+      canvas.classList.add("keyboard");
+      if(e.ctrlKey || e.metaKey || e.altKey)return;
+      if(selected)return;
+      interrupt();focus=0;
+      if(["+","=","-","0"].includes(e.key)){
+        e.preventDefault();
+        setZoom(e.key==="0"?1:e.key==="-"?zoom/2:zoom*2);
+        return;
+      }
+      if(e.key.toLowerCase()==="p"){
+        e.preventDefault();
+        if(!e.repeat)spinning=!spinning;
+        return;
+      }
       if(e.key==="Enter" || e.key===" "){
         e.preventDefault();
         if(!e.repeat)select(hover);
@@ -243,6 +381,8 @@ const WorldGlobe = {
     }
     canvas.onpointerdown=e=>{
       if(e.button!==0 || pointers.size>=2)return;
+      canvas.classList.remove("keyboard");
+      if(!selected){interrupt();focus=0;dirty=true;}
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
       if(pointers.size===2){
@@ -250,9 +390,10 @@ const WorldGlobe = {
         pinch={at:anchor(x,y),zoom,d};
         drag.moved=true;
         highlight(null);
-      }else drag={x:e.clientX,y:e.clientY,yaw,pitch,place:hit(e),moved:false};
+      }else drag={time:e.timeStamp,x:e.clientX,y:e.clientY,yaw,pitch,place:hit(e),moved:false};
     };
     canvas.onpointermove=e=>{
+      if(selected)return;
       if(drag){
         if(!pointers.has(e.pointerId))return;
         pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -265,8 +406,12 @@ const WorldGlobe = {
         if(Math.hypot(dx,dy)>=5)drag.moved=true;
         if(!drag.moved)return;
         const speed=1/(scale*292*zoom);
+        const oldYaw=yaw,oldPitch=pitch;
         yaw=drag.yaw+dx*speed/Math.max(.25,Math.cos(drag.pitch));
         pitch=clamp(drag.pitch+dy*speed,-Math.PI/2,Math.PI/2);
+        const dt=Math.max(10,e.timeStamp-drag.time);
+        drag.velocity={x:clamp((yaw-oldYaw)/dt,-.004,.004),y:clamp((pitch-oldPitch)/dt,-.003,.003)};
+        drag.time=e.timeStamp;
       }
       highlight(drag?null:hit(e));
       canvas.style.cursor=drag?"grabbing":hover?"pointer":"grab";
@@ -275,24 +420,32 @@ const WorldGlobe = {
       if(!pointers.delete(e.pointerId))return;
       pinch=null;
       if(pointers.size){
-        drag={...pointers.values().next().value,yaw,pitch,moved:true};
+        drag={...pointers.values().next().value,yaw,pitch,time:e.timeStamp,moved:true};
         return;
       }
-      const target=e.type==="pointerup" && !drag.moved ? drag.place : null;
+      const tap=e.type==="pointerup" && !drag.moved;
+      const target=drag.place;
+      if(!tap && !motion.matches && e.type==="pointerup" && e.timeStamp-drag.time<80)
+        glide=drag.velocity;
+      resumeAt=performance.now()+4000;
       drag=null;
       highlight(null);
       canvas.style.cursor="grab";
-      select(target);
+      if(!tap)return;
+      const group=visible.find(p=>p.place===target);
+      if(!selected && !target && zoom>1){
+        fly({yaw,pitch,zoom:1,focus:0});
+      }else if(!selected && group?.members.length>1 && zoom<2){
+        fly({yaw:-target.lon*rad,pitch:target.lat*rad,zoom:Math.min(3,zoom*2.3),focus:0});
+      }else select(selected?null:target,selected?[]:group?.members);
     }
     canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
     canvas.onpointerleave=()=>highlight(null);
-    root.onpointerenter=e=>{if(e.pointerType==="mouse")open();};
-    root.onpointerleave=()=>{if(!expanded && !drag)close();};
-    button.onclick=()=>open(true);
-    $("closeGlobe").onclick=()=>{close();button.focus({preventScroll:true});};
-    panel.oncancel=e=>{e.preventDefault();close();};
-    document.addEventListener("pointerdown",e=>{if(!root.contains(e.target))close();});
-    root.onfocusout=e=>{if(!expanded && e.relatedTarget && !root.contains(e.relatedTarget))close();};
-    return {update,close};
+    function dismiss(){
+      select(null);
+      canvas.focus({preventScroll:true});
+    }
+    $("dismissCity").onclick=dismiss;
+    return {update,close,open,dismiss};
   }
 };

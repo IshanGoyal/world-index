@@ -153,14 +153,14 @@ async function smoke(browser,mobile) {
         assert.equal(await query.inputValue(),"");
         assert.deepEqual(await rows(),picks.touch);
 
-        await act(page.locator("#close"));
+        await act(page.locator("#tourView"));
         assert.equal(calls.length,before);
         assert.equal(await game.textContent(),"1");
         await act(page.locator("#leave"));
         assert.equal(await query.inputValue(),a.name);
         assert.equal(await page.locator('[data-scope="touch"]').getAttribute("aria-pressed"),"false");
         assert.equal(await page.locator('[data-scope="live"]').getAttribute("aria-pressed"),"false");
-        await act(page.locator("#close"));
+        await act(page.locator("#tourView"));
         await page.setViewportSize({width:360,height:780});
       }
       if(i===0){
@@ -184,7 +184,7 @@ async function smoke(browser,mobile) {
       if(listed)assert.equal(await tile.getAttribute("aria-current"),"true");
       else assert.equal(await tile.count(),0);
       const prior=calls.length;
-      await act(listed?tile:page.locator("#close"));
+      await act(listed?tile:page.locator("#tourView"));
       await game.waitFor();
       assert.equal(calls.length,prior,"Resume reloaded a creator");
       if(i>0)assert.equal(await game.textContent(),"1");

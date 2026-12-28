@@ -19,8 +19,9 @@ function run({touch=false,hidden=false,location={},nav={},time=now,saved=null,sa
   const window={navigator:nav,matchMedia:()=>({matches:touch}),
     localStorage:{getItem:k=>k===openerKey?saved:null,setItem:(...args)=>writes.push(args)}};
   const document={hidden,head:{append:el=>links.push(el)},createElement:type=>({type})};
-  const hint=runInNewContext(script+"\nTourOpening;",{location:{origin:"https://tabtourist.com",pathname:"/",...location},
+  const hint=runInNewContext(script+"\nTourOpening;",{location:{origin:"https://tabtourist.com",pathname:"/",hash:"#play",...location},
     window,document,Date:{now:()=>time},Math:Object.assign(Object.create(Math),{random:()=>sample})});
+  if(location.hash==="")assert.equal(hint,undefined,"the globe must not draw a world");
   assert.deepEqual(writes,[]);
   assert.equal(links.length,Number(!!hint?.link));
   if(hint)assert.equal(hint.sample,sample);
@@ -34,7 +35,7 @@ function run({touch=false,hidden=false,location={},nav={},time=now,saved=null,sa
   return hint?.link?.href;
 }
 
-test("the homepage predicts exactly one reviewed origin in draw order without consuming the draw",()=>{
+test("the direct tour predicts exactly one reviewed origin in draw order without consuming the draw",()=>{
   assert.match(html,/url\("\/play\/art\/bay-evening.webp"\)/);
   assert(!html.includes('href="play/play.css"'));
   assert(rows.length>=5);
@@ -53,7 +54,6 @@ test("the homepage predicts exactly one reviewed origin in draw order without co
       const expected=pool.find(g=>g.id===trip.peek(sample));
       const url=run({touch,saved,sample});
       assert.equal(url,expected.origin);
-      assert.equal(run({touch,saved,sample,location:{hash:"#play"}}),expected.origin);
       observed.add(url);
       trip.arrive(expected.id,"next");
     }
@@ -62,7 +62,7 @@ test("the homepage predicts exactly one reviewed origin in draw order without co
 });
 
 test("skip early connections on direct links, privacy signals, constrained networks and stale reviews",()=>{
-  for(const location of [{origin:"https://preview.example.com"},{pathname:"/night-patrol"},
+  for(const location of [{hash:""},{origin:"https://preview.example.com"},{pathname:"/night-patrol"},
       {hash:"#world=123"},{hash:"#play&world=123"},{hash:"#new"},{hash:"#index"}])assert.equal(run({location}),undefined);
   for(const nav of [{webdriver:true},{doNotTrack:"1"},{globalPrivacyControl:true},{onLine:false},
       {connection:{saveData:true}},{connection:{effectiveType:"3g"}}])assert.equal(run({nav}),undefined);

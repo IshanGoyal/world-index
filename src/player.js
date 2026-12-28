@@ -19,7 +19,7 @@ const LiveTour = (() => {
           "r128",
         ],
       ],
-      hint: "WASD to drive · X to flip · C for camera",
+      hint: "WASD to drive, X to flip, C for camera",
       start: "go",
       credit: "madrid",
     },
@@ -28,7 +28,7 @@ const LiveTour = (() => {
       repo: "snowmaker/cargo-crane-operator",
       ref: "46200dbe5c43427e8b366e7fe9eacf3779ebcd76",
       files: [["web/index.html", "ae14e20220ad016a850967923d6bced317cf811b"]],
-      hint: "Arrows to move · Space to lock · C for camera",
+      hint: "Arrows to move, Space to lock, C for camera",
       start: "playShift",
       credit: "oakland",
     },
@@ -37,7 +37,7 @@ const LiveTour = (() => {
       repo: "mwth666/nefu-campus-explorer",
       ref: "a82d82b9c3828b111ec33c560c84d3c1a4b4d946",
       files: [["dist/index.html", "cfc05273aabeb4a102dc03e83012914c0edd9a4c"]],
-      hint: "WASD to walk · Drag to look · E to interact",
+      hint: "WASD to walk, Drag to look, E to interact",
       start: "btn-start",
       credit: "harbin",
     },
@@ -46,7 +46,7 @@ const LiveTour = (() => {
       repo: "snowmaker/under-the-street",
       ref: "a8bfd728ce18a61726455ac066bbdab09cd51c81",
       files: [["web/index.html", "a7c952ba0cb660fa223d07dd6573a4d6a49d03b0"]],
-      hint: "WASD to dig · I / K for arm · Shift + Tab for X-ray",
+      hint: "WASD to dig, I / K for arm, Shift + Tab for X-ray",
       start: "free",
       credit: "san-francisco",
     },
@@ -60,7 +60,7 @@ const LiveTour = (() => {
         ["three.module.js", "d1ca4e03a9828b6210bdbb12d4725985746d4bb7"],
         ["map.json", "c0a07ecf6409f9254404b75fea0a867515326885"],
       ],
-      hint: "WASD to walk · Click to look · N for night vision",
+      hint: "WASD to walk, Click to look, N for night vision",
       start: "startBtn",
       credit: "hong-kong",
     },
@@ -2034,7 +2034,7 @@ const LiveTour = (() => {
       parked = false;
       position = destination;
       $("liveTitle").textContent = w.name;
-      $("liveMaker").textContent = `${w.place} · ${w.maker}`;
+      $("liveMaker").textContent = w.maker;
       $("liveHint").textContent = preview && game.start === "free"
         ? game.hint.replace("Shift + Tab", "X")
         : game.hint;
