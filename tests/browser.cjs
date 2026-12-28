@@ -395,7 +395,7 @@ async function play(browser, mobile, results, probe = null) {
       await page.route("**/data/x-views.json", r=>r.fulfill({json:fixture}), {times:1});
     }
     let started = performance.now();
-    await open();
+    await open(legacy ? "" : "#directory");
     if (!legacy && await page.locator("#directory").isVisible()) {
       await page.locator("#query").waitFor();
       persistent=await page.locator("button#randomOriginal").isVisible();
@@ -428,7 +428,7 @@ async function play(browser, mobile, results, probe = null) {
       }
       await page.goto("about:blank");
       started = performance.now();
-      await open("#play");
+      await open(production && !promoting ? "#play" : "");
     }
     if (legacy) {
       assert.equal(await page.locator("iframe").count(), 0);
