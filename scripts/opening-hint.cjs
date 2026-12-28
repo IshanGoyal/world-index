@@ -37,7 +37,7 @@ function candidates(slim) {
 // The player consumes only the random sample and rechecks everything at launch.
 function connect(rows) {
   try {
-    if (location.origin!=="https://tabtourist.com" || (location.hash && location.hash!=="#play") ||
+    if (location.origin!=="https://tabtourist.com" || location.hash!=="#play" ||
         !["/","/index.html"].includes(location.pathname) || !allowHint())return;
     const device=window.matchMedia("(pointer: coarse)").matches?"touch":"desktop";
     const now=Date.now();

@@ -101,11 +101,11 @@ function worldLink(w) {
   return external(
     w.url,
     esc(w.name),
-    `class="worldLink" aria-label="Open ${esc(w.name)} in a new tab" title="${esc(w.name)} · Opens in a new tab"`,
+    `class="worldLink" aria-label="Open ${esc(w.name)} in a new tab" title="Open in a new tab"`,
   ) + (advisory(w) ? `<small class="notice">${esc(advisory(w))}</small>` : "");
 }
 function maker(w) {
-  return `<button class="creator" data-open="${w.id}" title="Credits and sources for ${esc(w.name)}" aria-label="${esc(w.maker)} · Details for ${esc(w.name)}">${esc(w.maker)}</button>`;
+  return `<button class="creator" data-open="${w.id}" title="Credits and sources for ${esc(w.name)}" aria-label="${esc(w.maker)}, credits for ${esc(w.name)}">${esc(w.maker)}</button>`;
 }
 function artwork(w) {
   const src = TourArt.path(w, featured);
@@ -196,7 +196,7 @@ function paintStop({ world: w, index, total, previous, next, caption }) {
   const stamp = [w.id, index, total, previous?.id, next?.id].join("/");
   if (lastStop === stamp) return;
   lastStop = stamp;
-  const meta = [shorter(w), w.modes[0]].filter(Boolean).map(esc).join("<i></i>");
+  const meta = esc(shorter(w));
   $("scene").innerHTML =
     `<div class="landscape"><img src="${tour.photo(w)}" alt="" fetchpriority="high"></div>
     <div class="stop">
@@ -305,12 +305,12 @@ function identity(w) {
 function listing(rows) {
   const metric = state.sort === "daily" ? "daily" : "visits";
   const heads = ["name", "place", "model", metric].map(sortedHead).join("");
-  const missing = '<span class="na" aria-label="Not reported">—</span>';
+  const missing = '<span class="sr" aria-label="Not reported">Not reported</span>';
   const body = rows.map(w => {
     const count = value(w, metric);
     return `<tr data-row="${w.id}">
       <td>${identity(w)}</td>
-      <td class="place"><span title="${esc(locationText(w))}">${esc(w.place)}</span><small>${esc(w.modes.join(" · "))}</small></td>
+      <td class="place"><span title="${esc(locationText(w))}">${esc(w.place)}</span><small>${esc(w.modes.join(", "))}</small></td>
       <td class="model">${esc(WorldModels.label(w)) || missing}</td>
       <td class="number">${count == null ? missing : number(count)}</td>
     </tr>`;
@@ -320,7 +320,7 @@ function listing(rows) {
 function gallery(rows) {
   return `<div class="gallery">${rows.map(w =>
     `<article class="tile" data-row="${w.id}">${artwork(w)}
-      <div class="tileText">${worldLink(w)}${maker(w)}<p>${esc([w.place, WorldModels.label(w)].filter(Boolean).join(" · "))}</p></div>
+      <div class="tileText">${worldLink(w)}${maker(w)}<p>${esc(w.place)}</p></div>
     </article>`).join("")}</div>`;
 }
 $("model").innerHTML = option("", "All models") +
@@ -385,7 +385,7 @@ function detail(w) {
           [
             "Rating",
             n.rating
-              ? `${n.rating.toFixed(1)} / 5 · ${n.votes} ${n.votes === 1 ? "vote" : "votes"}`
+              ? `${n.rating.toFixed(1)} / 5 from ${n.votes} ${n.votes === 1 ? "vote" : "votes"}`
               : null,
           ],
           ["Load time", n.loadSeconds ? load(n) : null],
@@ -475,7 +475,7 @@ function detail(w) {
       : "";
   const about = [
     ["Place", locationText(w)],
-    ["Activity", [...w.modes, ...(w.multi ? ["Multiplayer"] : [])].join(" · ")],
+    ["Activity", [...w.modes, ...(w.multi ? ["Multiplayer"] : [])].join(", ")],
     [
       "Device",
       { touch: "Touch supported", limited: "Limited touch support", desktop: "Desktop only" }[
@@ -493,15 +493,15 @@ function detail(w) {
  ${avail ? `<p class="warning">${avail}</p>` : ""}
  ${w.summary ? `<p class="summary">${esc(w.summary)}</p>` : ""}
  ${fields(about)}
- ${w.controls ? `<section><h3>Controls</h3><p>${esc(w.controls)}</p></section>` : ""}
+ ${w.controls ? `<section><h3>Controls</h3><p>${esc(w.controls.replaceAll(" · ", ", "))}</p></section>` : ""}
  ${sections.join("")}${!sections.length ? '<section><p class="note">No comparable usage data reported.</p></section>' : ""}
  ${links ? `<section><h3>More sources</h3><div class="linkList">${links}</div></section>` : ""}</div>`);
 }
 function methodology() {
   const coverage = (k) => worlds.filter((w) => value(w, k) != null).length;
-  openPanel(`<div class="body noPic about"><h2 id="panelTitle">About the rankings</h2><p class="by">${worlds.length} worlds · ${shown(date)}</p>
+  openPanel(`<div class="body noPic about"><h2 id="panelTitle">About the rankings</h2><p class="by">${worlds.length} worlds as of ${shown(date)}</p>
  <section><h3>Credits</h3><p>Choose a creator’s name for project links, controls and sources. Model names come from the project credits in our index. A project can credit more than one model.</p></section>
- <section><h3>Visits <span>${coverage("visits")} worlds</span></h3><p>${external("https://neongamewall.com/", "Neon Gamewall")} reports clicks on its arcade. Daily counts cover the snapshot date. A dash means no figure or model was reported. Missing values stay at the bottom in either sort direction.</p></section>
+ <section><h3>Visits <span>${coverage("visits")} worlds</span></h3><p>${external("https://neongamewall.com/", "Neon Gamewall")} reports clicks on its arcade. Daily counts cover the snapshot date. Blank cells indicate unreported figures or models. Missing values stay at the bottom in either sort direction.</p></section>
  <section><h3>Open source <span>${worlds.filter((w) => w.license).length} worlds</span></h3><p>This filter requires an explicit open-source license for the code. Each qualifying world links to its repository and license. Art, maps and other assets can have different terms.</p></section>
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>
  <section><h3>World coverage</h3><p>The map counts worlds by setting. Nearby dots can overlap. Select a place for its exact count. City centers are approximate. Games without a clear location are listed separately. Map data from Natural Earth.</p></section>

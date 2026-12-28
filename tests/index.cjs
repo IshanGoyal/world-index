@@ -464,6 +464,7 @@ function checkLinks(markup, count) {
 }
 function checkDirectory() {
   checkLinks(results(), N);
+  assert.doesNotMatch(results(), /[·•—]/);
   const rows = run({}).rows;
   assert.deepEqual(rowIds(), rows.map((w) => w.id));
   assert(!/data-save=|class="placeholder|Show \d+ more|Load time|Rating|Device|Dec 25/i.test(results()));
@@ -857,6 +858,7 @@ for (const w of worlds) {
   const page = elements.panel.innerHTML;
   assert(!page.includes("undefined") && !page.includes("[object Object]"), w.name);
   assert(page.includes('id="panelTitle"'));
+  assert.doesNotMatch(page, /[·•—]/);
   assert(!page.includes("data-save="), w.name);
   assert.equal(page.includes("Creator unconfirmed"), !w.maker);
   assert(page.includes(w.url.replaceAll("&", "&amp;")), w.name);
@@ -979,7 +981,7 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "281 of 476 worlds mapped · 185 places");
+assert.equal(elements.mapTotals.textContent, "281 of 476 worlds mapped across 185 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
 assert.equal(elements.unplaced.textContent, "195 unmapped");
 const choosePlace = (place) =>
@@ -989,6 +991,7 @@ const choosePlace = (place) =>
   });
 choosePlace("san-francisco");
 assert.equal(ctx.location.hash, "#map=san-francisco");
+assert.doesNotMatch(elements.mapFocus.innerHTML + elements.mapItems.innerHTML, /[·•—]/);
 assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 15);
 for (const w of geo.places.find((p) => p.id === "san-francisco").worlds) {
   const playable = enabled.some((game) => game.id === w.id);

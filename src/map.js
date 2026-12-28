@@ -211,7 +211,7 @@ const CoverageMap = (() => {
       $("unplaced").textContent = unmapped.length + " unmapped";
       if (rows) {
         focus.innerHTML = `<button id="mapBack" type="button" data-place="" aria-label="All places" title="All places">${icon("prev")}</button>
-          <div><h3>${esc(match?.name || "Unmapped")}</h3><small>${match ? esc(match.country) + " · " : ""}${legend(rows.length)}</small></div>`;
+          <div><h3>${esc(match?.name || "Unmapped")}</h3></div>`;
         list.innerHTML =
           (match ? "" : '<p class="mapNote">These worlds have no single confirmed location.</p>') +
           rows.map(mapEntry).join("");
@@ -251,7 +251,7 @@ const CoverageMap = (() => {
       unmapped = data.unmapped;
       selected = id;
       $("mapTotals").textContent =
-        `${rows.length - unmapped.length} of ${legend(rows.length)} mapped · ${places.length} ${places.length === 1 ? "place" : "places"}`;
+        `${rows.length - unmapped.length} of ${legend(rows.length)} mapped across ${places.length} ${places.length === 1 ? "place" : "places"}`;
       panel();
       drawSoon();
       return selected;

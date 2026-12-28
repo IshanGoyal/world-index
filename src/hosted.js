@@ -362,7 +362,8 @@ const HostedPlayer = (() => {
           // A failed download may only use the independently approved
           // creator URL for an explicitly dual-reviewed game.
           if(!active.mirrorOnly && CreatorMirror.alternate?.(id)){
-            $("hostedProvider").textContent=active.maker+" · Hosted on "+active.host;
+            $("hostedProvider").textContent=active.maker;
+            $("hostedProvider").title="Hosted on "+active.host;
             return load(true);
           }
           clear();
@@ -372,7 +373,7 @@ const HostedPlayer = (() => {
           status.textContent="Local copy unavailable. Retry or open the original.";
         };
         timer=setTimeout(failed,CreatorMirror.alternate?.(id)?45000:12000);
-        status.textContent="Loading locally…";
+        status.textContent="Loading locally";
         const content=reserved ? reserved.promise.then(html=>html ?? (current()?CreatorMirror.document(id,controller.signal):null))
           : CreatorMirror.document(id,controller.signal);
         content.then(html=>{
@@ -398,13 +399,15 @@ const HostedPlayer = (() => {
             if(document.activeElement===$("liveNext") && !document.hidden)box.focus({preventScroll:true});
             hooks.frame?.(id,performance.now()-started,reserved?"cached":"mirror");
           },{once:true});
-          $("hostedProvider").textContent=active.maker+" · Local copy";
+          $("hostedProvider").textContent=active.maker;
+          $("hostedProvider").title="Local copy";
           screen.replaceChildren(box);
         }).catch(failed);
         return;
       }
-      $("hostedProvider").textContent=active.maker+" · Hosted on "+active.host;
-      status.textContent = "Loading from " + active.host + "…";
+      $("hostedProvider").textContent=active.maker;
+      $("hostedProvider").title="Hosted on "+active.host;
+      status.textContent = "Loading from " + active.host + "";
       const box=wrapper=primed || externalBox(active);
       const failed = () => {
         if (wrapper !== box) return;
@@ -501,7 +504,8 @@ const HostedPlayer = (() => {
       $("deviceHint").textContent = rotate ? "Rotate phone" : "Desktop only";
       $("deviceHint").setAttribute("data-rotate",rotate ? "true" : "false");
       $("touchGames").hidden = !active.desktop;
-      $("hostedProvider").textContent=active.maker+(mirrored(id)?" · Local copy":" · Hosted on "+active.host);
+      $("hostedProvider").textContent=active.maker;
+      $("hostedProvider").title=(mirrored(id)?"Local copy":"Hosted on "+active.host);
       const hint=touch && active.touchControls;
       $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + (hint || active.controls);
       $("hostedOriginal").href = active.url;

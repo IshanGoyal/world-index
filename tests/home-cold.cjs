@@ -1,7 +1,7 @@
 "use strict";
 // node tests/home-cold.cjs desktop 15  (or touch 15)
-// Disposable Chromium process per production home visit. Never set an
-// opener, navigate directly, replace game code, prefetch, or retry a miss.
+// Disposable Chromium process per production tour launch. Never set an
+// opener, choose a particular game, replace game code, prefetch, or retry a miss.
 // Times include navigation, trusted input and the game's observable change.
 const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
@@ -33,7 +33,7 @@ async function visit(sample){
       return route.continue();
     });
     const start=performance.now();
-    const response=await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    const response=await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
     assert.equal(response.status(),200);
     row.documentMs=Math.ceil(performance.now()-start);
     row.id=await page.locator("#player[data-world]").getAttribute("data-world");

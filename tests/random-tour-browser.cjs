@@ -141,12 +141,36 @@ async function checkRelease(browser,mobile){
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
+    const fixture=page.frameLocator("#hostedScreen iframe").frameLocator("iframe");
     const act=el=>mobile?el.tap():el.click();
+    async function nextStop(id){
+      // Hit-test the visible control in the top page. The child frame can
+      // take focus as it loads and is destroyed by the very next input.
+      const point=await next.evaluate(button=>{
+        const rect=button.getBoundingClientRect();
+        const x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+        return button.contains(document.elementFromPoint(x,y))?{x,y}:null;
+      });
+      assert(point,device+" Next world is obstructed after "+id);
+      if(mobile)await page.touchscreen.tap(point.x,point.y);
+      else await page.mouse.click(point.x,point.y);
+    }
     const key="tab-tourist.shuffle.v1."+device;
     const lap=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
     const list=()=>page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort());
+    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await page.locator("#planet canvas").waitFor();
+    assert.equal(await page.locator("#atlas").getAttribute("aria-pressed"),"true");
+    assert.equal(await page.locator("#screen iframe, #hostedScreen iframe").count(),0);
+    assert.equal(await lap(),null,"globe landing consumed a draw");
+    const destinations=await page.locator("#cities option").allTextContents();
+    assert(destinations.length>1);
+    await act(page.locator("#listView"));
+    await page.locator("#query").waitFor();
+    assert.deepEqual(await list(),expected.slice().sort(),"list and automatic trips must agree");
+    await page.goto("about:blank");
     await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
-    assert.deepEqual(await list(),expected.slice().sort(),"home and automatic trips must agree");
+    assert.deepEqual(await list(),expected.slice().sort(),"direct list and automatic trips must agree");
     assert.equal(await page.locator('[data-scope="external"],#results a[data-world]').count(),0);
     assert.equal(await page.locator('[data-scope="arcade"]').count(),0);
     await page.goto("about:blank");
@@ -159,9 +183,16 @@ async function checkRelease(browser,mobile){
     await act(page.locator("#atlas"));
     const canvas=page.locator("#planet canvas");
     await canvas.press("ArrowRight");
-    assert(await page.locator("#globeScope").isVisible());
+    assert.deepEqual(await page.locator("#cities option").allTextContents(),destinations,
+      "empty list filters must not hide globe destinations");
+    assert(await page.locator("#pinLabel").isVisible());
     assert(!["","No mapped cities"].includes(await page.locator("#pinLabel").textContent()));
-    await act(page.locator("#closeGlobe"));
+    await canvas.press("Enter");
+    await page.locator("#cityRows [data-world]").first().waitFor();
+    assert((await page.locator("#cityName").innerText()).trim());
+    await act(page.locator("#dismissCity"));
+    assert(await page.locator("#cityMenu").isHidden());
+    await act(page.locator("#listView"));
     assert.deepEqual(await list(),[],"globe changed the empty filtered result");
     await filter.fill("");
     await page.locator("#results [data-world]").first().waitFor();
@@ -181,12 +212,24 @@ async function checkRelease(browser,mobile){
         // A full navigation must preserve the same incomplete lap.
         if(i===2){
           await page.goto("about:blank");
-          await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
-        }else await act(next);
+          await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
+        }else await nextStop(seen.at(-1));
         await page.waitForFunction(previous=>document.getElementById("player").dataset.world!==previous,seen.at(-1));
       }
       const id=await selected.getAttribute("data-world");
       assert(expected.includes(id),device+" automatic stop outside the device pool: "+id);
+      // The router records a choice before its frame is ready. Verify each
+      // fixture actually rendered before moving on to the next stop.
+      if(creators.has(id)){
+        await fixture.locator('button[data-fixture="'+id+'"]').waitFor();
+        await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
+      }else{
+        await page.waitForFunction(id=>document.getElementById("loading").hidden &&
+          performance.getEntriesByName("world-ready").at(-1)?.detail?.id===id,id);
+        await page.locator("#screen iframe").waitFor();
+      }
+      assert.equal(await selected.getAttribute("data-world"),id);
+      assert(await next.isVisible(),device+" missing Next world after "+id);
       seen.push(id);
       if(i===0 || i===2 || (i+1)%expected.length===0) {
         const start=i<expected.length?0:expected.length;
@@ -342,7 +385,10 @@ async function run(browser, mobile, mirror) {
     const random=page.locator("button#randomOriginal");
     assert(await random.isVisible());
     assert.equal(Number(await page.locator("#randomCount").textContent()),ids.length);
-    assert(await page.evaluate(()=>document.querySelector("#close").getBoundingClientRect().right<=innerWidth));
+    assert(await page.locator("#tourView").evaluate(button=>{
+      const rect=button.getBoundingClientRect();
+      return rect.width>=44 && rect.height>=44 && rect.left>=0 && rect.right<=innerWidth;
+    }));
     await (mobile?random.tap():random.click());
     await page.locator("#directory").waitFor({state:"hidden"});
     const following=await selected.getAttribute("data-world");
@@ -410,7 +456,7 @@ async function checkForeground(browser) {
     await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
     assert.deepEqual(files,[],"directory opening caused preparation");
     const reserved=page.waitForRequest(req=>req.url().startsWith(origin+"/_worlds/"));
-    await page.locator("#close").click();
+    await page.locator("#tourView").click();
     await reserved;
     const standby=await page.locator("#standby[data-primed] iframe").elementHandle();
     assert(await standby.evaluate(el=>el.parentElement.inert));

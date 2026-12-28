@@ -66,6 +66,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/midnight-atlas-82df2fb": false,
       "tour-health": false,
       "world-opens": false,
       "x-views": false

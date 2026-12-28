@@ -289,7 +289,9 @@ async function play(browser, mobile, results, probe = null) {
     assert(await next.isHidden() && await frame.isHidden());
     await checkDirectory();
     if (resume) {
-      await action(page.locator("#close"));
+      const resumeControl = production && !promoting && !await page.locator("#tourView").count()
+        ? "#close" : "#tourView";
+      await action(page.locator(resumeControl));
       await page.locator("#directory").waitFor({ state: "hidden" });
       await frame.waitFor();
       assert.equal(await frame.count(), 1);
@@ -463,7 +465,7 @@ async function play(browser, mobile, results, probe = null) {
       }
       await page.goto("about:blank");
       started = performance.now();
-      await open(production && !promoting ? "#play" : "");
+      await open("#play");
     }
     if (legacy) {
       assert.equal(await page.locator("iframe").count(), 0);

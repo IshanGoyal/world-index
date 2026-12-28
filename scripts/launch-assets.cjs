@@ -10,7 +10,7 @@ const assert=require("node:assert/strict");
 const roster=["src/tour-picks.js","src/hosted-list.js","src/device-passes.js"];
 const runtime=["play/travel.js","src/creator-mirror.js"];
 const directory=["data/catalog.js","src/search.js","src/telemetry.js","src/models.js",
-  "src/hosted.js","src/ranking.js","src/places.js","src/globe.js"];
+  "src/hosted.js","src/ranking.js","src/places.js","src/globe.js","play/art.js"];
 const order=[roster[0],runtime[0],...roster.slice(1),runtime[1],"src/player.js",...directory,"play/play.js"];
 
 // Keep the entire launch roster and every external link in the first response.
@@ -26,7 +26,7 @@ function splitCatalog(source,files) {
   for(const w of catalog.worlds){
     if(keep.has(w.id))continue;
     const fields={};
-    for(const key of ["terms","place","country","multi","model","summary","controls","modes","center","added","license","imageSource","post","evidence"]){
+    for(const key of ["terms","multi","model","summary","controls","modes","added","license","post","evidence"]){
       if(Object.hasOwn(w,key)){fields[key]=w[key];delete w[key];}
     }
     if(Object.keys(fields).length)extra[w.id]=fields;

@@ -70,6 +70,7 @@ test("the initial catalog keeps every playable world intact and defers only opti
   assert(Object.keys(extra).length>100);
   for(const row of initial.worlds){
     if(ids.has(row.id))assert.equal(extra[row.id],undefined);
+    for(const key of ["place","country","center","imageSource"])assert(!Object.hasOwn(extra[row.id]||{},key));
     for(const key of Object.keys(extra[row.id]||{})){
       assert(!["id","name","url","maker","repo","phone","status","interstitial","unconfirmed","contentAdvisory"].includes(key));
     }

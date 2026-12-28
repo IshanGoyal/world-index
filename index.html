@@ -26,6 +26,7 @@
   <script src="src/ranking.js" defer></script>
   <script src="src/places.js" defer></script>
   <script src="src/globe.js" defer></script>
+  <script src="play/art.js" defer></script>
   <script src="play/play.js" defer fetchpriority="high"></script>
 </head>
 <body>
@@ -34,8 +35,14 @@
     <header>
       <button id="leave" aria-controls="directory" aria-expanded="false" aria-label="Search worlds" title="Explore worlds (Esc)">
         <span class="brandArt"><img src="play/art/brand.webp" alt="Tab Tourist" width="660" height="134"></span>
-        <span data-icon="down"></span>
+        <span class="indexLabel">Index</span><span data-icon="down"></span>
       </button>
+      <nav id="viewsNav" aria-label="Explore">
+        <button id="atlas" aria-controls="planet"><span data-icon="world"></span>Globe</button>
+        <button id="listView">List</button>
+        <button id="tourView"><span data-icon="play"></span>Tab Tour</button>
+      </nav>
+      <div id="nowPlaying"><strong id="nowTitle"></strong><span id="nowMaker"></span></div>
       <div class="controls">
         <button id="share" class="icon" aria-label="Share this world" title="Share this world" data-icon="share"></button>
         <button id="livePrev" class="icon" aria-label="Previous world" aria-keyshortcuts="Shift+Tab" title="Previous world (Shift+Tab)">
@@ -43,8 +50,8 @@
         </button>
         <button id="liveNext" title="Hold Tab to keep going" aria-keyshortcuts="Tab" aria-label="Next world"><span>Next world</span> <kbd>Tab</kbd><span data-icon="forward"></span></button>
       </div>
-      <button id="randomOriginal" hidden title="Play a random world" aria-keyshortcuts="Tab">Random <span id="randomCount" hidden></span><span data-icon="play"></span></button>
-      <button id="continueTour" hidden aria-keyshortcuts="Tab">Next world <kbd>Tab</kbd></button>
+      <button id="randomOriginal" hidden title="Play a random world" aria-keyshortcuts="Tab">Random <span id="randomCount" hidden></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.4 5-3.2M14 9.2C15.5 7.4 17 6 19 6h2m-3-3 3 3-3 3"/></svg></button>
+      <button id="continueTour" hidden aria-keyshortcuts="Tab"><span>Next world</span><span data-icon="forward"></span><kbd>Tab</kbd></button>
       <button id="close" aria-keyshortcuts="Escape" title="Return to your world (Esc)" hidden><span data-icon="play"></span>Resume <kbd>Esc</kbd></button>
     </header>
     <main>
@@ -86,6 +93,25 @@
       </dialog>
     </main>
     <section id="directory" aria-label="World directory" hidden>
+      <section id="planet" aria-label="World globe" hidden>
+        <canvas tabindex="0" aria-label="Drag to rotate. Scroll, pinch or use plus and minus to zoom. Press 0 to reset zoom or P to pause and resume rotation. Tap a city or use arrow keys and Enter to browse its worlds."></canvas>
+        <output id="pinLabel" hidden></output>
+        <select id="cities" aria-label="Find a city"></select>
+        <section id="cityMenu" aria-labelledby="cityName" tabindex="-1" hidden>
+          <div class="cityHeader">
+            <div class="cityHeading">
+              <h2 id="cityName"></h2>
+              <select id="nearby" hidden aria-label="Nearby cities"></select>
+            </div>
+            <button id="dismissCity" aria-label="Close city" data-icon="x"></button>
+          </div>
+          <div id="citySort" role="group" aria-label="Rank worlds by">
+            <button id="cityViews" title="All-time X post views">X views</button>
+            <button id="cityOpens" title="World opens in 24 hours">24h opens</button>
+          </div>
+          <div id="cityRows"></div>
+        </section>
+      </section>
       <div id="tools">
         <div id="finder">
           <div class="field">
@@ -112,20 +138,6 @@
         <button id="source" aria-pressed="false">Open source</button>
         <button id="views" class="sort" aria-pressed="true" title="All-time X post views"><span>X views</span></button>
         <button id="trending" class="sort" aria-pressed="false" title="World opens on Tab Tourist over 24 hours"><span>Trending 24h</span></button>
-        <div id="globe">
-          <button id="atlas" aria-label="Explore globe" aria-expanded="false" aria-controls="planet" data-icon="world"></button>
-          <dialog id="planet" aria-label="World globe" hidden>
-            <button id="closeGlobe" aria-label="Close globe" title="Close globe (Esc)" data-icon="x" hidden></button>
-            <canvas width="640" height="640" tabindex="0" aria-label="Choose a city with the arrow keys and press Enter to play, drag to rotate, use plus or minus to zoom, or tap a pin"></canvas>
-            <output id="pinLabel" hidden></output>
-            <span id="globeScope" hidden>Showing all mapped tour worlds</span>
-            <div class="zoomControls">
-              <button id="zoomOut" aria-label="Zoom out" title="Zoom out (−)" disabled>−</button>
-              <button id="zoomReset" aria-label="Reset globe zoom" title="Reset zoom (0)" disabled>1×</button>
-              <button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
-            </div>
-          </dialog>
-        </div>
         <button id="tune" hidden aria-expanded="false"></button>
       </div>
       <div id="filters" hidden>
@@ -136,10 +148,10 @@
         <select id="activity" aria-label="Filter by activity"></select>
       </div>
       <div id="trendSummary" hidden></div>
+      <span id="status" role="status" class="srOnly"></span>
       <div id="scroll">
         <div id="results" role="listbox" aria-label="Worlds" tabindex="-1"></div>
         <footer>
-          <span id="status" role="status"></span>
           <a href="https://github.com/IshanGoyal/world-index/tree/main/play#artwork" target="_blank" rel="noopener noreferrer">Credits</a>
           <a id="original" hidden target="_blank" rel="noopener noreferrer">Original world</a>
           <a id="credits" hidden target="_blank" rel="noopener noreferrer">Game credits</a>

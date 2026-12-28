@@ -89,7 +89,7 @@ async function check(browser, mobile) {
     assert.match(await page.locator("#dialog").innerText(),/Swingverse/);
     assert.equal(context.pages().length,1);
     await layout("Details");
-    await page.goto(root + "/", { waitUntil:"domcontentloaded" });
+    await page.goto(root + "/#play", { waitUntil:"domcontentloaded" });
     const previous = page.locator("#livePrev");
     await previous.waitFor();
     const current = page.locator("#liveTitle");
@@ -180,6 +180,7 @@ async function check(browser, mobile) {
     const onward=page.locator("#continueTour");
     assert(await onward.isVisible());
     assert(await page.locator("#close").isHidden());
+    assert.equal((await page.locator("#tourView").innerText()).trim(),"Tab Tour");
     await layout("Player");
     const [popup]=await Promise.all([page.waitForEvent("popup"),act(original)]);
     await popup.waitForLoadState();
@@ -198,7 +199,8 @@ async function check(browser, mobile) {
     // A link selected during play preserves the existing tour and the Resume action.
     await page.goto(root + "/#world=a3e543f8f832");
     await original.waitFor();
-    await act(page.locator("#close"));
+    assert.equal((await page.locator("#tourView").innerText()).trim(),"Resume tour");
+    await act(page.locator("#tourView"));
     assert.equal(await page.locator("#player").getAttribute("data-world"),selectedWorld);
     assert(await page.locator("#directory").isHidden());
     assert.deepEqual(errors,[]);

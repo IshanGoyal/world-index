@@ -63,6 +63,24 @@ test("reviewed scenes match the selected 480 × 270 thumbnails",()=>{
   }
 });
 
+test("creator previews match the exact listing, maker and published artwork credit",()=>{
+  const credits=readFileSync(path.join(__dirname,"../play/README.md"),"utf8").split("\n");
+  for(const [id,title,maker,source] of [
+    ["ef09d5ea20bb","Downhill SF","Higgsfield AI","https://downhill-sf.pages.dev/preview.jpg"],
+    ["849a5e862768","Next Stop, Lah!","Zayne Zhang","github.com/zeyu2001/busdriver.sg/blob/main/public/card.jpg"],
+    ["010f1151ce71","Tel Aviv, Alive","Tamir","tlv-alive-d26qt.spiritt.app/a/still.c5532718/wide.webp"],
+    ["949c4bf69c9a","Second Melbourne","Bryce Adams and Oomba","second.melbourne/assets/second-melbourne-yarra.jpg"],
+    ["a3e543f8f832","Manhattan","Blendi","cdn.patch.gg/media/levels/fb/8c/"]
+  ]){
+    const world=catalog.worlds.find(w=>w.id===id);
+    assert.equal(world.name,title);
+    assert.equal(world.maker,maker);
+    assert.equal(art.path(world,catalog.featured),"play/art/"+id+".webp");
+    const credit=credits.find(line=>line.startsWith("- ["+title+"]") && line.includes(source));
+    assert(credit && credit.replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").includes("by "+maker),title);
+  }
+});
+
 test("unreviewed games have no stand-in and the bay header stays separate",()=>{
   assert.equal(art.path({id:"000000000000"},[]),"");
   assert.equal(art.path({id:"../bad"},[]),"");

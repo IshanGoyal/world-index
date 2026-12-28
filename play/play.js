@@ -99,7 +99,10 @@
       }
       delete catalog.details;
       search=makeSearch();
-      if(ranking==="opens" || originalRoute){
+      if(!$("planet").hidden){
+        rendered=false;
+        updatePlaces();
+      }else if(ranking==="opens" || originalRoute){
         rendered=false;
         if(!dir.hidden){
           const top=scroll.scrollTop;
@@ -210,17 +213,102 @@
   document.addEventListener("focusin",dismissPicker);
   const visits=WorldRanking.create();
   const mappable=w=>!unavailable(w) && !w.interstitial && !w.contentAdvisory;
-  const mappedTour=w=>mappable(w) && inTour(w);
-  const globe=WorldGlobe.create($,world=>{
-    // Use the same launch checks and link behavior as the directory row.
-    const row=results.querySelector('[data-world="'+world.id+'"]');
-    if(row)row.click();
-    else if(mappedTour(world))visit(world.id);
-  },choices=>{
-    const local=choices.filter(playable);
-    return (coarse.matches && local.find(scopes.touch)) || local[0] ||
-      (coarse.matches && choices.find(scopes.touch)) || choices[0];
+  let city,cityMode="total";
+  const cityRows=$("cityRows");
+  cityRows.addEventListener("error",event=>{
+    if(event.target.matches?.("img.cityThumb"))event.target.remove();
+  },true);
+  const here=w=>playable(w) && !failedHere.has(w.id) && Travel.qualified(w.id,coarse.matches);
+  const counts=new Intl.NumberFormat("en-US");
+  const cleanNote=text=>text.replace(/\s*[·—]\s*/g,", ");
+  function metric(w,mode){
+    const n=visits.count(w,mode);
+    const description=plain(cleanNote(visits.description(w,mode)));
+    const value=n==null?"":counts.format(n);
+    const label=n==null?description:value+(mode==="opens"?" opens in 24 hours":" X views");
+    return `<span class="metric" title="${description}" aria-label="${label}">${value}</span>`;
+  }
+  function action(local){
+    const label=local?"Play here":"Open creator site in a new tab";
+    return `<span class="action" title="${label}">${svg(local?"play":"out")}<span class="srOnly">${label}</span></span>`;
+  }
+  function worldName(w){
+    const credit=w.maker && w.maker!==w.name?`<small>${plain(w.maker)}</small>`:"";
+    return `<span class="meta"><strong>${plain(w.name)}</strong>${credit}</span>`;
+  }
+  function renderCity(){
+    if(!city)return;
+    const items=city.worlds.slice();
+    const views=items.some(w=>visits.count(w,"total")!=null);
+    const opens=items.some(w=>visits.count(w,"opens")!=null);
+    // An empty activity snapshot supplies a zero for every world. In a city
+    // without view data, that leaves nothing to compare.
+    const ranked=items.length>1 && (views || items.some(w=>visits.count(w,"opens")>0));
+    const mode=views===opens?cityMode:views?"total":"opens";
+    $("cityName").textContent=city.name;
+    $("citySort").hidden=!ranked;
+    $("cityViews").disabled=!views;
+    $("cityOpens").disabled=!opens;
+    $("cityOpens").title=cleanNote(visits.note("opens"));
+    $("cityViews").setAttribute("aria-pressed",String(mode==="total"));
+    $("cityOpens").setAttribute("aria-pressed",String(mode==="opens"));
+    if(ranked)visits.sort(items,mode,false);
+    const focused=document.activeElement?.closest?.("#cityRows [data-world]")?.dataset.world;
+    cityRows.innerHTML=items.map(w=>{
+      const local=here(w);
+      const tag=local?"button":"a";
+      const attrs=local?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
+      const cover=TourArt.path(w,catalog.featured || []);
+      const thumb=cover?`<img class="cityThumb" src="${plain(cover)}" alt="" loading="lazy" decoding="async">`:"";
+      return `<${tag} ${attrs} data-world="${w.id}">
+        ${thumb}${worldName(w)}${ranked?metric(w,mode):""}${action(local)}
+      </${tag}>`;
+    }).join("");
+    if(focused)cityRows.querySelector('[data-world="'+focused+'"]')?.focus({preventScroll:true});
+  }
+  const globe=WorldGlobe.create($,place=>{
+    const changed=city?.id!==place?.id;
+    city=place;
+    $("cityMenu").hidden=!city;
+    renderCity();
+    if(city && changed){
+      cityRows.scrollTop=0;
+      if(document.activeElement!==$("nearby"))$("cityMenu").focus({preventScroll:true});
+    }
   });
+  for(const [id,mode] of [["cityViews","total"],["cityOpens","opens"]]){
+    $(id).onclick=()=>{cityMode=mode;renderCity();cityRows.scrollTop=0;};
+  }
+  cityRows.onclick=e=>{
+    const target=e.target.closest("[data-world]");
+    if(!target)return;
+    const w=byId.get(target.dataset.world);
+    if(target.tagName==="A"){
+      window.TourStats?.open(w.id);
+      offerReturn(e);
+    }else if(!here(w) || !visit(w.id)){
+      renderCity();
+      notice("Availability changed. Choose again.");
+    }
+  };
+  function showGlobe(){
+    closePicker();
+    if(dir.hidden)setMenu(true,true,true);
+    else if($("planet").hidden)savedTop=scroll.scrollTop;
+    updatePlaces();
+    dir.classList.add("mapping");
+    $("atlas").setAttribute("aria-pressed","true");
+    $("listView").setAttribute("aria-pressed","false");
+    globe.open();
+    $("planet").querySelector("canvas").focus({preventScroll:true});
+  }
+  function updatePlaces(){
+    globe.update(worlds.filter(w=>mappable(w) && !w.unconfirmed && /^https:\/\//.test(w.url) &&
+      (catalogById.has(w.id) || hosted.has(w.id))));
+  }
+  $("atlas").onclick=showGlobe;
+  $("listView").onclick=()=>setMenu(true);
+  $("tourView").onclick=()=>setMenu(false);
   const sorts=[[$("views"),"total","X post views"],[$("trending"),"opens","Trending by world opens over 24 hours"]];
   let ranking="total", explicitSort=false;
   source.onclick=()=>{
@@ -240,21 +328,16 @@
       button.setAttribute("aria-label",label);
     }
   }
-  function tile(w,i,n,rank) {
+  function tile(w,i,rank) {
     const internal=ranking==="opens" ? inTour(w) : playable(w);
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const city=w.country && w.place!==w.name ? w.place : "";
-    const caption=[city,w.maker].filter(Boolean).map(plain).join('<span class="separator">·</span>');
-    const metric=n==null?(ranking==="opens" || visits.ready()?"—":""):n.toLocaleString();
-    const measurement=visits.description(w,ranking);
     const hint=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
       (coarse.matches && !scopes.touch(w) ? w.phone==="desktop"?"Desktop only":"Touch unverified":"");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="entry" role="option" ${hint?`title="${plain(hint)}"`:""}>
-      <span class="rank">${rank}</span>
-      <span class="meta"><strong>${plain(w.name)}</strong><small>${caption}</small></span>
-      <span class="metric" title="${plain(measurement)}"${n==null && ranking!=="opens"?' aria-label="X views unavailable"':""}>${metric}</span>
-      <span class="action" aria-label="${internal?"Play here":"Open in new tab"}">${svg(internal?"play":"out")}</span>
+      <span class="rank">${rank}</span>${worldName(w)}
+      <span class="location">${plain(city)}</span>${metric(w,ranking)}${action(internal)}
     </${tag}>`;
   }
   function resumable(){
@@ -309,19 +392,18 @@
     let rank="", previous;
     if(count)results.innerHTML=rows.map((w,i)=>{
       const n=visits.count(w,ranking);
-      if(n!==previous)rank=n==null || ranking==="match"?"":(i+1)+".";
+      if(n!==previous)rank=n==null || ranking==="match"?"":i+1;
       previous=n;
-      return tile(w,i,n,rank);
+      return tile(w,i,rank);
     }).join("");
     else results.innerHTML='<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
     markCurrent();
-    globe.update(rows.filter(mappable),()=>worlds.filter(mappedTour));
     $("trendSummary").hidden=ranking!=="opens";
     if(ranking==="opens"){
       $("trendSummary").innerHTML="<span>"+count+(count===1?" world":" worlds")+
-        "</span><span>"+plain(visits.note(ranking))+"</span>";
+        "</span><span>"+plain(cleanNote(visits.note(ranking)))+"</span>";
     }
-    $("status").textContent=count+(count===1?" world":" worlds")+" · "+visits.note(ranking,rows);
+    $("status").textContent=count+(count===1?" world":" worlds")+", "+cleanNote(visits.note(ranking,rows));
     const matches=$("playHereMatches");
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
     $("playHereCount").hidden=!matches.hidden;
@@ -331,6 +413,11 @@
     rendered=true;
   }
   function render(refining=false) {
+    if(!$("planet").hidden){
+      rendered=false;
+      updatePlaces();
+      return;
+    }
     syncModel();
     updateSort();
     const before=rows;
@@ -484,7 +571,7 @@
     rendered=false;
     setMenu(true);
   };
-  function setMenu(open,resume=true) {
+  function setMenu(open,resume=true,mapping=false) {
     closePicker();
     if(!open && resume && !active)return continueTrip();
     if(!open || dir.hidden)onward.hidden=true;
@@ -503,6 +590,10 @@
     }
     document.querySelector(".controls").hidden=open;
     globe.close();
+    dir.classList.remove("mapping");
+    $("atlas").setAttribute("aria-pressed","false");
+    $("listView").setAttribute("aria-pressed","true");
+    $("tourView").innerHTML=svg("play")+(active?"Resume tour":"Tab Tour");
     if(!open && !dir.hidden)savedTop=scroll.scrollTop;
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
@@ -525,6 +616,7 @@
       return;
     }
     if(document.pointerLockElement)document.exitPointerLock?.();
+    if(mapping)return;
     $("filters").hidden=$("tune").getAttribute("aria-expanded")!=="true";
     if(!rendered)render();
     else markCurrent();
@@ -548,6 +640,8 @@
       // Pick once now. A later Tab uses this same reservation unless approval changes.
       reserve();
       $("player").dataset.world=w.id;
+      $("nowTitle").textContent=w.name;
+      $("nowMaker").textContent=w.maker || "";
       $("credits").hidden=hosted.open;
       const shared = [...ids,...hosted.ids(),...(active ? [active.id] : [])];
       const address=Travel.address(location.href,w.id,!active,shared);
@@ -630,7 +724,7 @@
     if(!hosted.start(id))return false;
     changed(w,action,false,inputAt);
     $("liveTitle").textContent=w.name;
-    $("liveMaker").textContent=w.place+" · "+w.maker;
+    $("liveMaker").textContent=w.maker || "";
     $("liveHint").textContent=$("hostedHint").textContent;
     $("original").href=w.url;
     $("original").setAttribute("aria-label","Open "+w.name+" in a new tab");
@@ -667,7 +761,7 @@
       try {performance.measure("world-ready",{start:Math.max(0,performance.now()-timing.total),detail:{id:w.id,...timing}});} catch {}
     }
   });
-  if(typeof TourOpening!=="undefined" && TourOpening && (!location.hash || location.hash==="#play"))
+  if(typeof TourOpening!=="undefined" && TourOpening && location.hash==="#play")
     trip.peek(TourOpening.sample);
   $("leave").onclick=()=>setMenu(dir.hidden);
   $("close").onclick=()=>setMenu(false);
@@ -720,7 +814,7 @@
   function hint(id) {
     if(id!==active?.id && hosted.has(id))hosted.prepare(id);
   }
-  results.addEventListener("pointerdown",e=>{
+  for(const list of [results,cityRows])list.addEventListener("pointerdown",e=>{
     if(e.button===0 && e.pointerType!=="touch" && !dir.hidden)
       hint(e.target.closest("button[data-world]")?.dataset.world);
   });
@@ -775,7 +869,7 @@
   document.addEventListener("keydown",e=>{
     if(typing(e))return;
     if(e.key==="/" && !dir.hidden && e.target!==input && !e.metaKey && !e.ctrlKey){
-      e.preventDefault();input.select();
+      e.preventDefault();if(!$("planet").hidden)setMenu(true);input.select();
     }
     if(!dir.hidden || !$("copy").hidden){
       if(e.key==="Tab" && e.target===onward && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey){
@@ -787,7 +881,8 @@
         e.preventDefault();
         if(!e.repeat){
           if(!$("copy").hidden)$("closeCopy").click();
-          else if(!$("planet").hidden){globe.close();$("atlas").focus();}
+          else if(!$("cityMenu").hidden)globe.dismiss();
+          else if(!$("planet").hidden)setMenu(true);
           else if(input.value){$("reset").click();}
           else setMenu(false);
         }
@@ -873,7 +968,7 @@
   // Defer a reorder while someone is browsing or focused on a result.
   // A changed snapshot only triggers one callback, even on subsequent polls.
   function applyReadings(){
-    if(!rendered && !dir.hidden && scroll.scrollTop<=0 && !results.contains?.(document.activeElement))render();
+    if(!rendered && !dir.hidden && $("planet").hidden && scroll.scrollTop<=0 && !results.contains?.(document.activeElement))render();
   }
   scroll.addEventListener("scroll",applyReadings,{passive:true});
   results.addEventListener("focusout",()=>queueMicrotask(applyReadings));
@@ -881,12 +976,13 @@
   setInterval(refreshVisits,60000);
   document.addEventListener("visibilitychange",refreshVisits);
   let opening;
-  const autoPlay=!location.hash || location.hash==="#play";
+  const autoPlay=location.hash==="#play";
   function openInitialRoute(){
     if(location.hash==="#play")history.replaceState(null,"",location.pathname+location.search);
     opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
     if(directoryLink() || originalFromLink())return;
-    if(hosted.has(opening))visit(opening);
+    if(!opening && !autoPlay && !location.hash){player.park();showGlobe();}
+    else if(hosted.has(opening))visit(opening);
     else if(opening || (autoPlay && (autoPins().length || creatorPool().length)))player.start(opening);
     else {player.park();setMenu(true);}
   }
@@ -907,12 +1003,14 @@
   function refreshVisits(){
     if(document.hidden || dir.hidden)return;
     visits.refreshActivity(()=>{
+      renderCity();
       if(ranking==="opens"){
         rendered=false;
         applyReadings();
       }
     });
     visits.refresh(()=>{
+      renderCity();
       if(ranking==="opens")return;
       rendered=false;
       applyReadings();

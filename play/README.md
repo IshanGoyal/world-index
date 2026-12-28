@@ -110,6 +110,14 @@ The directory uses small crops of creator screenshots, game captures and promoti
 - [Sweep SF](https://github.com/aigameshq/awesome-astra-games/blob/81add0e0325396849a9c572b5b1b6cc704074787/docs/shots/sweep-sf.webp) by Nicolas Grenié. Opening view via Awesome Astra Games.
 - [San Francisco: The Game](https://zadely.com/covers/san-francisco-the-game.webp) by Thijs Simonian. Cover from Zadely.
 
+### December 28 directory previews
+
+These thumbnails link to the creators' own projects. The images remain credited to their publishers. Directory artwork does not change a world's play or device review.
+
+- [Downhill SF](https://downhill-sf.pages.dev/) by [Higgsfield AI](https://x.com/higgsfield_ai/status/2136478641848463818). [Official preview](https://downhill-sf.pages.dev/preview.jpg) from the [web release](https://x.com/higgsfield_ai/status/2136479456198037692).
+- [Tel Aviv, Alive](https://tlv-alive-d26qt.spiritt.app/) by [Tamir](https://x.com/TamirSPIRITT/status/2135855471290351939). [Opening aerial view](https://tlv-alive-d26qt.spiritt.app/a/still.c5532718/wide.webp).
+- [Manhattan](https://patch.gg/games/blendi/manhattan) by [Blendi](https://patch.gg/@blendi). [Illustrated cover](https://cdn.patch.gg/media/levels/fb/8c/fb8c1f0cc99c58d425b51aa270eb7fad4d42e247995e83a96cc056e7de14ac2b/480.webp) from the creator's Patch listing.
+
 ### December 26 scene captures
 
 These four 480 × 270 captures retain the games' original frames and on-screen credits. All four use map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
@@ -360,7 +368,7 @@ Images are frames captured in play or gameplay screenshots from the linked game 
 - [Multiworlds](https://multiroads.vercel.app/multiworlds/) by Abhinav Pullela. In-game capture.
 - [Nacre](https://ainthropos.itch.io/nacre) by Ainthropos. [Published screenshot](https://img.itch.zone/aW1hZ2UvNTQ3ODY0MS8zMzA5Mjk3NC5qcGc=/original/%2BS10xg.jpg).
 - [Neon Tennis](https://djai32521.github.io/Neon_Tennis/) by DigitalJoyAI. [Published screenshot](https://raw.githubusercontent.com/djai32521/Neon_Tennis/HEAD/docs/game_ko.png).
-- [Next Stop, Lah!](https://busdriver.sg/) by Zayne Zhang. [Published screenshot](https://busdriver.sg/card.jpg).
+- [Next Stop, Lah!](https://busdriver.sg/) by Zayne Zhang. [Published screenshot](https://busdriver.sg/card.jpg). [Project share image](https://github.com/zeyu2001/busdriver.sg/blob/main/public/card.jpg). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Project credits](https://github.com/zeyu2001/busdriver.sg#credits).
 - [NK GTA](https://nkgta.0sk.ar) by oskarrough. In-game capture.
 - [Noosa Heads in 3D](https://noosa.tongesy.com/) by Scott Tonges. [Published screenshot](https://noosa.tongesy.com/f/602ec936529a5266.jpg).
 - [Notre Damn](https://cathedral-walk.openai.chatgpt.site/) by Thomas Ricouard, OpenAI. [Published screenshot](https://developers.openai.com/showcase/notre-damn/first-nave.webp).
@@ -391,7 +399,7 @@ Images are frames captured in play or gameplay screenshots from the linked game 
 - [Salt Spring World](https://saltspring.world/) by Antoine Meunier. [Published screenshot](https://saltspring.world/salt-spring-world.jpg).
 - [Santa Sleigh Delivery](https://harpreetsahota204.github.io/xmas_game/) by harpreetsahota204. In-game capture.
 - [Santísima Trinidad](https://playtierrafirme.com/trinidad/) by u/bimbimejia93. In-game capture.
-- [Second Melbourne](https://second.melbourne/) by Bryce Adams and Oomba. [Published screenshot](https://second.melbourne/assets/second-melbourne-yarra.jpg).
+- [Second Melbourne](https://second.melbourne/) by [Bryce Adams](https://x.com/bryceadams/status/2134554577047618034) and Oomba. [Yarra share image](https://second.melbourne/assets/second-melbourne-yarra.jpg). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Full data and asset credits](https://second.melbourne/credits.html).
 - [Sevilla Sim](https://rnachoc.github.io/sevilla-sim/) by rnachoc. [Published screenshot](https://github.com/zz85/slop-cities/blob/gh-pages/screenshots/seville.jpg).
 - [Shadow Protocol](https://shadow-protocolnt23.vercel.app/) by Nalin Tuscano. In-game capture.
 - [Shanghai Roam](https://shanghai.datiaomao.com/) by YakirLove. [Published screenshot](https://raw.githubusercontent.com/YakirLove/ShangHai/HEAD/docs/acceptance/0.2.0/screenshots/V1-golden.png).

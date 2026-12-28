@@ -1927,7 +1927,7 @@ test("Street initial Free Dig state is reused only by its own first button", () 
 test("an early verified opener issues one request and keeps transfer time in the cold sample", async () => {
   for (const direct of [true,false]) {
     let draws=0,timing;
-    const h=host({site:"http://127.0.0.1:8023",boot:{hash:direct?"#world=two":""},
+    const h=host({site:"http://127.0.0.1:8023",boot:{hash:direct?"#world=two":"#play"},
       random:()=>{draws++;return 0.4},preview:true,prepare:true,onReady:(w,t)=>timing=t});
     assert.equal(h.requests.length,1);
     assert(!h.screen.frame);
@@ -1950,12 +1950,13 @@ test("an early verified opener issues one request and keeps transfer time in the
 test("the opener respects catalog redirects, health changes and cancellation", async () => {
   const site="http://127.0.0.1:8023";
   assert.equal(host({site,preview:true,boot:{hash:"#map"}}).requests.length,0);
+  assert.equal(host({site,preview:true,boot:{hash:""}}).requests.length,0,"globe must not preload a game");
   const h=host({site,boot:{hash:"#world=two"},preview:true});
   h.player.start("two");
   h.player.advance();
   assert(h.requests[0].signal.aborted);
   assert.equal(h.requests.length,2);
-  const paused=host({site:"https://tabtourist.com",random:()=>0,boot:{},preview:true});
+  const paused=host({site:"https://tabtourist.com",random:()=>0,boot:{hash:"#play"},preview:true});
   assert.equal(paused.requests.length,2);
   paused.requests[0].resolve({ok:true,json:async()=>({paused:["one"],manual:[]})});
   await paused.api.healthReady;
@@ -1983,7 +1984,7 @@ test("machine adapters keep shader selection paired with the original material d
 
 test("preparing an opener preserves the shuffle cycle and honors last-minute changes in another tab", () => {
   const key="tab-tourist.openers.v1", localStorage=store();
-  const settings={site:"http://127.0.0.1:8023",boot:{},preview:true,random:()=>0,localStorage};
+  const settings={site:"http://127.0.0.1:8023",boot:{hash:"#play"},preview:true,random:()=>0,localStorage};
   const first=host(settings);
   assert.equal(localStorage.getItem(key),null);
   first.player.start();
@@ -2627,6 +2628,6 @@ test("only an exact creator link or the selected creator draw can request an ear
   for(const hash of ["","#play","#world=creator","#world=unknown","#directory","#map"]){
     const mirror=[];
     host({site:"http://127.0.0.1:8023",boot:{hash,mirror},preview:true});
-    assert.deepEqual(mirror,["","#play","#world=creator"].includes(hash)?["creator"]:[],hash);
+    assert.deepEqual(mirror,["#play","#world=creator"].includes(hash)?["creator"]:[],hash);
   }
 });
