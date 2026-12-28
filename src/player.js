@@ -1503,7 +1503,7 @@ const LiveTour = (() => {
     const available = lineup.filter(g => !g.disabled);
     const id = travel.sharedId(available.map(g=>g.id), location.hash, location.pathname);
     if (!available.length) return;
-    if (!id && location.hash && location.hash!=="#play") {
+    if (!id && location.hash!=="#play") {
       if(typeof HostedList!=="undefined" && typeof CreatorMirror!=="undefined"){
         const shared=travel.sharedId(HostedList.map(g=>g.id),location.hash);
         if(shared)CreatorMirror.prime?.(shared);

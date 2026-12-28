@@ -141,6 +141,7 @@ async function checkRelease(browser,mobile){
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
+    const fixture=page.frameLocator("#hostedScreen iframe").frameLocator("iframe");
     const act=el=>mobile?el.tap():el.click();
     const key="tab-tourist.shuffle.v1."+device;
     const lap=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
@@ -205,6 +206,17 @@ async function checkRelease(browser,mobile){
       }
       const id=await selected.getAttribute("data-world");
       assert(expected.includes(id),device+" automatic stop outside the device pool: "+id);
+      // The router records a choice before its frame is ready. Verify each
+      // fixture actually rendered before moving on to the next stop.
+      if(creators.has(id)){
+        await fixture.locator('button[data-fixture="'+id+'"]').waitFor();
+      }else{
+        await page.waitForFunction(id=>document.getElementById("loading").hidden &&
+          performance.getEntriesByName("world-ready").at(-1)?.detail?.id===id,id);
+        await page.locator("#screen iframe").waitFor();
+      }
+      assert.equal(await selected.getAttribute("data-world"),id);
+      assert(await next.isVisible(),device+" missing Next world after "+id);
       seen.push(id);
       if(i===0 || i===2 || (i+1)%expected.length===0) {
         const start=i<expected.length?0:expected.length;
