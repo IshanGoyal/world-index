@@ -1445,7 +1445,7 @@ const LiveTour = (() => {
     if (!localMirror || document.hidden || travel.catalogRoute(location.hash)) return;
     const available = lineup.filter(g => !g.disabled);
     const id = travel.sharedId(available.map(g=>g.id), location.hash, location.pathname);
-    if (!available.length || (!id && /^#world=/.test(location.hash))) return;
+    if (!available.length || (!id && location.hash && location.hash!=="#play")) return;
     // Creator entries can influence the draw but can never supply an asset
     // URL. Only a selected, reviewed pin can start this early request.
     const phone=window.matchMedia?.("(pointer: coarse)").matches===true;

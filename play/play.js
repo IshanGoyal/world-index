@@ -403,8 +403,10 @@
     document.addEventListener("visibilitychange",()=>retrieveReviews());
     const aged=HostedPlayer.approvals.some(a=>Travel.isFeatured(a.id,coarse.matches)&&
       Date.now()>=HostedPlayer.validity(a).expires);
-    const check=retrieveReviews(true);
-    if(aged)initialReview=check.finally(()=>{initialReview=undefined;});
+    // A current tour has no dependency on the next review snapshot.
+    // Keep the synchronous eligibility gate for already-expired entries.
+    if(aged)initialReview=retrieveReviews(true).finally(()=>{initialReview=undefined;});
+    else refreshTimer=setTimeout(()=>retrieveReviews(),4000);
   }
   refreshReviews();
   // Random and Tab advance one in-page trip. Old creator links still
@@ -484,7 +486,7 @@
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
     syncBrowsing();
-    if(open)offerRandom();
+    if(open){offerRandom();refreshVisits();}
     document.querySelector("main").inert=open;
     if(!open){
       clearDirectoryLink();
@@ -514,10 +516,12 @@
     $("notice").hidden=false;
     timer=setTimeout(()=>$("notice").hidden=true,1800);
   }
-  function changed(w,action,primed){
+  function changed(w,action,primed,inputAt){
       const source=action==="next"?"shuffle":action==="previous"?"back":action==="retry"?"retry":
-        !active ? (opening?"shared":"home") : "directory";
-      window.TourStats?.stop?.(w.id,hosted.open?"creator":"pin",action,source);
+        !active && opening ? "shared" : !active && autoPlay ? "home" : "directory";
+      window.TourStats?.stop?.(w.id,hosted.open?"creator":"pin",action,source,{
+        history:source==="home" ? trip.history() : undefined, inputAt
+      });
       syncBrowsing();
       trip.arrive(w.id,action);
       // Pick once now. A later Tab uses this same reservation unless approval changes.
@@ -603,7 +607,7 @@
     }
     player.park();
     if(!hosted.start(id))return false;
-    changed(w,action,false);
+    changed(w,action,false,inputAt);
     $("liveTitle").textContent=w.name;
     $("liveMaker").textContent=w.place+" · "+w.maker;
     $("liveHint").textContent=$("hostedHint").textContent;
@@ -854,8 +858,7 @@
   }
   scroll.addEventListener("scroll",applyReadings,{passive:true});
   results.addEventListener("focusout",()=>queueMicrotask(applyReadings));
-  // Start readings even when a direct directory link returns early.
-  refreshVisits();
+  // Rankings are only visible while browsing. Opening search refreshes them immediately.
   setInterval(refreshVisits,60000);
   document.addEventListener("visibilitychange",refreshVisits);
   let opening;
@@ -883,7 +886,7 @@
     });
   }else openInitialRoute();
   function refreshVisits(){
-    if(document.hidden)return;
+    if(document.hidden || dir.hidden)return;
     visits.refreshActivity(()=>{
       if(ranking==="opens"){
         rendered=false;

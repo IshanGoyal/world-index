@@ -41,6 +41,12 @@ async function play(browser, mobile, results, probe = null) {
     const url = new URL(req.url());
     // The health monitor must exercise every pin, even one quarantined
     // from shuffle. The separate release lap uses the real device policy.
+    if (url.origin===new URL(base).origin && /^\/src\/[0-9a-f]{32}\/roster\.js$/.test(url.pathname)) {
+      const ids=require("../src/player.js").lineup.filter(p=>!p.disabled).map(p=>p.id);
+      const policy=Object.fromEntries(ids.map(id=>[id,"pin"]));
+      return route.fulfill({contentType:"text/javascript",body:"const HostedList=[], TourPicks="+
+        JSON.stringify({desktop:ids,touch:ids,arcade:[]})+", DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"});
+    }
     if (url.origin===new URL(base).origin && url.pathname==="/src/tour-picks.js") {
       const ids=require("../src/player.js").lineup.filter(p=>!p.disabled).map(p=>p.id);
       return route.fulfill({contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:ids,touch:ids,arcade:[]})+";"});

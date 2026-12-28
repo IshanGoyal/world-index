@@ -47,6 +47,7 @@ test("one sanitized page view per document and sampled performance", () => {
   run();
   assert.deepEqual(scripts.map((s) => s.src),
     ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"]);
+  assert(scripts.every(s=>s.fetchPriority==="low"));
   assert.equal(scripts[0].dataset.disableAutoTrack, "1");
   assert.equal(scripts[1].dataset.softNavs, "false");
   for (const q of [window.vaq, window.siq]) {
@@ -387,4 +388,106 @@ test("creator frame timing distinguishes shell reuse and homepage time without i
     ["shell","shuffle","under_100ms",undefined]
   ]);
   assert.equal(events("world_result").length,0);
+});
+
+test("opening cohorts persist through ten unique stops without recording saved IDs",()=>{
+  const hosted=Array.from({length:10},(_,i)=>({id:"w"+i,name:"Guest "+i}));
+  for(const [source,history,expected] of [
+    ["home","saved","saved"],["home","empty","empty"],["home","private","unknown"],
+    ["shared","saved","shared"],["directory","private","directory"],
+  ]){
+    const {clock,stats,events,window}=visit({hosted});
+    stats.stop("w0","creator","start",source,{history});
+    clock.now=465;
+    stats.frame("w0",93,"external");
+    for(let i=1;i<10;i++)
+      stats.stop("w"+i,"creator","next","shuffle",{history:"private"});
+    const stops=events("tour_stop");
+    assert(stops.every(s=>s.entry===expected));
+    assert.deepEqual(stops.filter(s=>s.milestone).map(s=>s.milestone),["1","2","5","10"]);
+    const [frame]=events("creator_frame_load");
+    assert.equal(frame.entry,source==="home"?expected:undefined);
+    assert(!JSON.stringify(window.vaq).includes("private"));
+  }
+});
+
+test("Next timing starts at the action and ends only on its first uninterrupted frame",()=>{
+  const {clock,stats,events,listeners,document}=visit();
+  clock.now=250;
+  stats.stop("demo","creator","next","shuffle",{inputAt:123.5});
+  clock.now=302;
+  stats.frame("demo",39,"shell");
+  stats.frame("demo",49,"external");
+  stats.creatorStatus("demo","retry");
+  stats.frame("demo",67,"cached");
+  stats.stop("elsewhere","creator","next","shuffle",{inputAt:300});
+  clock.now=350;
+  stats.browse(true);
+  clock.now=3500;
+  stats.browse(false);
+  stats.frame("elsewhere",1000);
+  stats.stop("demo","creator","next","shuffle",{inputAt:3500});
+  document.hidden=true;
+  listeners.visibilitychange();
+  document.hidden=false;
+  listeners.visibilitychange();
+  stats.frame("demo",55);
+  for(const inputAt of [undefined,NaN,Infinity,-1,4000,"private"]){
+    stats.stop("elsewhere","creator","next","shuffle",{inputAt});
+    stats.frame("elsewhere",50);
+  }
+  const [first,...later]=events("creator_frame_load");
+  assert.equal(first.frameTime,"under_100ms");
+  assert.equal(first.nextFrame,"100-200ms");
+  assert(later.every(r=>r.nextFrame===undefined));
+  assert(!/private|123\.5/.test(JSON.stringify(first)));
+  assert.equal(events("world_result").length,0);
+});
+
+test("homepage timings omit interrupted openings and distinguish the pinned path",()=>{
+  for(const type of ["creator","pin"]){
+    for(const interrupted of [true,false]){
+      const {clock,stats,events,listeners}=visit();
+      stats.stop("demo",type,"start","home",{history:"saved"});
+      if(interrupted){
+        listeners.pagehide({persisted:true});
+        listeners.pageshow({persisted:true});
+      }
+      clock.now=620;
+      if(type==="creator"){
+        stats.frame("demo",170);
+        assert.equal(events("creator_frame_load")[0].homeFrame,interrupted?undefined:"500ms-1s");
+      }else{
+        stats.result("demo","ready",620,{path:"cached",action:"start",download:0,graphics:130});
+        const [result]=events("world_result");
+        assert.equal(result.entry,interrupted?"interrupted":"saved");
+        assert.equal(result.switchTime,"500ms-1s");
+      }
+    }
+  }
+});
+
+test("post-signal exposure excludes loading, hidden time, failed retries and late responses",()=>{
+  const {clock,stats,events}=visit();
+  stats.stop("demo","creator","start","home");
+  clock.now=4500;
+  stats.stop("elsewhere","pin","next","shuffle");
+  stats.frame("demo",4200);
+  stats.result("elsewhere","ready",2900);
+  stats.browse(true);
+  clock.now+=12000;
+  stats.browse(false);
+  clock.now+=1500;
+  stats.stop("demo","creator","next","shuffle");
+  stats.frame("demo",20);
+  clock.now+=3800;
+  stats.frame("demo",40);
+  stats.stop("elsewhere","creator","next","shuffle");
+  stats.frame("elsewhere",10);
+  stats.creatorStatus("elsewhere","retry");
+  stats.stop("demo","pin","next","shuffle");
+  assert.deepEqual(events("tour_exit").map(s=>[s.source,s.signal,s.afterSignal]),[
+    ["home","none",undefined],["shuffle","ready","under_2s"],
+    ["shuffle","frame","2-10s"],["retry","none",undefined]
+  ]);
 });

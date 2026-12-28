@@ -17,6 +17,7 @@
     window[key]("beforeSend", clean);
     const script = document.createElement("script");
     script.async = true;
+    script.fetchPriority = "low";
     script.src = "/_vercel/" + path + "/script.js";
     script.referrerPolicy = "no-referrer";
     Object.assign(script.dataset, { route: "/", path: "/" }, options);
@@ -71,21 +72,33 @@
   // Exposure includes loading. Never bridge an input interval across a
   // hidden page, a trip to the directory or a back/forward cache restore.
   const seen = new Set();
-  let stop, browsing = false, suspended = false;
+  // Lap presence describes this device's opening context. It does not
+  // identify a visitor or prove whether game assets are in the HTTP cache.
+  let stop, entry, browsing = false, suspended = false;
+  let homeInterrupted = !!document.hidden;
   function updateClock() {
+    const paused = browsing || document.hidden || suspended;
+    if (paused) homeInterrupted = true;
     if (!stop) return;
     const now = performance.now();
     if (stop.since != null) stop.ms += Math.max(0, now - stop.since);
-    stop.since = browsing || document.hidden || suspended ? null : now;
-    if (stop.since == null) stop.lastInput = null;
+    stop.since = paused ? null : now;
+    if (paused) {
+      stop.lastInput = null;
+      stop.interrupted = true;
+    }
   }
   function leave(reason) {
     if (!stop) return;
     updateClock();
-    const {world, kind, ms, signal, readyAt, firstInput, activeMs} = stop;
+    const {world, kind, ms, signal, readyAt, firstInput, activeMs, frameAt, source} = stop;
     stop = null;
-    const event = {world, kind, reason, visible:duration(ms), signal,
+    const event = {world, kind, reason, visible:duration(ms), signal, source,
       quickSkip:reason === "shuffle" && ms < 4000};
+    // Preserve exits during loading, which have no successful timing event.
+    // A frame is only a document load, even when the visitor stays.
+    const observed = readyAt ?? frameAt;
+    if (observed != null) event.afterSignal = duration(ms - observed);
     if (readyAt != null) {
       event.active = firstInput == null ? "none" : duration(activeMs);
       if (firstInput != null) event.firstInput = latency(firstInput - readyAt);
@@ -103,15 +116,19 @@
     updateClock();
   });
   window.TourStats = Object.freeze({
-    stop(world, kind, action, source) {
+    stop(world, kind, action, source, context = {}) {
       if (!titles.has(world) || !actions.has(action) || !["pin","creator"].includes(kind) ||
           !["home","shared","directory","shuffle","back","retry"].includes(source)) return;
       leave(source);
       const fresh = !seen.has(world);
       seen.add(world);
+      entry ??= source === "home"
+        ? (["empty","saved"].includes(context.history) ? context.history : "unknown") : source;
       stop = {world, kind, source, ms:0, activeMs:0, signal:"none"};
+      if (source === "shuffle" && Number.isFinite(context.inputAt) && context.inputAt >= 0 &&
+          context.inputAt <= performance.now()) stop.inputAt = context.inputAt;
       updateClock();
-      const event = {world, kind, action, source, fresh};
+      const event = {world, kind, action, source, fresh, entry};
       if (fresh && milestones.delete(seen.size)) event.milestone = String(seen.size);
       track("tour_stop", event);
     },
@@ -134,7 +151,11 @@
     creatorStatus(world, status) {
       if (stop?.kind !== "creator" || stop.world !== world ||
           !["slow","error","retry"].includes(status)) return;
-      if (status === "retry") { stop.signal = "none"; stop.source = "retry"; }
+      if (status === "retry") {
+        stop.signal = "none";
+        stop.frameAt = null;
+        stop.source = "retry";
+      }
       track("creator_status", {world, status});
     },
     outbound(world) {
@@ -165,6 +186,8 @@
         stop.readyAt ??= stop.ms;
       }
       const metrics = {world, outcome, elapsed:latency(ms)};
+      if (stop?.kind === "pin" && stop.world === world && stop.source === "home")
+        metrics.entry = homeInterrupted ? "interrupted" : entry;
       if (timing && actions.has(timing.action) &&
           ["primed","preparing","cached","prefetch","cold"].includes(timing.path) &&
           [timing.download,timing.graphics].every(n=>Number.isFinite(n)&&n>=0)) {
@@ -190,8 +213,16 @@
       if (["external","shell","mirror","cached"].includes(path)) metrics.path=path;
       if (stop?.kind === "creator" && stop.world === world) {
         metrics.source=stop.source;
-        if (stop.source==="home" && stop.signal==="none" && !document.hidden && !browsing && !suspended)
-          metrics.homeFrame=bucket(performance.now());
+        updateClock();
+        if (stop.signal === "none" && !stop.interrupted) {
+          if (stop.source === "home" && !homeInterrupted) {
+            metrics.homeFrame = bucket(stop.since);
+            metrics.entry = entry;
+          } else if (stop.source === "shuffle" && stop.inputAt != null) {
+            metrics.nextFrame = bucket(stop.since - stop.inputAt);
+          }
+        }
+        stop.frameAt ??= stop.ms;
         stop.signal = "frame";
       }
       track("creator_frame_load",metrics);

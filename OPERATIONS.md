@@ -65,6 +65,9 @@ Use event counts from the same reporting period. A tour lasts one page document.
 
 | Question | Calculation |
 | --- | --- |
+| How many tours reach ten worlds? | Divide `tour_stop` count at `milestone=10` by count at `milestone=1` for the same period and `entry`. Home entries report an empty, saved or unknown device lap. Shared links and directory starts have separate labels. A saved lap can come from another tab. Neither lap state nor reloads establish HTTP cache state or unique visitors. |
+| Where do visitors wait? | On uninterrupted openings compare `creator_frame_load.homeFrame` and ready `world_result.switchTime` separately by `entry` (empty or saved). For Next compare `nextFrame` against `frameTime` for creators and use `action=next` for pins. Both Next timings start in the navigation handler. Frame loads do not prove interactivity. |
+| Which jumps end before a signal? | Group `tour_exit` by original `source` and destination. Among exits with `reason=shuffle`, `signal=none` means another jump preceded any observed signal, including after a failed load. When available, `afterSignal` measures foreground time since the first frame load or pin readiness. A fast exit during loading gives no evidence about preference. |
 | How many tours reach a fifth world? | Divide `tour_stop` counts at `milestone=5` by counts at `milestone=1`. Retries and repeat stops add no depth. This measures navigation across both types of world. |
 | How often do people skip quickly? | Divide `tour_exit` with `quickSkip=true` by all observed exits. Only Next within four foreground seconds of entering a stop qualifies. Split by signal to separate skips during startup from exits after readiness. |
 | How soon do people interact? | For `tour_exit` with `signal=ready`, group `firstInput` by title. It measures foreground time from readiness to first trusted input. Count `active=none` separately as ready stops without observed input. |

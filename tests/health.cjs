@@ -119,6 +119,22 @@ async function probe(browser) {
     const headers = home.headers();
     if (headers["x-content-type-options"] !== "nosniff" || headers["referrer-policy"] !== "no-referrer")
       throw new CheckFailure("Missing protection against content sniffing or referrer disclosure");
+    const bundled=[...assets.keys()].filter(path=>
+      /^\/src\/[a-f0-9]{32}\/(?:roster|runtime|directory)\.js$/.test(new URL(path).pathname));
+    if(bundled.length){
+      for(const name of ["roster","runtime","directory"]){
+        const url=bundled.find(path=>path.endsWith("/"+name+".js"));
+        if(!url)throw new CheckFailure("Missing "+name+" bundle");
+        const response=assets.get(url);
+        checkStatus(response,200,url);
+        if(!/(?:java|ecma)script/i.test(response.headers()["content-type"]) ||
+          !/immutable/.test(response.headers()["cache-control"]))
+          throw new CheckFailure("Invalid script or cache header for "+name);
+      }
+      if(!await page.evaluate(()=>typeof WorldGlobe==="object" && typeof WorldRanking==="object" &&
+        typeof Travel==="object" && typeof HostedPlayer==="object"))
+        throw new CheckFailure("Launch dependencies missing");
+    }
     stage = "live directory";
     const status = await context.request.get(origin + "/api/world-health", requestOptions);
     checkStatus(status, 200, "world health");
@@ -161,7 +177,7 @@ async function probe(browser) {
       await page.waitForURL(origin + "/catalog.html");
     }
     for (const path of [
-      "/play/play.js", "/play/travel.js", "/src/ranking.js", "/src/globe.js",
+      "/play/play.js", "/play/travel.js", ...(bundled.length?[]:["/src/ranking.js", "/src/globe.js"]),
       "/src/app.js", "/src/style.css", "/data/catalog.js", "/src/player.js", "/src/telemetry.js",
       "/src/map.css", "/src/map.js", "/src/places.js", "/src/engine.js", "/src/search.js", "/src/tour.js",
     ]) {

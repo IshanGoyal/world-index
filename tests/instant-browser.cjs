@@ -84,6 +84,10 @@ async function check(browser, budget) {
   // Isolate the pin performance benchmark. The separate random-tour gate
   // uses the complete release list, real shuffling and both focus directions.
   const policy=Object.fromEntries(worlds.map(g=>[g.id,"pin"]));
+  await context.route(/\/src\/[0-9a-f]{32}\/roster\.js$/,route=>route.fulfill({
+    contentType:"text/javascript",body:"const HostedList="+"[]"+", TourPicks="+
+      JSON.stringify({desktop:Object.keys(policy),touch:Object.keys(policy),arcade:[]})+", DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"
+  }));
   await context.route("**/src/tour-picks.js",route=>route.fulfill({
     contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:Object.keys(policy),touch:Object.keys(policy),arcade:[]})+";"
   }));

@@ -175,7 +175,10 @@ test("only an idle, empty, reserved creator shell can be promoted in place", t=>
   let expire;
   t.mock.method(global,"setTimeout",(fn,ms)=>{if(ms===30000)expire=fn;});
   Object.assign(global,{location:{hostname:own},
-    window:{...element(),navigator:nav,matchMedia:()=>desktop,
+    window:{...element(),navigator:nav,matchMedia:query=>{
+      if(query.includes('min-width'))assert(query.includes('(pointer: coarse)'));
+      return desktop;
+    },
       requestIdleCallback:fn=>{idle.add(fn);return fn;},cancelIdleCallback:fn=>idle.delete(fn)},
     document:{...element(),getElementById:get,head:element(),
       createElement:tag=>tag==="iframe"?newBox():{remove(){}}}});
@@ -247,6 +250,50 @@ test("only an idle, empty, reserved creator shell can be promoted in place", t=>
   now=validity(a).expires;
   assert(!ui.start(a.id));
   assert(!expiring.isConnected);
+});
+
+test("dismissing the initial cover never confirms readiness or cancels a slow launch", t=>{
+  const [a,b]=approvals;
+  t.mock.method(Date,"now",()=>Math.max(validity(a).checked,validity(b).checked));
+  const pending=new Set();
+  t.mock.method(global,"setTimeout",(fn,ms)=>{
+    const timer={ms,fn};pending.add(timer);return timer;
+  });
+  t.mock.method(global,"clearTimeout",timer=>pending.delete(timer));
+  const timers=ms=>[...pending].filter(t=>t.ms===ms);
+  const nodes={}, get=id=>nodes[id]??=element();
+  const doc=()=>({...element(),body:element(),createElement:element});
+  Object.assign(global,{location:{hostname:own},window:element(),
+    document:{...doc(),getElementById:get,createElement:()=>({...element(),contentDocument:doc()})}});
+  const events=[], ui=create(worlds,pins,{frame:()=>events.push("loaded"),status:(_,s)=>events.push(s)});
+  t.after(()=>{ui.close();delete global.location;delete global.window;delete global.document;});
+  const screen=get("hostedScreen"),loader=get("hostedLoader");
+  ui.start(a.id);
+  const [first]=timers(250);
+  assert(first && !loader.hidden);
+  ui.start(b.id);
+  assert(!pending.has(first),"old reveal must not hide a different world");
+  const box=screen.child;
+  box.events.load();
+  assert.equal(timers(250).length,1);
+  timers(250)[0].fn();
+  assert(loader.hidden && !ui.frameLoaded);
+  assert.equal(screen["aria-busy"],"true");
+  assert.deepEqual(events,[]);
+  timers(1900)[0].fn();
+  assert.deepEqual(events,["slow"]);
+  box.contentDocument.body.child.events.load();
+  assert(ui.frameLoaded && loader.hidden);
+  assert.equal(screen["aria-busy"],"false");
+  assert.deepEqual(events,["slow","loaded"]);
+  ui.start(a.id);
+  assert(!loader.hidden);
+  screen.child.events.load();
+  screen.child.contentDocument.body.child.events.load();
+  assert(loader.hidden && !timers(250).length);
+  ui.start(b.id);
+  ui.close();
+  assert(loader.hidden && !timers(250).length);
 });
 
 test("slow creator frames stay unobstructed and never override manual controls", t=>{

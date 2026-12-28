@@ -55,6 +55,12 @@ The first repository search returned 50 additional leads. The two recent externa
 
 ## Weekly review
 
+The discovery job divides its four new lead slots between GitHub searches and supplemental public feeds. Either source can fill unused slots. A failed supplemental feed falls back to the screened snapshot. Every lead still gets passive desktop and emulated touch checks. These reports stay in the existing artifact and have no publication permissions.
+
+Start with `release-review.json`. It separates control responses to review, visible scenes needing input checks, missing or inconclusive results to retry, host issues, and existing controls to retain. The `renewals` section lists each due shuffle device and its own expiry. Wednesday's isolated job renews only successful, matching device checks. For Arcade and other manual entries see `manualReviews` in `discovery.json`.
+
+To reconcile a World Adder submission, extract the matching `intake-desktop.jsonl` and `intake-touch.jsonl` into one folder. Run `node scripts/supply.cjs /path/to/submission.txt /path/to/reports` using the exact submitted text. The output identifies original line numbers without repeating links. A missing device report creates retries. Mismatched IDs, devices or line numbers stop processing. Run every retry before promotion.
+
 1. Check the discovery artifact for upcoming review deadlines. The weekly control check retains only the device and exact delivery it exercised. Keep public engagement dates unchanged. Reconfirm identity and repeat the interaction check on a changed route. Never refresh a date on the strength of a document load.
 2. Use queue.json to resolve each ID in review.jsonl to its candidate URL. Check any redirects, authorship, eligibility, content, rendering and a specific input followed by its visible response. Try the original on graphics-capable hardware when the runner cannot start it.
 3. Keep private interaction notes out of the published build. Use `scripts/hosted.cjs` on approved records. A full matrix refresh requires both complete device audits and `scripts/qualify.cjs`. For a reviewed original host, a direct gameplay check can qualify the exact URL, review date and devices in `data/interaction-checks.json`. Regenerate `src/device-passes.js` with `encode` in `scripts/qualify.cjs` using the existing matrix and the updated checks. Never transfer a host check to a local mirror.
