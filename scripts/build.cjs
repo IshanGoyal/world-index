@@ -37,6 +37,8 @@ for (const [dir, allowed] of [
 }
 
 publish("play/README.md");
+// Public IndexNow ownership file. Keep the bytes identical to the filename stem.
+publish("41197f768bb01252197ed9cd795a4a65.txt");
 
 // Link readers do not need JavaScript, a cookie or a running game.
 const { pages } = require("./link-cards.cjs");
