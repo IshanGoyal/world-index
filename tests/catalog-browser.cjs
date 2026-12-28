@@ -37,7 +37,7 @@ async function check(browser, mobile) {
   try {
     await page.goto(root + "/catalog.html", { waitUntil:"domcontentloaded" });
     await rows.first().waitFor();
-    assert.equal(worlds.length,463);
+    assert.equal(worlds.length,473);
     await inventory();
     await layout("List");
     assert.equal(await rows.locator(".worldLink[href]").count(),worlds.length);

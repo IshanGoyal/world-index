@@ -1,7 +1,7 @@
 // Each entry links to a reviewed project repository, public post or showcase.
 const catalog = {
   "date": "2026-12-25",
-  "latest": "2026-12-27",
+  "latest": "2026-12-28",
   "worlds": [
     {
       "id": "5f46f029cd8a",
@@ -16342,6 +16342,370 @@ const catalog = {
         "url": "https://github.com/diffusionstudio/procedural-webgpu-vegitation"
       },
       "added": "2026-12-27"
+    },
+    {
+      "id": "743f723ec069",
+      "url": "https://jeantimex.github.io/Intertidal/",
+      "terms": [
+        "jeantimex",
+        "Yong Su",
+        "water simulation",
+        "ocean",
+        "foam",
+        "waves",
+        "WebGPU",
+        "fluid dynamics"
+      ],
+      "name": "Intertidal",
+      "maker": "Yong Su",
+      "repo": "https://github.com/jeantimex/Intertidal",
+      "place": "Basalt inlet",
+      "summary": "Watch waves break against basalt rocks and stir the water to send foam and spray across the inlet.",
+      "controls": "Use a WebGPU browser with hardware acceleration. Drag to orbit, scroll to zoom and drag with the right mouse button to stir the water.",
+      "modes": [
+        "Simulate",
+        "Explore"
+      ],
+      "model": "Claude Opus 5.6",
+      "phone": "desktop",
+      "post": "https://x.com/jeantimex/status/2137002722973171827",
+      "sources": [
+        "https://github.com/jeantimex/Intertidal",
+        "https://x.com/jeantimex/status/2137002722973171827"
+      ],
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/jeantimex/Intertidal"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/jeantimex/Intertidal/blob/main/LICENSE"
+      }
+    },
+    {
+      "id": "630f6f245fd2",
+      "url": "https://semarangquest.web.id/",
+      "terms": [
+        "bryanonchain",
+        "Tugu Muda",
+        "Lawang Sewu",
+        "Jawa Tengah",
+        "motorbike",
+        "scooter",
+        "Buku Cap"
+      ],
+      "name": "Semarang Quest",
+      "maker": "bryanonchain",
+      "place": "Semarang",
+      "country": "Indonesia",
+      "center": [
+        -6.99,
+        110.423
+      ],
+      "summary": "Ride a motorcycle around Semarang, collect stamps and help Mbah Darmo prepare for the Dugderan parade.",
+      "controls": "Choose a nickname and select Mulai. Use the arrow keys to ride and Space to sound the horn.",
+      "modes": [
+        "Ride",
+        "Explore"
+      ],
+      "post": "https://x.com/bryanonchain/status/2137155506187952407",
+      "sources": [
+        "https://x.com/bryanonchain/status/2137155506187952407"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/bryanonchain/status/2137155506187952407"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "bc8d6705e28c",
+      "url": "https://games.snktcodes.com/nashta-knockout/",
+      "terms": [
+        "snktcodes",
+        "Sanket S",
+        "नाश्ता नॉकआउट",
+        "thali",
+        "vada pav",
+        "samosa",
+        "street snacks",
+        "Indian food"
+      ],
+      "name": "Nashta Knockout",
+      "maker": "snktcodes",
+      "place": "Street food stall",
+      "summary": "Pick an Indian snack and knock a rival off a steel plate. The hotter a snack gets, the farther the next hit sends it.",
+      "controls": "Choose Practice, select both snacks and a stage, then Fight. Move with A and D and press J to attack.",
+      "modes": [
+        "Fight",
+        "Practice"
+      ],
+      "model": "Claude Opus 5.6",
+      "multi": true,
+      "post": "https://x.com/snktcodes/status/2137209697837134271",
+      "sources": [
+        "https://x.com/snktcodes/status/2137209697837134271",
+        "https://aicookd.com/c/nashta-knockout-2137209697837134271/"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/snktcodes/status/2137209697837134271"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "901e8ac1ff90",
+      "url": "https://luohua-phz.pages.dev/",
+      "terms": [
+        "gkxspace",
+        "Luohua Guizhi",
+        "Luo Hua Gui Zhi",
+        "red umbrella",
+        "cherry blossoms",
+        "flower petals",
+        "summer festival",
+        "WebGPU"
+      ],
+      "name": "落花归枝",
+      "maker": "gkxspace",
+      "place": "Seaside town",
+      "summary": "Walk through a seaside town and swing a red umbrella to send petals flying past the trams and cherry trees.",
+      "controls": "Open in a desktop browser with WebGPU. Use the umbrella to direct the petals.",
+      "modes": [
+        "Explore",
+        "Walk"
+      ],
+      "model": "Claude Opus 5.6",
+      "phone": "desktop",
+      "post": "https://x.com/gkxspace/status/2137495909508558906",
+      "sources": [
+        "https://x.com/gkxspace/status/2137495909508558906"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/gkxspace/status/2137495909508558906"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "863dd66df377",
+      "url": "https://spaceatlas.ai/",
+      "terms": [
+        "realwill_t",
+        "solar system",
+        "stars",
+        "galaxies",
+        "astronomy",
+        "NASA",
+        "space map",
+        "satellites"
+      ],
+      "name": "Space Atlas",
+      "maker": "Next Pillar Research",
+      "place": "Observable universe",
+      "summary": "Zoom from Earth to distant galaxies or take a guided tour of stars, satellites and planets.",
+      "controls": "Use a WebGL2 browser. Zoom to change scale or select a guided tour.",
+      "modes": [
+        "Explore",
+        "Fly"
+      ],
+      "post": "https://x.com/realwill_t/status/2137290510171537578",
+      "sources": [
+        "https://x.com/realwill_t/status/2137290510171537578"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/realwill_t/status/2137290510171537578"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "d9048668401b",
+      "url": "https://wings-of-tide.pages.dev/",
+      "terms": [
+        "vib3coded",
+        "Scarlet Wheel Cup",
+        "water racing",
+        "surfboard",
+        "rider",
+        "boost",
+        "tricks",
+        "Grand Prix"
+      ],
+      "name": "Wings of Tide",
+      "maker": "vib3coded",
+      "place": "Scarlet Bay",
+      "summary": "Race a powered board around a waterfront course, drift through turns and use the wake to launch tricks.",
+      "controls": "Select Start Race. Steer with A and D, press Space to boost, hold S to drift and use X for tricks.",
+      "modes": [
+        "Race",
+        "Ride"
+      ],
+      "model": "GPT-6.3 Astra",
+      "post": "https://x.com/vib3coded/status/2137580914502684880",
+      "sources": [
+        "https://x.com/vib3coded/status/2137580914502684880"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/vib3coded/status/2137580914502684880"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch"
+    },
+    {
+      "id": "898595f3a873",
+      "url": "https://hokkaido-snow-rush.biz.id/",
+      "terms": [
+        "TheWisemaker",
+        "YourWisemaker",
+        "北海道スノーラッシュ",
+        "ski",
+        "snow",
+        "Yeti",
+        "avalanche",
+        "Furano"
+      ],
+      "name": "Hokkaido Snow Rush",
+      "maker": "TheWisemaker",
+      "place": "Hokkaido",
+      "country": "Japan",
+      "repo": "https://github.com/YourWisemaker/hokkaido-snow-rush",
+      "summary": "Carve through seven Hokkaido ski courses, land tricks and escape avalanches and a pursuing Yeti.",
+      "controls": "Steer with A and D or the arrow keys. On touchscreens, use the stick and Jump button.",
+      "modes": [
+        "Ski",
+        "Race"
+      ],
+      "multi": true,
+      "post": "https://x.com/TheWisemaker/status/2137152995611869535",
+      "sources": [
+        "https://github.com/YourWisemaker/hokkaido-snow-rush",
+        "https://x.com/TheWisemaker/status/2137152995611869535"
+      ],
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/YourWisemaker/hokkaido-snow-rush"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/YourWisemaker/hokkaido-snow-rush/blob/main/LICENSE"
+      }
+    },
+    {
+      "id": "8e049b226deb",
+      "url": "https://cyberswing.nishchayv-app.com/",
+      "terms": [
+        "nishchay_veer",
+        "DLF Cyber City",
+        "Gurgaon",
+        "Cyber Swing",
+        "Haryana"
+      ],
+      "name": "CYBERSWING",
+      "maker": "nishchay_veer",
+      "place": "Gurugram",
+      "country": "India",
+      "center": [
+        28.456,
+        77.029
+      ],
+      "summary": "Explore a recreation of DLF Cyber City among the office towers and elevated roads of Gurugram.",
+      "controls": "Open the game on its own site and follow the movement prompts.",
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/nishchay_veer/status/2137130755260289415",
+      "sources": [
+        "https://x.com/nishchay_veer/status/2137130755260289415"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/nishchay_veer/status/2137130755260289415"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "c00dc1b7f603",
+      "url": "https://mumbai3d.pages.dev/",
+      "terms": [
+        "AlexBerrnarddo",
+        "Bombay",
+        "CSMT",
+        "Maharashtra",
+        "monsoon",
+        "driving",
+        "Chhatrapati Shivaji Maharaj Terminus"
+      ],
+      "name": "Mumbai in 3D",
+      "maker": "AlexBerrnarddo",
+      "place": "Mumbai",
+      "country": "India",
+      "summary": "Drive through Mumbai from Chhatrapati Shivaji Maharaj Terminus and change the weather to see the city in the monsoon.",
+      "controls": "Wait for the camera to descend. Use WASD or the arrow keys to drive and M to change the car, sky or weather.",
+      "modes": [
+        "Drive",
+        "Explore"
+      ],
+      "model": "Claude Opus 5.6",
+      "post": "https://x.com/AlexBerrnarddo/status/2136873907995148299",
+      "sources": [
+        "https://x.com/AlexBerrnarddo/status/2136873907995148299"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/AlexBerrnarddo/status/2136873907995148299"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "51c53c2b8aef",
+      "url": "https://sofiacity.pages.dev/",
+      "terms": [
+        "aantonov_",
+        "София",
+        "Bulgaria",
+        "tram",
+        "trolleybus",
+        "horse cart",
+        "derby"
+      ],
+      "name": "Sofia City",
+      "maker": "aantonov_",
+      "place": "Sofia",
+      "country": "Bulgaria",
+      "center": [
+        42.7,
+        23.33
+      ],
+      "summary": "Explore Sofia on foot, get behind the wheel of a tram or take a horse cart through the streets.",
+      "controls": "Open on desktop and select Play. A compatible graphics device is required.",
+      "modes": [
+        "Drive",
+        "Walk"
+      ],
+      "phone": "desktop",
+      "post": "https://x.com/aantonov_/status/2137509490672992524",
+      "sources": [
+        "https://x.com/aantonov_/status/2137509490672992524"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/aantonov_/status/2137509490672992524"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
     }
   ],
   "featured": [

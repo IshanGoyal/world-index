@@ -136,5 +136,7 @@
   {"id":"5bbfcce0c351","source":"https://fyraftenai.dk/builds/copenhagen/","checked":"2026-12-27","devices":["desktop","touch"]},
   {"id":"11d1db505540","source":"https://montpellier.openworldfrance.fr/","checked":"2026-12-27","devices":["touch"]},
   {"id":"e1aa32ca10ed","source":"https://kumi0708.github.io/hd-2d-rendering-lab/","checked":"2026-12-27","devices":["desktop","touch"]},
-  {"id":"50b9a7c1a680","source":"https://ucsimulator.com/","checked":"2026-12-27","devices":["desktop","touch"]}
+  {"id":"50b9a7c1a680","source":"https://ucsimulator.com/","checked":"2026-12-27","devices":["desktop","touch"]},
+  {"id":"bc8d6705e28c","source":"https://games.snktcodes.com/nashta-knockout/","checked":"2026-12-28","devices":["desktop"]},
+  {"id":"d9048668401b","source":"https://wings-of-tide.pages.dev/","checked":"2026-12-28","devices":["desktop","touch"]}
 ]

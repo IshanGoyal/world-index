@@ -4,13 +4,15 @@ Start with the creator’s name or handle and the launch URL. Look for a public 
 
 | Primary evidence | Worlds | What we checked |
 | --- | ---: | --- |
-| Project repository | 209 | Match the deployment to the project through GitHub Pages, a homepage, a README or the project title and publisher. |
-| Creator post | 222 | Match the author and the project described or linked in the post. For some X links we used public copies indexed under the same status ID. |
+| Project repository | 211 | Match the deployment to the project through GitHub Pages, a homepage, a README or the project title and publisher. |
+| Creator post | 230 | Match the author and the project described or linked in the post. For some X links we used public copies indexed under the same status ID. |
 | Creator showcase | 32 | Match the title, credited maker and launch site on an individual YC Astra Games, OpenAI Showcase or creator page. |
 
-We count each world once, in that order. There are 272 post links in total, including 50 worlds that also have repositories. These are credits for public projects. A handle can belong to a team, and we haven't authenticated every contributor's identity.
+We count each world once, in that order. There are 282 post links in total, including 52 worlds that also have repositories. These are credits for public projects. A handle can belong to a team, and we haven't authenticated every contributor's identity.
 
 On December 25, 2026 we reviewed 577 previously listed entries. We kept 257 and removed 320 from the current catalog. We left out unconfirmed launches, intermediate pages, missing credits, mismatched projects and entries where only a directory, repost or unconfirmed lead was available. An omission does not imply that a game is private.
+
+On December 28 UTC, we matched ten new launches to creator posts, including [Nashta Knockout](https://x.com/snktcodes/status/2137209697837134271) by snktcodes. The Intertidal and Hokkaido Snow Rush repositories also link to MIT code licenses. See the [device checks](docs/creator-review.md#december-28-intake).
 
 On December 27 UTC, we reviewed 272 submitted links. We matched 72 existing worlds and added 170 new listings. The remainder needed more evidence, failed to launch or fell outside the catalog. The original usage snapshot stays dated December 25. A frame check records what loaded in a test browser. Play here requires a separate review of the controls and audience evidence.
 
@@ -28,7 +30,7 @@ Roam Here, Slop Cities, arcade listings and other directories help with discover
 
 ## Open source
 
-The filter requires the project repository and a linked code license. Of 123 qualifying entries, 117 specify MIT, three Apache 2.0, two GPL 3.0 and one AGPL 3.0. Two authors state the license explicitly in a README. The others have a license file. An upstream package license, a package manifest alone or publicly readable code is insufficient. Check the project for additional terms on art, data, audio and services.
+The filter requires the project repository and a linked code license. Of 125 qualifying entries, 119 specify MIT, three Apache 2.0, two GPL 3.0 and one AGPL 3.0. Two authors state the license explicitly in a README. The others have a license file. An upstream package license, a package manifest alone or publicly readable code is insufficient. Check the project for additional terms on art, data, audio and services.
 
 Run `node scripts/credits.cjs` to reproduce the counts and check the recorded links. The script checks the structure of the evidence. A reviewer still needs to read each source and confirm the match.
 

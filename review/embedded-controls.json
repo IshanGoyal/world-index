@@ -539,6 +539,43 @@
         "result": "The character mounted the bicycle and rode along Main Street. The speed display rose above zero.",
         "controls": "Tap Solo and drag the left joystick to move. Tap Bike to ride or Fly to take off."
       }
+    },
+    "bc8d6705e28c": {
+      "subject": "3cc81a107b92202a63c171510ebc6a0980ee39c7728b1b981e674ec1c273406a",
+      "creator": "https://x.com/snktcodes/status/2137209697837134271",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52372645080,
+        "job": 161992553920,
+        "ms": 152034,
+        "colors": 952,
+        "action": "In a Practice round, move toward the CPU with D and press J, then retreat with A.",
+        "result": "Vada Pav moved across the plate, struck Samosa and backed away. The CPU heat meter rose from 0 to 6 degrees.",
+        "controls": "Choose Practice, select both snacks and a stage, then Fight. Move with A and D and press J to attack."
+      }
+    },
+    "d9048668401b": {
+      "subject": "608ec76cbf0c66da184ec007aaa88f978a4c49f6535e041d9f07c10c4fcf5cc6",
+      "creator": "https://x.com/vib3coded/status/2137580914502684880",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52371809799,
+        "job": 161989663796,
+        "ms": 154835,
+        "colors": 970,
+        "action": "Start a race, press Space and steer right with D. Pause with Escape and resume.",
+        "result": "The HUD showed BOOST and the charge meter dropped. The pause panel opened and the race clock advanced again on resume.",
+        "controls": "Select Start Race. Steer with A and D, press Space to boost, hold S to drift and use X for tricks."
+      },
+      "touch": {
+        "run": 52371809799,
+        "job": 161989663599,
+        "ms": 147411,
+        "colors": 877,
+        "action": "Start a race, tap Boost and steer right. Pause and resume.",
+        "result": "The right arrow lit up, BOOST appeared and the charge meter fell. The race continued after Resume.",
+        "controls": "Tap Start Race. Steer with the arrows, tap the double arrow to boost and hold the down arrow to drift."
+      }
     }
   }
 }

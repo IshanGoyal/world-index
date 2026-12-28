@@ -81,6 +81,7 @@ function sfProof(a) {
 function embeddedReview(a,world) {
   const review=a.mirrorOnly?require("../review/potku-controls.json"):require("../review/embedded-controls.json");
   const entry=a.mirrorOnly?review:review.worlds[a.id];
+  const checked=entry?.checked ?? review.checked;
   if(a.mirrorOnly){
     const mirror=require("../data/creator-mirrors.json").find(m=>m.id===a.id);
     if(!mirror || entry.id!==a.id || entry.sha256!==mirror.sha256 || a.mirrorSha256!==mirror.sha256 ||
@@ -88,12 +89,12 @@ function embeddedReview(a,world) {
   }
   world=world||a.supplement;
   if(!world || !entry || entry.subject!==subject(a) || a.hostedUrl!==world.url ||
-      entry.creator!==a.creatorSource || a.checked!==review.checked)return false;
+      entry.creator!==a.creatorSource || a.checked!==checked)return false;
   const {kind,unit,value,date,source,window}=a.proof;
   const profiles=["desktop","touch"].filter(device=>entry[device]);
   const first=entry[profiles[0]];
   if(!first || kind!=="interaction" || unit!=="device profiles" || value!==profiles.length ||
-    date!==review.checked || window!=="In-page controls" ||
+    date!==checked || window!=="In-page controls" ||
     source!=="https://github.com/IshanGoyal/world-index/actions/runs/"+(first.run||review.run)+"/job/"+first.job ||
     a.controls!==first.controls || a.touchControls!==entry.touch?.controls)return false;
   return profiles.every(device=>{
