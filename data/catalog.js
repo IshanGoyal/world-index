@@ -16440,8 +16440,7 @@ const catalog = {
       "summary": "Pick an Indian snack and knock a rival off a steel plate. The hotter a snack gets, the farther the next hit sends it.",
       "controls": "Choose Practice, select both snacks and a stage, then Fight. Move with A and D and press J to attack.",
       "modes": [
-        "Fight",
-        "Practice"
+        "Fight"
       ],
       "model": "Claude Opus 5.6",
       "multi": true,
