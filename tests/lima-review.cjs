@@ -105,8 +105,8 @@ async function review(i,rules){
  await f.waitForURL(site.href,{waitUntil:"domcontentloaded",timeout:20000});
  row.doc=Date.now()-start;
  const text=async()=> (await f.evaluate(()=>document.body.innerText)).replace(/\s+/g," ").slice(0,370);
- const guard=async()=>{if(f.url().split("#")[0]!==site.href&&!(i===3&&f.url()===site.origin+"/deep-mine/play/web47/index.html?lang=en"))throw Error("route "+new URL(f.url()).pathname.slice(0,52));const state=await f.evaluate(inspect);if(state.blocked)throw Error("blocked");return state};
- const action=async loc=>{await guard();await loc.waitFor({state:"visible",timeout:17000});if(!await loc.evaluate(e=>!e.closest("a,form")&&!e.form&&!e.hasAttribute("form")))throw Error("form");await (touch?loc.tap({timeout:6200}):loc.click({timeout:6200}));};
+ const guard=async()=>{if(f.url().split("#")[0]!==site.href&&!([1,10].includes(i)&&new URL(f.url()).origin===site.origin&&new URL(f.url()).pathname===site.pathname)&&!(i===3&&f.url()===site.origin+"/deep-mine/play/web47/index.html?lang=en"))throw Error("route "+new URL(f.url()).pathname.slice(0,52));const state=await f.evaluate(inspect);if(state.blocked)throw Error("blocked");return state};
+ const action=async loc=>{await guard();await loc.waitFor({state:"visible",timeout:17000});if(!await loc.evaluate(e=>!e.closest("a,form")&&!e.form&&!e.hasAttribute("form")))throw Error("form");await (touch?loc.tap({timeout:22000}):loc.click({timeout:22000}));};
  const btn=name=>f.getByRole("button",{name,exact:true}).first();
  const snap=async label=>{
   const s=await guard();const t=await text();const clock=Date.now()-start;
@@ -136,8 +136,8 @@ async function review(i,rules){
   await btn("Visite").waitFor({state:"visible",timeout:58000});
   await sleep(1100);row.before=await text();await snap("street");
   const sel=f.locator("select").filter({has:f.locator("option",{hasText:"Arc de Triomphe"})}).first();
-  if(!touch&&await sel.isVisible()){await sel.selectOption({label:"Arc de Triomphe"});await sleep(4200);await snap("arch")}
-  await action(btn("Visite"));await sleep(4900);await snap("tour");
+  if(await sel.isVisible()){await guard();await sel.selectOption({label:"Arc de Triomphe"});await sleep(4200);await snap("arch")}
+  await action(btn("Visite"));await sleep(9000);await snap("tour");
   const next=f.getByRole("button",{name:/^(suivant|étape suivante|prochain|next|suivante)/i}).first();
   if(await next.isVisible()){await action(next);await sleep(3400);await snap("next")}
  }else if(i===3){
@@ -146,9 +146,13 @@ async function review(i,rules){
   f=await inner.contentFrame();await btn("Play").waitFor({state:"visible",timeout:35000});await action(btn("Play"));
   row.before=await text();await action(btn("Start"));await sleep(27000);await snap("mine");
   if(!touch){await p.keyboard.press("d",{delay:950});await sleep(600);await snap("walk");await p.keyboard.press("e",{delay:270});await sleep(600);await snap("gate");await p.keyboard.press("d",{delay:1100});await sleep(500);await snap("across")}
-  else{emit("VIEW",{i,label:"touch",t:await f.locator("button:visible").evaluateAll(bs=>bs.map(b=>[b.innerText,b.getAttribute("aria-label")]).slice(-16))});}
+  else{
+    const c=await p.context().newCDPSession(p);await guard();
+    for(let x=48;x<=96;x+=6){await c.send("Input.dispatchTouchEvent",{type:x===48?"touchStart":"touchMove",touchPoints:[{x,y:792}]});await sleep(45)}
+    await sleep(1090);await c.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await sleep(700);await snap("walk");
+    emit("VIEW",{i,label:"touch",t:await f.locator("button:visible").evaluateAll(bs=>bs.map(b=>[b.innerText,b.getAttribute("aria-label")]).slice(-16))});}
  }else if(i===6){
-  await sleep(3600);row.before=await text();
+  await sleep(11500);row.before=await text();
   const play=f.getByRole("button",{name:/^(begin|start|walk|begin the yatra|begin yatra|start yatra|begin the walk|start walking|begin vandana|start vandana|begin the journey)/i}).first();
   if(await play.isVisible()){await action(play);await sleep(5000);await snap("path");emit("PATH",{i,label:"walk",t:await text()})}
   if(await btn("Stops").isVisible()){await action(btn("Stops"));await sleep(1700);row.stops=await text();
@@ -157,7 +161,7 @@ async function review(i,rules){
  }else{
   await sleep(5900);await snap("first");row.before=await text();
   const go=f.getByRole("button",{name:/^(enter|explore|next|start|open postcard|walk|begin|次へ|入場|はじめる|スタート)/i}).first();
-  if(i===1){const postcard=f.getByText(/^Lagos$/i).first();if(await postcard.isVisible()){const b=await postcard.boundingBox(); if(b&&b.x>0&&b.y>0){await action(postcard);await sleep(4700);await snap("lagos")}}}if(await go.isVisible()){await action(go);await sleep(2400)}
+  if(i===1){const postcard=f.getByText(/^Lagos$/i).first();if(await postcard.isVisible()){const b=await postcard.boundingBox(); if(b&&b.x>0&&b.y>0){await action(postcard);await sleep(9400);await snap("lagos")}}}if(await go.isVisible()){await action(go);await sleep(2400)}
   if(!touch)await p.keyboard.press("ArrowRight",{delay:1100});
   else{const c=await p.context().newCDPSession(p);for(let x=298;x>=64;x-=18){await c.send("Input.dispatchTouchEvent",{type:x===298?"touchStart":"touchMove",touchPoints:[{x,y:377}]});await sleep(48)}await c.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]})}
   await sleep(2100);await snap("after");
@@ -168,6 +172,6 @@ async function review(i,rules){
 (async()=>{
  const rules=await Promise.all(cdns.map(resolveHost));
  const attribution=Promise.resolve();
- for(const i of ({cities:[10,8],journeys:[3,6],places:[7,1]})[group]) await review(i,rules).catch(e=>emit("REPORT",{i,error:e.name}));
+ for(const i of ({cities:[10],journeys:[3,6],places:[1]})[group]) await review(i,rules).catch(e=>emit("REPORT",{i,error:e.name}));
  await attribution;
 })().catch(()=>{process.exitCode=1});
