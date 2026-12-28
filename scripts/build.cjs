@@ -18,7 +18,7 @@ function publish(path) {
   copyFileSync(path, join(output, path), constants.COPYFILE_EXCL);
 }
 
-for (const path of ["world.svg", "README.md", "SOURCES.md", "TOUR.md",
+for (const path of ["robots.txt", "sitemap.xml", "world.svg", "README.md", "SOURCES.md", "TOUR.md",
                     "CHANGELOG.md", "CONTRIBUTING.md"]) publish(path);
 for (const [dir, allowed] of [
   ["src", /^[\w-]+\.(?:css|js)$/],
