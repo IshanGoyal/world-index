@@ -31,6 +31,12 @@ const WorldGlobe = {
     }
     function advance(t){
       const dt=clamp(t-last,0,50);
+      // Keep the drawn center fixed under a held finger, then let the globe
+      // settle into the space freed by the city sheet independently of spin.
+      if(!flight && !selected && !drag && focus){
+        focus=motion.matches || focus<.3 ? 0 : focus*Math.exp(-dt/92);
+        dirty=true;
+      }
       if(flight){
         const {from,to,start}=flight;
         const f=motion.matches?1:clamp((t-start)/600,0,1);
@@ -119,6 +125,8 @@ const WorldGlobe = {
       const r=canvas.getBoundingClientRect();
       return [(x-r.left)/scale-left,(y-r.top)/scale-top];
     }
+    const centerX=()=>320-(compact?0:focus/scale);
+    const centerY=()=>320-(compact?focus/scale:0);
     function draw(t){
       if(panel.hidden)return;
       advance(t);
@@ -132,8 +140,7 @@ const WorldGlobe = {
       last=t;
       const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch);
       const radius=292*zoom;
-      const cx=320-(compact?0:focus/scale);
-      const cy=320-(compact?focus/scale:0);
+      const cx=centerX(),cy=centerY();
       function project([x,y,z]){
         const depth=z*c-x*s;
         return [cx+radius*(x*c+z*s),cy-radius*(y*v-depth*u),depth*v+y*u];
@@ -152,7 +159,7 @@ const WorldGlobe = {
       circle(cx,cy,radius+1,ocean);
       // Other pins cannot be opened while the sheet is up. Fade them over
       // the first part of the camera move, reversing it on dismissal.
-      const otherPins=clamp(1-focus/64,0,1);
+      const otherPins=selected || flight ? clamp(1-focus/64,0,1) : 1;
       const dots=[[],[],[],[]];
       function dot(x,y,z){
         const light=clamp(.63*z+.18*(cx-x+cy-y)/radius+.18,0,.99);
@@ -201,7 +208,7 @@ const WorldGlobe = {
       for(const place of candidates){
         const [x,y,z]=project(place.xyz);
         if(z<=0 || x< -left || y< -top || x>640+left || y>640+top)continue;
-        const near=visible.find(p=>Math.hypot(p.x-x,p.y-y)*scale<spacing);
+        const near=visible.find(p=>(p.x-x)**2+(p.y-y)**2<(spacing/scale)**2);
         if(near){
           near.members.push(place);
           near.count+=place.worlds.length;
@@ -259,6 +266,7 @@ const WorldGlobe = {
     }
     function highlight(place){
       dirty=true;
+      if(!place && !hover && label.hidden && points.length)return;
       hover=place;
       label.hidden=!place && points.length>0;
       const group=visible.find(p=>p.place===place);
@@ -314,22 +322,38 @@ const WorldGlobe = {
         previous=null;
       }
     }
+    // A new gesture owns the current camera. Only an explicit close should
+    // replay the trip back to the view saved before selecting the city.
+    function explore(){
+      interrupt();
+      if(selected){
+        previous=null;
+        select(null);
+        canvas.focus({preventScroll:true});
+      }
+    }
+    function home(){
+      explore();
+      highlight(null);
+      fly({yaw,pitch:.60,zoom:1,focus:0});
+    }
     // Inverse orthographic projection. Keep the same point on Earth
     // under the cursor or the midpoint of a two-finger pinch.
     function anchor(x,y){
       const [px,py]=coords(x,y);
-      const a=(px-320)/(292*zoom), b=(320-py)/(292*zoom);
+      const cx=centerX(),cy=centerY();
+      const a=(px-cx)/(292*zoom), b=(cy-py)/(292*zoom);
       const z=Math.sqrt(1-a*a-b*b);
       if(!Number.isFinite(z))return null;
       const depth=z*Math.cos(pitch)-b*Math.sin(pitch);
       return {lat:Math.asin(clamp(b*Math.cos(pitch)+z*Math.sin(pitch),-1,1)),
-        lon:Math.atan2(a,depth)-yaw,sign:depth<0?-1:1};
+        lon:Math.atan2(a,depth)-yaw,sign:depth<0?-1:1,cx,cy};
     }
     function setZoom(value,at,x,y){
       zoom=clamp(value,1,limit);
       if(at){
         const [px,py]=coords(x,y);
-        const a=(px-320)/(292*zoom), b=(320-py)/(292*zoom);
+        const a=(px-at.cx)/(292*zoom), b=(at.cy-py)/(292*zoom);
         // Beyond a visible pole the anchor is on the far side of its latitude circle.
         const depth=at.sign*Math.sqrt(Math.max(0,Math.cos(at.lat)**2-a*a));
         yaw=Math.atan2(a,depth)-at.lon;
@@ -340,18 +364,20 @@ const WorldGlobe = {
     }
     canvas.addEventListener("wheel",e=>{
       e.preventDefault();
-      if(pointers.size || selected)return;
+      if(pointers.size || !e.deltaY)return;
       const base=scrollGoal?.value??zoom;
-      interrupt();focus=0;
       const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?320:1);
       const factor=Math.exp(clamp(-delta*(e.ctrlKey ? .015 : .003),-.7,.7));
-      scrollGoal={value:clamp(base*factor,1,limit),at:anchor(e.clientX,e.clientY),x:e.clientX,y:e.clientY};
+      const ceiling=selected && delta>0 ? previous.zoom : limit;
+      const at=anchor(e.clientX,e.clientY);
+      explore();
+      scrollGoal={value:clamp(base*factor,1,ceiling),at,x:e.clientX,y:e.clientY};
     },{passive:false});
     canvas.onkeydown=e=>{
       canvas.classList.add("keyboard");
       if(e.ctrlKey || e.metaKey || e.altKey)return;
-      if(selected)return;
-      interrupt();focus=0;
+      if(selected && !["+","=","-","0"].includes(e.key))return;
+      explore();
       if(["+","=","-","0"].includes(e.key)){
         e.preventDefault();
         setZoom(e.key==="0"?1:e.key==="-"?zoom/2:zoom*2);
@@ -382,10 +408,11 @@ const WorldGlobe = {
     canvas.onpointerdown=e=>{
       if(e.button!==0 || pointers.size>=2)return;
       canvas.classList.remove("keyboard");
-      if(!selected){interrupt();focus=0;dirty=true;}
+      if(!selected){interrupt();dirty=true;}
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
       if(pointers.size===2){
+        explore();
         const {x,y,d}=gesture();
         pinch={at:anchor(x,y),zoom,d};
         drag.moved=true;
@@ -393,7 +420,7 @@ const WorldGlobe = {
       }else drag={time:e.timeStamp,x:e.clientX,y:e.clientY,yaw,pitch,place:hit(e),moved:false};
     };
     canvas.onpointermove=e=>{
-      if(selected)return;
+      if(selected && !drag)return;
       if(drag){
         if(!pointers.has(e.pointerId))return;
         pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -403,14 +430,24 @@ const WorldGlobe = {
           return;
         }
         const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-        if(Math.hypot(dx,dy)>=5)drag.moved=true;
-        if(!drag.moved)return;
+        if(!drag.moved){
+          if(Math.hypot(dx,dy)<(e.pointerType==="touch"?5:3))return;
+          // The camera may still have been flying when the press began.
+          explore();
+          drag.yaw=yaw;drag.pitch=pitch;
+          drag.moved=true;
+        }
         const speed=1/(scale*292*zoom);
         const oldYaw=yaw,oldPitch=pitch;
-        yaw=drag.yaw+dx*speed/Math.max(.25,Math.cos(drag.pitch));
+        yaw=drag.yaw+dx*speed/Math.max(.55,Math.cos(drag.pitch));
         pitch=clamp(drag.pitch+dy*speed,-Math.PI/2,Math.PI/2);
-        const dt=Math.max(10,e.timeStamp-drag.time);
-        drag.velocity={x:clamp((yaw-oldYaw)/dt,-.004,.004),y:clamp((pitch-oldPitch)/dt,-.003,.003)};
+        // Blend recent movement in time, so a single noisy pointer event
+        // can't reverse a flick or drop all momentum on a high-rate trackpad.
+        const dt=Math.max(1,e.timeStamp-drag.time);
+        const weight=drag.velocity ? 1-Math.exp(-dt/42) : 1;
+        const blend=(old,change,max)=>old+(clamp(change/dt,-max,max)-old)*weight;
+        drag.velocity={x:blend(drag.velocity?.x||0,yaw-oldYaw,.004/zoom),
+                       y:blend(drag.velocity?.y||0,pitch-oldPitch,.003/zoom)};
         drag.time=e.timeStamp;
       }
       highlight(drag?null:hit(e));
@@ -446,6 +483,6 @@ const WorldGlobe = {
       canvas.focus({preventScroll:true});
     }
     $("dismissCity").onclick=dismiss;
-    return {update,close,open,dismiss};
+    return {update,close,open,dismiss,home};
   }
 };

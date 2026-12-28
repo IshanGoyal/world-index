@@ -71,13 +71,11 @@ header {
   background: #0e1725;
   box-shadow: inset 0 -1px 0 #becde222;
 }
-#leave { min-height:44px; min-width:44px; gap: 6px; color: var(--accent); }
+#leave { min-height:44px; min-width:44px; }
 /* The wordmark has an opaque, near-black matte. Lighten it against
    this header only, including when the compact mascot is cropped. */
 #leave { mix-blend-mode:lighten; }
 #leave img { width: 142px; height: auto; }
-#leave svg { width: 16px; height: 16px; stroke-width: 2.4; }
-#leave[aria-expanded="true"] svg { transform: rotate(180deg); }
 .controls { gap: 4px; }
 #playHereCount, #playHereMatches {font-variant-numeric:tabular-nums; margin-inline-start:5px;}
 #liveNext [data-icon] {display:none}
@@ -244,7 +242,6 @@ h1, h2, p { margin: 0; }
     url("art/bay-evening.webp") 50% 58% / cover no-repeat, #112037;
   box-shadow:none;
 }
-.browsing #leave { color:var(--text); }
 .browsing #leave img {width:clamp(168px,16vw,238px)}
 .browsing #randomOriginal {color:var(--ice); font-weight:500;}
 @media(max-width:640px) {
@@ -321,9 +318,7 @@ h1, h2, p { margin: 0; }
 @media (max-width: 720px) {
   :root { --bar: calc(56px + var(--top)); }
   header { padding-inline: calc(10px + var(--left)) calc(10px + var(--right)); }
-  #leave { gap:4px; }
   #leave img { width:135px; }
-  #leave svg { width:14px; height:14px; }
   .controls { gap:0; }
   #liveNext { font-size:14px; padding:0 12px; margin-left:4px; }
 }
@@ -468,7 +463,6 @@ footer {justify-content:flex-end}
 }
 .browsing header {background:var(--ink);box-shadow:none}
 #player.browsing #leave img {width:148px}
-.browsing #leave svg {display:none}
 #directory {background:var(--ink)}
 #tools {
   display:grid;grid-template-columns:minmax(200px,1fr) 116px 112px auto auto;
@@ -581,18 +575,16 @@ footer {flex-wrap:wrap}
 #showViews {display:block;margin:10px auto;background:none;color:var(--accent);min-height:44px}
 
 
-.indexLabel {font-size:14px;font-weight:500;color:var(--ice);margin-left:10px}
 #nowPlaying {flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;
   margin:0 20px;padding-left:20px;border-left:1px solid var(--line);font-size:14px}
 #nowTitle,#nowMaker {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nowTitle {font-weight:550;letter-spacing:-.01em}
 #nowMaker {font-size:13px;color:var(--muted)}
-.browsing #nowPlaying,.browsing .indexLabel {display:none}
+.browsing #nowPlaying {display:none}
 @media(max-width:760px){
   #nowPlaying {display:none}
   #player:not(.browsing) #leave .brandArt {display:block;width:31px;overflow:hidden}
   #player:not(.browsing) #leave img {width:148px}
-  .indexLabel {margin-left:0}
 }
 @media(max-width:550px){
   .browsing #randomOriginal {margin-right:8px}
@@ -649,7 +641,7 @@ footer {flex-wrap:wrap}
   #player:has(#directory:not(.mapping)) #viewsNav [data-icon] {display:none}
 }
 @media(max-width:310px){
-  #viewsNav [data-icon],#viewsNav svg,.indexLabel {display:none}
+  #viewsNav [data-icon],#viewsNav svg {display:none}
 }
 
 /* The canvas and menu use the same orientation, including in split view. */

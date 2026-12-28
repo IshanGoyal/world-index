@@ -57,6 +57,20 @@ test("retired games have no live route, directory entry, pass or shared launch",
   for(const id of [...picks.desktop,...picks.touch])assert(deployed.includes(id));
 });
 
+test("List search works before optional catalog details arrive",()=>{
+  const {files}=assets(read);
+  const code=[...files].find(([path])=>path.endsWith("/directory.js"))[1];
+  const {worlds}=JSON.parse(code.slice("const catalog = ".length,code.indexOf(";\n")));
+  assert(worlds.some(w=>!w.modes));
+  const search=require("../play/travel.js").search(worlds,require("../src/search.js"));
+  for(const name of ["Under the Street","Downhill SF"]){
+    const results=search(name);
+    assert(results.some(w=>w.name===name),name);
+    assert(results.length<worlds.length);
+  }
+  assert(search("boat").length>0);
+});
+
 test("the initial catalog keeps every playable world intact and defers only optional fields",()=>{
   const {files}=assets(read);
   const js=[...files].find(([path])=>path.endsWith("/directory.js"))[1];

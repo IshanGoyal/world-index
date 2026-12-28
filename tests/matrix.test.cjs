@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {all,stats,permitted}=require("./matrix-browser.cjs");
+const {all,stats,permitted,auditRoster}=require("./matrix-browser.cjs");
 const {approvals}=require("../src/hosted.js");
 
 test("matrix lists all approved stops once and excludes unverified, fallback and direct starts from Tab timing",()=>{
@@ -20,6 +20,31 @@ test("matrix lists all approved stops once and excludes unverified, fallback and
     confirmedPinP50Ms:125,confirmedPinUnder200:1
   });
   assert.equal(stats([]).confirmedPinP50Ms,null);
+});
+
+test("a full audit accounts for historical approvals without treating retirement as gameplay",()=>{
+  const {publicFiles,retired}=require("../scripts/world-export.cjs");
+  const files=publicFiles();
+  files.set("data/play-catalog.js",require("../scripts/player-catalog.cjs").playerCatalog(files.get("data/catalog.js")));
+  const {roster,retiredRows}=auditRoster(undefined,path=>files.get(path));
+  assert.deepEqual([...roster],[...all.keys()].filter(id=>!retired.has(id)));
+  assert.deepEqual(retiredRows,[...retired].filter(id=>all.has(id)).map(id=>({id,outcome:"retired"})));
+  assert.equal(roster.size+retiredRows.length,all.size);
+  assert.equal(stats(retiredRows).selected,0);
+  assert.equal(stats(retiredRows).verified,0);
+  const id=retiredRows[0].id;
+  for(const file of files.keys()){
+    assert.throws(()=>auditRoster(undefined,path=>files.get(path)+(path===file?id:"")),/Retired world/);
+    assert.throws(()=>auditRoster(undefined,path=>path===file?"":files.get(path)),/is empty/);
+  }
+});
+
+test("explicit matrix IDs still request direct checks and reject unknown IDs",()=>{
+  const {retired}=require("../scripts/world-export.cjs");
+  const batch=[[...all.keys()].find(id=>retired.has(id)),[...all.keys()].find(id=>!retired.has(id))];
+  const noBuild=()=>assert.fail("a targeted check must not depend on dist");
+  assert.deepEqual(auditRoster(batch,noBuild),{roster:new Set(batch),retiredRows:[]});
+  assert.throws(()=>auditRoster([...batch,"unknown"],noBuild),/Unknown audit ID/);
 });
 
 test("the live matrix only visits the approved URLs, uses read methods and limits local requests",()=>{

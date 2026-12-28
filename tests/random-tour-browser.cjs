@@ -168,6 +168,11 @@ async function checkRelease(browser,mobile){
     await act(page.locator("#listView"));
     await page.locator("#query").waitFor();
     assert.deepEqual(await list(),expected.slice().sort(),"list and automatic trips must agree");
+    const logo=page.locator("#leave");
+    assert.equal(await logo.locator("svg").count(),0);
+    assert.equal(await logo.getAttribute("title"),null);
+    await act(logo);
+    await page.locator("#planet canvas").waitFor();
     await page.goto("about:blank");
     await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
     assert.deepEqual(await list(),expected.slice().sort(),"direct list and automatic trips must agree");
@@ -192,6 +197,12 @@ async function checkRelease(browser,mobile){
     assert((await page.locator("#cityName").innerText()).trim());
     await act(page.locator("#dismissCity"));
     assert(await page.locator("#cityMenu").isHidden());
+    await canvas.press("ArrowRight");
+    await canvas.press("Enter");
+    await page.locator("#cityMenu").waitFor();
+    await act(logo);
+    assert(await page.locator("#cityMenu").isHidden());
+    assert(await canvas.isVisible());
     await act(page.locator("#listView"));
     assert.deepEqual(await list(),[],"globe changed the empty filtered result");
     await filter.fill("");
@@ -252,6 +263,16 @@ async function checkRelease(browser,mobile){
     assert.equal(context.pages().length,1);
     assert.equal(await page.evaluate(other=>localStorage.getItem("tab-tourist.shuffle.v1."+other),
       mobile?"desktop":"touch"),null,"the other device's lap was changed");
+    // Explicit sorting must not cause Enter to launch a higher-ranked partial match.
+    await act(logo);
+    await page.locator("#planet canvas").waitFor();
+    await act(page.locator("#listView"));
+    await act(page.locator("#trending"));
+    await act(page.locator("#views"));
+    await filter.fill("Under the Street");
+    assert.equal(await page.locator('#results [aria-selected="true"]').getAttribute("data-world"),"fadf3be5590b");
+    await filter.press("Enter");
+    await page.locator('#player[data-world="fadf3be5590b"]:not(.browsing)').waitFor();
     assert.deepEqual(errors,[]);
     console.log(device,"two release navigation laps",expected.length,"destinations");
   } finally {await context.close();}
@@ -382,6 +403,8 @@ async function run(browser, mobile, mirror) {
     const opener=await selected.getAttribute("data-world");
     assert(creators.has(opener) && ids.includes(opener));
     await page.locator("#leave").click();
+    await page.locator("#planet canvas").waitFor();
+    await page.locator("#listView").click();
     const random=page.locator("button#randomOriginal");
     assert(await random.isVisible());
     assert.equal(Number(await page.locator("#randomCount").textContent()),ids.length);
@@ -451,7 +474,7 @@ async function checkForeground(browser) {
     assert.equal(await page.locator("#hostedScreen").getAttribute("aria-busy"),"true");
     assert.deepEqual(files,[],"speculative pin competed with a loading creator");
     await page.locator("#leave").click();
-    await page.locator("#directory").waitFor();
+    await page.locator("#planet canvas").waitFor();
     release();
     await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
     assert.deepEqual(files,[],"directory opening caused preparation");

@@ -201,6 +201,8 @@ async function check(browser, budget) {
       assert.equal(await page.evaluate(() => !!document.pointerLockElement), false,
         "arriving by keyboard captured the mouse");
       await page.locator("#leave").click();
+      await page.locator("#planet canvas").waitFor();
+      await page.locator("#listView").click();
       await page.locator("#directory").waitFor({state:"visible",timeout:10000});
       const available = await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
       assert.deepEqual(available.sort(),Object.keys(policy).sort(),"the directory must match the pin benchmark");

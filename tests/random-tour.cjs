@@ -191,7 +191,7 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   const ctx={
     setTransform(){},clearRect(){this.labels=[];},fillText(count,x,y){this.labels.push({count,x,y});},moveTo(){},beginPath(){},fill(){},stroke(){},
     createRadialGradient(){return {addColorStop(){}};},
-    arc(x,y,r){if(r>100)this.center={x,y};if(x===320 && y===320 && r>100)this.radius=r;}
+    arc(x,y,r){if(r>100){this.center={x,y};this.radius=r;}}
   };
   const canvas={...node(),getContext:()=>ctx,style:{},clientWidth:640,clientHeight:640,
     setPointerCapture(){},getBoundingClientRect:()=>({left:0,top:0})};
@@ -473,6 +473,74 @@ test("every city uses its own reviewed images and keeps unillustrated worlds as 
   assert(removed,"a broken preview should remove just the image");
 });
 
+test("the logo returns to the overview from a city, a list or a running tour",()=>{
+  const {$}=shell("globe");
+  const canvas=$("planet").querySelector("canvas"), ctx=canvas.getContext("2d");
+  const before=performance.now();
+  canvas.frame(before);
+  const radius=ctx.radius;
+  $("cities").value=$("cities").children.find(o=>o.text.startsWith("San Francisco,")).value;
+  $("cities").onchange();
+  canvas.frame(before+800);
+  assert(ctx.radius>radius);
+  $("leave").onclick();
+  canvas.frame(before+1600);
+  assert.equal(ctx.radius,radius);
+  assert($("cityMenu").hidden);
+  assert(!$("planet").hidden);
+  $("listView").onclick();
+  assert($("planet").hidden);
+  $("leave").onclick();
+  assert(!$("planet").hidden);
+  assert.equal($("player").dataset.world,undefined);
+  $("tourView").onclick();
+  const world=$("player").dataset.world;
+  assert(world);
+  $("leave").onclick();
+  assert(!$("planet").hidden);
+  $("tourView").onclick();
+  assert.equal($("player").dataset.world,world);
+  assert($("directory").hidden);
+  assert.doesNotMatch(source("index.html"),/indexLabel|>Index<|title="Explore worlds/);
+});
+
+test("wheel, drag and pinch can take over a city flight without jumping the camera",()=>{
+  for(const action of ["out","in","drag","pinch"]){
+    const {$}=shell("globe");
+    const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
+    let time=performance.now();
+    const frame=ms=>canvas.frame(time+=ms);
+    frame(16);
+    const start=ctx.radius;
+    $("cities").value=$("cities").children.find(o=>o.text.startsWith("San Francisco,")).value;
+    $("cities").onchange();
+    frame(action==="drag"?310:800);
+    const {x,y}=ctx.center, radius=ctx.radius;
+    assert(x<320 && radius>start);
+    const finger=(pointerId,clientX)=>({pointerId,button:0,pointerType:"touch",clientX,clientY:y,timeStamp:time});
+    if(action==="out" || action==="in"){
+      canvas.events.wheel({...finger(1,x),deltaY:action==="out"?10:-48,preventDefault(){}});
+    }else{
+      canvas.onpointerdown(finger(1,x-40));
+      if(action==="pinch")canvas.onpointerdown(finger(2,x+40));
+      canvas.onpointermove(finger(1,x-30));
+    }
+    assert($("cityMenu").hidden,action);
+    frame(16);
+    assert(ctx.center.x<320 && ctx.center.x>=x,action+" must not snap to center");
+    if(action==="drag")assert.equal(ctx.radius,radius);
+    else if(action==="in")assert(ctx.radius>radius);
+    else assert(ctx.radius<radius);
+    if(action==="pinch")canvas.onpointerup({...finger(2,x+40),type:"pointerup"});
+    if(action==="pinch" || action==="drag")canvas.onpointerup({...finger(1,x-30),type:"pointerup"});
+    for(let i=0;i<35;i++)frame(40);
+    assert.equal(ctx.center.x,320);
+    if(action==="out")assert.equal(ctx.radius,start);
+    assert($("cityMenu").hidden);
+    assert(ctx.labels.length>0);
+  }
+});
+
 test("drag coasts to rest, waits four seconds, then resumes automatic rotation",()=>{
   const {$}=shell("globe");
   const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
@@ -727,7 +795,10 @@ test("the directory button starts an in-page world and shares its lap with Tab a
         if(i%7===0)tour=open();
         const {$}=tour;
         if(i%7===0 || i%2===0){
-          if($("directory").hidden)$("leave").onclick();
+          if($("directory").hidden){
+            $("leave").onclick();
+            $("listView").onclick();
+          }
           assert.equal(+$("randomCount").textContent,pool.length);
           assert(!$("randomOriginal").hidden);
           $("randomOriginal").onclick();

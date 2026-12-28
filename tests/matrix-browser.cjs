@@ -2,7 +2,9 @@
 // A real-world lap against the locally built release. No mocked games, frozen
 // dates or successful load-event shortcuts. Third-party launch times and
 // read-only input probes are diagnostic, never an authorization to embed.
-const {appendFileSync} = require("node:fs");
+const {appendFileSync,readFileSync} = require("node:fs");
+const {join} = require("node:path");
+const assert = require("node:assert/strict");
 const {readCreatorSignals}=require("./creator-contract.cjs");
 const {lineup} = require("../src/player.js");
 const {approvals, validity} = require("../src/hosted.js");
@@ -190,6 +192,25 @@ async function rapid(context,mobile,roster) {
   }
 }
 
+// The source roster retains historical approvals. Only a full release audit
+// can account for them via the built files instead of a direct launch.
+function auditRoster(batch,read=path=>readFileSync(join(__dirname,"../dist",path),"utf8")) {
+  if(batch && batch.some(id=>!all.has(id)))throw Error("Unknown audit ID");
+  const roster=new Set(batch||all.keys()), retiredRows=[];
+  if(batch)return {roster,retiredRows};
+  const {retired}=require("../scripts/world-export.cjs");
+  for(const path of ["data/catalog.js","data/play-catalog.js","src/hosted-list.js",
+    "src/device-passes.js","src/tour-picks.js"]){
+    const published=read(path);
+    assert(published.trim(),path+" is empty");
+    for(const id of retired)assert(!published.includes(id),"Retired world "+id+" in "+path);
+  }
+  for(const id of retired){
+    if(roster.delete(id))retiredRows.push({id,outcome:"retired"});
+  }
+  return {roster,retiredRows};
+}
+
 async function main(device) {
   const mobile=device==="touch";
   const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH?"playwright-core":"playwright");
@@ -230,9 +251,9 @@ async function main(device) {
   }
   {
     const batch=process.env.MATRIX_IDS?.split(",");
-    if(batch && batch.some(id=>!all.has(id)))throw Error("Unknown audit ID");
+    const {roster,retiredRows}=auditRoster(batch);
+    for(const row of retiredRows)record(row);
     const deadline=Date.now()+(batch?670000:555000);
-    const roster=new Set(batch||all.keys());
     for(const a of approvals){
       if(!roster.has(a.id))continue;
       const {checked,expires}=validity(a);
@@ -277,10 +298,10 @@ async function main(device) {
     }
     if(rows.length!==(batch?.length||all.size) || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
     const policy=require("../src/device-passes.js")[device];
-    const misses=rows.filter(r=>policy[r.id] && (r.outcome!=="interaction-confirmed" ||
+    const misses=rows.filter(r=>r.outcome!=="retired" && policy[r.id] && (r.outcome!=="interaction-confirmed" ||
       policy[r.id] !== (r.type==="pin"?"pin":r.delivery))).map(r=>r.id);
     if(misses.length)console.log("::warning::Recheck previously admitted "+device+" games "+misses.join(", "));
-    console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows)}));
+    console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows),retired:retiredRows.length}));
     if(process.env.GITHUB_STEP_SUMMARY) {
       const table=rows.map(r=>[r.id,r.action,r.outcome,r.playerMs,r.nonblankMs,r.input].map(v=>v??"—").join(" | "));
       appendFileSync(process.env.GITHUB_STEP_SUMMARY,[
@@ -291,7 +312,7 @@ async function main(device) {
     }
   }
 }
-module.exports={all,stats,permitted,colors,inspect};
+module.exports={all,stats,permitted,colors,inspect,auditRoster};
 if(require.main===module){
   if(!["desktop","touch"].includes(process.argv[2]))throw Error("Expected desktop or touch");
   main(process.argv[2]).catch(error=>{console.error("MATRIX_ERROR",error.name);process.exitCode=1;});

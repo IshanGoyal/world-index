@@ -51,6 +51,10 @@ async function check(browser, mobile) {
   const next = page.locator("#liveNext");
   const previous = page.locator("#livePrev");
   const logo = page.locator("#leave");
+  async function openList(){
+    await act(logo);
+    await act(page.locator("#listView"));
+  }
   const panel = page.locator("#directory");
   const query = page.locator("#query");
   const screen = page.locator("#screen iframe");
@@ -137,7 +141,7 @@ async function check(browser, mobile) {
 
     step = "directory, autocomplete and passport";
     const original = await screen.elementHandle();
-    await act(logo);
+    await openList();
     await panel.waitFor();
     await withinViewport(query, "directory search");
     await withinViewport(page.locator("#tourView"),"return to game");
@@ -195,7 +199,7 @@ async function check(browser, mobile) {
     await proof("directory");
     await act(page.locator('#results [aria-current="true"]'));
     assert(await original.evaluate(el=>el===document.querySelector("#screen iframe")),"active tile reloaded Madrid");
-    await act(logo);
+    await openList();
     await act(query);
     await query.fill("san f");
     assert(await page.locator("#results .card img").count()>=14);
@@ -208,11 +212,11 @@ async function check(browser, mobile) {
     await act(page.locator("#tourView"));
     await panel.waitFor({state:"hidden"});
     assert(await screen.isVisible());
-    await act(logo);
+    await openList();
     assert.equal(await query.inputValue(),"San Francisco");
     await query.fill("");
     await closePanel(original);
-    await act(logo);
+    await openList();
     await panel.waitFor();
     await act(page.locator("#passportTab"));
     await page.locator('#results [data-world="' + firstId + '"]').waitFor();
@@ -264,16 +268,16 @@ async function check(browser, mobile) {
     await selected(madrid);
     release();
     await playing(madrid, started);
-    await act(logo);
+    await openList();
     await query.fill(oakland);
     await act(page.locator('#results button[data-world="5c0c18eb5431"]'));
     await playing(oakland,clock());
-    await act(logo);
+    await openList();
     await query.fill("");
     await act(page.locator("#tourView"));
 
     console.log(label, "rapid skips retained a single Oakland frame");
-    await act(logo);
+    await openList();
     await act(page.locator("#tune"));
     await act(page.locator('[data-scope="live"]'));
     await page.locator('#results [data-world]').first().waitFor();
@@ -297,6 +301,7 @@ async function check(browser, mobile) {
       });
       await failure.goto(url);
       await act(failure.locator("#leave"));
+      await act(failure.locator("#listView"));
       const recovered=failure.locator('.gallery .noCover[data-world="'+firstId+'"]');
       await recovered.waitFor();
       assert.equal(await recovered.locator("img, .thumb, .placeholder").count(),0);
