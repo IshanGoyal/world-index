@@ -143,6 +143,18 @@ async function checkRelease(browser,mobile){
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
     const fixture=page.frameLocator("#hostedScreen iframe").frameLocator("iframe");
     const act=el=>mobile?el.tap():el.click();
+    async function nextStop(id){
+      // Hit-test the visible control in the top page. The child frame can
+      // take focus as it loads and is destroyed by the very next input.
+      const point=await next.evaluate(button=>{
+        const rect=button.getBoundingClientRect();
+        const x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+        return button.contains(document.elementFromPoint(x,y))?{x,y}:null;
+      });
+      assert(point,device+" Next world is obstructed after "+id);
+      if(mobile)await page.touchscreen.tap(point.x,point.y);
+      else await page.mouse.click(point.x,point.y);
+    }
     const key="tab-tourist.shuffle.v1."+device;
     const lap=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
     const list=()=>page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort());
@@ -201,7 +213,7 @@ async function checkRelease(browser,mobile){
         if(i===2){
           await page.goto("about:blank");
           await page.goto(origin+"/#play",{waitUntil:"domcontentloaded"});
-        }else await act(next);
+        }else await nextStop(seen.at(-1));
         await page.waitForFunction(previous=>document.getElementById("player").dataset.world!==previous,seen.at(-1));
       }
       const id=await selected.getAttribute("data-world");
@@ -210,6 +222,7 @@ async function checkRelease(browser,mobile){
       // fixture actually rendered before moving on to the next stop.
       if(creators.has(id)){
         await fixture.locator('button[data-fixture="'+id+'"]').waitFor();
+        await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
       }else{
         await page.waitForFunction(id=>document.getElementById("loading").hidden &&
           performance.getEntriesByName("world-ready").at(-1)?.detail?.id===id,id);
