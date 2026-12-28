@@ -47,3 +47,12 @@ test("the final mirror metadata determines runtime cache identity, without cachi
   for(const path of ["","src/player.js","src/runtime.js","play/play.js","src/123/roster.js","api/renewals"])
     assert(!headers(path)["Cache-Control"]);
 });
+
+test("retired games have no live route, directory entry, pass or shared launch",()=>{
+  const {publicFiles,retired}=require("../scripts/world-export.cjs");
+  const files=publicFiles();
+  const deployed=[...files.values()].join("\n");
+  for(const id of retired)assert(!deployed.includes(id),id);
+  const picks=require("../src/tour-picks.js");
+  for(const id of [...picks.desktop,...picks.touch])assert(deployed.includes(id));
+});

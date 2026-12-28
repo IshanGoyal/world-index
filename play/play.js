@@ -26,12 +26,13 @@
 
   // Keep the catalog and the verified tour intact. Additional entries can
   // join only this copy of the directory, never the pinned roster.
-  const worlds = catalog.worlds.slice();
+  let worlds = catalog.worlds.filter(w=>!Travel.isArcade(w.id));
   const catalogById = new Map(worlds.map(w=>[w.id,w]));
   const hasHosted = typeof HostedPlayer !== "undefined" && $("hosted");
   const coarse=matchMedia("(pointer: coarse)");
   const renewHere=location.origin==="https://tabtourist.com" && hasHosted;
   if (hasHosted) HostedPlayer.extend(worlds, Date.now(), !!renewHere);
+  worlds = worlds.filter(w=>!Travel.isArcade(w.id));
   const byId = new Map(worlds.map(w => [w.id,w]));
   const ids = LiveTour.lineup.filter(g=>!g.disabled && catalogById.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
   const catalogPage=location.protocol==="file:" ? "catalog.html" : "/catalog.html";
@@ -95,10 +96,8 @@
   const activity=$("activity");
   const filters = [...document.querySelectorAll("[data-scope]")];
   const playFilter = filters.find(b=>b.dataset.scope==="live");
-  const arcadeFilter=filters.find(b=>b.dataset.scope==="arcade");
   const scopes = {
     live:playable, touch:w=>Travel.qualified(w.id,true),
-    arcade:w=>Travel.isArcade(w.id),
     multi: w => !!w.multi,
     new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
@@ -106,8 +105,6 @@
   // Rankings must never expand the device shuffle.
   const canDraw=w=>!!w && !failedHere.has(w.id) && !unavailable(w) && Travel.isFeatured(w.id,coarse.matches);
   const inTour=w=>canDraw(w) && playable(w);
-  const inArcade=w=>Travel.isArcade(w.id) && !failedHere.has(w.id) && !unavailable(w) &&
-    playable(w) && Travel.qualified(w.id,coarse.matches);
   refreshCount();
   const creatorPool=()=>hosted.ids().filter(id=>canDraw(byId.get(id)));
   const scroll = $("scroll");
@@ -213,7 +210,7 @@
     }
   }
   function tile(w,i,n,rank) {
-    const internal=ranking==="opens" ? inTour(w) || inArcade(w) : playable(w);
+    const internal=ranking==="opens" ? inTour(w) : playable(w);
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const city=w.country && w.place!==w.name ? w.place : "";
@@ -310,19 +307,12 @@
     const selectedActivity=activity.value || "";
     $("tune").classList.toggle("filtered",!!enabled.length || !!selectedActivity);
     activity.classList.toggle("filtered",!!selectedActivity);
-    const arcade=enabled.includes(arcadeFilter);
-    // Trending includes the full index. Only the device tour and Arcade
-    // launch in place from this ranking. Other entries keep creator links.
     const linked=originalRoute && originalRoute===location.hash &&
       catalogById.get(Travel.sharedId([...catalogById.keys()],originalRoute));
     const explicit=linked && input.value===linked.name && !enabled.length;
-    const filtered=worlds.filter(w=>(explicit ? w===linked : arcade ? inArcade(w) : ranking==="opens" || inTour(w)) &&
+    const filtered=worlds.filter(w=>(explicit ? w===linked : ranking==="opens" || inTour(w)) &&
       (source.getAttribute("aria-pressed")!=="true" || !!w.license?.spdx) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
-    if(arcadeFilter){
-      arcadeFilter.textContent=arcade?"Back to worlds":"Arcade";
-      arcadeFilter.hidden=!arcade && !worlds.some(inArcade);
-    }
     // Spelling recovery depends on the model scope. Only calculate the other
     // scopes while the picker is open, keeping typing and first paint cheap.
     const query=input.value;
@@ -629,6 +619,10 @@
     onMenu:()=>setMenu(true),
     onChange:changed,
     nextId:reserve,repeatNext,
+    warmMirror(){
+      const id=trip.peek();
+      if(typeof CreatorMirror!=="undefined" && CreatorMirror.has(id))hosted.warm?.(id);
+    },
     step,
     hasAlternatives:()=>hosted.count>0,
     canPrepare:()=>hosted.frameLoaded && !document.hidden && dir.hidden && $("copy").hidden,
@@ -658,12 +652,6 @@
   activity.onchange=()=>render();
   for(const b of filters)b.onclick=()=>{
     b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
-    if(b===arcadeFilter){
-      clearDirectoryLink();
-      for(const other of filters)if(other!==b)other.setAttribute("aria-pressed","false");
-      input.value=model.value=activity.value="";
-      source.setAttribute("aria-pressed","false");
-    }
     if(b.dataset.scope==="new" && b.getAttribute("aria-pressed")==="false" && location.hash==="#new")clearDirectoryLink();
     render();
   };
@@ -810,12 +798,12 @@
   function directoryLink(){
     if(!["#directory","#new","#arcade"].includes(location.hash))return false;
     if(!active)player.park();
-    const arcade=location.hash==="#arcade";
+    if(location.hash==="#arcade")history.replaceState(history.state,"","#directory");
     model.value="";
     source.setAttribute("aria-pressed","false");
     input.value="";
     activity.value="";
-    for(const b of filters)b.setAttribute("aria-pressed",String(location.hash!=="#directory" && b.dataset.scope===(arcade?"arcade":"new")));
+    for(const b of filters)b.setAttribute("aria-pressed",String(location.hash==="#new" && b.dataset.scope==="new"));
     $("tune").setAttribute("aria-expanded",String(location.hash==="#new"));
     savedTop=0;
     rendered=false;

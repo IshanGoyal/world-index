@@ -11,7 +11,7 @@ const starts={
   "c81cd424aab1":/^Play$/i,"78bda92a7b2b":/^(Start|Begin shift|Start shift)$/i,
   "dcbb67c3c4d1":/^Start(?: race)?$/i,"e3a013f0e138":/^Play early with reduced detail$/i,
   "0edb36d819f1":/^Play$/i,"dcd5e1c8caad":"#play","973a4e308ee5":"#goBtn",
-  "521b762c406f":/^Play$/i,"437cab632505":/^Explore Solo$/i,
+  "521b762c406f":/^Play$/i,"437cab632505":/^(?:\[\s*)?Explore(?:\s*\])?\s+Solo$/i,
   "a823bd2c501a":/^Play$/i,"8d4664dc526e":/^Play$/i,
   "27700db72d06":/^Begin preparations$/i,"757edc90a387":/^Play$/i,
   "19db5f93604c":/^Ride$/i,"ad68fceb7beb":/^Start riding$/i,"ec06ea8e9719":/^Free flight$/i,
@@ -34,7 +34,6 @@ const commands={
   "47990716abb4":[/^Take a tour$/i,/Stop tour|End tour|Exit tour|Stop the tour/i],
   "35b3b6dcfb42":["#lightButton.button",/stoke fire/i],
   "6766f90ccc89":[/^Heart$/i,/ventricle|atrium|cardiovascular/i],
-  "cbaf088e183e":[/^Mars$/i,/Martian|Phobos|Deimos/i],
   "7da681e56ba3":[/^地图$/,/关闭地图|当前位置/],
   "0223f3dbc967":[/^Water$/i,/Water selected/i],
   "b76b7276fa0e":[/^Fly$/i,/BARREL ROLL/i,"Space"],
@@ -783,14 +782,29 @@ async function check(frame,game,mobile) {
       if(mobile)return accelerate("w",target(frame,/^Throttle$/i));
       await press(frame,"Space");
       return speed(frame,"w");
-    case "40d23613bf27":
-      if(mobile){
-        await act(text(/^Systems$/i),true);
-        if(await text(/^Takeoff$/i).isVisible())return false;
-        await act(text(/Scout Rotorcraft/i),true);
-        return observed(()=>/Takeoff/i.test(document.body.innerText));
-      }
-      return speed(frame,"w");
+    case "cbaf088e183e":{
+      // The current creator app routes to #/ and renders two Mars labels.
+      // A changing simulation clock and the pause icon prove actual playback.
+      if(frame.url()!=="https://evan-moon.github.io/solarsystemts/#/")return false;
+      const clock=before=>{
+        const value=document.body.innerText.match(/^\d{4}-\d\d-\d\d \d\d:\d\d/)?.[0];
+        const visible=selector=>document.querySelector("button.playing-button "+selector)?.offsetWidth>0;
+        if(!value || !visible(before?".xi-pause":".xi-play") || visible(before?".xi-play":".xi-pause"))return false;
+        return before?value!==before:value;
+      };
+      const initial=await frame.evaluate(clock,null);
+      if(!initial)return false;
+      await act(frame.locator("button.playing-button:visible"),mobile);
+      return observed(clock,initial);
+    }
+    case "40d23613bf27":{
+      if(mobile || await text(/^Systems$/i).isVisible())await act(text(/^Systems$/i),mobile);
+      const docked=()=>/SCOUT ROTORCRAFT\s+DOCKED/i.test(document.body.innerText) && !/TAKEOFF/i.test(document.body.innerText);
+      await observed(docked);
+      await act(text(/^Scout Rotorcraft$/i),mobile);
+      return observed(()=>/SCOUT ROTORCRAFT\s+(?:READY|TAKEOFF)/i.test(document.body.innerText) &&
+        /TAKEOFF/i.test(document.body.innerText));
+    }
     case "dcbb67c3c4d1":{
       const signal=frame.getByText(/^Clinging$/i).first();
       if(await signal.isVisible())return false;
@@ -939,11 +953,15 @@ async function probe(frame,game,mobile,onError) {
     // tinygyn writes the map coordinates into its fragment. Require
     // the exact creator root and the same live document across input.
     const map=/^https:\/\/tinygyn\.com\/(?:#-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,\d+(?:\.\d+)?)?$/;
-    const original=game.id==="9da46753e5fd" && map.test(url)
+    // ER-6 changes its own URL when launching the scout. The query may
+    // appear after the input, never on the initial launch or a new page.
+    const rover=game.id==="40d23613bf27";
+    if(rover && url!=="https://fable-rover.vercel.app/")return "unconfirmed";
+    const original=rover || game.id==="9da46753e5fd" && map.test(url)
       ? await frame.evaluateHandle(()=>document) : null;
     try {
       if(!await check(frame,game,mobile) || frame.isDetached())return "unconfirmed";
-      if(original)return map.test(frame.url()) && await original.evaluate(doc=>doc===document)
+      if(original)return (rover?frame.url()===url+"?on=scout":map.test(frame.url())) && await original.evaluate(doc=>doc===document)
         ? "confirmed" : "unconfirmed";
       return frame.url()===url?"confirmed":"unconfirmed";
     } finally { if(original)await original.dispose(); }

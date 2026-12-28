@@ -12,7 +12,8 @@ const {worlds}=require("../scripts/live-worlds.cjs").inputs();
 const origin="https://tour.test";
 const pins=lineup.filter(g=>!g.disabled);
 const now=Math.max(0,...approvals.map(a=>validity(a).checked))+23*3600000;
-const active=approvals.filter(a=>!a.mirrorOnly && validity(a).expires>now && !unavailable(a.hostedUrl,now));
+const retired=new Set(require("../src/tour-picks.js").arcade);
+const active=approvals.filter(a=>!retired.has(a.id) && !a.mirrorOnly && validity(a).expires>now && !unavailable(a.hostedUrl,now));
 const available=[...worlds,...active.map(a=>a.supplement).filter(Boolean)];
 const phone=id=>available.find(w=>w.id===id)?.phone;
 const touchIds=pins.concat(active.filter(a=>phone(a.id)==="touch")).map(a=>a.id).sort();
@@ -94,19 +95,10 @@ async function smoke(browser,mobile) {
     const saved=await stamps();
     const game=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").locator("button");
     const arcadeButton=page.locator('[data-scope="arcade"]');
-    const arcadePool=(mobile?touchIds:worldIds).filter(id=>arcade.has(id));
-    if(arcadePool.length){
-      await act(arcadeButton);
-      assert.deepEqual(await rows(),arcadePool);
-      await act(arcadeButton);
-      assert.deepEqual(await rows(),pool);
-    }
+    assert.equal(await arcadeButton.count(),0);
     let checkedShortcut=false;
     for(const [i,a] of active.entries()) {
-      const listed=pool.includes(a.id)||arcadePool.includes(a.id);
-      const browsingArcade=await arcadeButton.getAttribute("aria-pressed")==="true";
-      if(browsingArcade!==arcadePool.includes(a.id))
-        await act(arcadeButton);
+      const listed=pool.includes(a.id);
       await query.fill(a.name);
       const tile=page.locator('#results button[data-world="'+a.id+'"]');
       if(listed){
@@ -202,7 +194,6 @@ async function smoke(browser,mobile) {
     assert.equal(checkedShortcut,mobile && active.some(a=>phone(a.id)==="desktop"));
     const end=Math.max(now,...active.map(a=>validity(a).expires));
     await page.clock.setFixedTime(new Date(end));
-    if((await arcadeButton.getAttribute("aria-pressed"))==="true")await act(arcadeButton);
     await query.fill("");
     assert.deepEqual(await rows(),pins.map(g=>g.id).sort(),"expired creators leaked into the directory");
 

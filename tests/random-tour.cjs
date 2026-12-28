@@ -17,11 +17,11 @@ const ids = [...pins,...creators.map(a=>a.id)];
 
 // The clock in shell() uses the newest review. Live eligibility still expires
 // independently, even if no further release has been made.
-test("at least 100 distinct in-page destinations across the tour, direct links and Arcade",()=>{
+test("archival stress fixtures have at least 100 distinct, non-duplicated routes",()=>{
   const launches=new Set(creators.map(a=>new URL(a.hostedUrl).href));
   assert.equal(launches.size,creators.length,"duplicate creator destination");
   assert.equal(new Set(ids).size,ids.length,"duplicate shuffle identity");
-  assert(ids.length >= 100,"the release must include at least 100 in-page destinations");
+  assert(ids.length >= 100,"stress coverage fell below 100 routes");
 });
 
 test("a shuffle exhausts every valid destination, replans stale slots and retraces actual history",()=>{
@@ -633,12 +633,14 @@ test("a failed creator drops out of the remaining automatic trip", async()=>{
   }
 });
 
-test("shipping tour keeps Arcade and direct-only choices out of Next and restores them on Back",async()=>{
+test("retired links cannot open and direct-only worlds remain reachable with Back",async()=>{
   const picks=require("../src/tour-picks.js"),evidence=require("../src/device-passes.js");
   for(const device of ["desktop","touch"]){
     const pool=picks[device];
     const extra=ids.find(id=>!picks.arcade.includes(id)&&!pool.includes(id));
-    for(const manual of [extra,picks.arcade[0]]){
+    const retired=shell(picks.arcade[0],undefined,device==="touch",undefined,evidence,picks);
+    assert(!picks.arcade.includes(retired.$("player").dataset.world));
+    for(const manual of [extra]){
       assert(manual);
       const {$,mounted}=shell(manual,undefined,device==="touch",undefined,evidence,picks);
       const current=()=>$("player").dataset.world;

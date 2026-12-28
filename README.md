@@ -1,12 +1,12 @@
 # Tab Tourist
 
-[Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/#directory) · [Arcade](https://tabtourist.com/#arcade) · [Device checks](review/tour-quality.md)
+[Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/#directory) · [Device checks](review/tour-quality.md)
 
-The December 27 review cleared 58 desktop worlds and 61 touch worlds, 70 distinct destinations in all. The regular directory follows the device shuffle. **Trending 24h** covers the full index, including worlds with zero recorded opens. The arrow beside a world opens its creator’s site. A review may expire or a host may go offline.
+The December 27 review cleared 61 desktop worlds and 63 touch worlds, 73 distinct destinations in all. The regular directory follows the device shuffle. **Trending 24h** covers the full index, including worlds with zero recorded opens. The arrow beside a world opens its creator’s site. A review may expire or a host may go offline.
 
 The homepage starts a world immediately. If a search or collection has no mapped cities, the globe shows all mapped worlds available on your device. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **Escape** opens search and **Resume** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. **Controls** includes the original link.
 
-The [source index](https://tabtourist.com/catalog.html) retains 462 catalog listings for review, including sites that cannot run inside the player. Some approved games come from separately reviewed creator submissions. The [inventory](review/coverage-20261227.csv) reconciles both sets.
+The [source index](https://tabtourist.com/catalog.html) retains 459 catalog listings for review, including sites that cannot run inside the player. Some approved games come from separately reviewed creator submissions. The [inventory](review/coverage-20261227.csv) reconciles both sets.
 
 ## Find a world from the part you remember
 

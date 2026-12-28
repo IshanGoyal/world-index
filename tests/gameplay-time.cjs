@@ -1,0 +1,133 @@
+"use strict";
+// Measure a real, visible response to a reviewed interaction. Every attempted
+// world remains in the denominator. These observations never grant a pass.
+const {inspect,all,permitted}=require("./matrix-browser.cjs");
+const {startChrome,resolveHost,cdns}=require("../scripts/capture.cjs");
+const picks=require("../src/tour-picks.js");
+const passes=require("../src/device-passes.js");
+const {validity,unavailable}=require("../src/hosted.js");
+const origin="http://127.0.0.1:8023";
+function targets(device,part=0,count=1){
+  if(!["desktop","touch"].includes(device)||!Number.isInteger(count)||!Number.isInteger(part)||
+    part<0||count<1||part>=count)throw Error("Bad shard");
+  const ids=[...new Set([...picks[device],...Object.keys(passes[device])])].filter(id=>!picks.arcade.includes(id));
+  if(ids.some(id=>!all.has(id)||!passes[device][id]))throw Error("Missing approved route");
+  return ids.filter((_,i)=>i%count===part);
+}
+function summarize(rows){
+  const verified=rows.filter(r=>r.outcome==="interaction-confirmed"&&r.input==="confirmed"&&
+    r.colors>4&&Number.isFinite(r.responseMs)&&r.responseMs>0).map(r=>r.responseMs).sort((a,b)=>a-b);
+  const median=a=>a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null;
+  // Missing confirmations contribute no successes. Avoid claiming a
+  // catalog median from a subset when slow titles drop out.
+  return {attempts:rows.length,confirmed:verified.length,under1s:verified.filter(n=>n<1000).length,
+    confirmedMedian:median(verified),completeMedian:verified.length===rows.length?median(verified):null};
+}
+async function deadline(work,ms){
+  let timer;
+  try{return await Promise.race([work,new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(Object.assign(new Error(),{name:"TimeoutError"})),ms);
+  })]);}finally{clearTimeout(timer);}
+}
+// Reuse the same controls as renewal for routes whose state changes
+// cannot be read from the basic HUD probe. Do not retry a dispatched click.
+async function control(frame,game,mobile){
+  const exact=()=>!frame.isDetached()&&frame.url()===game.hostedUrl;
+  if(!game.hostedUrl || !exact())return require("./device-probes.cjs").probe(frame,game,mobile);
+  const original=await frame.evaluateHandle(()=>document);
+  try{
+    const stillHere=async()=>exact()&&await original.evaluate(d=>d===document);
+    const known={...game,known:true};
+    const {exercise,intakeControl}=require("../scripts/creator-review.cjs");
+    if(intakeControl(known,mobile))return await exercise(frame,known,mobile)&&await stillHere()?"confirmed":"unconfirmed";
+    if(game.proof?.provider!=="Tab Tourist"&&!["bf1a3bd6c89f","e9f9dabc73c5","04890dc6125d","5e8af6c9793b"].includes(game.id))
+      return await require("./device-probes.cjs").probe(frame,game,mobile);
+    if(await frame.locator('input[type="password"],input[type="email"],form[action*=login]').count())return "unconfirmed";
+    if(await stillHere()&&await require("./ext-probes.cjs").probe(frame,game,mobile)&&await stillHere())return "confirmed";
+    if(!await stillHere()||(await require("./enter-world.cjs").enterWorld(frame,game,mobile)).blocked)return "unconfirmed";
+    for(const module of ["city-controls","control-library","scene-controls","optic-motion"]){
+      if(!await stillHere())return "unconfirmed";
+      const evidence=await require("./"+module+".cjs").probe(frame,game,mobile);
+      if(evidence&&await stillHere())return "confirmed";
+    }
+    return "unconfirmed";
+  }finally{await original.dispose();}
+}
+async function pair(game,device,deps){
+  const mobile=device==="touch",id=game.id;
+  const policy=passes[device][id];
+  const rows=["cold","repeat"].map(phase=>({id,device,phase,policy,shuffle:picks[device].includes(id),outcome:"unattempted"}));
+  let browser;
+  try{
+    const rules=[...deps];
+    if(game.hostedUrl){
+      const {checked,expires}=validity(game);
+      if(Date.now()<checked||Date.now()>=expires||unavailable(game.hostedUrl))return rows;
+      if(policy==="creator"){
+        const host=await resolveHost(new URL(game.hostedUrl).hostname);
+        if(!host)return rows.map(row=>({...row,outcome:"dns"}));
+        rules.push(host);
+      }
+    }
+    browser=await startChrome(["EXCLUDE 127.0.0.1",...rules]);
+    const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",
+      viewport:mobile?(game.landscape?{width:844,height:390}:{width:390,height:844}):{width:1280,height:800},
+      acceptDownloads:false,permissions:[]});
+    await context.routeWebSocket("**/*",socket=>socket.close());
+    await context.route("**/*",route=>{
+      const req=route.request();
+      try{
+        const url=new URL(req.url());
+        if(permitted(req)&&(url.origin===origin||(!req.isNavigationRequest()&&cdns.includes(url.hostname))||
+          policy==="creator"&&url.origin===new URL(game.hostedUrl).origin&&
+          (!req.isNavigationRequest()||url.href===new URL(game.hostedUrl).href)))return route.continue();
+      }catch{}
+      return route.abort();
+    });
+    for(const row of rows){
+      const page=await context.newPage();
+      page.setDefaultTimeout(5000);
+      const sample={};
+      try{
+        // Playwright routing normally disables the HTTP cache. Keep
+        // the request checks and restore caching for this page.
+        const cdp=await context.newCDPSession(page);
+        await cdp.send("Network.enable");
+        await cdp.send("Network.setCacheDisabled",{cacheDisabled:false});
+        const start=performance.now();
+        await deadline((async()=>{
+          await page.goto(origin+"/#world="+id,{waitUntil:"domcontentloaded",timeout:9500});
+          await page.waitForFunction(id=>document.querySelector("#player")?.dataset.world===id,id,{timeout:4200});
+          sample.selectMs=Math.round(performance.now()-start);
+          await inspect(page,game,mobile,sample,start,control);
+          const alternate=policy==="creator" && sample.delivery==="mirror" &&
+            await page.evaluate(id=>CreatorMirror.has(id) && CreatorMirror.alternate?.(id),id);
+          if(!alternate && (sample.delivery||"pin")!==policy)sample.outcome="route-mismatch";
+        })(),id==="ea7dbffeecda"?58000:18000);
+        Object.assign(row,sample);
+      }catch(e){
+        row.outcome=e.name==="TimeoutError"?"timeout":"unconfirmed";
+        row.selectMs=sample.selectMs;
+      }finally{await deadline(page.close(),1500).catch(()=>{});}
+    }
+  }catch{for(const row of rows)if(row.outcome==="unattempted")row.outcome="setup-error";}
+  finally{if(browser)await deadline(browser.close(),2400).catch(()=>{});}
+  return rows;
+}
+async function run(device,part,count){
+  const deps=await Promise.all(cdns.map(resolveHost)), rows=[];
+  for(const id of targets(device,part,count)){
+    const results=await pair(all.get(id),device,deps);
+    for(const row of results){
+      rows.push(row);
+      console.log("GAMEPLAY_TIME",JSON.stringify(row));
+    }
+  }
+  for(const phase of ["cold","repeat"]){
+    const sample=rows.filter(r=>r.phase===phase&&r.shuffle);
+    console.log("GAMEPLAY_REPORT",JSON.stringify({device,phase,...summarize(sample)}));
+  }
+  if(!rows.some(r=>r.selectMs))throw Error("No player selections recorded");
+}
+if(require.main===module)run(process.argv[2],Number(process.argv[3]),Number(process.argv[4])).catch(e=>{console.error(e.message);process.exitCode=1;});
+module.exports={summarize,targets};

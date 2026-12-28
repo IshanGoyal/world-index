@@ -71,11 +71,10 @@ const Travel = (() => {
     ["Cycling & riding", ["Cycle","Ride","Skate"]],
     ["On the water", ["Sail","Swim","Dive","Surf","Fish"]],
     ["Sports", ["Snowboard","Ski","Sport","Sports","Run","Jump","Swing"]],
-    ["Action", ["Survive","Combat","Shoot","Fight","Action","Defend"]],
+    ["Action", ["Survive","Combat","Shoot","Fight","Action","Defend","Arcade","Rhythm"]],
     ["Puzzles & strategy", ["Strategy","Solve","Puzzle"]],
     ["Simulation", ["Operate","Simulate","Simulation","Manage"]],
     ["Creating", ["Build","Draw"]],
-    ["Arcade", ["Arcade","Rhythm"]],
   ]);
   const category = new Map([...activities].flatMap(([label,tags])=>tags.map(tag=>[tag,label])));
   function modeLabel(world,label) {
@@ -384,6 +383,7 @@ const Travel = (() => {
     const list=touch?DevicePasses.touch:DevicePasses.desktop;
     if(!Object.hasOwn(list,id))return false;
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
+    if(mirrored && CreatorMirror.alternate?.(id))return list[id]==="creator";
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
   return { modeLabel, byActivity, sections, gallery, qualified, featured, isFeatured, isArcade, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };

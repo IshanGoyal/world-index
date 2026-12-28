@@ -36,3 +36,17 @@ test("the public tour matches the scores, technical checks and delivery routes",
   assert.throws(()=>select([rows[0],rows[0]]));
   assert.throws(()=>select([{...rows[0],source:"different"}]));
 });
+
+test("public player receipts retain the previous run and require scene and control evidence",()=>{
+  for(const device of ["desktop","touch"]){
+    const row=rows.find(r=>r[device].production);
+    assert(row);
+    const check=row[device];
+    const proof=check.production;
+    assert.deepEqual(select([row])[device],[row.id]);
+    for(const delta of [{colors:4},{canvas:false},{action:""},{response:""},{commit:"missing"},{previous:{}}]){
+      const changed={...row,[device]:{...check,production:{...proof,...delta}}};
+      assert.throws(()=>select([changed]));
+    }
+  }
+});

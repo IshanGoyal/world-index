@@ -276,3 +276,32 @@ test("tinygyn allows only a coordinate fragment on the same document",async()=>{
     assert(disposed);
   }
 });
+
+test("Solar requires a paused clock to advance on the exact simulator route",async()=>{
+  for(const mobile of [false,true])for(const scenario of ["playing","stale","offsite","no clock","no icon"]){
+    const play={offsetWidth:20},pause={offsetWidth:0};
+    const f=dashboard({initial:"2026-12-28 06:22",fields:{
+      "button.playing-button .xi-play":play,"button.playing-button .xi-pause":pause
+    },responses:{[mobile?"tap":"click"]:body=>{
+      if(scenario!=="no icon"){play.offsetWidth=0;pause.offsetWidth=20;}
+      if(scenario!=="stale")body.innerText=scenario==="no clock"?"": "2026-12-29 09:58";
+    }}});
+    f.frame.url=()=>scenario==="offsite"?"https://example.com/":"https://evan-moon.github.io/solarsystemts/#/";
+    assert.equal(await probe(f.frame,{id:"cbaf088e183e"},mobile),scenario==="playing"?"confirmed":"unconfirmed");
+  }
+});
+
+test("ER-6 must deploy the scout from the reviewed origin on the same document",async()=>{
+  const root="https://fable-rover.vercel.app/",ok=root+"?on=scout";
+  for(const mobile of [false,true])for(const [destination,same,passed] of [
+    [ok,true,true],[ok,false,false],[ok+"&x=1",true,false],[root,true,false],
+    ["https://example.com/?on=scout",true,false],[root+"other?on=scout",true,false]
+  ]){
+    const f=dashboard({initial:"SCOUT ROTORCRAFT\nDOCKED",responses:{
+      [mobile?"tap":"click"]:(body,events)=>{if(events.length===2)body.innerText="SCOUT ROTORCRAFT\nTAKEOFF";}
+    }});
+    f.frame.url=()=>f.events.length===2?destination:root;
+    f.frame.evaluateHandle=async()=>({evaluate:async()=>same,dispose:async()=>{}});
+    assert.equal(await probe(f.frame,{id:"40d23613bf27"},mobile),passed?"confirmed":"unconfirmed");
+  }
+});

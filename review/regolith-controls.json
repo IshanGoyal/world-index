@@ -1,0 +1,40 @@
+{
+  "id": "ea7dbffeecda",
+  "sha256": "475b55c3c2bfe6b46e9906e45fbb8a3e4450e9166487fedb69a92dc0bc2516e2",
+  "url": "https://winchxyz.github.io/moon-rover/",
+  "checked": "2026-12-28",
+  "environment": "Vercel Sandbox, Playwright 1.66.1, software WebGL, isolated srcdoc",
+  "method": "The network was blocked. Begin descent, acknowledge, check absence of the result, then deploy the array and check the visible result and rendered scene.",
+  "desktop": {
+    "id": "ea7dbffeecda",
+    "sha256": "475b55c3c2bfe6b46e9906e45fbb8a3e4450e9166487fedb69a92dc0bc2516e2",
+    "device": "desktop",
+    "viewport": [
+      960,
+      540
+    ],
+    "startMs": 10075,
+    "inputMs": 16397,
+    "responseMs": 18266,
+    "colors": 142,
+    "action": "Press T",
+    "result": "Solar array deploying",
+    "at": "2026-12-28T06:27:26.580Z"
+  },
+  "touch": {
+    "id": "ea7dbffeecda",
+    "sha256": "475b55c3c2bfe6b46e9906e45fbb8a3e4450e9166487fedb69a92dc0bc2516e2",
+    "device": "touch",
+    "viewport": [
+      844,
+      390
+    ],
+    "startMs": 7788,
+    "inputMs": 11886,
+    "responseMs": 20790,
+    "colors": 122,
+    "action": "Tap Array",
+    "result": "Solar array deploying",
+    "at": "2026-12-28T06:28:05.391Z"
+  }
+}
