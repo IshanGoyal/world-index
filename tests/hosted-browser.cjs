@@ -80,7 +80,7 @@ async function smoke(browser,mobile) {
     await query.fill(archived.name);
     assert.equal(await original.count(),0);
     await page.goto("about:blank");
-    await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+    await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
     assert.equal(await page.locator("#playHereCount").textContent(),String(pool.length));
     const playable=page.locator("#results button[data-world]");
     assert.deepEqual(await rows(),pool);
