@@ -133,18 +133,19 @@ async function review(i,rules){
   const l=f.getByRole("button",{name:/midday|daylight|noon|night/i}).first();
   if(await l.isVisible()){await action(l);await sleep(2200);await snap("sun")}
  }else if(i===10){
-  await btn("Visite").waitFor({state:"visible",timeout:58000});
-  await sleep(1100);row.before=await text();await snap("street");
+  await sleep(35000);await snap("city");row.before=await text();
+  await guard();
+  if(touch){const c=await p.context().newCDPSession(p);for(let x=295;x>60;x-=17){await c.send("Input.dispatchTouchEvent",{type:x===295?"touchStart":"touchMove",touchPoints:[{x,y:371}]});await sleep(80)}await c.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]})}
+  else {await p.mouse.move(235,232);await p.mouse.down();await p.mouse.move(496,174,{steps:14});await p.mouse.up();await p.mouse.wheel(0,-430)}
+  await sleep(5600);await snap("drag");
   const sel=f.locator("select").filter({has:f.locator("option",{hasText:"Arc de Triomphe"})}).first();
-  if(await sel.isVisible()){await guard();await sel.selectOption({label:"Arc de Triomphe"});await sleep(4200);await snap("arch")}
-  await action(btn("Visite"));await sleep(9000);await snap("tour");
-  const next=f.getByRole("button",{name:/^(suivant|étape suivante|prochain|next|suivante)/i}).first();
-  if(await next.isVisible()){await action(next);await sleep(3400);await snap("next")}
+  if(!touch&&await sel.isVisible()){await guard();await sel.selectOption({label:"Arc de Triomphe",timeout:6500}).catch(()=>{});await sleep(6900);await snap("arch")}
+  const tour=f.getByText(/^Visite$/i).first();if(await tour.isVisible()){await action(tour);await sleep(15800);await snap("tour")}
  }else if(i===3){
   await action(btn("Play Deep Mine"));await sleep(2500);
   const inner=await f.locator("dialog iframe, [role=dialog] iframe, #game iframe, iframe:visible").first().elementHandle();
   f=await inner.contentFrame();await btn("Play").waitFor({state:"visible",timeout:35000});await action(btn("Play"));
-  row.before=await text();await action(btn("Start"));await sleep(27000);await snap("mine");
+  row.before=await text();await action(btn("Start"));await sleep(42700);await snap("mine");
   if(!touch){await p.keyboard.press("d",{delay:950});await sleep(600);await snap("walk");await p.keyboard.press("e",{delay:270});await sleep(600);await snap("gate");await p.keyboard.press("d",{delay:1100});await sleep(500);await snap("across")}
   else{
     const c=await p.context().newCDPSession(p);await guard();
@@ -152,19 +153,23 @@ async function review(i,rules){
     await sleep(1090);await c.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await sleep(700);await snap("walk");
     emit("VIEW",{i,label:"touch",t:await f.locator("button:visible").evaluateAll(bs=>bs.map(b=>[b.innerText,b.getAttribute("aria-label")]).slice(-16))});}
  }else if(i===6){
-  await sleep(11500);row.before=await text();
+  await sleep(13500);row.before=await text();
   const play=f.getByRole("button",{name:/^(begin|start|walk|begin the yatra|begin yatra|start yatra|begin the walk|start walking|begin vandana|start vandana|begin the journey)/i}).first();
-  if(await play.isVisible()){await action(play);await sleep(5000);await snap("path");emit("PATH",{i,label:"walk",t:await text()})}
-  if(await btn("Stops").isVisible()){await action(btn("Stops"));await sleep(1700);row.stops=await text();
+  if(await play.isVisible()){await action(play);await sleep(5000);
+ const phone=f.getByText(/^Continue on phone$/i).first();
+ if(await phone.isVisible()){await action(phone);await sleep(8100)}
+ await snap("path");emit("PATH",{i,label:"walk",t:await text()})}
+  if(await btn("Next").isVisible()){await action(btn("Next"));await sleep(5000);await snap("next")}
+ if(await btn("Stops").isVisible()){await action(btn("Stops"));await sleep(1700);row.stops=await text();
    const stop=f.getByRole("button",{name:/Gautam|Jal Mandir|Parasnath|Parshvanath|Chandraprabhu/i}).first();
-   if(await stop.isVisible()){await action(stop);await sleep(4100);await snap("stop")}}
+   if(await stop.isVisible()){await action(stop);await sleep(8200);await snap("stop")}}
  }else{
-  await sleep(5900);await snap("first");row.before=await text();
+  await sleep(14000);await snap("first");row.before=await text();
   const go=f.getByRole("button",{name:/^(enter|explore|next|start|open postcard|walk|begin|次へ|入場|はじめる|スタート)/i}).first();
-  if(i===1){const postcard=f.getByText(/^Lagos$/i).first();if(await postcard.isVisible()){const b=await postcard.boundingBox(); if(b&&b.x>0&&b.y>0){await action(postcard);await sleep(9400);await snap("lagos")}}}if(await go.isVisible()){await action(go);await sleep(2400)}
+  if(i===1){const postcard=f.getByText(/^Lagos$/i).first();if(await postcard.isVisible()){const b=await postcard.boundingBox(); if(b&&b.x>0&&b.y>0){await action(postcard);await sleep(34500);await snap("lagos")}}}if(await go.isVisible()){await action(go);await sleep(2400)}
   if(!touch)await p.keyboard.press("ArrowRight",{delay:1100});
   else{const c=await p.context().newCDPSession(p);for(let x=298;x>=64;x-=18){await c.send("Input.dispatchTouchEvent",{type:x===298?"touchStart":"touchMove",touchPoints:[{x,y:377}]});await sleep(48)}await c.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]})}
-  await sleep(2100);await snap("after");
+  await sleep(11700);await snap("after");
  }
  }catch(err){row.error=String(err.message).split("\n")[0].slice(0,118)}
  finally{clearTimeout(limit);await browser.close().catch(()=>{});emit("REPORT",row)}
@@ -172,6 +177,6 @@ async function review(i,rules){
 (async()=>{
  const rules=await Promise.all(cdns.map(resolveHost));
  const attribution=Promise.resolve();
- for(const i of ({cities:[10],journeys:[3,6],places:[1]})[group]) await review(i,rules).catch(e=>emit("REPORT",{i,error:e.name}));
+ for(const i of ({cities:[10],journeys:[3],phone:[6],places:[1]})[group]) await review(i,rules).catch(e=>emit("REPORT",{i,error:e.name}));
  await attribution;
 })().catch(()=>{process.exitCode=1});
