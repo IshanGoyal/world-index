@@ -1139,7 +1139,7 @@ for (const [id, status] of [
   assert.equal(ravine.url, "https://ravine.diffusion-0070.chatgpt.site/");
   assert.equal(ravine.phone, "desktop");
   assert.equal(ravine.license.spdx, "MIT");
-  assert.equal(launches.some(w => w.id === ravine.id && w.hostedUrl === ravine.url), true);
+  assert.equal(launches.some(w => w.id === ravine.id && w.hostedUrl === ravine.url), false);
   for (const profile of ["desktop", "touch"]) {
     assert(!picks[profile].includes(ravine.id));
     assert(!passes[profile][ravine.id]);
