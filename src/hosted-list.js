@@ -4872,6 +4872,132 @@ const HostedList = [
       "added": "2026-12-27",
       "signals": {}
     }
+  },
+  {
+    "id": "d18b01a5519a",
+    "name": "Immersive Postcards",
+    "maker": "adebola_io",
+    "url": "https://oluwasefunmi.com/playground/postcards",
+    "hostedUrl": "https://oluwasefunmi.com/playground/postcards",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Select a postcard and click Enter to explore its city.",
+    "creatorSource": "https://x.com/adebola_io/status/2136481102969618872",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52238615730/job/161542683118",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap a postcard and tap Enter to explore its city."
+  },
+  {
+    "id": "5008557e3f8b",
+    "name": "Deep Mine",
+    "maker": "Metaknich_",
+    "url": "https://deepest.metabladestudio.com/deep-mine/",
+    "hostedUrl": "https://deepest.metabladestudio.com/deep-mine/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Play Deep Mine, Play and Start. Move with A and D and use E to open the bars.",
+    "creatorSource": "https://x.com/Metaknich_/status/2136477002526011821",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52237438121/job/161538905760",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Play Deep Mine, Play and Start. Slide on the bottom left to move and use the buttons on the right."
+  },
+  {
+    "id": "7b0d59aed1b4",
+    "name": "Sammed Shikharji 3D Bhaav Vandana",
+    "maker": "batman_tweets",
+    "url": "https://sammedshikhar.pages.dev/?v=3",
+    "hostedUrl": "https://sammedshikhar.pages.dev/?v=3",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Begin the yatra, then scroll to walk or use Stops to jump to a shrine.",
+    "creatorSource": "https://x.com/batman_tweets/status/2137053211634921813",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52237438121/job/161538905760",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Begin the yatra, then Continue on phone. Use the arrows or choose a shrine under Stops."
+  },
+  {
+    "id": "581f74d3f631",
+    "name": "Crux Club",
+    "maker": "viktoroddy",
+    "url": "https://motionsites-ai.github.io/climbing-gym/",
+    "hostedUrl": "https://motionsites-ai.github.io/climbing-gym/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Walk, select a room, then drag to look around.",
+    "creatorSource": "https://x.com/viktoroddy/status/2136818149823828038",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52237438121/job/161538905666",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Walk, then tap a room and drag to look around."
+  },
+  {
+    "id": "5bbfcce0c351",
+    "name": "Copenhagen by bike",
+    "maker": "emilschak",
+    "url": "https://fyraftenai.dk/builds/copenhagen/",
+    "hostedUrl": "https://fyraftenai.dk/builds/copenhagen/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Press an arrow key to take over. Steer with the arrows or WASD and press Space to brake.",
+    "creatorSource": "https://x.com/emilschak/status/2137184563470168302",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52237438121/job/161538905736",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold a finger on the scene to ride and slide to steer."
+  },
+  {
+    "id": "11d1db505540",
+    "name": "Montpellier en 3D",
+    "maker": "EnzoVALVASORI",
+    "url": "https://montpellier.openworldfrance.fr/",
+    "hostedUrl": "https://montpellier.openworldfrance.fr/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Swipe across the street view to move. Use the walking tour button for a guided visit.",
+    "creatorSource": "https://x.com/EnzoVALVASORI/status/2137173662554026478",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52238615730/job/161542683117",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Swipe across the street view to move. Use the walking tour button for a guided visit."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;
