@@ -103,7 +103,7 @@
     new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
   // Use primary input, not width. A narrow desktop still gets the full tour.
-  // Search, rankings, globe and the random deck use one device policy.
+  // Rankings must never expand the device shuffle.
   const canDraw=w=>!!w && !failedHere.has(w.id) && !unavailable(w) && Travel.isFeatured(w.id,coarse.matches);
   const inTour=w=>canDraw(w) && playable(w);
   const inArcade=w=>Travel.isArcade(w.id) && !failedHere.has(w.id) && !unavailable(w) &&
@@ -193,7 +193,7 @@
     return (coarse.matches && local.find(scopes.touch)) || local[0] ||
       (coarse.matches && choices.find(scopes.touch)) || choices[0];
   });
-  const sorts=[[$("views"),"total","X post views"],[$("trending"),"day","Trending 24h by new X post views"]];
+  const sorts=[[$("views"),"total","X post views"],[$("trending"),"opens","Trending by world opens over 24 hours"]];
   let ranking="total", explicitSort=false;
   source.onclick=()=>{
     source.setAttribute("aria-pressed",String(source.getAttribute("aria-pressed")!=="true"));
@@ -213,19 +213,19 @@
     }
   }
   function tile(w,i,n,rank) {
-    const internal=playable(w);
+    const internal=ranking==="opens" ? inTour(w) || inArcade(w) : playable(w);
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const city=w.country && w.place!==w.name ? w.place : "";
     const caption=[city,w.maker].filter(Boolean).map(plain).join('<span class="separator">·</span>');
-    const metric=n==null?(visits.ready()?"—":""):(ranking==="day" && n>0?"+":"")+n.toLocaleString();
+    const metric=n==null?(ranking==="opens" || visits.ready()?"—":""):n.toLocaleString();
     const measurement=visits.description(w,ranking);
     const hint=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
       (coarse.matches && !scopes.touch(w) ? w.phone==="desktop"?"Desktop only":"Touch unverified":"");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="entry" role="option" ${hint?`title="${plain(hint)}"`:""}>
       <span class="rank">${rank}</span>
       <span class="meta"><strong>${plain(w.name)}</strong><small>${caption}</small></span>
-      <span class="metric" title="${plain(measurement)}"${n==null?' aria-label="X views unavailable"':""}>${metric}</span>
+      <span class="metric" title="${plain(measurement)}"${n==null && ranking!=="opens"?' aria-label="X views unavailable"':""}>${metric}</span>
       <span class="action" aria-label="${internal?"Play here":"Open in new tab"}">${svg(internal?"play":"out")}</span>
     </${tag}>`;
   }
@@ -274,7 +274,7 @@
     input.setAttribute("aria-activedescendant",current.id);
     current.scrollIntoView({block:"nearest"});
   }
-  let showingSearch=false, awaitingViews=false;
+  let showingSearch=false;
   function showRows(){
     const count=rows.length;
     showingSearch=!!input.value.trim();
@@ -285,13 +285,15 @@
       previous=n;
       return tile(w,i,n,rank);
     }).join("");
-    else if(awaitingViews)results.innerHTML=visits.ready()
-      ? '<div class="empty">No 24h data for these worlds yet.<button id="showViews">Show X views</button></div>'
-      : '<div class="empty">Checking 24h views…</div>';
     else results.innerHTML='<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
     markCurrent();
     globe.update(rows.filter(mappable),()=>worlds.filter(mappedTour));
-    $("status").textContent=awaitingViews?"":count+(count===1?" world":" worlds")+" · "+visits.note(ranking,rows);
+    $("trendSummary").hidden=ranking!=="opens";
+    if(ranking==="opens"){
+      $("trendSummary").innerHTML="<span>"+count+(count===1?" world":" worlds")+
+        "</span><span>"+plain(visits.note(ranking))+"</span>";
+    }
+    $("status").textContent=count+(count===1?" world":" worlds")+" · "+visits.note(ranking,rows);
     const matches=$("playHereMatches");
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
     $("playHereCount").hidden=!matches.hidden;
@@ -309,12 +311,12 @@
     $("tune").classList.toggle("filtered",!!enabled.length || !!selectedActivity);
     activity.classList.toggle("filtered",!!selectedActivity);
     const arcade=enabled.includes(arcadeFilter);
-    // An old shared URL can offer a single creator link. Never mix archived
-    // listings into results when the user edits or clears the search.
+    // Trending includes the full index. Only the device tour and Arcade
+    // launch in place from this ranking. Other entries keep creator links.
     const linked=originalRoute && originalRoute===location.hash &&
       catalogById.get(Travel.sharedId([...catalogById.keys()],originalRoute));
     const explicit=linked && input.value===linked.name && !enabled.length;
-    const filtered=worlds.filter(w=>(explicit ? w===linked : arcade ? inArcade(w) : inTour(w)) &&
+    const filtered=worlds.filter(w=>(explicit ? w===linked : arcade ? inArcade(w) : ranking==="opens" || inTour(w)) &&
       (source.getAttribute("aria-pressed")!=="true" || !!w.license?.spdx) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
     if(arcadeFilter){
@@ -334,12 +336,9 @@
       const state=label===selectedActivity?" selected":label && !items.length?" disabled":"";
       return '<option value="'+plain(label)+'"'+state+'>'+plain(label || "All activities")+' ('+items.length+')</option>';
     }).join("");
-    const ranked=items=>ranking==="day"?items.filter(w=>visits.count(w,"day")!=null):items;
-    const matches=groups.get(selectedActivity);
-    rows=ranked(matches);
-    modelCount=key=>key===model.value?rows.length:ranked(groupsFor(key).get(selectedActivity)).length;
+    rows=groups.get(selectedActivity);
+    modelCount=key=>key===model.value?rows.length:groupsFor(key).get(selectedActivity).length;
     if(!menu.hidden)updateModelCounts();
-    awaitingViews=!!matches.length && !rows.length;
     if(ranking!=="match")visits.sort(rows,ranking,!!input.value.trim());
     if(ranking==="match") {
       const term=WorldSearch.norm(input.value);
@@ -706,11 +705,6 @@
     if(e.button===0 && dir.hidden && $("copy").hidden)hint(trip.peekBack());
   });
   results.onclick=e=>{
-    if(e.target.id==="showViews"){
-      $("views").click();
-      $("views").focus({preventScroll:true});
-      return;
-    }
     if(e.target.id==="again"){
       input.value=model.value=activity.value="";
       source.setAttribute("aria-pressed","false");
@@ -890,7 +884,14 @@
   }else openInitialRoute();
   function refreshVisits(){
     if(document.hidden)return;
+    visits.refreshActivity(()=>{
+      if(ranking==="opens"){
+        rendered=false;
+        applyReadings();
+      }
+    });
     visits.refresh(()=>{
+      if(ranking==="opens")return;
       rendered=false;
       applyReadings();
     });

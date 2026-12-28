@@ -388,6 +388,10 @@ async function checkForeground(browser) {
         'document.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();document.querySelector("button").textContent="Captured";}}</script>'}));
     await page.goto(origin+"/#world="+guest.id,{waitUntil:"domcontentloaded"});
     const button=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").getByRole("button");
+    const loader=page.locator("#hostedLoader");
+    await loader.locator("img").waitFor();
+    await loader.locator("img").evaluate(img=>img.decode());
+    await loader.click();
     await button.click();
     await page.keyboard.press("Tab");
     await button.filter({hasText:"Captured"}).waitFor();

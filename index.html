@@ -50,7 +50,7 @@
     <main>
       <div id="screen"></div>
       <section id="loading" aria-live="polite">
-        <img src="play/art/runner.png" width="72" height="72" alt="">
+        <span class="journey" aria-hidden="true"><span class="hopper"><img src="play/art/runner.png" width="78" height="78" alt=""></span></span>
         <h1 id="liveTitle"></h1>
         <p id="liveMaker"></p>
         <p id="loadText"></p>
@@ -60,6 +60,10 @@
       </section>
       <dialog id="hosted" aria-labelledby="hostedTitle">
         <div id="hostedScreen"></div>
+        <button id="hostedLoader" hidden aria-label="Show world while it loads">
+          <span class="journey" aria-hidden="true"><span class="hopper"><img src="play/art/runner.png" width="78" height="78" alt=""></span></span>
+          <span class="reveal">Show world</span>
+        </button>
         <div class="hostedFoot">
           <button id="hostedDetails" aria-controls="hostedPanel" aria-expanded="false">
             <span class="hostedName">
@@ -107,7 +111,7 @@
         </div>
         <button id="source" aria-pressed="false">Open source</button>
         <button id="views" class="sort" aria-pressed="true" title="All-time X post views"><span>X views</span></button>
-        <button id="trending" class="sort" aria-pressed="false" title="New X views over 24 hours, updated daily"><span>Trending 24h</span></button>
+        <button id="trending" class="sort" aria-pressed="false" title="World opens on Tab Tourist over 24 hours"><span>Trending 24h</span></button>
         <div id="globe">
           <button id="atlas" aria-label="Explore globe" aria-expanded="false" aria-controls="planet" data-icon="world"></button>
           <dialog id="planet" aria-label="World globe" hidden>
@@ -131,6 +135,7 @@
         <button data-scope="new" aria-pressed="false" title="Worlds in the latest catalog update">New</button>
         <select id="activity" aria-label="Filter by activity"></select>
       </div>
+      <div id="trendSummary" hidden></div>
       <div id="scroll">
         <div id="results" role="listbox" aria-label="Worlds" tabindex="-1"></div>
         <footer>

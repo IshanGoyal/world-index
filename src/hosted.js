@@ -275,7 +275,14 @@ const HostedPlayer = (() => {
     };
     // A slow navigation can already have interactive content. Leave the
     // controls drawer to the visitor unless there is an actual failure.
+    const loader=$("hostedLoader");
+    loader.onclick=()=>{
+      loader.hidden=true;
+      wrapper?.focus({preventScroll:true});
+    };
     function loading(busy) {
+      loader.hidden=!busy;
+      loader.setAttribute("data-slow","false");
       screen.setAttribute("aria-busy", String(busy));
       $("hostedMore").textContent = "Controls";
     }
@@ -435,6 +442,7 @@ const HostedPlayer = (() => {
         timer=setTimeout(()=>{
           if(wrapper===box && !frameLoaded && active)hooks.status?.(active.id,"error");
         },10100);
+        loader.setAttribute("data-slow","true");
         $("hostedMore").textContent = "Still loading";
         status.textContent = "Still loading. Retry, open the original or jump ahead.";
       }, 1900);
