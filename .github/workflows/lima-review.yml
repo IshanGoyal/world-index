@@ -1,0 +1,23 @@
+name: Check controls and credits for the Lima batch
+on:
+  push:
+    branches: [review/lima-and-eleven-1227]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, touch]
+        group: [cities, journeys, places]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Review public destinations in isolated sessions
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/lima-review.cjs "${{ matrix.device }}" "${{ matrix.group }}"
