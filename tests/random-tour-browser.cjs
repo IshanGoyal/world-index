@@ -137,6 +137,9 @@ async function checkRelease(browser,mobile){
     await isolate(context,false,false);
     const page=await context.newPage();
     page.setDefaultTimeout(6000);
+    // Full reloads re-read the entire intercepted script bundle on CI.
+    // Keep interaction deadlines and the separate transition budget intact.
+    page.setDefaultNavigationTimeout(20000);
     await page.addInitScript(now=>{if(self===top)Date.now=()=>now;},snapshot);
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));

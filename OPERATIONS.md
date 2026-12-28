@@ -119,7 +119,7 @@ Compare runs on the same release, selection and device. Changes to Arcade member
 
 ## World opens
 
-The player reads /api/trending for the 24 complete UTC hours ending at the displayed hour. The cloud task “Refresh Tab Tourist Trending” uses connected Vercel Web Analytics and GitHub accounts at five minutes past each hour. It counts tour_stop, world_open and random_original by world ID, splitting truncated groups by hex prefix and checking the sum against a separate event total. A tour stop can include loading or a retry. Traffic blockers and sampling limits can reduce coverage.
+The directory and globe use /api/x-views for lifetime X impressions and measured 24-hour changes. The separate /api/trending endpoint reports world opens over 24 complete UTC hours. The cloud task “Refresh Tab Tourist Trending” uses connected Vercel Web Analytics and GitHub accounts at five minutes past each hour. It counts tour_stop, world_open and random_original by world ID, splitting truncated groups by hex prefix and checking the sum against a separate event total. A tour stop can include loading or a retry. Traffic blockers and sampling limits can reduce coverage.
 
 The task updates only trending.json on the deployment-disabled world-opens branch. Publish only the UTC end time in epoch milliseconds (at), the world ID to open count mapping (counts) and its checked sum (total). No project token is required. If the timestamp stops advancing, check the task history and account connections. Never replace a failed read with zeroes.
 
