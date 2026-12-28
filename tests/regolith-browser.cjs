@@ -34,19 +34,17 @@ async function check(browser,build,touch){
     p.setDefaultTimeout(60000);
     p.on("pageerror",()=>{errors++;});
     phase="container";
-    await p.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><style>*{margin:0;border:none}iframe{display:block;width:100vw;height:100vh}</style><iframe sandbox="allow-scripts"></iframe>');
+    await p.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><style>*{margin:0;border:none}iframe{display:block;width:100vw;height:100vh}</style><body></body>');
     const t=performance.now(),ms=()=>Math.round(performance.now()-t);
     phase="load HTML";
-    // Send bounded messages. A single multi-megabyte locator argument can
-    // exhaust the debugging transport before the game even starts.
-    const source=build.bytes.toString("utf8");
-    for(let i=0;i<source.length;i+=32768){
-      await p.evaluate(s=>{window.chunks=(window.chunks||[]);window.chunks.push(s);},source.slice(i,i+32768));
-    }
-    await p.evaluate(()=>{
-      document.querySelector("iframe").srcdoc=window.chunks.join("");
-      delete window.chunks;
-    });
+    // Match the player lifecycle. Set the verified package before attaching
+    // the isolated frame, avoiding a second navigation of an active document.
+    await p.evaluate(source=>{
+      const frame=document.createElement("iframe");
+      frame.setAttribute("sandbox","allow-scripts");
+      frame.srcdoc=source;
+      document.body.append(frame);
+    },build.bytes.toString("utf8"));
     phase="begin descent";
     const f=p.frameLocator("iframe");
     const act=sel=>f.locator(sel)[touch?"tap":"click"]();
@@ -82,7 +80,7 @@ async function check(browser,build,touch){
 (async()=>{
   const build=await verifiedBuild(candidate,fetch,{bytes:4*1024*1024,until:performance.now()+60000});
   assert(build && build.meta.sha256===candidate.sha256,"Candidate unavailable");
-  const browser=await chromium.launch({channel:"chrome",chromiumSandbox:true,args:["--use-angle=swiftshader","--mute-audio"]});
+  const browser=await chromium.launch({args:["--use-angle=swiftshader","--mute-audio"]});
   try {
     for(const touch of [false,true]){
       try {await check(browser,build,touch);}

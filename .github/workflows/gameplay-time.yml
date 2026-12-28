@@ -41,4 +41,5 @@ jobs:
       - name: Check the exact offline rover build on both profiles
         run: |
           npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          "$RUNNER_TEMP/ui/node_modules/.bin/playwright" install chromium --only-shell
           NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/regolith-browser.cjs
