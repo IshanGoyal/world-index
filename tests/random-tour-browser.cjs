@@ -165,9 +165,11 @@ async function checkRelease(browser,mobile){
         // Playwright's nested hover/scroll can stall during frame replacement.
         // The bounding box uses top-level viewport coordinates. Verify the
         // target is exposed after paint, then deliver exactly one real input.
+        stage="bounds";
         const box=await button.boundingBox();
         assert(box && box.width>0 && box.height>0,"missing creator button");
         const point={x:box.x+box.width/2,y:box.y+box.height/2};
+        stage="paint";
         const clear=await page.evaluate(({x,y})=>new Promise(resolve=>{
           requestAnimationFrame(()=>requestAnimationFrame(()=>{
             const target=document.elementFromPoint(x,y);
@@ -578,12 +580,18 @@ async function main() {
   }
   assert(!mode || mode === "--mirror", "expected --self-test, --mirror or no arguments");
   const {chromium} = require(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? "playwright-core" : "playwright");
-  const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
-    headless:true, args:["--use-angle=swiftshader"]});
+  const options={executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,headless:true};
+  // These laps use the 2D atlas and HTML fixtures. Keep their canvas work
+  // out of the shared SwiftShader process used for timed switches and WebGL.
+  if(!mode)for(const mobile of [false,true]){
+    const browser=await chromium.launch({...options,args:["--disable-accelerated-2d-canvas"]});
+    try{await checkRelease(browser,mobile);}
+    finally{await browser.close();}
+  }
+  const browser = await chromium.launch({...options,args:["--use-angle=swiftshader"]});
   try {
     await checkForeground(browser);
     for (const mobile of [false, true]) {
-      if(!mode)await checkRelease(browser,mobile);
       await run(browser, mobile, mode === "--mirror");
     }
   } finally { await browser.close(); }
