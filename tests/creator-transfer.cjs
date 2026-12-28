@@ -8,10 +8,10 @@ const {pack}=require("../scripts/mirror.cjs");
 const {gzipSync}=require("node:zlib");
 const client=readFileSync(require.resolve("../src/creator-mirror.js"),"utf8");
 
-function transport(){
+function transport(metadata={}){
   const bytes=Buffer.from("<!doctype html>"+"visible play ".repeat(3000));
   const {id:packed,data}=pack(bytes);
-  const build={bytes:bytes.length,hash:"c".repeat(40),packed,
+  const build={...metadata,bytes:bytes.length,hash:"c".repeat(40),packed,
     sha256:createHash("sha256").update(bytes).digest("hex")};
   const calls=[],ctx={crypto:webcrypto,TextDecoder,AbortController,setTimeout,clearTimeout,DecompressionStream,
     fetch:async(url,opts)=>{
@@ -54,4 +54,74 @@ test("corrupt or oversized transport can only fall back to verified originals; c
   ctx.fetch=async url=>{calls.push(url);controller.abort();return new Response("invalid");};
   await assert.rejects(api.document("game",controller.signal));
   assert.equal(calls.length,1);
+});
+
+function opener(dates={checked:0,expires:Number.MAX_SAFE_INTEGER}) {
+  const t=transport(dates);
+  Object.assign(t.ctx,{
+    document:new EventTarget(),window:{navigator:{},matchMedia:()=>({matches:false})},
+    Travel:{isFeatured:(id,phone)=>id==="game" && !phone}
+  });
+  return t;
+}
+
+test("only the selected eligible local creator can overlap startup and reuse a single verified download",async()=>{
+  const {api,ctx,calls,bytes,build}=opener();
+  api.prime("unknown");
+  assert.equal(calls.length,0);
+  api.prime("game");
+  api.prime("game");
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].url,"/_worlds/"+build.packed+".bin");
+  assert.equal(calls[0].opts.priority,"high");
+  assert.equal(await api.document("game"),bytes.toString());
+  assert.equal(calls.length,1);
+  // An opening reservation cannot supply the next session.
+  ctx.packed=ctx.raw=Buffer.from("corrupt");
+  await assert.rejects(api.document("game"),/Incomplete/);
+  assert.equal(calls.length,3);
+});
+
+test("opening mirror checks device, review window, privacy and connection before fetching",()=>{
+  for(const dates of [{},{checked:0,expires:10},{checked:Date.now()+86400000,expires:Number.MAX_SAFE_INTEGER}]){
+    const {api,calls}=opener(dates);
+    api.prime("game");
+    assert.equal(calls.length,0);
+  }
+  const {api,ctx,calls}=opener();
+  for(const nav of [{connection:{saveData:true}},{connection:{effectiveType:"3g"}},{onLine:false},
+      {hardwareConcurrency:2},{deviceMemory:2},{doNotTrack:"1"},{globalPrivacyControl:true}]){
+    ctx.window.navigator=nav;
+    api.prime("game");
+  }
+  ctx.window.navigator={};
+  ctx.window.doNotTrack="1";
+  api.prime("game");
+  ctx.window.doNotTrack="0";
+  ctx.document.hidden=true;
+  api.prime("game");
+  ctx.document.hidden=false;
+  ctx.window.matchMedia=()=>({matches:true});
+  api.prime("game");
+  assert.equal(calls.length,0);
+});
+
+test("abandoning an opening mirror cancels its transfer before or after foreground adoption",async()=>{
+  for(const claimed of [false,true]){
+    const {api,ctx}=opener();
+    const controller=new AbortController();
+    let network;
+    ctx.fetch=async (url,{signal})=>{
+      network=signal;
+      return new Promise((_,reject)=>signal.addEventListener("abort",()=>reject(Error("canceled"))));
+    };
+    api.prime("game");
+    assert(!network.aborted);
+    if(claimed){
+      const result=api.document("game",controller.signal);
+      controller.abort();
+      await assert.rejects(result,/canceled/);
+    }else ctx.document.dispatchEvent(new Event("visibilitychange"));
+    assert(network.aborted);
+  }
 });

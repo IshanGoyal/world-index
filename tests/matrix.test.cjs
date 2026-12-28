@@ -69,3 +69,57 @@ test("each device sweep covers the entire shuffle exactly once and excludes reti
   assert.deepEqual(summarize([good,{...good,colors:1},{...good,input:"unconfirmed"},{outcome:"timeout"}]),
     {attempts:4,confirmed:1,under1s:1,confirmedMedian:500,completeMedian:null});
 });
+
+test("HUD timing can start before canvas diagnostics, still requiring composited scene evidence",async()=>{
+  const {inspect}=require("./matrix-browser.cjs");
+  for(const parallelCanvas of [true,false])for(const colors of [4,5]){
+    const events=[],row={},game={id:"47990716abb4",hostedUrl:"https://world.example/"};
+    let release;
+    const pending=new Promise(resolve=>{release=resolve;});
+    const frame={
+      waitForURL:async match=>assert(match(new URL(game.hostedUrl))),
+      waitForFunction:async()=>{
+        if(parallelCanvas)await pending;
+        events.push("canvas");
+        return {dispose:async()=>{}};
+      },
+      evaluate:async()=>null
+    };
+    const host={elementHandle:async()=>({contentFrame:async()=>frame})};
+    const page={
+      locator:selector=>({first:()=>({getAttribute:async()=>null}),getAttribute:async()=>game.id}),
+      frameLocator:()=>({locator:()=>host}),
+      screenshot:async()=>{events.push("capture");return Buffer.alloc(1);},
+      viewportSize:()=>({width:640,height:360}),evaluate:async()=>colors,waitForTimeout:async()=>{}
+    };
+    const control=async()=>{events.push("control");release();return "confirmed";};
+    await inspect(page,game,false,row,performance.now()-100,control,{parallelCanvas});
+    assert.equal(events[0],parallelCanvas?"control":"canvas");
+    assert(events.includes("capture") && events.includes("canvas"));
+    assert(row.probeStartMs<=row.responseMs);
+    assert.equal(row.outcome,colors>4?"interaction-confirmed":"blank-sample");
+  }
+});
+
+test("only a response inside the gameplay window can receive extra validation time",()=>{
+  const {canValidate,summarize}=require("./gameplay-time.cjs");
+  const response={input:"confirmed",responseMs:18000};
+  assert(canValidate(response,18000));
+  assert(!canValidate(undefined,18000));
+  assert(!canValidate({...response,input:"unconfirmed"},18000));
+  for(const responseMs of [undefined,NaN,-1,0,18001])assert(!canValidate({...response,responseMs},18000));
+  assert.equal(summarize([{...response,colors:10,outcome:"route-mismatch"}]).confirmed,0);
+});
+
+test("the timed pedal gesture waits for a speed change, not a preset hold duration",async()=>{
+  const {waitForPedal}=require("./gameplay-time.cjs");
+  let disposed=false;
+  await waitForPedal({waitForFunction:async(fn,_,options)=>{
+    assert.equal(options.timeout,4700);
+    const match=innerText=>require("node:vm").runInNewContext("("+fn+")()",{document:{body:{innerText}}});
+    for(const text of ["Loading","0 km/h","0.0 km/h · limit 40 km/h"])assert(!match(text));
+    assert(match("0.3 km/h"));
+    return {dispose:async()=>{disposed=true;}};
+  }},4700);
+  assert(disposed);
+});
