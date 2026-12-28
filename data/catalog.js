@@ -16179,6 +16179,124 @@ const catalog = {
         "url": "https://x.com/adam_rosler/status/2137214499513917593"
       },
       "added": "2026-12-27"
+    },
+    {
+      "id": "e1aa32ca10ed",
+      "url": "https://kumi0708.github.io/hd-2d-rendering-lab/",
+      "terms": [
+        "kumi0708",
+        "BeyondTheBoxCN",
+        "HD2D",
+        "HD 2D",
+        "2.5D",
+        "Three.js",
+        "pixel art",
+        "sprites",
+        "village"
+      ],
+      "name": "HD-2D Rendering Lab",
+      "place": "Pixel village",
+      "maker": "kumi0708",
+      "summary": "Walk through a pixel-art village and switch between daylight, dusk and night. Adjust the camera tilt, shadows and focus as you explore.",
+      "controls": "Walk with WASD or the arrows, or click a destination. Use the panel to change lighting.",
+      "sources": [
+        "https://github.com/kumi0708/hd-2d-rendering-lab",
+        "https://x.com/BeyondTheBoxCN/status/2137058397446906044"
+      ],
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "post": "https://x.com/BeyondTheBoxCN/status/2137058397446906044",
+      "repo": "https://github.com/kumi0708/hd-2d-rendering-lab",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/kumi0708/hd-2d-rendering-lab/blob/main/LICENSE"
+      },
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/kumi0708/hd-2d-rendering-lab"
+      },
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "e47ebf8f04ed",
+      "url": "https://flight-simulator-game.antonmos25.workers.dev/",
+      "terms": [
+        "themarkvasilyev",
+        "Mark Vasilyev",
+        "Ventosa",
+        "flight simulator",
+        "cockpit",
+        "airliner",
+        "aviation"
+      ],
+      "name": "The Lights of Ventosa",
+      "place": "Ventosa",
+      "maker": "themarkvasilyev",
+      "summary": "Pilot an airliner over the sea at dusk and follow the cockpit instruments toward the lights of Ventosa.",
+      "controls": "Open the simulator in a browser with WebGPU support.",
+      "sources": [
+        "https://x.com/themarkvasilyev/status/2137245136199299261",
+        "https://aigame.news/en/news/mark-lights-of-ventosa-flight-simulator"
+      ],
+      "modes": [
+        "Fly",
+        "Simulate"
+      ],
+      "post": "https://x.com/themarkvasilyev/status/2137245136199299261",
+      "model": "Claude Opus 5.6",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/themarkvasilyev/status/2137245136199299261"
+      },
+      "checked": "2026-12-27",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "50b9a7c1a680",
+      "url": "https://ucsimulator.com/",
+      "terms": [
+        "YatharthBajaj4",
+        "Yatharth Bajaj",
+        "University of Cincinnati",
+        "Cincinnati",
+        "Clifton",
+        "Ohio",
+        "Bearcats",
+        "golf cart",
+        "campus"
+      ],
+      "name": "UC Simulator",
+      "place": "University of Cincinnati",
+      "maker": "YatharthBajaj4",
+      "country": "United States",
+      "center": [
+        39.1329,
+        -84.515
+      ],
+      "summary": "Explore Cincinnati’s Clifton campus on foot, by bike or in a golf cart. Fly over the buildings in Solo or join friends in a room.",
+      "controls": "Choose Solo. Move with WASD, press B for a bike or G for a golf cart and F to fly.",
+      "multi": true,
+      "sources": [
+        "https://x.com/YatharthBajaj4/status/2137232069067776314"
+      ],
+      "modes": [
+        "Walk",
+        "Cycle",
+        "Drive",
+        "Fly"
+      ],
+      "post": "https://x.com/YatharthBajaj4/status/2137232069067776314",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/YatharthBajaj4/status/2137232069067776314"
+      },
+      "checked": "2026-12-27",
+      "added": "2026-12-27",
+      "phone": "touch"
     }
   ],
   "featured": [

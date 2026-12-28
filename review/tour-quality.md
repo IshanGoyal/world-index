@@ -1,8 +1,9 @@
 # Tab Tourist quality review
 
-On December 27, 2026, **61 desktop worlds and 63 touch worlds** qualify for random travel. There are 51 shared, 10 desktop-only and 12 touch-only. At release the two lists contain 73 distinct destinations. The release removes retired Arcade titles from public listings and the player.
+On December 27, 2026, **63 desktop worlds and 65 touch worlds** qualify for random travel. There are 53 shared, 10 desktop-only and 12 touch-only. At release the two lists contain 75 distinct destinations. The release removes retired Arcade titles from public listings and the player.
 
-The [inventory by ID](coverage-20261227.csv) reconciles 554 records. Before the production rechecks, it included 70 tour worlds, 73 retired records and 411 worlds outside both shuffles. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+The [inventory by ID](coverage-20261227.csv) reconciles 557 records. It includes 75 tour worlds, 73 retired records and 409 other listings. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+
 ## Alternate delivery
 
 The [Regolith replay](regolith-controls.json) records separate desktop and touch controls for the [exact offline build](../data/regolith-candidate.json). A failed or expired local build leaves the reviewed creator route available. The two routes count as one world.

@@ -4,7 +4,8 @@
 // games. This check needs only the catalog and the player's header.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const { worlds } = require("../scripts/live-worlds.cjs").inputs();
+const { retired } = require("../scripts/world-export.cjs");
+const worlds = require("../scripts/live-worlds.cjs").inputs().worlds.filter(w => !retired.has(w.id));
 const models = require("../src/models.js");
 const root = "http://127.0.0.1:8023";
 
@@ -139,7 +140,9 @@ async function check(browser, mobile) {
     // New includes the in-player supplements as well as the detailed catalog.
     const directory=worlds.slice();
     require("../src/hosted.js").extend(directory,clock);
-    const latest=directory.filter(w=>w.added===day);
+    const picks = require("../src/tour-picks.js");
+    const tour = new Set(mobile ? picks.touch : picks.desktop);
+    const latest=directory.filter(w=>w.added===day && tour.has(w.id));
     await page.clock.setFixedTime(new Date(clock));
     await page.goto(root + "/#new", { waitUntil:"domcontentloaded" });
     await page.locator('#directory [data-scope="new"][aria-pressed="true"]').waitFor();
@@ -160,7 +163,7 @@ async function check(browser, mobile) {
     assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id))));
     await act(page.locator('[data-scope="touch"]'));
     const { touch } = require("../src/device-passes.js");
-    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id) && touch[w.id]==="creator")));
+    assert.deepEqual(await displayed(),catalogIds(latest.filter(w => approved.has(w.id) && Object.hasOwn(touch,w.id))));
     await act(page.locator('[data-scope="new"]'));
     assert(!page.url().endsWith("#new"));
     assert(await results.count() > 0);

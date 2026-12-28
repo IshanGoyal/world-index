@@ -495,6 +495,50 @@
         "result": "The camera moved from the open plaza facing the French flag to a close view of doors and balconies.",
         "controls": "Swipe across the street view to move. Use the walking tour button for a guided visit."
       }
+    },
+    "e1aa32ca10ed": {
+      "subject": "40ac74548843333cc425d33635877133615c662d4c12856ddbf15ba2456b46d3",
+      "creator": "https://github.com/kumi0708/hd-2d-rendering-lab",
+      "desktop": {
+        "run": 52242621971,
+        "job": 161555370335,
+        "ms": 33569,
+        "colors": 485,
+        "action": "Switch to Night, close the panel and walk with W and D.",
+        "result": "The lamps lit up and the character walked toward the pond, moving the view past the hedge.",
+        "controls": "Walk with WASD or the arrows, or click a destination. Use the panel to change lighting."
+      },
+      "touch": {
+        "run": 52242252801,
+        "job": 161554186126,
+        "ms": 27572,
+        "colors": 301,
+        "action": "Tap above the character, then tap the grass to the lower left.",
+        "result": "The character changed direction and crossed the grass toward the flowers.",
+        "controls": "Tap where you want to walk. Open the menu to change the lighting."
+      }
+    },
+    "50b9a7c1a680": {
+      "subject": "61e181ea53db945eed7bf7e53f7136e42dab05f07d0723f7a610a29f300b49fb",
+      "creator": "https://x.com/YatharthBajaj4/status/2137232069067776314",
+      "desktop": {
+        "run": 52242621971,
+        "job": 161555370522,
+        "ms": 195112,
+        "colors": 221,
+        "action": "Enter Solo and press B on Main Street.",
+        "result": "The speed indicator switched from Walk to Bike. The bicycle controls appeared with B to get off.",
+        "controls": "Choose Solo. Move with WASD, press B for a bike or G for a golf cart and F to fly."
+      },
+      "touch": {
+        "run": 52242621971,
+        "job": 161555370458,
+        "ms": 133794,
+        "colors": 181,
+        "action": "Enter Solo, tap Bike and push the left joystick forward.",
+        "result": "The character mounted the bicycle and rode along Main Street. The speed display rose above zero.",
+        "controls": "Tap Solo and drag the left joystick to move. Tap Bike to ride or Fly to take off."
+      }
     }
   }
 }

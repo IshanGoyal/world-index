@@ -4998,6 +4998,48 @@ const HostedList = [
       "window": "In-page controls"
     },
     "touchControls": "Swipe across the street view to move. Use the walking tour button for a guided visit."
+  },
+  {
+    "id": "e1aa32ca10ed",
+    "name": "HD-2D Rendering Lab",
+    "maker": "kumi0708",
+    "url": "https://kumi0708.github.io/hd-2d-rendering-lab/",
+    "hostedUrl": "https://kumi0708.github.io/hd-2d-rendering-lab/",
+    "repo": "https://github.com/kumi0708/hd-2d-rendering-lab",
+    "checked": "2026-12-27",
+    "controls": "Walk with WASD or the arrows, or click a destination. Use the panel to change lighting.",
+    "creatorSource": "https://github.com/kumi0708/hd-2d-rendering-lab",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52242621971/job/161555370335",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap where you want to walk. Open the menu to change the lighting."
+  },
+  {
+    "id": "50b9a7c1a680",
+    "name": "UC Simulator",
+    "maker": "YatharthBajaj4",
+    "url": "https://ucsimulator.com/",
+    "hostedUrl": "https://ucsimulator.com/",
+    "repo": null,
+    "checked": "2026-12-27",
+    "controls": "Choose Solo. Move with WASD, press B for a bike or G for a golf cart and F to fly.",
+    "creatorSource": "https://x.com/YatharthBajaj4/status/2137232069067776314",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52242621971/job/161555370522",
+      "date": "2026-12-27",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Solo and drag the left joystick to move. Tap Bike to ride or Fly to take off."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

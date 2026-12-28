@@ -4,11 +4,11 @@ Start with the creator’s name or handle and the launch URL. Look for a public 
 
 | Primary evidence | Worlds | What we checked |
 | --- | ---: | --- |
-| Project repository | 207 | Match the deployment to the project through GitHub Pages, a homepage, a README or the project title and publisher. |
-| Creator post | 223 | Match the author and the project described or linked in the post. For some X links we used public copies indexed under the same status ID. |
+| Project repository | 208 | Match the deployment to the project through GitHub Pages, a homepage, a README or the project title and publisher. |
+| Creator post | 222 | Match the author and the project described or linked in the post. For some X links we used public copies indexed under the same status ID. |
 | Creator showcase | 32 | Match the title, credited maker and launch site on an individual YC Astra Games, OpenAI Showcase or creator page. |
 
-We count each world once, in that order. There are 272 post links in total, including 49 worlds that also have repositories. These are credits for public projects. A handle can belong to a team, and we haven't authenticated every contributor's identity.
+We count each world once, in that order. There are 272 post links in total, including 50 worlds that also have repositories. These are credits for public projects. A handle can belong to a team, and we haven't authenticated every contributor's identity.
 
 On December 25, 2026 we reviewed 577 previously listed entries. We kept 257 and removed 320 from the current catalog. We left out unconfirmed launches, intermediate pages, missing credits, mismatched projects and entries where only a directory, repost or unconfirmed lead was available. An omission does not imply that a game is private.
 
@@ -19,6 +19,8 @@ A follow-up on December 27 UTC added 12 distinct destinations and brought Sunwin
 A second December 27 batch added ten distinct projects. The Kansas City timeline opens The Ewing Marion Kauffman Story. Super Mario 3D is a search alias for the creator’s Super Dario: The Crown Conduit. Post counts are separate from player and visit totals.
 
 The December 27 Lima batch added twelve creator posts, including GARÚA by Adam Rosler. Copenhagen by bike uses the final path with a trailing slash. Sammed Shikharji retains its version selector.
+
+The December 27 additions include HD-2D Rendering Lab, The Lights of Ventosa and UC Simulator. The lab credits kumi0708 through the matching repository. BeyondTheBoxCN shared the project. A campus session used Solo and did not join a public room.
 
 Roam Here, Slop Cities, arcade listings and other directories help with discovery. A directory alone cannot qualify a project. We keep the original paths, fragments and query strings because several games can share a host.
 

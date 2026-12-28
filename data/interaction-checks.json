@@ -134,5 +134,7 @@
   {"id":"7b0d59aed1b4","source":"https://sammedshikhar.pages.dev/?v=3","checked":"2026-12-27","devices":["desktop","touch"]},
   {"id":"581f74d3f631","source":"https://motionsites-ai.github.io/climbing-gym/","checked":"2026-12-27","devices":["desktop","touch"]},
   {"id":"5bbfcce0c351","source":"https://fyraftenai.dk/builds/copenhagen/","checked":"2026-12-27","devices":["desktop","touch"]},
-  {"id":"11d1db505540","source":"https://montpellier.openworldfrance.fr/","checked":"2026-12-27","devices":["touch"]}
+  {"id":"11d1db505540","source":"https://montpellier.openworldfrance.fr/","checked":"2026-12-27","devices":["touch"]},
+  {"id":"e1aa32ca10ed","source":"https://kumi0708.github.io/hd-2d-rendering-lab/","checked":"2026-12-27","devices":["desktop","touch"]},
+  {"id":"50b9a7c1a680","source":"https://ucsimulator.com/","checked":"2026-12-27","devices":["desktop","touch"]}
 ]
