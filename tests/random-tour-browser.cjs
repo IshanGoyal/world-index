@@ -389,9 +389,11 @@ async function checkForeground(browser) {
     await page.goto(origin+"/#world="+guest.id,{waitUntil:"domcontentloaded"});
     const button=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").getByRole("button");
     const loader=page.locator("#hostedLoader");
-    await loader.locator("img").waitFor();
+    await loader.locator("img").waitFor({state:"attached"});
     await loader.locator("img").evaluate(img=>img.decode());
-    await loader.click();
+    // The creator is playable while the test image remains in flight.
+    // A visitor should not have to dismiss the loading animation first.
+    await loader.waitFor({state:"hidden",timeout:1500});
     await button.click();
     await page.keyboard.press("Tab");
     await button.filter({hasText:"Captured"}).waitFor();

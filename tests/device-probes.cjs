@@ -580,8 +580,9 @@ async function check(frame,game,mobile) {
     case "9da46753e5fd":{
       const flying=()=>[...document.querySelectorAll("button")].some(n=>n.offsetWidth && /^(Land|Biplane)/i.test(n.innerText||n.ariaLabel||""));
       if(await frame.evaluate(flying))return false;
-      if(mobile)await act(text(/^Fly a plane/i),true);
-      else await press(frame,"p");
+      // On touch the control is icon-only. On desktop the keyboard
+      // shortcut can be consumed before the map has focus.
+      await act(frame.locator('#planeBtn[aria-label^="Fly a plane"]'),mobile);
       return observed(flying);
     }
     case "3541ecddd2fd":{
@@ -935,8 +936,17 @@ async function check(frame,game,mobile) {
 async function probe(frame,game,mobile,onError) {
   try {
     const url=frame.url();
-    const passed=await check(frame,game,mobile);
-    return passed && frame.url()===url && !frame.isDetached()?"confirmed":"unconfirmed";
+    // tinygyn writes the map coordinates into its fragment. Require
+    // the exact creator root and the same live document across input.
+    const map=/^https:\/\/tinygyn\.com\/(?:#-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,\d+(?:\.\d+)?)?$/;
+    const original=game.id==="9da46753e5fd" && map.test(url)
+      ? await frame.evaluateHandle(()=>document) : null;
+    try {
+      if(!await check(frame,game,mobile) || frame.isDetached())return "unconfirmed";
+      if(original)return map.test(frame.url()) && await original.evaluate(doc=>doc===document)
+        ? "confirmed" : "unconfirmed";
+      return frame.url()===url?"confirmed":"unconfirmed";
+    } finally { if(original)await original.dispose(); }
   } catch(e) {onError?.(e);return "unconfirmed";}
 }
 // Only overrides for catalog entries previously marked desktop-only.
