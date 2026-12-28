@@ -232,3 +232,40 @@
     },
   });
 })();
+
+// First-party random ID. Only send it on an interaction, never on a page load.
+;(() => {
+  if (!/^https:\/\/(www\.)?tabtourist\.com$/.test(location.origin) ||
+      window.top !== window || navigator.webdriver || navigator.globalPrivacyControl ||
+      navigator.doNotTrack === '1' || window.doNotTrack === '1') return
+
+  const key = 'project-activity-v1'
+  let retryAfter = 0
+  async function record() {
+    const day = Math.floor(Date.now() / 86400000)
+    let state
+    try { state = JSON.parse(localStorage.getItem(key) || 'null') } catch { return }
+    if (state?.day === day) return
+    if (!state?.id || (state.day != null && day - state.day >= 30)) {
+      state = { id: crypto.randomUUID(), day: null }
+      localStorage.setItem(key, JSON.stringify(state))
+    }
+    const result = await fetch('https://igoyal.ai/api/mau', {
+      method: 'POST', body: state.id, credentials: 'omit', referrerPolicy: 'no-referrer',
+      keepalive: true, signal: AbortSignal.timeout(8000)
+    })
+    if (result.status === 204) {
+      localStorage.setItem(key, JSON.stringify({ id: state.id, day }))
+      retryAfter = (day + 1) * 86400000
+    }
+  }
+  function interact(event) {
+    if (!event.isTrusted || document.hidden || Date.now() < retryAfter) return
+    retryAfter = Date.now() + 60000
+    const task = navigator.locks ? navigator.locks.request(key, record) : record()
+    task.catch(() => {})
+  }
+  for (const type of ['pointerdown', 'keydown', 'click']) {
+    window.addEventListener(type, interact, { capture: true, passive: true })
+  }
+})()
