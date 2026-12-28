@@ -225,6 +225,11 @@ function host({ random = Math.random, storage, localStorage, eligible = 3, disab
     document.currentScript = {hasAttribute: key=>key==="data-launch"};
     context.Travel = {...require("../play/travel.js"),isFeatured:id=>games.some(g=>g.id===id)};
     Object.assign(context.location, {hash:boot.hash||"", pathname:"/"});
+    if (boot.mirror) {
+      context.HostedList=[{id:"creator"}];
+      context.CreatorMirror={prime:id=>boot.mirror.push(id)};
+      context.Travel.isFeatured=id=>id==="creator";
+    }
     if (boot.cargo) {
       games[0].credit = "oakland";
       context.matchMedia = () => ({matches:boot.phone});
@@ -1440,7 +1445,7 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     const t=this.renderer, qc=1, oa=0, e=async()=>{}, Xp=()=>null;
     class Ja {fromEquirectangular(){return {texture:"environment"}} dispose(){}}
     t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc;
-    this.intro={t:0,dur:1.9,fromPos:{}};
+    this.intro={t:0,dur:1.9,fromPos:this.camera.position.clone(),fromQuat:this.camera.quaternion.clone()};
     const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),await e(0);
     this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,"done");
     this.loop=()=>{this.update(t),this.renderer.render(this.scene,this.camera)};
@@ -1463,7 +1468,7 @@ test("campus renders only standby titles, preserving lighting on hardware and re
     world.scale();
     const cpu = gpu==="SwiftShader";
     assert.equal(world.save.quality,cpu ? "standard" : undefined);
-    assert.equal(world.intro?.dur,cpu ? undefined : .18);
+    assert.equal(world.intro,null);
     assert.equal(renderer.scale,cpu ? .5 : 1.75);
     assert.equal(room.visible,!cpu);
     assert.equal(light.visible,false);
@@ -2540,5 +2545,88 @@ test("touch without network hints prepares one local pin only after foreground r
       assert.equal(h.requests.length,mode==="failed"?3:2);
     }
     h.ui.leave.onclick();
+  }
+});
+
+test("campus defers distant static meshes while collisions, lights and nearby rooms are immediately available", async()=>{
+  const game=lineup.find(g=>g.credit==="harbin");
+  const html=`<head></head><script id="rooms">(async function(){
+    const t=this.renderer, qc=1, oa=0, e=async()=>{};
+    t.toneMappingExposure=1,t.shadowMap.enabled=!0,t.shadowMap.type=qc;
+    const i=new Ja(t),s=Xp();this.envRT=i.fromEquirectangular(s),this.scene.environment=this.envRT.texture,i.dispose(),await e(0);
+    class Dm {
+      constructor(mgr,s,x){this.mgr=mgr;this.group={position:{x,z:0},faces:[]};this.buckets=new Map([["wood",[]]])}
+      add(mat,x){this.buckets.get(mat).push(x)}
+      box(x){this.add("wood",x)}
+      seg(){this.mgr.collisions++}
+      finish(){for(const[e,t]of this.buckets)this.group.faces.push(...t);this.mgr.root.add(this.group)}
+    }
+    const setup=function(s,o){const r=new Dm(this,s,o);s.build(r),s.ext&&s.ext(r),r.finish();};
+    for(const x of [10,180,500])setup.call(this.interiors,{
+      build(r){r.seg();for(let i=0;i<80;i++)r.box(i)},
+      ext(r){r.add("wood",80)}
+    },x);
+    this.veg.update(.016,0,oa),this.renderer.render(this.scene,this.camera),await e(1,"done");
+    this.loop=()=>{this.update(t),this.renderer.render(this.scene,this.camera)};
+  })</script>`;
+  for(const staged of [false,true]){
+    const source=page(game,[html],"key",origin,true,staged).split('<script id="rooms">')[1].split('</script>')[0];
+    const root={children:[],add(room){room.parent=this;this.children.push(room)}};
+    const light={intensity:1};
+    const gameState={renderer:{shadowMap:{},getContext(){return {getExtension(){return {}},getParameter(){return "SwiftShader"}}},render(){}},
+      veg:{root:{children:[]},update(){}},save:{},camera:{position:{x:0,z:0}},
+      interiors:{root,defs:[{lights:[{light}]}],collisions:0},px:0,py:0,update(){}};
+    await vm.runInNewContext(source).call(gameState);
+    const [hall,near,far]=root.children;
+    const faces=Array.from({length:81},(_,i)=>i);
+    assert.equal(gameState.interiors.collisions,3);
+    assert.equal(light.visible,true);
+    assert.deepEqual([...hall.faces],faces);
+    assert.equal(near.faces.length,0);
+    gameState.state="playing";
+    for(let i=0;i<3;i++)gameState.loop();
+    assert.equal(near.faces.length,0);
+    gameState.loop();
+    assert.deepEqual([...near.faces],faces);
+    assert.equal(far.faces.length,0);
+    gameState.px=500;
+    gameState.loop();
+    assert.deepEqual([...far.faces],faces);
+    assert.equal(far.visible,true);
+    assert.equal(root.children.length,3);
+    assert.equal(far.ttBuild,undefined);
+  }
+});
+
+test("Roadster builds traffic and body lines once on the first outline view",()=>{
+  const game=lineup.find(g=>g.credit==="madrid");
+  const html=`
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const lineObjs = [];
+    function outline(mesh, mat, angle) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, angle || 20), mat || lineMat); mesh.add(l); lineObjs.push(l); return mesh; }
+    function toggle(real){for (const l of lineObjs) l.visible = !real;}
+    const original = outline(target, "paint", 35);
+    toggle(true);
+    ({toggle,original});`;
+  const lines=[],target={geometry:"car",add:l=>lines.push(l)};
+  const THREE={EdgesGeometry:class{constructor(g,a){this.g=g;this.a=a}},LineSegments:class{constructor(e,m){this.e=e;this.m=m}}};
+  const result=vm.runInNewContext(page(game,[html,""],"key",origin,true,false),{window:{devicePixelRatio:1},renderer:{setPixelRatio(){}},THREE,target});
+  assert.equal(result.original,target);
+  assert.equal(lines.length,0);
+  result.toggle(false);
+  assert.equal(lines[0].visible,true);
+  assert.equal(lines[0].e.g,"car");
+  assert.equal(lines[0].e.a,35);
+  assert.equal(lines[0].m,"paint");
+  result.toggle(true);result.toggle(false);result.toggle(true);
+  assert.equal(lines.length,1);
+  assert.equal(lines[0].visible,false);
+});
+
+test("only an exact creator link or the selected creator draw can request an early local copy",()=>{
+  for(const hash of ["","#play","#world=creator","#world=unknown","#directory","#map"]){
+    const mirror=[];
+    host({site:"http://127.0.0.1:8023",boot:{hash,mirror},preview:true});
+    assert.deepEqual(mirror,["","#play","#world=creator"].includes(hash)?["creator"]:[],hash);
   }
 });

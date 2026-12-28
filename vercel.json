@@ -50,7 +50,7 @@
       "continue": true
     },
     {
-      "src": "/src/[0-9a-f]{32}/(?:roster|runtime|directory)\\.js",
+      "src": "/src/[0-9a-f]{32}/(?:(?:roster|runtime|directory)\\.js|details\\.json)",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
       },

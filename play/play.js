@@ -80,7 +80,38 @@
     $("playHereCount").textContent=count;
   }
   let corrected=false, searchTimer, lastCorrection;
-  const search = Travel.search(worlds,WorldSearch,value=>{lastCorrection=value;});
+  const makeSearch=()=>Travel.search(worlds,WorldSearch,value=>{lastCorrection=value;});
+  let search=makeSearch(), loadingDetails=false;
+  // The tour, shared links and basic ranking rows work offline. Load optional
+  // directory fields once, on demand, and retry a failed request on reopen.
+  async function loadDetails(){
+    if(loadingDetails || !catalog.details)return;
+    loadingDetails=true;
+    try{
+      const result=await fetch(catalog.details,{credentials:"omit",redirect:"error",mode:"same-origin"});
+      if(!result.ok)return;
+      const details=await result.json();
+      for(const [id,fields] of Object.entries(details)){
+        const row=catalogById.get(id);
+        if(!row || !fields || ids.includes(id) || hosted.has(id))continue;
+        for(const key of ["terms","place","country","multi","model","summary","controls","modes","center","added","license","imageSource","post","evidence"])
+          if(Object.hasOwn(fields,key))row[key]=fields[key];
+      }
+      delete catalog.details;
+      search=makeSearch();
+      if(ranking==="opens" || originalRoute){
+        rendered=false;
+        if(!dir.hidden){
+          const top=scroll.scrollTop;
+          const focused=results.contains?.(document.activeElement) && document.activeElement?.dataset?.world;
+          render();
+          scroll.scrollTop=top;
+          if(focused)results.querySelector('[data-world="'+focused+'"]')?.focus({preventScroll:true});
+        }
+      }
+    }catch{/* Degraded connections retain all titles and original links. */}
+    finally{loadingDetails=false;}
+  }
   function reportSearch(){
     if(searchTimer===undefined)return;
     clearTimeout(searchTimer);
@@ -476,7 +507,7 @@
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
     syncBrowsing();
-    if(open){offerRandom();refreshVisits();}
+    if(open){offerRandom();refreshVisits();loadDetails();}
     document.querySelector("main").inert=open;
     if(!open){
       clearDirectoryLink();

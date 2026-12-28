@@ -1,6 +1,6 @@
 "use strict";
 
-// The static exporter fills this map with hashes and sizes only. No remote
+// The static exporter fills this map with verified build metadata only. No remote
 // manifest or frame message can opt a game into local execution. The caller
 // must still check its live status and mount it in an opaque sandbox.
 const CreatorMirror = (() => {
@@ -9,9 +9,56 @@ const CreatorMirror = (() => {
   const has = id => typeof id === "string" && Object.hasOwn(builds,id) &&
     (!alternate(id) || Date.now()<builds[id].alternateUntil);
 
+  // The deck has already applied the current device's saved history. Start
+  // just its local download while the catalog loads. No execution or visit
+  // is recorded here. HostedPlayer still authorizes the actual launch.
+  let opening;
+  function release() {
+    const job=opening;
+    if(job){
+      opening=undefined;
+      clearTimeout(job.timer);
+      document.removeEventListener("visibilitychange",discard);
+    }
+    return job;
+  }
+  function discard(){ release()?.controller.abort(); }
+  function prime(id) {
+    if(!has(id) || typeof Travel==="undefined" || typeof window==="undefined")return;
+    const {checked,expires}=builds[id], now=Date.now();
+    const nav=window.navigator;
+    if(!(checked<=now && now<expires) || !nav || document.hidden || nav.onLine===false ||
+       nav.globalPrivacyControl || nav.doNotTrack==="1" || window.doNotTrack==="1" ||
+       nav.connection?.saveData || /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) ||
+       nav.deviceMemory<=2 || nav.hardwareConcurrency<=2 ||
+       !Travel.isFeatured(id,window.matchMedia?.("(pointer: coarse)").matches===true))return;
+    if(opening?.id===id)return;
+    discard();
+    const job=opening={id,controller:new AbortController()};
+    job.timer=setTimeout(discard,10000);
+    document.addEventListener("visibilitychange",discard);
+    job.promise=download(builds[id],job.controller.signal,false);
+    job.promise.catch(()=>{if(opening===job)discard();});
+  }
+
   async function getDocument(id, signal, background=false) {
     if (!has(id)) throw Error("No verified local build");
-    const build=builds[id];
+    const job=release();
+    if (!job) return download(builds[id],signal,background);
+    if (job.id!==id || signal?.aborted) {
+      job.controller.abort();
+      return download(builds[id],signal,background);
+    }
+    const cancel=()=>job.controller.abort();
+    signal?.addEventListener("abort",cancel,{once:true});
+    try {
+      const html=await job.promise;
+      if(signal?.aborted || !has(id))throw Error("Travel canceled");
+      return html;
+    } finally { signal?.removeEventListener("abort",cancel); }
+  }
+
+  async function download(build, signal, background) {
     const priority=background?"low":"high";
     // The smaller file is only a transport hint. Both paths enforce the
     // same decoded size and SHA-256 of the approved standalone document.
@@ -67,6 +114,6 @@ const CreatorMirror = (() => {
         parent.postMessage({key,action},origin);
       },true);
     }
-  return Object.freeze({has, alternate, relay, document:getDocument});
+  return Object.freeze({has, alternate, relay, prime, document:getDocument});
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = CreatorMirror;

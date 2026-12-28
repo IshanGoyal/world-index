@@ -7,7 +7,7 @@ const {createHash} = require("node:crypto");
 const {join} = require("node:path");
 const {readFileSync,writeFileSync,lstatSync} = require("node:fs");
 const {source,pack} = require("./mirror.cjs");
-const {approvals,validity,validate} = require("../src/hosted.js");
+const {approvals,validity,validate,unavailable:held} = require("../src/hosted.js");
 const releases = require("../data/creator-mirrors.json");
 const limits = {file:4*1024*1024,attemptMs:6000};
 const potku = require("./potku.cjs");
@@ -170,6 +170,9 @@ async function mirrorCreators(output,{request=fetch,now=Date.now(),exclude=new S
     }
     credits.push(build.notice);
     if(r===lunar)build.meta.alternateUntil=Math.min(until,expires);
+    // Expired local-only builds remain usable for renewal checks, but
+    // speculative opener requests require a current, available route.
+    if(!held(r.hostedUrl,Infinity))Object.assign(build.meta,{checked,expires});
     map[r.id]=build.meta;
   }));
   writeFileSync(join(output,"creator-licenses.txt"),credits.sort().join("\n\n")+"\n",{flag:"wx"});

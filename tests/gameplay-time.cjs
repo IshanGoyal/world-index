@@ -23,11 +23,39 @@ function summarize(rows){
   return {attempts:rows.length,confirmed:verified.length,under1s:verified.filter(n=>n<1000).length,
     confirmedMedian:median(verified),completeMedian:verified.length===rows.length?median(verified):null};
 }
-async function deadline(work,ms){
+// These probes wait for the game's own live HUD/control. Others depend
+// on a rendered canvas for targeting, so leave their existing order intact.
+const hudControls=new Set([
+  "9da46753e5fd","47990716abb4","91d6ec148314","34ff8537d734",
+  "19db5f93604c","a7597db7f759","ad68fceb7beb","6c67e2ca5074",
+  "ea7dbffeecda","07e0b6a6285e","18ba18bc42fe","62bf2fd44375"
+]);
+function canValidate(sample,ms){
+  return sample?.input==="confirmed" && Number.isFinite(sample.responseMs) &&
+    sample.responseMs>0 && sample.responseMs<=ms;
+}
+async function deadline(work,ms,sample){
   let timer;
   try{return await Promise.race([work,new Promise((_,reject)=>{
-    timer=setTimeout(()=>reject(Object.assign(new Error(),{name:"TimeoutError"})),ms);
+    const expire=()=>reject(Object.assign(new Error(),{name:"TimeoutError"}));
+    // The software compositor can take seconds even after a verified
+    // response. Allow screenshot and stale-route checks to finish, without
+    // extending the input window or treating a missing screenshot as a pass.
+    timer=setTimeout(()=>{
+      if(canValidate(sample,ms))timer=setTimeout(expire,8000);
+      else expire();
+    },ms);
   })]);}finally{clearTimeout(timer);}
+}
+async function waitForPedal(frame,ms){
+  // Only the timed exercise replaces Sunwind's fixed 4.7 s hold. The
+  // original exercise still requires rest before touch, a positive speed
+  // after release and an unchanged URL. Keep waiting if the gauge is absent.
+  const result=await frame.waitForFunction(()=>{
+    const speed=document.body.innerText.match(/\b(\d+(?:\.\d+)?)\s*km\/h\b/i);
+    return Number(speed?.[1])>0;
+  },null,{timeout:ms});
+  await result.dispose();
 }
 // Reuse the same controls as renewal for routes whose state changes
 // cannot be read from the basic HUD probe. Do not retry a dispatched click.
@@ -39,7 +67,11 @@ async function control(frame,game,mobile){
     const stillHere=async()=>exact()&&await original.evaluate(d=>d===document);
     const known={...game,known:true};
     const {exercise,intakeControl}=require("../scripts/creator-review.cjs");
-    if(intakeControl(known,mobile))return await exercise(frame,known,mobile)&&await stillHere()?"confirmed":"unconfirmed";
+    const action=intakeControl(known,mobile);
+    if(action){
+      const pause=action==="pedal"?ms=>waitForPedal(frame,ms):undefined;
+      return await exercise(frame,known,mobile,{},pause)&&await stillHere()?"confirmed":"unconfirmed";
+    }
     if(game.proof?.provider!=="Tab Tourist"&&!["bf1a3bd6c89f","e9f9dabc73c5","04890dc6125d","5e8af6c9793b"].includes(game.id))
       return await require("./device-probes.cjs").probe(frame,game,mobile);
     if(await frame.locator('input[type="password"],input[type="email"],form[action*=login]').count())return "unconfirmed";
@@ -87,7 +119,7 @@ async function pair(game,device,deps){
     for(const row of rows){
       const page=await context.newPage();
       page.setDefaultTimeout(5000);
-      const sample={};
+      const sample={},budget=id==="ea7dbffeecda"?58000:18000;
       try{
         // Playwright routing normally disables the HTTP cache. Keep
         // the request checks and restore caching for this page.
@@ -99,15 +131,21 @@ async function pair(game,device,deps){
           await page.goto(origin+"/#world="+id,{waitUntil:"domcontentloaded",timeout:9500});
           await page.waitForFunction(id=>document.querySelector("#player")?.dataset.world===id,id,{timeout:4200});
           sample.selectMs=Math.round(performance.now()-start);
-          await inspect(page,game,mobile,sample,start,control);
+          await inspect(page,game,mobile,sample,start,control,{parallelCanvas:hudControls.has(id)});
+          if(sample.input==="confirmed" && !canValidate(sample,budget))sample.outcome="timeout";
           const alternate=policy==="creator" && sample.delivery==="mirror" &&
             await page.evaluate(id=>CreatorMirror.has(id) && CreatorMirror.alternate?.(id),id);
           if(!alternate && (sample.delivery||"pin")!==policy)sample.outcome="route-mismatch";
-        })(),id==="ea7dbffeecda"?58000:18000);
+        })(),budget,sample);
         Object.assign(row,sample);
       }catch(e){
         row.outcome=e.name==="TimeoutError"?"timeout":"unconfirmed";
-        row.selectMs=sample.selectMs;
+        // Retain the last completed stage for diagnosing missed responses.
+        // Partial attempts never supply a response time for aggregation.
+        for(const key of ["selectMs","documentMs","playerMs","canvasMs","probeStartMs","delivery"]){
+          if(sample[key]!=null)row[key]=sample[key];
+        }
+        if(canValidate(sample,budget))row.validationIncomplete=true;
       }finally{await deadline(page.close(),1500).catch(()=>{});}
     }
   }catch{for(const row of rows)if(row.outcome==="unattempted")row.outcome="setup-error";}
@@ -115,6 +153,9 @@ async function pair(game,device,deps){
   return rows;
 }
 async function run(device,part,count){
+  // Parse the local audit fixtures before starting the browser clocks.
+  // Otherwise only the first cold attempt in each shard pays this I/O cost.
+  require("../scripts/creator-review.cjs");
   const deps=await Promise.all(cdns.map(resolveHost)), rows=[];
   for(const id of targets(device,part,count)){
     const results=await pair(all.get(id),device,deps);
@@ -130,4 +171,4 @@ async function run(device,part,count){
   if(!rows.some(r=>r.selectMs))throw Error("No player selections recorded");
 }
 if(require.main===module)run(process.argv[2],Number(process.argv[3]),Number(process.argv[4])).catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={summarize,targets};
+module.exports={summarize,targets,canValidate,waitForPedal};

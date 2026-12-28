@@ -47,7 +47,7 @@ async function colors(page,timeout=7000) {
   },shot.toString("base64"));
 }
 
-async function inspect(page,game,mobile,row,started,control=probe) {
+async function inspect(page,game,mobile,row,started,control=probe,{parallelCanvas=false}={}) {
   let frame;
   if(game.hostedUrl){
     const box=page.locator("#hostedScreen iframe").first();
@@ -75,14 +75,25 @@ async function inspect(page,game,mobile,row,started,control=probe) {
     frame=await (await page.locator("#screen iframe").elementHandle()).contentFrame();
   }
   await prepareProbe(frame,game,mobile).catch(()=>{});
+  // A canvas timestamp is a diagnostic. For controls which wait for their
+  // own HUD, the optional 2.5 s canvas probe must not delay the first input.
+  // Keep the original order for the regular device audit.
+  let canvas;
   if(game.id==="35b3b6dcfb42") {
     await frame.locator("#lightButton,#stokeButton").first().waitFor({state:"visible",timeout:5500});
-  } else if (await frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
-    const r=c.getBoundingClientRect();
-    return c.width>0 && c.height>0 && r.width>=160 && r.height>=100 &&
-      r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
-  }),null,{timeout:2500}).catch(()=>false)) row.canvasMs=Math.round(performance.now()-started);
+  } else {
+    canvas=frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
+      const r=c.getBoundingClientRect();
+      return c.width>0 && c.height>0 && r.width>=160 && r.height>=100 &&
+        r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
+    }),null,{timeout:2500}).then(async handle=>{
+      row.canvasMs=Math.round(performance.now()-started);
+      await handle.dispose();
+    }).catch(()=>{});
+    if(!parallelCanvas)await canvas;
+  }
 
+  row.probeStartMs=Math.round(performance.now()-started);
   row.input=await control(frame,game,mobile).catch(()=>"unconfirmed");
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
@@ -97,6 +108,7 @@ async function inspect(page,game,mobile,row,started,control=probe) {
     const hint=await frame.evaluate(readCreatorSignals).catch(()=>null);
     if(hint)row.creatorReport=hint;
   }
+  if(parallelCanvas)await canvas;
   if(await page.locator("#player").getAttribute("data-world")!==game.id)throw Error("stale");
   row.outcome=row.colors==null?"capture-timeout":row.colors<=4?"blank-sample":row.input==="confirmed"?"interaction-confirmed":"render-only";
 }

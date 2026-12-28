@@ -789,9 +789,9 @@ const LiveTour = (() => {
       // The standard preset uses the game's own lighter vegetation layout.
       if (tourCPU) this.save.quality = "standard";
       t.shadowMap.enabled = !tourCPU, t.shadowMap.type=qc`)
-      // Land at the player's camera on software WebGL. The native flyover
-      // caps animation time per frame and otherwise stalls even short intros.
-      .replace("this.intro={t:0,dur:1.9,", "this.intro=this.tourAutoscale?null:{t:0,dur:.18,")
+      // Use the native playing camera immediately. During a flyover the game
+      // suppresses proximity prompts and the player cannot see where to move.
+      .replace("this.intro={t:0,dur:1.9,fromPos:this.camera.position.clone(),fromQuat:this.camera.quaternion.clone()}", "this.intro=null")
       // Keep CSS sizing and the HUD sharp. Explicit quality selection takes
       // precedence over the automatic software-renderer pixel budget.
       .replace("this.renderer.setPixelRatio(Math.min(t,e?1.75:1.15))",
@@ -826,6 +826,44 @@ const LiveTour = (() => {
         this.tourDrawn = false;
         await e(1,`)
       .replace(frame, 'this.update(t),this.tourRooms?.(),this.renderer.render(this.scene,this.camera),this.state==="playing"&&(this.tourDrawn=true)');
+
+    // Keep room definitions, collisions, doors and lights synchronous. Only
+    // queue the static mesh builders. Run them in authored order, preserving
+    // material batches and the room's position in the scene graph.
+    const rooms = 'const r=new Dm(this,s,o);s.build(r),s.ext&&s.ext(r),r.finish();';
+    const attach = 'this.mgr.root.add(this.group)';
+    if ([rooms,attach,'finish(){for(const[e,t]of this.buckets)', 'this.tourRooms = () => {'].every(t=>html.includes(t))) {
+      html = html.replace(attach, 'this.group.parent!==this.mgr.root&&'+attach)
+        .replace(rooms, `
+          const r=new Dm(this,s,o), jobs=[];
+          const draw=["box","boxC","boxL","cyl","cylL","sph","sphL","torus","quad","vquadX","vquadZ","add"];
+          for (const key of draw) {
+            const build=r[key];
+            r[key]=(...args)=>{jobs.push(()=>build.apply(r,args));};
+          }
+          s.build(r);s.ext&&s.ext(r);
+          for(const key of draw) delete r[key];
+          this.root.add(r.group);
+          let next=0;
+          r.group.ttBuild=(urgent)=>{
+            const stop=urgent?jobs.length:Math.min(jobs.length,next+40);
+            while(next<stop) jobs[next++]();
+            if(next===jobs.length) { delete r.group.ttBuild; r.finish(); }
+          };`)
+        .replace('this.tourRooms = () => {', `this.tourRooms = () => {
+          // The starting hall is ~94 m away. Prepare more rooms on approach,
+          // including when the camera moves independently of the player.
+          // A teleport always completes the destination before its first draw.
+          let nearest, best=250*250;
+          for(const room of this.interiors.root.children) {
+            if(!room.ttBuild) continue;
+            const {x,z}=room.position, eye=this.camera.position;
+            const d=Math.min((x-this.px)**2+(z+this.py)**2,(x-eye.x)**2+(z-eye.z)**2);
+            if(d<=145*145) room.ttBuild(true);
+            else if(d<best){nearest=room;best=d;}
+          }
+          if(this.tourDrawn) nearest?.ttBuild(false);`);
+    }
 
     // Vegetation scatters thousands of candidates. Reject distant obstacles by
     // bounds before testing oriented buildings, lake edges and sports fields.
@@ -1205,6 +1243,22 @@ const LiveTour = (() => {
             .replace("scene.add(cityEdges);", "scene.add(cityEdges); };")
             .replace("cityEdges.visible = !real;", "if(!real && !cityEdges) ttOutline(); if(cityEdges) cityEdges.visible = !real;");
         }
+        // The realistic view hides every vehicle and boundary outline. Wait
+        // for the first model-view request before building any of those edges.
+        const outline = "function outline(mesh, mat, angle) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, angle || 20), mat || lineMat); mesh.add(l); lineObjs.push(l); return mesh; }";
+        const toggle = "for (const l of lineObjs) l.visible = !real;";
+        if (html.includes(outline) && html.includes(toggle)) {
+          html = html.replace(outline, `
+            const ttLines=[];
+            function outline(mesh,mat,angle) {
+              ttLines.push(()=>{
+                const l=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,angle||20),mat||lineMat);
+                mesh.add(l);lineObjs.push(l);
+              });
+              return mesh;
+            }`)
+            .replace(toggle, "if(!real) { for(const create of ttLines) create(); ttLines.length=0; } "+toggle);
+        }
         // Stage the actual chase view once before the relay's fence. No
         // animation loop, simulated inputs, or gameplay advance in standby.
         if (staged) {
@@ -1448,7 +1502,14 @@ const LiveTour = (() => {
     if (!localMirror || document.hidden || travel.catalogRoute(location.hash)) return;
     const available = lineup.filter(g => !g.disabled);
     const id = travel.sharedId(available.map(g=>g.id), location.hash, location.pathname);
-    if (!available.length || (!id && location.hash && location.hash!=="#play")) return;
+    if (!available.length) return;
+    if (!id && location.hash && location.hash!=="#play") {
+      if(typeof HostedList!=="undefined" && typeof CreatorMirror!=="undefined"){
+        const shared=travel.sharedId(HostedList.map(g=>g.id),location.hash);
+        if(shared)CreatorMirror.prime?.(shared);
+      }
+      return;
+    }
     // Creator entries can influence the draw but can never supply an asset
     // URL. Only a selected, reviewed pin can start this early request.
     const phone=window.matchMedia?.("(pointer: coarse)").matches===true;
@@ -1467,7 +1528,10 @@ const LiveTour = (() => {
     if (!game || remote.has(game.id)) return;
     // Preserve the draw even when it selects a creator. Redrawing only
     // those visits would systematically overrepresent the five local games.
-    if (!available.includes(game)) return {sample,creator:true};
+    if (!available.includes(game)) {
+      if(typeof CreatorMirror!=="undefined") CreatorMirror.prime?.(game.id);
+      return {sample,creator:true};
+    }
     const controller = new AbortController();
     const started = performance.now();
     const entry = cargoEntry(game);

@@ -28,7 +28,7 @@ test("all launch templates retain early selection and at most five script reques
     assert.match(parts[0],/const HostedList =/);
     assert.match(parts[1],/const Travel =/);
     assert.match(parts[1],/const CreatorMirror =/);
-    assert(parts[3].startsWith(slim));
+    assert(parts[3].startsWith("const catalog = "));
     assert.match(parts[3],/const WorldRanking =/);
     assert.match(parts[3],/const WorldGlobe =/);
     new Script(parts.join("\n;\n"));
@@ -55,4 +55,26 @@ test("retired games have no live route, directory entry, pass or shared launch",
   for(const id of retired)assert(!deployed.includes(id),id);
   const picks=require("../src/tour-picks.js");
   for(const id of [...picks.desktop,...picks.touch])assert(deployed.includes(id));
+});
+
+test("the initial catalog keeps every playable world intact and defers only optional fields",()=>{
+  const {files}=assets(read);
+  const js=[...files].find(([path])=>path.endsWith("/directory.js"))[1];
+  const before=JSON.parse(slim.slice("const catalog = ".length,-2));
+  const first=js.slice(0,js.indexOf(";\n"));
+  const initial=JSON.parse(first.slice("const catalog = ".length));
+  assert(Buffer.byteLength(first)<Buffer.byteLength(slim)*0.6);
+  assert.match(initial.details,/^\/src\/[0-9a-f]{32}\/details\.json$/);
+  const extra=JSON.parse(files.get(initial.details.slice(1)));
+  const ids=new Set([...require("../src/player.js").lineup,...require("../src/hosted-list.js")].map(w=>w.id));
+  assert(Object.keys(extra).length>100);
+  for(const row of initial.worlds){
+    if(ids.has(row.id))assert.equal(extra[row.id],undefined);
+    for(const key of Object.keys(extra[row.id]||{})){
+      assert(!["id","name","url","maker","repo","phone","status","interstitial","unconfirmed","contentAdvisory"].includes(key));
+    }
+    Object.assign(row,extra[row.id]);
+  }
+  delete initial.details;
+  assert.deepEqual(initial,before);
 });
