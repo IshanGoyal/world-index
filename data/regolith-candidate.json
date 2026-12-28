@@ -1,0 +1,132 @@
+{
+  "id": "ea7dbffeecda",
+  "name": "Regolith: The Silence at Anaxagoras",
+  "hostedUrl": "https://winchxyz.github.io/moon-rover/",
+  "repo": "winchxyz/moon-rover",
+  "ref": "f5f25ba6bf7477c612b408b265c9275a4fd1200d",
+  "license": "MIT (game and bundled three.js)",
+  "credit": "Regolith by winch. Includes three.js r160. Combined procedural graphics and gameplay into an offline silent build with navigation support, session-only saves and a low graphics default.",
+  "entry": [
+    "index.html",
+    "06a9a41d72dd506fb7fc2b8de8fa9233edd9bb5f"
+  ],
+  "modules": [
+    [
+      "src/core/engine.js",
+      "e0c4dd585847d5061c366eef8a104c0b54bf27d9"
+    ],
+    [
+      "src/core/input.js",
+      "9019f73172af6482189e2425ae0008070bcb93f4"
+    ],
+    [
+      "src/core/rng.js",
+      "31f0fbc3a6fb52e00b09533f66030027116e60cb"
+    ],
+    [
+      "src/core/save.js",
+      "a1ff2883287bea1c646f3eb18df00dd2bcdf9e02"
+    ],
+    [
+      "src/game/camera.js",
+      "2be7c7bddb92de8ccb8b17e4e40b9ebbc2c1b889"
+    ],
+    [
+      "src/game/gameplay.js",
+      "2fb7c3d575e91b6b04304483ed4e2724f7bb3c29"
+    ],
+    [
+      "src/game/lore.js",
+      "9f31390e0e83f61dea09349b3b2d9255f0197cb6"
+    ],
+    [
+      "src/game/rover.js",
+      "73eb541ca23e3eb5d010b6c202325a7af64b7f92"
+    ],
+    [
+      "src/main.js",
+      "813dc8d092708339e889ef2b841a2ec79d60df68"
+    ],
+    [
+      "src/ui/hud.js",
+      "7e1413396606f40eaae5badc39e74022222c30c2"
+    ],
+    [
+      "src/ui/styles.css",
+      "a42ce87e125f03558535c726edd098c9a0c064c6"
+    ],
+    [
+      "src/world/dust.js",
+      "ae1a0627af4f2328c99be7235986569a353cd5af"
+    ],
+    [
+      "src/world/props.js",
+      "b1b2f24b44ce00c3237767ecf1f7425f05662611"
+    ],
+    [
+      "src/world/sky.js",
+      "d29730ee30bf1efbb7da043c9e8294ebec2c52dc"
+    ],
+    [
+      "src/world/terrain.js",
+      "db31805c602e83a5a7d280f27f6d3e24d581ec3e"
+    ],
+    [
+      "src/world/textures.js",
+      "6ed5f2c9c1c017d7feeabb6d62f7bdcb9b3d778d"
+    ],
+    [
+      "vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+      "110eabc8e6025e01cce12da0c99269a4c457d656"
+    ],
+    [
+      "vendor/three/examples/jsm/postprocessing/MaskPass.js",
+      "b30811c8d4ca86d4adaa1e8b9050e7d776e138d3"
+    ],
+    [
+      "vendor/three/examples/jsm/postprocessing/Pass.js",
+      "a81582d13de21a6b13216959396daf0d6f8dc294"
+    ],
+    [
+      "vendor/three/examples/jsm/postprocessing/RenderPass.js",
+      "a6c3804ec67b900e9809c7f4decc32908e117d89"
+    ],
+    [
+      "vendor/three/examples/jsm/postprocessing/ShaderPass.js",
+      "597016c9935e254a186ec810288ee8772dc2718a"
+    ],
+    [
+      "vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js",
+      "a53754288d989066a3d25cff2bc3d057af822bfc"
+    ],
+    [
+      "vendor/three/examples/jsm/shaders/CopyShader.js",
+      "8c3f2cd443cd4c96edc9c2c04dc760f374d954c9"
+    ],
+    [
+      "vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js",
+      "9f6445bb3b621cb42813ef9bfd891419d7ea7d3e"
+    ],
+    [
+      "vendor/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "087878da3e5f593f586ea421da522fc0a8244c85"
+    ],
+    [
+      "vendor/three/three.module.js",
+      "0bcc7a286da2c115853ceec9deea19923e10ddc1"
+    ]
+  ],
+  "notices": [
+    [
+      "LICENSE",
+      "8bae523bcde297877b9cc90642db9031e2853ce3"
+    ],
+    [
+      "LICENSE",
+      "d07e209686512b9ac93d7df5481a4a6f622093e7",
+      "mrdoob/three.js",
+      "r160"
+    ]
+  ],
+  "sha256": "475b55c3c2bfe6b46e9906e45fbb8a3e4450e9166487fedb69a92dc0bc2516e2"
+}

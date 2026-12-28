@@ -151,7 +151,7 @@ const LiveTour = (() => {
     if (game.credit==="oakland" && game.files[0][1]===cargo.original)
       return smallScreen() ? cargo.phone : cargo.desktop;
   }
-  async function source(game, [path, id, repo = game.repo, ref = game.ref], signal, entry) {
+  async function source(game, [path, id, repo = game.repo, ref = game.ref], signal, entry, background=false) {
     // Cache keys are immutable Git object IDs. Verify even a browser cache hit.
     const variant = id === harbin.original ? harbin.variant : id === cargo.original ? entry : null;
     const smaller = localMirror && variant ? "/_worlds/" + variant + ".bin" : null;
@@ -177,7 +177,9 @@ const LiveTour = (() => {
       `https://cdn.jsdelivr.net/gh/${repo}@${ref}/${path}`,
     ];
     for (const url of urls) {
-      if (signal.aborted) break;
+      // Keep a speculative transfer on our origin. A foreground visit can
+      // still retry an unavailable mirror using the verified upstream.
+      if (signal.aborted || (background && localMirror && !url.startsWith("/_worlds/"))) break;
       // Give a stalled host a bounded share of the overall 30-second budget.
       // Reset on progress so a large transfer on a slow link can finish.
       const controller = new AbortController();
@@ -186,6 +188,7 @@ const LiveTour = (() => {
       let alarm = setTimeout(abort, 5000);
       try {
         const response = await fetch(url, {
+          priority: background ? "low" : "high",
           ...(url.startsWith("/_worlds/") ? {cache:"force-cache"} : {}),
           signal: controller.signal, credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
         });
@@ -1618,14 +1621,14 @@ const LiveTour = (() => {
       cache.set(game, entry);
       cacheSize += entry.size;
     }
-    async function read(game, controller, first, selection = first?.entry ?? (preview ? cargoEntry(game) : undefined)) {
+    async function read(game, controller, first, selection = first?.entry ?? (preview ? cargoEntry(game) : undefined), background=false) {
       if (cache.has(game)) {
         const entry = cache.get(game);
         cache.delete(game);
         cache.set(game, entry);
         return entry;
       }
-      const files = await (first?.files ?? Promise.all(game.files.map(file => source(game, file, controller.signal,selection))));
+      const files = await (first?.files ?? Promise.all(game.files.map(file => source(game, file, controller.signal,selection,background))));
       if (!files) throw Error("Build unavailable");
       const entry = {files, size:files.reduce((sum, s) => sum + 2 * s.length, 0)};
       if (preview && selection!==cargo.phone && !controller.signal.aborted) remember(game, entry);
@@ -1797,16 +1800,26 @@ const LiveTour = (() => {
       }
     }
     function warm() {
+      const nav=window.navigator;
+      // WebKit can omit both network and memory hints. On a responsive
+      // touch device wait for foreground readiness, then allow one verified
+      // local transfer. This never enables another GPU context.
+      const touchWithoutHints=localMirror && nav?.connection==null &&
+        nav?.deviceMemory==null && nav?.hardwareConcurrency>=6 &&
+        window.matchMedia?.("(pointer: coarse)").matches &&
+        !window.matchMedia?.("(prefers-reduced-data: reduce)").matches &&
+        ((active?.ready && active.timing?.total<1500) || (parked && parkRequested));
       if (
-        active?.crashed || !mayPrepare() ||
+        active?.crashed || !mayPrepare() || nav?.onLine===false ||
+        nav?.globalPrivacyControl || nav?.doNotTrack==="1" || window.doNotTrack==="1" ||
         // Touch screens can prepare verified bytes on a fast connection.
         // Only a measured fast device may allocate a second context on touch.
         (!window.matchMedia?.("(pointer: fine)").matches &&
-          !(options.nextId && window.navigator?.connection?.effectiveType === "4g" &&
-            window.navigator?.deviceMemory >= 4)) ||
+          !(options.nextId && (touchWithoutHints ||
+            (nav?.connection?.effectiveType==="4g" && nav?.deviceMemory>=4)))) ||
         document.hidden ||
-        window.navigator?.connection?.saveData ||
-        /^(slow-2g|2g|3g)$/.test(window.navigator?.connection?.effectiveType)
+        nav?.connection?.saveData ||
+        /^(slow-2g|2g|3g)$/.test(nav?.connection?.effectiveType)
       )
         return;
       const id = options.nextId?.();
@@ -1824,7 +1837,7 @@ const LiveTour = (() => {
           (cache.get(game)?.html != null && !primePlan())) return;
       const controller = new AbortController();
       const job = upcoming = { game, controller,entry:preview?cargoEntry(game):undefined };
-      job.files = read(game, controller,undefined,job.entry).catch(() => null);
+      job.files = read(game, controller,undefined,job.entry,true).catch(() => null);
       if (preview && options.prepare) job.files.then(entry => prepareScene(job, entry));
     }
     if (preview && options.prepare) {
@@ -2041,7 +2054,12 @@ const LiveTour = (() => {
         focus();
         // Start the next verified transfer during this world's graphics work.
         // Never compile a second scene until the foreground game is usable.
-        if (options.nextId && preview && !reuse) warm();
+        if (options.nextId && preview && !reuse) {
+          warm();
+          // A local creator copy is also safe to download during graphics.
+          // No external request or background execution is allowed here.
+          if (!upcoming && mayPrepare()) options.warmMirror?.();
+        }
       } catch {
         if (active === session) fail(session.frame ? "startup_error" : "download_error");
       }

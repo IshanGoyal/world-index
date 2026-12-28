@@ -53,3 +53,19 @@ test("creator timing is opt-in and requires real ordered marks",()=>{
     assert.equal(read().valid,false);
   }
 });
+
+test("each device sweep covers the entire shuffle exactly once and excludes retired games",()=>{
+  const {targets,summarize}=require("./gameplay-time.cjs");
+  const picks=require("../src/tour-picks.js");
+  for(const device of ["desktop","touch"]){
+    const ids=Array.from({length:6},(_,n)=>targets(device,n,6)).flat();
+    assert.equal(new Set(ids).size,ids.length);
+    assert(picks[device].every(id=>ids.includes(id)));
+    assert(!picks.arcade.some(id=>ids.includes(id)));
+  }
+  assert.throws(()=>targets("touch",6,6));
+  const good={outcome:"interaction-confirmed",input:"confirmed",colors:10,responseMs:500};
+  assert.equal(summarize([good,{...good,responseMs:1500}]).completeMedian,1000);
+  assert.deepEqual(summarize([good,{...good,colors:1},{...good,input:"unconfirmed"},{outcome:"timeout"}]),
+    {attempts:4,confirmed:1,under1s:1,confirmedMedian:500,completeMedian:null});
+});

@@ -71,11 +71,10 @@ const Travel = (() => {
     ["Cycling & riding", ["Cycle","Ride","Skate"]],
     ["On the water", ["Sail","Swim","Dive","Surf","Fish"]],
     ["Sports", ["Snowboard","Ski","Sport","Sports","Run","Jump","Swing"]],
-    ["Action", ["Survive","Combat","Shoot","Fight","Action","Defend"]],
+    ["Action", ["Survive","Combat","Shoot","Fight","Action","Defend","Arcade","Rhythm"]],
     ["Puzzles & strategy", ["Strategy","Solve","Puzzle"]],
     ["Simulation", ["Operate","Simulate","Simulation","Manage"]],
     ["Creating", ["Build","Draw"]],
-    ["Arcade", ["Arcade","Rhythm"]],
   ]);
   const category = new Map([...activities].flatMap(([label,tags])=>tags.map(tag=>[tag,label])));
   function modeLabel(world,label) {

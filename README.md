@@ -1,6 +1,6 @@
 # Tab Tourist
 
-[Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/#directory) · [Arcade](https://tabtourist.com/#arcade) · [Device checks](review/tour-quality.md)
+[Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/#directory) · [Device checks](review/tour-quality.md)
 
 The December 27 review cleared 53 desktop worlds and 55 touch worlds, 64 distinct destinations in all. The regular directory follows the device shuffle. **Trending 24h** covers the full index, including worlds with zero recorded opens. The arrow beside a world opens its creator’s site. A review may expire or a host may go offline.
 

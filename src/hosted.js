@@ -254,7 +254,7 @@ const HostedPlayer = (() => {
       if(staged?.id===id)return;
       cancelWarm();
       const controller=new AbortController();
-      const promise=CreatorMirror.document(id,controller.signal).catch(()=>{
+      const promise=CreatorMirror.document(id,controller.signal,true).catch(()=>{
         if(staged?.controller===controller)staged=null;
         return null;
       });
@@ -415,6 +415,7 @@ const HostedPlayer = (() => {
         const child = doc.createElement("iframe");
         child.title = active.name + " by " + active.maker;
         child.referrerPolicy = "no-referrer";
+        child.setAttribute("fetchpriority","high");
         child.setAttribute("sandbox","allow-scripts allow-same-origin allow-pointer-lock");
         child.setAttribute("allow","autoplay 'none'; fullscreen 'none'; camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; usb 'none'");
         // Supporting browsers use ephemeral storage. Other browsers still

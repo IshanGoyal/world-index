@@ -6,12 +6,14 @@ const assert = require("node:assert/strict");
 const {createHash} = require("node:crypto");
 const {join} = require("node:path");
 const {readFileSync,writeFileSync,lstatSync} = require("node:fs");
-const {source} = require("./mirror.cjs");
+const {source,pack} = require("./mirror.cjs");
 const {approvals,validity,validate} = require("../src/hosted.js");
 const releases = require("../data/creator-mirrors.json");
 const limits = {file:4*1024*1024,attemptMs:6000};
 const potku = require("./potku.cjs");
+const regolith=require("./regolith.cjs");
 const expected = {
+  "ea7dbffeecda":["winchxyz/moon-rover","f5f25ba6bf7477c612b408b265c9275a4fd1200d","LICENSE","LICENSE"],
   "9e2b7fa1b098":["timborovkov/potkukelkka","4ec00d362001815c57032a01b332f52ef5c8c17f",
     "LICENSE","public/lib/THREE-LICENSE.txt"],
   "973a4e308ee5":["snowmaker/recycling-sorter","69d4d2c64dc93c977b435c5912c9c06219dd7bc7",
@@ -27,6 +29,9 @@ function review(r) {
   if (r.id==="9e2b7fa1b098") {
     potku.review(r);
     assert(!r.library);
+  } else if(r.id==="ea7dbffeecda"){
+    regolith.review(r);
+    assert(!r.library);
   } else assert(!r.modules);
   const game = approvals.find(a=>a.id===r.id);
   if (r.id==="9e2b7fa1b098") assert(game?.mirrorOnly && game.mirrorSha256===r.sha256,"Missing local-only approval");
@@ -40,6 +45,10 @@ function review(r) {
     const [path,hash] = tuple;
     assert(/^[a-f0-9]{40}$/.test(hash) && /^[\w.-]+(\/[\w.-]+)*$/.test(path) && !path.includes(".."));
     if(tuple.length!==2) {
+      if(r.id==="ea7dbffeecda"){
+        assert.deepEqual(tuple.slice(2),["mrdoob/three.js","r160"]);
+        continue;
+      }
       assert.equal(r.id,"b34a5e54cfd5");
       assert.deepEqual(tuple.slice(2),["mrdoob/three.js","r128"]);
     }
@@ -57,6 +66,7 @@ function once(html,target,replacement){
 const policy = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'; connect-src \'none\'; frame-src \'none\'; worker-src \'none\'"><meta name="tt-mirror">';
 function assemble(r,buffers) {
   if (r.id==="9e2b7fa1b098") return potku.assemble(r,buffers);
+  if (r.id==="ea7dbffeecda") return regolith.assemble(r,buffers);
   const get = tuple => new TextDecoder("utf-8",{fatal:true}).decode(buffers.get(tuple[1]));
   let html = once(get(r.entry),"<head>","<head>"+policy);
   if (r.id==="b34a5e54cfd5") {
@@ -130,7 +140,7 @@ async function verifiedBuild(r,request=fetch,budget={bytes:16*1024*1024,until:pe
   return build;
 }
 
-async function mirrorCreators(output,{request=fetch,now=Date.now()}={}) {
+async function mirrorCreators(output,{request=fetch,now=Date.now(),exclude=new Set()}={}) {
   const dir=join(output,"_worlds"), path=join(output,"src","creator-mirror.js");
   assert(lstatSync(dir).isDirectory() && lstatSync(path).isFile());
   const client=readFileSync(path,"utf8");
@@ -139,7 +149,7 @@ async function mirrorCreators(output,{request=fetch,now=Date.now()}={}) {
   const budget={bytes:16*1024*1024,until:performance.now()+20000};
   const map={},credits=[],unavailable=[];
   assert.equal(new Set(releases.map(r=>r.id)).size,releases.length);
-  await Promise.all(releases.map(async r=>{
+  await Promise.all(releases.filter(r=>!exclude.has(r.id)).map(async r=>{
     const {checked,expires}=review(r);
     // A standalone build is inert until the player has a current device
     // receipt. Keep the exact pinned bytes available for weekly renewals.
@@ -148,6 +158,13 @@ async function mirrorCreators(output,{request=fetch,now=Date.now()}={}) {
     const build=await verifiedBuild(r,request,budget);
     if(!build){unavailable.push(r.id);return;}
     writeFileSync(join(dir,build.meta.hash+".bin"),build.bytes,{flag:"wx"});
+    // Match the pinned games' transport. Keep the exact reviewed output
+    // for browsers without DecompressionStream and for a failed transfer.
+    const compact=pack(build.bytes);
+    if(compact){
+      writeFileSync(join(dir,compact.id+".bin"),compact.data,{flag:"wx"});
+      build.meta.packed=compact.id;
+    }
     credits.push(build.notice);
     map[r.id]=build.meta;
   }));

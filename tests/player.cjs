@@ -2508,3 +2508,37 @@ test("compressed pin transport preserves verification and falls back on a damage
   assert.equal(h.requests[0].url,"/_worlds/"+blobId+".bin");
   h.ui.leave.onclick();
 });
+
+test("touch without network hints prepares one local pin only after foreground readiness",async()=>{
+  for(const mode of ["fast","slow","private","low","reduced","offline","failed"]){
+    const h=host({site:"http://127.0.0.1:8023",preview:true,prepare:true,nextId:()=>"two"});
+    h.window.navigator={hardwareConcurrency:mode==="low"?4:6,globalPrivacyControl:mode==="private",onLine:mode!=="offline"};
+    h.window.matchMedia=q=>({matches:q.includes("pointer: coarse") || (q.includes("reduced-data") && mode==="reduced")});
+    h.player.start("one");
+    const send=await mount(h);
+    assert.equal(h.requests[0].priority,"high");
+    assert.equal(h.requests.length,1,"no competition during startup");
+    h.window.now=mode==="slow"?2000:450;
+    send("ready");
+    const ok=mode==="fast" || mode==="failed";
+    assert.equal(h.requests.length,ok?2:1,mode);
+    if(ok){
+      assert.equal(h.requests[1].priority,"low");
+      assert.match(h.requests[1].url,/^\/_worlds\//);
+      h.requests[1].respond(mode==="failed"?"invalid":documentHTML);
+      await until(()=>h.requests[1].signal.aborted,"background read completed");
+      await tick();
+      assert.equal(h.requests.length,2,"no speculative request to an external origin");
+      assert(!h.player.canPrime());
+      h.player.visit("two","next");
+      if(mode==="failed"){
+        await until(()=>h.requests.length===3,"foreground retry");
+        assert.equal(h.requests[2].priority,"high");
+        h.requests[2].respond();
+      }
+      await until(()=>h.screen.frame?.title==="two","verified visit");
+      assert.equal(h.requests.length,mode==="failed"?3:2);
+    }
+    h.ui.leave.onclick();
+  }
+});

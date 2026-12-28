@@ -7,9 +7,14 @@ const { dirname, join, resolve } = require("node:path");
 const assert = require("node:assert/strict");
 process.chdir(resolve(__dirname, ".."));
 const output = "dist";
+// Keep historical reviews in source control only. Filter before constructing
+// either directory, the hint or the bundles, including directly served files.
+const {retired,publicFiles}=require("./world-export.cjs");
+const exportsByPath=publicFiles();
 mkdirSync(output);
 function publish(path) {
   assert(lstatSync(path).isFile(), "Expected a regular public file");
+  if(exportsByPath.has(path))return writeFileSync(join(output,path),exportsByPath.get(path),{flag:"wx"});
   copyFileSync(path, join(output, path), constants.COPYFILE_EXCL);
 }
 
@@ -27,7 +32,7 @@ for (const [dir, allowed] of [
   assert(stat.isDirectory(), "Expected a real public directory");
   mkdirSync(join(output, dir), {recursive:true});
   for (const file of readdirSync(dir)) {
-    if (allowed.test(file)) publish(join(dir, file));
+    if (allowed.test(file) && !retired.has(file.split(".")[0])) publish(join(dir, file));
   }
 }
 
@@ -37,14 +42,14 @@ publish("play/README.md");
 const { pages } = require("./link-cards.cjs");
 const { playerCatalog } = require("./player-catalog.cjs");
 const { home } = require("./opening-hint.cjs");
-const slim = playerCatalog(readFileSync("data/catalog.js", "utf8"));
+const slim = playerCatalog(exportsByPath.get("data/catalog.js"));
 writeFileSync(join(output, "data/play-catalog.js"), slim, {flag:"wx"});
 // Finish the mirrored hash tables before computing content-addressed URLs.
 async function finish() {
   const { enabled, mirror } = require("./mirror.cjs");
   if (enabled(process.env)) {
     console.log("Reviewed world mirror:",await mirror(output));
-    console.log("Creator mirrors:",JSON.stringify(await require("./creator-mirror.cjs").mirrorCreators(output)));
+    console.log("Creator mirrors:",JSON.stringify(await require("./creator-mirror.cjs").mirrorCreators(output,{exclude:retired})));
   }
   const {files,render}=require("./launch-assets.cjs").assets(path=>readFileSync(join(output,path),"utf8"));
   for(const [file,source] of files) {

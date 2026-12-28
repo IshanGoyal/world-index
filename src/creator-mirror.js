@@ -7,21 +7,33 @@ const CreatorMirror = (() => {
   const builds = Object.freeze(/*verified-creator-builds*/{});
   const has = id => typeof id === "string" && Object.hasOwn(builds,id);
 
-  async function getDocument(id, signal) {
+  async function getDocument(id, signal, background=false) {
     if (!has(id)) throw Error("No verified local build");
-    const {hash, bytes, sha256} = builds[id];
+    const build=builds[id];
+    const priority=background?"low":"high";
+    // The smaller file is only a transport hint. Both paths enforce the
+    // same decoded size and SHA-256 of the approved standalone document.
+    if(typeof DecompressionStream==="function" && /^[0-9a-f]{40}$/.test(build.packed)){
+      try{return await read(build,signal,priority,true);}
+      catch(error){if(signal?.aborted)throw error;}
+    }
+    return read(build,signal,priority,false);
+  }
+
+  async function read({hash,packed,bytes,sha256},signal,priority,compressed) {
     const controller = new AbortController();
     const abort = () => controller.abort();
     if (signal?.aborted) throw Error("Travel canceled");
     signal?.addEventListener("abort",abort,{once:true});
     const timer = setTimeout(abort,4500);
     try {
-      const res = await fetch("/_worlds/" + hash + ".bin",{
+      const res = await fetch("/_worlds/" + (compressed?packed:hash) + ".bin",{priority,
         signal:controller.signal, credentials:"omit", cache:"force-cache",
         referrerPolicy:"no-referrer", redirect:"error", mode:"same-origin"
       });
       if (res.status !== 200 || !res.body) throw Error("Local build unavailable");
-      const reader = res.body.getReader(), data = new Uint8Array(bytes);
+      const body=compressed ? res.body.pipeThrough(new DecompressionStream("gzip")) : res.body;
+      const reader = body.getReader(), data = new Uint8Array(bytes);
       let size = 0;
       for (;;) {
         const {value,done} = await reader.read();
