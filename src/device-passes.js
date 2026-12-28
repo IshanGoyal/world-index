@@ -134,7 +134,9 @@ const DevicePasses = {
     "5008557e3f8b": "creator",
     "7b0d59aed1b4": "creator",
     "581f74d3f631": "creator",
-    "5bbfcce0c351": "creator"
+    "5bbfcce0c351": "creator",
+    "e1aa32ca10ed": "creator",
+    "50b9a7c1a680": "creator"
   },
   "touch": {
     "578a079f09ec": "pin",
@@ -237,7 +239,9 @@ const DevicePasses = {
     "7b0d59aed1b4": "creator",
     "581f74d3f631": "creator",
     "5bbfcce0c351": "creator",
-    "11d1db505540": "creator"
+    "11d1db505540": "creator",
+    "e1aa32ca10ed": "creator",
+    "50b9a7c1a680": "creator"
   }
 };
 if (typeof module!=="undefined" && module.exports) module.exports=DevicePasses;

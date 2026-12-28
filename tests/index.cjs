@@ -51,9 +51,9 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 207, post: 223, showcase: 32 });
-assert.equal(summary.total, 462);
-assert.equal(summary.openSource, 121);
+assert.deepEqual(summary.byEvidence, { repo: 208, post: 225, showcase: 32 });
+assert.equal(summary.total, 465);
+assert.equal(summary.openSource, 122);
 const licensed = orig.find((w) => w.license);
 for (const override of [
   { maker: "" },
@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 191,
+  phone: 193,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -945,8 +945,8 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 181);
-assert.equal(geo.unmapped.length, 186);
+assert.equal(geo.places.length, 182);
+assert.equal(geo.unmapped.length, 188);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
@@ -979,9 +979,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "276 of 462 worlds mapped · 181 places");
+assert.equal(elements.mapTotals.textContent, "277 of 465 worlds mapped · 182 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "186 unmapped");
+assert.equal(elements.unplaced.textContent, "188 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -1096,7 +1096,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 205);
+assert.equal(latest.length, 208);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1117,9 +1117,35 @@ for (const [id, status] of [
   ["c50070c28ecf","2136757532991598825"],
   ["11d1db505540","2137173662554026478"],
   ["13fe8cd55dbd","2137214499513917593"],
+  ["e1aa32ca10ed","2137058397446906044"],
+  ["e47ebf8f04ed","2137245136199299261"],
+  ["50b9a7c1a680","2137232069067776314"],
 ]) {
   const w = worlds.find(row => row.id === id);
   assert(w?.post.endsWith("/status/" + status), id);
   for (const q of [w.url, w.post, w.name])
     assert(run({ q, sort: "relevance" }).rows.includes(w), q);
+}
+
+// Verify the built public catalog as well as the private review inventory.
+{
+  const files = require("../scripts/world-export.cjs").publicFiles();
+  const exported = path => JSON.parse(files.get(path).slice(files.get(path).indexOf(" = ") + 3).trim().slice(0,-1));
+  const published = exported("data/catalog.js").worlds;
+  const picks = exported("src/tour-picks.js");
+  const launches = exported("src/hosted-list.js");
+  const passes = exported("src/device-passes.js");
+  for (const [id, profiles] of [
+    ["e1aa32ca10ed",["desktop","touch"]],
+    ["e47ebf8f04ed",[]],
+    ["50b9a7c1a680",["desktop","touch"]],
+  ]) {
+    const item = orig.find(w => w.id === id);
+    assert.deepEqual(published.filter(w => w.id === id), [item]);
+    assert.equal(launches.some(w => w.id === id && w.hostedUrl === item.url), profiles.length > 0);
+    for (const device of ["desktop","touch"]) {
+      assert.equal(picks[device].includes(id), profiles.includes(device));
+      assert.equal(passes[device][id] === "creator", profiles.includes(device));
+    }
+  }
 }
