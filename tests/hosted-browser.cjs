@@ -138,6 +138,7 @@ async function smoke(browser,mobile) {
       assert.equal(await page.locator("#liveTitle").textContent(),a.name);
       assert.equal(await page.locator("#screen iframe").count(),0);
       assert.equal(await page.locator("#player").getAttribute("data-world"),a.id);
+      if(!mobile)await game.hover();
       await act(game);
       assert.equal(await game.textContent(),"1");
       assert.equal(context.pages().length,1);
@@ -173,6 +174,9 @@ async function smoke(browser,mobile) {
         assert(await page.locator("#hostedPanel").isHidden());
         await act(page.locator("#hostedDetails"));
         assert.deepEqual(await page.locator("#hostedScreen").boundingBox(),frameRect);
+        // Give Chromium a pointer move over the newly painted panel. The
+        // previous hit target here was the cross-origin game underneath.
+        if(!mobile)await page.locator("#hostedRetry").hover();
         await act(page.locator("#hostedRetry"));
         await game.filter({hasText:"Play"}).waitFor();
         assert.equal(await page.locator("#hostedScreen iframe").count(),1);

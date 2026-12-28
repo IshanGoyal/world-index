@@ -27,7 +27,7 @@ function page(template, file, pathname, world) {
   assert(source, "Missing description or title in " + file);
   const title = world ? travel.tabTitle(world) : source[2];
   const [description, alt] = world ? destinations[slug] : [
-    source[1], "The pink Tab Tourist mascot running across the hills by the Golden Gate Bridge",
+    pathname === "/" ? "Explore playable worlds on a globe. Drive through Madrid, run the cranes in Oakland or press Tab to jump to another city." : source[1], "The pink Tab Tourist mascot running across the hills by the Golden Gate Bridge",
   ];
   const image = "assets/share-" + (slug || "tab-tourist") + "-1.jpg";
   const imageURL = origin + "/" + image;
@@ -57,6 +57,15 @@ function page(template, file, pathname, world) {
     const attribute = key.startsWith("og:") ? "property" : "name";
     tags.push(`<meta ${attribute}="${key}" content="${escape(value)}">`);
   }
+  const site = { "@type": "WebSite", name: "Tab Tourist", url: origin + "/" };
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": pathname === "/catalog.html" ? "CollectionPage" : "WebPage",
+    name: title, description, url, image: imageURL, isPartOf: site,
+  };
+  // Prevent HTML from terminating the JSON block, including in creator-supplied titles.
+  const json = JSON.stringify(schema).replaceAll("<", "\\u003c");
+  tags.push(`<script type="application/ld+json">${json}</script>`);
   return { file, image, html: template.replace(source[0], () => tags.join("\n  ")) };
 }
 

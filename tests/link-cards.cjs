@@ -89,3 +89,20 @@ test("the transparent favicon and touch icon remain available", () => {
   }
   assert.match(asset("assets/tab.svg").toString(), /viewBox="0 0 32 32"/);
 });
+
+test("discovery files cover each distinct canonical URL once", () => {
+  const canonical = new Set();
+  for (const { html } of pages()) {
+    const url = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
+    canonical.add(url);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+    assert.equal(schema.url, url);
+    assert.equal(schema.isPartOf.url, "https://tabtourist.com/");
+  }
+  const links = Array.from(asset("sitemap.xml").toString().matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+  assert.deepEqual(new Set(links), canonical);
+  assert.equal(links.length, canonical.size);
+  assert(asset("robots.txt").toString().includes("Sitemap: https://tabtourist.com/sitemap.xml"));
+  const key = "41197f768bb01252197ed9cd795a4a65";
+  assert.equal(asset(key + ".txt").toString(), key);
+});

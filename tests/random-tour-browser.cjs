@@ -232,8 +232,13 @@ async function checkRelease(browser,mobile){
       // The router records a choice before its frame is ready. Verify each
       // fixture actually rendered before moving on to the next stop.
       if(creators.has(id)){
-        await fixture.locator('button[data-fixture="'+id+'"]').waitFor();
+        // Wait for the current navigation before resolving nested frame
+        // locators. The previous cross-origin frame can still be detaching.
         await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
+        const button=fixture.locator('button[data-fixture="'+id+'"]');
+        await button.waitFor();
+        // Give the child one paint before the next real input destroys it.
+        assert(await button.evaluate(b=>new Promise(resolve=>requestAnimationFrame(()=>resolve(b.isConnected)))));
       }else{
         await page.waitForFunction(id=>document.getElementById("loading").hidden &&
           performance.getEntriesByName("world-ready").at(-1)?.detail?.id===id,id);
@@ -349,7 +354,10 @@ async function run(browser, mobile, mirror) {
       if (!creators.has(current)) return;
       const button = creator.locator('button[data-fixture="' + current + '"]');
       if (mobile) await button.tap();
-      else await button.click();
+      else {
+        await button.hover();
+        await button.click();
+      }
       assert.equal(await button.textContent(), "Played", "fixture ignored trusted input");
       if (!mobile) assert(await button.evaluate(b => document.activeElement === b && document.hasFocus()));
     }
