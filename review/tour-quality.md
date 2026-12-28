@@ -1,8 +1,8 @@
 # Tab Tourist quality review
 
-On December 27, 2026, **53 desktop worlds and 55 touch worlds** qualify for random travel. There are 44 shared, 9 desktop-only and 11 touch-only. At release the two lists contain 64 distinct destinations. Arcade stays separate.
+On December 27, 2026, **58 desktop worlds and 61 touch worlds** qualify for random travel. There are 49 shared, 9 desktop-only and 12 touch-only. At release the two lists contain 70 distinct destinations. Arcade stays separate.
 
-The [inventory by ID](coverage-20261227.csv) reconciles 542 records. It includes 64 tour worlds, 73 Arcade records and 405 worlds held outside both shuffles. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+The [inventory by ID](coverage-20261227.csv) reconciles 554 records. It includes 70 tour worlds, 73 Arcade records and 411 worlds held outside both shuffles. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
 
 ## Device review
 

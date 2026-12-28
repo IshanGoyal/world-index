@@ -66,6 +66,20 @@ test("only the reviewed IRON MAW launch can carry its track selector",()=>{
   assert.throws(()=>validate(row,"iron-maw.vercel.app"),/Unsafe creator/);
 });
 
+test("the Shikharji version selector is bound to its reviewed world and host",()=>{
+  const row=approvals.find(a=>a.id==="7b0d59aed1b4");
+  const version="https://sammedshikhar.pages.dev/?v=3";
+  assert.equal(worlds.get(row.id).url,version);
+  assert.equal(row.hostedUrl,version);
+  validate(row,own);
+  for(const url of [version+"&next=1",version+"#extra",version+"&v=3",
+    version.replace("v=3","v=4"),version.replace("sammedshikhar","other")]) {
+    assert.throws(()=>validate({...row,url,hostedUrl:url},own),/Unsafe creator/);
+  }
+  assert.throws(()=>validate({...row,id:"145484a1d89a"},own),/Unsafe creator/);
+  assert.throws(()=>validate(row,"sammedshikhar.pages.dev"),/Unsafe creator/);
+});
+
 test("paused hosts stay listed and cannot participate in the tour",()=>{
   const passes=require("../src/device-passes.js");
   for(const w of catalog.worlds.filter(w=>w.status==="paused")){
