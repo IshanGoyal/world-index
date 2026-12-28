@@ -285,6 +285,7 @@ async function play(browser, mobile, results, probe = null) {
       return;
     }
     await page.locator("#directory").waitFor();
+    if (mobile && await page.locator("#planet").isVisible()) await action(page.locator("#listView"));
     await page.locator("#query").waitFor();
     assert(await next.isHidden() && await frame.isHidden());
     await checkDirectory();

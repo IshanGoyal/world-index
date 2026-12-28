@@ -76,7 +76,7 @@
   const playable = w => live(w) || hosted.has(w.id);
   function refreshCount() {
     const count=worlds.filter(inTour).length;
-    $("leave").setAttribute("aria-description",count+" playable worlds");
+    $("tourView").setAttribute("aria-description",count+" playable worlds");
     $("playHereCount").textContent=count;
   }
   let corrected=false, searchTimer, lastCorrection;
@@ -385,6 +385,13 @@
     input.setAttribute("aria-activedescendant",current.id);
     current.scrollIntoView({block:"nearest"});
   }
+  // Keep the chosen ranking while making Enter open an exact title.
+  function chooseMatch(){
+    if(!rows.length || !input.value.trim())return choose(-1);
+    const term=WorldSearch.norm(input.value);
+    const exact=rows.findIndex(w=>WorldSearch.norm(w.name)===term);
+    choose(Math.max(0,exact));
+  }
   let showingSearch=false;
   function showRows(){
     const count=rows.length;
@@ -409,7 +416,7 @@
     $("playHereCount").hidden=!matches.hidden;
     matches.textContent=matches.hidden?"":"("+count+")";
     $("playHereCount").textContent=rows.filter(playable).length;
-    choose(showingSearch && count?0:-1);
+    chooseMatch();
     rendered=true;
   }
   function render(refining=false) {
@@ -465,7 +472,7 @@
     // Avoid rewriting identical results as the query narrows.
     if(rendered && refining && showingSearch && input.value.trim() && rows.length && rows.length===before.length &&
         rows.every((w,i)=>w===before[i])) {
-      choose(rows.length?0:-1);
+      chooseMatch();
       return;
     }
     showRows();
@@ -580,14 +587,7 @@
       hosted.collapse?.();
     }
     $("copy").hidden=true;
-    $("leave").setAttribute("aria-expanded",String(open));
-    $("leave").setAttribute("aria-label",open?"Resume current world":"Search worlds");
-    $("leave").title=open?"Resume (Esc)":"Explore worlds (Esc)";
     $("close").hidden=!open || !active;
-    if(open && !active){
-      $("leave").title="Start tour (Esc)";
-      $("leave").setAttribute("aria-label","Start tour");
-    }
     document.querySelector(".controls").hidden=open;
     globe.close();
     dir.classList.remove("mapping");
@@ -763,7 +763,10 @@
   });
   if(typeof TourOpening!=="undefined" && TourOpening && location.hash==="#play")
     trip.peek(TourOpening.sample);
-  $("leave").onclick=()=>setMenu(dir.hidden);
+  $("leave").onclick=()=>{
+    showGlobe();
+    globe.home();
+  };
   $("close").onclick=()=>setMenu(false);
   for(const id of ["liveNext","livePrev"]) $(id).addEventListener("click",()=>{
     if(!dir.hidden)setMenu(false);

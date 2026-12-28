@@ -176,6 +176,12 @@ async function probe(browser) {
       if(!await page.locator('#results button[data-world="'+id+'"]').isVisible() ||
           countBefore>1 && await games.count()>=countBefore)
         throw new CheckFailure("An exact search did not find the selected world");
+      const selected=await page.locator('#results button[aria-selected="true"] strong').textContent();
+      if(selected!==name)throw new CheckFailure("Enter would open a different title");
+      await page.locator("#query").fill("");
+      if(await games.count()!==countBefore)throw new CheckFailure("Clearing search did not restore the list");
+      await page.locator("#leave").click();
+      await page.locator("#planet canvas").waitFor();
       checkStatus(await page.goto(origin + "/catalog.html", {waitUntil:"domcontentloaded"}), 200, "catalog");
     } else {
       await page.waitForURL(origin + "/catalog.html");

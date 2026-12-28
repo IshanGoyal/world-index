@@ -59,6 +59,11 @@ async function smoke(browser,mobile) {
   const page=await context.newPage();
   page.on("pageerror",err=>errors.push(err.message));
   const act=l=>mobile?l.tap():l.click();
+  async function openList(){
+    await act(page.locator("#leave"));
+    await page.locator("#planet canvas").waitFor();
+    await act(page.locator("#listView"));
+  }
   page.setDefaultTimeout(7500);
   try {
     await page.clock.setFixedTime(new Date(now));
@@ -133,6 +138,7 @@ async function smoke(browser,mobile) {
       assert.equal(await page.locator("#liveTitle").textContent(),a.name);
       assert.equal(await page.locator("#screen iframe").count(),0);
       assert.equal(await page.locator("#player").getAttribute("data-world"),a.id);
+      if(!mobile)await game.hover();
       await act(game);
       assert.equal(await game.textContent(),"1");
       assert.equal(context.pages().length,1);
@@ -156,7 +162,7 @@ async function smoke(browser,mobile) {
         await act(page.locator("#tourView"));
         assert.equal(calls.length,before);
         assert.equal(await game.textContent(),"1");
-        await act(page.locator("#leave"));
+        await openList();
         assert.equal(await query.inputValue(),a.name);
         assert.equal(await page.locator('[data-scope="touch"]').getAttribute("aria-pressed"),"false");
         assert.equal(await page.locator('[data-scope="live"]').getAttribute("aria-pressed"),"false");
@@ -168,6 +174,9 @@ async function smoke(browser,mobile) {
         assert(await page.locator("#hostedPanel").isHidden());
         await act(page.locator("#hostedDetails"));
         assert.deepEqual(await page.locator("#hostedScreen").boundingBox(),frameRect);
+        // Give Chromium a pointer move over the newly painted panel. The
+        // previous hit target here was the cross-origin game underneath.
+        if(!mobile)await page.locator("#hostedRetry").hover();
         await act(page.locator("#hostedRetry"));
         await game.filter({hasText:"Play"}).waitFor();
         assert.equal(await page.locator("#hostedScreen iframe").count(),1);
@@ -175,7 +184,7 @@ async function smoke(browser,mobile) {
       if(!mobile && i===0){
         await page.locator("#hostedDetails").focus();
         await page.keyboard.press("Escape");
-      } else await act(page.locator("#leave"));
+      } else await openList();
       await page.locator("#directory").waitFor();
       assert.equal(await page.locator("#hostedScreen iframe").count(),1);
       assert(await page.locator("#hostedScreen").isHidden());
@@ -188,7 +197,7 @@ async function smoke(browser,mobile) {
       await game.waitFor();
       assert.equal(calls.length,prior,"Resume reloaded a creator");
       if(i>0)assert.equal(await game.textContent(),"1");
-      await act(page.locator("#leave"));
+      await openList();
       assert.equal(await stamps(),saved);
     }
     assert.equal(checkedShortcut,mobile && active.some(a=>phone(a.id)==="desktop"));

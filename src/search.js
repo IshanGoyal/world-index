@@ -126,7 +126,7 @@ const WorldSearch = (() => {
         [
           6,
           [
-            ...w.modes,
+            ...(w.modes ?? []),
             w.multi ? "multiplayer" : "",
             w.phone === "touch" ? "touch" : w.phone === "limited" ? "limited mobile" : w.phone,
             w.license ? "opensource" : "",
@@ -263,7 +263,7 @@ const WorldSearch = (() => {
           if (d.aliases.has(raw)) score += 12;
           if (parts.some((p) => alternatives.get("phone").includes(p)) && w.phone === "touch")
             score += 18;
-          if (parts.some((p) => alternatives.get("boat").includes(p)) && w.modes.includes("Sail"))
+          if (parts.some((p) => alternatives.get("boat").includes(p)) && w.modes?.includes("Sail"))
             score += 18;
           if (parts.includes("nyc") && d.place === "new york") score += 12;
           if (wrong)

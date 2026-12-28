@@ -159,6 +159,7 @@ async function checkDirectory(context, touch) {
     await header(page, touch, false);
     const frame=await page.locator("main").boundingBox();
     await act("#leave");
+    await act("#listView");
     await page.locator("#directory").waitFor();
     await header(page, touch, true);
     await directoryTools(page, act);
@@ -205,6 +206,7 @@ async function checkDirectory(context, touch) {
   await page.reload();
   await page.locator("#retry").waitFor({state:"visible"});
   await act("#leave");
+  await act("#listView");
   const next=await top();
   assert.notEqual(next[0],originalTop[0],"the first game repeated");
   const available=await page.locator(".shelf").first().locator(".gallery button").count();
@@ -212,6 +214,7 @@ async function checkDirectory(context, touch) {
   assert.equal(next.filter(id=>originalTop.includes(id)).length,Math.max(0,10-(deferred?available-1:available)));
   await act("#tourView");
   await act("#leave");
+  await act("#listView");
   const query = page.locator("#query");
   const results = page.locator("#results [data-world]");
   const ids = () => results.evaluateAll(nodes => nodes.map(n => n.dataset.world).sort());
