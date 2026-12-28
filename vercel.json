@@ -66,6 +66,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/search-b0f865a": false,
       "release/midnight-atlas-82df2fb": false,
       "tour-health": false,
       "world-opens": false,
