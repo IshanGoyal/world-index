@@ -382,3 +382,20 @@ test("activity and compact browsing cover the whole directory with no duplicates
   assert.equal(Travel.byActivity([{modes:["Drive","Race"]}]).get("Driving").length,1);
   assert.equal(Travel.modeLabel({modes:["Walk","Drive"]},"Driving"),"Drive");
 });
+
+test("opening history reuses the lap read without another draw or storage call",()=>{
+  for(const [raw,expected] of [[null,"empty"],["broken","unknown"],
+    [JSON.stringify({seen:["a"],last:"a"}),"saved"]]){
+    let reads=0,draws=0;
+    const storage={getItem:()=>{reads++;return raw;}};
+    const trip=Travel.deck(()=>ids,()=>{draws++;return 0;},undefined,{storage});
+    assert.equal(trip.history(),"unknown");
+    assert.equal(trip.peek(),expected==="saved"?"b":"a");
+    assert.equal(trip.history(),expected);
+    assert.equal(reads,1);
+    assert.equal(draws,1);
+  }
+  const denied=Travel.deck(()=>ids,()=>0,undefined,{storage:{getItem(){throw Error("denied");}}});
+  denied.peek();
+  assert.equal(denied.history(),"unknown");
+});

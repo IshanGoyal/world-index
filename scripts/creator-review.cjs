@@ -4,7 +4,7 @@ const {parseCatalog,inspect,thumbnail,startChrome,resolveHost,allowed,urlFor,cdn
 const {probe,prepareProbe}=require("../tests/device-probes.cjs");
 const list=require("../src/hosted-list.js");
 const art=require("../play/art.js");
-const {createHash}=require("node:crypto");
+const supply=require("./supply.cjs");
 const catalog=parseCatalog(fs.readFileSync("data/catalog.js","utf8"));
 const wait=n=>new Promise(r=>setTimeout(r,n));
 const {rotate,externalCandidates}=require("./discover.cjs");
@@ -186,7 +186,7 @@ async function scan(game,mobile,rules,blank,r){
  let state=await observe(f);
  if(state.blocked){r.state=blockedState(state);return}
  if(game.contentAdvisory||game.unconfirmed||game.interstitial){r.state="held";return}
- if(game.known&&f.url()!==site.href){r.state="changed";return}
+ if((game.known||game.lead)&&f.url()!==site.href){r.state="changed";return}
  if(game.known&&!control)await prepareProbe(f,game,mobile).catch(()=>{});
  else if(!game.lead&&!control){
    const b=f.getByRole("button",{name:/^(?:play|start|start game|begin|enter world|start driving|explore|single player|free roam|start run|dive in)$/i}).first();
@@ -208,6 +208,7 @@ async function scan(game,mobile,rules,blank,r){
    state=await observe(f);
  }
  if(control==="crack-dam"&&r.input==="confirmed"&&state.canvas&&!state.blocked&&!state.menu)state.loading=false;
+ if(game.lead&&f.url()!==site.href){r.state="changed";return}
  r.state=state.blocked?blockedState(state):state.loading?"loading":state.menu?"menu":state.canvas||state.svg?"scene":"document";
  const listing=catalog.worlds.find(w=>w.id===game.id)||game;
  if(!blank||game.lead||state.blocked||(!state.canvas&&!state.svg)||mobile||art.path(listing,catalog.featured))return;
@@ -222,35 +223,44 @@ async function scan(game,mobile,rules,blank,r){
  }finally{clearTimeout(timer);await browser.close().catch(()=>{})}
 }
 // Read-only. Unknown projects get a frame check without any clicks.
-function sample(report,week=Math.floor(Date.now()/604800000)){
+function sample(report,week=Math.floor(Date.now()/604800000),additional=[]){
  const popular=new Set(report.observations.filter(r=>r.stars>=25).map(r=>r.id));
  // Keep the baseline rotation independent of fluctuating repo popularity.
  const rest=rotate(extra,4,week);
  const priority=extra.filter(g=>popular.has(g.id) && !rest.includes(g));
- const leads=rotate(report.suggestions,4,week).map(({link})=>({
-   url:urlFor(link).href,lead:true,id:createHash("sha256").update(link).digest("hex").slice(0,12)
- }));
+ const leads=supply.leads(report.suggestions,additional,[...catalog.worlds,...list],week);
  return [...rotate(games,3,week),...rotate(priority,2,week),...rest,...leads];
 }
 async function main(){
  const report=JSON.parse(fs.readFileSync("test-results/discovery.json","utf8"));
- const batch=sample(report);
+ const extraFeed=supply.supplemental();
+ const batch=sample(report,undefined,extraFeed.rows);
  const results=[];
- fs.writeFileSync("test-results/queue.json",JSON.stringify(batch.map(({id,url})=>({id,url})),null,2));
- const rules=await Promise.all(cdns.map(resolveHost));
- const compositor=await startChrome().catch(async()=>{await wait(1200);return startChrome()});
  fs.mkdirSync("test-results",{recursive:true});
+ fs.writeFileSync("test-results/queue.json",JSON.stringify(batch.map(({id,url})=>({id,url})),null,2));
+ fs.writeFileSync("test-results/review.jsonl","");
+ let compositor;
  try{
+ const rules=await Promise.all(cdns.map(resolveHost));
+ compositor=await startChrome().catch(async()=>{await wait(1200);return startChrome()});
  const blank=await compositor.newPage();
  await blank.route("**/*",r=>r.abort());
  for(const game of batch)for(const touch of [false,true]){
-   const r={id:game.id,touch,state:"setup"};
+   const r={id:game.id,touch,device:touch?"touch":"desktop",state:"setup"};
    try{await scan(game,touch,rules,blank,r)}catch{r.incomplete=true}
    fs.appendFileSync("test-results/review.jsonl",JSON.stringify(r)+"\n");
    results.push(r);
    console.log("AUDIT "+JSON.stringify(r));
  }
- }finally{await compositor.close()}
+ }finally{
+   await compositor?.close().catch(()=>{});
+   const release=supply.reconcile(batch,results,report.renewals);
+   fs.writeFileSync("test-results/release-review.json",JSON.stringify({...release,additional:extraFeed.source},null,2)+"\n");
+   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+     "\n### Release review by device\n\n"+release.counts["review-control"]+" control responses to inspect, "+
+     release.counts["test-control"]+" scenes needing input tests, "+release.counts.retry+" retries, "+
+     release.counts["check-host"]+" host checks. See release-review.json. Supplemental source "+extraFeed.source+".\n");
+ }
  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
    "\n### Frame review\n\n"+batch.length+" candidates checked on both profiles. "+
    results.filter(r=>r.document).length+" frame documents reached. "+

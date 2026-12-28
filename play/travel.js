@@ -203,7 +203,15 @@ const Travel = (() => {
       }
       if (consume) past.length = 0;
     }
-    return { peek, arrive, peekBack:()=>previous(false), back:()=>previous(true) };
+    // Read the state peek() already loaded, before the first arrive().
+    // Never read storage again or expose IDs to the analytics collector.
+    function history() {
+      const state = laps.get(key);
+      if (!storage || !state) return "unknown";
+      if (state.raw === null) return "empty";
+      return state.last == null ? "unknown" : "saved";
+    }
+    return { peek, arrive, history, peekBack:()=>previous(false), back:()=>previous(true) };
   }
 
   function link(href, id) {

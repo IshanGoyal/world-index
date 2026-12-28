@@ -60,20 +60,32 @@ const HostedPlayer = (() => {
       throw Error("Invalid touch controls");
     if (a.landscape !== undefined && (a.landscape!==true || !a.touchControls))
       throw Error("Invalid landscape hint");
-    validity(a);
+    const dates=validity(a);
     if (!creatorURL(a.url, own, a.id) || !creatorURL(a.hostedUrl, own, a.id)) throw Error("Unsafe creator address");
     if (a.hostedUrl !== a.url && a.hostedUrl !== aliases.get(a.url)) throw Error("Unapproved creator alias");
+    return dates;
   }
 
   function extend(worlds, now=Date.now(), keepForRenewal=false) {
+    // Catalog and creator additions grow independently. Index both so a
+    // cold or repeat visit doesn't rescan the entire directory per addition.
+    const ids=new Set(), urls=new Set(), repos=new Set(), titles=new Set();
+    const title=w=>JSON.stringify([w.name,w.maker]);
+    function remember(w){
+      ids.add(w.id);urls.add(w.url);titles.add(title(w));
+      if(w.repo)repos.add(w.repo);
+    }
+    worlds.forEach(remember);
     for (const a of approvals) {
       const w=a.supplement;
       if (!w) continue;
-      try { validate(a,"tabtourist.com"); } catch { continue; }
-      const {checked,expires}=validity(a);
+      let dates;
+      try { dates=validate(a,"tabtourist.com"); } catch { continue; }
+      const {checked,expires}=dates;
       if (now < checked || (!keepForRenewal && now >= expires) || w.id!==a.id || w.url!==a.url || w.name!==a.name ||
           (w.repo||null)!==a.repo || w.maker!==a.maker ||
-          worlds.some(v=>v.id===w.id || v.url===w.url || (w.repo && v.repo===w.repo) || (v.name===w.name && v.maker===w.maker))) continue;
+          ids.has(w.id) || urls.has(w.url) || (w.repo && repos.has(w.repo)) || titles.has(title(w))) continue;
+      remember(w);
       worlds.push({...w});
     }
   }
@@ -91,7 +103,8 @@ const HostedPlayer = (() => {
     const seen = new Set();
     for (const a of approvals) {
       const w = worlds.get(a.id);
-      try { validate(a, location.hostname); } catch { continue; }
+      let dates;
+      try { dates=validate(a, location.hostname); } catch { continue; }
       if (seen.has(a.id) || seen.has(a.hostedUrl)) continue;
       seen.add(a.id);
       seen.add(a.hostedUrl);
@@ -100,7 +113,7 @@ const HostedPlayer = (() => {
           w.unconfirmed || w.interstitial || (w.status && w.status !== "published")) continue;
       const host = new URL(a.hostedUrl);
       games.set(a.id, { ...a, name:w.name, maker:w.maker, desktop:w.phone === "desktop" && !hooks.touchVerified?.(a.id),
-        ...validity(a), host:host.hostname });
+        ...dates, host:host.hostname });
     }
     const renewals=new Map();
     function expiresAt(game) {
@@ -171,10 +184,10 @@ const HostedPlayer = (() => {
     }
     // Keep one empty document in its final slot. Moving a connected iframe,
     // even within the same parent, would navigate it a second time.
-    const desktop=window.matchMedia?.("(pointer: fine) and (min-width: 960px)");
+    const stageDevice=window.matchMedia?.("(pointer: fine) and (min-width: 960px), (pointer: coarse)");
     let reservedId, blank;
     function canStage(id){
-      return id===reservedId && has(id) && !mirrored(id) && allowHint() && desktop?.matches &&
+      return id===reservedId && has(id) && !mirrored(id) && allowHint() && stageDevice?.matches &&
         window.navigator.deviceMemory>=8 && window.navigator.hardwareConcurrency>=8 &&
         window.requestIdleCallback && window.cancelIdleCallback &&
         $("directory").hidden && $("copy").hidden;
@@ -224,7 +237,7 @@ const HostedPlayer = (() => {
       });
     }
     const recheck=()=>{if(blank && !canStage(blank.id))releaseBlank();};
-    desktop?.addEventListener?.("change",recheck);
+    stageDevice?.addEventListener?.("change",recheck);
     window.navigator?.connection?.addEventListener?.("change",recheck);
     window.addEventListener("offline",()=>prepare(null));
     function warm(id){
@@ -276,12 +289,18 @@ const HostedPlayer = (() => {
     // A slow navigation can already have interactive content. Leave the
     // controls drawer to the visitor unless there is an actual failure.
     const loader=$("hostedLoader");
+    let revealTimer;
     loader.onclick=()=>{
       loader.hidden=true;
       wrapper?.focus({preventScroll:true});
     };
     function loading(busy) {
+      clearTimeout(revealTimer);
+      // Cross-origin load waits for unrelated assets long after some
+      // games begin taking input. Cover only the initial blank flash.
+      // Keep the progress strip, aria-busy and timeout tracking live.
       loader.hidden=!busy;
+      if(busy)revealTimer=setTimeout(()=>{loader.hidden=true;},250);
       loader.setAttribute("data-slow","false");
       screen.setAttribute("aria-busy", String(busy));
       $("hostedMore").textContent = "Controls";

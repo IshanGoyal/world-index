@@ -1,0 +1,49 @@
+"use strict";
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const {readFileSync}=require("node:fs");
+const {createHash}=require("node:crypto");
+const {Script}=require("node:vm");
+const {assets}=require("../scripts/launch-assets.cjs");
+const {playerCatalog}=require("../scripts/player-catalog.cjs");
+const {pages}=require("../scripts/link-cards.cjs");
+const {routes}=require("../vercel.json");
+const slim=playerCatalog(readFileSync("data/catalog.js","utf8"));
+const read=p=>p==="data/play-catalog.js"?slim:readFileSync(p,"utf8");
+
+test("all launch templates retain early selection and at most five script requests",()=>{
+  const {files,render}=assets(read);
+  const templates=pages().filter(p=>p.file==="index.html" || (p.file.endsWith("/index.html")&&p.file!=="play/index.html"));
+  assert.equal(templates.length,6);
+  for(const {html,file} of templates){
+    const result=render(html);
+    const tags=[...result.matchAll(/<script src="\/?([^"]+)" defer[^>]*><\/script>/g)];
+    assert.equal(tags.length,5,file);
+    assert.equal(tags[2][1],"src/player.js");
+    assert.match(tags[2][0],/ data-launch>/);
+    assert.equal(tags[4][1],"play/play.js");
+    const parts=tags.map(([,path])=>files.get(path)??read(path));
+    assert.match(parts[0],/const TourPicks =/);
+    assert.match(parts[0],/const DevicePasses =/);
+    assert.match(parts[0],/const HostedList =/);
+    assert.match(parts[1],/const Travel =/);
+    assert.match(parts[1],/const CreatorMirror =/);
+    assert(parts[3].startsWith(slim));
+    assert.match(parts[3],/const WorldRanking =/);
+    assert.match(parts[3],/const WorldGlobe =/);
+    new Script(parts.join("\n;\n"));
+    assert.throws(()=>render(html.replace("src/models.js","src/new-models.js")));
+  }
+});
+
+test("the final mirror metadata determines runtime cache identity, without caching mutable URLs",()=>{
+  const original=assets(read),later=assets(p=>read(p)+(p==="play/travel.js"?"\nconst PinTransfers={};":""));
+  const headers=path=>Object.assign({},...routes.filter(r=>new RegExp("^"+r.src+"$").test("/"+path)).map(r=>r.headers));
+  for(const [path,source] of original.files) {
+    assert(path.includes(createHash("sha256").update(source).digest("hex").slice(0,32)));
+    assert.equal(later.files.has(path),!path.endsWith("/runtime.js"));
+    assert.match(headers(path)["Cache-Control"],/immutable/);
+  }
+  for(const path of ["","src/player.js","src/runtime.js","play/play.js","src/123/roster.js","api/renewals"])
+    assert(!headers(path)["Cache-Control"]);
+});

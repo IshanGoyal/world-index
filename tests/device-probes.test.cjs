@@ -244,12 +244,35 @@ test("an obscured touch control receives no gesture",async()=>{
 test("tinygyn requires a newly visible flight control",async()=>{
   for(const mobile of [true,false])for(const state of ["flying","hidden","stale","no change"]){
     const button={offsetWidth:state==="stale"?21:0,ariaLabel:mobile?"Land":"Biplane"};
-    const command=mobile?"tap":"p";
+    const command=mobile?"tap":"click";
     const f=dashboard({buttons:[button],responses:{[command]:()=>{
       if(state==="flying")button.offsetWidth=21;
       if(state==="no change")button.ariaLabel="Fly a plane P";
     }}});
     assert.equal(await probe(f.frame,{id:"9da46753e5fd"},mobile),state==="flying"?"confirmed":"unconfirmed");
     assert.deepEqual(f.events,state==="stale"?[]:[command]);
+  }
+});
+
+test("tinygyn allows only a coordinate fragment on the same document",async()=>{
+  const root="https://tinygyn.com/";
+  const position="#-330,270,0.9766";
+  for(const [destination,same,expected] of [
+    [root+position,true,"confirmed"],
+    [root+position,false,"unconfirmed"],
+    [root+"#changed",true,"unconfirmed"],
+    [root+"elsewhere"+position,true,"unconfirmed"],
+    ["https://example.com/"+position,true,"unconfirmed"],
+  ]){
+    const button={offsetWidth:0,ariaLabel:"Land"};
+    const f=dashboard({buttons:[button],responses:{tap:()=>{button.offsetWidth=21;}}});
+    let disposed=false;
+    f.frame.url=()=>f.events.length?destination:root;
+    f.frame.evaluateHandle=async()=>({
+      evaluate:async()=>same,
+      dispose:async()=>{disposed=true;}
+    });
+    assert.equal(await probe(f.frame,{id:"9da46753e5fd"},true),expected);
+    assert(disposed);
   }
 });

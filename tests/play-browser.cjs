@@ -26,6 +26,10 @@ async function check(browser, mobile) {
   const creator=require("../src/hosted-list.js").find(w=>!arcade.includes(w.id));
   policy[creator.id]="creator";
   const picks=["5c0c18eb5431","fadf3be5590b",creator.id];
+  await context.route(/\/src\/[0-9a-f]{32}\/roster\.js$/,route=>route.fulfill({
+    contentType:"text/javascript",body:"const HostedList="+JSON.stringify(require("../src/hosted-list.js"))+", TourPicks="+
+      JSON.stringify({desktop:picks,touch:picks,arcade:arcade})+", DevicePasses="+JSON.stringify({desktop:policy,touch:policy})+";"
+  }));
   await context.route(new URL("/src/tour-picks.js",url).href,route=>route.fulfill({
     contentType:"text/javascript",body:"const TourPicks="+JSON.stringify({desktop:picks,touch:picks,arcade})+";"
   }));
