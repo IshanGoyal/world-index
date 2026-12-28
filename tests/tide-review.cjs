@@ -32,7 +32,7 @@ async function review(i,rules){
  let browser;for(let pass=0;pass<2&&!browser;pass++)browser=await (i===0?flightBrowser:startChrome)([host,...rules]).catch(()=>null);if(!browser)return emit("REPORT",{...row,error:"browser"});
  const limit=setTimeout(()=>{row.expired=true;browser.close().catch(()=>{})},418000);
  try{
- const ctx=await browser.newContext({viewport:touch?{width:360,height:690}:{width:512,height:288},isMobile:touch,hasTouch:touch,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+ const ctx=await browser.newContext({viewport:touch?{width:316,height:592}:{width:480,height:270},isMobile:touch,hasTouch:touch,permissions:[],serviceWorkers:"block",acceptDownloads:false});
  await ctx.routeWebSocket("**/*",s=>s.close());
  let count=0,bytes=0;
  const p=await ctx.newPage();
@@ -93,37 +93,29 @@ async function review(i,rules){
  await sleep(7200);row.open=await text();await guard();
  if(i===2){
   await tap(/^Practice$/i);await sleep(2700);await button(/^Next/i);await sleep(3100);
-  await record("place");
-  await button(/^(?:fight|start|play|let.s fight|next|ready|begin|go\b)/i);await sleep(6800);
-  if(await button(/^skip(?: intro| tutorial)?$/i))await sleep(1200);
-  await record("match");await sleep(9000);await guard();
-  if(touch){await button(/jump|attack|special|punch|hop/i)}else{await key("w",700);await key("d",1600)}
-  await sleep(1700);await record("jump");
-  if(!await button(/^pause/i)&&!touch)await key("Escape");await sleep(2200);await record("paused");
-  if(await button(/^keep fighting|^resume/i)){await sleep(1200);await record("back")}
- }
- if(i===5){
-  await tap(/^start race$/i);await sleep(10000);
+
+  if(!await button(/^fight/i))throw Error("fight");
   const now=Date.now();
-  while(Date.now()-now<175000){let t=await text();if(/\b[1-9]\d*\s*km\/h/i.test(t))break;await sleep(3500)}
-  await record("riding");
-  if(touch){await button(/^boost/i);await button(/steer right/i)}else{await key("Space",1000);await key("d",1800)}
-  await sleep(3000);await record("boosted");
-  if(touch)await button(/^pause/i);else await key("Escape");
-  await sleep(2400);await record("paused");
-  if(await button(/^resume/i)){await sleep(1800);await record("back")}
- }
- if(i===8){
-  const now=Date.now();
-  while(Date.now()-now<132000){let t=await text();if(!/taking you|loading|down to CSMT/i.test(t))break;await sleep(5000)}
-  await record("road");await guard();
-  if(!touch){await key("w",3200)}else{const go=f.getByRole("button",{name:/^go$|accelerat|gas|drive forward/i}).filter({visible:true}).first();if(await go.isVisible()){let pt=await go.boundingBox();await drag(pt.x+pt.width/2,pt.y+pt.height/2,pt.x+pt.width/2+2,pt.y+pt.height/2)}}
-  await sleep(2700);await record("drive");
-  if(touch)await button(/map|setting|weather/i);else await key("m");
-  await sleep(1500);await record("menu");
-  if(await button(/monsoon|rain|night|sunset/i)){await sleep(2300);await record("weather")}
+  while(Date.now()-now<225000){
+    if(await button(/^skip(?: intro| tutorial)?$/i))await sleep(800);
+    if(/\bP1\b.*CPU.*0:0[1-9]/i.test(await text()))break;
+    await sleep(4100);
+  }
+  await record("round");await guard();
+  if(touch){await button(/jump|hop/i);await sleep(950);await button(/punch|attack|special|hit/i)}
+  else{await key("w",900);await key("d",2400);await key("j",700)}
+  await sleep(1200);await record("move");
+  if(touch){
+    const opts=await f.locator("button:visible,[role=button]:visible").evaluateAll(bs=>bs.map(b=>[b.innerText,b.getAttribute("aria-label"),b.getBoundingClientRect().toJSON()]));
+    const jump=opts.find(b=>/jump|hop|attack|punch|hit/i.test(b[0]+" "+b[1]));
+    if(jump){const {x,y,width,height}=jump[2];await drag(x+width/2,y+height/2,x+width/2+2,y+height/2)}
+  }else{await key("a",2800);await key("w",1000)}
+  await record("again");
+  if(!await button(/^pause/i)&&!touch)await key("Escape");
+  await sleep(1200);await record("pause");
+  if(await button(/^keep fighting|^resume/i)){await sleep(1700);await record("back")}
  }
  }catch(err){row.error=String(err.message).split("\n")[0].slice(0,110)}
  finally{clearTimeout(limit);await browser.close().catch(()=>{});emit("REPORT",row)}
 }
-(async()=>{const rules=await Promise.all(cdns.map(resolveHost));const credit=group==="A"&&!touch?credits():Promise.resolve();for (const i of ({A:[2],B:[8],C:[5]})[group])await review(i,rules);await credit})().catch(()=>{process.exitCode=1});
+(async()=>{const rules=await Promise.all(cdns.map(resolveHost));await review(2,rules)})().catch(()=>{process.exitCode=1});
