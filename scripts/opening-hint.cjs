@@ -64,7 +64,8 @@ ${allowHint}
 ${drawOpener}
 return (${connect})(${JSON.stringify(candidates(slim))});})();`;
   const css=readFileSync(resolve(__dirname,"../play/play.css"),"utf8")
-    .replaceAll('url("art/','url("/play/art/');
+    .replaceAll('url("art/','url("/play/art/')
+    .replaceAll('url("../assets/','url("/assets/');
   assert(!/<\/script/i.test(inline) && !/<\/style/i.test(css));
   const marker='<link rel="stylesheet" href="play/play.css">';
   assert(body.includes(marker));

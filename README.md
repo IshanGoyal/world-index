@@ -2,7 +2,7 @@
 
 [Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/#directory) · [Arcade](https://tabtourist.com/#arcade) · [Device checks](review/tour-quality.md)
 
-The December 27 review cleared 53 desktop worlds and 55 touch worlds, 64 distinct destinations in all. The homepage, search, globe and rankings show the same worlds available to shuffle on your device. A review may expire or a host may go offline.
+The December 27 review cleared 53 desktop worlds and 55 touch worlds, 64 distinct destinations in all. The regular directory follows the device shuffle. **Trending 24h** covers the full index, including worlds with zero recorded opens. The arrow beside a world opens its creator’s site. A review may expire or a host may go offline.
 
 The homepage starts a world immediately. If a search or collection has no mapped cities, the globe shows all mapped worlds available on your device. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **Escape** opens search and **Resume** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. **Controls** includes the original link.
 
@@ -26,6 +26,10 @@ In the detailed index, click a title to open the world in another tab. Select a 
 - Choose the sparkle beside Open source to filter by model. The [174 credited worlds](https://tabtourist.com/catalog.html#model=known) name Claude, GPT, Gemini or a combination in the project records. A dash in Model means the model family is unknown.
 
 [Search](src/search.js) builds a small inverted index in the browser. It gives more weight to names and places than descriptions, expands the last word as you type and tries bounded spelling corrections when nothing matches. The design draws on [Boil the Ocean’s search](https://github.com/IshanGoyal/bto/blob/7bdbbcca9ced75926cba8143cda0891497e124b0/server/search.ts) and [turbopuffer’s full-text search](https://turbopuffer.com/docs/fts). It needs no search server or model.
+
+## Trending on Tab Tourist
+
+Trending counts tour stops and clicks to open an original world over the 24 hours ending at the time shown. Repeat visits count. Privacy settings and event limits can reduce coverage. An open does not confirm gameplay. **X views** shows a separate all-time post count.
 
 ## Compare like with like
 

@@ -113,3 +113,9 @@ See [the test walkthrough](tests/README.md) for offline checks and release rehea
 With Playwright and full Chromium installed, run `node tests/home-cold.cjs desktop 15` and `node tests/home-cold.cjs touch 15` on a machine that supports Chromium sandboxing. Each run opens the production homepage in a new browser process. The clock starts before navigation. The interaction probe includes scripted actions and waits for an observable response. A separate screenshot must also verify a nonblank view. Its capture time is excluded from the response time. A creator's frame load is never proof of play. The script reports failed samples and counts them as infinite latency when computing the median. Automated analytics calls are blocked.
 
 Compare runs on the same release, selection and device. Changes to Arcade membership or the input probes can shift the median. A cold run uses fresh homepage visits. It excludes repeat visitors with saved opener history, the rest of the shuffle and direct world links. Review each new opener on both input types and add an interaction check before including it. Recent post engagement expires sooner than repository star counts. Renew the corresponding reviews without extending stale observations.
+
+## World opens
+
+The player reads /api/trending for the 24 complete UTC hours ending at the displayed hour. Configure TRENDING_ANALYTICS_TOKEN as a production-only Vercel environment variable with permission to read project Web Analytics. The server uses only tour_stop, world_open and random_original counts grouped by world ID. A tour stop can include loading or a retry. Traffic blockers and sampling limits can reduce coverage.
+
+The X-Trending-Source response header identifies analytics or the dated release fallback in data/trending.json. Refresh the fallback from a complete analytics response. Never substitute estimated clicks, visitor totals or X impressions. The endpoint retains the last complete window on a failed read.

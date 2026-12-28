@@ -20,7 +20,7 @@ for (const [dir, allowed] of [
   ["play", /^(?:play\.css|(?:redirect|travel|art|play)\.js)$/],
   ["play/art", /^(?:[a-f0-9]{12}\.webp|bay-evening\.webp|brand\.webp|runner\.png)$/],
   ["assets/tour", /^[a-f0-9]{12}\.webp$/],
-  ["data", /^(?:catalog\.js|x-views\.json)$/],
+  ["data", /^(?:catalog\.js|trending\.json|x-views\.json)$/],
   ["assets", /^[\w-]+\.(?:webp|svg|png|jpe?g|avif|woff2)$/],
 ]) {
   const stat = lstatSync(dir);

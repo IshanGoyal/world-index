@@ -20,7 +20,34 @@ const WorldRanking = {
   },
   create(){
     let data={}, last="", nextRead=0, pending=false, loaded=false;
-    const count=(w,mode)=>data[w.id]?.[mode==="day"?"day":"total"]??null;
+    let activity,reading=false,retryAt=0;
+    async function refreshActivity(update){
+      if(typeof window.fetch!=="function" || reading || Date.now()<retryAt)return;
+      reading=true;
+      const live=location.hostname==="tabtourist.com" || location.hostname.endsWith(".vercel.app");
+      const paths=live?["/api/trending"]:[];
+      if(!activity || !live)paths.push("/data/trending.json");
+      try{
+        retryAt=Date.now()+300000;
+        for(const path of paths){
+          let snapshot;
+          try{
+            const response=await fetch(path,{cache:"no-store",signal:globalThis.AbortSignal?.timeout?.(8000)});
+            if(!response.ok)continue;
+            snapshot=await response.json();
+          }catch{continue;}
+          const {at,counts}=snapshot||{};
+          if(!Number.isSafeInteger(at) || at<=0 || at>Date.now()+60000 || !counts ||
+            typeof counts!=="object" || Array.isArray(counts) ||
+            Object.entries(counts).some(([id,n])=>!/^[a-f0-9]{12}$/.test(id) || !Number.isSafeInteger(n) || n<0))continue;
+          if(activity && activity.at>=at)return;
+          activity=snapshot;
+          update();
+          return;
+        }
+      }finally{reading=false;}
+    }
+    const count=(w,mode)=>mode==="opens" ? (activity ? activity.counts[w.id]??0 : null) : data[w.id]?.[mode==="day"?"day":"total"]??null;
     function sort(rows,mode,searching){
       rows.sort((a,b)=>{
         const x=count(a,mode),y=count(b,mode);
@@ -65,6 +92,13 @@ const WorldRanking = {
       }finally{pending=false;}
     }
     function note(mode,rows){
+      if(mode==="opens"){
+        if(!activity)return "Open counts unavailable";
+        const end=new Date(activity.at);
+        return "Opens · 24h to "+end.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})+
+          ", "+end.toISOString().slice(11,16)+" UTC";
+      }
+
       if(mode!=="day")return "X post views";
       if(!rows.length)return "New X views over 24h";
       const latest=rows.reduce((at,w)=>Math.max(at,data[w.id].at),0);
@@ -73,6 +107,7 @@ const WorldRanking = {
       });
     }
     function description(w,mode){
+      if(mode==="opens")return note(mode);
       const row=data[w.id];
       if(count(w,mode)==null)return "No X measurement available";
       const label=mode==="day"
@@ -80,7 +115,7 @@ const WorldRanking = {
         : "X post views · measured";
       return row.at?label+" "+new Date(row.at).toLocaleString():"X post views · Grok export";
     }
-    return {count,sort,refresh,note,description,ready:()=>loaded};
+    return {count,sort,refresh,refreshActivity,note,description,ready:()=>loaded};
   }
 };
 if(typeof module!=="undefined" && module.exports)module.exports=WorldRanking;

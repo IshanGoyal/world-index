@@ -194,6 +194,8 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
     fetch:async(_url,{signal})=>{
       if(renewal&&_url==="/api/renewals")return new Response(JSON.stringify(renewal.data));
+      if(_url==="/data/trending.json" && profile?.readings)
+        return {ok:true,json:async()=>({at:now,counts:{[pins[0]]:17}})};
       if(_url==="/data/x-views.json" && profile?.readings)return window.fetch();
       if(profile)await new Promise(finish=>requests.push({finish,signal}));
       return {ok:true,arrayBuffer:async()=>data};
@@ -405,7 +407,7 @@ test("directory shows one list and combines search with model and license filter
   assert.equal($("modelLabel").textContent,"All models");
   assert.match($("results").innerHTML,/Bogotown/);
   $("trending").onclick();
-  assert.doesNotMatch($("results").innerHTML,/Bogotown|all-time/i);
+  assert.match($("results").innerHTML,/Bogotown/);
   $("views").onclick();
   assert.match($("results").innerHTML,/Bogotown/);
 });
@@ -428,9 +430,11 @@ test("views arriving mid-scroll wait for the top, rank ties equally and leave mi
   $("trending").onclick();
   $("model").onclick();
   const options=$("modelMenu").querySelectorAll("button");
-  assert.equal(options[0].dataset.count,"2");
-  assert.equal(($("results").innerHTML.match(/class="metric"[^>]*>0</g)||[]).length,2);
-  assert.match($("status").textContent,/2 worlds · Updated/);
+  const count=Number(options[0].dataset.count);
+  assert(count>=450);
+  assert.equal(($("results").innerHTML.match(/class="metric"[^>]*>0</g)||[]).length,count-1);
+  assert.match($("results").innerHTML,/class="metric"[^>]*>17</);
+  assert.match($("status").textContent,/worlds · Opens/);
 });
 
 test("Tab from an empty home search opens exactly one world without intercepting modified keys",()=>{

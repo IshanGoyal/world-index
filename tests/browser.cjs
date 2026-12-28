@@ -392,6 +392,7 @@ async function play(browser, mobile, results, probe = null) {
       const fixture = Object.fromEntries(stops.map(({id},i)=>[id,{
         at:Date.now()-60000, total:10000-i, day:i===0?0:i===1?42:null
       }]));
+      await page.route("**/data/trending.json", r=>r.fulfill({json:{at:Date.now()-1000,counts:{[stops[0].id]:42}}}));
       await page.route("**/data/x-views.json", r=>r.fulfill({json:fixture}), {times:1});
     }
     let started = performance.now();
@@ -426,11 +427,11 @@ async function play(browser, mobile, results, probe = null) {
         assert.equal(await page.locator("#modelLabel").textContent(),"All models");
         await action(page.locator("#trending"));
         await page.locator("#results .metric").first().waitFor();
-        assert.deepEqual(await page.locator("#results .metric").allTextContents(),
-          stops.length>1?["+42","0"]:["0"]);
-        assert.match(await page.locator("#status").innerText(),/Updated/);
+        await page.locator("#trendSummary").filter({hasText:"UTC"}).waitFor();
+        const opens=await page.locator("#results .metric").allTextContents();
+        assert(opens.length>=450 && opens[0]==="42" && opens.slice(1).every(n=>n==="0"));
         await action(picker);
-        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(Math.min(stops.length,2)));
+        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(opens.length));
         await page.keyboard.press("Escape");
         await action(page.locator("#views"));
         assert(await page.locator("#results [data-world]").count()>1);
