@@ -73,13 +73,16 @@ function fixturePins() {
   return {files, manifest};
 }
 
-function creatorFixture(id) {
+function creatorFixture(id, measurePaint) {
   // Only one focusable element, so a physical Tab after clicking it reaches
   // the boundary of the nested browsing context. A load event is insufficient.
   return '<!doctype html><meta name="viewport" content="width=device-width">' +
     '<button hidden style="margin:60px;padding:16px">Play</button><script>' +
     'const b = document.querySelector("button"); b.onclick = e => {if(e.isTrusted)b.textContent="Played"};' +
-    'requestAnimationFrame(() => {b.dataset.fixture="' + id + '";b.hidden=false});</script>';
+    'const ready=()=>{b.dataset.fixture="' + id + '";b.hidden=false};' +
+    // Timed laps measure the first paint. Release laps require a trusted
+    // input and visible response instead of relying on a child RAF signal.
+    (measurePaint ? 'requestAnimationFrame(ready);' : 'ready();') + '</script>';
 }
 
 async function isolate(context, mirror, fullRoster=true) {
@@ -91,7 +94,7 @@ async function isolate(context, mirror, fullRoster=true) {
     const {href, origin:site, pathname} = new URL(request.url());
     if (request.method() !== "GET") return route.abort();
     if (targets.has(href))
-      return route.fulfill({contentType:"text/html", body:creatorFixture(targets.get(href))});
+      return route.fulfill({contentType:"text/html", body:creatorFixture(targets.get(href),fullRoster)});
     if (site !== origin) return route.abort();
     if (mirror && approved.has(pathname))
       return route.fulfill({path:join(root, "dist", pathname)});
@@ -136,13 +139,40 @@ async function checkRelease(browser,mobile){
   try {
     await isolate(context,false,false);
     const page=await context.newPage();
-    page.setDefaultTimeout(6000);
+    const timeout=6000;
+    page.setDefaultTimeout(timeout);
     await page.addInitScript(now=>{if(self===top)Date.now=()=>now;},snapshot);
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
-    const fixture=page.frameLocator("#hostedScreen iframe").frameLocator("iframe");
-    const act=el=>mobile?el.tap():el.click();
+    const act=(el,options)=>mobile?el.tap(options):el.click(options);
+    async function checkCreator(id,stop){
+      const deadline=performance.now()+timeout;
+      const remaining=()=>Math.max(1,Math.ceil(deadline-performance.now()));
+      const matches=frame=>targets.get(frame.url())===id && frame.parentFrame()?.parentFrame()===page.mainFrame();
+      let stage="load", frame;
+      try{
+        await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached",timeout:remaining()});
+        // Bind this stop to its own navigation. A previous frame can still
+        // be detaching when the next world is already selected.
+        stage="navigation";
+        frame=page.frames().find(matches) ||
+          await page.waitForEvent("framenavigated",{predicate:matches,timeout:remaining()});
+        const button=frame.locator('button[data-fixture="'+id+'"]');
+        stage="input";
+        // Move the desktop pointer into the newly composited frame first.
+        if(!mobile)await button.hover({timeout:remaining()});
+        await act(button,{timeout:remaining()});
+        stage="response";
+        await button.filter({hasText:/^Played$/}).waitFor({state:"visible",timeout:remaining()});
+      }catch(error){
+        const current=await selected.getAttribute("data-world",{timeout:200}).catch(()=>null);
+        const marker=await frame?.locator("button").getAttribute("data-fixture",{timeout:200}).catch(()=>null);
+        console.error("Creator fixture failed",JSON.stringify({device,stop,id,stage,
+          current:expected.includes(current)?current:null,attached:!!frame && !frame.isDetached(),ready:marker===id}));
+        throw error;
+      }
+    }
     async function nextStop(id){
       // Hit-test the visible control in the top page. The child frame can
       // take focus as it loads and is destroyed by the very next input.
@@ -232,13 +262,7 @@ async function checkRelease(browser,mobile){
       // The router records a choice before its frame is ready. Verify each
       // fixture actually rendered before moving on to the next stop.
       if(creators.has(id)){
-        // Wait for the current navigation before resolving nested frame
-        // locators. The previous cross-origin frame can still be detaching.
-        await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
-        const button=fixture.locator('button[data-fixture="'+id+'"]');
-        await button.waitFor();
-        // Give the child one paint before the next real input destroys it.
-        assert(await button.evaluate(b=>new Promise(resolve=>requestAnimationFrame(()=>resolve(b.isConnected)))));
+        await checkCreator(id,i+1);
       }else{
         await page.waitForFunction(id=>document.getElementById("loading").hidden &&
           performance.getEntriesByName("world-ready").at(-1)?.detail?.id===id,id);
@@ -358,7 +382,7 @@ async function run(browser, mobile, mirror) {
         await button.hover();
         await button.click();
       }
-      assert.equal(await button.textContent(), "Played", "fixture ignored trusted input");
+      await button.filter({hasText:/^Played$/}).waitFor({state:"visible",timeout:6000});
       if (!mobile) assert(await button.evaluate(b => document.activeElement === b && document.hasFocus()));
     }
 

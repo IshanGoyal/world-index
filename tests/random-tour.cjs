@@ -197,6 +197,13 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     setPointerCapture(){},getBoundingClientRect:()=>({left:0,top:0})};
   $("planet").querySelector=()=>canvas;
   $("cityMenu").offsetLeft=216;
+  const timers=new Set();
+  function fire(ms){
+    const timer=[...timers].find(t=>t.ms===ms);
+    assert(timer,"no pending timer for "+ms+"ms");
+    timers.delete(timer);
+    timer.fn();
+  }
   const context=vm.createContext({
     ResizeObserver:class {constructor(callback){this.callback=callback;}observe(el){el.resize=this.callback;}},Option:class {constructor(text,value){Object.assign(this,{text,value});}},
     requestAnimationFrame:fn=>{canvas.frame=fn;return 1;},cancelAnimationFrame(){},CreatorMirror:mirrors,TourPicks:picks,DevicePasses:evidence??{desktop:fixture(ids),touch:fixture(touchPool)},Image:class {decode(){return new Promise(()=>{});}},document,window,history,location,URL,URLSearchParams,performance,
@@ -212,7 +219,8 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
       if(profile)await new Promise(finish=>requests.push({finish,signal}));
       return {ok:true,arrayBuffer:async()=>data};
     },
-    setTimeout:()=>0,clearTimeout(){},setInterval(){},
+    setTimeout(fn,ms){const timer={fn,ms};timers.add(timer);return timer;},
+    clearTimeout(timer){timers.delete(timer);},setInterval(){},
   });
   if(profile?.rankings)window.fetch=context.fetch;
   if(sample!==undefined)context.Math=Object.assign(Object.create(Math),{random:()=>sample});
@@ -263,7 +271,7 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     assert.equal(child.sandbox,"allow-scripts allow-same-origin allow-pointer-lock");
     return action=>(action==="previous"?back:next).events.focus();
   }
-  return {$,key,mounted,location,requests,primary,window};
+  return {$,key,mounted,location,requests,primary,window,fire};
 }
 
 for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame",pins[1]]]){
@@ -947,6 +955,25 @@ test("a primary pointer change discards a reserved stop and rechecks each jump",
     primary.changed();
     $("liveNext").onclick();
     assert(Object.hasOwn(next?touch:desktop,current()));
+  }
+});
+
+test("a late creator stays in the automatic trip after loading or Retry",async()=>{
+  const id=creators.find(a=>!a.mirrorOnly).id;
+  const desktop={[pins[0]]:"pin",[pins[1]]:"pin",[id]:"creator"};
+  for(const retry of [false,true]){
+    const {$,mounted,fire}=shell(id,undefined,false,0,{desktop,touch:{}});
+    fire(1900);
+    fire(10100);
+    if(retry)$("hostedRetry").onclick();
+    await mounted();
+    const stops=[];
+    for(let i=0;i<6;i++){
+      $("liveNext").onclick();
+      stops.push($("player").dataset.world);
+      await mounted();
+    }
+    assert(stops.includes(id),retry?"retry lost creator":"late load lost creator");
   }
 });
 

@@ -147,6 +147,7 @@ test("tour depth, visible time and outbound clicks stay separate from actual rea
   const {window,stats,clock,listeners}=visit();
   stats.stop("demo","creator","start","home");
   stats.creatorStatus("demo","slow");
+  stats.creatorStatus("demo","timeout");
   stats.creatorStatus("demo","retry");
   stats.frame("demo",2000);
   clock.now=1200;
@@ -168,7 +169,7 @@ test("tour depth, visible time and outbound clicks stay separate from actual rea
   assert.deepEqual(data("tour_stop").map(e=>e.milestone),["1","2",undefined]);
   assert.deepEqual(data("tour_exit").map(e=>[e.signal,e.visible,e.reason]),
     [["frame","under_2s","shuffle"],["ready","2-10s","back"],["none","under_2s","pagehide"]]);
-  assert.deepEqual(data("creator_status").map(e=>e.status),["slow","retry"]);
+  assert.deepEqual(data("creator_status").map(e=>e.status),["slow","timeout","retry"]);
   assert.equal(data("random_original").length,1);
   assert.equal(data("world_share").length,1);
   assert(!JSON.stringify(events).includes("private"));

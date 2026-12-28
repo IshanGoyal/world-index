@@ -468,10 +468,12 @@ const HostedPlayer = (() => {
         doc.body.append(boundary("previous"), child, boundary("next"));
       }
       timer = setTimeout(() => {
-        if (wrapper !== box) return;
+        if (wrapper !== box || frameLoaded) return;
         hooks.status?.(active.id,"slow");
         timer=setTimeout(()=>{
-          if(wrapper===box && !frameLoaded && active)hooks.status?.(active.id,"error");
+          // A pending asset can delay load even while the game accepts input.
+          // Only a failed launch should remove this world from the tour.
+          if(wrapper===box && !frameLoaded && active)hooks.status?.(active.id,"timeout");
         },10100);
         loader.setAttribute("data-slow","true");
         $("hostedMore").textContent = "Still loading";

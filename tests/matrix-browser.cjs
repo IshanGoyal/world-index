@@ -32,6 +32,14 @@ function permitted(request) {
 
 const {probe,prepareProbe,touchGameplay}=require("./device-probes.cjs");
 
+// These probes wait for the game's own live HUD/control. Others depend
+// on a rendered canvas for targeting, so leave their existing order intact.
+const hudControls=new Set([
+  "9da46753e5fd","47990716abb4","91d6ec148314","34ff8537d734",
+  "19db5f93604c","a7597db7f759","ad68fceb7beb","6c67e2ca5074",
+  "ea7dbffeecda","07e0b6a6285e","18ba18bc42fe","62bf2fd44375"
+]);
+
 async function colors(page,timeout=7000) {
   // Sample the composited screen, not just canvas dimensions. Never persist
   // images or raw creator text in the report. A nonblank view can be a menu.
@@ -50,6 +58,7 @@ async function colors(page,timeout=7000) {
 }
 
 async function inspect(page,game,mobile,row,started,control=probe,{parallelCanvas=false}={}) {
+  row.auditStage="frame";
   let frame;
   if(game.hostedUrl){
     const box=page.locator("#hostedScreen iframe").first();
@@ -76,29 +85,33 @@ async function inspect(page,game,mobile,row,started,control=probe,{parallelCanva
     row.playerMs=Math.round(total);
     frame=await (await page.locator("#screen iframe").elementHandle()).contentFrame();
   }
+  row.auditStage="prepare";
   await prepareProbe(frame,game,mobile).catch(()=>{});
   // A canvas timestamp is a diagnostic. For controls which wait for their
   // own HUD, the optional 2.5 s canvas probe must not delay the first input.
-  // Keep the original order for the regular device audit.
-  let canvas;
+  // Other games need the canvas for input targeting.
+  row.auditStage="canvas";
   if(game.id==="35b3b6dcfb42") {
     await frame.locator("#lightButton,#stokeButton").first().waitFor({state:"visible",timeout:5500});
   } else {
-    canvas=frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
+    const canvas=frame.waitForFunction(()=>[...document.querySelectorAll("canvas")].some(c=>{
       const r=c.getBoundingClientRect();
       return c.width>0 && c.height>0 && r.width>=160 && r.height>=100 &&
         r.left<innerWidth && r.top<innerHeight && r.bottom>0 && r.right>0 && c.checkVisibility({opacityProperty:true,visibilityProperty:true});
     }),null,{timeout:2500}).then(async handle=>{
-      row.canvasMs=Math.round(performance.now()-started);
+      // A late diagnostic cannot delay or mutate a finished HUD result.
+      if(row.auditStage)row.canvasMs=Math.round(performance.now()-started);
       await handle.dispose();
     }).catch(()=>{});
     if(!parallelCanvas)await canvas;
   }
 
+  row.auditStage="input";
   row.probeStartMs=Math.round(performance.now()-started);
   row.input=await control(frame,game,mobile).catch(()=>"unconfirmed");
   if(mobile && row.input==="confirmed" && touchGameplay.has(game.id))row.touchGameplay=true;
   if(row.input==="confirmed")row.responseMs=Math.round(performance.now()-started);
+  row.auditStage="capture";
   row.colors=await colors(page,24000).catch(()=>null);
   if(row.colors>4)row.nonblankMs=Math.round(performance.now()-started);
   else if(row.colors!==null) {
@@ -106,13 +119,25 @@ async function inspect(page,game,mobile,row,started,control=probe,{parallelCanva
     row.colors=await colors(page,24000).catch(()=>null);
     if(row.colors>4)row.nonblankMs??=Math.round(performance.now()-started);
   }
+  row.auditStage="validation";
   if(game.hostedUrl) {
     const hint=await frame.evaluate(readCreatorSignals).catch(()=>null);
     if(hint)row.creatorReport=hint;
   }
-  if(parallelCanvas)await canvas;
   if(await page.locator("#player").getAttribute("data-world")!==game.id)throw Error("stale");
   row.outcome=row.colors==null?"capture-timeout":row.colors<=4?"blank-sample":row.input==="confirmed"?"interaction-confirmed":"render-only";
+  if(row.outcome==="capture-timeout")row.timeoutStage="capture";
+  delete row.auditStage;
+}
+
+// Freeze evidence before browser.close(). Closing a page also rejects pending
+// input and screenshot promises, which can overwrite the stage that timed out.
+function failedAttempt({auditStage:phase,...sample},error){
+  const timedOut=error.name==="TimeoutError";
+  const outcome=!sample.action?"direct-failed":!timedOut?"unverified":
+    phase==="capture"?"capture-timeout":"timeout";
+  if(timedOut)sample.timeoutStage=phase;
+  return {...sample,outcome,reason:error.name};
 }
 
 function stats(rows) {
@@ -212,6 +237,21 @@ function auditRoster(batch,read=path=>readFileSync(join(__dirname,"../dist",path
 }
 
 async function main(device) {
+  // The three intake-only controls require their exact reviewed URL and
+  // the same document before and after the action. Never repeat a click.
+  const {intakeControl,exercise}=require("../scripts/creator-review.cjs");
+  async function control(frame,game,mobile){
+    const known={...game,known:true};
+    const action=intakeControl(known,mobile);
+    if(!action || action==="pedal")return probe(frame,game,mobile);
+    if(frame.url()!==game.hostedUrl)return "unconfirmed";
+    const original=await frame.evaluateHandle(()=>document);
+    try {
+      const changed=await exercise(frame,known,mobile);
+      return changed && !frame.isDetached() && frame.url()===game.hostedUrl &&
+        await original.evaluate(d=>d===document) ? "confirmed":"unconfirmed";
+    } finally {await original.dispose();}
+  }
   const mobile=device==="touch";
   const {chromium}=require(process.env.PLAYWRIGHT_EXECUTABLE_PATH?"playwright-core":"playwright");
   const launch=()=>chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
@@ -231,7 +271,7 @@ async function main(device) {
       })]);
     } finally {clearTimeout(timer);}
   }
-  async function isolated(run,budget) {
+  async function isolated(run,budget,row) {
     const browser=await launch();
     let context;
     const work=async()=>{
@@ -244,7 +284,11 @@ async function main(device) {
       });
       await run(context);
     };
-    try {await bounded(work(),budget);}
+    try {await bounded(work(),budget);return row;}
+    catch(error){
+      if(!row)throw error;
+      return failedAttempt(row,error);
+    }
     finally {
       await bounded(browser.close(),1800).catch(()=>{});
     }
@@ -275,11 +319,12 @@ async function main(device) {
     const order=[...roster].sort((a,b)=>Number(local(b))-Number(local(a)));
     for (const [index,id] of order.entries()) {
       const game=all.get(id);
-      const row={id,type:game.hostedUrl?"creator":"pin"};
+      const row={id,type:game.hostedUrl?"creator":"pin",auditStage:"selection"};
       const remaining=deadline-Date.now();
-      if(remaining<=0){record({...row,outcome:"time-budget"});continue;}
+      if(remaining<=0){record({id,type:row.type,outcome:"time-budget"});continue;}
       try {
-        await isolated(async context=>{
+        const budget=local(id)?48000:batch?70000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500));
+        const result=await isolated(async context=>{
           const page=await context.newPage();
           if(mobile && game.landscape)await page.setViewportSize({width:844,height:390});
           page.setDefaultTimeout(5500);
@@ -288,12 +333,12 @@ async function main(device) {
           await page.waitForFunction(target=>document.querySelector("#player")?.dataset.world===target,id,{timeout:12000});
           row.action="direct";
           row.selectionMs=Math.round(performance.now()-started);
-          await inspect(page,game,mobile,row,started);
-        },Math.min(remaining,local(id)?48000:batch?70000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500))));
-        record({...row});
+          const hud=hudControls.has(id);
+          await inspect(page,game,mobile,row,started,hud?control:probe,{parallelCanvas:hud});
+        },Math.min(remaining,budget),row);
+        record(result);
       } catch(e) {
-        const outcome=!row.action?"direct-failed":e.name==="TimeoutError"?"timeout":"unverified";
-        record({...row,outcome,reason:e.name});
+        record(failedAttempt(row,e));
       }
     }
     if(rows.length!==(batch?.length||all.size) || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
@@ -301,18 +346,20 @@ async function main(device) {
     const misses=rows.filter(r=>r.outcome!=="retired" && policy[r.id] && (r.outcome!=="interaction-confirmed" ||
       policy[r.id] !== (r.type==="pin"?"pin":r.delivery))).map(r=>r.id);
     if(misses.length)console.log("::warning::Recheck previously admitted "+device+" games "+misses.join(", "));
-    console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows),retired:retiredRows.length}));
+    const timeouts={};
+    for(const {timeoutStage:s} of rows)if(s)timeouts[s]=(timeouts[s]||0)+1;
+    console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows),retired:retiredRows.length,timeouts}));
     if(process.env.GITHUB_STEP_SUMMARY) {
-      const table=rows.map(r=>[r.id,r.action,r.outcome,r.playerMs,r.nonblankMs,r.input].map(v=>v??"—").join(" | "));
+      const table=rows.map(r=>[r.id,r.action,r.outcome,r.timeoutStage,r.playerMs,r.nonblankMs,r.input].map(v=>v??"").join(" | "));
       appendFileSync(process.env.GITHUB_STEP_SUMMARY,[
         "", "### Real destinations · "+device,
         "Software WebGL. Touch uses emulation. Nonblank samples can include menus. Only explicit state changes confirm input. External hosts may block test traffic.",
-        "", "ID | Action | Evidence | Pin ready ms | Nonblank sample ms | Input",
-        "---|---|---|---:|---:|---",...table,""].join("\n"));
+        "", "ID | Action | Evidence | Timeout stage | Pin ready ms | Nonblank sample ms | Input",
+        "---|---|---|---|---:|---:|---",...table,""].join("\n"));
     }
   }
 }
-module.exports={all,stats,permitted,colors,inspect,auditRoster};
+module.exports={all,stats,permitted,colors,inspect,hudControls,auditRoster,failedAttempt};
 if(require.main===module){
   if(!["desktop","touch"].includes(process.argv[2]))throw Error("Expected desktop or touch");
   main(process.argv[2]).catch(error=>{console.error("MATRIX_ERROR",error.name);process.exitCode=1;});

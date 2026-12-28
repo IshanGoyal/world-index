@@ -1,7 +1,7 @@
 "use strict";
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {all,stats,permitted,auditRoster}=require("./matrix-browser.cjs");
+const {all,stats,permitted,auditRoster,failedAttempt}=require("./matrix-browser.cjs");
 const {approvals}=require("../src/hosted.js");
 
 test("matrix lists all approved stops once and excludes unverified, fallback and direct starts from Tab timing",()=>{
@@ -95,9 +95,35 @@ test("each device sweep covers the entire shuffle exactly once and excludes reti
     {attempts:4,confirmed:1,under1s:1,confirmedMedian:500,completeMedian:null});
 });
 
+test("a timeout preserves only evidence collected before teardown and never credits gameplay",()=>{
+  const error={name:"TimeoutError"};
+  const row={id:"47990716abb4",auditStage:"selection"};
+  assert.equal(failedAttempt(row,error).outcome,"direct-failed");
+  Object.assign(row,{auditStage:"input",action:"direct"});
+  const input=failedAttempt(row,error);
+  Object.assign(row,{auditStage:"capture",input:"confirmed",responseMs:551});
+  const capture=failedAttempt(row,error);
+  Object.assign(row,{auditStage:"validation",colors:16,nonblankMs:722});
+  const validation=failedAttempt(row,error);
+  assert.equal(input.input,undefined);
+  assert.equal(input.timeoutStage,"input");
+  assert.equal(capture.timeoutStage,"capture");
+  assert.equal(capture.outcome,"capture-timeout");
+  assert.equal(capture.responseMs,551);
+  assert.equal(capture.colors,undefined);
+  assert.equal(validation.timeoutStage,"validation");
+  assert.equal(validation.outcome,"timeout");
+  assert.equal(stats([input,capture,validation]).verified,0);
+  assert.equal(failedAttempt(row,new Error("stale")).outcome,"unverified");
+});
+
 test("HUD timing can start before canvas diagnostics, still requiring composited scene evidence",async()=>{
-  const {inspect}=require("./matrix-browser.cjs");
+  const {inspect,hudControls}=require("./matrix-browser.cjs");
+
+  assert(hudControls.has("47990716abb4"));
+  assert(!hudControls.has("78c8183ba14d")); // Pointer gestures need a visible canvas.
   for(const parallelCanvas of [true,false])for(const colors of [4,5]){
+    const lateCanvas=parallelCanvas && colors===5;
     const events=[],row={},game={id:"47990716abb4",hostedUrl:"https://world.example/"};
     let release;
     const pending=new Promise(resolve=>{release=resolve;});
@@ -114,13 +140,21 @@ test("HUD timing can start before canvas diagnostics, still requiring composited
     const page={
       locator:selector=>({first:()=>({getAttribute:async()=>null}),getAttribute:async()=>game.id}),
       frameLocator:()=>({locator:()=>host}),
-      screenshot:async()=>{events.push("capture");return Buffer.alloc(1);},
+      screenshot:async()=>{events.push(row.auditStage);return Buffer.alloc(1);},
       viewportSize:()=>({width:640,height:360}),evaluate:async()=>colors,waitForTimeout:async()=>{}
     };
-    const control=async()=>{events.push("control");release();return "confirmed";};
+    const control=async()=>{events.push(row.auditStage);if(!lateCanvas)release();return "confirmed";};
     await inspect(page,game,false,row,performance.now()-100,control,{parallelCanvas});
-    assert.equal(events[0],parallelCanvas?"control":"canvas");
+    assert.equal(events[0],parallelCanvas?"input":"canvas");
+    if(lateCanvas){
+      assert(!events.includes("canvas"));
+      release();
+      await new Promise(resolve=>setImmediate(resolve));
+      assert(!("canvasMs" in row));
+    }
     assert(events.includes("capture") && events.includes("canvas"));
+    assert(events.indexOf("capture")>events.indexOf("input"));
+    assert(!("auditStage" in row));
     assert(row.probeStartMs<=row.responseMs);
     assert.equal(row.outcome,colors>4?"interaction-confirmed":"blank-sample");
   }
