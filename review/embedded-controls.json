@@ -372,6 +372,129 @@
         "controls": "Drag up on the lower left to move."
       },
       "sourceId": "manipal-walk"
+    },
+    "d18b01a5519a": {
+      "subject": "ac674758585fe1657130c0d0e1b99cd2fbaad541873331da25afeb1da72b10e7",
+      "creator": "https://x.com/adebola_io/status/2136481102969618872",
+      "desktop": {
+        "run": 52238615730,
+        "job": 161542683118,
+        "ms": 68590,
+        "colors": 632,
+        "action": "Select Lagos, then click Enter on the enlarged postcard.",
+        "result": "The illustrated grid gave way to a full view of the bridge, water and buildings in Lagos.",
+        "controls": "Select a postcard and click Enter to explore its city."
+      },
+      "touch": {
+        "run": 52238615730,
+        "job": 161542683090,
+        "ms": 69700,
+        "colors": 441,
+        "action": "Tap Lagos, tap Enter on the postcard and swipe across the view.",
+        "result": "The Lagos bridge and waterfront filled the screen in place of the postcard grid.",
+        "controls": "Tap a postcard and tap Enter to explore its city."
+      }
+    },
+    "5008557e3f8b": {
+      "subject": "6d62c864c7c0a9ab629cac828db80caccd2356cc0118ad1fc5311747cf0b4ae2",
+      "creator": "https://x.com/Metaknich_/status/2136477002526011821",
+      "desktop": {
+        "run": 52237438121,
+        "job": 161538905760,
+        "ms": 42189,
+        "colors": 153,
+        "action": "Start a run, walk right with D, open the bars with E and continue right.",
+        "result": "The bars disappeared, the tutorial advanced and the player dropped into the underground shaft.",
+        "controls": "Choose Play Deep Mine, Play and Start. Move with A and D and use E to open the bars."
+      },
+      "touch": {
+        "run": 52238615730,
+        "job": 161542682690,
+        "ms": 54788,
+        "colors": 173,
+        "action": "Start a run and slide the bottom-left movement control to the right.",
+        "result": "The character moved past the entrance and down into the first underground room. The tutorial changed.",
+        "controls": "Tap Play Deep Mine, Play and Start. Slide on the bottom left to move and use the buttons on the right."
+      }
+    },
+    "7b0d59aed1b4": {
+      "subject": "14f97e839804eeedf6e4751fcc4a335a48afc41961cf1f2f8a756f0d78e6e5de",
+      "creator": "https://x.com/batman_tweets/status/2137053211634921813",
+      "desktop": {
+        "run": 52237438121,
+        "job": 161538905760,
+        "ms": 50359,
+        "colors": 83,
+        "action": "Begin the yatra, open Stops and choose Gautam Swami tonk.",
+        "result": "The stops panel closed and the camera and route marker advanced along the mountain trail.",
+        "controls": "Choose Begin the yatra, then scroll to walk or use Stops to jump to a shrine."
+      },
+      "touch": {
+        "run": 52238615730,
+        "job": 161542683210,
+        "ms": 89314,
+        "colors": 68,
+        "action": "Begin the yatra, choose Continue on phone, tap Next and select Gautam Swami tonk under Stops.",
+        "result": "The camera moved over the mountainside, the position marker advanced and the Stops panel closed.",
+        "controls": "Tap Begin the yatra, then Continue on phone. Use the arrows or choose a shrine under Stops."
+      }
+    },
+    "581f74d3f631": {
+      "subject": "72790a421fc5c6aadc6ef52475df7570d9181ee2363638258c32f32b2ec6f314",
+      "creator": "https://x.com/viktoroddy/status/2136818149823828038",
+      "desktop": {
+        "run": 52237438121,
+        "job": 161538905666,
+        "ms": 35956,
+        "colors": 574,
+        "action": "Choose Walk, then select Boulder cave from Reception.",
+        "result": "The viewpoint moved into the cave and its room description and climbing holds appeared.",
+        "controls": "Choose Walk, select a room, then drag to look around."
+      },
+      "touch": {
+        "run": 52237438121,
+        "job": 161538905810,
+        "ms": 35879,
+        "colors": 443,
+        "action": "Choose Walk, then select Boulder cave from Reception.",
+        "result": "The viewpoint moved into the cave and its room description and climbing holds appeared.",
+        "controls": "Tap Walk, then tap a room and drag to look around."
+      }
+    },
+    "5bbfcce0c351": {
+      "subject": "34d03685a6d9094d6b893c712918fbb3e766f3f1dbdaa96b101c52091b28796b",
+      "creator": "https://x.com/emilschak/status/2137184563470168302",
+      "desktop": {
+        "run": 52237438121,
+        "job": 161538905736,
+        "ms": 47458,
+        "colors": 292,
+        "action": "Press the up arrow during the automatic ride.",
+        "result": "The ride switched to manual steering and the prompt confirmed control of the handlebars.",
+        "controls": "Press an arrow key to take over. Steer with the arrows or WASD and press Space to brake."
+      },
+      "touch": {
+        "run": 52237438121,
+        "job": 161538905698,
+        "ms": 75066,
+        "colors": 275,
+        "action": "Hold a finger on the ride and slide left, then tap Midday.",
+        "result": "The bike swung left toward the buildings. Midday switched the view to the scene loader.",
+        "controls": "Hold a finger on the scene to ride and slide to steer."
+      }
+    },
+    "11d1db505540": {
+      "subject": "f14711f41e240745f8a42d3957afc66127d878118a34aaf3daf791b03721afd5",
+      "creator": "https://x.com/EnzoVALVASORI/status/2137173662554026478",
+      "touch": {
+        "run": 52238615730,
+        "job": 161542683117,
+        "ms": 88308,
+        "colors": 174,
+        "action": "Swipe left across the plaza after the walking controls appear.",
+        "result": "The camera moved from the open plaza facing the French flag to a close view of doors and balconies.",
+        "controls": "Swipe across the street view to move. Use the walking tour button for a guided visit."
+      }
     }
   }
 }

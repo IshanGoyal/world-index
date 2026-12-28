@@ -15767,6 +15767,418 @@ const catalog = {
         "url": "https://x.com/snktcodes/status/2137194634405421152"
       },
       "added": "2026-12-27"
+    },
+    {
+      "id": "5b0778c13b03",
+      "url": "https://rain.dhruvsaroha.space/",
+      "terms": [
+        "DhruvvSaroha",
+        "Rain Stage VIII (Apex Trails)",
+        "rally",
+        "motorcycle",
+        "Dhruv Saroha"
+      ],
+      "name": "Rain Stage VIII",
+      "place": "Apex Trails",
+      "maker": "DhruvvSaroha",
+      "checked": "2026-12-27",
+      "summary": "Race a motorcycle down a six-kilometer forest course in the rain and chase the stage time.",
+      "controls": "Choose a stage and press Enter to start. Use the arrow keys to ride and F to recover.",
+      "sources": [
+        "https://x.com/DhruvvSaroha/status/2137169254067965989",
+        "https://www.promptshipped.com/app/rain-stage-viii-motorcycle-rally-game-vibe-coded"
+      ],
+      "modes": [
+        "Ride",
+        "Race"
+      ],
+      "post": "https://x.com/DhruvvSaroha/status/2137169254067965989",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/DhruvvSaroha/status/2137169254067965989"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "d18b01a5519a",
+      "url": "https://oluwasefunmi.com/playground/postcards",
+      "terms": [
+        "adebola_io",
+        "Postcards",
+        "Oluwasefunmi",
+        "Lagos",
+        "Nigeria",
+        "Paris",
+        "Cape Town"
+      ],
+      "name": "Immersive Postcards",
+      "place": "Postcards",
+      "maker": "adebola_io",
+      "checked": "2026-12-27",
+      "summary": "Browse illustrated postcards of Lagos, New York, Paris, Rome and other cities.",
+      "controls": "Select a postcard and click Enter to explore its city.",
+      "sources": [
+        "https://x.com/adebola_io/status/2136481102969618872"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/adebola_io/status/2136481102969618872",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/adebola_io/status/2136481102969618872"
+      },
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "d3c11fdd493d",
+      "url": "https://updraftheros.com/",
+      "terms": [
+        "khalidmkhatib",
+        "Updraft",
+        "superhero"
+      ],
+      "name": "Updraft Heroes",
+      "place": "City skyline",
+      "maker": "khalidmkhatib",
+      "checked": "2026-12-27",
+      "summary": "Choose a hero and battle over a city in solo or team matches.",
+      "controls": "Choose a hero, a city and a game mode.",
+      "sources": [
+        "https://x.com/khalidmkhatib/status/2137278812413206765",
+        "https://aigame.news/en/games/updraft"
+      ],
+      "modes": [
+        "Fly",
+        "Fight"
+      ],
+      "post": "https://x.com/khalidmkhatib/status/2137278812413206765",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/khalidmkhatib/status/2137278812413206765"
+      },
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "id": "5008557e3f8b",
+      "url": "https://deepest.metabladestudio.com/deep-mine/",
+      "terms": [
+        "Metaknich_",
+        "Deepest Survival",
+        "roguelike",
+        "Minecraft",
+        "Meta Blade Studio"
+      ],
+      "name": "Deep Mine",
+      "place": "Underground mines",
+      "maker": "Metaknich_",
+      "checked": "2026-12-27",
+      "summary": "Choose a weapon and descend through rooms of enemies, puzzles and treasure in this fan-made roguelike.",
+      "controls": "Choose Play Deep Mine, Play and Start. Move with A and D and use E to open the bars.",
+      "sources": [
+        "https://x.com/Metaknich_/status/2136477002526011821"
+      ],
+      "modes": [
+        "Explore",
+        "Fight"
+      ],
+      "post": "https://x.com/Metaknich_/status/2136477002526011821",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Metaknich_/status/2136477002526011821"
+      },
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "a1c7df2d4afc",
+      "url": "https://shotokan-111.itch.io/mieza",
+      "terms": [
+        "MichaelTom12902",
+        "shotokan_111",
+        "Royal Gymnasium",
+        "Macedonia",
+        "mosaic",
+        "Aristotle"
+      ],
+      "name": "Mieza: The Royal Gymnasium",
+      "place": "Mieza",
+      "maker": "MichaelTom12902",
+      "checked": "2026-12-27",
+      "country": "Greece",
+      "center": [
+        40.638,
+        22.124
+      ],
+      "summary": "Walk through a reconstructed banquet hall in ancient Macedonia and compare its mosaic with excavation photographs.",
+      "controls": "Take the guided tour or walk through the hall and colonnade on your own.",
+      "sources": [
+        "https://x.com/MichaelTom12902/status/2136638802605343167"
+      ],
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "post": "https://x.com/MichaelTom12902/status/2136638802605343167",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/MichaelTom12902/status/2136638802605343167"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "77261e753aaa",
+      "url": "https://claude.ai/artifact/C8rbN89TrP7obfhVWoA7ge",
+      "terms": [
+        "00oichan",
+        "夜の新宿",
+        "歌舞伎町",
+        "Kabukichō",
+        "Shinjuku at night",
+        "nori"
+      ],
+      "name": "3D Kabukicho",
+      "place": "Shinjuku, Tokyo",
+      "maker": "00oichan",
+      "checked": "2026-12-27",
+      "country": "Japan",
+      "center": [
+        35.694,
+        139.7013
+      ],
+      "summary": "Walk under the red gate and through the alleys of Kabukicho in the rain.",
+      "controls": "Open the creator’s artifact to explore Shinjuku by day or night.",
+      "sources": [
+        "https://x.com/00oichan/status/2136720830235361541"
+      ],
+      "modes": [
+        "Walk"
+      ],
+      "post": "https://x.com/00oichan/status/2136720830235361541",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/00oichan/status/2136720830235361541"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "7b0d59aed1b4",
+      "url": "https://sammedshikhar.pages.dev/?v=3",
+      "terms": [
+        "batman_tweets",
+        "Sammed Shikharji Yatra",
+        "Shikharji",
+        "Parasnath",
+        "Jharkhand",
+        "Jain pilgrimage"
+      ],
+      "name": "Sammed Shikharji 3D Bhaav Vandana",
+      "place": "Parasnath Hill",
+      "maker": "batman_tweets",
+      "checked": "2026-12-27",
+      "country": "India",
+      "center": [
+        23.961,
+        86.135
+      ],
+      "summary": "Follow a pilgrimage route on Parasnath Hill and visit the tonks along the way.",
+      "controls": "Choose Begin the yatra, then scroll to walk or use Stops to jump to a shrine.",
+      "sources": [
+        "https://x.com/batman_tweets/status/2137053211634921813"
+      ],
+      "modes": [
+        "Explore",
+        "Walk"
+      ],
+      "post": "https://x.com/batman_tweets/status/2137053211634921813",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/batman_tweets/status/2137053211634921813"
+      },
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "581f74d3f631",
+      "url": "https://motionsites-ai.github.io/climbing-gym/",
+      "terms": [
+        "viktoroddy",
+        "climbing gym",
+        "bouldering",
+        "MotionSites",
+        "MotionSites AI"
+      ],
+      "name": "Crux Club",
+      "place": "Climbing gym",
+      "maker": "viktoroddy",
+      "checked": "2026-12-27",
+      "summary": "Step into a climbing gym and explore the boulder cave, lead wall and training board.",
+      "controls": "Choose Walk, select a room, then drag to look around.",
+      "sources": [
+        "https://x.com/viktoroddy/status/2136818149823828038"
+      ],
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "post": "https://x.com/viktoroddy/status/2136818149823828038",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/viktoroddy/status/2136818149823828038"
+      },
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "5bbfcce0c351",
+      "url": "https://fyraftenai.dk/builds/copenhagen/",
+      "terms": [
+        "emilschak",
+        "Copenhagen bike ride through Nyhavn",
+        "Emil Schak",
+        "Kongens Nytorv",
+        "bicycle"
+      ],
+      "name": "Copenhagen by bike",
+      "place": "Copenhagen",
+      "maker": "emilschak",
+      "checked": "2026-12-27",
+      "country": "Denmark",
+      "center": [
+        55.6798,
+        12.5905
+      ],
+      "summary": "Ride beside the colorful houses of Nyhavn and cross Kongens Nytorv as the evening lights come on.",
+      "controls": "Press an arrow key to take over. Steer with the arrows or WASD and press Space to brake.",
+      "model": "Claude",
+      "sources": [
+        "https://x.com/emilschak/status/2137184563470168302"
+      ],
+      "modes": [
+        "Cycle",
+        "Explore"
+      ],
+      "post": "https://x.com/emilschak/status/2137184563470168302",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/emilschak/status/2137184563470168302"
+      },
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "c50070c28ecf",
+      "url": "https://yumeshima2025.odacchi.jp/",
+      "terms": [
+        "is_odacchi",
+        "Osaka Expo 2025",
+        "Kansai",
+        "Yumeshima",
+        "大屋根リング"
+      ],
+      "name": "The Grand Ring, Remembered",
+      "place": "Yumeshima, Osaka",
+      "maker": "is_odacchi",
+      "checked": "2026-12-27",
+      "country": "Japan",
+      "center": [
+        34.651,
+        135.382
+      ],
+      "summary": "Revisit the Grand Ring at Expo 2025 on the island of Yumeshima in Osaka Bay.",
+      "controls": "Use a WebGPU-capable browser to explore the Expo site.",
+      "sources": [
+        "https://x.com/is_odacchi/status/2136757532991598825"
+      ],
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/is_odacchi/status/2136757532991598825",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/is_odacchi/status/2136757532991598825"
+      },
+      "added": "2026-12-27"
+    },
+    {
+      "id": "11d1db505540",
+      "url": "https://montpellier.openworldfrance.fr/",
+      "terms": [
+        "EnzoVALVASORI",
+        "Montpellier en 3D (OpenWorldFrance)",
+        "OpenWorldFrance",
+        "Enzo Valvasori",
+        "Occitanie"
+      ],
+      "name": "Montpellier en 3D",
+      "place": "Montpellier",
+      "maker": "EnzoVALVASORI",
+      "checked": "2026-12-27",
+      "country": "France",
+      "center": [
+        43.611,
+        3.877
+      ],
+      "summary": "Explore central Montpellier from Rue de la Loge to the Arc de Triomphe and beyond.",
+      "controls": "Swipe across the street view to move. Use the walking tour button for a guided visit.",
+      "sources": [
+        "https://x.com/EnzoVALVASORI/status/2137173662554026478"
+      ],
+      "modes": [
+        "Explore",
+        "Walk"
+      ],
+      "post": "https://x.com/EnzoVALVASORI/status/2137173662554026478",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/EnzoVALVASORI/status/2137173662554026478"
+      },
+      "added": "2026-12-27",
+      "phone": "touch"
+    },
+    {
+      "id": "13fe8cd55dbd",
+      "url": "https://garua-lima.pages.dev/",
+      "terms": [
+        "adam_rosler",
+        "GARUA",
+        "Adam Rosler",
+        "Garúa Lima",
+        "Miraflores",
+        "paragliding",
+        "Perú",
+        "Lima Peru"
+      ],
+      "name": "GARÚA",
+      "place": "Miraflores, Lima",
+      "maker": "adam_rosler",
+      "checked": "2026-12-27",
+      "country": "Peru",
+      "center": [
+        -12.1211,
+        -77.0297
+      ],
+      "summary": "Explore Lima’s Pacific coast on foot, drive a taxi through Miraflores or take off in a paraglider.",
+      "controls": "Open the creator’s site on a computer with WebGPU support.",
+      "phone": "desktop",
+      "model": "Claude Opus 5.6 + GPT-6.3 Astra + Gemini Neon",
+      "sources": [
+        "https://x.com/adam_rosler/status/2137214499513917593",
+        "https://aigame.news/en/news/garua-lima"
+      ],
+      "modes": [
+        "Walk",
+        "Drive",
+        "Fly"
+      ],
+      "post": "https://x.com/adam_rosler/status/2137214499513917593",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/adam_rosler/status/2137214499513917593"
+      },
+      "added": "2026-12-27"
     }
   ],
   "featured": [

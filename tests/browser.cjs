@@ -391,6 +391,18 @@ async function play(browser, mobile, results, probe = null) {
       console.warn("::warning::All games are paused. Verified catalog fallback only.");
       return;
     }
+    if (!production && !comparison) {
+      stage = "checking a creator-only shared link";
+      await page.goto(base + "#world=13fe8cd55dbd", { waitUntil:"domcontentloaded" });
+      const garua = page.locator('#results a[data-world="13fe8cd55dbd"]');
+      await garua.waitFor({state:"visible"});
+      assert.equal(await garua.locator("strong").innerText(), "GARÚA");
+      assert.equal(await garua.getAttribute("href"), "https://garua-lima.pages.dev/");
+      assert.equal(await garua.getAttribute("target"), "_blank");
+      assert.match(await garua.getAttribute("rel"), /noopener/);
+      assert.equal(await page.locator('iframe[src*="garua-lima"]').count(), 0);
+      console.log(prefix, "GARÚA offers a new tab and keeps the tour open");
+    }
     stage = "starting the tour";
     await page.goto("about:blank");
     if (!production && !comparison) {

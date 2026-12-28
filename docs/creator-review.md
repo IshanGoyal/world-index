@@ -67,3 +67,11 @@ To reconcile a World Adder submission, extract the matching `intake-desktop.json
 4. Inspect the actual scene for loading text, title screens, errors and attribution before adding a local WebP. The job cannot alter the release.
 
 The weekly samples are a bounded recheck, not a complete device audit. Physical phones were not tested in these runs.
+
+## December 27, 2026 additions
+
+We checked [the first eleven launches](https://github.com/IshanGoyal/world-index/actions/runs/52230727953), [canonical URLs](https://github.com/IshanGoyal/world-index/actions/runs/52231026784) and [GARÚA](https://github.com/IshanGoyal/world-index/actions/runs/52236542788). GARÚA, Rain Stage VIII, Updraft Heroes, Mieza and 3D Kabukicho blocked framing. The Grand Ring required WebGPU on the test browser. These listings open the original in another tab.
+
+We checked [creator credits](https://github.com/IshanGoyal/world-index/actions/runs/52237006559), [controls](https://github.com/IshanGoyal/world-index/actions/runs/52237438121), [in-page navigation](https://github.com/IshanGoyal/world-index/actions/runs/52238139467) and [scene changes](https://github.com/IshanGoyal/world-index/actions/runs/52238615730). Each approval in [the review log](../review/embedded-controls.json) identifies the observed input, response and device profile. Times include scripted waits and capture overhead. The phone profile uses Chrome touch emulation.
+
+For Montpellier, the loading detector stayed on after the street and controls rendered. We compared the plaza and doorway views before and after a swipe. Only the touch profile qualified. The desktop session ended before we could confirm movement.

@@ -9,6 +9,18 @@
     "573e980c10b0": "c5b28da63e86dee634e307f328340d35e6268fd2"
   },
   "frames": {
+    "5b0778c13b03": ["7b21a2a407fcb7994870f4441445fc40d07ec5acd27fcd5c2640c1ee3c207d52", "Frame blocked", "2026-12-27"],
+    "d18b01a5519a": ["c792ee8f7aa7ce6008ec32f12f022fdf8c061fedc23d41571a3e2ec6ca797b0f", "Graphics observed", "2026-12-27"],
+    "d3c11fdd493d": ["28887fc1fa9394d1f2fad414b4c3f48a339cf2804fd6bdf0c51bc71cdd5afeef", "Frame blocked", "2026-12-27"],
+    "5008557e3f8b": ["4401790f8d757db0dbc0e9d5d4747a24fbe90f01b6b6e394b45a4c386c05b5bd", "Graphics observed", "2026-12-27"],
+    "a1c7df2d4afc": ["a51f4e5f1d44ea596a7e5f2aacace68aa74a886d6289fc43e89199d9f72f6432", "Frame blocked", "2026-12-27"],
+    "77261e753aaa": ["c3afaab66b3b5554dd46d5ed893b997c968e08b26047f3256627737bbf5c1209", "Frame blocked", "2026-12-27"],
+    "7b0d59aed1b4": ["9358441ef6e14623094a4037116375bb739ea230f2cb74925691b701dd80a882", "Graphics observed", "2026-12-27"],
+    "581f74d3f631": ["925e1d47de7ddce440c13e2982ba6cfd155a5830858dc8f1fa34defcc9398c6f", "Graphics observed", "2026-12-27"],
+    "5bbfcce0c351": ["8023fb1b351121f2c793c958b7daaa71cb240753aa0168849d76ed3f86413791", "Graphics observed", "2026-12-27"],
+    "c50070c28ecf": ["4e327a3981d20355f4500400b1cbca6be01f8dd6968906148d76c4475f3fd116", "WebGPU required", "2026-12-27"],
+    "11d1db505540": ["7cb01c9c6afb49c3ab98bd2033f7001a23a1bc4dbbe7b804130494952bf8d1f3", "Graphics observed", "2026-12-27"],
+    "13fe8cd55dbd": ["f281269250409658078d3eaaca1bcf483c093b39e7efbfd6a2e03b23deef0993", "Frame blocked", "2026-12-27"],
     "5f46f029cd8a": ["3d87c85ec14bae1319ba91b11ac6019bb307ff390531e2d9e171ddfddc43a03e", "Frame blocked"],
     "de995caae043": ["7941888245b24533d3af773e27a83ccdb1d50f4f939ecb10784fb539921612c0", "Graphics observed"],
     "3d7082b92f62": ["89421cc10678ad32220fadd83fc4b52b5ebdca3c0dadf9197732af04147dda1c", "Graphics observed"],

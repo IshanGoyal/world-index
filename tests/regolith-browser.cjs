@@ -37,7 +37,16 @@ async function check(browser,build,touch){
     await p.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><style>*{margin:0;border:none}iframe{display:block;width:100vw;height:100vh}</style><iframe sandbox="allow-scripts"></iframe>');
     const t=performance.now(),ms=()=>Math.round(performance.now()-t);
     phase="load HTML";
-    await p.locator("iframe").evaluate((n,d)=>{n.srcdoc=d;},build.bytes.toString("utf8"));
+    // Send bounded messages. A single multi-megabyte locator argument can
+    // exhaust the debugging transport before the game even starts.
+    const source=build.bytes.toString("utf8");
+    for(let i=0;i<source.length;i+=32768){
+      await p.evaluate(s=>{window.chunks=(window.chunks||[]);window.chunks.push(s);},source.slice(i,i+32768));
+    }
+    await p.evaluate(()=>{
+      document.querySelector("iframe").srcdoc=window.chunks.join("");
+      delete window.chunks;
+    });
     phase="begin descent";
     const f=p.frameLocator("iframe");
     const act=sel=>f.locator(sel)[touch?"tap":"click"]();

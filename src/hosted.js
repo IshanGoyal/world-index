@@ -14,9 +14,11 @@ const HostedPlayer = (() => {
     ["https://huggingface.co/spaces/mehmetkeremturkcan/valdrada", "https://mehmetkeremturkcan-valdrada.static.hf.space/"],
   ]);
   function creatorURL(value, own, id) {
-    // The reviewed Frost track is the only creator launch with a query string.
-    const frost = id === "145484a1d89a" && value === "https://iron-maw.vercel.app/?track=frost";
-    if (typeof value !== "string" || (!frost && !/^https:\/\/[a-z0-9.-]+(?:\/[a-zA-Z0-9._~@/-]*)?$/.test(value))) return null;
+    // A query is part of a reviewed launch only for its exact ID and URL.
+    const reviewedQuery =
+      (id === "145484a1d89a" && value === "https://iron-maw.vercel.app/?track=frost") ||
+      (id === "7b0d59aed1b4" && value === "https://sammedshikhar.pages.dev/?v=3");
+    if (typeof value !== "string" || (!reviewedQuery && !/^https:\/\/[a-z0-9.-]+(?:\/[a-zA-Z0-9._~@/-]*)?$/.test(value))) return null;
     const url = new URL(value);
     const h = url.hostname;
     if ((url.href !== value && url.origin !== value) || h === own || h.endsWith("." + own) || own.endsWith("." + h) ||
