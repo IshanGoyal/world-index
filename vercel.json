@@ -60,6 +60,7 @@
   "git": {
     "deploymentEnabled": {
       "tour-health": false,
+      "world-opens": false,
       "x-views": false
     }
   }

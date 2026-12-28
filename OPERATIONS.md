@@ -116,6 +116,8 @@ Compare runs on the same release, selection and device. Changes to Arcade member
 
 ## World opens
 
-The player reads /api/trending for the 24 complete UTC hours ending at the displayed hour. Configure TRENDING_ANALYTICS_TOKEN as a production-only Vercel environment variable with permission to read project Web Analytics. The server uses only tour_stop, world_open and random_original counts grouped by world ID. A tour stop can include loading or a retry. Traffic blockers and sampling limits can reduce coverage.
+The player reads /api/trending for the 24 complete UTC hours ending at the displayed hour. The cloud task “Refresh Tab Tourist Trending” uses connected Vercel Web Analytics and GitHub accounts at five minutes past each hour. It counts tour_stop, world_open and random_original by world ID, splitting truncated groups by hex prefix and checking the sum against a separate event total. A tour stop can include loading or a retry. Traffic blockers and sampling limits can reduce coverage.
 
-The X-Trending-Source response header identifies analytics or the dated release fallback in data/trending.json. Refresh the fallback from a complete analytics response. Never substitute estimated clicks, visitor totals or X impressions. The endpoint retains the last complete window on a failed read.
+The task updates only trending.json on the deployment-disabled world-opens branch. Publish only the UTC end time in epoch milliseconds (at), the world ID to open count mapping (counts) and its checked sum (total). No project token is required. If the timestamp stops advancing, check the task history and account connections. Never replace a failed read with zeroes.
+
+X-Trending-Source identifies github or the dated release fallback in data/trending.json. Warm instances retain their last complete window on failure. Refresh the bundled fallback from a verified snapshot when releasing.
