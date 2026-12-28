@@ -2,11 +2,11 @@
 const {startChrome,resolveHost,cdns,urlFor,allowed,inspect,thumbnail}=require("../scripts/capture.cjs");
 const {colors}=require("./matrix-browser.cjs");
 const [device,group]=process.argv.slice(2),touch=device==="touch",sleep=n=>new Promise(r=>setTimeout(r,n));
-const input=[["https://jeantimex.github.io/Intertidal/","jeantimex","2137002722973171827"],["https://semarangquest.web.id/","bryanonchain","2137155506187952407"],["https://games.snktcodes.com/nashta-knockout/","snktcodes",null],["https://luohua-phz.pages.dev/","gkxspace","2137495909508558906"],["https://spaceatlas.ai/","realwill_t","2137290510171537578"],["https://wings-of-tide.pages.dev/","vib3coded","2137580914502684880"],["https://hokkaido-snow-rush.biz.id/","TheWisemaker","2137152995611869535"],["https://cyberswing.nishchayv-app.com/","nishchay_veer","2137130755260289415"],["https://mumbai3d.pages.dev/","AlexBerrnarddo","2136873907995148299"],["https://sofiacity.pages.dev/","aantonov_","2137509490672992524"]];
+const input=[["https://jeantimex.github.io/Intertidal/","jeantimex","2137002722973171827"],["https://semarangquest.web.id/","bryanonchain","2137155506187952407"],["https://games.snktcodes.com/nashta-knockout/","snktcodes","2137209697837134271"],["https://luohua-phz.pages.dev/","gkxspace","2137495909508558906"],["https://spaceatlas.ai/","realwill_t","2137290510171537578"],["https://wings-of-tide.pages.dev/","vib3coded","2137580914502684880"],["https://hokkaido-snow-rush.biz.id/","TheWisemaker","2137152995611869535"],["https://cyberswing.nishchayv-app.com/","nishchay_veer","2137130755260289415"],["https://mumbai3d.pages.dev/","AlexBerrnarddo","2136873907995148299"],["https://sofiacity.pages.dev/","aantonov_","2137509490672992524"]];
 const emit=(k,data)=>console.log(k+" "+JSON.stringify(data).replaceAll("::","--"));
 
 async function credits(){
- for(const [i,[url,u,id]] of input.entries()){
+ for(const [i,[url,u,id]] of input.entries()){if(i!==2)continue;
    try{
     let r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(7500)});let html=(await r.text()).slice(0,550000);
     let meta=[...html.matchAll(/<meta\s[^>]{1,850}>/ig)].map(m=>m[0]).filter(t=>/description|author|twitter:creator/i.test(t)).map(t=>t.slice(0,280));
@@ -30,9 +30,9 @@ async function review(i,rules){
  const site=urlFor(input[i][0]),row={i,device};
  const host=await resolveHost(site.hostname);if(!host)return emit("REPORT",{...row,dns:true});
  let browser;for(let pass=0;pass<2&&!browser;pass++)browser=await (i===0?flightBrowser:startChrome)([host,...rules]).catch(()=>null);if(!browser)return emit("REPORT",{...row,error:"browser"});
- const limit=setTimeout(()=>{row.expired=true;browser.close().catch(()=>{})},236000);
+ const limit=setTimeout(()=>{row.expired=true;browser.close().catch(()=>{})},418000);
  try{
- const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:704,height:396},isMobile:touch,hasTouch:touch,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+ const ctx=await browser.newContext({viewport:touch?{width:360,height:690}:{width:512,height:288},isMobile:touch,hasTouch:touch,permissions:[],serviceWorkers:"block",acceptDownloads:false});
  await ctx.routeWebSocket("**/*",s=>s.close());
  let count=0,bytes=0;
  const p=await ctx.newPage();
@@ -87,29 +87,43 @@ async function review(i,rules){
  const drag=async(x,y,X,Y)=>{await guard();const c=await p.context().newCDPSession(p);for(let n=0;n<=15;n++){await c.send("Input.dispatchTouchEvent",{type:n?"touchMove":"touchStart",touchPoints:[{x:x+(X-x)*n/15,y:y+(Y-y)*n/15}]});await sleep(75)}await sleep(600);await c.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]})};
  const key=async(k,delay=150)=>{await guard();if(await f.locator("input:focus,textarea:focus,[contenteditable]:focus").count())throw Error("input focused");await p.keyboard.press(k,{delay})};
 
- await sleep(i===0?14000:i===8?15800:9900);
- row.open=await text();row.buttons=await buttons();await snap("entry");await guard();
- const pan=async(back=false)=>{
-  let [x,y,X,Y]=touch?[260,385,107,433]:[468,189,213,219];if(back)[x,y,X,Y]=[X,Y,x,y];
-  const ok=await f.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);return !!e&&!e.closest('a,button,input,form,[role=button]')},[x,y]);if(!ok)return;
-  if(touch)await drag(x,y,X,Y);else{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(X,Y,{steps:18});await p.mouse.up()}
- };
+
+ const button=async re=>{const l=f.getByRole("button",{name:re}).filter({visible:true}).first();if(await l.isVisible()){await action(l);return true}return false};
+ const record=async label=>{emit('STEP',{i,label,ms:Date.now()-start,buttons:await buttons(),t:await text()});await snap(label)};
+ await sleep(7200);row.open=await text();await guard();
+ if(i===2){
+  await tap(/^Practice$/i);await sleep(2700);await button(/^Next/i);await sleep(3100);
+  await record("place");
+  await button(/^(?:fight|start|play|let.s fight|next|ready|begin|go\b)/i);await sleep(6800);
+  if(await button(/^skip(?: intro| tutorial)?$/i))await sleep(1200);
+  await record("match");await sleep(9000);await guard();
+  if(touch){await button(/jump|attack|special|punch|hop/i)}else{await key("w",700);await key("d",1600)}
+  await sleep(1700);await record("jump");
+  if(!await button(/^pause/i)&&!touch)await key("Escape");await sleep(2200);await record("paused");
+  if(await button(/^keep fighting|^resume/i)){await sleep(1200);await record("back")}
+ }
  if(i===5){
-   await tap(/^start race$/i);await sleep(16000);await snap("race");row.race=await buttons();
-   if(touch){const arrow=f.getByRole('button',{name:/❯|right/i}).filter({visible:true}).first();if(await arrow.isVisible())await action(arrow)}else await key("d",1400);
-   await sleep(6500);await snap("steer");
-   if(touch)await tap(/^Ⅱ$/);else await key("Escape");
-   await sleep(2500);await snap("pause");
- }else if(i===2){
-   await tap(/^Practice$/i);await sleep(3100);await snap("snacks");row.practice=await buttons();
- }else if(i!==1){
-   await tap(/^(?:explore|start|enter|start exploring|play|begin|开始|进入|开始游戏|进入游戏|点击开始|tap to start|click to start)$/i);await sleep(6100);
-   await snap("before");await pan();await sleep(3000);await snap("drag");
-   await pan(true);await sleep(2200);await snap("return");
-   if(!touch){await key("w",2300);await sleep(1400);await snap("forward")}
-   row.end=await buttons();
+  await tap(/^start race$/i);await sleep(10000);
+  const now=Date.now();
+  while(Date.now()-now<175000){let t=await text();if(/\b[1-9]\d*\s*km\/h/i.test(t))break;await sleep(3500)}
+  await record("riding");
+  if(touch){await button(/^boost/i);await button(/steer right/i)}else{await key("Space",1000);await key("d",1800)}
+  await sleep(3000);await record("boosted");
+  if(touch)await button(/^pause/i);else await key("Escape");
+  await sleep(2400);await record("paused");
+  if(await button(/^resume/i)){await sleep(1800);await record("back")}
+ }
+ if(i===8){
+  const now=Date.now();
+  while(Date.now()-now<132000){let t=await text();if(!/taking you|loading|down to CSMT/i.test(t))break;await sleep(5000)}
+  await record("road");await guard();
+  if(!touch){await key("w",3200)}else{const go=f.getByRole("button",{name:/^go$|accelerat|gas|drive forward/i}).filter({visible:true}).first();if(await go.isVisible()){let pt=await go.boundingBox();await drag(pt.x+pt.width/2,pt.y+pt.height/2,pt.x+pt.width/2+2,pt.y+pt.height/2)}}
+  await sleep(2700);await record("drive");
+  if(touch)await button(/map|setting|weather/i);else await key("m");
+  await sleep(1500);await record("menu");
+  if(await button(/monsoon|rain|night|sunset/i)){await sleep(2300);await record("weather")}
  }
  }catch(err){row.error=String(err.message).split("\n")[0].slice(0,110)}
  finally{clearTimeout(limit);await browser.close().catch(()=>{});emit("REPORT",row)}
 }
-(async()=>{const rules=await Promise.all(cdns.map(resolveHost));const credit=group==="A"&&!touch?credits():Promise.resolve();for (const i of ({A:[3,9,1],B:[8,0],C:[5,2]})[group])await review(i,rules);await credit})().catch(()=>{process.exitCode=1});
+(async()=>{const rules=await Promise.all(cdns.map(resolveHost));const credit=group==="A"&&!touch?credits():Promise.resolve();for (const i of ({A:[2],B:[8],C:[5]})[group])await review(i,rules);await credit})().catch(()=>{process.exitCode=1});
