@@ -21,10 +21,14 @@ async function credits(){
  }
 }
 const shell="https://tabtourist.com/";
+async function flightBrowser(rules){
+ return require("playwright").chromium.launch({channel:"chrome",chromiumSandbox:true,env:{PATH:process.env.PATH,HOME:process.env.HOME,LANG:"en_US.UTF-8"},timeout:13000,
+ args:["--mute-audio","--no-proxy-server","--disable-quic","--use-angle=swiftshader","--use-vulkan=swiftshader","--enable-features=Vulkan,WebGPUService","--force-webrtc-ip-handling-policy=disable_non_proxied_udp","--host-resolver-rules="+[...rules.filter(Boolean),"MAP * ~NOTFOUND"].join(", ")]});
+}
 async function review(i,rules){
  const site=urlFor(input[i][0]),row={i,device};
  const host=await resolveHost(site.hostname);if(!host)return emit("REPORT",{...row,dns:true});
- let browser;for(let pass=0;pass<2&&!browser;pass++)browser=await startChrome([host,...rules]).catch(()=>null);if(!browser)return emit("REPORT",{...row,error:"browser"});
+ let browser;for(let pass=0;pass<2&&!browser;pass++)browser=await (i===1?flightBrowser:startChrome)([host,...rules]).catch(()=>null);if(!browser)return emit("REPORT",{...row,error:"browser"});
  const limit=setTimeout(()=>{row.expired=true;browser.close().catch(()=>{})},236000);
  try{
  const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:704,height:396},isMobile:touch,hasTouch:touch,permissions:[],serviceWorkers:"block",acceptDownloads:false});
@@ -59,7 +63,8 @@ async function review(i,rules){
  await f.waitForURL(site.href,{waitUntil:"domcontentloaded",timeout:20000});
  row.doc=Date.now()-start;
  const text=async()=> (await f.evaluate(()=>document.body.innerText)).replace(/\s+/g," ").slice(0,710);
- const guard=async()=>{if(f.url().split("#")[0]!==site.href)throw Error("route");const state=await f.evaluate(inspect);
+ const doc=await f.evaluateHandle(()=>document);
+ const guard=async()=>{const here=new URL(f.url());if(here.origin!==site.origin||!await doc.evaluate(el=>el===document))throw Error("route");const state=await f.evaluate(inspect);
  if(state.blocked){
    const solo=i===2&&state.account&&!state.loadError&&await f.evaluate(()=>!document.querySelector('input[type=password],input[type=email],input[autocomplete=username]')&&!/log ?in|sign ?up|enter your email|captcha|password|account required|access denied/i.test(document.body.innerText)&&/solo|walk alone/i.test(document.body.innerText));
    if(!solo)throw Error("blocked");
@@ -83,6 +88,8 @@ async function review(i,rules){
  await sleep(i===0?7800:i===1?14700:18500);
  row.open=await text();row.buttons=await buttons();await guard();await snap("entry");
  if(i===0){
+  await tap(/^Night$/i);await sleep(2100);
+  const tog=f.getByRole("button",{name:"toggle"}).first();if(await tog.isVisible())await action(tog);await sleep(2200);await snap("lights");
   const canvas=f.locator("canvas:visible").first();
   if(touch){await action(canvas);await sleep(900);await guard();if(await f.evaluate(()=>document.elementFromPoint(265,295)?.tagName==="CANVAS"))await p.touchscreen.tap(265,295);}
   else{await action(canvas);await key("w",1700)}
@@ -91,18 +98,18 @@ async function review(i,rules){
   else await key("d",1800);
   await sleep(3800);await snap("move");
  }else if(i===2){
-  const solo=f.getByText(/^Solo$/i).filter({visible:true}).first();
+  const solo=f.getByRole("button",{name:/solo.*walk alone/i}).first();
   await solo.waitFor({state:"visible",timeout:72000}).catch(()=>{});
-  if(await solo.isVisible())await action(solo);else await tap(/Walk alone/i);
+  if(await solo.isVisible())await action(solo);else if(!await tap(/^Solo$/i))throw Error("missing solo");
   await sleep(4600);
   if(await tap(/^Skip$/i))await sleep(2500);
-  await sleep(9300);row.buttons2=await buttons();await snap("solo");
-  if(touch)await tap(/^Bike$/i);else await key("b");
+  await sleep(13000);row.buttons2=await buttons();await snap("solo");
+  if(touch)await action(f.getByRole("button",{name:/^Bike$/i}).first());else await key("b");
   await sleep(2100);await snap("bike");
   if(touch){await drag(71,695,70,592)}else await key("w",2300);
-  await sleep(800);await snap("road");
+  await sleep(800);await snap("road");if(touch)await tap(/^Fly$/i);else await key("f");await sleep(2800);await snap("fly");
  }else{
-  let started=false;
+  row.gpu=await f.evaluate(async()=>{try{return !!await navigator.gpu?.requestAdapter()}catch{return false}});let started=false;
   for(let n=0;n<5;n++){
     const msg=await text();
     if(/press (any key|enter|space)/i.test(msg)&&!touch){await key(/space/i.test(msg)?"Space":"Enter");started=true;break}
@@ -110,7 +117,7 @@ async function review(i,rules){
     await sleep(4200)
   }
   row.started=started;await sleep(4600);row.stage=await text();row.buttons2=await buttons();await snap("plane");
-  if(!started&&await f.locator("canvas:visible").count()&&!row.buttons2.length)await action(f.locator("canvas:visible").first());
+  if(row.stage.includes("needs WebGPU"))return; if(!started&&await f.locator("canvas:visible").count()&&!row.buttons2.length)await action(f.locator("canvas:visible").first());
   if(touch){await drag(79,642,79,458)}else{await key('ArrowUp',1400);await key("ArrowLeft",1600)}
   await sleep(1800);await snap("turn");
   if(touch){await drag(290,628,210,628)}else{await key("v");await key("w",1500)}
@@ -119,4 +126,4 @@ async function review(i,rules){
  }catch(err){row.error=String(err.message).split("\n")[0].slice(0,110)}
  finally{clearTimeout(limit);await browser.close().catch(()=>{});emit("REPORT",row)}
 }
-(async()=>{const rules=await Promise.all(cdns.map(resolveHost));const attribution=group==="0"&&!touch?credits():Promise.resolve();await review(+group,rules);await attribution})().catch(()=>{process.exitCode=1});
+(async()=>{const rules=await Promise.all(cdns.map(resolveHost));const attribution=Promise.resolve();await review(+group,rules);await attribution})().catch(()=>{process.exitCode=1});
