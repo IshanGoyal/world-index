@@ -495,7 +495,7 @@ footer {justify-content:flex-end}
   font-size:13px;font-weight:500;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
 #trendSummary {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;
   font-size:12px;color:var(--muted);padding-block:0 8px;font-variant-numeric:tabular-nums}
-#scroll {padding-top:0;scroll-padding:0}
+#scroll {padding-top:0;scroll-padding:0;overflow-anchor:none}
 #results {border-top:1px solid var(--line)}
 .entry {
   display:grid;grid-template-columns:30px minmax(0,1fr) max-content 20px;

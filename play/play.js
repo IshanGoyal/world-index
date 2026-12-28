@@ -577,6 +577,8 @@
     setMenu(true);
   };
   function setMenu(open,resume=true,mapping=false) {
+    // Read before the header changes width and wraps list rows on narrow screens.
+    if(!open && !dir.hidden && $("planet").hidden)savedTop=scroll.scrollTop;
     closePicker();
     if(!open && resume && !active)return continueTrip();
     if(!open || dir.hidden)onward.hidden=true;
@@ -584,7 +586,6 @@
     $("copy").hidden=true;
     $("close").hidden=!open || !active;
     document.querySelector(".controls").hidden=open;
-    if(!open && !dir.hidden && $("planet").hidden)savedTop=scroll.scrollTop;
     globe.close();
     dir.classList.remove("mapping");
     $("atlas").setAttribute("aria-pressed","false");
@@ -615,8 +616,8 @@
     $("filters").hidden=$("tune").getAttribute("aria-expanded")!=="true";
     if(!rendered)render();
     else markCurrent();
-    scroll.scrollTop=savedTop;
     (matchMedia("(pointer: fine)").matches ? input : model).focus({preventScroll:true});
+    scroll.scrollTop=savedTop;
   }
   function notice(message) {
     clearTimeout(timer);
