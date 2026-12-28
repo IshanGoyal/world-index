@@ -4,7 +4,7 @@ Start with the creator’s name or handle and the launch URL. Look for a public 
 
 | Primary evidence | Worlds | What we checked |
 | --- | ---: | --- |
-| Project repository | 208 | Match the deployment to the project through GitHub Pages, a homepage, a README or the project title and publisher. |
+| Project repository | 209 | Match the deployment to the project through GitHub Pages, a homepage, a README or the project title and publisher. |
 | Creator post | 222 | Match the author and the project described or linked in the post. For some X links we used public copies indexed under the same status ID. |
 | Creator showcase | 32 | Match the title, credited maker and launch site on an individual YC Astra Games, OpenAI Showcase or creator page. |
 
@@ -20,13 +20,15 @@ A second December 27 batch added ten distinct projects. The Kansas City timeline
 
 The December 27 Lima batch added twelve creator posts, including GARÚA by Adam Rosler. Copenhagen by bike uses the final path with a trailing slash. Sammed Shikharji retains its version selector.
 
+[Ravine](https://github.com/diffusionstudio/procedural-webgpu-vegitation) credits Konstantin Paulus. Its repository links the submitted deployment and documents the desktop controls.
+
 The December 27 additions include HD-2D Rendering Lab, The Lights of Ventosa and UC Simulator. The lab credits kumi0708 through the matching repository. BeyondTheBoxCN shared the project. A campus session used Solo and did not join a public room.
 
 Roam Here, Slop Cities, arcade listings and other directories help with discovery. A directory alone cannot qualify a project. We keep the original paths, fragments and query strings because several games can share a host.
 
 ## Open source
 
-The filter requires the project repository and a linked code license. Of 121 qualifying entries, 115 specify MIT, three Apache 2.0, two GPL 3.0 and one AGPL 3.0. Two authors state the license explicitly in a README. The others have a license file. An upstream package license, a package manifest alone or publicly readable code is insufficient. Check the project for additional terms on art, data, audio and services.
+The filter requires the project repository and a linked code license. Of 123 qualifying entries, 117 specify MIT, three Apache 2.0, two GPL 3.0 and one AGPL 3.0. Two authors state the license explicitly in a README. The others have a license file. An upstream package license, a package manifest alone or publicly readable code is insufficient. Check the project for additional terms on art, data, audio and services.
 
 Run `node scripts/credits.cjs` to reproduce the counts and check the recorded links. The script checks the structure of the evidence. A reviewer still needs to read each source and confirm the match.
 

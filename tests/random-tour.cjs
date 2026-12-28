@@ -489,7 +489,8 @@ test("the directory button starts an in-page world and shares its lap with Tab a
 });
 
 test("rapid switching survives reordered downloads, stale frames, low memory and slow connections",async()=>{
-  const profiles=await require("./matrix-replay.cjs")({shell,pins,ids,touchPool},Number(process.env.MATRIX_REPLAYS||1000));
+  // Exercise two full laps per profile so the opening route can be drawn again.
+  const profiles=await require("./matrix-replay.cjs")({shell,pins,ids,touchPool},Number(process.env.MATRIX_REPLAYS||Math.max(1000, 8*ids.length)));
   console.log("MATRIX_SIMULATION",JSON.stringify(profiles));
 });
 

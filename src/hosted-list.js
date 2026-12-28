@@ -5040,6 +5040,26 @@ const HostedList = [
       "window": "In-page controls"
     },
     "touchControls": "Tap Solo and drag the left joystick to move. Tap Bike to ride or Fly to take off."
+  },
+  {
+    "id": "396661983eb0",
+    "name": "Ravine",
+    "maker": "Konstantin Paulus",
+    "url": "https://ravine.diffusion-0070.chatgpt.site/",
+    "hostedUrl": "https://ravine.diffusion-0070.chatgpt.site/",
+    "repo": "https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+    "checked": "2026-12-27",
+    "controls": "Desktop with hardware WebGPU required. Select Enter scene. Use WASD to move, the mouse to look, Space to rise and Shift to descend.",
+    "creatorSource": "https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+    "proof": {
+      "kind": "stars",
+      "value": 69,
+      "unit": "GitHub stars",
+      "provider": "GitHub",
+      "source": "https://github.com/diffusionstudio/procedural-webgpu-vegitation",
+      "date": "2026-12-27",
+      "window": "Repository observed on retrieval date"
+    }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

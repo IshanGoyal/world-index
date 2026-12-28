@@ -24,6 +24,8 @@ Read the `INTAKE` lines or the seven-day JSONL artifacts. The output uses input 
 
 ## December 27 intake
 
+[Ravine](https://github.com/IshanGoyal/world-index/actions/runs/52244522241) returned HTTP 200 on both profiles. Desktop automation reached the loader and touch reached the desktop requirement. On a WebGPU desktop, Enter scene opened the rainforest on the creator site, W moved the camera through the foliage and Escape opened the pause menu. The site requires a keyboard and mouse. Keep it out of automatic travel on both profiles pending a compatible device check.
+
 [Desktop and touch intake](https://github.com/IshanGoyal/world-index/actions/runs/52153783052) covered 13 unique submissions. [Sandbox tests](https://github.com/IshanGoyal/world-index/actions/runs/52153240787) confirmed Boston Drive switched from driving to walking with E and with a tap. The city can take over a minute to load with software graphics. Sunwind Cycling retains its approval. GUTSTOMPER and IRON MAW returned HTTP 402 both [directly](https://github.com/IshanGoyal/world-index/actions/runs/52153610021) and inside the player. Both listings stay searchable as temporarily unavailable until a fresh review. Cold Tires needs a compatible graphics device. [OpenKFC's lower-graphics option](https://github.com/IshanGoyal/world-index/actions/runs/52153742828) did not reach a verified input response.
 
 Shared links for external games open the matching directory entry. Selecting the game opens the original site in an isolated tab. Return to Tab Tourist and use Next world to continue the tour, or Resume to return to a game already in progress. A creator launch never adds the destination to shuffle. Keep framing restrictions intact.

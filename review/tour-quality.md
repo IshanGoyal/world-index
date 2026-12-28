@@ -2,7 +2,7 @@
 
 On December 27, 2026, **63 desktop worlds and 65 touch worlds** qualify for random travel. There are 53 shared, 10 desktop-only and 12 touch-only. At release the two lists contain 75 distinct destinations. The release removes retired Arcade titles from public listings and the player.
 
-The [inventory by ID](coverage-20261227.csv) reconciles 557 records. It includes 75 tour worlds, 73 retired records and 409 other listings. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+The [inventory by ID](coverage-20261227.csv) reconciles 558 records. It includes 75 tour worlds, 73 retired records and 410 other listings. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
 
 ## Alternate delivery
 
