@@ -51,9 +51,9 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 208, post: 225, showcase: 32 });
-assert.equal(summary.total, 465);
-assert.equal(summary.openSource, 122);
+assert.deepEqual(summary.byEvidence, { repo: 209, post: 225, showcase: 32 });
+assert.equal(summary.total, 466);
+assert.equal(summary.openSource, 123);
 const licensed = orig.find((w) => w.license);
 for (const override of [
   { maker: "" },
@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 193,
+  phone: 194,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -946,7 +946,7 @@ const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
 assert.equal(geo.places.length, 182);
-assert.equal(geo.unmapped.length, 188);
+assert.equal(geo.unmapped.length, 189);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
@@ -979,9 +979,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "277 of 465 worlds mapped · 182 places");
+assert.equal(elements.mapTotals.textContent, "277 of 466 worlds mapped · 182 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "188 unmapped");
+assert.equal(elements.unplaced.textContent, "189 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -1096,7 +1096,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 208);
+assert.equal(latest.length, 209);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1135,6 +1135,15 @@ for (const [id, status] of [
   const picks = exported("src/tour-picks.js");
   const launches = exported("src/hosted-list.js");
   const passes = exported("src/device-passes.js");
+  const ravine = published.find(w => w.id === "396661983eb0");
+  assert.equal(ravine.url, "https://ravine.diffusion-0070.chatgpt.site/");
+  assert.equal(ravine.phone, "desktop");
+  assert.equal(ravine.license.spdx, "MIT");
+  assert.equal(launches.some(w => w.id === ravine.id && w.hostedUrl === ravine.url), false);
+  for (const profile of ["desktop", "touch"]) {
+    assert(!picks[profile].includes(ravine.id));
+    assert(!passes[profile][ravine.id]);
+  }
   for (const [id, profiles] of [
     ["e1aa32ca10ed",["desktop","touch"]],
     ["e47ebf8f04ed",[]],
