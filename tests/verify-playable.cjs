@@ -101,8 +101,11 @@ async function measure(browser,game,row,active){
     doc.body.append(c);
   },url.href);
   const f=await (await page.frameLocator("iframe").locator("iframe").elementHandle()).contentFrame();
-  await f.waitForURL(u=>u.href===url.href||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?29000:6900});
-  if(f.url()!==url.href||row.http!==200||row.block)return;
+  // Solar's SPA adds its root hash after the reviewed HTTPS document loads.
+  const sameRoute=href=>href===url.href || game.id==="cbaf088e183e" &&
+    url.href==="https://evan-moon.github.io/solarsystemts/" && href===url.href+"#/";
+  await f.waitForURL(u=>sameRoute(u.href)||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?29000:6900});
+  if(!sameRoute(f.url())||row.http!==200||row.block)return;
   row.document=true;
   const summary=await f.evaluate(()=>({
     guard:!!document.querySelector('input[type=password],input[type=email],form[action*=login]'),
@@ -114,7 +117,7 @@ async function measure(browser,game,row,active){
   const test=game.hostedUrl?require("./retry-probes.cjs"):require("./ext-probes.cjs");
   const dedicated=async()=>{if(await require("./device-probes.cjs").probe(f,game,mobile)==="confirmed"&&(!mobile||game.touchControls))
       return {action:"device-probes",result:"held or tapped control changed game state",controls:mobile?game.touchControls:game.controls};};
-  const original=()=>!f.isDetached()&&f.url()===url.href&&!row.block;
+  const original=()=>!f.isDetached()&&sameRoute(f.url())&&!row.block;
   // Prefer the exact gameplay transition that qualified a reviewed title.
   // Never substitute a generic input if a dedicated transition fails.
   if(renew && game.hostedUrl && picks[device].includes(game.id)){
@@ -153,7 +156,10 @@ async function measure(browser,game,row,active){
   }
   if(!evidence&&game.hostedUrl&&!picks[device].includes(game.id)&&original())evidence=await dedicated();
   row.canvas=await f.evaluate(()=>[...document.querySelectorAll("canvas")].some(c=>c.width>=160&&c.height>=90&&c.getBoundingClientRect().width>=140));
-  const valid=()=>!f.isDetached()&&(f.url()===url.href||game.id==="c81cd424aab1"&&f.url()===akwa)&&!row.block;
+  // The dedicated probe requires same-document takeoff from the exact root.
+  const verifiedScout=()=>game.id==="40d23613bf27" && evidence?.action==="device-probes" &&
+    url.href==="https://fable-rover.vercel.app/" && f.url()===url.href+"?on=scout";
+  const valid=()=>!f.isDetached()&&(sameRoute(f.url())||verifiedScout()||game.id==="c81cd424aab1"&&f.url()===akwa)&&!row.block;
   if(evidence&&valid()){
     row.colors=await colors(page,26000).catch(()=>0);
     if(row.colors>4&&valid()){

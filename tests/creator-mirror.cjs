@@ -7,6 +7,20 @@ const {tmpdir}=require("node:os");
 const vm=require("node:vm");
 const {createHash,webcrypto}=require("node:crypto");
 const {mirrorCreators,releases,review,assemble}=require("../scripts/creator-mirror.cjs");
+test("the lunar alternative requires two current controls on the exact build and both creator passes",()=>{
+  const r=require("../data/regolith-candidate.json"),passes=require("../src/device-passes.js");
+  const proof=require("../review/regolith-controls.json"),{alternate}=require("../scripts/regolith.cjs");
+  const day=Date.parse(proof.checked);
+  assert.equal(alternate(r,proof,passes,day),day+31*86400000);
+  for(const delta of [{sha256:"x"},{touch:null},{desktop:{...proof.desktop,colors:4}},
+      {touch:{...proof.touch,sha256:"x"}},{method:null},{url:"https://example.com/"}])
+    assert.equal(alternate(r,{...proof,...delta},passes,day),null);
+  assert.equal(alternate(r,proof,{...passes,touch:{}},day),null);
+  assert.equal(alternate(r,proof,passes,day+31*86400000),null);
+  assert.equal(alternate(r,proof,passes,day-1),null);
+  assert.throws(()=>review({...r,modules:r.modules.slice(1)}));
+  assert.throws(()=>review({...r,notices:r.notices.slice(1)}));
+});
 const client=fs.readFileSync(require.resolve("../src/creator-mirror.js"),"utf8");
 
 test("creator hosting requires reviewed source, all notices and a pinned output",()=>{

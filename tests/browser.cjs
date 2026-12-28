@@ -435,7 +435,13 @@ async function play(browser, mobile, results, probe = null) {
         await page.locator("#results .metric").first().waitFor();
         await page.locator("#trendSummary").filter({hasText:"UTC"}).waitFor();
         const opens=await page.locator("#results .metric").allTextContents();
-        assert(opens.length>=450 && opens[0]==="42" && opens.slice(1).every(n=>n==="0"));
+        // This profile supplies only the five pins in HostedList's place.
+        // The public catalog excludes retired titles even from Trending.
+        const excluded=new Set(require("../src/tour-picks.js").arcade);
+        const index=require("../scripts/live-worlds.cjs").inputs().worlds.filter(w=>!excluded.has(w.id));
+        const visible=await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
+        assert.deepEqual(visible.sort(),index.map(w=>w.id).sort());
+        assert(opens.length===index.length && opens[0]==="42" && opens.slice(1).every(n=>n==="0"));
         await action(picker);
         assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(opens.length));
         await page.keyboard.press("Escape");

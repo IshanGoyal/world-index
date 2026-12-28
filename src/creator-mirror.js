@@ -5,7 +5,9 @@
 // must still check its live status and mount it in an opaque sandbox.
 const CreatorMirror = (() => {
   const builds = Object.freeze(/*verified-creator-builds*/{});
-  const has = id => typeof id === "string" && Object.hasOwn(builds,id);
+  const alternate = id => Object.hasOwn(builds,id) && Number.isSafeInteger(builds[id].alternateUntil);
+  const has = id => typeof id === "string" && Object.hasOwn(builds,id) &&
+    (!alternate(id) || Date.now()<builds[id].alternateUntil);
 
   async function getDocument(id, signal, background=false) {
     if (!has(id)) throw Error("No verified local build");
@@ -65,6 +67,6 @@ const CreatorMirror = (() => {
         parent.postMessage({key,action},origin);
       },true);
     }
-  return Object.freeze({has, relay, document:getDocument});
+  return Object.freeze({has, alternate, relay, document:getDocument});
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = CreatorMirror;

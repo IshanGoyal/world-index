@@ -91,4 +91,23 @@ function assemble(r,files){
   assert.equal(sha256,r.sha256);
   return {bytes,notice,meta:{hash:blob(bytes),sha256,bytes:bytes.length}};
 }
-module.exports={review,assemble};
+// A local receipt cannot grant entry to a creator site, or vice versa.
+// Only an existing desktop AND touch approval can gain a second delivery.
+function alternate(r,proof,passes,now=Date.now()){
+  review(r);
+  if(!proof || proof.id!==r.id || proof.sha256!==r.sha256 || proof.url!==r.hostedUrl ||
+      !proof.environment || !proof.method)return null;
+  const date=Date.parse(proof.checked), until=date+31*86400000;
+  if(!Number.isFinite(date)||new Date(date).toISOString().slice(0,10)!==proof.checked||now<date||now>=until)return null;
+  for(const device of ["desktop","touch"]){
+    const result=proof[device];
+    if(passes[device]?.[r.id]!=="creator" || !result || result.device!==device ||
+        !(Date.parse(result.at)>=date && Date.parse(result.at)<date+86400000) ||
+        result.id!==r.id || result.sha256!==r.sha256 || !Number.isInteger(result.colors) || result.colors<=4 ||
+        ![result.startMs,result.inputMs,result.responseMs].every(Number.isSafeInteger) ||
+        !(0<result.startMs && result.startMs<=result.inputMs && result.inputMs<result.responseMs) ||
+        result.action!==(device==="touch"?"Tap Array":"Press T")||result.result!=="Solar array deploying")return null;
+  }
+  return until;
+}
+module.exports={review,assemble,alternate};

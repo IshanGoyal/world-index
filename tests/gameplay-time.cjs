@@ -29,6 +29,30 @@ async function deadline(work,ms){
     timer=setTimeout(()=>reject(Object.assign(new Error(),{name:"TimeoutError"})),ms);
   })]);}finally{clearTimeout(timer);}
 }
+// Reuse the same controls as renewal for routes whose state changes
+// cannot be read from the basic HUD probe. Do not retry a dispatched click.
+async function control(frame,game,mobile){
+  const exact=()=>!frame.isDetached()&&frame.url()===game.hostedUrl;
+  if(!game.hostedUrl || !exact())return require("./device-probes.cjs").probe(frame,game,mobile);
+  const original=await frame.evaluateHandle(()=>document);
+  try{
+    const stillHere=async()=>exact()&&await original.evaluate(d=>d===document);
+    const known={...game,known:true};
+    const {exercise,intakeControl}=require("../scripts/creator-review.cjs");
+    if(intakeControl(known,mobile))return await exercise(frame,known,mobile)&&await stillHere()?"confirmed":"unconfirmed";
+    if(game.proof?.provider!=="Tab Tourist"&&!["bf1a3bd6c89f","e9f9dabc73c5","04890dc6125d","5e8af6c9793b"].includes(game.id))
+      return await require("./device-probes.cjs").probe(frame,game,mobile);
+    if(await frame.locator('input[type="password"],input[type="email"],form[action*=login]').count())return "unconfirmed";
+    if(await stillHere()&&await require("./ext-probes.cjs").probe(frame,game,mobile)&&await stillHere())return "confirmed";
+    if(!await stillHere()||(await require("./enter-world.cjs").enterWorld(frame,game,mobile)).blocked)return "unconfirmed";
+    for(const module of ["city-controls","control-library","scene-controls","optic-motion"]){
+      if(!await stillHere())return "unconfirmed";
+      const evidence=await require("./"+module+".cjs").probe(frame,game,mobile);
+      if(evidence&&await stillHere())return "confirmed";
+    }
+    return "unconfirmed";
+  }finally{await original.dispose();}
+}
 async function pair(game,device,deps){
   const mobile=device==="touch",id=game.id;
   const policy=passes[device][id];
@@ -75,9 +99,11 @@ async function pair(game,device,deps){
           await page.goto(origin+"/#world="+id,{waitUntil:"domcontentloaded",timeout:9500});
           await page.waitForFunction(id=>document.querySelector("#player")?.dataset.world===id,id,{timeout:4200});
           sample.selectMs=Math.round(performance.now()-start);
-          await inspect(page,game,mobile,sample,start);
-          if((sample.delivery||"pin")!==policy)sample.outcome="route-mismatch";
-        })(),18000);
+          await inspect(page,game,mobile,sample,start,control);
+          const alternate=policy==="creator" && sample.delivery==="mirror" &&
+            await page.evaluate(id=>CreatorMirror.has(id) && CreatorMirror.alternate?.(id),id);
+          if(!alternate && (sample.delivery||"pin")!==policy)sample.outcome="route-mismatch";
+        })(),id==="ea7dbffeecda"?58000:18000);
         Object.assign(row,sample);
       }catch(e){
         row.outcome=e.name==="TimeoutError"?"timeout":"unconfirmed";

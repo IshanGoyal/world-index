@@ -338,7 +338,7 @@ const HostedPlayer = (() => {
       }
       expiry = setTimeout(guard, Math.min(day, expiresAt(active) - Date.now()));
     }
-    function load() {
+    function load(original=false) {
       if (!active || !modal.open) return;
       const primed=releaseBlank(active.id);
       clear(primed);
@@ -348,7 +348,7 @@ const HostedPlayer = (() => {
       $("liveNext").focus({preventScroll:true});
       loading(true);
       const started = performance.now();
-      if(mirrored(active.id)){
+      if(!original && mirrored(active.id)){
         const id=active.id;
         const reserved=staged?.id===id ? staged : null;
         staged=null;
@@ -357,13 +357,19 @@ const HostedPlayer = (() => {
         // A successful local review cannot qualify an upstream build.
         const failed=()=>{
           if(!current())return;
+          // A failed download may only use the independently approved
+          // creator URL for an explicitly dual-reviewed game.
+          if(!active.mirrorOnly && CreatorMirror.alternate?.(id)){
+            $("hostedProvider").textContent=active.maker+" · Hosted on "+active.host;
+            return load(true);
+          }
           clear();
           guard();
           hooks.status?.(id,"error");
           expand(true);
           status.textContent="Local copy unavailable. Retry or open the original.";
         };
-        timer=setTimeout(failed,12000);
+        timer=setTimeout(failed,CreatorMirror.alternate?.(id)?45000:12000);
         status.textContent="Loading locally…";
         const content=reserved ? reserved.promise.then(html=>html ?? (current()?CreatorMirror.document(id,controller.signal):null))
           : CreatorMirror.document(id,controller.signal);

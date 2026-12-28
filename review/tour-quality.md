@@ -1,8 +1,16 @@
 # Tab Tourist quality review
 
-On December 27, 2026, **53 desktop worlds and 55 touch worlds** qualify for random travel. There are 44 shared, 9 desktop-only and 11 touch-only. At release the two lists contain 64 distinct destinations. Arcade stays separate.
+On December 27, 2026, **56 desktop worlds and 57 touch worlds** qualify for random travel. There are 46 shared, 10 desktop-only and 11 touch-only. At release the two lists contain 67 distinct destinations. The release omits retired Arcade entries from all public directories and launches.
 
-The [inventory by ID](coverage-20261227.csv) reconciles 542 records. It includes 64 tour worlds, 73 Arcade records and 405 worlds held outside both shuffles. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+The [inventory by ID](coverage-20261227.csv) reconciles 542 records. Before the production rechecks it included 64 tour worlds, 73 Arcade records and 405 worlds held outside both shuffles. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+
+## Alternate delivery
+
+The [Regolith replay](regolith-controls.json) records separate desktop and touch controls for the [exact offline build](../data/regolith-candidate.json). A failed or expired local build leaves the reviewed creator route available. The two routes count as one world.
+
+## Production checks
+
+The [December 27 release](https://github.com/IshanGoyal/world-index/commit/d30d1ac0ad52dd6a1d993dba843660e17ec4b1b8) was checked in headed Chromium using 960 × 620 desktop and 390 × 844 touch emulation. The production player opened each exact creator route. The scorecards retain the earlier CI attempt and record the observed control, result and sampled scene colors under `production`. Timing includes scripted waits and software rendering. It does not estimate real visitor latency.
 
 ## Device review
 
@@ -95,11 +103,11 @@ Editorial scores are informational. Every approved world with a matching device 
 | [Steel Crawlers](https://tabtourist.com/#world=e9f9dabc73c5) | Worlds | 72 · Tour | 72 · Tour | Driving through the foundry closes the distance to GRIT from 38 to 26 meters. The enclosed arena offers combat with little scope to explore. |
 | [Night Patrol](https://tabtourist.com/#world=573e980c10b0) | Worlds | 68 · Tour | 70 · Tour | Rain and night vision suit the patrol. Dark streets and large aiming controls obscure landmarks and make it hard to find a route. |
 | [UMass Simulator](https://tabtourist.com/#world=437cab632505) | Worlds | 52 · Unverified | 68 · Tour | Amherst’s chapel and autumn trees give the campus character. Switching between bike and foot works, but the high camera makes the rider tiny and foliage fills the foreground. |
-| [ER-6 Terrain Explorer](https://tabtourist.com/#world=40d23613bf27) | Worlds | 60 · Unverified | 60 · Unverified | The unfolding rover and its instrument panel reward curiosity. On the terrain itself, widely spaced rocks give little sense of where to drive. |
+| [ER-6 Terrain Explorer](https://tabtourist.com/#world=40d23613bf27) | Worlds | 76 · Tour | 76 · Tour | The unfolding rover and its instrument panel reward curiosity. On the terrain itself, widely spaced rocks give little sense of where to drive. |
 | [City Tour](https://tabtourist.com/#world=47990716abb4) | Worlds | 54 · Tour | 54 · Tour | The tour starts on command. The camera follows a scripted path over a grid of near-identical blocks with little scope to explore independently. |
 | [Georgetown Simulator](https://tabtourist.com/#world=757edc90a387) | Worlds | 52 · Unverified | 52 · Unverified | Jack the Bulldog and a 17-stop list give the Georgetown walk personality. Sparse lawns and blocky buildings make the space feel unfinished. |
-| [Retro Flight Simulator](https://tabtourist.com/#world=a877a82d3c01) | Worlds | 44 · Unverified | 44 · Unverified | The cockpit has plenty of instruments. The narrow runway view gives few landmarks to navigate by and occupies only a strip of the phone screen. |
-| [Solar System Simulator](https://tabtourist.com/#world=cbaf088e183e) | Worlds | 40 · Unverified | 40 · Unverified | The opening view compresses the planets and their labels into a tiny patch of sky. The controls offer little guidance on where to look first. |
+| [Retro Flight Simulator](https://tabtourist.com/#world=a877a82d3c01) | Worlds | 60 · Tour | 44 · Unverified | The cockpit has plenty of instruments. The narrow runway view gives few landmarks to navigate by and occupies only a strip of the phone screen. |
+| [Solar System Simulator](https://tabtourist.com/#world=cbaf088e183e) | Worlds | 58 · Tour | 58 · Tour | The opening view compresses the planets and their labels into a tiny patch of sky. The controls offer little guidance on where to look first. |
 | [L1TTL3 PAWS](https://tabtourist.com/#world=d7f06f2b7cfd) | Arcade | 70 · Direct | 52 · Unverified | A gliding cat follows bright green hills on a timer. Portrait play shrinks the already narrow side view. |
 | [N-body Gravity](https://tabtourist.com/#world=9fb8210f2ab8) | Arcade | 68 · Direct | 48 · Unverified | Adding bodies changes orbital trails. Slider panels surround the experiment and leave limited room for motion. |
 | [Space Miner](https://tabtourist.com/#world=c0fed2a98fe8) | Arcade | 68 · Direct | 48 · Unverified | A mining suit uses fuel to reach asteroids. The counter and sparse rock field focus attention on gathering resources. |
@@ -180,6 +188,6 @@ Editorial scores are informational. Every approved world with a matching device 
 
 ## Maintaining the tour
 
-The [scorecards](tour-quality.json) identify the GitHub Actions run for each device. Open a run at https://github.com/IshanGoyal/world-index/actions/runs/ followed by its numeric ID and look up the title in the job for the corresponding device. The review jobs record the observed input and result. In the rerun of the seven previously one-device titles, capture or input timeouts left five prior confirmations in place. These were Highwater, Lantern Night and Price Sticker on touch, and The General from France and Bogotown on desktop. The [matrix guide](../tests/matrix.md) covers the evidence and failure states. Use MATRIX_IDS with comma-separated approved IDs to isolate a group for follow-up. A changed route requires another review.
+The [scorecards](tour-quality.json) identify the GitHub Actions run for each CI attempt. Open a run at https://github.com/IshanGoyal/world-index/actions/runs/ followed by its numeric ID and look up the title in the job for the corresponding device. The review jobs record the observed input and result. In the rerun of the seven previously one-device titles, capture or input timeouts left five prior confirmations in place. These were Highwater, Lantern Night and Price Sticker on touch, and The General from France and Bogotown on desktop. The [matrix guide](../tests/matrix.md) covers the evidence and failure states. Use MATRIX_IDS with comma-separated approved IDs to isolate a group for follow-up. A changed route requires another review.
 
 After updating the scorecards run `node scripts/tour-quality.cjs` and `node scripts/check.cjs`. Commit the scores, updated summary and generated picks together. The browser also applies device checks, current availability and session failures.

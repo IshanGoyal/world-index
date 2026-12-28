@@ -140,7 +140,7 @@ async function verifiedBuild(r,request=fetch,budget={bytes:16*1024*1024,until:pe
   return build;
 }
 
-async function mirrorCreators(output,{request=fetch,now=Date.now(),exclude=new Set()}={}) {
+async function mirrorCreators(output,{request=fetch,now=Date.now(),exclude=new Set(),lunarProof=null}={}) {
   const dir=join(output,"_worlds"), path=join(output,"src","creator-mirror.js");
   assert(lstatSync(dir).isDirectory() && lstatSync(path).isFile());
   const client=readFileSync(path,"utf8");
@@ -148,8 +148,11 @@ async function mirrorCreators(output,{request=fetch,now=Date.now(),exclude=new S
   assert(client.includes(marker),"Expected fresh static export");
   const budget={bytes:16*1024*1024,until:performance.now()+20000};
   const map={},credits=[],unavailable=[];
-  assert.equal(new Set(releases.map(r=>r.id)).size,releases.length);
-  await Promise.all(releases.filter(r=>!exclude.has(r.id)).map(async r=>{
+  const lunar=require("../data/regolith-candidate.json");
+  const until=regolith.alternate(lunar,lunarProof,require("../src/device-passes.js"),now);
+  const approved=until?[...releases,lunar]:releases;
+  assert.equal(new Set(approved.map(r=>r.id)).size,approved.length);
+  await Promise.all(approved.filter(r=>!exclude.has(r.id)).map(async r=>{
     const {checked,expires}=review(r);
     // A standalone build is inert until the player has a current device
     // receipt. Keep the exact pinned bytes available for weekly renewals.
@@ -166,6 +169,7 @@ async function mirrorCreators(output,{request=fetch,now=Date.now(),exclude=new S
       build.meta.packed=compact.id;
     }
     credits.push(build.notice);
+    if(r===lunar)build.meta.alternateUntil=Math.min(until,expires);
     map[r.id]=build.meta;
   }));
   writeFileSync(join(output,"creator-licenses.txt"),credits.sort().join("\n\n")+"\n",{flag:"wx"});

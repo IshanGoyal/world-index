@@ -49,7 +49,9 @@ async function finish() {
   const { enabled, mirror } = require("./mirror.cjs");
   if (enabled(process.env)) {
     console.log("Reviewed world mirror:",await mirror(output));
-    console.log("Creator mirrors:",JSON.stringify(await require("./creator-mirror.cjs").mirrorCreators(output,{exclude:retired})));
+    console.log("Creator mirrors:",JSON.stringify(await require("./creator-mirror.cjs").mirrorCreators(output,{
+      exclude:retired,lunarProof:require("../review/regolith-controls.json")
+    })));
   }
   const {files,render}=require("./launch-assets.cjs").assets(path=>readFileSync(join(output,path),"utf8"));
   for(const [file,source] of files) {

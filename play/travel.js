@@ -383,6 +383,7 @@ const Travel = (() => {
     const list=touch?DevicePasses.touch:DevicePasses.desktop;
     if(!Object.hasOwn(list,id))return false;
     const mirrored=typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
+    if(mirrored && CreatorMirror.alternate?.(id))return list[id]==="creator";
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
   return { modeLabel, byActivity, sections, gallery, qualified, featured, isFeatured, isArcade, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };

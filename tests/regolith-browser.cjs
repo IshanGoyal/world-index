@@ -24,33 +24,50 @@ async function colors(page,timeout=7000) {
 async function check(browser,build,touch){
   const ctx=await browser.newContext({isMobile:touch,hasTouch:touch,viewport:touch?{width:844,height:390}:{width:960,height:540},
     permissions:[],serviceWorkers:"block",acceptDownloads:false});
+  let phase="isolation";
   try{
     let blocked=false,errors=0;
     await ctx.route("**/*",r=>{blocked=true;return r.abort();});
     await ctx.routeWebSocket("**/*",s=>{blocked=true;return s.close();});
+    phase="new page";
     const p=await ctx.newPage();
     p.setDefaultTimeout(60000);
     p.on("pageerror",()=>{errors++;});
+    phase="container";
     await p.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><style>*{margin:0;border:none}iframe{display:block;width:100vw;height:100vh}</style><iframe sandbox="allow-scripts"></iframe>');
     const t=performance.now(),ms=()=>Math.round(performance.now()-t);
+    phase="load HTML";
     await p.locator("iframe").evaluate((n,d)=>{n.srcdoc=d;},build.bytes.toString("utf8"));
-    const f=p.frames().find(f=>f.parentFrame());
+    phase="begin descent";
+    const f=p.frameLocator("iframe");
     const act=sel=>f.locator(sel)[touch?"tap":"click"]();
     await act("#btnPlay");
     const startMs=ms();
+    const documentFrame=await (await p.locator("iframe").elementHandle()).contentFrame();
+    assert.equal(documentFrame.url(),"about:srcdoc");
+    phase="acknowledge";
     await act("#cardGo");
     const response=f.getByText(/solar array deploy(?:ing|ed)/i).first();
     assert(!await response.isVisible());
+    phase="solar array";
     const inputMs=ms();
     if(touch)await act('button[data-k="KeyT"]');else await p.keyboard.press("t");
     await response.waitFor({state:"visible"});
     const responseMs=ms();
+    phase="composited scene";
     const count=await colors(p,30000);
     assert(count>4 && await f.locator("canvas#stage").isVisible());
-    assert.equal(f.url(),"about:srcdoc");
-    assert(!blocked && errors===0 && !f.isDetached());
+    assert.equal(documentFrame.url(),"about:srcdoc");
+    assert(!blocked && errors===0 && !documentFrame.isDetached());
     console.log("LUNAR_CONTROL",JSON.stringify({id:candidate.id,sha256:build.meta.sha256,device:touch?"touch":"desktop",
       startMs,inputMs,responseMs,colors:count,action:touch?"Tap Array":"Press T",result:"Solar array deploying"}));
+  } catch(e){
+    // Only print the Playwright operation and a fixed diagnosis, never remote HTML.
+    const reason=["Target page, context or browser has been closed","Frame was detached","Execution context was destroyed",
+      "Protocol error","Timeout","Page crashed","detached","closed","Missing","crashed","No frame"].find(s=>e.message.includes(s));
+    const op=e.message.match(/^[a-zA-Z.]+:/)?.[0]||"";
+    console.error("Lunar stage",phase,op,reason||e.name,e.stack?.match(/regolith-browser[.]cjs:[0-9]+:[0-9]+/)?.[0]);
+    throw e;
   } finally {await ctx.close();}
 }
 (async()=>{

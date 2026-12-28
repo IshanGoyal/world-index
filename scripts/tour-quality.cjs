@@ -47,7 +47,19 @@ function select(rows) {
     for(const device of ["desktop","touch"]){
       const check=row[device];
       assert(outcomes.has(check.outcome));
-      assert(check.outcome==="unrated" || Number.isSafeInteger(check.run) && check.run>0);
+      if(check.production){
+        // A rehearsal via the public player records its own evidence. Preserve
+        // the previous CI observation without representing it as the new pass.
+        const proof=check.production;
+        assert(game && !row.arcade && check.outcome==="interaction-confirmed" && check.route==="creator");
+        assert.equal(game.hostedUrl,row.source);
+        assert(!game.mirrorOnly && /^[a-f0-9]{40}$/.test(proof.commit));
+        assert(Number.isInteger(proof.colors) && proof.colors>4 && proof.canvas===true);
+        assert(typeof proof.action==="string" && proof.action.trim().length>=5);
+        assert(typeof proof.response==="string" && proof.response.trim().length>=5);
+        assert(Number.isSafeInteger(proof.previous?.run) && proof.previous.run>0 && outcomes.has(proof.previous.outcome));
+        assert.equal(routes[device][row.id],"creator");
+      }else assert(check.outcome==="unrated" || Number.isSafeInteger(check.run) && check.run>0);
       if(check.outcome==="interaction-confirmed"){
         assert(Number.isInteger(check.ms) && check.ms>0);
         assert(["pin","mirror","creator"].includes(check.route));

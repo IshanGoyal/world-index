@@ -153,12 +153,18 @@ async function checkRelease(browser,mobile){
     await page.goto(origin+"/#arcade",{waitUntil:"domcontentloaded"});
     assert.deepEqual(await list(),expected.slice().sort(),"retired links go to the world directory");
     assert.equal(new URL(page.url()).hash,"#directory");
+    const filter=page.locator("#query");
+    await filter.fill("no-match-xx-zz-784567");
+    await page.locator("#results .empty").waitFor();
     await act(page.locator("#atlas"));
     const canvas=page.locator("#planet canvas");
     await canvas.press("ArrowRight");
     assert(await page.locator("#globeScope").isVisible());
     assert(!["","No mapped cities"].includes(await page.locator("#pinLabel").textContent()));
     await act(page.locator("#closeGlobe"));
+    assert.deepEqual(await list(),[],"globe changed the empty filtered result");
+    await filter.fill("");
+    await page.locator("#results [data-world]").first().waitFor();
     assert.deepEqual(await list(),expected.slice().sort());
     assert.equal(await lap(),null,"browsing consumed a draw");
     const random=page.locator("button#randomOriginal");
