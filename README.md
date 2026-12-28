@@ -2,9 +2,9 @@
 
 [Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/#directory) · [Device checks](review/tour-quality.md)
 
-The December 28 review cleared 65 desktop worlds and 66 touch worlds, 77 distinct destinations in all. The regular directory follows the device shuffle. **Trending 24h** covers the full index, including worlds with zero recorded opens. The arrow beside a world opens its creator’s site. A review may expire or a host may go offline.
+The December 28 review cleared 65 desktop worlds and 66 touch worlds, 77 distinct destinations in all. The directory follows the device shuffle. Switching between X views and Trending 24h keeps the same worlds and filters. A review may expire or a host may go offline.
 
-The homepage opens on a rotating globe. Choose a region, then a city to compare worlds by X views or opens in the last 24 hours. A play icon opens a world here. An arrow opens the creator’s site in a new tab. Choose **List** to search or **Tab Tour** to start a trip. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **Escape** opens search and **Resume** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. **Controls** includes the original link.
+The homepage opens on a rotating globe. Tap a city pin to start its only playable world or choose among multiple games. A play icon opens a world here. An arrow opens the creator’s site in a new tab. Choose **List** to search or **Tab Tour** to start a trip. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **List** or **Escape** returns to your search. **Resume tour** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. The directory keeps the original link available.
 
 The [source index](https://tabtourist.com/catalog.html) retains 473 catalog listings for review, including sites that cannot run inside the player. Some approved games come from separately reviewed creator submissions. The [inventory](review/coverage-20261227.csv) reconciles both sets.
 
@@ -29,7 +29,7 @@ In the detailed index, click a title to open the world in another tab. Select a 
 
 ## Trending on Tab Tourist
 
-Trending counts tour stops and clicks to open an original world over the 24 hours ending at the time shown. Repeat visits count. Privacy settings and event limits can reduce coverage. An open does not confirm gameplay. **X views** shows a separate all-time post count.
+**X views** ranks lifetime impressions on the linked X post. **Trending 24h** ranks new impressions over the last daily measurement window. A dash means no measurement is available. A measured zero means the post gained no views.
 
 ## Compare like with like
 

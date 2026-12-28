@@ -413,7 +413,6 @@ async function play(browser, mobile, results, probe = null) {
       const fixture = Object.fromEntries(stops.map(({id},i)=>[id,{
         at:Date.now()-60000, total:10000-i, day:i===0?0:i===1?42:null
       }]));
-      await page.route("**/data/trending.json", r=>r.fulfill({json:{at:Date.now()-1000,counts:{[stops[0].id]:42}}}));
       await page.route("**/data/x-views.json", r=>r.fulfill({json:fixture}), {times:1});
     }
     let started = performance.now();
@@ -445,20 +444,16 @@ async function play(browser, mobile, results, probe = null) {
         await picker.press("ArrowDown");
         await page.keyboard.press("Home");
         await page.keyboard.press("Enter");
-        assert.equal(await page.locator("#modelLabel").textContent(),"All models");
+        assert.equal(await page.locator("#modelLabel").textContent(),"Built with");
         await action(page.locator("#trending"));
         await page.locator("#results .metric").first().waitFor();
-        await page.locator("#trendSummary").filter({hasText:"UTC"}).waitFor();
-        const opens=await page.locator("#results .metric").allTextContents();
-        // This profile supplies only the five pins in HostedList's place.
-        // The public catalog excludes retired titles even from Trending.
-        const excluded=new Set(require("../src/tour-picks.js").arcade);
-        const index=require("../scripts/live-worlds.cjs").inputs().worlds.filter(w=>!excluded.has(w.id));
+        await page.locator("#results .metric").first().filter({hasText:"42"}).waitFor();
+        const changes=await page.locator("#results .metric").allTextContents();
         const visible=await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
-        assert.deepEqual(visible.sort(),index.map(w=>w.id).sort());
-        assert(opens.length===index.length && opens[0]==="42" && opens.slice(1).every(n=>n==="0"));
+        assert.deepEqual(visible.sort(),stops.map(w=>w.id).sort());
+        assert.deepEqual(changes,["42","0",...stops.slice(2).map(()=>"—")]);
         await action(picker);
-        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(opens.length));
+        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(changes.length));
         await page.keyboard.press("Escape");
         await action(page.locator("#views"));
         assert(await page.locator("#results [data-world]").count()>1);

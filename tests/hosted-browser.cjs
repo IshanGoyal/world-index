@@ -59,10 +59,24 @@ async function smoke(browser,mobile) {
   const page=await context.newPage();
   page.on("pageerror",err=>errors.push(err.message));
   const act=l=>mobile?l.tap():l.click();
+  const list=page.getByRole("button",{name:"List",exact:true});
   async function openList(){
-    await act(page.locator("#leave"));
-    await page.locator("#planet canvas").waitFor();
-    await act(page.locator("#listView"));
+    await act(list);
+    await page.locator("#directory").waitFor();
+    assert(await page.locator("#planet").isHidden());
+  }
+  async function checkPlayerHeader(){
+    const sizes=mobile?[320,375,360]:[1280];
+    for(const width of sizes){
+      if(mobile)await page.setViewportSize({width,height:780});
+      assert(await page.locator("#listView svg").isVisible());
+      assert(await page.locator("#livePrev [data-icon=previous]").isVisible());
+      assert(await page.locator("header button:visible").evaluateAll(buttons=>{
+        const rects=buttons.map(b=>b.getBoundingClientRect());
+        return rects.length===5 && rects.every((r,i)=>r.width>=44 && r.height>=44 &&
+          r.left>=0 && r.right<=innerWidth && (!i || rects[i-1].right<=r.left));
+      }),"five distinct player targets must fit at "+width+"px");
+    }
   }
   page.setDefaultTimeout(7500);
   try {
@@ -120,10 +134,13 @@ async function smoke(browser,mobile) {
       await game.waitFor();
       assert(await page.locator("#liveNext").evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
       assert.equal(calls.at(-1),new URL(a.hostedUrl).href);
-      assert.equal(await page.locator("#hostedTitle").textContent(),a.name);
-      const hint=mobile && touchIds.includes(a.id) && a.touchControls ? a.touchControls :
-        (phone(a.id)==="desktop"?"Desktop only. ":"")+a.controls;
-      assert.equal(await page.locator("#hostedHint").textContent(),hint);
+      await page.locator('#hostedScreen[aria-busy="false"]').waitFor();
+      assert.equal(await page.locator("#hosted").getAttribute("aria-label"),a.name);
+      assert.equal(await page.locator("#nowPlaying, .hostedFoot, #hostedDetails, #hostedPanel").count(),0);
+      assert(await page.locator("#hostedRecovery").isHidden());
+      assert(await page.locator("#hostedScreen").evaluate(screen=>
+        screen.clientHeight===screen.parentElement.clientHeight && screen.clientWidth===screen.parentElement.clientWidth
+      ),"the game should fill the entire player below the header");
       if(mobile && touchIds.includes(a.id) && a.landscape){
         assert.equal(await page.locator("#deviceHint").textContent(),"Rotate phone");
         assert(await page.locator("#deviceHint").isVisible());
@@ -131,8 +148,6 @@ async function smoke(browser,mobile) {
         assert(await page.locator("#deviceHint").isHidden());
         await page.setViewportSize({width:360,height:780});
       }
-      const controlName="Controls for "+a.name+(phone(a.id)==="desktop"?", desktop only":"");
-      assert(await page.getByRole("button",{name:controlName,exact:true}).isVisible());
       assert.equal(await page.locator("#hostedOriginal").getAttribute("href"),a.url);
       assert(await page.locator("#liveNext").evaluate(e=>document.activeElement===e));
       assert.equal(await page.locator("#liveTitle").textContent(),a.name);
@@ -140,7 +155,8 @@ async function smoke(browser,mobile) {
       assert.equal(await page.locator("#player").getAttribute("data-world"),a.id);
       if(!mobile)await game.hover();
       await act(game);
-      assert.equal(await game.textContent(),"1");
+      await game.filter({hasText:"1"}).waitFor();
+      assert.equal(await game.textContent(),"1",a.name);
       assert.equal(context.pages().length,1);
       const shortcut=page.locator("#touchGames");
       const showShortcut=mobile && phone(a.id)==="desktop";
@@ -151,10 +167,9 @@ async function smoke(browser,mobile) {
         await page.setViewportSize({width:320,height:568});
         assert(await shortcut.evaluate(b=>{
           const rect=b.getBoundingClientRect();
-          const other=document.getElementById("hostedDetails").getBoundingClientRect();
-          return rect.height>=44 && rect.right<=innerWidth && other.right<=rect.left &&
+          return rect.height>=44 && rect.right<=innerWidth && rect.left>=0 && rect.bottom<=innerHeight &&
             b.parentElement.scrollWidth<=b.parentElement.clientWidth;
-        }),"shortcut must fit beside Controls");
+        }),"touch shortcut must fit in the player");
         await act(shortcut);
         assert.equal(await query.inputValue(),"");
         assert.deepEqual(await rows(),picks.touch);
@@ -169,20 +184,8 @@ async function smoke(browser,mobile) {
         await act(page.locator("#tourView"));
         await page.setViewportSize({width:360,height:780});
       }
-      if(i===0){
-        const frameRect=await page.locator("#hostedScreen").boundingBox();
-        assert(await page.locator("#hostedPanel").isHidden());
-        await act(page.locator("#hostedDetails"));
-        assert.deepEqual(await page.locator("#hostedScreen").boundingBox(),frameRect);
-        // Give Chromium a pointer move over the newly painted panel. The
-        // previous hit target here was the cross-origin game underneath.
-        if(!mobile)await page.locator("#hostedRetry").hover();
-        await act(page.locator("#hostedRetry"));
-        await game.filter({hasText:"Play"}).waitFor();
-        assert.equal(await page.locator("#hostedScreen iframe").count(),1);
-      }
       if(!mobile && i===0){
-        await page.locator("#hostedDetails").focus();
+        await page.locator("#liveNext").focus();
         await page.keyboard.press("Escape");
       } else await openList();
       await page.locator("#directory").waitFor();
@@ -196,8 +199,45 @@ async function smoke(browser,mobile) {
       await act(listed?tile:page.locator("#tourView"));
       await game.waitFor();
       assert.equal(calls.length,prior,"Resume reloaded a creator");
-      if(i>0)assert.equal(await game.textContent(),"1");
+      assert.equal(await game.textContent(),"1");
+      // A failed launch removes this game from the session’s automatic picks.
+      if(i===active.length-1){
+        const frameRect=await page.locator("#hostedScreen").boundingBox();
+        await page.locator("#hostedScreen > iframe:visible").dispatchEvent("error");
+        await page.locator("#hostedRecovery").waitFor();
+        assert(await page.locator("#hostedOriginal").isVisible());
+        assert.deepEqual(await page.locator("#hostedScreen").boundingBox(),frameRect);
+        if(!mobile)await page.locator("#hostedRetry").hover();
+        await act(page.locator("#hostedRetry"));
+        assert(await page.locator("#hostedRecovery").isHidden());
+        await game.filter({hasText:"Play"}).waitFor();
+        assert.equal(await page.locator("#hostedScreen iframe").count(),1);
+      }
+      if(i===0)await checkPlayerHeader();
       await openList();
+      if(i===0){
+        assert.equal(await query.inputValue(),a.name);
+        await act(page.locator("#source"));
+        await act(page.locator("#tourView"));
+        if(mobile)await openList();
+        else await list.press("Enter");
+        assert.equal(await page.locator("#source").getAttribute("aria-pressed"),"true");
+        assert.equal(await query.inputValue(),a.name);
+        await act(page.locator("#source"));
+        await query.fill("");
+        const scroll=page.locator("#scroll");
+        const top=await scroll.evaluate(el=>{el.scrollTop=150;return el.scrollTop;});
+        assert(top>0);
+        await act(page.locator("#tourView"));
+        await openList();
+        assert.equal(await scroll.evaluate(el=>el.scrollTop),top);
+        await act(page.locator("#tourView"));
+        await act(page.locator("#leave"));
+        await page.locator("#planet canvas").waitFor();
+        await openList();
+        assert.equal(await scroll.evaluate(el=>el.scrollTop),top);
+        assert.equal(calls.length,prior,"List and globe must keep the active game mounted");
+      }
       assert.equal(await stamps(),saved);
     }
     assert.equal(checkedShortcut,mobile && active.some(a=>phone(a.id)==="desktop"));

@@ -32,12 +32,21 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
     const id=post(w.post_url);
     if(id)targets.set(id,w.post_url);
   }
+  // Collect the pairs nearest to expiry before new or already overdue baselines.
+  const started=clock();
+  const deadline=([id])=>{
+    const last=known.get(id)?.at;
+    return last && started-last<=day+tolerance ? last+day+tolerance : Number.MAX_SAFE_INTEGER;
+  };
   const due=Array.from(targets).filter(([id])=>{
     const last=known.get(id)?.at;
-    return !last || clock()-last>=day-tolerance;
-  });
+    return !last || started-last>=day-tolerance;
+  }).sort((a,b)=>deadline(a)-deadline(b));
   let updated=0, failures=0, stopped=false;
   for(const [id,url] of due){
+    // Reserve time to validate and publish partial results before the 18 minute
+    // runner timeout. A later pass will skip all successfully measured posts.
+    if(clock()-started>=15*60000){stopped=true;break;}
     await pause(650);
     const total=await fetchCount(url).catch(()=>null);
     if(total===limited){stopped=true;break;}

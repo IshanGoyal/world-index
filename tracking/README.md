@@ -4,13 +4,13 @@ Each directory row uses the public view count of one verified X post. Two worlds
 
 ## Production
 
-[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 19:47 UTC. Recovery passes at 20:11 and 20:42 UTC skip recent samples. The workflow also runs after the collector or verified mappings change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. Public post lookups through FxTwitter need no account cookies. A rate limit stops collection and a partial run retains previously known totals.
+[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 22:47 UTC. Recovery passes at 23:07 and 23:26 UTC skip recent samples. If a reading misses the comparison window, it becomes a fresh baseline for the next day. Each pass prioritizes comparisons about to expire and saves partial results before the runner times out. The workflow also runs after the collector or verified mappings change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. Public post lookups through FxTwitter need no account cookies. A rate limit stops collection and a partial run retains previously known totals.
 
 The writer updates only [views.json](https://github.com/IshanGoyal/world-index/blob/x-views/views.json) on the x-views branch. Its Git history preserves previous readings. The branch is excluded from Vercel deployments. [The public endpoint](https://tabtourist.com/api/x-views) validates and caches the file. The directory polls for updates and keeps its last readings during outages. New visitors can fall back to the snapshot bundled with the release.
 
 Trending ranks new X views in the 24 hours ending at the latest observation. Older posts need two observations of the same post 24 hours apart, with a 30-minute tolerance for scheduling and batch timing. Repeated counts give a measured zero. A decrease, missed comparison, or latest observation older than 24.5 hours leaves the daily field empty.
 
-For a post published during that 24-hour window, all views measured at the observation fall inside the window. The endpoint and bundled fallback use the X post ID to verify publication time and count the observed views since publication. The stored observations stay unchanged. Untimed exports never qualify. Trending excludes unknown changes, and X views always shows all-time totals.
+For a post published during that 24-hour window, all views measured at the observation fall inside the window. The endpoint and bundled fallback use the X post ID to verify publication time and count the observed views since publication. The stored observations stay unchanged. Untimed exports never qualify. Trending places unmeasured worlds after measured ones. X views shows all-time totals.
 
 ## Adding coverage
 
