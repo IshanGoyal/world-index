@@ -471,9 +471,7 @@ const HostedPlayer = (() => {
         if (wrapper !== box || frameLoaded) return;
         hooks.status?.(active.id,"slow");
         timer=setTimeout(()=>{
-          // A pending asset can delay load even while the game accepts input.
-          // Only a failed launch should remove this world from the tour.
-          if(wrapper===box && !frameLoaded && active)hooks.status?.(active.id,"timeout");
+          if(wrapper===box && !frameLoaded && active)hooks.status?.(active.id,"error");
         },10100);
         loader.setAttribute("data-slow","true");
         $("hostedMore").textContent = "Still loading";
@@ -536,6 +534,7 @@ const HostedPlayer = (() => {
     });
     return {start, renew, close:leave, collapse:()=>expand(false), prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
       get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
+      get framePending(){return !!wrapper && !frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};
   }
 

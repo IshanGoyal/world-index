@@ -59,6 +59,9 @@
           // Retrying an embed is a new foreground request. Discard a pin
           // still preparing behind it and retain the same reserved ID.
           if(status==="retry" && hosted.open && active?.id===id)player.park();
+          // Failed launches tear down their frame. A pending frame can already
+          // accept input while a slow asset delays its load event.
+          if(status==="error" && hosted.framePending)status="timeout";
           if(status==="error")launchError(id);
           window.TourStats?.creatorStatus?.(id,status);
         },

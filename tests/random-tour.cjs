@@ -962,9 +962,12 @@ test("a late creator stays in the automatic trip after loading or Retry",async()
   const id=creators.find(a=>!a.mirrorOnly).id;
   const desktop={[pins[0]]:"pin",[pins[1]]:"pin",[id]:"creator"};
   for(const retry of [false,true]){
-    const {$,mounted,fire}=shell(id,undefined,false,0,{desktop,touch:{}});
+    const {$,mounted,fire,window}=shell(id,undefined,false,0,{desktop,touch:{}});
+    const events=[];
+    window.TourStats={creatorStatus:(world,status)=>events.push([world,status])};
     fire(1900);
     fire(10100);
+    assert.deepEqual(events,[[id,"slow"],[id,"timeout"]]);
     if(retry)$("hostedRetry").onclick();
     await mounted();
     const stops=[];
@@ -980,8 +983,11 @@ test("a late creator stays in the automatic trip after loading or Retry",async()
 test("a failed creator drops out of the remaining automatic trip", async()=>{
   const id=creators[0].id;
   const desktop={[pins[0]]:"pin",[pins[1]]:"pin",[id]:"creator"};
-  const {$,mounted}=shell(id,undefined,false,0,{desktop,touch:{}});
+  const {$,mounted,window}=shell(id,undefined,false,0,{desktop,touch:{}});
+  const events=[];
+  window.TourStats={creatorStatus:(world,status)=>events.push([world,status])};
   $("hostedScreen").children[0].events.error();
+  assert.deepEqual(events,[[id,"error"]]);
   for(let i=0;i<6;i++){
     $("liveNext").onclick();
     assert.notEqual($("player").dataset.world,id);

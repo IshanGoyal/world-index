@@ -139,15 +139,14 @@ async function checkRelease(browser,mobile){
   try {
     await isolate(context,false,false);
     const page=await context.newPage();
-    const timeout=6000;
-    page.setDefaultTimeout(timeout);
+    page.setDefaultTimeout(6000);
     await page.addInitScript(now=>{if(self===top)Date.now=()=>now;},snapshot);
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
     const act=(el,options)=>mobile?el.tap(options):el.click(options);
     async function checkCreator(id,stop){
-      const deadline=performance.now()+timeout;
+      const deadline=performance.now()+6000;
       const remaining=()=>Math.max(1,Math.ceil(deadline-performance.now()));
       const matches=frame=>targets.get(frame.url())===id && frame.parentFrame()?.parentFrame()===page.mainFrame();
       let stage="load", frame;
