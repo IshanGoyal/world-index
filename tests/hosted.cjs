@@ -673,6 +673,8 @@ test("in-page receipts are tied to a reviewed identity, device, source and contr
   for(const game of matches){
     const receipt=game.mirrorOnly?require("../review/potku-controls.json"):reviews.worlds[game.id];
     assert(receipt);
+    assert.equal(game.checked,receipt.checked ?? reviews.checked);
+    assert.equal(game.proof.date,game.checked);
     const devices=["desktop","touch"].filter(device=>receipt[device]);
     const checks=require("../data/interaction-checks.json").find(r=>r.id===game.id);
     if(game.mirrorOnly){

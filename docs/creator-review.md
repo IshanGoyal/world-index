@@ -22,6 +22,16 @@ Read the `INTAKE` lines or the seven-day JSONL artifacts. The output uses input 
 - `dns`, `timeout` and `inconclusive` need another attempt or an independent check. A menu or `scene-only` result leaves the controls unverified.
 - `control-confirmed` records a title-specific response in a visible scene. Inspect it before review. The job never publishes games or changes rotation eligibility.
 
+## December 28 intake
+
+All ten creator sites returned HTTP 200 on [desktop and touch](https://github.com/IshanGoyal/world-index/actions/runs/52370545937). The [embedded review](https://github.com/IshanGoyal/world-index/actions/runs/52371033282) found that Space Atlas, Hokkaido Snow Rush and CYBERSWING refused frames. Their original links remain available. Intertidal and 落花归枝 required WebGPU, Sofia City hit a graphics error on desktop and asked for desktop on touch, and Semarang Quest stopped at nickname entry. [Mumbai in 3D](https://github.com/IshanGoyal/world-index/actions/runs/52371809799) showed the intro but lost the frame before driving on both profiles.
+
+[Nashta Knockout](https://github.com/IshanGoyal/world-index/actions/runs/52372645080) qualified for desktop. In a Practice round, move toward the CPU with D and press J, then retreat with A. Vada Pav moved across the plate, struck Samosa and backed away. The CPU heat meter rose from 0 to 6 degrees.
+
+[Wings of Tide](https://github.com/IshanGoyal/world-index/actions/runs/52371809799) qualified for desktop and touch. Start a race, press Space and steer right with D. Pause with Escape and resume. The HUD showed BOOST and the charge meter dropped. The pause panel opened and the race clock advanced again on resume. Start a race, tap Boost and steer right. Pause and resume. The right arrow lit up, BOOST appeared and the charge meter fell. The race continued after Resume.
+
+On touch, Nashta Knockout reached the fight and responded to Pause and Keep Fighting. The sampled frames did not establish a successful player attack or jump. Keep the touch route out of rotation pending a clearer demonstration.
+
 ## December 27 intake
 
 [Ravine](https://github.com/IshanGoyal/world-index/actions/runs/52244522241) returned HTTP 200 on both profiles. Desktop automation reached the loader and touch reached the desktop requirement. On a WebGPU desktop, Enter scene opened the rainforest on the creator site, W moved the camera through the foliage and Escape opened the pause menu. The site requires a keyboard and mouse. In the Tab Tourist preview, the embedded page reached Enter scene and Escape exposed Resume, but the game view stayed blank. Keep the original desktop launch and exclude both profiles from shuffle.

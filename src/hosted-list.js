@@ -5040,6 +5040,47 @@ const HostedList = [
       "window": "In-page controls"
     },
     "touchControls": "Tap Solo and drag the left joystick to move. Tap Bike to ride or Fly to take off."
+  },
+  {
+    "id": "bc8d6705e28c",
+    "name": "Nashta Knockout",
+    "maker": "snktcodes",
+    "url": "https://games.snktcodes.com/nashta-knockout/",
+    "hostedUrl": "https://games.snktcodes.com/nashta-knockout/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Choose Practice, select both snacks and a stage, then Fight. Move with A and D and press J to attack.",
+    "creatorSource": "https://x.com/snktcodes/status/2137209697837134271",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52372645080/job/161992553920",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "d9048668401b",
+    "name": "Wings of Tide",
+    "maker": "vib3coded",
+    "url": "https://wings-of-tide.pages.dev/",
+    "hostedUrl": "https://wings-of-tide.pages.dev/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Select Start Race. Steer with A and D, press Space to boost, hold S to drift and use X for tricks.",
+    "creatorSource": "https://x.com/vib3coded/status/2137580914502684880",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52371809799/job/161989663796",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Start Race. Steer with the arrows, tap the double arrow to boost and hold the down arrow to drift."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

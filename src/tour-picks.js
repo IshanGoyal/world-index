@@ -64,7 +64,9 @@ const TourPicks = {
     "581f74d3f631",
     "5bbfcce0c351",
     "e1aa32ca10ed",
-    "50b9a7c1a680"
+    "50b9a7c1a680",
+    "bc8d6705e28c",
+    "d9048668401b"
   ],
   "touch": [
     "91d6ec148314",
@@ -131,7 +133,8 @@ const TourPicks = {
     "5bbfcce0c351",
     "11d1db505540",
     "e1aa32ca10ed",
-    "50b9a7c1a680"
+    "50b9a7c1a680",
+    "d9048668401b"
   ],
   "arcade": [
     "78c8183ba14d",

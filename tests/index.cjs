@@ -51,9 +51,9 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 209, post: 225, showcase: 32 });
-assert.equal(summary.total, 466);
-assert.equal(summary.openSource, 123);
+assert.deepEqual(summary.byEvidence, { repo: 211, post: 233, showcase: 32 });
+assert.equal(summary.total, 476);
+assert.equal(summary.openSource, 125);
 const licensed = orig.find((w) => w.license);
 for (const override of [
   { maker: "" },
@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 194,
+  phone: 198,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -945,8 +945,8 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 182);
-assert.equal(geo.unmapped.length, 189);
+assert.equal(geo.places.length, 185);
+assert.equal(geo.unmapped.length, 195);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
@@ -979,9 +979,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "277 of 466 worlds mapped · 182 places");
+assert.equal(elements.mapTotals.textContent, "281 of 476 worlds mapped · 185 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "189 unmapped");
+assert.equal(elements.unplaced.textContent, "195 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -1096,7 +1096,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 209);
+assert.equal(latest.length, 10);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1120,6 +1120,16 @@ for (const [id, status] of [
   ["e1aa32ca10ed","2137058397446906044"],
   ["e47ebf8f04ed","2137245136199299261"],
   ["50b9a7c1a680","2137232069067776314"],
+  ["743f723ec069","2137002722973171827"],
+  ["630f6f245fd2","2137155506187952407"],
+  ["bc8d6705e28c","2137209697837134271"],
+  ["901e8ac1ff90","2137495909508558906"],
+  ["863dd66df377","2137290510171537578"],
+  ["d9048668401b","2137580914502684880"],
+  ["898595f3a873","2137152995611869535"],
+  ["8e049b226deb","2137130755260289415"],
+  ["c00dc1b7f603","2136873907995148299"],
+  ["51c53c2b8aef","2137509490672992524"],
 ]) {
   const w = worlds.find(row => row.id === id);
   assert(w?.post.endsWith("/status/" + status), id);
@@ -1148,6 +1158,16 @@ for (const [id, status] of [
     ["e1aa32ca10ed",["desktop","touch"]],
     ["e47ebf8f04ed",[]],
     ["50b9a7c1a680",["desktop","touch"]],
+    ["743f723ec069",[]],
+    ["630f6f245fd2",[]],
+    ["bc8d6705e28c",["desktop"]],
+    ["901e8ac1ff90",[]],
+    ["863dd66df377",[]],
+    ["d9048668401b",["desktop","touch"]],
+    ["898595f3a873",[]],
+    ["8e049b226deb",[]],
+    ["c00dc1b7f603",[]],
+    ["51c53c2b8aef",[]],
   ]) {
     const item = orig.find(w => w.id === id);
     assert.deepEqual(published.filter(w => w.id === id), [item]);

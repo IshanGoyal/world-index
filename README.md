@@ -2,11 +2,11 @@
 
 [Start a random trip](https://tabtourist.com/#play) · [Browse playable worlds](https://tabtourist.com/#directory) · [Device checks](review/tour-quality.md)
 
-The December 27 review cleared 63 desktop worlds and 65 touch worlds, 75 distinct destinations in all. The regular directory follows the device shuffle. **Trending 24h** covers the full index, including worlds with zero recorded opens. The arrow beside a world opens its creator’s site. A review may expire or a host may go offline.
+The December 28 review cleared 65 desktop worlds and 66 touch worlds, 77 distinct destinations in all. The regular directory follows the device shuffle. **Trending 24h** covers the full index, including worlds with zero recorded opens. The arrow beside a world opens its creator’s site. A review may expire or a host may go offline.
 
 The homepage starts a world immediately. If a search or collection has no mapped cities, the globe shows all mapped worlds available on your device. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **Escape** opens search and **Resume** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. **Controls** includes the original link.
 
-The [source index](https://tabtourist.com/catalog.html) retains 463 catalog listings for review, including sites that cannot run inside the player. Some approved games come from separately reviewed creator submissions. The [inventory](review/coverage-20261227.csv) reconciles both sets.
+The [source index](https://tabtourist.com/catalog.html) retains 473 catalog listings for review, including sites that cannot run inside the player. Some approved games come from separately reviewed creator submissions. The [inventory](review/coverage-20261227.csv) reconciles both sets.
 
 ## Find a world from the part you remember
 
@@ -14,16 +14,16 @@ Try [Golden Gate Bridge](https://tabtourist.com/catalog.html#q=Golden+Gate+Bridg
 
 ## What gets listed
 
-Each world has a creator credit and a public link to the project. The December 27, 2026 UTC index includes 209 worlds with project repositories, 222 more with creator posts and 32 more with project showcases. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
+Each world has a creator credit and a public link to the project. The December 28, 2026 UTC index includes 211 worlds with project repositories, 230 more with creator posts and 32 more with project showcases. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
 
-In the detailed index, click a title to open the world in another tab. Select a creator’s name to inspect the source, controls and measurements. The **Open source** filter shows 123 worlds with a documented code license. The license may cover only the code.
+In the detailed index, click a title to open the world in another tab. Select a creator’s name to inspect the source, controls and measurements. The **Open source** filter shows 125 worlds with a documented code license. The license may cover only the code.
 
 ## Find a world
 
 - Type [london biek](https://tabtourist.com/catalog.html#q=london+biek). Best match finds Boris Bikes and shows the spelling correction.
 - Try [Koenji](https://tabtourist.com/catalog.html#q=Koenji), [東京](https://tabtourist.com/catalog.html#q=%E6%9D%B1%E4%BA%AC) or [Jared Friedman](https://tabtourist.com/catalog.html#q=Jared+Friedman). Paste the URL of a game, a project repository or a creator post to find the listing.
 - Press `/` to focus search. Press Enter to open the first result. Copy the address to share a query, sort order and filters. The player's Share button copies a direct link like [Night Patrol](https://tabtourist.com/night-patrol) or opens the device’s share sheet.
-- Choose the sparkle beside Open source to filter by model. The [176 credited worlds](https://tabtourist.com/catalog.html#model=known) name Claude, GPT, Gemini or a combination in the project records. A dash in Model means the model family is unknown.
+- Choose the sparkle beside Open source to filter by model. The [181 credited worlds](https://tabtourist.com/catalog.html#model=known) name Claude, GPT, Gemini or a combination in the project records. A dash in Model means the model family is unknown.
 
 [Search](src/search.js) builds a small inverted index in the browser. It gives more weight to names and places than descriptions, expands the last word as you type and tries bounded spelling corrections when nothing matches. The design draws on [Boil the Ocean’s search](https://github.com/IshanGoyal/bto/blob/7bdbbcca9ced75926cba8143cda0891497e124b0/server/search.ts) and [turbopuffer’s full-text search](https://turbopuffer.com/docs/fts). It needs no search server or model.
 

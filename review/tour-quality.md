@@ -1,8 +1,8 @@
 # Tab Tourist quality review
 
-On December 27, 2026, **63 desktop worlds and 65 touch worlds** qualify for random travel. There are 53 shared, 10 desktop-only and 12 touch-only. At release the two lists contain 75 distinct destinations. The release removes retired Arcade titles from public listings and the player.
+On December 28, 2026, **65 desktop worlds and 66 touch worlds** qualify for random travel. There are 54 shared, 11 desktop-only and 12 touch-only. At release the two lists contain 77 distinct destinations. Retired Arcade titles remain out of public listings and the player.
 
-The [inventory by ID](coverage-20261227.csv) reconciles 558 records. It includes 75 tour worlds, 73 retired records and 410 other listings. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+The [inventory by ID](coverage-20261227.csv) reconciles 568 records. It includes 77 tour worlds, 73 retired records and 418 other listings. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
 
 ## Alternate delivery
 
@@ -40,6 +40,8 @@ Editorial scores are informational. Every approved world with a matching device 
 
 | Title | Collection | Desktop /100 | Touch /100 | Review notes |
 | --- | --- | --- | --- | --- |
+| [Nashta Knockout](https://tabtourist.com/#world=bc8d6705e28c) | Worlds | — · Tour | — · Unverified | Vada Pav moved across the plate, struck Samosa and backed away. The CPU heat meter rose from 0 to 6 degrees. |
+| [Wings of Tide](https://tabtourist.com/#world=d9048668401b) | Worlds | — · Tour | — · Tour | The HUD showed BOOST and the charge meter dropped. The pause panel opened and the race clock advanced again on resume. |
 | [UCLA Campus World](https://tabtourist.com/#world=0edb36d819f1) | Worlds | 72 · Tour | 72 · Tour | Keyboard or mouse — The map destinations or navigation controls appeared. |
 | [Penn State Simulator](https://tabtourist.com/#world=8d4664dc526e) | Worlds | 44 · Unverified | 60 · Tour | Touch — The map destinations or navigation controls appeared. |
 | [Digital Gallery](https://tabtourist.com/#world=7da681e56ba3) | Worlds | 60 · Tour | 60 · Tour | Keyboard or mouse — The stationary viewpoint moved 2.273 scene units and returned to within 0.779 of its start. Touch — The view turned 35 degrees from rest and reversed 35 degrees while the page stayed fixed. |
