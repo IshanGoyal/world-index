@@ -164,6 +164,7 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   const window={...node(),navigator:{webdriver:true},matchMedia:q=>({matches:coarse && q==="(pointer: coarse)"})};
   const requests=[];
   if(profile){
+    if(profile.readings)window.fetch=async()=>({ok:true,json:async()=>profile.readings});
     Object.assign(window.navigator,{hardwareConcurrency:profile.memory,deviceMemory:profile.memory,
       connection:{saveData:!!profile.saveData,effectiveType:profile.network}});
     window.matchMedia=query=>({matches:query.includes(profile.device==="touch"?"pointer: coarse":"pointer: fine")});
@@ -193,6 +194,7 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
     fetch:async(_url,{signal})=>{
       if(renewal&&_url==="/api/renewals")return new Response(JSON.stringify(renewal.data));
+      if(_url==="/data/x-views.json" && profile?.readings)return window.fetch();
       if(profile)await new Promise(finish=>requests.push({finish,signal}));
       return {ok:true,arrayBuffer:async()=>data};
     },
@@ -392,11 +394,13 @@ test("directory shows one list and combines search with model and license filter
   $("model").onclick();
   assert.equal($("modelMenu").hidden,false);
   const choices=$("modelMenu").querySelectorAll("button");
-  choices.find(item=>item.value==="gemini").onclick();
-  assert.equal($("modelLabel").textContent,"Gemini");
-  assert.equal($("modelMenu").hidden,true);
-  assert.match($("results").innerHTML,/No matching/);
-  $("model").onclick();
+  const gemini=choices.find(item=>item.value==="gemini");
+  assert.equal(choices[0].dataset.count,"1");
+  assert.equal(gemini.dataset.count,"0");
+  assert.equal(gemini.getAttribute("aria-disabled"),"true");
+  gemini.onclick();
+  assert.equal($("modelMenu").hidden,false);
+  assert.match($("results").innerHTML,/Bogotown/);
   choices[0].onclick();
   assert.equal($("modelLabel").textContent,"All models");
   assert.match($("results").innerHTML,/Bogotown/);
@@ -404,6 +408,29 @@ test("directory shows one list and combines search with model and license filter
   assert.doesNotMatch($("results").innerHTML,/Bogotown|all-time/i);
   $("views").onclick();
   assert.match($("results").innerHTML,/Bogotown/);
+});
+
+test("views arriving mid-scroll wait for the top, rank ties equally and leave missing counts unranked",async()=>{
+  const readings=Object.fromEntries(pins.slice(0,3).map((id,i)=>
+    [id,{at:now,total:i===2?0:80,day:i===2?null:0}]));
+  const {$}=shell(null,undefined,{device:"desktop",random:()=>0,readings});
+  const initial=$("results").innerHTML;
+  $("scroll").scrollTop=100;
+  await tick(0);
+  assert.equal($("results").innerHTML,initial);
+  $("scroll").scrollTop=0;
+  $("scroll").events.scroll();
+  const html=$("results").innerHTML;
+  const ranks=[...html.matchAll(/class="rank">([^<]*)</g)].map(m=>m[1]);
+  assert.deepEqual(ranks.slice(0,4),["1.","1.","3.",""]);
+  assert.match(html,/class="metric"[^>]*>0</);
+  assert.match(html,/aria-label="X views unavailable">—</);
+  $("trending").onclick();
+  $("model").onclick();
+  const options=$("modelMenu").querySelectorAll("button");
+  assert.equal(options[0].dataset.count,"2");
+  assert.equal(($("results").innerHTML.match(/class="metric"[^>]*>0</g)||[]).length,2);
+  assert.match($("status").textContent,/2 worlds · Updated/);
 });
 
 test("Tab from an empty home search opens exactly one world without intercepting modified keys",()=>{
