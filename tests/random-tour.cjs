@@ -213,8 +213,6 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     fetch:async(_url,{signal})=>{
       if(profile?.rankings && Object.hasOwn(profile.rankings,_url))return Response.json(profile.rankings[_url]);
       if(renewal&&_url==="/api/renewals")return new Response(JSON.stringify(renewal.data));
-      if(_url==="/data/trending.json" && profile?.readings)
-        return {ok:true,json:async()=>({at:now,counts:{[pins[0]]:17}})};
       if(_url==="/data/x-views.json" && profile?.readings)return window.fetch();
       if(profile)await new Promise(finish=>requests.push({finish,signal}));
       return {ok:true,arrayBuffer:async()=>data};
@@ -353,7 +351,7 @@ test("a creator switch keeps one dialog, rejects late events and never resumes t
     assert.equal($("player").dataset.world,id);
     assert.equal(screen.children.length,1);
     assert.equal(screen["aria-busy"],"true");
-    assert.equal($("hostedTitle").textContent,creators.find(c=>c.id===id).name);
+    assert.equal($("hosted").getAttribute("aria-label"),creators.find(c=>c.id===id).name);
   }
   select(two.id);
   assert.equal(focuses,1,"do not refocus the outgoing game");
@@ -411,8 +409,10 @@ test("home parks the tour until a visitor chooses to play",()=>{
 
 test("city panels show only meaningful comparisons, retaining measured zeroes and accessible launch actions",async()=>{
   const {$}=shell("globe",undefined,{device:"desktop",random:()=>.5,rankings:{
-    "/data/x-views.json":{"5a7bf1eb690e":{total:1234567}},
-    "/data/trending.json":{at:now-3600000,counts:{fadf3be5590b:7}}
+    "/data/x-views.json":{
+      "5a7bf1eb690e":{at:now,total:1234567,day:0},
+      "fadf3be5590b":{at:now,total:128,day:7}
+    }
   }});
   await tick(0);
   const picker=$("cities"), rows=$("cityRows");
@@ -431,15 +431,17 @@ test("city panels show only meaningful comparisons, retaining measured zeroes an
   assert.equal($("citySort").hidden,false);
   assert.equal($("cityViews")["aria-pressed"],"true");
   assert.match(rows.innerHTML,/^<a [^>]*data-world="5a7bf1eb690e"/);
-  assert.match(rows.innerHTML,/>1,234,567</);
-  assert.match(rows.innerHTML,/aria-label="No X measurement available"/);
-  assert.doesNotMatch(rows.innerHTML,/[·•—]|>0<|United States/);
+  assert.match(rows.innerHTML,/>1.23M</);
+  assert.match(rows.innerHTML,/aria-label="1,234,567 X post views/);
+  assert.match(rows.innerHTML,/aria-label="No X measurement available">—</);
+  assert.doesNotMatch(rows.innerHTML,/>0<|United States/);
   assert.match(rows.innerHTML,/<span class="srOnly">Play here<\/span>/);
   assert.match(rows.innerHTML,/<span class="srOnly">Open creator site in a new tab<\/span>/);
-  $("cityOpens").onclick();
-  assert.equal($("cityOpens")["aria-pressed"],"true");
+  $("cityTrending").onclick();
+  assert.equal($("cityTrending")["aria-pressed"],"true");
   assert.match(rows.innerHTML,/^<button [^>]*data-world="fadf3be5590b"/);
   assert.match(rows.innerHTML,/>7</);
+  assert.match(rows.innerHTML,/aria-label="No 24h X measurement available">—</);
   assert.match(rows.innerHTML,/>0</);
   for(const name of ["Oakland, United States","Taipei, Taiwan"]){
     choose(name);
@@ -680,6 +682,73 @@ test("globe zooms both ways with trackpad scroll and two-finger pinch",()=>{
   assert($("cityMenu").hidden);
 });
 
+test("a city pin launches the only playable world on tap or Enter, respecting the device",()=>{
+  const game=creators.find(a=>a.name==="Bogotown");
+  assert(game);
+  for(const action of ["tap","Enter","unsupported"]){
+    const passes={desktop:{[game.id]:"creator"},touch:action==="unsupported"?{}:{[game.id]:"creator"}};
+    const {$}=shell("globe",undefined,action!=="Enter",undefined,passes);
+    const canvas=$("planet").querySelector("canvas");
+    const press=key=>canvas.onkeydown({key,preventDefault(){}});
+    const index=$("cities").children.findIndex(o=>o.text.startsWith("Bogotá,"));
+    assert(index>0);
+    for(let i=0;i<index;i++)press("ArrowRight");
+    assert.equal($("player").dataset.world,undefined);
+    if(action==="Enter")press("Enter");
+    else{
+      press("+");press("+");press("+");
+      const time=performance.now()+800;
+      canvas.frame(time);
+      const e={pointerId:1,button:0,clientX:320,clientY:320,pointerType:"touch",timeStamp:time};
+      canvas.onpointerdown(e);
+      canvas.onpointerup({...e,type:"pointerup"});
+    }
+    if(action==="unsupported"){
+      assert.equal($("player").dataset.world,undefined);
+      assert.match($("cityRows").innerHTML,/^<a /);
+    }else{
+      assert.equal($("player").dataset.world,game.id);
+      assert($("directory").hidden && $("cityMenu").hidden);
+    }
+  }
+});
+
+test("switching between X totals and 24h changes only reorders the same filtered worlds",async()=>{
+  const [first,second,stale]=pins;
+  const readings={
+    [first]:{at:now,total:2400000,day:0},
+    [second]:{at:now,total:3221,day:91},
+    [stale]:{at:now-26*3600000,total:5555,day:200}
+  };
+  const {$}=shell(null,undefined,{device:"desktop",random:()=>.5,rankings:{
+    "/data/x-views.json":readings,
+    "/data/trending.json":{at:now,counts:{[first]:999}}
+  }});
+  $("listView").onclick();
+  await tick(0);
+  const listed=()=>[...$("results").innerHTML.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]);
+  const total=listed();
+  assert.equal(total[0],first);
+  assert.match($("results").innerHTML,/>2.4M</);
+  $("trending").onclick();
+  assert.deepEqual(listed().slice(0,2),[second,first]);
+  assert.deepEqual(listed().sort(),total.sort());
+  assert.match($("results").innerHTML,/>91</);
+  assert.match($("results").innerHTML,/>0</);
+  assert.doesNotMatch($("results").innerHTML,/>999<|>200</);
+  assert($("trendSummary").hidden);
+  $("query").value="Bogotown";
+  $("query").oninput();
+  $("source").onclick();
+  const filtered=listed();
+  assert(filtered.length);
+  assert.equal($("trendSummary").hidden,false);
+  assert.match($("trendSummary").textContent,/Waiting for fresh X/);
+  $("views").onclick();
+  assert.deepEqual(listed().sort(),filtered.sort());
+  assert($("trendSummary").hidden);
+});
+
 test("city choices respect device checks and preserve the globe for creator links",()=>{
   for(const touch of [false,true]){
     const evidence=require("../src/device-passes.js");
@@ -726,7 +795,7 @@ test("directory shows one list and combines search with model and license filter
   $("source").onclick();
   assert.match($("results").innerHTML,/Bogotown/);
   assert.doesNotMatch($("results").innerHTML,/Claude|Open source/);
-  assert.match($("results").innerHTML,/Julián Núñez/);
+  assert.match($("results").innerHTML,/<span class="where">Bogotá<\/span><span class="sep">·<\/span>Julián Núñez/);
   $("model").onclick();
   assert.equal($("modelMenu").hidden,false);
   const choices=$("modelMenu").querySelectorAll("button");
@@ -738,7 +807,7 @@ test("directory shows one list and combines search with model and license filter
   assert.equal($("modelMenu").hidden,false);
   assert.match($("results").innerHTML,/Bogotown/);
   choices[0].onclick();
-  assert.equal($("modelLabel").textContent,"All models");
+  assert.equal($("modelLabel").textContent,"Built with");
   assert.match($("results").innerHTML,/Bogotown/);
   $("trending").onclick();
   assert.match($("results").innerHTML,/Bogotown/);
@@ -760,15 +829,13 @@ test("views arriving mid-scroll wait for the top, rank ties equally and leave mi
   const ranks=[...html.matchAll(/class="rank">([^<]*)</g)].map(m=>m[1]);
   assert.deepEqual(ranks.slice(0,4),["1","1","3",""]);
   assert.match(html,/class="metric"[^>]*>0</);
-  assert.match(html,/aria-label="No X measurement available"></);
+  assert.match(html,/aria-label="No X measurement available">—</);
   $("trending").onclick();
   $("model").onclick();
   const options=$("modelMenu").querySelectorAll("button");
-  const count=Number(options[0].dataset.count);
-  assert(count>=450);
-  assert.equal(($("results").innerHTML.match(/class="metric"[^>]*>0</g)||[]).length,count-1);
-  assert.match($("results").innerHTML,/class="metric"[^>]*>17</);
-  assert.match($("status").textContent,/worlds, Opens/);
+  assert.equal(Number(options[0].dataset.count),ranks.length);
+  assert.equal(($("results").innerHTML.match(/class="metric"[^>]*>0</g)||[]).length,2);
+  assert.match($("status").textContent,/New X views/);
 });
 
 test("Tab from an empty home search opens exactly one world without intercepting modified keys",()=>{

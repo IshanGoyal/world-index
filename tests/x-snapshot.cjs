@@ -163,3 +163,89 @@ test("the release snapshot is tied to the reviewed public post IDs",()=>{
     if(data[w.world_id])assert.equal(require("../scripts/x-data.cjs").post(w.post_url),data[w.world_id].post);
   }
 });
+
+test("24h X rankings retain unmeasured worlds and separate real zeroes from unknowns",async()=>{
+  let clock=now;
+  const values={
+    a:{post:pid,total:8,day:0,at:now},
+    b:{post:pid,total:90,day:7,at:now-300000},
+    c:{post:pid,total:99999,day:null,at:now},
+    d:{post:pid,total:800,day:6,at:now-day-tolerance},
+    e:{post:pid,total:80,day:7,at:now+1},
+    f:{post:pid,total:13,day:16,at:now},
+  };
+  const fetch=async path=>{
+    assert.equal(path,"/api/x-views");
+    return Response.json(values);
+  };
+  const view=require("node:vm").runInNewContext(
+    require("node:fs").readFileSync(require.resolve("../src/ranking.js"),"utf8")+";WorldRanking.create()",
+    {window:{fetch},fetch,location:{hostname:"tabtourist.com"},Date:class extends Date {static now(){return clock;}}});
+  assert.equal(view.ready(),false);
+  await view.refresh(()=>{});
+  assert.equal(view.ready(),true);
+  const list=["a","d","g","c","f","b","e"].map(id=>({id,name:id}));
+  view.sort(list,"day",false);
+  assert.deepEqual(list.map(w=>w.id),["b","a","c","d","e","f","g"]);
+  assert.deepEqual(list.map(w=>view.count(w,"day")),[7,0,null,null,null,null,null]);
+  assert.match(view.note("day",list),/X views.*24h.*updated/i);
+  assert.match(view.note("day"),/X views.*24h/i);
+  assert.match(view.description(list.at(-1),"day"),/No 24h X measurement/);
+  view.sort(list,"total",false);
+  assert.equal(list[0].id,"c");
+});
+
+test("a 24h change expires within a cache period without fetching again",async()=>{
+  let clock=now,requests=0,updates=0;
+  const fetch=async()=>{
+    requests++;
+    return Response.json({[id]:{post:pid,total:90,day:7,at:now-day-tolerance+1000}});
+  };
+  const view=require("node:vm").runInNewContext(
+    require("node:fs").readFileSync(require.resolve("../src/ranking.js"),"utf8")+";WorldRanking.create()",
+    {window:{fetch},fetch,location:{hostname:"tabtourist.com"},Date:{now:()=>clock}});
+  const update=()=>updates++;
+  await view.refresh(update);
+  assert.equal(view.count({id},"day"),7);
+  clock+=1000;
+  assert.equal(view.count({id},"day"),null);
+  await view.refresh(update);
+  await view.refresh(update);
+  assert.equal(view.count({id},"total"),90);
+  assert.equal(requests,1);
+  assert.equal(updates,2);
+});
+
+test("a late retry supplies a baseline for the same slot tomorrow without inventing a gain",async()=>{
+  const late=now+3*3600000;
+  const attempt=(prior,at,total)=>collect(batch,prior,{},{
+    ...options,clock:()=>at,fetchCount:async()=>total
+  });
+  const first=await attempt(prior,late,137);
+  assert.equal(first.metrics[id].day,null);
+  const early=await attempt(first.metrics,now+day,150);
+  assert.equal(early.due,0);
+  assert.equal(early.metrics[id].at,late);
+  const next=await attempt(early.metrics,late+day,156);
+  assert.equal(next.metrics[id].day,19);
+});
+
+test("urgent X pairs are saved before timeout and the next pass collects only outstanding posts",async()=>{
+  let time=now;
+  const rows=[{world_id:same,post_url:post_url+"1"},batch[0]];
+  const requests=[];
+  const timed={...options,clock:()=>time,fetchCount:async url=>{
+    requests.push(url);
+    time+=15*60000;
+    return 125;
+  }};
+  const partial=await collect(rows,prior,{},timed);
+  assert.equal(partial.stopped,true);
+  assert.equal(partial.metrics[id].day,14);
+  assert.deepEqual(requests,[post_url]);
+  const resumed=await collect(rows,partial.metrics,{},timed);
+  assert.equal(resumed.stopped,false);
+  assert.equal(resumed.metrics[id].day,14);
+  assert.equal(resumed.metrics[same].day,null);
+  assert.deepEqual(requests,[post_url,post_url+"1"]);
+});

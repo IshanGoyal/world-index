@@ -66,6 +66,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/tour-polish-4961057": false,
       "release/monthly-activity-6a6e4bc": false,
       "release/discovery-41197f7": false,
       "release/search-b0f865a": false,

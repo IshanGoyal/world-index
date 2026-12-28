@@ -113,9 +113,8 @@ const HostedPlayer = (() => {
       if (!w || w.id !== a.id || a.url !== w.url || pins.includes(a.id) ||
           w.name !== a.name || w.maker !== a.maker || (w.repo||null) !== a.repo ||
           w.unconfirmed || w.interstitial || (w.status && w.status !== "published")) continue;
-      const host = new URL(a.hostedUrl);
       games.set(a.id, { ...a, name:w.name, maker:w.maker, desktop:w.phone === "desktop" && !hooks.touchVerified?.(a.id),
-        ...dates, host:host.hostname });
+        ...dates });
     }
     const renewals=new Map();
     function expiresAt(game) {
@@ -151,7 +150,7 @@ const HostedPlayer = (() => {
         now >= g.checked && now < expiresAt(g) && !unavailable(g.hostedUrl,now);
     }
     const $ = id => document.getElementById(id);
-    const modal = $("hosted"), screen = $("hostedScreen"), details = $("hostedDetails"), status = $("hostedStatus");
+    const modal = $("hosted"), screen = $("hostedScreen"), recovery = $("hostedRecovery"), status = $("hostedStatus");
     let active, wrapper, timer, expiry, connection, frameLoaded=false;
     let fetching, mirrorKey;
     const mirrored=id=>typeof CreatorMirror!=="undefined" && CreatorMirror.has(id);
@@ -176,7 +175,7 @@ const HostedPlayer = (() => {
       // Scriptless, no child. The CSP permits only this approved address,
       // never the parent's origin with allow-same-origin.
       const box=document.createElement("iframe");
-      box.title=game.name+" player";
+      box.setAttribute("aria-label",game.name+" player");
       box.referrerPolicy="no-referrer";
       box.setAttribute("allow","fullscreen 'none'; display-capture 'none'; clipboard-read 'none'; clipboard-write 'none'");
       box.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="' +
@@ -280,16 +279,6 @@ const HostedPlayer = (() => {
       document.head.append(connection);
     }
 
-    function expand(open) {
-      $("hostedPanel").hidden = !open;
-      details.setAttribute("aria-expanded", String(open));
-    }
-    details.onclick = () => {
-      expand($("hostedPanel").hidden);
-      if ($("hostedPanel").hidden) $("liveNext").focus({preventScroll:true});
-    };
-    // A slow navigation can already have interactive content. Leave the
-    // controls drawer to the visitor unless there is an actual failure.
     const loader=$("hostedLoader");
     let revealTimer;
     loader.onclick=()=>{
@@ -305,7 +294,14 @@ const HostedPlayer = (() => {
       if(busy)revealTimer=setTimeout(()=>{loader.hidden=true;},250);
       loader.setAttribute("data-slow","false");
       screen.setAttribute("aria-busy", String(busy));
-      $("hostedMore").textContent = "Controls";
+      recovery.hidden=true;
+      status.textContent="";
+    }
+    function showFailure(message,retry=true) {
+      loader.hidden=true;
+      $("hostedRetry").disabled=!retry;
+      status.textContent=message;
+      recovery.hidden=false;
     }
     function clear(keep) {
       releaseBlank();
@@ -333,9 +329,7 @@ const HostedPlayer = (() => {
       clearTimeout(expiry);
       if (!has(active.id)) {
         clear();
-        $("hostedRetry").disabled = true;
-        expand(true);
-        status.textContent = unavailable(active.hostedUrl) ? "Creator site temporarily unavailable." : "Review expired. Open the original game.";
+        showFailure(unavailable(active.hostedUrl) ? "Creator site temporarily unavailable." : "Review expired.",false);
         return;
       }
       expiry = setTimeout(guard, Math.min(day, expiresAt(active) - Date.now()));
@@ -346,7 +340,6 @@ const HostedPlayer = (() => {
       clear(primed);
       guard();
       if (!has(active.id)) return;
-      expand(false);
       $("liveNext").focus({preventScroll:true});
       loading(true);
       const started = performance.now();
@@ -362,18 +355,14 @@ const HostedPlayer = (() => {
           // A failed download may only use the independently approved
           // creator URL for an explicitly dual-reviewed game.
           if(!active.mirrorOnly && CreatorMirror.alternate?.(id)){
-            $("hostedProvider").textContent=active.maker;
-            $("hostedProvider").title="Hosted on "+active.host;
             return load(true);
           }
           clear();
           guard();
           hooks.status?.(id,"error");
-          expand(true);
-          status.textContent="Local copy unavailable. Retry or open the original.";
+          showFailure("Local copy unavailable.");
         };
         timer=setTimeout(failed,CreatorMirror.alternate?.(id)?45000:12000);
-        status.textContent="Loading locally";
         const content=reserved ? reserved.promise.then(html=>html ?? (current()?CreatorMirror.document(id,controller.signal):null))
           : CreatorMirror.document(id,controller.signal);
         content.then(html=>{
@@ -381,7 +370,7 @@ const HostedPlayer = (() => {
           const marker='<meta name="tt-mirror">';
           if(!html.includes(marker))throw Error("No local frame policy");
           const box=wrapper=document.createElement("iframe");
-          box.title=active.name+" by "+active.maker;
+          box.setAttribute("aria-label",active.name+" by "+active.maker);
           box.referrerPolicy="no-referrer";
           box.setAttribute("sandbox",id==="b34a5e54cfd5"?"allow-scripts allow-pointer-lock":"allow-scripts");
           box.setAttribute("data-mirror",id);
@@ -395,19 +384,13 @@ const HostedPlayer = (() => {
             frameLoaded=true;
             clearTimeout(timer);
             loading(false);
-            status.textContent="";
             if(document.activeElement===$("liveNext") && !document.hidden)box.focus({preventScroll:true});
             hooks.frame?.(id,performance.now()-started,reserved?"cached":"mirror");
           },{once:true});
-          $("hostedProvider").textContent=active.maker;
-          $("hostedProvider").title="Local copy";
           screen.replaceChildren(box);
         }).catch(failed);
         return;
       }
-      $("hostedProvider").textContent=active.maker;
-      $("hostedProvider").title="Hosted on "+active.host;
-      status.textContent = "Loading from " + active.host + "";
       const box=wrapper=primed || externalBox(active);
       const failed = () => {
         if (wrapper !== box) return;
@@ -415,8 +398,7 @@ const HostedPlayer = (() => {
         guard();
         if (!has(active.id)) return;
         hooks.status?.(active.id,"error");
-        expand(true);
-        status.textContent = "Couldn’t load the game. Retry or open original.";
+        showFailure("Couldn’t load this world.");
       };
       box.addEventListener("error", failed);
       function mount(){
@@ -424,7 +406,7 @@ const HostedPlayer = (() => {
         const doc = box.contentDocument;
         if (!doc?.body) return failed();
         const child = doc.createElement("iframe");
-        child.title = active.name + " by " + active.maker;
+        child.setAttribute("aria-label",active.name+" by "+active.maker);
         child.referrerPolicy = "no-referrer";
         child.setAttribute("fetchpriority","high");
         child.setAttribute("sandbox","allow-scripts allow-same-origin allow-pointer-lock");
@@ -441,7 +423,6 @@ const HostedPlayer = (() => {
           frameLoaded=true;
           clearTimeout(timer);
           loading(false);
-          status.textContent = "";
           const elapsed = performance.now() - started;
           try {
             performance.clearMeasures("creator-frame-load");
@@ -471,11 +452,12 @@ const HostedPlayer = (() => {
         if (wrapper !== box || frameLoaded) return;
         hooks.status?.(active.id,"slow");
         timer=setTimeout(()=>{
-          if(wrapper===box && !frameLoaded && active)hooks.status?.(active.id,"error");
+          if(wrapper!==box || frameLoaded || !active)return;
+          hooks.status?.(active.id,"error");
+          // Leave a late frame mounted so it can still finish and dismiss recovery.
+          showFailure("This world is taking a while.");
         },10100);
         loader.setAttribute("data-slow","true");
-        $("hostedMore").textContent = "Still loading";
-        status.textContent = "Still loading. Retry, open the original or jump ahead.";
       }, 1900);
       if(primed){
         box.hidden=box.inert=false;
@@ -496,18 +478,10 @@ const HostedPlayer = (() => {
       if (modal.open && active?.id === id) return false;
       if(staged && staged.id!==id)cancelWarm();
       active = games.get(id);
-      $("hostedTitle").textContent = active.name;
-      details.setAttribute("aria-label", "Controls for " + active.name + (active.desktop ? ", desktop only" : ""));
+      modal.setAttribute("aria-label",active.name);
       const touch=hooks.touchVerified?.(id) && window.matchMedia?.("(pointer: coarse)").matches;
-      const rotate=touch && active.landscape;
-      $("deviceHint").hidden = !active.desktop && !rotate;
-      $("deviceHint").textContent = rotate ? "Rotate phone" : "Desktop only";
-      $("deviceHint").setAttribute("data-rotate",rotate ? "true" : "false");
+      $("deviceHint").hidden = !touch || !active.landscape;
       $("touchGames").hidden = !active.desktop;
-      $("hostedProvider").textContent=active.maker;
-      $("hostedProvider").title=(mirrored(id)?"Local copy":"Hosted on "+active.host);
-      const hint=touch && active.touchControls;
-      $("hostedHint").textContent = (active.desktop ? "Desktop only. " : "") + (hint || active.controls);
       $("hostedOriginal").href = active.url;
       $("hostedRetry").disabled = false;
       if (!modal.open) modal.show();
@@ -532,7 +506,7 @@ const HostedPlayer = (() => {
       if (document.hidden) prepare(null);
       guard();
     });
-    return {start, renew, close:leave, collapse:()=>expand(false), prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
+    return {start, renew, close:leave, prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
       get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
       get framePending(){return !!wrapper && !frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};

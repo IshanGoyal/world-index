@@ -3,8 +3,8 @@
 (() => {
   const $ = id => document.getElementById(id);
   const paths = {
-    retry:"M4 10a8 8 0 1 1 2 8M4 4v6h6",
-    down:"M6 9l6 6 6-6", forward:"M5 12h14m-6-6 6 6-6 6", back:"M19 12H5m6-6-6 6 6 6",
+    down:"M6 9l6 6 6-6", forward:"M5 12h14m-6-6 6 6-6 6", previous:"M5 5v14M19 5 9 12l10 7Z",
+    list:"M4 6h.5M9 6h11M4 12h.5M9 12h11M4 18h.5M9 18h11",
     share:"M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3",
     x:"M6 6l12 12M6 18 18 6", search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6",
     sliders:"M3 7h9m5 0h4M3 17h4m5 0h9M17 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM12 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z",
@@ -105,7 +105,7 @@
       if(!$("planet").hidden){
         rendered=false;
         updatePlaces();
-      }else if(ranking==="opens" || originalRoute){
+      }else if(originalRoute){
         rendered=false;
         if(!dir.hidden){
           const top=scroll.scrollTop;
@@ -163,7 +163,7 @@
       const selected=option.value===model.value;
       option.setAttribute("aria-checked",String(selected));
       if(selected){
-        $("modelLabel").textContent=option.textContent;
+        $("modelLabel").textContent=option.value ? option.textContent : "Built with";
         model.setAttribute("aria-label","Built with, "+option.textContent);
       }
     }
@@ -223,38 +223,40 @@
   },true);
   const here=w=>playable(w) && !failedHere.has(w.id) && Travel.qualified(w.id,coarse.matches);
   const counts=new Intl.NumberFormat("en-US");
-  const cleanNote=text=>text.replace(/\s*[·—]\s*/g,", ");
+  const thousands=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1});
+  const millions=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
   function metric(w,mode){
     const n=visits.count(w,mode);
-    const description=plain(cleanNote(visits.description(w,mode)));
-    const value=n==null?"":counts.format(n);
-    const label=n==null?description:value+(mode==="opens"?" opens in 24 hours":" X views");
-    return `<span class="metric" title="${description}" aria-label="${label}">${value}</span>`;
+    const description=visits.description(w,mode);
+    const exact=n==null?description:counts.format(n)+" "+description;
+    const value=n==null?"—":(n>=1e6?millions:thousands).format(n);
+    return `<span class="metric${n==null?" missing":""}" title="${plain(exact)}" aria-label="${plain(exact)}">${value}</span>`;
   }
   function action(local){
     const label=local?"Play here":"Open creator site in a new tab";
     return `<span class="action" title="${label}">${svg(local?"play":"out")}<span class="srOnly">${label}</span></span>`;
   }
-  function worldName(w){
-    const credit=w.maker && w.maker!==w.name?`<small>${plain(w.maker)}</small>`:"";
-    return `<span class="meta"><strong>${plain(w.name)}</strong>${credit}</span>`;
+  function worldName(w,showCity=false){
+    const details=[];
+    if(showCity && w.country && w.place && w.place!==w.name)details.push(`<span class="where">${plain(w.place)}</span>`);
+    if(w.maker && w.maker!==w.name)details.push(plain(w.maker));
+    const subtitle=details.length?`<small>${details.join('<span class="sep">·</span>')}</small>`:"";
+    return `<span class="meta"><strong>${plain(w.name)}</strong>${subtitle}</span>`;
   }
   function renderCity(){
     if(!city)return;
     const items=city.worlds.slice();
     const views=items.some(w=>visits.count(w,"total")!=null);
-    const opens=items.some(w=>visits.count(w,"opens")!=null);
-    // An empty activity snapshot supplies a zero for every world. In a city
-    // without view data, that leaves nothing to compare.
-    const ranked=items.length>1 && (views || items.some(w=>visits.count(w,"opens")>0));
-    const mode=views===opens?cityMode:views?"total":"opens";
+    const daily=items.some(w=>visits.count(w,"day")!=null);
+    const ranked=items.length>1 && (views || daily);
+    const mode=daily && (!views || cityMode==="day")?"day":"total";
     $("cityName").textContent=city.name;
     $("citySort").hidden=!ranked;
     $("cityViews").disabled=!views;
-    $("cityOpens").disabled=!opens;
-    $("cityOpens").title=cleanNote(visits.note("opens"));
+    $("cityTrending").disabled=!daily;
+    $("cityTrending").title=daily?visits.note("day",items):"No recent X readings for this city";
     $("cityViews").setAttribute("aria-pressed",String(mode==="total"));
-    $("cityOpens").setAttribute("aria-pressed",String(mode==="opens"));
+    $("cityTrending").setAttribute("aria-pressed",String(mode==="day"));
     if(ranked)visits.sort(items,mode,false);
     const focused=document.activeElement?.closest?.("#cityRows [data-world]")?.dataset.world;
     cityRows.innerHTML=items.map(w=>{
@@ -278,8 +280,11 @@
       cityRows.scrollTop=0;
       if(document.activeElement!==$("nearby"))$("cityMenu").focus({preventScroll:true});
     }
+  },place=>{
+    const choices=place.worlds.filter(here);
+    return choices.length===1 && visit(choices[0].id);
   });
-  for(const [id,mode] of [["cityViews","total"],["cityOpens","opens"]]){
+  for(const [id,mode] of [["cityViews","total"],["cityTrending","day"]]){
     $(id).onclick=()=>{cityMode=mode;renderCity();cityRows.scrollTop=0;};
   }
   cityRows.onclick=e=>{
@@ -312,7 +317,7 @@
   $("atlas").onclick=showGlobe;
   $("listView").onclick=()=>setMenu(true);
   $("tourView").onclick=()=>setMenu(false);
-  const sorts=[[$("views"),"total","X post views"],[$("trending"),"opens","Trending by world opens over 24 hours"]];
+  const sorts=[[$("views"),"total"],[$("trending"),"day"]];
   let ranking="total", explicitSort=false;
   source.onclick=()=>{
     source.setAttribute("aria-pressed",String(source.getAttribute("aria-pressed")!=="true"));
@@ -325,22 +330,16 @@
   };
   function updateSort(){
     if(!explicitSort)ranking=input.value.trim()?"match":"total";
-    for(const [button,mode,label] of sorts){
-      const active=ranking===mode;
-      button.setAttribute("aria-pressed",String(active));
-      button.setAttribute("aria-label",label);
-    }
+    for(const [button,mode] of sorts)button.setAttribute("aria-pressed",String(ranking===mode));
   }
   function tile(w,i,rank) {
-    const internal=ranking==="opens" ? inTour(w) : playable(w);
+    const internal=playable(w);
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
-    const city=w.country && w.place!==w.name ? w.place : "";
     const hint=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
       (coarse.matches && !scopes.touch(w) ? w.phone==="desktop"?"Desktop only":"Touch unverified":"");
     return `<${tag} ${attrs} data-world="${w.id}" id="result-${i}" class="entry" role="option" ${hint?`title="${plain(hint)}"`:""}>
-      <span class="rank">${rank}</span>${worldName(w)}
-      <span class="location">${plain(city)}</span>${metric(w,ranking)}${action(internal)}
+      <span class="rank">${rank}</span>${worldName(w,true)}${metric(w,ranking)}${action(internal)}
     </${tag}>`;
   }
   function resumable(){
@@ -399,7 +398,7 @@
   function showRows(){
     const count=rows.length;
     showingSearch=!!input.value.trim();
-    let rank="", previous;
+    let rank="",previous;
     if(count)results.innerHTML=rows.map((w,i)=>{
       const n=visits.count(w,ranking);
       if(n!==previous)rank=n==null || ranking==="match"?"":i+1;
@@ -408,12 +407,11 @@
     }).join("");
     else results.innerHTML='<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
     markCurrent();
-    $("trendSummary").hidden=ranking!=="opens";
-    if(ranking==="opens"){
-      $("trendSummary").innerHTML="<span>"+count+(count===1?" world":" worlds")+
-        "</span><span>"+plain(cleanNote(visits.note(ranking)))+"</span>";
-    }
-    $("status").textContent=count+(count===1?" world":" worlds")+", "+cleanNote(visits.note(ranking,rows));
+    const summary=$("trendSummary");
+    const waiting=ranking==="day" && count && !rows.some(w=>visits.count(w,"day")!=null);
+    summary.hidden=!waiting;
+    summary.textContent=waiting?(visits.ready()?"Waiting for fresh X readings":"Loading X views…"):"";
+    $("status").textContent=count+(count===1?" world":" worlds")+", "+(summary.textContent || visits.note(ranking,rows));
     const matches=$("playHereMatches");
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
     $("playHereCount").hidden=!matches.hidden;
@@ -438,7 +436,7 @@
     const linked=originalRoute && originalRoute===location.hash &&
       catalogById.get(Travel.sharedId([...catalogById.keys()],originalRoute));
     const explicit=linked && input.value===linked.name && !enabled.length;
-    const filtered=worlds.filter(w=>(explicit ? w===linked : ranking==="opens" || inTour(w)) &&
+    const filtered=worlds.filter(w=>(explicit ? w===linked : inTour(w)) &&
       (source.getAttribute("aria-pressed")!=="true" || !!w.license?.spdx) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
     // Spelling recovery depends on the model scope. Only calculate the other
@@ -582,22 +580,20 @@
     setMenu(true);
   };
   function setMenu(open,resume=true,mapping=false) {
+    // Read before the header changes width and wraps list rows on narrow screens.
+    if(!open && !dir.hidden && $("planet").hidden)savedTop=scroll.scrollTop;
     closePicker();
     if(!open && resume && !active)return continueTrip();
     if(!open || dir.hidden)onward.hidden=true;
     randomButton.hidden=true;
-    if(open){
-      hosted.collapse?.();
-    }
     $("copy").hidden=true;
     $("close").hidden=!open || !active;
     document.querySelector(".controls").hidden=open;
     globe.close();
     dir.classList.remove("mapping");
     $("atlas").setAttribute("aria-pressed","false");
-    $("listView").setAttribute("aria-pressed","true");
+    $("listView").setAttribute("aria-pressed",String(open && !mapping));
     $("tourView").innerHTML=svg("play")+(active?"Resume tour":"Tab Tour");
-    if(!open && !dir.hidden)savedTop=scroll.scrollTop;
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
     syncBrowsing();
@@ -623,8 +619,8 @@
     $("filters").hidden=$("tune").getAttribute("aria-expanded")!=="true";
     if(!rendered)render();
     else markCurrent();
-    scroll.scrollTop=savedTop;
     (matchMedia("(pointer: fine)").matches ? input : model).focus({preventScroll:true});
+    scroll.scrollTop=savedTop;
   }
   function notice(message) {
     clearTimeout(timer);
@@ -643,8 +639,6 @@
       // Pick once now. A later Tab uses this same reservation unless approval changes.
       reserve();
       $("player").dataset.world=w.id;
-      $("nowTitle").textContent=w.name;
-      $("nowMaker").textContent=w.maker || "";
       $("credits").hidden=hosted.open;
       const shared = [...ids,...hosted.ids(),...(active ? [active.id] : [])];
       const address=Travel.address(location.href,w.id,!active,shared);
@@ -727,8 +721,6 @@
     if(!hosted.start(id))return false;
     changed(w,action,false,inputAt);
     $("liveTitle").textContent=w.name;
-    $("liveMaker").textContent=w.maker || "";
-    $("liveHint").textContent=$("hostedHint").textContent;
     $("original").href=w.url;
     $("original").setAttribute("aria-label","Open "+w.name+" in a new tab");
     $("credits").hidden=true;
@@ -899,12 +891,7 @@
       if(e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey)return;
       if(e.key==="Escape"){
         e.preventDefault();
-        if(!e.repeat){
-          if(!$("hostedPanel").hidden){
-            hosted.collapse();
-            $("liveNext").focus({preventScroll:true});
-          } else setMenu(true);
-        }
+        if(!e.repeat)setMenu(true);
       } else if(e.key==="Tab" && (e.target===$("liveNext") || !e.target.closest?.("input,textarea,select,[contenteditable],button,a"))){
         e.preventDefault();
         if(!e.repeat)step(e.shiftKey?"previous":"next");
@@ -1008,16 +995,8 @@
   }else openInitialRoute();
   function refreshVisits(){
     if(document.hidden || dir.hidden)return;
-    visits.refreshActivity(()=>{
-      renderCity();
-      if(ranking==="opens"){
-        rendered=false;
-        applyReadings();
-      }
-    });
     visits.refresh(()=>{
       renderCity();
-      if(ranking==="opens")return;
       rendered=false;
       applyReadings();
     });

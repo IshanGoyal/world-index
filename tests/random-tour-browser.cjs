@@ -140,37 +140,59 @@ async function checkRelease(browser,mobile){
     await isolate(context,false,false);
     const page=await context.newPage();
     page.setDefaultTimeout(6000);
+    // Full reloads re-read the entire intercepted script bundle on CI.
+    // Keep interaction deadlines and the separate transition budget intact.
+    page.setDefaultNavigationTimeout(20000);
     await page.addInitScript(now=>{if(self===top)Date.now=()=>now;},snapshot);
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
-    const act=(el,options)=>mobile?el.tap(options):el.click(options);
+    const act=el=>mobile?el.tap():el.click();
+    const pressAt=({x,y})=>mobile?page.touchscreen.tap(x,y):page.mouse.click(x,y);
     async function checkCreator(id,stop){
-      const deadline=performance.now()+6000;
-      const remaining=()=>Math.max(1,Math.ceil(deadline-performance.now()));
       const matches=frame=>targets.get(frame.url())===id && frame.parentFrame()?.parentFrame()===page.mainFrame();
-      let stage="load", frame;
-      try{
-        await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached",timeout:remaining()});
+      let stage="load", frame, timer;
+      async function exercise(){
+        await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
         // Bind this stop to its own navigation. A previous frame can still
         // be detaching when the next world is already selected.
         stage="navigation";
         frame=page.frames().find(matches) ||
-          await page.waitForEvent("framenavigated",{predicate:matches,timeout:remaining()});
+          await page.waitForEvent("framenavigated",{predicate:matches});
         const button=frame.locator('button[data-fixture="'+id+'"]');
+        stage="target";
+        await button.waitFor({state:"visible"});
+        // Playwright's nested hover/scroll can stall during frame replacement.
+        // The bounding box uses top-level viewport coordinates. Verify the
+        // target is exposed after paint, then deliver exactly one real input.
+        const box=await button.boundingBox();
+        assert(box && box.width>0 && box.height>0,"missing creator button");
+        const point={x:box.x+box.width/2,y:box.y+box.height/2};
+        const clear=await page.evaluate(({x,y})=>new Promise(resolve=>{
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            const target=document.elementFromPoint(x,y);
+            resolve(!!target && target===document.querySelector("#hostedScreen iframe"));
+          }));
+        }),point);
+        assert(clear,"creator button is obstructed");
         stage="input";
-        // Move the desktop pointer into the newly composited frame first.
-        if(!mobile)await button.hover({timeout:remaining()});
-        await act(button,{timeout:remaining()});
+        await pressAt(point);
         stage="response";
-        await button.filter({hasText:/^Played$/}).waitFor({state:"visible",timeout:remaining()});
+        await button.filter({hasText:/^Played$/}).waitFor({state:"visible"});
+      }
+      try{
+        // Raw mouse and touchscreen commands have no locator timeout.
+        await Promise.race([exercise(),new Promise((_,reject)=>{
+          timer=setTimeout(()=>reject(Error("Creator response exceeded 6000 ms")),6000);
+        })]);
       }catch(error){
         const current=await selected.getAttribute("data-world",{timeout:200}).catch(()=>null);
-        const marker=await frame?.locator("button").getAttribute("data-fixture",{timeout:200}).catch(()=>null);
+        const response=await frame?.locator('button[data-fixture="'+id+'"]').textContent({timeout:200}).catch(()=>null);
         console.error("Creator fixture failed",JSON.stringify({device,stop,id,stage,
-          current:expected.includes(current)?current:null,attached:!!frame && !frame.isDetached(),ready:marker===id}));
+          current:expected.includes(current)?current:null,attached:!!frame && !frame.isDetached(),
+          ready:response==="Play" || response==="Played",played:response==="Played"}));
         throw error;
-      }
+      }finally{clearTimeout(timer);}
     }
     async function nextStop(id){
       // Hit-test the visible control in the top page. The child frame can
@@ -181,8 +203,7 @@ async function checkRelease(browser,mobile){
         return button.contains(document.elementFromPoint(x,y))?{x,y}:null;
       });
       assert(point,device+" Next world is obstructed after "+id);
-      if(mobile)await page.touchscreen.tap(point.x,point.y);
-      else await page.mouse.click(point.x,point.y);
+      await pressAt(point);
     }
     const key="tab-tourist.shuffle.v1."+device;
     const lap=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);

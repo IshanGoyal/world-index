@@ -1,6 +1,6 @@
 "use strict";
 const WorldGlobe = {
-  create($,onCity) {
+  create($,onCity,launch) {
     const panel=$("planet"), label=$("pinLabel"), menu=$("cityMenu");
     const canvas=panel.querySelector("canvas");
     const ctx=canvas.getContext("2d");
@@ -302,6 +302,12 @@ const WorldGlobe = {
     const nearby=$("nearby");
     let neighbors=[];
     nearby.onchange=()=>select(neighbors[nearby.value],neighbors);
+    // Only a deliberate pin activation can start a game. Data updates and
+    // stepping through the accessible city list must never navigate on their own.
+    function activate(place,choices=[]){
+      if(place && choices.length<2 && launch?.(place))return;
+      select(place,choices);
+    }
     function select(place,choices=[]){
       neighbors=choices;
       nearby.hidden=choices.length<2;
@@ -390,7 +396,7 @@ const WorldGlobe = {
       }
       if(e.key==="Enter" || e.key===" "){
         e.preventDefault();
-        if(!e.repeat)select(hover);
+        if(!e.repeat)activate(hover);
         return;
       }
       if(!points.length || !e.key.startsWith("Arrow"))return;
@@ -474,7 +480,7 @@ const WorldGlobe = {
         fly({yaw,pitch,zoom:1,focus:0});
       }else if(!selected && group?.members.length>1 && zoom<2){
         fly({yaw:-target.lon*rad,pitch:target.lat*rad,zoom:Math.min(3,zoom*2.3),focus:0});
-      }else select(selected?null:target,selected?[]:group?.members);
+      }else activate(selected?null:target,selected?[]:group?.members);
     }
     canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
     canvas.onpointerleave=()=>highlight(null);

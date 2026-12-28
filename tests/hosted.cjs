@@ -19,7 +19,8 @@ test("homepage controls resolve and the underlying tour cannot take keyboard foc
   const ids=[...html.matchAll(/\bid="([\w-]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
   assert.doesNotMatch(html, /id="playHere"|id="hostedExit"/);
-  assert.match(html,/id="hostedDetails" aria-controls="hostedPanel" aria-expanded="false"/);
+  assert.doesNotMatch(html,/id="(?:nowPlaying|hostedDetails|hostedTitle|hostedPanel|hostedHint|hostedProvider|hostedMore)"|class="hostedFoot"/);
+  assert.match(html,/id="hostedRecovery"[^>]* hidden>/);
   assert.match(html, /data-scope="live"[^>]*>Play here<span id="playHereCount"><\/span><span id="playHereMatches" hidden>/);
   assert.match(html, /id="status" role="status"/);
   assert.match(app,/playFilter\.getAttribute\("aria-pressed"\)/);
@@ -320,7 +321,7 @@ test("dismissing the initial cover never confirms readiness or cancels a slow la
   assert(loader.hidden && !timers(250).length);
 });
 
-test("slow creator frames stay unobstructed and never override manual controls", t=>{
+test("slow creator frames stay unobstructed and late loads clear timeout actions", t=>{
   const game=approvals[0];
   t.mock.method(Date,"now",()=>validity(game).checked);
   const nodes={}, get=id=>nodes[id]??=element();
@@ -328,32 +329,30 @@ test("slow creator frames stay unobstructed and never override manual controls",
   Object.assign(global,{location:{hostname:own},window:element(),
     document:{...doc(),getElementById:get,createElement:()=>({...element(),contentDocument:doc()})}});
   t.after(()=>{delete global.location;delete global.window;delete global.document;});
-  const delays=[];
-  t.mock.method(global,"setTimeout",(fn,ms)=>{if(ms===1900)delays.push(fn);});
+  const delays=new Map();
+  t.mock.method(global,"setTimeout",(fn,ms)=>{delays.set(ms,fn);});
   const events=[],ui=create(worlds,pins,{status:(id,status)=>events.push(status)});
-  const screen=get("hostedScreen"), panel=get("hostedPanel"), more=get("hostedMore");
+  const screen=get("hostedScreen"), recovery=get("hostedRecovery");
   assert(ui.start(game.id));
-  for(const manual of [false,true]){
-    const box=screen.child;
-    box.events.load();
-    assert.equal(ui.frameLoaded,false,"only the local wrapper has loaded");
-    assert.equal(screen["aria-busy"],"true");
-    if(manual)get("hostedDetails").onclick();
-    const delayed=delays.shift();
-    delayed();
-    assert.equal(panel.hidden,!manual);
-    assert.equal(more.textContent,"Still loading");
-    box.contentDocument.body.child.events.load();
-    assert.equal(ui.frameLoaded,true);
-    assert.equal(screen["aria-busy"],"false");
-    assert.equal(more.textContent,"Controls");
-    assert.equal(panel.hidden,!manual);
-    get("hostedRetry").onclick();
-    assert.equal(ui.frameLoaded,false,"a retry must yield to the foreground request");
-    delayed();
-    assert.equal(more.textContent,"Controls","stale timer changed the new game");
-  }
-  assert.deepEqual(events,["slow","retry","slow","retry"]);
+  const box=screen.child;
+  box.events.load();
+  assert.equal(ui.frameLoaded,false,"only the local wrapper has loaded");
+  assert.equal(screen["aria-busy"],"true");
+  const slow=delays.get(1900);
+  slow();
+  assert(recovery.hidden);
+  const timeout=delays.get(10100);
+  timeout();
+  assert(!recovery.hidden);
+  assert.equal(screen.child,box);
+  box.contentDocument.body.child.events.load();
+  assert.equal(ui.frameLoaded,true);
+  assert.equal(screen["aria-busy"],"false");
+  assert(recovery.hidden);
+  slow();
+  timeout();
+  assert(recovery.hidden,"a stale timer cannot cover the loaded game");
+  assert.deepEqual(events,["slow","error"]);
   ui.close();
   assert.equal(ui.frameLoaded,false);
   assert.equal(screen["aria-busy"],"false");
@@ -396,12 +395,8 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     assert(!ui.start(a.id));
     assert(get("liveNext").focused && ui.open);
     assert.equal(get("hostedOriginal").href,a.url);
-    assert(get("hostedPanel").hidden);
-    get("hostedDetails").onclick();
-    assert(!get("hostedPanel").hidden);
-    assert.equal(get("hostedDetails")["aria-expanded"],"true");
-    ui.collapse();
-    assert(get("hostedPanel").hidden);
+    assert.equal(get("hosted")["aria-label"],a.name);
+    assert(get("hostedRecovery").hidden);
     const box=get("hostedScreen").child;
     assert.equal(box.srcdoc.match(/frame-src ([^"]+)/)[1],a.hostedUrl);
     assert(!box.srcdoc.includes("<script"));
@@ -428,9 +423,10 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     assert.equal(ui.frameLoaded,false,"a stale response cannot enable speculation");
     assert.equal(get("hostedScreen").child,second);
     second.events.error();
-    assert(!get("hostedPanel").hidden,"failed games expose recovery");
+    assert(!get("hostedRecovery").hidden,"failed games expose recovery");
     assert(!get("hostedScreen").child);
     get("hostedRetry").onclick();
+    assert(get("hostedRecovery").hidden);
     assert(get("hostedScreen").child);
     ui.close();
     after.events.focus();
@@ -638,9 +634,9 @@ test("an unavailable local copy cannot silently load the untested remote route",
   assert.deepEqual(events,[[id,"error"]]);
   assert.equal(frames,0);
   assert.equal(ui.frameLoaded,false);
-  assert.equal(get("hostedPanel").hidden,false);
-  assert.match(get("hostedHint").textContent,/Drag/);
-  assert.match(get("hostedStatus").textContent,/original/);
+  assert.equal(get("hostedRecovery").hidden,false);
+  assert.match(get("hostedStatus").textContent,/unavailable/);
+  assert.equal(get("hostedOriginal").href,worlds.get(id).url);
   ui.close();
   assert(ui.start(id));
   ui.close();
