@@ -474,6 +474,10 @@ footer { margin-top:28px; padding:10px 0; color:var(--muted); font-size:13px; ga
 #pinLabel {position:absolute;transform:translate(-50%,-100%);pointer-events:none;
   padding:4px 9px;border-radius:6px;background:#071120ed;color:#fff;
   font-size:13px;font-weight:500;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+#globeScope {
+  position:absolute;top:calc(14px + var(--top));left:12px;pointer-events:none;
+  padding:6px 9px;background:#091423e6;color:var(--ice);border-radius:6px;font-size:12px;
+}
 #planet canvas {cursor:grab;border-radius:10px}
 .zoomControls {position:absolute;bottom:10px;right:10px;display:flex;background:#0c1729ee;
   border:1px solid #384863;border-radius:10px;box-shadow:0 2px 9px #04102245}

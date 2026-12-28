@@ -152,8 +152,17 @@ const WorldGlobe = {
       label.textContent=place?.name || (points.length?"":"No mapped cities");
       if(!points.length){label.style.left="50%";label.style.top="54%";}
     }
-    function update(rows){
-      points=WorldPlaces.groups(rows).places.map(p=>({
+    function update(rows,allTour){
+      let {places}=WorldPlaces.groups(rows);
+      const fallback=!places.length;
+      if(fallback)places=WorldPlaces.groups(allTour()).places;
+      $("globeScope").hidden=!fallback || !places.length;
+      // A single matching city can otherwise sit on the far side of the globe.
+      if(places.length===1){
+        yaw=-places[0].lon*rad;
+        pitch=places[0].lat*rad;
+      }
+      points=places.map(p=>({
         name:p.name,world:choose(p.worlds),lat:p.lat,lon:p.lon,xyz:vector(p.lat,p.lon)
       })).sort((a,b)=>a.name.localeCompare(b.name));
       visible=[];

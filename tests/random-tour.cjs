@@ -138,7 +138,7 @@ test("blocked, corrupted, or stale storage cannot break the lap or expand its ro
 
 function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,touch:touchPool},renewal){
   const profile=typeof coarse==="object"?coarse:null;
-  const location=new URL((renewal?"https://tabtourist.com/":"https://test.example/")+(opener?"#world="+opener:opener===null?"":"#play"));
+  const location=new URL((renewal?"https://tabtourist.com/":"https://test.example/")+(opener?"#world="+opener:opener===null?"#directory":""));
   function node(){
     return {
       value:"",removeAttribute(k){delete this[k];},firstElementChild:{},lastElementChild:{},dataset:{},children:[],events:{},classList:{toggle(){},add(){},remove(){}},
@@ -376,7 +376,7 @@ test("the default directory matches every world reachable by shuffle on its devi
   }
 });
 
-test("home shows one list and combines search with model and license filters",()=>{
+test("directory shows one list and combines search with model and license filters",()=>{
   const {$}=shell(null);
   assert.equal($("directory").hidden,false);
   assert.equal($("player").dataset.world,undefined);

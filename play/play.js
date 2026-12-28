@@ -170,9 +170,13 @@
   document.addEventListener("pointerdown",dismissPicker,true);
   document.addEventListener("focusin",dismissPicker);
   const visits=WorldRanking.create();
+  const mappable=w=>!unavailable(w) && !w.interstitial && !w.contentAdvisory;
+  const mappedTour=w=>mappable(w) && inTour(w);
   const globe=WorldGlobe.create($,world=>{
     // Use the same launch checks and link behavior as the directory row.
-    results.querySelector('[data-world="'+world.id+'"]')?.click();
+    const row=results.querySelector('[data-world="'+world.id+'"]');
+    if(row)row.click();
+    else if(mappedTour(world))visit(world.id);
   },choices=>{
     const local=choices.filter(playable);
     return (coarse.matches && local.find(scopes.touch)) || local[0] ||
@@ -270,7 +274,7 @@
       : '<div class="empty">Checking 24h views…</div>';
     else results.innerHTML='<div class="empty">No matching worlds.<button id="again">Clear search and filters</button></div>';
     markCurrent();
-    globe.update(rows.filter(w=>!unavailable(w) && !w.interstitial && !w.contentAdvisory));
+    globe.update(rows.filter(mappable),()=>worlds.filter(mappedTour));
     $("status").textContent=awaitingViews?"":count+(count===1?" world":" worlds")+" · "+visits.note(ranking);
     const matches=$("playHereMatches");
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
@@ -770,7 +774,7 @@
   // Open a collection without replacing the active game. These fragments
   // never supply an iframe URL or a player approval.
   function clearDirectoryLink(){
-    if(location.hash==="#new" || location.hash==="#arcade" || (originalRoute && originalRoute===location.hash)){
+    if(location.hash==="#directory" || location.hash==="#new" || location.hash==="#arcade" || (originalRoute && originalRoute===location.hash)){
       if(originalRoute){
         onward.hidden=true;
         offerRandom();
@@ -780,15 +784,15 @@
     }
   }
   function directoryLink(){
-    if(location.hash!=="#new" && location.hash!=="#arcade")return false;
+    if(!["#directory","#new","#arcade"].includes(location.hash))return false;
     if(!active)player.park();
     const arcade=location.hash==="#arcade";
     model.value="";
     source.setAttribute("aria-pressed","false");
     input.value="";
     activity.value="";
-    for(const b of filters)b.setAttribute("aria-pressed",String(b.dataset.scope===(arcade?"arcade":"new")));
-    $("tune").setAttribute("aria-expanded",String(!arcade));
+    for(const b of filters)b.setAttribute("aria-pressed",String(location.hash!=="#directory" && b.dataset.scope===(arcade?"arcade":"new")));
+    $("tune").setAttribute("aria-expanded",String(location.hash==="#new"));
     savedTop=0;
     rendered=false;
     setMenu(true);
@@ -828,9 +832,9 @@
   setInterval(refreshVisits,60000);
   document.addEventListener("visibilitychange",refreshVisits);
   let opening;
+  const autoPlay=!location.hash || location.hash==="#play";
   function openInitialRoute(){
-    const autoPlay=location.hash==="#play";
-    if(autoPlay)history.replaceState(null,"",location.pathname+location.search);
+    if(location.hash==="#play")history.replaceState(null,"",location.pathname+location.search);
     opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
     if(directoryLink() || originalFromLink())return;
     if(hosted.has(opening))visit(opening);
@@ -839,7 +843,7 @@
   }
   // A fresh deployment starts synchronously. After the baked dates age out,
   // resolve the real device pool before the first draw or a shared launch.
-  if(initialReview && (location.hash==="#play" || Travel.sharedId([...byId.keys()],location.hash,location.pathname))){
+  if(initialReview && (autoPlay || Travel.sharedId([...byId.keys()],location.hash,location.pathname))){
     const here=location.href;
     let touched=false;
     const interrupt=()=>{touched=true;};

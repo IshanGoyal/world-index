@@ -127,6 +127,7 @@ async function probe(browser) {
         !manual.every(id=>paused.includes(id))) throw new CheckFailure("Invalid world health response");
     const enabled = await page.evaluate(ids => LiveTour.lineup.some(game=>!game.disabled && !ids.includes(game.id)), paused);
     if (enabled) {
+      if(await page.locator("#directory").isHidden())await page.locator("#leave").click();
       await page.locator("#directory").waitFor();
       // The release embeds play.css in the document. Check its effect before
       // navigating to the catalog, which loads separate stylesheets.
