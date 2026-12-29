@@ -1,0 +1,42 @@
+name: Check new submissions on desktop and touch
+on:
+  push:
+    branches: ['intake/dec28-demolition-to-jiufen']
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 54
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+        device: [desktop,touch]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Prepare isolated control checks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/driver" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+      - name: Check public author and view counts
+        if: matrix.shard == 0 && matrix.device == 'desktop'
+        run: |
+          node - <<'JS'
+          (async()=>{for(const path of [["iamnotethann","status","2137707171622379788"],["cemnahit","status","2134012526132179212"],["rqxjack","status","2137419174465200637"],["venkatchm","status","2136574521075441679"]])try{
+           const resp=await fetch("https://api.fxtwitter.com/"+path.join("/"),{signal:AbortSignal.timeout(6000),redirect:"error"});
+           const t=(await resp.json()).tweet;
+           if(t && String(t.id)===path[2] && t.author?.screen_name?.toLowerCase()===path[0].toLowerCase())
+            console.log("TT_SOCIAL",JSON.stringify([path[2],t.author.screen_name,t.views,new Date().toISOString(),(t.text||"").slice(0,430)]));
+           else console.log("TT_MISSING",path[2],resp.status);
+          }catch{console.log("TT_MISSING",path[2])}})();
+          JS
+      - name: Test unverified devices in the player sandbox
+        env:
+          DEVICE: ${{ matrix.device }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: "4"
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          node tests/verify-playable.cjs

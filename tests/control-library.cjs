@@ -4,7 +4,7 @@
 // The only changes to the game come from actual keyboard, mouse or touch input.
 const path=require("node:path");
 const root=path.basename(__dirname)==="tests"?path.join(__dirname,".."):path.join(__dirname,"ph");
-const catalog=require(path.join(root,"scripts/live-worlds.cjs")).inputs().worlds;
+const catalog=require(path.join(root,"scripts/live-worlds.cjs")).inputs().worlds.concat(require("../review/candidates-dec27.json"));
 const hosted=require(path.join(root,"src/hosted-list.js"));
 const reviewed=new Set(`
 de995caae043 3d7082b92f62 c12987599139 57ba90a091bd 7e90bf79e382 20a3c262bc3d 86f7bc25fd5c 5c6072b4d952
