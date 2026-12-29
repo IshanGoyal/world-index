@@ -100,7 +100,7 @@
       for(const [id,fields] of Object.entries(details)){
         const row=catalogById.get(id);
         if(!row || !fields || ids.includes(id) || hosted.has(id))continue;
-        for(const key of ["terms","place","country","multi","model","summary","controls","modes","center","added","license","imageSource","post","evidence"])
+        for(const key of ["terms","place","country","multi","model","summary","controls","modes","center","added","license","imageSource","post","creatorPosts","evidence"])
           if(Object.hasOwn(fields,key))row[key]=fields[key];
       }
       delete catalog.details;
