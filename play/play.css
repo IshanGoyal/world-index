@@ -625,8 +625,8 @@ footer {flex-wrap:wrap}
 }
 @media(max-width:370px){
   #viewsNav button {padding-inline:5px;gap:4px}
-  /* The directory also needs space for the random world button. */
-  #player.browsing:has(#directory:not(.mapping)) #viewsNav :is([data-icon],svg) {display:none}
+  /* Allow room for both Resume tour and the random button on small phones. */
+  #player.browsing:has(#close:not([hidden])):has(#directory:not(.mapping)) #viewsNav :is([data-icon],svg) {display:none}
 }
 @media(max-width:310px){
   #viewsNav [data-icon],#viewsNav svg {display:none}

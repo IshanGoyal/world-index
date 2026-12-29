@@ -324,6 +324,7 @@ async function play(browser, mobile, results, probe = null) {
       const tip = page.locator("#firstStop");
       await globe.waitFor();
       assert(await page.locator("#listView svg").isVisible());
+      assert.equal((await page.locator("#tourView").innerText()).trim(), "Tab");
       assert(await tip.isVisible());
       assert.equal((await page.locator("#globeTip").innerText()).replace(/\s+/g, " ").trim(), mobile
         ? "Drag to rotate. Pinch to zoom. Tap a city to play."

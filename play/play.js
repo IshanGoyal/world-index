@@ -594,7 +594,7 @@
     dir.classList.remove("mapping");
     $("atlas").setAttribute("aria-pressed","false");
     $("listView").setAttribute("aria-pressed",String(open && !mapping));
-    $("tourView").innerHTML=svg("play")+(active?"Resume tour":"Tab Tour");
+    $("tourView").innerHTML=svg("play")+(active?"Resume tour":"Tab");
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
     syncBrowsing();
