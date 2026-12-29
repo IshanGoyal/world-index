@@ -1,24 +1,6 @@
 "use strict";
-const {read}=require("../scripts/x-data.cjs");
 const ranking=require("../src/ranking.js");
-const source="https://raw.githubusercontent.com/IshanGoyal/world-index/x-views/views.json";
-
-let pending, cache;
-async function snapshot(){
-  const now=Date.now();
-  if(cache && cache.until>now)return cache.body;
-  if(!pending)pending=(async()=>{
-    const response=await fetch(source+"?v="+Math.floor(now/300000),{
-      redirect:"error",credentials:"omit",signal:AbortSignal.timeout(4000)
-    });
-    if(!response.ok || Number(response.headers.get("content-length"))>524288)
-      throw Error("Unavailable X snapshot");
-    const body=JSON.stringify(ranking.prepare(read(await response.text())));
-    cache={body,until:Date.now()+60000};
-    return body;
-  })().finally(()=>{pending=null;});
-  return pending;
-}
+const {snapshot}=require("../scripts/grok-store.cjs");
 
 module.exports=async function handler(req,res){
   res.setHeader("Content-Type","application/json; charset=utf-8");
@@ -29,8 +11,8 @@ module.exports=async function handler(req,res){
     return res.end();
   }
   try {
-    const body=await snapshot();
-    res.setHeader("Vercel-CDN-Cache-Control","public, s-maxage=300, stale-while-revalidate=60");
+    const body=JSON.stringify(ranking.prepare(await snapshot()));
+    res.setHeader("Vercel-CDN-Cache-Control","public, s-maxage=90, stale-while-revalidate=30");
     res.statusCode=200;
     res.end(req.method==="HEAD"?undefined:body);
   } catch {

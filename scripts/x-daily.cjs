@@ -22,7 +22,7 @@ async function lookup(url,request=fetch){
   return tweet.views;
 }
 
-async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=delay}={}){
+async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=delay,covered=new Set()}={}){
   const known=new Map(), targets=new Map();
   for(const r of [...Object.values(seed),...Object.values(prior)]){
     const old=known.get(r.post);
@@ -40,7 +40,7 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
   };
   const due=Array.from(targets).filter(([id])=>{
     const last=known.get(id)?.at;
-    return !last || started-last>=day-tolerance;
+    return !covered.has(id) && (!last || started-last>=day-tolerance);
   }).sort((a,b)=>deadline(a)-deadline(b));
   let updated=0, failures=0, stopped=false;
   for(const [id,url] of due){
@@ -69,6 +69,21 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
   return {metrics,updated,stopped,due:due.length,posts:targets.size};
 }
 
+// Use only the timestamps of reviewed posts. No data from the public
+// manifest can tell the runner where to send a request or what count to save.
+async function coverage(request,now=Date.now()){
+  try{
+    const res=await request("https://tabtourist.com/api/grok-views",{
+      redirect:"error",credentials:"omit",signal:AbortSignal.timeout(6000)
+    });
+    if(!res.ok)return new Set();
+    const data=await res.json();
+    if(!data.enabled || !data.paired || !Array.isArray(data.targets))return new Set();
+    return new Set(data.targets.filter(t=>t && typeof t.post==="string" &&
+      Number.isSafeInteger(t.last) && t.last<=now && now-t.last<tolerance).map(t=>t.post));
+  }catch{return new Set();}
+}
+
 async function run(env,request=fetch){
   if(env.GITHUB_REPOSITORY!==repo || env.GITHUB_REF!=="refs/heads/main" ||
      !["schedule","workflow_dispatch","push"].includes(env.GITHUB_EVENT_NAME) ||
@@ -92,13 +107,21 @@ async function run(env,request=fetch){
   const rows=require("./x-targets.cjs")(require("../tracking/baseline.json"));
   if(!rows.length)throw Error("Empty world catalog");
   const fetchCount=url=>lookup(url,request);
-  const {metrics,updated,stopped,due,posts}=await collect(rows,prior,seed,{fetchCount});
+  const covered=await coverage(request);
+  // Retain historical readings for retired games without polling their posts.
+  const retired=new Set(require("../src/tour-picks.js").arcade);
+  const active=new Set(rows.filter(w=>!retired.has(w.world_id)).map(w=>post(w.post_url)));
+  for(const w of rows){
+    const id=post(w.post_url);
+    if(id&&!active.has(id))covered.add(id);
+  }
+  const {metrics,updated,stopped,due,posts}=await collect(rows,prior,seed,{fetchCount,covered});
   const items=Object.values(metrics);
   console.log({worlds:rows.length,measured:items.length,posts,due,updated,
     trending:items.filter(m=>m.day!==null).length,missing:rows.length-items.length});
   // On installation check that the hosted runner can read the provider
   // without replacing today's timestamped baseline with a same-day sample.
-  if(!due && env.GITHUB_EVENT_NAME==="push"){
+  if(!due && env.GITHUB_EVENT_NAME==="push" && ![...covered].some(id=>active.has(id))){
     const probe=rows.find(w=>post(w.post_url) && metrics[w.world_id]?.at);
     if(!probe || !Number.isSafeInteger(await fetchCount(probe.post_url)))
       throw Error("Hosted X lookup failed");
@@ -116,7 +139,7 @@ async function run(env,request=fetch){
   if(updated<due)console.warn("::warning::"+(due-updated)+" post readings unavailable. Last totals retained.");
   if(stopped || (due>=10 && updated<due*0.8))throw Error("Incomplete public X refresh");
 }
-module.exports={collect,lookup,run,limited};
+module.exports={collect,lookup,run,limited,coverage};
 if(require.main===module)run(process.env).catch(error=>{
   console.error(error.message);
   process.exitCode=1;

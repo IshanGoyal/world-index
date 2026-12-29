@@ -9,7 +9,9 @@ const WorldRanking = {
     return published<=row.at && row.at-published<86400000;
   },
   fresh(row,now){
-    return Number.isSafeInteger(row.at) && row.at>0 && row.at<=now && now-row.at<24.5*3600000;
+    const end=row.dayAt??row.at;
+    return Number.isSafeInteger(row.at) && row.at<=now && Number.isSafeInteger(end) &&
+      end>0 && end<=row.at && now-end<24.5*3600000;
   },
   prepare(rows,now=Date.now()){
     for(const row of Object.values(rows)){
@@ -95,8 +97,12 @@ const WorldRanking = {
             const rows=await response.json();
             if(!rows || typeof rows!=="object" || Array.isArray(rows) || !Object.keys(rows).length ||
               Object.values(rows).some(r=>!Number.isSafeInteger(r?.total) || r.total<0))continue;
+            // A fallback snapshot may be older than the last good bot reading.
+            for(const [id,old] of Object.entries(data)){
+              if(rows[id]?.post===old.post && rows[id].at<old.at)rows[id]=old;
+            }
             result=rows;
-            if(path==="/api/x-views")nextRead=now+300000;
+            if(path==="/api/x-views")nextRead=now+120000;
             break;
           }catch{}
         }
@@ -118,7 +124,7 @@ const WorldRanking = {
       }
 
       if(mode!=="day")return "X post views";
-      const latest=rows.reduce((at,w)=>count(w,"day")==null?at:Math.max(at,data[w.id].at),0);
+      const latest=rows.reduce((at,w)=>count(w,"day")==null?at:Math.max(at,data[w.id].dayAt??data[w.id].at),0);
       if(!latest)return "New X views over 24h";
       return "New X views over 24h · updated "+new Date(latest).toLocaleString(undefined,{
         month:"short",day:"numeric",hour:"numeric",minute:"2-digit"
@@ -128,10 +134,11 @@ const WorldRanking = {
       if(mode==="opens")return note(mode);
       const row=data[w.id];
       if(count(w,mode)==null)return mode==="day"?"No 24h X measurement available":"No X measurement available";
+      const at=mode==="day"?(row.dayAt??row.at):row.at;
       const label=mode==="day"
-        ? (WorldRanking.firstDay(row)?"X views since publication · measured":"New X views in the 24h ending")
+        ? (WorldRanking.firstDay({...row,at})?"X views since publication · measured":"New X views in the 24h ending")
         : "X post views · measured";
-      return row.at?label+" "+new Date(row.at).toLocaleString():"X post views · Grok export";
+      return at?label+" "+new Date(at).toLocaleString():"X post views · Grok export";
     }
     return {count,sort,refresh,refreshActivity,note,description,ready:()=>loaded};
   }
