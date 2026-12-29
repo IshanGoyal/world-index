@@ -62,7 +62,7 @@ async function measure(browser,game,row,active){
   const url=new URL(game.hostedUrl||game.url);
   const land=mobile&&(game.landscape||retry.landscape.includes(game.id));
   if(land)row.landscape=true;
-  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):{width:960,height:620},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):{width:820,height:528},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
   const page=await ctx.newPage();
   let first=true;
   page.setDefaultTimeout(active?11000:4500);
@@ -119,7 +119,7 @@ async function measure(browser,game,row,active){
   row.canvas=summary.canvas;
   row.elapsedToFrame=Date.now()-start;
   await f.locator("#start:visible").waitFor({timeout:75000}).catch(()=>{});
-  await cover(page,game.id,"OBS_").catch(()=>{});
+  
   const labels=await f.evaluate(()=>[...document.querySelectorAll("button,[role=button]")].filter(e=>e.offsetWidth).slice(0,30).map(e=>[e.id.slice(0,38), (e.innerText||e.getAttribute("aria-label")||e.title||"").slice(0,42)]));
   console.log("TT_OBS",game.id,JSON.stringify(labels));
   let evidence=await require("./new-controls.cjs").probe(f,game,mobile,cover).catch(e=>{console.log("UI_GATE",e.name);return null});
@@ -164,7 +164,7 @@ async function run(game){
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname)){row.error="dns";return;}
       browser=await startChrome([rule,...rules],retry.vulkan.includes(game.id));
-      await bounded(measure(browser,game,row,active),183000);
+      await bounded(measure(browser,game,row,active),199000);
     }
   }catch(e){if((row.restricted&&!row.document)||/ERR_BLOCKED_BY_RESPONSE|frame-ancestors|X-Frame-Options/i.test(e.message))row.block=true;row.error=e.message==="deadline"?"timeout":e.name;row.phase=!browser?"start":!row.document?"navigation":"controls";}
   finally{

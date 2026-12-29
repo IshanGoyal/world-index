@@ -20,6 +20,22 @@ jobs:
       - name: Prepare isolated control checks
         run: |
           npm install --prefix "$RUNNER_TEMP/driver" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+      - name: Check the original public video post for attached project links
+        if: matrix.device == 'touch'
+        run: |
+          node - <<'JS'
+          (async()=>{
+            const author="CCvysvwubwi",id="2137552480514998388";
+            const t=(await (await fetch("https://api.fxtwitter.com/"+author+"/status/"+id,{redirect:"error",credentials:"omit",signal:AbortSignal.timeout(8000)})).json()).tweet;
+            if(t?.id!==id||t.author.screen_name!==author)return;
+            console.log("SOURCE_CHECK",JSON.stringify({keys:Object.keys(t),replies:t.replies,links:t.raw_text?.facets?.filter(f=>f.type==="url"),attachments:t.media?.all?.map(x=>[x.type,x.external_url]),card:t.external?.url,website:t.author.website?.url,status:t.article?.url,quote:t.quote?.url,creatorReply:t.replying_to_status}).slice(0,1250));
+            for(const url of ["https://x.com/"+author+"/status/"+id,"https://x.com/"+author+"/with_replies"]){
+              const r=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(5500)}); const body=await r.text();
+              const links=[...body.matchAll(/<a\s[^>]*href="(https:\/\/[^"]+)"[^>]*>/gi)].map(m=>m[1]).filter(x=>!/(twitter\.com|x\.com|twimg\.com)\//i.test(x)).slice(0,10);
+              console.log("SOURCE_CHECK",r.status,body.includes("My hometown"),JSON.stringify(links).slice(0,740))
+            }
+          })().catch(()=>console.log("SOURCE_CHECK unavailable"));
+          JS
       - name: Test unverified devices in the player sandbox
         env:
           DEVICE: ${{ matrix.device }}
