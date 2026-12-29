@@ -69,6 +69,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/metrics-c95147d": false,
       "release/globe-city-485bf4a": false,
       "release/crawl-8374b30": false,
       "release/shenzhen-x-f780110": false,

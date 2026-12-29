@@ -66,6 +66,12 @@ const WorldRanking = {
       rows.sort((a,b)=>{
         const x=count(a,mode),y=count(b,mode);
         if((x==null)!==(y==null))return x==null?1:-1;
+        // Keep unranked lifetime totals together below every measured gain,
+        // including zero. Never use a lifetime count as a daily score.
+        if(mode==="day" && x==null){
+          const diff=(count(b,"total")??-1)-(count(a,"total")??-1);
+          if(diff)return diff;
+        }
         return (y-x) || (searching?0:a.name.localeCompare(b.name));
       });
     }
@@ -101,7 +107,16 @@ const WorldRanking = {
               Object.values(rows).some(r=>!Number.isSafeInteger(r?.total) || r.total<0))continue;
             // A fallback snapshot may be older than the last good bot reading.
             for(const [id,old] of Object.entries(data)){
-              if(rows[id]?.post===old.post && rows[id].at<old.at)rows[id]=old;
+              const row=rows[id];
+              if(!row || row.post!==old.post)continue;
+              if(row.at<old.at)rows[id]=old;
+              else if(row.post && row.day==null && old.day!=null && old.day<=row.total &&
+                row.total>=old.total && WorldRanking.fresh(old,now) && !WorldRanking.firstDay(row)){
+                // A newer total can arrive between two daily comparisons.
+                // Keep the original window end so it still expires on time.
+                row.day=old.day;
+                row.dayAt=old.dayAt??old.at;
+              }
             }
             result=rows;
             if(path==="/api/x-views")nextRead=now+120000;

@@ -29,7 +29,7 @@ In the detailed index, click a title to open the world in another tab. Select a 
 
 ## Trending on Tab Tourist
 
-**X views** ranks lifetime impressions on the linked X post. **Trending 24h** ranks new impressions over the last daily measurement window. A dash means no measurement is available. A measured zero means the post gained no views.
+**X views** ranks lifetime impressions on a verified creator post. Choose **X views in 24h** for measured growth. Worlds without a daily reading follow the ranked results, with lifetime figures labeled “total” when available. **Trending 24h** ranks opens on Tab Tourist over the latest complete 24 hours. A dash means no measurement is available. Zero is a measured result.
 
 ## Compare like with like
 

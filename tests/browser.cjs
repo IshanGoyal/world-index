@@ -474,7 +474,9 @@ async function play(browser, mobile, results, probe = null) {
         const changes=await page.locator("#results .metric").allTextContents();
         const visible=await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
         assert.deepEqual(visible.sort(),stops.map(w=>w.id).sort());
-        assert.deepEqual(changes,["42","0",...stops.slice(2).map(()=>"—")]);
+        assert.deepEqual(changes.slice(0,2),["42","0"]);
+        assert(changes.slice(2).every(text=>/^[\d.]+K total$/.test(text)));
+        assert.equal(await page.locator("#results .metric.lifetime").count(),stops.length-2);
         await action(picker);
         assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(changes.length));
         await page.keyboard.press("Escape");

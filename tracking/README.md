@@ -2,23 +2,25 @@
 
 Each directory row uses the public view count of one verified X post. Two worlds can share a post. Missing posts and unreadable counts do not count as zero.
 
+**Trending 24h** in the directory counts opens on Tab Tourist. The [public aggregate](https://tabtourist.com/api/trending) covers the 24 hours ending at the specified UTC hour. A world absent from a complete, fresh window has zero recorded opens. After three hours without a new window, the directory marks the counts unavailable. The X measurements below power the separate **X views** control.
+
 ## Grok Bot
 
 Use the [owner setup page](https://tabtourist.com/api/grok-views?setup=1) to connect one primary Bot. A setup link alone grants no access. Only schedule after a real test yields exact X post view counts. Never convert likes or rounded counts. The intended cadence is once per quarter hour, subject to the Bot's available tools and usage. The [status page](https://tabtourist.com/api/grok-views?status=1) shows pairing, last accepted batch and coverage over the last 15 minutes. A pairing alone does not establish that the schedule is running.
 
-The manifest at GET /api/grok-views deduplicates active posts. Trending means positive measured growth, Shuffle covers either device, Tab friendly covers both, and nonplayable means outside the shuffle. Groups overlap. Smaller batches rotate by UTC time to repeat the comparison slots tomorrow. This does not affect the random player order.
+The manifest at GET /api/grok-views deduplicates active posts. In this manifest, the trending group means positive measured X growth, Shuffle covers either device, Tab friendly covers both, and nonplayable means outside the shuffle. Groups overlap. Smaller batches rotate by UTC time to repeat the comparison slots tomorrow. This does not affect the random player order.
 
 The production-only writer uses TOURIST_GROK_KEY and a private Blob store. A one-time pairing binds one writer. POST accepts a batch of post IDs, exact integer views and UTC observation times. The server derives all labels and changes. Conditional writes keep roughly two days of readings and the last known total for each active post. These batches never write to GitHub. A newer total may have an older, still-valid change with its own dayAt timestamp. Failed storage reads leave the daily feed available.
 
 ## Daily fallback
 
-[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 23:22 UTC. Recovery passes at 23:54 UTC and 00:52 UTC the following day skip recent samples. If a reading misses the comparison window, it becomes a fresh baseline for the next day. Each pass prioritizes comparisons about to expire and saves partial results before the runner times out. The workflow also runs after the collector, verified mappings or bundled view snapshot change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. The daily job skips retired posts and posts with a Grok reading in the last 30 minutes. It still checks remaining posts through FxTwitter without account cookies. A rate limit stops collection and a partial run retains previously known totals.
+[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 23:36 UTC. Recovery passes at 00:12, 00:51 and 01:33 UTC skip recent samples. The last pass also takes a new baseline for an unpaired post if its comparison window will close before the next scheduled run. A short interval never counts as a daily change. Each pass prioritizes comparisons about to expire and saves partial results before the runner times out. The workflow also runs after the collector, verified mappings or bundled view snapshot change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. The daily job skips retired posts and posts with a Grok reading in the last 30 minutes. It still checks remaining posts through FxTwitter without account cookies. A rate limit stops collection and a partial run retains previously known totals.
 
 The writer updates only [views.json](https://github.com/IshanGoyal/world-index/blob/x-views/views.json) on the x-views branch. Its Git history preserves previous readings. The branch is excluded from Vercel deployments. [The public endpoint](https://tabtourist.com/api/x-views) validates and caches the file. The directory polls for updates and keeps its last readings during outages. New visitors can fall back to the snapshot bundled with the release.
 
-Trending ranks new X views in the 24 hours ending at the latest observation. Older posts need two observations of the same post 24 hours apart, with a 30-minute tolerance for scheduling and batch timing. Repeated counts give a measured zero. A decrease, missed comparison, or latest observation older than 24.5 hours leaves the daily field empty.
+**X views in 24h** ranks new impressions in the 24 hours ending at the latest valid comparison. Older posts need two observations of the same post 24 hours apart, with a 30-minute tolerance for scheduling and batch timing. Repeated counts give a measured zero. A decrease, missed comparison, or comparison older than 24.5 hours leaves the daily field empty.
 
-For a post published during that 24-hour window, all views measured at the observation fall inside the window. The endpoint and bundled fallback use the X post ID to verify publication time and count the observed views since publication. The stored observations stay unchanged. Untimed exports never qualify. Trending places unmeasured worlds after measured ones. X views shows all-time totals.
+For a post published during that 24-hour window, all views measured at the observation fall inside the window. The endpoint and bundled fallback use the X post ID to verify publication time and count the observed views since publication. The stored observations stay unchanged. Untimed exports never qualify. Worlds without a daily change appear unranked below measured results, with available lifetime X totals labeled separately.
 
 ## Adding coverage
 
@@ -37,7 +39,7 @@ node scripts/x-snapshot.cjs
 node --test tests/x-snapshot.cjs
 ```
 
-Local Grok or FxTwitter exports in tracking/inbox/*.jsonl can supply world_id, post_url, observed_at (ISO 8601 with a time zone), and views (nonnegative integer). The December 26 export and the Grok readings from approximately 02:00 UTC on December 29 have no exact observation timestamps. Their totals in baseline.json never contribute to a 24-hour difference. The latter readings cover CosmoMap (6), Porto Ride (7) and Slop Barcelona (17). Barcelona’s second post (137) is a searchable reference only. City Tour has a verified link but no public count. The local export files are excluded from version control. Only public post IDs, timestamps, totals and changes are needed in production.
+Local Grok or FxTwitter exports in tracking/inbox/*.jsonl can supply world_id, post_url, observed_at (ISO 8601 with a time zone), and views (nonnegative integer). The December 26 export and the Grok readings from approximately 02:00 UTC on December 29 have no exact observation timestamps. Their totals in baseline.json never contribute to a 24-hour difference. Subsequent timed readings of these posts are eligible. The latter readings cover CosmoMap (6), Porto Ride (7) and Slop Barcelona (17). Barcelona’s second post (137) is a searchable reference only. City Tour has a verified link but no public count. The local export files are excluded from version control. Only public post IDs, timestamps, totals and changes are needed in production.
 
 ## Repository interest
 
