@@ -497,6 +497,8 @@ These 480 × 270 images come from live, in-frame gameplay after a control check.
 
 ## December 28 submissions
 
+- Hogwarts Castle by Diego Cabezas ([171fc73a56d6](art/171fc73a56d6.webp)). Still from the [creator’s video](https://x.com/diegocabezas01/status/2137533775915725279).
+
 - One Bowl by Todd Goldberg ([d8561311312d](art/d8561311312d.webp)) from the [creator’s site](https://one-bowl-amayo.toddgoldberg.chatgpt.site/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52462929798/job/162295922654).
 - Endless Road: Southern Alps by Denis Nekliudov ([4017b0c36d32](art/4017b0c36d32.webp)). [Site preview](https://endlessroad-alps.vercel.app/cover.webp).
 - Every City Map by Albert Zhang ([4e8339b917d3](art/4e8339b917d3.webp)). [Launch post](https://x.com/Az1992Albert/status/2137590241011634329).

@@ -433,6 +433,7 @@ const TourArt = (() => {
     "57d6ad0399ab",
     "a71fea7951ea",
     "c80d062dc32f",
+    "171fc73a56d6",
   ]);
   function path(world,featured) {
     if(covers.has(world.id))return "play/art/"+world.id+".webp";
