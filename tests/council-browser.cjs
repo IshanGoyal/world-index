@@ -92,11 +92,11 @@ async function header(page, touch, browsing) {
       return { id: b.id, text: b.innerText, left, top, right, bottom, width, height };
     }));
   const byId = new Map(controls.map(c => [c.id, c]));
-  for (const id of browsing ? ["leave", "atlas", "listView", "tourView"] : ["leave", "listView", "share", "livePrev", "liveNext"])
+  for (const id of browsing ? ["leave", "atlas", "listView", "tourView", "randomOriginal"] : ["leave", "share", "livePrev", "liveNext"])
     assert(byId.has(id), label + " missing " + id);
   if (!browsing) {
     assert.match(byId.get("liveNext").text, /Next\s+world/i, label + " Next world label");
-    assert.equal(controls.length,5,label+" unexpected header actions");
+    assert.equal(controls.length,4,label+" unexpected header actions");
   }
   for (const [i, c] of controls.entries()) {
     const key = label + " #" + c.id;

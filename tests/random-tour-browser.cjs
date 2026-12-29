@@ -213,6 +213,10 @@ async function checkRelease(browser,mobile){
     await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
     await page.locator("#planet canvas").waitFor();
     assert.equal(await page.locator("#atlas").getAttribute("aria-pressed"),"true");
+    assert(await page.locator("#randomOriginal").isVisible());
+    assert.equal(await page.locator("#worldCount").isVisible(),!mobile);
+    const indexed=await page.locator("#worldTotal").textContent();
+    assert(Number(indexed.replaceAll(",",""))>expected.length);
     assert.equal(await page.locator("#screen iframe, #hostedScreen iframe").count(),0);
     assert.equal(await lap(),null,"globe landing consumed a draw");
     const destinations=await page.locator("#cities option").allTextContents();
@@ -257,6 +261,8 @@ async function checkRelease(browser,mobile){
     assert(await canvas.isVisible());
     await act(page.locator("#listView"));
     assert.deepEqual(await list(),[],"globe changed the empty filtered result");
+    assert.equal(await page.locator("#worldCount").isVisible(),!mobile);
+    assert.equal(await page.locator("#worldTotal").textContent(),indexed);
     await filter.fill("");
     await page.locator("#results [data-world]").first().waitFor();
     assert.deepEqual(await list(),expected.slice().sort());
@@ -481,7 +487,6 @@ async function run(browser, mobile, mirror) {
     assert(creators.has(opener) && ids.includes(opener));
     await page.locator("#leave").click();
     await page.locator("#planet canvas").waitFor();
-    await page.locator("#listView").click();
     const random=page.locator("button#randomOriginal");
     assert(await random.isVisible());
     assert.equal(Number(await page.locator("#randomCount").textContent()),ids.length);
@@ -491,6 +496,8 @@ async function run(browser, mobile, mirror) {
     }));
     await (mobile?random.tap():random.click());
     await page.locator("#directory").waitFor({state:"hidden"});
+    assert(await page.locator("#viewsNav").isHidden());
+    assert(await page.locator("#worldCount").isHidden());
     const following=await selected.getAttribute("data-world");
     assert(ids.includes(following) && following!==opener,"Random did not advance the in-page tour");
     assert.equal(context.pages().length,1,"Random opened a separate tab");

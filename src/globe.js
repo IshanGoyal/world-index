@@ -17,7 +17,7 @@ const WorldGlobe = {
     }
     const limit=24, clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
     const motion=matchMedia("(prefers-reduced-motion: reduce)");
-    const spinRate=.0000525, idleDelay=1000; // radians per ms at 1×, ms since input
+    const spinRate=.000065625, idleDelay=1000; // radians per ms at 1×, ms since input
     let spinning=!motion.matches,dirty=true,hoverPointer;
     motion.addEventListener?.("change",()=>{spinning=!motion.matches;redraw();});
     let flight,previous,scrollGoal,glide,resumeAt=0,pulse,focus=0;
