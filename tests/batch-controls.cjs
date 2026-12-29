@@ -7,7 +7,7 @@ const {resolveHost,cdns:deps,startChrome}=require("../scripts/capture.cjs");
 const device=process.env.DEVICE,shard=Number(process.env.SHARD||0),shards=Number(process.env.SHARDS||1);
 if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isInteger(shards)||shard<0||shard>=shards)throw Error("Invalid profile");
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
-const queue=[{"i":1,"id":"9ddbbce140a7","url":"https://citywalk-shinjuku.pipedmyrrh32.chatgpt.site/","direct":true,"landscape":false},{"i":2,"id":"c308d009fc00","url":"https://ykobashi.github.io/asobilab-mocks/rain-or-shine/","direct":false,"landscape":true},{"i":3,"id":"a392047e1363","url":"https://pita-koori.pages.dev/","direct":false,"landscape":false},{"i":4,"id":"c11e85af7e8a","url":"https://okayama-sim.pages.dev/","direct":false,"landscape":false},{"i":5,"id":"76adf7d9758a","url":"https://kowloon-shift.friendlydisco2048.chatgpt.site/","direct":false,"landscape":true},{"i":6,"id":"ab6c6cd00659","url":"https://givros-studio.fr/le-hameau-du-lac-d-orsa/","direct":false,"landscape":false},{"i":7,"id":"146708fa4cd1","url":"https://race.opencitystreets.com/","direct":true,"landscape":true},{"i":9,"id":"4894aea67046","url":"https://tourbarcelona.live/","direct":false,"landscape":false}].filter(g=>process.env.GROUP.split(',').map(Number).includes(g.i));
+const queue=[{"i":1,"id":"9ddbbce140a7","url":"https://citywalk-shinjuku.pipedmyrrh32.chatgpt.site/","direct":true,"landscape":false},{"i":2,"id":"c308d009fc00","url":"https://ykobashi.github.io/asobilab-mocks/rain-or-shine/","direct":false,"landscape":true},{"i":3,"id":"a392047e1363","url":"https://pita-koori.pages.dev/","direct":false,"landscape":false},{"i":4,"id":"c11e85af7e8a","url":"https://okayama-sim.pages.dev/","direct":false,"landscape":false},{"i":6,"id":"ab6c6cd00659","url":"https://givros-studio.fr/le-hameau-du-lac-d-orsa/","direct":false,"landscape":false},{"i":9,"id":"4894aea67046","url":"https://tourbarcelona.live/","direct":false,"landscape":false}].filter(g=>process.env.GROUP.split(',').map(Number).includes(g.i));
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
 const parent="http://127.0.0.1:8023/audit";
@@ -103,9 +103,9 @@ async function measure(browser,game,row,active){
   row.canvas=summary.canvas;
 
  const i=game.i,pause=t=>page.waitForTimeout(t),act=[];
- const valid=async()=>!f.isDetached()&&sameRoute(f.url())&&!row.block&&await f.evaluate(()=>!document.querySelector('input[type=password],input[type=email],form[action*=login]')&&!document.activeElement?.closest('input,textarea,select,form,[contenteditable=true]'));
+ const valid=async()=>!f.isDetached()&&(sameRoute(f.url())||i===4&&f.url().split("#")[0]===url.href)&&!row.block&&await f.evaluate(()=>!document.querySelector('input[type=password],input[type=email],form[action*=login]')&&!document.activeElement?.closest('input,textarea,select,form,[contenteditable=true]'));
  const obs=async(tag,screen=true)=>{
-   if(!await valid())throw Error("guard");
+   if(!await valid()){console.log("NAV",i,f.url().split("?")[0].slice(0,110));throw Error("guard")}
    const x=await f.evaluate(()=>{
    const cv=[...document.querySelectorAll("canvas")].map(c=>[c.width,c.height,c.id]).slice(0,6);
    const b=[...document.querySelectorAll("button,[role=button],.btn,[data-action]")].filter(e=>e.getClientRects().length&&e.checkVisibility({opacityProperty:true,visibilityProperty:true})).map(e=>[e.id,e.innerText?.replace(/\s+/g," ").slice(0,31)||e.title||e.getAttribute("aria-label")]).slice(0,33);
@@ -146,53 +146,67 @@ async function measure(browser,game,row,active){
  const wait=async(selector,t=40000)=>{try{await f.locator(selector).first().waitFor({state:"visible",timeout:t});return true}catch{return false}};
  let {width:w,height:h}=page.viewportSize();
  const shot=async t=>{const state=await obs(t);row.ms=Date.now()-start;row.act=act;row.colors=await colors(page,26000).catch(()=>row.colors||0);return state};
- await pause(5100);
+
+ await pause(3800);
  if(i===1){
-  await obs(0,false);await wait("button:has-text('Free Walk')",35000);
-  await button(/^Free Walk/i,4200);await button(/^Continue to game/i,6000);await obs(1);
-  if(mobile)await point(w*.54,h*.53,80,0,0,false);else await key("Space");
-  await pause(5500);await shot(2);
- }else if(i===2){
-   await pause(24000);await obs(0);
-   await point(w*.5,h*.65,75);await pause(13000);await obs(1);
-   await point(w*.50,h*.79,65);await pause(11600);await obs(2);
-   if(!mobile)await key("Space");else await point(w*.73,h*.67,240);
-   await pause(6400);await shot(3);
+  await wait("#walk:enabled",40000);
+  await tap("#walk",1800);
+  await button(/Continue to game/i,2700);
+  await tap("#walk",1800);
+  await pause(5600);await obs(1);
+  if(!mobile)await key("Space");else await point(w*.61,h*.52,140,0,0,false);
+  await pause(6100);await shot(2)
  }else if(i===3){
-  await button(/あそぶ/,3900);await obs(1);
-  await point(Math.round(w*.5),Math.round(h*.76),30,0,-Math.round(h*.38));await pause(850);await obs(2);
-  await pause(1500);await point(Math.round(w*.5),Math.round(h*.76),20,Math.round(h*.12),-Math.round(h*.32));await pause(600);await shot(3);
+  await tap("#bPlay",3500);await obs(1);
+  const buf=await page.screenshot({type:"png",timeout:14500});
+  const pos=await page.evaluate(async data=>{
+   const image=await createImageBitmap(new Blob([Uint8Array.from(atob(data),ch=>ch.charCodeAt())]));
+   const c=document.createElement("canvas");let ctx=c.getContext("2d"),w=c.width=image.width,h=c.height=image.height;
+   ctx.drawImage(image,0,0);image.close();const px=ctx.getImageData(0,0,w,h).data;
+   let pos=[0,0,0],range=Math.floor(h*.026);
+   for(let x=range;x<w-range;x+=4)for(let y=Math.round(h*.52);y<h*.735;y+=4){
+    let score=0;
+    for(let a=x-range;a<x+range;a+=2)for(let b=y-range;b<y+range;b+=2){
+      const j=(b*w+a)*4, r=px[j],g=px[j+1],bl=px[j+2];
+      if(bl>74&&r>78&&r-bl<52&&g-bl<35&&r-bl>-14)score++;
+    }
+    if(score>pos[2])pos=[x,y,score];
+   }
+   return pos;
+  },buf.toString("base64"));console.log("TARGET",i,pos);
+  const [x,y]=pos;
+  if(pos[2]>0)await point(x,y,10,Math.round((w/2-x)*.52),Math.round(-h*.302));
+  await pause(740);await obs(2);
+  for(let a of [0,-.12,.12,-.06,.06]){let r=await f.evaluate(()=>document.body.innerText);if(/2回目|3回目|成功|クリア/.test(r))break;await point(Math.round(w/2+a*h),Math.round(h*.62),20,Math.round(-a*h*.64),Math.round(-h*.26));await pause(600)}
+  await shot(3)
  }else if(i===4){
-  await button(/^\s*徒歩\s*$/,1300);
-  await tap("#start",10000);
-  let pre=await obs(1);
-  if(!mobile){await key("ArrowUp",4000);await key("w",4200);await key('d')}
-  else{if(!await button(/^(ドア|開閉|前進|開扉|乗降|ドア開閉)$/i,1200,1050)) await point(251,354,260,-120,6,false)}
-  await pause(1800);await shot(2);
- }else if(i===5){
-   if(await wait("#launch",65000)&&await tap("#launch",14300)){
-    await obs(1);
-    if(mobile){if(!await button(/^\s*Gas\s*$/i,1200,9300))await point(w*.92,h*.8,9500,0,0,false)}
-    else await key("w",10000);
-    await pause(520);await shot(2);
-   }else await shot(0);
- }else if(i===6){
-   await obs(0,false);await button(/^(Enter|Explore|Visit|Commencer|Entrer|Start|Play|Découvrir|Visiter|Explorer|Démarrer|Jouer)(?: |$)/i,8000);
-   let x=await obs(4,false);
-   for(let t=0;t<15&&/Loading|Preparing|Lighting the lake|\d of 5/i.test(x.body);t++){await pause(4900);x=await obs(11+t,false)}
-   await obs(1);if(mobile)await point(w*.74,h*.61,300,-129,13,false);else await key("w",5800);
-   await pause(3300);await shot(2);
- }else if(i===7){
-   await obs(0);if(!mobile)await key("Enter");else await button(/^(Race|Start|Drive|Race now|Start Race|Play)/i,1300);
-   await pause(13600);if(!mobile)await key("ArrowUp",5800);else await button(/^(Gas|Throttle|Accelerate)$/i,600,5800);
-   await shot(2);
+  await wait("#start",16000);await tap("#start",13000);await obs(1);
+  if(!mobile){await key("d");await pause(1700);await obs(2,false);await key("w",1300);await key("w");await key("q",2700)}
+  else{await button(/ドア|扉/,2100);await button(/力行/,990);await point(w*.64,h*.34,180,-125,0,true)}
+  await pause(2300);await shot(3)
  }else if(i===9&&!mobile){
-   await button(/^Play anyway$/i,3200);await obs(0,false);
-   await wait("button.start:enabled",83000);
-   await tap("button.start",16000);let t=await obs(1);
-   if(/Loading|\d%|Walk|Start game/.test(t.body))await pause(16000);
-   await key("Tab");await pause(1100);await key("w",3600);
-   await pause(1300);await shot(2);
+  await button(/^Play anyway$/i,2500);
+  await wait("button.start:enabled",53000);await tap("button.start",10000);
+  for(let n=0;n<26 && (await f.locator("button.start").isVisible()) && Date.now()-start<137000;n++){
+    if(n%4===0)await obs(20+n,false);await pause(4200)
+  }
+  await obs(1);
+  await key("Tab");await pause(1500);await key("w",2600);
+  await pause(2200);await shot(2);
+ }else if(i===2){
+ await pause(21000);await point(w*.5,h*.65,75);await pause(12700);
+ await point(w*.5,h*.79,60);await pause(11500);await obs(1);
+ if(mobile){await point(w*.14,h*.715,5100,-50,-30);await point(w*.77,h*.69,3700)}
+ else{await key('a',5800);await key('Space',350)}
+ await pause(1300);await obs(2);
+ if(mobile){await point(w*.89,h*.78,720);await pause(530);await point(w*.86,h*.52,250)}
+ else{await point(w*.76,h*.58,500);await key("d",3500)}
+ await pause(1700);await shot(3)
+ }else if(i===6){
+   await button(/^(Enter|Explore|Visit|Commencer|Entrer|Start|Play|Découvrir|Visiter|Explorer|Démarrer|Jouer)(?: |$)/i,8000);
+   let x=await obs(4,false);
+   for(let t=0;t<14&&/Loading|Preparing|Lighting the lake|\d of 5/i.test(x.body);t++){await pause(4900);x=await obs(11+t,false)}
+   await pause(4200);await obs(1);await key("w",9000);await pause(2200);await key("Escape",250);await pause(1400);await shot(2);
  }
 }
 async function run(game){
