@@ -7,8 +7,9 @@ Start with the creator’s name or handle and the launch URL. Look for a public 
 | Project repository | 214 | Match the deployment to the project through GitHub Pages, a homepage, a README or the project title and publisher. |
 | Creator post | 283 | Match the author and the project described or linked in the post. For some X links we used public copies indexed under the same status ID. |
 | Creator showcase | 39 | Match the title, credited maker and launch site on an individual YC Astra Games, OpenAI Showcase or creator page. |
+| Roam Here listing | 465 | Match a checked launch against a specific revision of its public record. Show the listed byline or mark it unlisted. |
 
-We count each of the 536 public catalog listings once, in that order. Of the 338 listings with a primary post link, 58 also have repositories. These are credits for public projects. A handle can belong to a team, and we haven't authenticated every contributor's identity.
+We count each of the 1,001 public catalog listings once. Of the 577 listings with a primary post link, 79 also have repositories. These are credits for public projects. A handle can belong to a team, and we haven't authenticated every contributor's identity.
 
 On December 25, 2026 we reviewed 577 previously listed entries. We kept 257 and removed 320 from the current catalog. We left out unconfirmed launches, intermediate pages, missing credits, mismatched projects and entries where only a directory, repost or unconfirmed lead was available. An omission does not imply that a game is private.
 
@@ -26,7 +27,7 @@ The December 27 Lima batch added twelve creator posts, including GARÚA by Adam 
 
 The December 27 additions include HD-2D Rendering Lab, The Lights of Ventosa and UC Simulator. The lab credits kumi0708 through the matching repository. BeyondTheBoxCN shared the project. A campus session used Solo and did not join a public room.
 
-Roam Here, Slop Cities, arcade listings and other directories help with discovery. A directory alone cannot qualify a project. We keep the original paths, fragments and query strings because several games can share a host.
+The [Roam Here snapshot](https://github.com/ivo/roamhere/tree/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306) supplies CC0 directory data and descriptions. We use place points and omit administrative boundaries. Original games and artwork remain subject to their own terms. The [crosswalk](review/roam-here.json) associates 724 listings with distinct catalog IDs. Each new listing links to the matching source file. A directory record alone cannot qualify a world for the player, a license badge or creator verification. We keep the original paths, fragments and query strings because several games can share a host.
 
 ## Open source
 

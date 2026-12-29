@@ -24,6 +24,10 @@ Read the `INTAKE` lines or the seven-day JSONL artifacts. The output uses input 
 
 ## December 29 intake
 
+The import covers the [Roam Here snapshot](https://github.com/ivo/roamhere/tree/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306) with all 724 destinations accounted for. We retained 254 URL matches and five alternate addresses. We added the other 465 as external listings with a specific source link, place, byline when available and a permanent URL. Seventeen lack a named creator.
+
+The [desktop and emulated touch review](https://github.com/IshanGoyal/world-index/actions/runs/52568750027) covers each destination. The frame ledger records observations separately from controls. No external listing gets shuffle access or a license badge from this import.
+
 Eight new launches have creator links, preview images and public post readings. The [frame checks](https://github.com/IshanGoyal/world-index/actions/runs/52563748202) covered the launch pages on desktop and emulated touch. We reviewed the [first control checks](https://github.com/IshanGoyal/world-index/actions/runs/52563748324), [follow-up](https://github.com/IshanGoyal/world-index/actions/runs/52564428129) and [targeted retries](https://github.com/IshanGoyal/world-index/actions/runs/52565553955) for a change in the scene after input. The recorded times include deliberate waits for input and capture.
 
 City Walk showed a link out of the frame. Open Grand Prix refused framing and its WebGPU launch needs a compatible adapter. The repository's code license does not establish rights to redistribute all circuit assets. OKADEN loaded the route selector, but both isolated browser sessions stopped at the navigation after Start. These games link to the original launch.
