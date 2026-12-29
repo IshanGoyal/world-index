@@ -51,8 +51,8 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 211, post: 234, showcase: 32 });
-assert.equal(summary.total, 477);
+assert.deepEqual(summary.byEvidence, { repo: 212, post: 237, showcase: 38 });
+assert.equal(summary.total, 487);
 assert.equal(summary.openSource, 125);
 const licensed = orig.find((w) => w.license);
 for (const override of [
@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 204,
+  phone: 211,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -948,8 +948,8 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 186);
-assert.equal(geo.unmapped.length, 195);
+assert.equal(geo.places.length, 192);
+assert.equal(geo.unmapped.length, 197);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
@@ -982,9 +982,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "282 of 477 worlds mapped across 186 places");
+assert.equal(elements.mapTotals.textContent, "290 of 487 worlds mapped across 192 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "195 unmapped");
+assert.equal(elements.unplaced.textContent, "197 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -1100,7 +1100,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 11);
+assert.equal(latest.length, 21);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1135,6 +1135,10 @@ for (const [id, status] of [
   ["c00dc1b7f603","2136873907995148299"],
   ["51c53c2b8aef","2137509490672992524"],
   ["4a476d89319a","2137677836668612673"],
+  ["912fedae7c5e","2137707171622379788"],
+  ["b4b2fe8d7757","2134012526132179212"],
+  ["c25f64856258","2136574521075441679"],
+  ["da5b76b72676","2137419174465200637"],
 ]) {
   const w = worlds.find(row => row.id === id);
   assert(w?.post.endsWith("/status/" + status), id);
@@ -1144,6 +1148,9 @@ for (const [id, status] of [
 
 for (const q of ["@_dlazaro", "Alhambra digital twin", "https://alhambra.lazaroes.com/"])
   assert(run({ q, sort: "relevance" }).rows.some(w => w.id === "4a476d89319a"), q);
+
+for (const q of ["Birdwatching at Pallikaranai Marsh", "First Light", "venkatchm"])
+  assert(run({ q, sort: "relevance" }).rows.some(w => w.id === "c25f64856258"), q);
 
 // Verify the built public catalog as well as the private review inventory.
 {
@@ -1177,6 +1184,16 @@ for (const q of ["@_dlazaro", "Alhambra digital twin", "https://alhambra.lazaroe
     ["c00dc1b7f603",[]],
     ["51c53c2b8aef",[]],
     ["4a476d89319a",["desktop"]],
+    ["912fedae7c5e",[]],
+    ["b4b2fe8d7757",["desktop","touch"]],
+    ["960df9af5540",["desktop","touch"]],
+    ["d3c17593b227",["desktop","touch"]],
+    ["daae9152e80d",["desktop","touch"]],
+    ["22bbb999fca2",["touch"]],
+    ["ca55b6416e9b",[]],
+    ["7e7f7fd7681a",[]],
+    ["c25f64856258",["desktop","touch"]],
+    ["da5b76b72676",["desktop","touch"]],
   ]) {
     const item = orig.find(w => w.id === id);
     assert.deepEqual(published.filter(w => w.id === id), [item]);

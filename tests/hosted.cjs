@@ -81,6 +81,18 @@ test("the Shikharji version selector is bound to its reviewed world and host",()
   assert.throws(()=>validate(row,"sammedshikhar.pages.dev"),/Unsafe creator/);
 });
 
+test("the Matsue language selector is specific to the reviewed English launch",()=>{
+  const row=approvals.find(a=>a.id==="daae9152e80d");
+  const launch="https://matsue-orochi.yasei-no-otoko.chatgpt.site/?lang=en";
+  assert.equal(worlds.get(row.id).url,launch);
+  assert.equal(row.hostedUrl,launch);
+  validate(row,own);
+  for(const url of [launch+"&next=1",launch+"#extra",launch+"&lang=en",
+    launch.replace("lang=en","lang=ja"),launch.replace("matsue-orochi","other")])
+    assert.throws(()=>validate({...row,url,hostedUrl:url},own),/Unsafe creator/);
+  assert.throws(()=>validate({...row,id:"145484a1d89a"},own),/Unsafe creator/);
+});
+
 test("paused hosts stay listed and cannot participate in the tour",()=>{
   const passes=require("../src/device-passes.js");
   for(const w of catalog.worlds.filter(w=>w.status==="paused")){

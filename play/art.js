@@ -390,6 +390,15 @@ const TourArt = (() => {
     "743f723ec069",
     "898595f3a873",
     "3356cf848794",
+    "c25f64856258",
+    "d3c17593b227",
+    "960df9af5540",
+    "daae9152e80d",
+    "22bbb999fca2",
+    "ca55b6416e9b",
+    "7e7f7fd7681a",
+    "da5b76b72676",
+    "b4b2fe8d7757",
   ]);
   function path(world,featured) {
     if(covers.has(world.id))return "play/art/"+world.id+".webp";
