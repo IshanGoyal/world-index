@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 198,
+  phone: 201,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -702,7 +702,8 @@ function ranking(sort, dir, hash) {
   }));
 }
 selectModel("gemini");
-assert.equal(itemCount(), 4);
+assert.equal(itemCount(), run({}).rows.filter(w => models.matches(w, "gemini")).length);
+assert(rowIds().includes("e64ce7920d83"));
 assert.equal(elements.step.textContent, "01 / 01");
 assert(elements.scene.innerHTML.includes("Sete Colinas"));
 assert.equal(elements.preload.innerHTML, "");

@@ -3,8 +3,10 @@ name: Refresh X views
 on:
   schedule:
     # Keep retries near the daily baseline. Each pass skips fresh measurements.
-    - cron: '22,54 23 * * *'
-    - cron: '52 0 * * *'
+    # Cover late arrivals up to 02:00 UTC without polling the full list again.
+    - cron: '36 23 * * *'
+    - cron: '12,51 0 * * *'
+    - cron: '33 1 * * *'
   workflow_dispatch:
   push:
     branches: [main]

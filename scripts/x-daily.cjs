@@ -50,13 +50,16 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
     await pause(650);
     const total=await fetchCount(url).catch(()=>null);
     if(total===limited){stopped=true;break;}
-    if(total===null){
+    // A missing counter occasionally comes through as zero. Keep the dated
+    // reading so the next pass can retry without losing the comparison.
+    if(total===null || (total===0 && known.get(id)?.total>0)){
       if(++failures>=8){stopped=true;break;}
       continue;
     }
     failures=0;
     const latest={post:id,total,at:clock()};
-    known.set(id,{...latest,day:gain(latest,known.get(id),latest.at)});
+    const prior=known.get(id);
+    known.set(id,{...latest,day:gain(latest,prior,latest.at),previous:prior});
     updated++;
   }
   const entries={};
@@ -65,7 +68,7 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
     if(record)entries[w.world_id]=record;
   }
   // Preserve readings on partial outages and drop stale deltas on retry.
-  const metrics=read(JSON.stringify(entries),clock());
+  const metrics=read(JSON.stringify(entries),clock(),true);
   return {metrics,updated,stopped,due:due.length,posts:targets.size};
 }
 
@@ -102,7 +105,7 @@ async function run(env,request=fetch){
   if(file.type!=="file" || file.encoding!=="base64" || !/^[0-9a-f]{40}$/.test(file.sha))
     throw Error("Invalid X views branch");
   const original=Buffer.from(file.content,"base64").toString("utf8");
-  const prior=read(original);
+  const prior=read(original,Date.now(),true);
   const seed=read(JSON.stringify(require("../data/x-views.json")));
   const rows=require("./x-targets.cjs")(require("../tracking/baseline.json"));
   if(!rows.length)throw Error("Empty world catalog");

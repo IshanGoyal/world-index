@@ -287,3 +287,16 @@ test("reviewed posts are searchable without changing attribution, ranking or eli
   assert(byId.get(city).creatorPosts.includes(references[city]));
   assert.equal(require("../data/x-views.json")[city],undefined);
 });
+
+test("daily retries retain the last pair, never replace a positive total with a missing counter",async()=>{
+  const missing=await collect(batch,prior,{}, {...options,fetchCount:async()=>0});
+  assert.equal(missing.updated,0);
+  assert.equal(missing.metrics[id].total,111);
+  const {metrics}=await collect(batch,missing.metrics,{},options);
+  assert.deepEqual(metrics[id].previous,{post:pid,total:111,at:now-day});
+  const json=JSON.stringify(metrics);
+  assert.equal(read(json,now)[id].previous,undefined);
+  assert.deepEqual(read(json,now,true),metrics);
+  metrics[id].previous.post+="1";
+  assert.equal(read(JSON.stringify(metrics),now,true)[id].previous,undefined);
+});

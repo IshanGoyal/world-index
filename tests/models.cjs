@@ -26,6 +26,8 @@ test("model aliases and multiple credits keep the versions and match all named f
   assert.deepEqual(M.keys(w), ["claude","gpt"]);
   for (const key of ["","known","claude","gpt"]) assert(M.matches(w,key));
   for (const key of ["unknown","gemini","unrecognized"]) assert(!M.matches(w,key));
+  assert.equal(M.label({model:"Claude Opus"}),"Claude Opus");
+  assert.equal(M.label({model:"Gemini Neon + GPT Astra + GPT Sol"}),"Gemini Neon + GPT Astra + GPT Sol");
   assert.equal(M.label({model:"Astra 6.3"}), "GPT-6.3 Astra");
   assert.equal(M.label({model:"Claude Opus 5.6 + Sonnet 5.6 + Fable 5.2"}),
     "Claude Opus 5.6 + Sonnet 5.6 + Fable 5.2");
@@ -45,10 +47,24 @@ test("browser and Node agree on every credited world and retain its project sour
     assert.notEqual(M.matches(w,"known"),M.matches(w,"unknown"));
     if (M.label(w)) {
       assert(M.keys(w).every(k => keys.has(k)) && M.keys(w).length > 0);
-      assert.equal(M.source(w),w.evidence.url);
+      assert.equal(M.source(w),w.modelSource ?? w.evidence.url);
     }
   }
   assert.equal(M.source({model:"Claude",evidence:{url:"javascript:alert()"},sources:["javascript:alert()"]}),"");
   assert.equal(M.source({model:"Claude",evidence:{url:"https://unlisted.test"},sources:[]}),"");
   assert.equal(M.label(worlds.find(w => w.name === "Sete Colinas")), "Claude + Gemini");
+});
+
+test("creator additions receive reviewed credits only at export",()=>{
+  const approved=require("../src/hosted-list.js");
+  const credits=require("../tracking/hosted-models.json");
+  const js=require("../scripts/world-export.cjs").publicFiles().get("src/hosted-list.js");
+  const shipped=runInNewContext(js+";HostedList");
+  for(const [id,credit] of Object.entries(credits)){
+    const w=shipped.find(row=>row.id===id)?.supplement;
+    assert(w && M.label(w),id);
+    assert.equal(w.url,credit.url);
+    assert.equal(M.source(w),credit.source);
+    assert.equal(approved.find(row=>row.id===id).supplement.modelSource,undefined);
+  }
 });

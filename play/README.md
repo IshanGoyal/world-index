@@ -492,3 +492,114 @@ These 480 × 270 images come from live, in-frame gameplay after a control check.
 ## December 28 courtyard capture
 
 - [Alhambra](https://alhambra.lazaroes.com/en/) by [David Lázaro Esparcia](https://x.com/_dlazaro/status/2137677836668612673). [Desktop gameplay capture](https://github.com/IshanGoyal/world-index/actions/runs/52428811043/job/162182872813) of the cat in the Court of the Lions.
+
+## December 28 directory artwork
+
+These 480 × 270 link previews use the images the creators published for sharing their worlds. They do not indicate device compatibility.
+
+- [Sichuan Bloodflow Mahjong](https://xueliu-mahjong-lite.yyd3356533.chatgpt.site/) by hihihi. [Official preview](https://xueliu-mahjong-lite.yyd3356533.chatgpt.site/og.png).
+- [Flappy Car](https://flappy-car.xiaoke.ai/) by Zhao Liu. [Official preview](https://flappy-car.xiaoke.ai/assets/social-preview.jpg).
+- [Updraft Heroes](https://updraftheros.com/) by khalidmkhatib. [Official preview](https://updraftheros.com/vendor/card2.jpg).
+- [Space Atlas](https://spaceatlas.ai/) by Next Pillar Research. [Official preview](https://spaceatlas.ai/og-image.png).
+- [Ravine](https://ravine.diffusion-0070.chatgpt.site/) by Konstantin Paulus. [Official preview](https://ravine.diffusion-0070.chatgpt.site/og.jpg).
+- [Tokyo Drift](https://tokyodrift.mindblown.ai/) by Mindblown. [Official preview](https://tokyodrift.mindblown.ai/thumb.webp).
+- [Neon Wars: Orbital Strike](https://neon.danielfarina.com/?v10) by Daniel_Farinax. [Official preview](https://neon.danielfarina.com/og-preview.jpg).
+- [落花归枝](https://luohua-phz.pages.dev/) by gkxspace. [Official preview](https://luohua-phz.pages.dev/cover.jpg).
+- [Prism Relay 2](https://ai-lab.site/game-prism-relay-v2/) by ryota_gm. [Official preview](https://ai-lab.site/_astro/thumb.D_x1NNp9_Z1wUEhi.jpeg).
+- [The Grand Ring, Remembered](https://yumeshima2025.odacchi.jp/) by is_odacchi. [Official preview](https://yumeshima2025.odacchi.jp/og.jpg).
+- [Little Ritual](https://little-ritual.openai.chatgpt.site/) by Jeff Wang, OpenAI. [Official preview](https://little-ritual.openai.chatgpt.site/title-card.png).
+- [GDE Groningen](https://natuspella.github.io/GDE-Groningen/) by NatusPella. [Official preview](https://natuspella.github.io/GDE-Groningen/og-image.jpg).
+- [World of Claudecraft](https://claudecraft-arena.pages.dev/) by MrAndy. [Official preview](https://claudecraft-arena.pages.dev/assets/kort.jpg).
+- [Timeline Tactics](https://tactics.parasol.network/play?v=7) by SotoAlt. [Official preview](https://tactics.parasol.network/card-v3.jpg).
+- [The Pile](https://rikinshah787.github.io/the-pile/) by Rikin Shah. [Official preview](https://rikinshah787.github.io/the-pile/share.jpg).
+- [MAP.RACING](https://map.racing/) by RichardLindhout. [Official preview](https://map.racing/s/home-en.7e0f3752.jpg).
+
+### Big Blue Tales
+
+[Big Blue Tales](https://keithmoc.github.io/big-blue-tales/) by Keith Moc. The [opening scene](https://github.com/IshanGoyal/world-index/actions/runs/52433523632/job/162198761743) shows a school of anchovies. [Source license](https://github.com/KeithMoc/big-blue-tales/blob/c6167c61c7d7fc9a2c304364433906ba09050a1e/LICENSE).
+
+MIT License
+
+Copyright (c) 2026 Sea Creatures Lab contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Hokkaido Snow Rush
+
+898595f3a873.webp
+
+A skier under the aurora at Sapporo Teine. Converted from the creator’s original JPEG to 480 × 270 WebP.
+
+[Scene image](https://github.com/YourWisemaker/hokkaido-snow-rush/blob/main/docs/images/teine.jpg) · [MIT license](https://github.com/YourWisemaker/hokkaido-snow-rush/blob/main/LICENSE)
+
+Source blob `0d13adf55e2f12cd17f4b521d2e580e52fe0a720`
+
+MIT License
+
+Copyright (c) 2026 Arief Fitranto
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Intertidal
+
+743f723ec069.webp
+
+Waves break against dark rocks. Converted from the creator’s original JPEG to 480 × 270 WebP.
+
+[Scene image](https://github.com/jeantimex/Intertidal/blob/main/docs/images/view-beauty.jpg) · [MIT license](https://github.com/jeantimex/Intertidal/blob/main/LICENSE)
+
+Source blob `cea69d6c9b82f8db9db5b2b64c5f63979d76ee8c`
+
+MIT License
+
+Copyright (c) 2026 Yong Su (jeantimex)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

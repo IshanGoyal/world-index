@@ -14,6 +14,14 @@ function withCreatorPosts(world){
   const posts=[...new Set(urls.filter(url=>url && url!==world.post && url!==world.evidence?.url))];
   return posts.length ? {...world,creatorPosts:posts} : world;
 }
+// Keep editorial credits outside the signed-off launch and renewal records.
+const hostedModels=require("../tracking/hosted-models.json");
+function supplement(world){
+  const credit=hostedModels[world.id];
+  if(!credit || credit.url!==world.url)return withCreatorPosts(world);
+  return {...withCreatorPosts(world),model:credit.model,modelSource:credit.source,
+    sources:[...new Set([...(world.sources||[]),credit.source])]};
+}
 const keep=row=>!retired.has(row.id??row);
 function publicCatalog(){
   const catalog=parseCatalog(readFileSync(require.resolve("../data/catalog.js"),"utf8"));
@@ -24,7 +32,7 @@ function publicCatalog(){
 function publicFiles(){
   const catalog=publicCatalog();
   const worlds=require("../src/hosted-list.js").filter(keep).map(game=>
-    game.supplement ? {...game,supplement:withCreatorPosts(game.supplement)} : game
+    game.supplement ? {...game,supplement:supplement(game.supplement)} : game
   );
   // Only possible share targets belong in the common payload. Other
   // entries carry their own ID and path on their static page.
