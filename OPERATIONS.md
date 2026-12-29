@@ -52,7 +52,7 @@ Use [Web Analytics](https://vercel.com/ishans-projects-1c32dd24/world-index/anal
 | tour_stop | All stops by source, kind and action. Milestone counts unique destinations per document at 1, 2, 5, 10, 20, 30, 50, 75 and 100. Compare milestone 2 with 1 for continued exploration. |
 | tour_exit | Foreground exposure including loading. Excludes hidden tabs, the directory and manual copy sheet. Signal distinguishes none, frame and ready. Only ready pins can report input. Page exits can be lost. |
 | creator_frame_load | A frame load event, possibly even a blocked response. Compare the frame duration bucket `frameTime` by `path` and `source`. The `shell` path reused an empty document. The `homeFrame` bucket spans navigation to the first homepage frame load. Neither measures gameplay readiness. |
-| creator_status | Slow at 1.9s, explicit frame error or retry. Slow can precede a successful load. |
+| creator_status | `slow` at 1.9s and `timeout` at 12s mean the external frame is still loading. Both can precede a load or occur during play. `error` records a failed launch. Older releases also counted 12s waits as errors. `retry` records a manual retry. |
 | random_original | A random catalog link click. This does not indicate an embedded stop or a successful external launch. |
 | world_share | Native share resolved or clipboard write succeeded. Only the first success in a document has `first=true`. Cancellations and manual copy prompts do not count. |
 | world_load | A pinned play request. Filter action to start for tour starts. Next, previous and retry are additional requests. Prefetch is excluded. |

@@ -508,6 +508,7 @@ const HostedPlayer = (() => {
     });
     return {start, renew, close:leave, prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
       get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
+      get framePending(){return !!wrapper && !frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};
   }
 

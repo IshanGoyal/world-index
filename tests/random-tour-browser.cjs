@@ -73,13 +73,16 @@ function fixturePins() {
   return {files, manifest};
 }
 
-function creatorFixture(id) {
+function creatorFixture(id, measurePaint) {
   // Only one focusable element, so a physical Tab after clicking it reaches
   // the boundary of the nested browsing context. A load event is insufficient.
   return '<!doctype html><meta name="viewport" content="width=device-width">' +
     '<button hidden style="margin:60px;padding:16px">Play</button><script>' +
     'const b = document.querySelector("button"); b.onclick = e => {if(e.isTrusted)b.textContent="Played"};' +
-    'requestAnimationFrame(() => {b.dataset.fixture="' + id + '";b.hidden=false});</script>';
+    'const ready=()=>{b.dataset.fixture="' + id + '";b.hidden=false};' +
+    // Timed laps measure the first paint. Release laps require a trusted
+    // input and visible response instead of relying on a child RAF signal.
+    (measurePaint ? 'requestAnimationFrame(ready);' : 'ready();') + '</script>';
 }
 
 async function isolate(context, mirror, fullRoster=true) {
@@ -91,7 +94,7 @@ async function isolate(context, mirror, fullRoster=true) {
     const {href, origin:site, pathname} = new URL(request.url());
     if (request.method() !== "GET") return route.abort();
     if (targets.has(href))
-      return route.fulfill({contentType:"text/html", body:creatorFixture(targets.get(href))});
+      return route.fulfill({contentType:"text/html", body:creatorFixture(targets.get(href),fullRoster)});
     if (site !== origin) return route.abort();
     if (mirror && approved.has(pathname))
       return route.fulfill({path:join(root, "dist", pathname)});
@@ -144,8 +147,55 @@ async function checkRelease(browser,mobile){
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));
     const selected=page.locator("#player[data-world]"), next=page.locator("#liveNext");
-    const fixture=page.frameLocator("#hostedScreen iframe").frameLocator("iframe");
     const act=el=>mobile?el.tap():el.click();
+    const pressAt=({x,y})=>mobile?page.touchscreen.tap(x,y):page.mouse.click(x,y);
+    async function checkCreator(id,stop){
+      const matches=frame=>targets.get(frame.url())===id && frame.parentFrame()?.parentFrame()===page.mainFrame();
+      let stage="load", frame, timer;
+      async function exercise(){
+        await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
+        // Bind this stop to its own navigation. A previous frame can still
+        // be detaching when the next world is already selected.
+        stage="navigation";
+        frame=page.frames().find(matches) ||
+          await page.waitForEvent("framenavigated",{predicate:matches});
+        const button=frame.locator('button[data-fixture="'+id+'"]');
+        stage="target";
+        await button.waitFor({state:"visible"});
+        // Playwright's nested hover/scroll can stall during frame replacement.
+        // The bounding box uses top-level viewport coordinates. Verify the
+        // target is exposed after paint, then deliver exactly one real input.
+        stage="bounds";
+        const box=await button.boundingBox();
+        assert(box && box.width>0 && box.height>0,"missing creator button");
+        const point={x:box.x+box.width/2,y:box.y+box.height/2};
+        stage="paint";
+        const clear=await page.evaluate(({x,y})=>new Promise(resolve=>{
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            const target=document.elementFromPoint(x,y);
+            resolve(!!target && target===document.querySelector("#hostedScreen iframe"));
+          }));
+        }),point);
+        assert(clear,"creator button is obstructed");
+        stage="input";
+        await pressAt(point);
+        stage="response";
+        await button.filter({hasText:/^Played$/}).waitFor({state:"visible"});
+      }
+      try{
+        // Raw mouse and touchscreen commands have no locator timeout.
+        await Promise.race([exercise(),new Promise((_,reject)=>{
+          timer=setTimeout(()=>reject(Error("Creator response exceeded 6000 ms")),6000);
+        })]);
+      }catch(error){
+        const current=await selected.getAttribute("data-world",{timeout:200}).catch(()=>null);
+        const response=await frame?.locator('button[data-fixture="'+id+'"]').textContent({timeout:200}).catch(()=>null);
+        console.error("Creator fixture failed",JSON.stringify({device,stop,id,stage,
+          current:expected.includes(current)?current:null,attached:!!frame && !frame.isDetached(),
+          ready:response==="Play" || response==="Played",played:response==="Played"}));
+        throw error;
+      }finally{clearTimeout(timer);}
+    }
     async function nextStop(id){
       // Hit-test the visible control in the top page. The child frame can
       // take focus as it loads and is destroyed by the very next input.
@@ -155,8 +205,7 @@ async function checkRelease(browser,mobile){
         return button.contains(document.elementFromPoint(x,y))?{x,y}:null;
       });
       assert(point,device+" Next world is obstructed after "+id);
-      if(mobile)await page.touchscreen.tap(point.x,point.y);
-      else await page.mouse.click(point.x,point.y);
+      await pressAt(point);
     }
     const key="tab-tourist.shuffle.v1."+device;
     const lap=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
@@ -235,13 +284,7 @@ async function checkRelease(browser,mobile){
       // The router records a choice before its frame is ready. Verify each
       // fixture actually rendered before moving on to the next stop.
       if(creators.has(id)){
-        // Wait for the current navigation before resolving nested frame
-        // locators. The previous cross-origin frame can still be detaching.
-        await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
-        const button=fixture.locator('button[data-fixture="'+id+'"]');
-        await button.waitFor();
-        // Give the child one paint before the next real input destroys it.
-        assert(await button.evaluate(b=>new Promise(resolve=>requestAnimationFrame(()=>resolve(b.isConnected)))));
+        await checkCreator(id,i+1);
       }else{
         await page.waitForFunction(id=>document.getElementById("loading").hidden &&
           performance.getEntriesByName("world-ready").at(-1)?.detail?.id===id,id);
@@ -361,7 +404,7 @@ async function run(browser, mobile, mirror) {
         await button.hover();
         await button.click();
       }
-      assert.equal(await button.textContent(), "Played", "fixture ignored trusted input");
+      await button.filter({hasText:/^Played$/}).waitFor({state:"visible",timeout:6000});
       if (!mobile) assert(await button.evaluate(b => document.activeElement === b && document.hasFocus()));
     }
 
@@ -537,12 +580,18 @@ async function main() {
   }
   assert(!mode || mode === "--mirror", "expected --self-test, --mirror or no arguments");
   const {chromium} = require(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? "playwright-core" : "playwright");
-  const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,
-    headless:true, args:["--use-angle=swiftshader"]});
+  const options={executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,headless:true};
+  // These laps use the 2D atlas and HTML fixtures. Keep their canvas work
+  // out of the shared SwiftShader process used for timed switches and WebGL.
+  if(!mode)for(const mobile of [false,true]){
+    const browser=await chromium.launch({...options,args:["--disable-accelerated-2d-canvas"]});
+    try{await checkRelease(browser,mobile);}
+    finally{await browser.close();}
+  }
+  const browser = await chromium.launch({...options,args:["--use-angle=swiftshader"]});
   try {
     await checkForeground(browser);
     for (const mobile of [false, true]) {
-      if(!mode)await checkRelease(browser,mobile);
       await run(browser, mobile, mode === "--mirror");
     }
   } finally { await browser.close(); }

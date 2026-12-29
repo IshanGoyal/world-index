@@ -1,7 +1,7 @@
 "use strict";
 // Measure a real, visible response to a reviewed interaction. Every attempted
 // world remains in the denominator. These observations never grant a pass.
-const {inspect,all,permitted}=require("./matrix-browser.cjs");
+const {inspect,all,permitted,hudControls}=require("./matrix-browser.cjs");
 const {startChrome,resolveHost,cdns}=require("../scripts/capture.cjs");
 const picks=require("../src/tour-picks.js");
 const passes=require("../src/device-passes.js");
@@ -23,13 +23,6 @@ function summarize(rows){
   return {attempts:rows.length,confirmed:verified.length,under1s:verified.filter(n=>n<1000).length,
     confirmedMedian:median(verified),completeMedian:verified.length===rows.length?median(verified):null};
 }
-// These probes wait for the game's own live HUD/control. Others depend
-// on a rendered canvas for targeting, so leave their existing order intact.
-const hudControls=new Set([
-  "9da46753e5fd","47990716abb4","91d6ec148314","34ff8537d734",
-  "19db5f93604c","a7597db7f759","ad68fceb7beb","6c67e2ca5074",
-  "ea7dbffeecda","07e0b6a6285e","18ba18bc42fe","62bf2fd44375"
-]);
 function canValidate(sample,ms){
   return sample?.input==="confirmed" && Number.isFinite(sample.responseMs) &&
     sample.responseMs>0 && sample.responseMs<=ms;

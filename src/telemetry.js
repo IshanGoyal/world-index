@@ -150,7 +150,7 @@
     },
     creatorStatus(world, status) {
       if (stop?.kind !== "creator" || stop.world !== world ||
-          !["slow","error","retry"].includes(status)) return;
+          !["slow","timeout","error","retry"].includes(status)) return;
       if (status === "retry") {
         stop.signal = "none";
         stop.frameAt = null;
