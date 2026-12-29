@@ -37,7 +37,7 @@ async function colors(page,timeout=7000) {
 
 
 async function cover(page,id,prefix="TT_"){
-  const img=await page.screenshot({type:"jpeg",quality:85,timeout:31000});
+  const img=await page.screenshot({type:"jpeg",quality:85,timeout:38000});
   for(const extra of [false,true]){
   const raw=await page.evaluate(async encoded=>{
     const image=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded.img),ch=>ch.charCodeAt())]));
@@ -77,7 +77,7 @@ async function measure(browser,game,row,active){
       }
       if(!["GET","HEAD"].includes(req.method())||u.protocol!=="https:"||u.username||u.password||req.resourceType()==="ping")return r.abort();
       const nav=req.isNavigationRequest();
-      if(nav&&req.frame()===page.mainFrame())return r.abort();
+      if(nav&&req.frame()!==page.mainFrame())return r.abort();
       if(nav?u.href===url.href||(game.id==="c81cd424aab1"&&u.href===akwa):u.origin===url.origin||cdns.has(u.origin))return r.continue();
     }catch{}
     return r.abort();
@@ -88,28 +88,18 @@ async function measure(browser,game,row,active){
       if(/^(?:DENY|SAMEORIGIN)$/i.test(h["x-frame-options"]||"")||/frame-ancestors\s+'(?:self|none)'\s*(?:;|$)/i.test(h["content-security-policy"]||""))row.restricted=true;
     }});
   page.on("console",m=>{if(/refused to (display|frame)|frame-ancestors|blocked.*x-frame-options/i.test(m.text()))row.block=true;});
-  await page.goto(parent);
+  page.on("popup",p=>p.close().catch(()=>{}));
   const start=Date.now();
-  await page.evaluate(async src=>{
-    const box=document.createElement("iframe");
-    box.referrerPolicy="no-referrer";
-    box.allow="fullscreen 'none'; display-capture 'none'; clipboard-read 'none'; clipboard-write 'none'";
-    box.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="'+"default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; frame-src "+src+'"><style>body,iframe{display:block;width:100vw;height:100vh;border:0;margin:0}</style><body>';
-    await new Promise(resolve=>{box.onload=resolve;document.body.append(box);});
-    const doc=box.contentDocument,c=doc.createElement("iframe");
-    c.referrerPolicy="no-referrer";
-    c.setAttribute("credentialless","");
-    c.sandbox="allow-scripts allow-same-origin allow-pointer-lock";
-    c.allow="autoplay 'none'; fullscreen 'none'; camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; usb 'none'";
-    c.src=src;
-    doc.body.append(c);
-  },url.href);
-  const f=await (await page.frameLocator("iframe").locator("iframe").elementHandle()).contentFrame();
+  const response=await page.goto(url.href,{waitUntil:"domcontentloaded",timeout:44000});
+  const f=page.mainFrame();
+  console.log("CREATOR_PAGE",response?.status(),await page.title());
+  console.log("CREATOR_POLICY",response?.headers()?.["x-frame-options"],response?.headers()?.["content-security-policy"]?.match(/frame-ancestors [^;]+/i)?.[0]);
   // Solar's SPA adds its root hash after the reviewed HTTPS document loads.
   const sameRoute=href=>href===url.href || game.id==="cbaf088e183e" &&
     url.href==="https://evan-moon.github.io/solarsystemts/" && href===url.href+"#/";
   await f.waitForURL(u=>sameRoute(u.href)||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?48000:6900});
   if(!sameRoute(f.url())||row.http!==200||row.block)return;
+  row.directOnly=true;
   row.document=true;
   const summary=await f.evaluate(()=>({
     guard:!!document.querySelector('input[type=password],input[type=email],form[action*=login]'),

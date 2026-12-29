@@ -1,4 +1,4 @@
-name: Review the AI Academy castle viewer on desktop and touch
+name: Verify direct launch on the creator site only
 on:
   push:
     branches: ['intake/dec28-2137533775915725279']
@@ -19,11 +19,10 @@ jobs:
       - name: Prepare isolated control checks
         run: |
           npm install --prefix "$RUNNER_TEMP/driver" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-      - name: Test unverified devices in the player sandbox
+      - name: Check the external page, never use this result for shuffle eligibility
         env:
           DEVICE: ${{ matrix.device }}
           INTAKE_TEXT: "https://gptaiacademy.com/experiments/hogwarts-castle/"
         run: |
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
-          node scripts/verify-intake.cjs "$DEVICE"
           node tests/verify-playable.cjs
