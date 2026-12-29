@@ -3,8 +3,8 @@ name: Refresh X views
 on:
   schedule:
     # Keep retries near the daily baseline. Each pass skips fresh measurements.
-    - cron: '22,39 23 * * *'
-    - cron: '24 0 * * *'
+    - cron: '22,54 23 * * *'
+    - cron: '52 0 * * *'
   workflow_dispatch:
   push:
     branches: [main]
