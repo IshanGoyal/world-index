@@ -156,12 +156,24 @@ async function visit(item,cdnRules,stats) {
     if(!resp?.ok() || new URL(p.url()).origin!==site.origin){stats.result="unavailable";return;}
     await p.waitForLoadState("domcontentloaded",{timeout:4000}).catch(()=>{});
     await delay(1600);
+    // Public launch metadata only. Keep links and images scoped to the reviewed origin.
+    try{
+      const info=await p.evaluate(()=>({
+        desc:(document.querySelector('meta[name=description]')?.content||"").slice(0,250),
+        image:document.querySelector('meta[property="og:image"],meta[name="twitter:image"]')?.content||"",
+        posts:[...document.links].map(a=>a.href).filter(s=>/^https:\/\/(?:www\.)?(?:x|twitter)\.com\/\w+\/status\/\d+$/.test(s)).slice(0,6)
+      }));
+      const u=info.image?new URL(info.image,site.href):null;
+      const preview=u&&u.origin===site.origin&&!u.search&&!u.username&&!u.password&&/\.(?:png|jpe?g|webp)$/i.test(u.pathname)?u.href:null;
+      console.log("PAGE",JSON.stringify({id:item.id,preview,posts:info.posts,desc:info.desc}).replaceAll("::","--"));
+      if(preview)item.card=preview;
+    }catch{}
     const button=p.getByRole("button",{name:/^(?:play|play now|start|start game|start driving|begin|explore|enter world|enter city|start exploring|start simulation|free roam|single player)$/i}).first();
     if(await button.isVisible() && !(await p.evaluate(inspect)).blocked) {
       const anchor=await button.evaluate(el=>!!el.closest("a,form") || !!el.form || el.hasAttribute("form"));
       if(!anchor) await button.click({timeout:1200}).then(()=>stats.clicked=true).catch(()=>{});
     }
-    await delay(item.slow?6500:3300);
+    await delay(item.slow?8800:3300);
     let state=await p.evaluate(inspect);
     for(let round=0;round<(item.slow?2:1) && !state.blocked && (!state.canvas || state.loading || state.menu);round++) {
       await delay(item.slow?4000:3000);
@@ -209,6 +221,19 @@ async function thumbnail(jpeg) {
   if(colors.size<26 || Math.max(...colors.values())/total>.78 || cells.size<15)return null;
   const image=tile.toDataURL("image/webp",.79);
   return image.startsWith("data:image/webp;base64,")?image.split(",")[1]:null;
+}
+async function card(item,rules){
+  const site=urlFor(item.url),addr=await resolveHost(site.hostname);
+  if(!addr||!item.card||urlFor(item.card).origin!==site.origin)return;
+  const chrome=await startChrome([addr,...rules]);
+  try{
+    const page=await chrome.newPage({permissions:[],serviceWorkers:"block",acceptDownloads:false,javaScriptEnabled:false});
+    await page.route("**/*",r=>r.request().url()===item.card&&r.request().method()==="GET"&&!r.request().redirectedFrom()?r.continue():r.abort());
+    const r=await page.goto(item.card,{timeout:8000,waitUntil:"commit"});
+    if(!r?.ok()||!/^image\/(jpeg|webp|png)/i.test(r.headers()["content-type"]||"")||+r.headers()["content-length"]>4200000)return;
+    const b=await r.body();if(b.length<5000||b.length>4200000)return;
+    return b;
+  }finally{await chrome.close()}
 }
 async function sheet(images) {
   const tile=document.createElement("canvas");
@@ -266,11 +291,22 @@ async function capture(list,budget=1350000) {
           }else stats.result="low-detail";
         } else if((item.missing||item.refresh) && stats.result==="scene-detected")stats.result="capture-failed";
       } catch {stats.result="capture-failed";}
+      if(stats.result!=="needs-review"&&item.card&&!stats.account&&Date.now()<deadline)try{
+        const bytes=await card(item,rules);
+        if(bytes){
+          const data=await blank.evaluate(thumbnail,bytes.toString("base64"));
+          if(data){
+           fs.writeFileSync(path.join(out,item.id+".webp"),Buffer.from(data,"base64"));
+           images.push([item.id,data]);stats.result="published-card";
+          }
+        }
+      }catch{}
       manifest.push(stats);
       fs.writeFileSync(path.join(out,"results.json"),JSON.stringify(manifest,null,2)+"\n");
       console.log("probe-result",item.id,JSON.stringify(stats));
     }
     console.log("review-list",images.map(([id])=>id).join(" "));
+    for(const [id,b64] of images)for(let offset=0;offset<b64.length;offset+=6000)console.log("PROOF",id,offset,b64.slice(offset,offset+6000));
     if(images.length) {
       const contact=await blank.evaluate(sheet,images);
       fs.writeFileSync(path.join(out,"sheet.jpg"),Buffer.from(contact,"base64"));
