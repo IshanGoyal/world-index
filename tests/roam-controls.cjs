@@ -7,7 +7,7 @@ const {resolveHost,cdns:deps,startChrome}=require("../scripts/capture.cjs");
 const device=process.env.DEVICE,shard=Number(process.env.SHARD||0),shards=Number(process.env.SHARDS||1);
 if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isInteger(shards)||shard<0||shard>=shards)throw Error("Invalid profile");
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
-const queue=require("./roam-targets.json").filter((g,k)=>Math.floor(k/16)===shard).map(g=>({...g,id:require("node:crypto").createHash("sha256").update(new URL(g.url).href).digest("hex").slice(0,12)}));
+const queue=require("./roam-targets.json").filter((g,k)=>Math.floor(k/5)===shard).map(g=>({...g,id:require("node:crypto").createHash("sha256").update(new URL(g.url).href).digest("hex").slice(0,12)}));
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
 const parent="http://127.0.0.1:8023/audit";
@@ -93,7 +93,7 @@ async function measure(browser,game,row,active){
   // Solar's SPA adds its root hash after the reviewed HTTPS document loads.
   const sameRoute=href=>href===url.href || game.id==="cbaf088e183e" &&
     url.href==="https://evan-moon.github.io/solarsystemts/" && href===url.href+"#/";
-  await f.waitForURL(u=>sameRoute(u.href)||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?29000:6900});
+  await f.waitForURL(u=>sameRoute(u.href)||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?18000:6900});
   if(!sameRoute(f.url())||row.http!==200||row.block)return;
   row.document=true;
   const summary=await f.evaluate(()=>({
@@ -160,7 +160,7 @@ async function measure(browser,game,row,active){
  if(!game.probe){await pause(3600);const passive=await read();row.canvas=passive[2];row.guard=passive[3];row.before=passive[3]?[]:passive.slice(0,2);row.passive=true;row.ms=Date.now()-start;return}
  await pause(7900);if(!await valid())throw Error('guard');
  let state=await read();
- const begin=/^[\s▶►▷]*(?:start exploring|start game|start adventure|enter world|enter city|explore freely|press to start|play offline|enter the grounds|enter the city|play as rono|fly the tuk-tuk|drive it|play as guest|onto the ice|new game|войти в город|はじめる|enter the grounds when ready|explore campus|walk freely|开始游戏|explore delhi|start at the gate|step outside|play\s+free roam, no timer|खेल शुरू|ขับรถ|play\s+solo, right now|play in thane|just walk|play anyway, with simple graphics|free roam – deccan gymkhana|play solo|play|start|enter|explore|drive|ride|fly|walk|go|explorar|entrar|volar|iniciar|start (?:game|tour|driving|riding|walking|exploring|flight)|play (?:now|solo|offline)|free roam|single player|solo|starten|jugar|empezar|jogar|começar|jouer|démarrer|commencer|inizia|開始|スタート|开始|시작)(?:[.! \s»→↗›▶]*)$/i;
+ const begin=/^[\s▶►▷]*(?:start exploring|start game|start adventure|enter world|enter city|explore freely|press to start|play offline|enter the grounds|enter the city|play as rono|fly the tuk-tuk|drive it|play as guest|onto the ice|new game|войти в город|はじめる|enter the grounds when ready|explore campus|walk freely|开始游戏|explore delhi|start at the gate|step outside|play\s+free roam, no timer|खेल शुरू|ขับรถ|play\s+solo, right now|play in thane|just walk|play anyway, with simple graphics|free roam – deccan gymkhana|play solo|play|start|enter|begin ascent|enter the valley|explore forest|start engine|fly freely.*|start flight.*|play game.*|set sail|new drive|take the handlebars|enter kowloon|begin journey|200 m|enter barovia|press to begin|start race|free flight|走进森林.*|start the sleigh|free sail\s+take the ferry anywhere|start free roam|start run|ride to the sea|play free roam|go back to 1520|开始飞行|ゲームスタート|enter house|start the night|enter bay|pular abertura esc|click to start|起飞|踏入仙途|hrát|进入星港.*|はじめから|직접 탐사|explore|drive|ride|fly|walk|go|explorar|entrar|volar|iniciar|start (?:game|tour|driving|riding|walking|exploring|flight)|play (?:now|solo|offline)|free roam|single player|solo|starten|jugar|empezar|jogar|começar|jouer|démarrer|commencer|inizia|開始|スタート|开始|시작)(?:[.! \s»→↗›▶]*)$/i;
  if(state[3]){row.guard=true;return}
  if(!state[2]||/loading|preparing|building|downloading/i.test(state[0])){await pause(6900);state=await read()}
  if(!await valid()||state[3]){row.guard=true;return}
@@ -183,7 +183,7 @@ async function measure(browser,game,row,active){
  if(mobile){
     
     
-    if(!p)p=await button(/^(?:gas|accelerate|throttle|forward|drive forward|▲|↑|⬆|pedal)$/i,360,2300);
+    if(i===58)p=await point(674,303,3000,0,0,false); if(i===22)p=await point(680,324,3000,0,0,false); if(!p)p=await button(/^(?:gas|accelerate|throttle|forward|drive forward|▲|↑|⬆|pedal)$/i,360,2300);
     if(!p)p=await point(.114*w,.808*h,2900,0,-76);
     if(!p)p=await point(.72*w,.52*h,180,-91,3);
  }else{
@@ -213,7 +213,7 @@ async function run(game){
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname))throw Error("Unresolved route");
       let launch=startChrome;browser=await launch([rule,...rules]).catch(()=>launch([rule,...rules]));
-      await bounded(measure(browser,game,row,active),125000);
+      await bounded(measure(browser,game,row,active),game.probe?105000:36000);
     }
   }catch(e){console.log("STOP",game.i,e.name,e.message.slice(0,120));row.error=e.message==="deadline"?"timeout":e.name;}
   finally{
