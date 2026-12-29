@@ -23,4 +23,19 @@ jobs:
           cp "$GITHUB_WORKSPACE"/tests/qc-input/* .
           cp "$GITHUB_WORKSPACE"/play/art/*.webp play/art/
           node compile.cjs
+          python3 - <<'PY'
+          import json,difflib,hashlib,pathlib as p
+          for path in json.load(open('send.json')):
+            raw=p.Path(path).read_bytes()
+            h=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+            a=(p.Path("..")/path).read_text().splitlines(True) if (p.Path('..')/path).exists() else []
+            b=raw.decode().splitlines(True)
+            edits=[[i,j,''.join(b[k:l])] for op,i,j,k,l in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes() if op!='equal']
+            s=json.dumps([path,h,edits],ensure_ascii=True,separators=(',',':'))
+            for i in range(0,len(s),4700):print("CHANGE "+s[i:i+4700]+"|")
+            print("ENDCHANGE")
+          PY
           node tests/index.cjs
+          node scripts/check.cjs >"$RUNNER_TEMP/qc.log" 2>&1 || { tail -50 "$RUNNER_TEMP/qc.log"|cut -c1-260; exit 1; }
+          tail -12 "$RUNNER_TEMP/qc.log"
+          node scripts/build.cjs
