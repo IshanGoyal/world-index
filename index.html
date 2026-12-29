@@ -98,20 +98,8 @@
               <h2 id="cityName"></h2>
               <select id="nearby" hidden aria-label="Nearby cities"></select>
             </div>
+            <span id="cityMetric" title="All-time X post views" hidden>X views</span>
             <button id="dismissCity" aria-label="Close city" data-icon="x"></button>
-          </div>
-          <div id="citySort" role="group" aria-label="Rank worlds by">
-            <span class="viewControl">
-          <button id="cityViews" aria-pressed="true" title="All-time X post views">X views</button>
-          <label class="range">
-            <select id="cityWindow" aria-label="X post views time range">
-              <option hidden disabled value="">X views</option>
-              <option value="total" selected>All-time X views</option>
-              <option value="day">X views in 24h</option>
-            </select>
-          </label>
-        </span>
-            <button id="cityTrending" title="Opens on Tab Tourist in the last 24 hours">Trending 24h</button>
           </div>
           <div id="cityRows"></div>
         </section>
