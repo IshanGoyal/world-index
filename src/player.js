@@ -151,6 +151,9 @@ const LiveTour = (() => {
     if (game.credit==="oakland" && game.files[0][1]===cargo.original)
       return smallScreen() ? cargo.phone : cargo.desktop;
   }
+  // A foreground visit inherits its prefetch signal. Remember a stalled
+  // mirror only for that file and that visit, never for other games or Retry.
+  const stalledMirrors = new WeakMap();
   async function source(game, [path, id, repo = game.repo, ref = game.ref], signal, entry, background=false) {
     // Cache keys are immutable Git object IDs. Verify even a browser cache hit.
     const variant = id === harbin.original ? harbin.variant : id === cargo.original ? entry : null;
@@ -168,24 +171,36 @@ const LiveTour = (() => {
     }
     const compact = transport(variant);
     const packed = transport(id);
-    const urls = [
+    const mirrors = [
       ...(compact ? [compact] : []),
       ...(smaller ? [smaller] : []),
       ...(packed ? [packed] : []),
       ...(localMirror ? ["/_worlds/" + id + ".bin"] : []),
+    ];
+    const upstream = [
       `https://raw.githubusercontent.com/${repo}/${ref}/${path}`,
       `https://cdn.jsdelivr.net/gh/${repo}@${ref}/${path}`,
     ];
-    for (const url of urls) {
-      // Keep a speculative transfer on our origin. A foreground visit can
-      // still retry an unavailable mirror using the verified upstream.
-      if (signal.aborted || (background && localMirror && !url.startsWith("/_worlds/"))) break;
+    while (!signal.aborted && (mirrors.length || upstream.length)) {
+      // Cargo has four copies on the same host. After an idle timeout,
+      // try a different host before spending another 5s on each copy.
+      // Missing or corrupt files still fall through to the next local copy.
+      const stalled = stalledMirrors.get(signal)?.has(id);
+      if (background && localMirror && (stalled || !mirrors.length)) break;
+      const url = stalled ? upstream.shift() ?? mirrors.shift() : mirrors.shift() ?? upstream.shift();
       // Give a stalled host a bounded share of the overall 30-second budget.
       // Reset on progress so a large transfer on a slow link can finish.
       const controller = new AbortController();
       const abort = () => { clearTimeout(alarm); controller.abort(); };
       signal.addEventListener("abort", abort, {once:true});
-      let alarm = setTimeout(abort, 5000);
+      function idle() {
+        if (url.startsWith("/_worlds/")) {
+          if (!stalledMirrors.has(signal)) stalledMirrors.set(signal, new Set());
+          stalledMirrors.get(signal).add(id);
+        }
+        abort();
+      }
+      let alarm = setTimeout(idle, 5000);
       try {
         const response = await fetch(url, {
           priority: background ? "low" : "high",
@@ -204,10 +219,11 @@ const LiveTour = (() => {
           for (;;) {
             const { done, value } = await reader.read();
             if (done) break;
+            if (!value.byteLength) continue;
             size += value.byteLength;
             if (size > max) throw Error("Oversized game file");
             clearTimeout(alarm);
-            alarm = setTimeout(abort, 5000);
+            alarm = setTimeout(idle, 5000);
             chunks.push(value);
           }
         } else {
@@ -215,6 +231,7 @@ const LiveTour = (() => {
           size = bytes.byteLength;
           chunks.push(bytes);
         }
+        clearTimeout(alarm);
         if (controller.signal.aborted || size > max) continue;
         const data = await verified(chunks, size, url === smaller || url === compact ? variant : id);
         if (data && !controller.signal.aborted) return new TextDecoder().decode(data);

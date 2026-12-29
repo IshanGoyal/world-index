@@ -2016,6 +2016,86 @@ test("a missing or corrupt small Cargo file falls back to the pinned full mirror
   }
 });
 
+function stallTransfer(h) {
+  const request = h.requests.at(-1);
+  request.signal.addEventListener("abort", () => request.reject(Error("timeout")), {once:true});
+  assert.equal(h.deadlines.size, 1);
+  const [idle] = h.deadlines;
+  h.window.now = (h.window.now ?? 0) + idle.delayMs;
+  idle();
+  assert(request.signal.aborted);
+}
+
+test("a stalled Cargo mirror spends one idle window before switching hosts", async () => {
+  const {cargo} = require(playerFile);
+  const transfers = {[cargo.desktop]:"d".repeat(40), [blobId]:"f".repeat(40)};
+  const h = host({site:"http://127.0.0.1:8023", preview:true, boot:{cargo:true, transfers, hash:"#world=one"}});
+  h.player.start("one");
+  const start = h.window.now;
+  assert.equal(h.requests[0].url, "/_worlds/" + transfers[cargo.desktop] + ".bin");
+  stallTransfer(h);
+  await until(() => h.requests.length === 2);
+  const upstream = h.requests[1];
+  assert.match(upstream.url, /^https:\/\/raw\.githubusercontent\.com\/sample\/one\//);
+  assert.equal(h.window.now - start, 5000);
+  assert.equal(upstream.credentials, "omit");
+  assert.equal(upstream.redirect, "error");
+  assert.equal(upstream.referrerPolicy, "no-referrer");
+  upstream.respond("corrupt");
+  await until(() => h.requests.length === 3);
+  assert.match(h.requests[2].url, /^https:\/\/cdn\.jsdelivr\.net\//);
+  assert(!h.screen.frame);
+  h.requests[2].resolve({ok:false});
+  await until(() => h.requests.length === 4);
+  assert.equal(h.requests[3].url, "/_worlds/" + cargo.desktop + ".bin");
+  h.requests[3].resolve({ok:false});
+  await until(() => h.requests.length === 5);
+  assert.equal(h.requests[4].url, "/_worlds/" + transfers[blobId] + ".bin");
+  h.requests[4].resolve({ok:false});
+  await until(() => h.requests.length === 6);
+  assert.equal(h.requests[5].url, "/_worlds/" + blobId + ".bin");
+  await mount(h);
+  assert.equal(h.deadlines.size, 0);
+});
+
+test("a stalled Cargo prefetch waits for a foreground visit before changing hosts", async () => {
+  const {cargo} = require(playerFile);
+  for (const inFlight of [true, false]) {
+    const transfers = {[cargo.phone]:"d".repeat(40), [blobId]:"f".repeat(40)};
+    const h = host({site:"http://127.0.0.1:8023", preview:true, prepare:true,
+      nextId:() => "one", canPrepare:() => true, boot:{cargo:true, phone:true, transfers}});
+    h.window.matchMedia = () => ({matches:true});
+    h.player.park();
+    h.player.prepare();
+    assert.equal(h.requests[0].url, "/_worlds/" + transfers[cargo.phone] + ".bin");
+    assert.equal(h.requests[0].priority, "low");
+    if (inFlight) h.player.visit("one", "next");
+    stallTransfer(h);
+    if (!inFlight) {
+      await tick();
+      assert.equal(h.requests.length, 1, "no second speculative transfer after a stall");
+      h.player.visit("one", "next");
+    }
+    await until(() => h.requests.length === 2);
+    assert.match(h.requests[1].url, /^https:\/\/raw\.githubusercontent\.com\/sample\/one\//);
+    assert.equal(h.requests[1].priority, "high");
+    if (inFlight) {
+      await mount(h);
+      assert.equal(h.screen.frame.title, "one");
+    } else {
+      h.ui.leave.onclick();
+      assert(h.requests[1].signal.aborted);
+      h.requests[1].respond();
+      await tick();
+      assert(!h.screen.frame);
+      h.player.start("one");
+      assert.equal(h.requests[2].url, h.requests[0].url, "new visits start locally again");
+    }
+    h.ui.leave.onclick();
+    assert.equal(h.deadlines.size, 0);
+  }
+});
+
 test("overlap the next verified transfer with graphics but keep speculation bounded",async()=>{
   for(const {memory,slow,expected} of [{memory:8,expected:true},{memory:2,expected:false},{memory:8,slow:true,expected:false}]) {
     const h=host({site:"http://127.0.0.1:8023",preview:true,prepare:true,nextId:()=>"two"});

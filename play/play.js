@@ -45,6 +45,7 @@
   }
   const live = w => ids.includes(w.id) && !LiveTour.paused().includes(w.id);
   const failedHere=new Set();
+  let retryingCreator;
   // Device-specific history can be unavailable in private windows.
   let storage;
   try {storage=window.localStorage;} catch {}
@@ -61,14 +62,30 @@
         status:(id,status)=>{
           // Retrying an embed is a new foreground request. Discard a pin
           // still preparing behind it and retain the same reserved ID.
-          if(status==="retry" && hosted.open && active?.id===id)player.park();
+          if(status==="retry" && hosted.open && active?.id===id){
+            retryingCreator=id;
+            player.park();
+          }
           // Failed launches tear down their frame. A pending frame can already
           // accept input while a slow asset delays its load event.
           if(status==="error" && hosted.framePending)status="timeout";
-          if(status==="error")launchError(id);
+          if(status==="error"){
+            retryingCreator=undefined;
+            launchError(id);
+          }
           window.TourStats?.creatorStatus?.(id,status);
         },
         frame:(id,ms,path)=>{
+          // A completed manual retry can clear this tab's launch failure.
+          // The reviewed route and device rules still govern every draw.
+          if(retryingCreator===id && active?.id===id && hosted.frameLoaded){
+            retryingCreator=undefined;
+            if(failedHere.delete(id)){
+              rendered=false;
+              refreshCount();
+              if(!dir.hidden){offerRandom();render();}
+            }
+          }
           // Yield to the newly visible frame. Its load event says nothing
           // about gameplay. A retry or another jump invalidates this work.
           const resume=()=>{if(active?.id===id && hosted.frameLoaded)prepareNext();};
@@ -94,7 +111,7 @@
     if(loadingDetails || !catalog.details)return;
     loadingDetails=true;
     try{
-      const result=await fetch(catalog.details,{credentials:"omit",redirect:"error",mode:"same-origin"});
+      const result=await fetch(catalog.details,{credentials:"omit",redirect:"error",mode:"same-origin",priority:"low"});
       if(!result.ok)return;
       const details=await result.json();
       for(const [id,fields] of Object.entries(details)){
@@ -599,7 +616,13 @@
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
     syncBrowsing();
-    if(open){offerRandom();refreshVisits();loadDetails();}
+    if(open){
+      offerRandom();
+      refreshVisits();
+      // City coordinates, covers and launch decisions are already in the
+      // initial catalog. Fetch the extra search fields only on List.
+      if(!mapping)loadDetails();
+    }
     document.querySelector("main").inert=open;
     if(!open){
       clearDirectoryLink(!resume);
@@ -631,6 +654,7 @@
     timer=setTimeout(()=>$("notice").hidden=true,1800);
   }
   function changed(w,action,primed,inputAt){
+      retryingCreator=undefined;
       const source=action==="next"?"shuffle":action==="previous"?"back":action==="retry"?"retry":
         !active && opening ? "shared" : !active && autoPlay ? "home" : "directory";
       window.TourStats?.stop?.(w.id,hosted.open?"creator":"pin",action,source,{
@@ -678,7 +702,9 @@
   });
   function reserve(){
     const id=trip.peek();
-    hosted.prepare(id);
+    // Keep the selected origin's head start until its frame loads. The
+    // frame callback prepares the same reserved draw once the shell settles.
+    if(!hosted.open || hosted.frameLoaded)hosted.prepare(id);
     return id;
   }
   function prepareNext(){
@@ -813,6 +839,16 @@
   // start. Never open a frame on hover, focus or a directory scroll.
   function hint(id) {
     if(id!==active?.id && hosted.has(id))hosted.prepare(id);
+  }
+  // These buttons do not scroll a results list. A deliberate press can
+  // warm one anonymous connection without launching or consuming a draw.
+  for(const button of [$("tourView"),randomButton,onward]){
+    button.addEventListener("pointerdown",e=>{
+      if(e.button!==0 || e.isPrimary===false || dir.hidden || initialReview ||
+          (button===$("tourView") && active) || !hasHosted || !HostedPlayer.allowHint())return;
+      hint(trip.peek());
+    });
+    button.addEventListener("pointercancel",()=>{if(!dir.hidden)hosted.prepare(null);});
   }
   for(const list of [results,cityRows])list.addEventListener("pointerdown",e=>{
     if(e.button===0 && e.pointerType!=="touch" && !dir.hidden)

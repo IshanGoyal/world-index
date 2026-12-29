@@ -321,6 +321,38 @@ test("dismissing the initial cover never confirms readiness or cancels a slow la
   assert(loader.hidden && !timers(250).length);
 });
 
+test("a quick creator gets a paint before reveal, bounded by the original cover timer",t=>{
+  const [a,b]=approvals;
+  t.mock.method(Date,"now",()=>Math.max(validity(a).checked,validity(b).checked));
+  const nodes={}, get=id=>nodes[id]??=element(), frames=[];
+  const doc=()=>({...element(),body:element(),createElement:element});
+  Object.assign(global,{location:{hostname:own},window:{...element(),requestAnimationFrame:fn=>frames.push(fn)},
+    document:{...doc(),getElementById:get,createElement:()=>({...element(),contentDocument:doc()})}});
+  let reveal;
+  t.mock.method(global,"setTimeout",(fn,ms)=>{if(ms===250)reveal=fn;});
+  const ui=create(worlds,pins), screen=get("hostedScreen"), loader=get("hostedLoader");
+  t.after(()=>{ui.close();delete global.location;delete global.window;delete global.document;});
+  function arrive(id){
+    assert(ui.start(id));
+    screen.child.events.load();
+    screen.child.contentDocument.body.child.events.load();
+    assert(!loader.hidden && screen["aria-busy"]==="true");
+    frames.shift()();
+    assert(!loader.hidden);
+  }
+  arrive(a.id);
+  frames.shift()();
+  assert(loader.hidden && screen["aria-busy"]==="false");
+  arrive(b.id);
+  ui.start(a.id);
+  frames.shift()();
+  assert(!loader.hidden,"a stale paint cannot uncover its replacement");
+  screen.child.events.load();
+  screen.child.contentDocument.body.child.events.load();
+  reveal();
+  assert(loader.hidden && screen["aria-busy"]==="false","throttled paints cannot delay reveal");
+});
+
 test("slow creator frames stay unobstructed and late loads clear timeout actions", t=>{
   const game=approvals[0];
   t.mock.method(Date,"now",()=>validity(game).checked);
