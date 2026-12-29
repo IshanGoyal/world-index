@@ -1772,6 +1772,1102 @@
         "review": "Manual review of the visible state before and after input",
         "automatedOutcome": "canvas"
       }
+    },
+    "b3b385d7805b": {
+      "subject": "71fd199e9fc66ed01e2d4cbbc9db25bf8bf54d10a4560aa2dae11fa31e818be7",
+      "creator": "https://github.com/wises-tech/senja-district",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52627326494,
+        "job": 162856657818,
+        "ms": 40575,
+        "colors": 323,
+        "action": "Hold W and then A.",
+        "result": "The centre line shifts right as the first mission ring draws closer.",
+        "controls": "Walk with WASD or the arrow keys.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52627326494,
+        "job": 162856657768,
+        "ms": 38249,
+        "colors": 282,
+        "action": "Hold the up arrow.",
+        "result": "The yellow ring draws closer on the left and the tower grows larger.",
+        "controls": "Hold the arrows to walk and turn.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "c143d7b5b738": {
+      "subject": "244387f9a262cb87416fe5b6cdbb94f9ed00feb91e3d6b1f8e3049b9e46d4eae",
+      "creator": "https://github.com/Lzeray/Seraph",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52630227456,
+        "job": 162866388071,
+        "ms": 41146,
+        "colors": 240,
+        "action": "Choose Explore meadow and hold W.",
+        "result": "The camera advances past the rabbit into the flowers and turns toward the spires.",
+        "controls": "Choose Explore meadow. Move with WASD and use Space to fly.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52630227456,
+        "job": 162866388680,
+        "ms": 51422,
+        "colors": 339,
+        "action": "Tap Explore meadow and hold the up arrow.",
+        "result": "The meadow drops away and a tower comes into view above the rabbit.",
+        "controls": "Choose Explore meadow. Steer with the left stick and use the arrows to change altitude.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "1a989ce900b1": {
+      "subject": "af30fc9c5a4e25cd079eb4ff4f58610db30c5cabfaa9fed23faf7e2a31e92387",
+      "creator": "https://github.com/nvlnav/kayal-endless",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52627326494,
+        "job": 162856657818,
+        "ms": 82017,
+        "colors": 386,
+        "action": "Hold Arrow Up.",
+        "result": "The boat advances toward the lake and accelerates from 16 to 26 km/h.",
+        "controls": "Use the arrow keys to steer and change speed.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52627326494,
+        "job": 162856657768,
+        "ms": 65097,
+        "colors": 209,
+        "action": "Hold the up arrow on the right.",
+        "result": "The boat moves down the canal as speed rises from 16 to 24 km/h.",
+        "controls": "Use the arrows at bottom right to steer and change speed.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "90e7727538c5": {
+      "subject": "4efada025e926d77b6ad8d80c240b811f6bc38e49fb83c6514e5882f4e11ed36",
+      "creator": "https://github.com/duliangkuan/tieda-gta",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52630227456,
+        "job": 162866388071,
+        "ms": 32618,
+        "colors": 543,
+        "action": "Select 进入星港, hold W and steer with A.",
+        "result": "The car reaches 27 km/h and turns left at the crosswalk.",
+        "controls": "Select 进入星港 and drive with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52630227456,
+        "job": 162866388680,
+        "ms": 39955,
+        "colors": 512,
+        "action": "Select 进入星港 and push the left stick forward.",
+        "result": "The car crosses the white stripes and speed rises from zero to 18 km/h.",
+        "controls": "Tap 进入星港 and push the left stick to drive.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "3777a86a4851": {
+      "subject": "d345a48608bf234a528c96e1c1b6d35a48ab03ad696f6c604703e690ae850f87",
+      "creator": "https://github.com/zalo/LanternTown",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52627326494,
+        "job": 162856657824,
+        "ms": 103621,
+        "colors": 195,
+        "action": "Click the scene and hold W.",
+        "result": "The title gives way to a street of wet cobbles leading up to a lit arch.",
+        "controls": "Click to look around and walk with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52627326494,
+        "job": 162856657781,
+        "ms": 97254,
+        "colors": 200,
+        "action": "Swipe left across the scene.",
+        "result": "The view turns to the red door and the steps at its base.",
+        "controls": "Drag to look around and use the left stick to walk.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "8623c32a6711": {
+      "subject": "cf781aea94c28ffd1f050cac0856f5f3e3dd94e98748680a598ef00acaca3663",
+      "creator": "https://github.com/loktar00/pine-hollow",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52627326494,
+        "job": 162856657824,
+        "ms": 83051,
+        "colors": 320,
+        "action": "Drag left across the ski hill.",
+        "result": "The lodge slips off the left edge as the lift towers move toward the center.",
+        "controls": "Drag to rotate the mountain.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52627326494,
+        "job": 162856657781,
+        "ms": 81163,
+        "colors": 333,
+        "action": "Swipe left across the hill.",
+        "result": "The ski lodge moves out of view and the lift towers swing toward the center.",
+        "controls": "Swipe across the hill to turn the view.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "af7e8862df80": {
+      "subject": "71d2d9b191eac6d6aaf2db4cad4764a579c4d25c2f88f944e6df189558322e68",
+      "creator": "https://github.com/Max-code0101/afterglow",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863562640,
+        "ms": 35679,
+        "colors": 593,
+        "action": "Hold W, then steer left with A.",
+        "result": "Speed rises above 50 km/h and the car turns toward the sea.",
+        "controls": "Accelerate with W and steer with A and D.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863562169,
+        "ms": 25534,
+        "colors": 580,
+        "action": "Hold the green pedal at bottom right.",
+        "result": "Speed rises from 0 to 27 km/h as the car passes the yellow coupe.",
+        "controls": "Hold the green pedal to accelerate and steer with the arrows.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "34f5c2586c04": {
+      "subject": "992350074ac32c1dd5a91f468c5b2687142761f29d0042490fbbd6ec6267238e",
+      "creator": "https://github.com/VampiricCyborg/FAAFO",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863562757,
+        "ms": 44413,
+        "colors": 363,
+        "action": "Select New drive, hold W and turn with A.",
+        "result": "The SUV leaves rest, reaches 5 km/h and turns across the center line.",
+        "controls": "Choose New drive and use WASD to drive.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "50ca39ab9498": {
+      "subject": "9ef300ac5b296fa13a62836bb381c8b887fde0f1f5a3fbd5cee555ffbb468622",
+      "creator": "https://github.com/arjunkshah12345-hash/feeling-free",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52630227456,
+        "job": 162866388564,
+        "ms": 120716,
+        "colors": 88,
+        "action": "Click Take the handlebars and hold W.",
+        "result": "The rider accelerates to 25 km/h and the lantern distance drops from 208 to 205 m.",
+        "controls": "Click Take the handlebars and use W to pedal.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52630227456,
+        "job": 162866388578,
+        "ms": 74803,
+        "colors": 389,
+        "action": "Tap Take the handlebars and hold Pedal.",
+        "result": "The cyclist rides at 26 km/h and the nearest lantern gets closer.",
+        "controls": "Tap Take the handlebars, hold Pedal and steer with the stick.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "c0846fea469f": {
+      "subject": "9da75d61ba1cf5abfd22caff64a630fd7b74e5766edce18a56c0141dded34e15",
+      "creator": "https://github.com/Netanel1010/freedom-city",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52627326494,
+        "job": 162856657804,
+        "ms": 50203,
+        "colors": 395,
+        "action": "Select Play Now and hold W, then A.",
+        "result": "The character walks up to the palm tree and the tutorial advances to looking around.",
+        "controls": "Select Play Now and use WASD to walk.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "1273fdf59bda": {
+      "subject": "c741d9a5d54e80660b0fe334c4b29e7ccc70ee3a8b432b403b3c6b33773f9ad5",
+      "creator": "https://github.com/jeiel85/haan-3d-gta",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863562651,
+        "ms": 50959,
+        "colors": 530,
+        "action": "Choose Play Game and walk with W, then A.",
+        "result": "The avatar leaves the sidewalk and crosses the first lane toward the traffic light.",
+        "controls": "Select Play Game and use WASD to walk.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "10cdd70d9550": {
+      "subject": "169e166b1ba6387f5e018a3d1dba65a06d7d5ce1e753b686dbe9331a32445a7f",
+      "creator": "https://github.com/mikenevermiss/midnight-grid",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863562682,
+        "ms": 34843,
+        "colors": 515,
+        "action": "Click Start Engine and hold W, then steer left with A.",
+        "result": "The car accelerates from 0 to 30 and turns toward the first crosswalk.",
+        "controls": "Click Start Engine and drive with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "d06d4ce433ac": {
+      "subject": "d4b6ba1dc7dd70941ce6bab5f1b0d7779d493c6f6812e47ab8b6ce4065843318",
+      "creator": "https://github.com/20vision/myclawn-city",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52627326494,
+        "job": 162856657802,
+        "ms": 62833,
+        "colors": 310,
+        "action": "Click to start, hold W and then A.",
+        "result": "The avatar walks along the avenue and turns back toward the red car on the left.",
+        "controls": "Click to start and walk with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "c33562c1a9c8": {
+      "subject": "92b4bac501add25ade21eb2ab82aa343c978db79447fc233f0d29b35eebb54a0",
+      "creator": "https://github.com/NadirAliOfficial/roadster",
+      "checked": "2026-12-29",
+      "touch": {
+        "run": 52629376931,
+        "job": 162863562621,
+        "ms": 78309,
+        "colors": 305,
+        "action": "Tap Start Driving and hold the up arrow.",
+        "result": "The arrow lights up, the car shifts from neutral into first gear and speed rises from 0 to 3 km/h.",
+        "controls": "Tap Start Driving and hold the bottom-right arrow to accelerate.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "3290afd0958f": {
+      "subject": "fd9ef271e48fee59dc0ca86929dec4c91c2e901308494be01ff543b62a082fd5",
+      "creator": "https://astra-games.ycombinator.com/g/formosa-flight-1qu",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52627326494,
+        "job": 162856657847,
+        "ms": 51073,
+        "colors": 362,
+        "action": "Hold W, then drag left over the skyline.",
+        "result": "Airspeed increases from 194 to 201 kt and the camera swings up over the wing.",
+        "controls": "Use W for throttle and drag to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52627326494,
+        "job": 162856657771,
+        "ms": 43387,
+        "colors": 348,
+        "action": "Drag left across the skyline.",
+        "result": "The view rotates from behind the tail to above the wing with the river in view.",
+        "controls": "Use the left stick to fly and drag on the right to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "1d1260b9b2aa": {
+      "subject": "cb775f5daeec041ea28459721da80ce87fa77595ed21397853cba9e5b76c3d29",
+      "creator": "https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52630227456,
+        "job": 162866388475,
+        "ms": 71156,
+        "colors": 825,
+        "action": "Choose Free Roam, hold W and turn with A.",
+        "result": "The character steps toward the bedroom furniture and turns left to face the blocks.",
+        "controls": "Select Free Roam and use WASD to move and Space to jump.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52630227456,
+        "job": 162866388488,
+        "ms": 66570,
+        "colors": 726,
+        "action": "Choose Free Roam and swipe left across the right half.",
+        "result": "The view swings from the toy car toward the ball and the toy cupboard.",
+        "controls": "Tap Free Roam, walk with the left stick and swipe on the right to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "06224794d90c": {
+      "subject": "2e52d5b9b9fe392bfd2fa0c523557257b49ec3de35f24d4049e01ba666e71958",
+      "creator": "https://astra-games.ycombinator.com/g/the-world-within-2gl",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863565007,
+        "ms": 92246,
+        "colors": 362,
+        "action": "Choose Begin journey and click the tram.",
+        "result": "The Market stop panel opens with two ways to clear the tracks.",
+        "controls": "Select Begin journey, walk with WASD and click to inspect.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863565247,
+        "ms": 60245,
+        "colors": 382,
+        "action": "Tap Begin journey and swipe left twice.",
+        "result": "The tram shifts right to reveal the market stalls and a street lamp.",
+        "controls": "Tap Begin journey. Drag on the left to walk and on the right to look.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "f03510560e17": {
+      "subject": "8b99a92c51277fb705239db2275303232aea7fd860a39c9828dc641b96829032",
+      "creator": "https://github.com/nkondo-ft/photoreal-room-web",
+      "checked": "2026-12-29",
+      "touch": {
+        "run": 52627326494,
+        "job": 162856657860,
+        "ms": 66018,
+        "colors": 92,
+        "action": "Swipe left twice across the room.",
+        "result": "The monitor and blinds move out of view, revealing a bookshelf, headphones and wall art.",
+        "controls": "Swipe across the room to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "e5e9f55d99c4": {
+      "subject": "3e3e2e27921bd9ea68af912ecd1390ae957f790c73ac3a418eec6d9f13720ab3",
+      "creator": "https://github.com/thefuturrjfhejh/aurora-atelier",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52627326494,
+        "job": 162856657753,
+        "ms": 27738,
+        "colors": 457,
+        "action": "Hold W, then press A.",
+        "result": "The car rolls across the starting grid and the speedometer rises from zero to 12 km/h.",
+        "controls": "Use W to accelerate and A and D to steer.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "b1eca3d7136c": {
+      "subject": "a1c362ca76376d4c41cdc34b5160a68c2160ce75e13f39bc31f606e964dd3672",
+      "creator": "https://x.com/birnimal/status/2135179060930392191",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863565163,
+        "ms": 32263,
+        "colors": 574,
+        "action": "Click the bird, then hold W.",
+        "result": "The bird turns toward the stalls and the prompt changes to Hold to walk.",
+        "controls": "Click the bird, then hold a spot to walk.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863565142,
+        "ms": 29968,
+        "colors": 518,
+        "action": "Hold the left side of the market, then drag across it.",
+        "result": "The bird turns left, then walks toward the stalls as the market shifts into view.",
+        "controls": "Hold a spot to walk and tap the sprout.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "dd515f07fc98": {
+      "subject": "63fe07046053dc7234cb2719c830da8d02a4d19d087783e4a5717338c8e2685d",
+      "creator": "https://x.com/mahina_/status/2134732996590834041",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863565163,
+        "ms": 28648,
+        "colors": 583,
+        "action": "Click Start and hold A after moving forward.",
+        "result": "The walker steps off the bridge onto the left bank beneath the blossoms.",
+        "controls": "Click Start and walk with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863565142,
+        "ms": 24172,
+        "colors": 489,
+        "action": "Tap Start and drag toward the cottage on the right.",
+        "result": "The walker crosses the bridge to the fox and the Shelter garden label appears.",
+        "controls": "Tap Start and drag toward the place you want to visit.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "bc2867ed3a0e": {
+      "subject": "ceea426e051daffcc64b6450cd25b16d96d7a0d2aac31a9647dc1c7640da9485",
+      "creator": "https://github.com/Nailai-AI-DLL/kowloon",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863565191,
+        "ms": 64898,
+        "colors": 355,
+        "action": "Click Enter Kowloon and move with W, then A.",
+        "result": "The gate fills the right side of the frame and the interaction prompt appears.",
+        "controls": "Click Enter Kowloon and walk with WASD. Press E to interact.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863565131,
+        "ms": 49617,
+        "colors": 312,
+        "action": "Tap Enter Kowloon, then drag left on the right side.",
+        "result": "The gate moves out of view and the wall with the red mailbox appears on the left.",
+        "controls": "Tap Enter Kowloon. Drag on the left to walk and on the right to look.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "7c9a27a28126": {
+      "subject": "c9ed3072784ef94c54b203fdae321e35b5249968311449b8083a01b294359886",
+      "creator": "https://x.com/ankan_coder/status/2134518261878530411",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863565191,
+        "ms": 89788,
+        "colors": 213,
+        "action": "Hold W, then press A.",
+        "result": "The taxi shifts from park to first gear and the speedometer rises to 2 km/h.",
+        "controls": "Use WASD to drive.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "b066723d8338": {
+      "subject": "51c0d89eb1ae041ae771bffd9bec949e6cdc00d8038899446d1bd0aba0a7d904",
+      "creator": "https://x.com/alanzwxie/status/2132674059494367310",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863567560,
+        "ms": 26036,
+        "colors": 742,
+        "action": "Drag left across the island.",
+        "result": "The village rotates, bringing the tunnel mouth and waterfall to the left.",
+        "controls": "Drag to rotate the village.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863567475,
+        "ms": 27940,
+        "colors": 511,
+        "action": "Swipe up, then drag left across the island.",
+        "result": "The island tilts to reveal its underside and brings the clock tower to the front.",
+        "controls": "Swipe to tilt and rotate the village.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "b7ebb75b9f8f": {
+      "subject": "ab2db1acae33a8b0305ed5c9cdd1bdb0d89be3ae7d5202e471b33e73d88cbe0b",
+      "creator": "https://x.com/KittaKitka/status/2133246837834281128",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863567712,
+        "ms": 69297,
+        "colors": 526,
+        "action": "Click the lake and drag across it.",
+        "result": "A blue wave crosses the water and the game announces that the lake has frozen.",
+        "controls": "Click the lake to cast a spell and drag to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863567485,
+        "ms": 83052,
+        "colors": 405,
+        "action": "Swipe left across the lake.",
+        "result": "The castle moves to the right and the snowy trees come into view.",
+        "controls": "Swipe to look around and use the stick to move.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "631f8e479260": {
+      "subject": "a833742a96c5662a706b36ba95706a36488281f33edfa44f4f0bfa72dad84f38",
+      "creator": "https://x.com/quimedesu/status/2132548653008953793",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863567712,
+        "ms": 38590,
+        "colors": 1235,
+        "action": "Hold W and then A.",
+        "result": "The character collects a coin and turns toward the lighthouse.",
+        "controls": "Move with WASD and press E to interact.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863567485,
+        "ms": 44273,
+        "colors": 976,
+        "action": "Swipe left across the right half of the scene.",
+        "result": "The lighthouse slides to the far right and the beach comes into view.",
+        "controls": "Use the left stick to move and swipe on the right to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "d29ea26dba42": {
+      "subject": "2df9bec85d332ecda2064558dbfb6e96f8b16cf721de6a10b46ab4711f9a89c9",
+      "creator": "https://x.com/zweasel_r/status/2132704273997910198",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863567712,
+        "ms": 51855,
+        "colors": 328,
+        "action": "Click Free flight and hold W.",
+        "result": "The wing inflates to 11% and falls back after release.",
+        "controls": "Choose Free flight. Hold W to run and press Space to brake.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "0ec8fb0908ee": {
+      "subject": "9be4a11bfb70ad73b09e82b4a16f7737a19db150c871a463bfa1d7977c818560",
+      "creator": "https://x.com/EMPTYgamefoo/status/2131601376056934424",
+      "checked": "2026-12-29",
+      "touch": {
+        "run": 52629376931,
+        "job": 162863567693,
+        "ms": 40101,
+        "colors": 544,
+        "action": "Tap Start and hold the up arrow.",
+        "result": "The path opens up between the cherry trees and a marker shows 66 m to the next area.",
+        "controls": "Tap Start and use the arrows to walk.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "54e0171a71fd": {
+      "subject": "2598e425f60082fc709960252429d297aa4fe5b5bc922064f2fd4a533c3286d0",
+      "creator": "https://github.com/sepehr071/sunflower-drive",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52630227456,
+        "job": 162866388682,
+        "ms": 66741,
+        "colors": 471,
+        "action": "Choose Fly and hold the up arrow.",
+        "result": "The car lifts above the sunflowers and speed rises from zero to 3 km/h.",
+        "controls": "Choose Fly and accelerate with the up arrow.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52630227456,
+        "job": 162866388555,
+        "ms": 33688,
+        "colors": 404,
+        "action": "Tap Fly and hold the up arrow.",
+        "result": "The car clears the trees and reaches 5 km/h as it heads toward the windmill.",
+        "controls": "Tap Fly and hold the up arrow to accelerate.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "eabb2d1d690c": {
+      "subject": "2e689db362c80a8d31a67c967604ebbd76424c88cb87910fa95cd895e4fbaeb5",
+      "creator": "https://x.com/Jason23818126/status/2131924566218006818",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863567726,
+        "ms": 43991,
+        "colors": 853,
+        "action": "Click the water and release.",
+        "result": "A fishing line appears and the casting prompt changes to waiting for the float to sink.",
+        "controls": "Hold the mouse over the water and release to cast.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863567796,
+        "ms": 50079,
+        "colors": 796,
+        "action": "Press the water, drag and release.",
+        "result": "The float lands among the fish and the casting prompt changes to waiting for a bite.",
+        "controls": "Hold the water and release to cast.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "04e00bda8966": {
+      "subject": "11db97aa794085eb5a34bb2432a8ba5d3292c1bf47681fc5fbcbba425c4fb206",
+      "creator": "https://x.com/stimulus48/status/2132902498562437278",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863567726,
+        "ms": 31861,
+        "colors": 447,
+        "action": "Drag left across the station plaza.",
+        "result": "The runner turns left across the yellow paving and stamina drops to 99%.",
+        "controls": "Hold to move and drag to turn.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863567796,
+        "ms": 45298,
+        "colors": 464,
+        "action": "Hold and swipe up toward the station entrance.",
+        "result": "The runner crosses East Square toward the entrance and spends one point of stamina.",
+        "controls": "Hold to move and drag to turn.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "7fd3ccdb4a92": {
+      "subject": "c3c0624b976861cfc286ac97278a93a828cea2cf306620a7a553e60e3c022ad0",
+      "creator": "https://x.com/tiantangmunaiyi/status/2132664955388240208",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863567726,
+        "ms": 35193,
+        "colors": 370,
+        "action": "Hold W and press A.",
+        "result": "Speed rises from 12.6 to 16.3 knots and heading changes from 356 to 354 degrees.",
+        "controls": "Use W for throttle and A and D for steering.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863567796,
+        "ms": 41559,
+        "colors": 348,
+        "action": "Swipe up, then left across the boat.",
+        "result": "The view rotates from high above the stern to a low broadside view of the boat and cliffs.",
+        "controls": "Drag to orbit the boat. Use plus and minus to adjust speed.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "3776987bd2b9": {
+      "subject": "477d1773ca2a3b2d2ac1532f6b6167c5f5d4b2b9fb35533fc172fcae1e814e4a",
+      "creator": "https://x.com/hamdhanhasmy/status/2135046758686454061",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863569998,
+        "ms": 40575,
+        "colors": 351,
+        "action": "Hold W to pull away from the curb.",
+        "result": "The vehicle approaches the roundabout and accelerates from 0 to 10 km/h.",
+        "controls": "Use W to accelerate and A and D to steer.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "90b15327a560": {
+      "subject": "3c55031ac5cb9311b4548d5d6ed6d09697b1f68aca952e38447b9441c1022533",
+      "creator": "https://x.com/gertraaf/status/2137973056903520349",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863569878,
+        "ms": 59038,
+        "colors": 257,
+        "action": "Drag left over the map.",
+        "result": "The shoreline slides left as the inland neighborhoods come into view.",
+        "controls": "Drag to move the map.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863570116,
+        "ms": 65981,
+        "colors": 236,
+        "action": "Swipe left over the map.",
+        "result": "Katwijk aan Zee moves left and the eastern neighborhoods enter the frame.",
+        "controls": "Swipe to move the map.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "a1438bc4bc5b": {
+      "subject": "2d2d2bc8314e6543d88c97fe5596c40e52fd95d9556002340e7a5134d7d0dce9",
+      "creator": "https://x.com/ammaradam_5807/status/2133610688568496324",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863570165,
+        "ms": 55791,
+        "colors": 426,
+        "action": "Choose Play Free Roam, hold W, then drag left.",
+        "result": "The character walks to the restaurant door and the view turns down the sidewalk.",
+        "controls": "Select Play Free Roam. Use WASD to walk and drag to turn.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "a0090068dcd7": {
+      "subject": "cf040c4990089281250f4d470fbb480c9db1be02f599b084644669211d5e8883",
+      "creator": "https://x.com/JonBMcGuire/status/2135028167773725030",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863570429,
+        "ms": 23792,
+        "colors": 266,
+        "action": "Click the Heron and hold W.",
+        "result": "The constellation picker closes and the boat heads into Minnow Creek, leaving the lamps behind.",
+        "controls": "Click a constellation and use WASD to steer.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863570455,
+        "ms": 20664,
+        "colors": 263,
+        "action": "Drag over the constellations and release.",
+        "result": "The selection changes from Heron to Moth and the destination changes to Firefly Hollow.",
+        "controls": "Drag to choose a constellation and release to set out.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "dba32b26fefc": {
+      "subject": "5c85193fc02737af6da1fc11bd23a0808079793076d8b880de9af8d6a7baee58",
+      "creator": "https://github.com/Burntgogi/Cassini-Huygens",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863571384,
+        "ms": 36848,
+        "colors": 134,
+        "action": "Choose 직접 탐사 and drag left across the rocket.",
+        "result": "The view moves from the launch tower to a close view of the rocket boosters.",
+        "controls": "Choose 직접 탐사 and drag to inspect the launch pad.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863571911,
+        "ms": 36723,
+        "colors": 125,
+        "action": "Tap 직접 탐사 and swipe left over the rocket twice.",
+        "result": "The gantry moves from the right side of the rocket to the left as the view turns.",
+        "controls": "Tap 직접 탐사 and swipe to turn the view.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "d63eca7eee05": {
+      "subject": "b3a4f0db384a169887d2583779ce243e1143fea65cf21e933ad95750a84a73aa",
+      "creator": "https://x.com/tavobarrientos/status/2132543862350676438",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863571384,
+        "ms": 34180,
+        "colors": 399,
+        "action": "Drag left across the pitch.",
+        "result": "The near goal moves off the left edge and the right-hand stands fill the view.",
+        "controls": "Drag to look around from your seat.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863571911,
+        "ms": 62452,
+        "colors": 324,
+        "action": "Swipe up, then left across the pitch.",
+        "result": "The view tilts down to the pitch and turns along the row of yellow seats.",
+        "controls": "Swipe to look around from your seat.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "fc8b35cb0edf": {
+      "subject": "c96b72226fd2981fccffadbaa3997fde0fa2032756f7af2468f016222d1abd15",
+      "creator": "https://x.com/geekylax/status/2131992519395430565",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863572204,
+        "ms": 44800,
+        "colors": 380,
+        "action": "Choose Go back to 1520 and hold W.",
+        "result": "The traveler advances along the market and passes the first cloth stall.",
+        "controls": "Choose Go back to 1520. Walk with WASD and drag to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863572558,
+        "ms": 30871,
+        "colors": 314,
+        "action": "Tap Go back to 1520 and swipe left twice on the right side.",
+        "result": "The view turns from the open road to face the cloth seller’s stall.",
+        "controls": "Choose Go back to 1520. Move with the stick and swipe to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "85d29b2ee48b": {
+      "subject": "541ad85a12a44504950b23b4722ed9e7f46ab8960e990dea5a6f0b26b5094d7d",
+      "creator": "https://x.com/noah_z_zhang/status/2131939943819641286",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863572518,
+        "ms": 52397,
+        "colors": 454,
+        "action": "Click the observatory and drag across the island.",
+        "result": "The observatory displays Wait for stars and the view shifts to the lit night garden.",
+        "controls": "Click the gardens to explore and drag to turn the island.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863572517,
+        "ms": 56843,
+        "colors": 545,
+        "action": "Drag upward, then left across the garden.",
+        "result": "The island tilts downward and the waterfall swings left of the observatory.",
+        "controls": "Drag to turn the island and tap its gardens to explore.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "c6b3b8e1337e": {
+      "subject": "700f393a1f8f82600921b051ee6f089ba0dfb4f95d7a14e04eafa2bde2ca704b",
+      "creator": "https://x.com/0xnormal_/status/2132888324129845614",
+      "checked": "2026-12-29",
+      "touch": {
+        "run": 52629376931,
+        "job": 162863572566,
+        "ms": 70414,
+        "colors": 204,
+        "action": "Tap Enter house and drag left twice.",
+        "result": "The view swings from the staircase toward the tall windows and sunlit floor.",
+        "controls": "Tap Enter house. Move with the left stick and drag on the right to look.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "14e9bb029f48": {
+      "subject": "0bdc0b73a5a899fd3cdebab3a43eef8ba80f9d6aa922a5b7f48d38d6335b80e8",
+      "creator": "https://x.com/ada0211dada/status/2132764423504961965",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863572780,
+        "ms": 36082,
+        "colors": 425,
+        "action": "Choose 开始飞行, then steer left with A.",
+        "result": "The craft moves left of the next ring after scoring a two-ring streak.",
+        "controls": "Select 开始飞行 and steer with A and D.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863572797,
+        "ms": 35165,
+        "colors": 339,
+        "action": "Choose 开始飞行 and swipe left across the water.",
+        "result": "The craft banks left of the ring and the next target shifts to the right.",
+        "controls": "Tap 开始飞行 and drag left or right to steer.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "5f58be93c141": {
+      "subject": "954f4a80ded3b205aa4e43866b54f953e17f1cd5914d301aa84a163e785550db",
+      "creator": "https://x.com/YeungByman/status/2132285694609342799",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863574544,
+        "ms": 31294,
+        "colors": 222,
+        "action": "Drag left over the river.",
+        "result": "The compass turns and the river shifts from horizontal to a diagonal across the screen.",
+        "controls": "Drag to turn the view and use plus and minus to zoom.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52629376931,
+        "job": 162863574843,
+        "ms": 30806,
+        "colors": 214,
+        "action": "Swipe left twice across the skyline.",
+        "result": "The compass turns and the view swings upriver past the tower.",
+        "controls": "Swipe to turn the view and use plus and minus to zoom.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "113fcd08e927": {
+      "subject": "329eeb8bf8379b5347dbecba45a3abaf5e4928bc087e83b45ac95fdf38f2a362",
+      "creator": "https://astra-games.ycombinator.com/g/tescar-miami-free-roam-q3",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52629376931,
+        "job": 162863575076,
+        "ms": 38984,
+        "colors": 331,
+        "action": "Select Start free roam, hold the up arrow and steer left.",
+        "result": "The car accelerates to 19 mph and crosses the lane markings as it turns.",
+        "controls": "Choose Start free roam and use the arrow keys to drive.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
     }
   }
 }

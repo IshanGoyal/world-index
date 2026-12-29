@@ -1,5 +1,11 @@
 # Tab Tourist quality review
 
+## December 29 device review
+
+The catalog and creator list contain 1,095 destinations. Random travel includes 154 on desktop and 136 on emulated touch. Of 170 distinct shuffle destinations, 120 are available on both profiles.
+
+The [directory checks](directory-controls-20261229.csv) cover 320 new candidates and 33 additional locations in one existing project. We admitted 62 to the index, including 44 with observed control responses. A desktop pass does not confer a touch pass. The [control records](embedded-controls.json) describe the action and visible result for each approved profile.
+
 On December 28, 2026, the public index contains 496 worlds. Random travel includes **83 on desktop and 76 on touch**. The 91 distinct destinations include 68 available on both devices, 15 desktop-only and 8 touch-only. The other 405 stay in the directory. The 73 retired Arcade records stay out of both lists.
 
 ## December 28 device review

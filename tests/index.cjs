@@ -51,8 +51,8 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 224, post: 286, showcase: 39, directory: 465 });
-assert.equal(summary.total, 1014);
+assert.deepEqual(summary.byEvidence, { repo: 247, post: 318, showcase: 46, directory: 465 });
+assert.equal(summary.total, 1076);
 assert.equal(summary.openSource, 127);
 const licensed = orig.find((w) => w.license);
 for (const override of [
@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 233,
+  phone: 266,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -948,12 +948,12 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 475);
-assert.equal(geo.unmapped.length, 219);
+assert.equal(geo.places.length, 486);
+assert.equal(geo.unmapped.length, 256);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 4).map((p) => [p.id, p.worlds.length]),
-  [["new-york-city",24],["san-francisco",22],["singapore",11],["tokyo",11]],
+  [["new-york-city",25],["san-francisco",22],["london",12],["tokyo",12]],
 );
 assert(geo.unmapped.some((w) => w.name === "CamWalk"));
 assert.equal(new Set([...geo.unmapped, ...geo.places.flatMap((p) => p.worlds)]).size, N);
@@ -978,9 +978,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "795 of 1014 worlds mapped across 475 places");
+assert.equal(elements.mapTotals.textContent, "820 of 1076 worlds mapped across 486 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "219 unmapped");
+assert.equal(elements.unplaced.textContent, "256 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -999,7 +999,7 @@ assert.match(elements.mapItems.innerHTML, /target="_blank" rel="noopener norefer
 ctx.location.hash = "#map=new-york-city";
 ctx.window.hashchange();
 assert.match(elements.mapFocus.innerHTML, /New York City/);
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 24);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 25);
 choosePlace("");
 elements.unplaced.onclick({ detail: 1 });
 assert.match(elements.mapItems.innerHTML, /CamWalk/);
@@ -1096,7 +1096,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 483);
+assert.equal(latest.length, 545);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1300,6 +1300,50 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     ["57d6ad0399ab",[]],
     ["a71fea7951ea",[]],
     ["171fc73a56d6",[]],
+    ["b3b385d7805b",["desktop","touch"]],
+    ["c143d7b5b738",["desktop","touch"]],
+    ["1a989ce900b1",["desktop","touch"]],
+    ["90e7727538c5",["desktop","touch"]],
+    ["3777a86a4851",["desktop","touch"]],
+    ["8623c32a6711",["desktop","touch"]],
+    ["af7e8862df80",["desktop","touch"]],
+    ["34f5c2586c04",["desktop"]],
+    ["50ca39ab9498",["desktop","touch"]],
+    ["c0846fea469f",["desktop"]],
+    ["1273fdf59bda",["desktop"]],
+    ["10cdd70d9550",["desktop"]],
+    ["d06d4ce433ac",["desktop"]],
+    ["c33562c1a9c8",["touch"]],
+    ["3290afd0958f",["desktop","touch"]],
+    ["1d1260b9b2aa",["desktop","touch"]],
+    ["06224794d90c",["desktop","touch"]],
+    ["f03510560e17",["touch"]],
+    ["e5e9f55d99c4",["desktop"]],
+    ["b1eca3d7136c",["desktop","touch"]],
+    ["dd515f07fc98",["desktop","touch"]],
+    ["bc2867ed3a0e",["desktop","touch"]],
+    ["7c9a27a28126",["desktop"]],
+    ["b066723d8338",["desktop","touch"]],
+    ["b7ebb75b9f8f",["desktop","touch"]],
+    ["631f8e479260",["desktop","touch"]],
+    ["d29ea26dba42",["desktop"]],
+    ["0ec8fb0908ee",["touch"]],
+    ["54e0171a71fd",["desktop","touch"]],
+    ["eabb2d1d690c",["desktop","touch"]],
+    ["04e00bda8966",["desktop","touch"]],
+    ["7fd3ccdb4a92",["desktop","touch"]],
+    ["3776987bd2b9",["desktop"]],
+    ["90b15327a560",["desktop","touch"]],
+    ["a1438bc4bc5b",["desktop"]],
+    ["a0090068dcd7",["desktop","touch"]],
+    ["dba32b26fefc",["desktop","touch"]],
+    ["d63eca7eee05",["desktop","touch"]],
+    ["fc8b35cb0edf",["desktop","touch"]],
+    ["85d29b2ee48b",["desktop","touch"]],
+    ["c6b3b8e1337e",["touch"]],
+    ["14e9bb029f48",["desktop","touch"]],
+    ["5f58be93c141",["desktop","touch"]],
+    ["113fcd08e927",["desktop"]],
     ["fc4b78fb8920",["desktop","touch"]],
     ["c465818e4609",["desktop"]],
     ["8871cc0e330a",["touch"]],
