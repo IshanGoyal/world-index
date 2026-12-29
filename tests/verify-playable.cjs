@@ -18,7 +18,10 @@ const order=process.env.RECHECK==="1"&&!renew ? require("../review/retry-dec27.j
 const recovering=process.env.RECOVER_ONLY==="1";
 if(recovering&&(renew||order))throw Error("Recovery is independent of renewal and batch review");
 const selected=recovering?require("../scripts/review-gaps.cjs").gaps(batch,picks,device):order?batch.filter(g=>order.includes(g.id)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)):batch;
-const queue=selected.filter((_,i)=>i%shards===shard);
+const checks=selected.filter(g=>!picks[device].includes(g.id)&&!picks.arcade.includes(g.id));
+if(checks.length!==430||checks.some(g=>!targets.includes(g.id)))throw Error("Coverage mismatch: "+checks.length);
+const queue=checks.filter((_,i)=>i%shards===shard);
+console.log("TT_BATCH",device,queue.length);
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
 const parent="http://127.0.0.1:8023/audit";
@@ -113,6 +116,7 @@ async function measure(browser,game,row,active){
   }));
   if(summary.guard){row.guard=true;return;}
   row.canvas=summary.canvas;
+  row.elapsedToFrame=Date.now()-start;
   let evidence;
   const test=game.hostedUrl?require("./retry-probes.cjs"):require("./ext-probes.cjs");
   const dedicated=async()=>{if(await require("./device-probes.cjs").probe(f,game,mobile)==="confirmed"&&(!mobile||game.touchControls))
@@ -160,6 +164,12 @@ async function measure(browser,game,row,active){
   const verifiedScout=()=>game.id==="40d23613bf27" && evidence?.action==="device-probes" &&
     url.href==="https://fable-rover.vercel.app/" && f.url()===url.href+"?on=scout";
   const valid=()=>!f.isDetached()&&(sameRoute(f.url())||verifiedScout()||game.id==="c81cd424aab1"&&f.url()===akwa)&&!row.block;
+  if(!evidence && row.canvas && valid()){
+    row.hints=await f.evaluate(()=>{
+      const text=document.body.innerText.slice(0,6000);
+      return ["WASD","arrow keys","move","drag","swipe","joystick","steer","walk","jump","start","speed","play","rotate","keyboard","mobile","touch","tap","loading","start game","WebGPU","WebGL"].filter(v=>text.toLowerCase().includes(v.toLowerCase()));
+    }).catch(()=>[]);
+  }
   if(evidence&&valid()){
     row.colors=await colors(page,26000).catch(()=>0);
     if(row.colors>4&&valid()){
@@ -184,11 +194,11 @@ async function run(game){
        !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(u.hostname)||/(^|\.)(localhost|internal|test|local|onion|tabtourist\.com)$/.test(u.hostname)||/[<>"';]/.test(u.href))row.hold=true;
     else{
       const rule=await resolveHost(u.hostname);
-      if(!rule||deps.includes(u.hostname))throw Error("Unresolved route");
+      if(!rule||deps.includes(u.hostname)){row.error="dns";return;}
       browser=await startChrome([rule,...rules]);
       await bounded(measure(browser,game,row,active),(game.id==="e1430a32a099"||renew&&game.id==="62bf2fd44375")?185000:game.hostedUrl?125000:106000);
     }
-  }catch(e){row.error=e.message==="deadline"?"timeout":e.name;}
+  }catch(e){row.error=e.message==="deadline"?"timeout":e.name;row.phase=!browser?"start":!row.document?"navigation":"controls";}
   finally{
     const outcome=row.proof&&!row.error?"interaction-confirmed":row.hold?"held":row.block?"blocked":row.guard?"form":row.http&&row.http!==200?"http":row.error?"inconclusive":row.canvas?"canvas":"unverified";
     reports.push({...row,outcome});
