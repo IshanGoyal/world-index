@@ -36,22 +36,23 @@ async function colors(page,timeout=7000) {
 
 
 async function cover(page,id,tag){
-  const img=await page.screenshot({type:"jpeg",quality:77,timeout:5200});
+  const img=await page.screenshot({type:"jpeg",quality:77,timeout:13000});
   const raw=await page.evaluate(async encoded=>{
     const image=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),ch=>ch.charCodeAt())]));
     const c=document.createElement("canvas"),ctx=c.getContext("2d");
     c.width=Math.min(260,Math.round(260*image.width/image.height));c.height=Math.round(c.width*image.height/image.width);
     const k=c.width/image.width,w=image.width*k,h=image.height*k;
     ctx.drawImage(image,0,0,w,h);image.close();
-    return c.toDataURL("image/webp",.70).split(",")[1];
+    let a=ctx.getImageData(0,0,c.width,c.height).data,cs=new Set();
+    for(let k=0;k<a.length;k+=16)cs.add(((a[k]>>4)<<8)|((a[k+1]>>4)<<4)|(a[k+2]>>4));return [c.toDataURL("image/webp",.70).split(",")[1],cs.size];
   },img.toString("base64"));
-  const chunks=raw.match(/.{1,7200}/g);
-  chunks.forEach((s,i)=>console.log("TT_ART"+tag,id,i,chunks.length,s));
+  const chunks=raw[0].match(/.{1,7200}/g);
+  chunks.forEach((s,i)=>console.log("TT_ART"+tag,id,i,chunks.length,s));return raw[1];
 }
 async function measure(browser,game,row,active){
   const url=new URL(game.hostedUrl||game.url);
-  const land=mobile&&(game.landscape||game.id==="e1430a32a099"||game.id==="5c6072b4d952");
-  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):game.i===2?{width:800,height:500}:{width:800,height:500},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+  const land=mobile||false&&(game.landscape||game.id==="e1430a32a099"||game.id==="5c6072b4d952");
+  const ctx=await browser.newContext({viewport:mobile?(land?{width:720,height:360}:{width:390,height:844}):game.i===2?{width:660,height:416}:{width:660,height:416},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
   const page=await ctx.newPage();let errors=0;page.on("pageerror",e=>{if(++errors<4)console.log("ERR",game.i,String(e.message).slice(0,110))});
   let first=true;
   page.setDefaultTimeout(active?11000:4500);
@@ -156,36 +157,36 @@ async function measure(browser,game,row,active){
     const canv=[...document.querySelectorAll('canvas')].some(e=>{let b=e.getBoundingClientRect();return b.width*b.height>innerHeight*innerWidth*.34});
     return [body.slice(0,280),buttons,canv,/sign in|log in|sign up|subscribe|enter.*(email|password)|connect wallet|privacy policy.*agree|age verification/i.test(body.slice(0,800))]
  });
- await pause(3500);if(!await valid())throw Error('guard');
+ await pause(9200);if(!await valid())throw Error('guard');
  let state=await read();
- const begin=/^(?:play|start|enter|explore|drive|ride|fly|walk|go|start (?:game|tour|driving|riding|walking|exploring|flight)|play (?:now|solo|offline)|free roam|single player|solo|starten|jugar|empezar|jogar|começar|jouer|démarrer|commencer|inizia|開始|スタート|开始|시작)(?:[.! »→›▶]*)$/i;
+ const begin=/^[\s▶►▷]*(?:play as rono|fly the tuk-tuk|drive it|play as guest|onto the ice|new game|войти в город|はじめる|enter the grounds when ready|explore campus|walk freely|开始游戏|explore delhi|start at the gate|step outside|play\s+free roam, no timer|खेल शुरू|ขับรถ|play\s+solo, right now|play in thane|just walk|play anyway, with simple graphics|free roam – deccan gymkhana|play solo|play|start|enter|explore|drive|ride|fly|walk|go|start (?:game|tour|driving|riding|walking|exploring|flight)|play (?:now|solo|offline)|free roam|single player|solo|starten|jugar|empezar|jogar|começar|jouer|démarrer|commencer|inizia|開始|スタート|开始|시작)(?:[.! \s»→↗›▶]*)$/i;
  if(state[3]){row.guard=true;return}
- if(!state[2]||/loading|preparing|building|downloading/i.test(state[0])){await pause(4100);state=await read()}
+ if(!state[2]||/loading|preparing|building|downloading/i.test(state[0])){await pause(6900);state=await read()}
  if(!await valid()||state[3]){row.guard=true;return}
- if(state[1].some(x=>begin.test(x))){let label=state[1].find(x=>begin.test(x));if(await button(begin,3600))row.started=label}
+ if(state[1].some(x=>begin.test(x))){let label=state[1].find(x=>begin.test(x));if(await button(begin,6700))row.started=label}
  else if(/(?:press|hit) (?:the )?(?:enter|return)(?!.*name)/i.test(state[0])&&!mobile){await key("Enter");await pause(2000)}
  state=await read();
- if(!state[2]||/loading|preparing|building|downloading/i.test(state[0])){await pause(3700);state=await read()}
+ if(!state[2]||/loading|preparing|building|downloading/i.test(state[0])){await pause(6200);state=await read()}
  row.before=state.slice(0,2);row.canvas=state[2];
  if(!state[2]||state[3]||!await valid())return;
  const snap=async t=>{
-   if(!await valid())throw Error("guard");await cover(page,game.id,t).catch(()=>{});
+   if(!await valid())throw Error("guard");row.act=act;row.ms=Date.now()-start;row.colors=(await cover(page,game.id,t).catch(()=>0))||row.colors||0;
  };
  await snap(1);
  let p=false;
  if(mobile){
     p=await button(/^(?:gas|accelerate|throttle|forward|drive forward|▲|↑|⬆|pedal)$/i,360,2300);
-    if(!p)p=await point(.18*w,.79*h,2000,0,-71);
+    if(!p)p=await point(.18*w,.79*h,2450,0,-71);
     if(!p)p=await point(.72*w,.52*h,180,-91,3);
  }else{
     if(/arrow|↑/i.test(state[0])&&!/WASD|W\/S/i.test(state[0]))await key("ArrowUp",2600);
     else await key("w",2600);
  }
  await pause(480);row.after=(await read())[0];await snap(2);
- if(mobile)await point(.74*w,.54*h,230,-117,-3);
- else {await key("ArrowUp",900);await key("a",1450)}
+ if(mobile)await point(.74*w,.54*h,520,-147,-3);
+ else {await key("ArrowUp",900);await key("a",1450);await point(.7*w,.54*h,320,-117,0)}
  await pause(530);row.final=(await read())[0];await snap(3);
- row.ms=Date.now()-start;row.act=act;row.colors=await colors(page,5300).catch(()=>0);
+ row.ms=Date.now()-start;row.act=act;
 }
 async function run(game){
   const row={id:game.id,device,i:game.i};
@@ -204,7 +205,7 @@ async function run(game){
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname))throw Error("Unresolved route");
       let launch=startChrome;browser=await launch([rule,...rules]).catch(()=>launch([rule,...rules]));
-      await bounded(measure(browser,game,row,active),59000);
+      await bounded(measure(browser,game,row,active),106000);
     }
   }catch(e){console.log("STOP",game.i,e.name,e.message.slice(0,120));row.error=e.message==="deadline"?"timeout":e.name;}
   finally{
