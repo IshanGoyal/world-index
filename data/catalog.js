@@ -7048,7 +7048,8 @@ const catalog = {
         "United States of America",
         "Bay Bridge",
         "Oakland",
-        "Pacific Lark"
+        "Pacific Lark",
+        "cargo ship simulator"
       ],
       "name": "Bay Pilot",
       "place": "San Francisco",
@@ -17246,6 +17247,1282 @@ const catalog = {
       "added": "2026-12-28",
       "phone": "touch",
       "controls": "Click the two gold buttons to start the delivery. Use the arrows to switch lanes."
+    },
+    {
+      "id": "d8561311312d",
+      "url": "https://one-bowl-amayo.toddgoldberg.chatgpt.site/",
+      "terms": [
+        "toddgoldberg",
+        "Amayo",
+        "ramen simulator",
+        "noodles",
+        "一杯",
+        "Japan"
+      ],
+      "name": "One Bowl",
+      "maker": "Todd Goldberg",
+      "place": "Ramen shop",
+      "summary": "Step in from the rain and order ramen at a ticket machine.",
+      "modes": [
+        "Simulate"
+      ],
+      "post": "https://x.com/toddgoldberg/status/2137739515984744853",
+      "sources": [
+        "https://x.com/toddgoldberg/status/2137739515984744853"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/toddgoldberg/status/2137739515984744853"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch",
+      "controls": "Click Start, then Order a bowl."
+    },
+    {
+      "id": "4017b0c36d32",
+      "url": "https://endlessroad-alps.vercel.app/",
+      "terms": [
+        "Southern Alps",
+        "Porsche",
+        "New Zealand",
+        "Scenic Cruise",
+        "WebGPU",
+        "Three.js",
+        "NekDenis",
+        "Endless Road — Southern Alps"
+      ],
+      "name": "Endless Road: Southern Alps",
+      "maker": "Denis Nekliudov",
+      "place": "South Island",
+      "country": "New Zealand",
+      "center": [
+        -43.87,
+        170.51
+      ],
+      "summary": "Drive a 1969 Porsche 912 Targa from a glacial valley to the sea.",
+      "modes": [
+        "Drive"
+      ],
+      "post": "https://x.com/NekDenis/status/2137609375770714197",
+      "sources": [
+        "https://x.com/NekDenis/status/2137609375770714197"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/NekDenis/status/2137609375770714197"
+      },
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/NekDenis/status/2137609375770714197",
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "4e8339b917d3",
+      "url": "https://everycitymap.com/",
+      "terms": [
+        "Az1992Albert"
+      ],
+      "name": "Every City Map",
+      "maker": "Albert Zhang",
+      "place": "World",
+      "summary": "Turn a city map into a poster with 3D landmarks.",
+      "modes": [
+        "Map",
+        "Draw"
+      ],
+      "post": "https://x.com/Az1992Albert/status/2137590241011634329",
+      "sources": [
+        "https://x.com/Az1992Albert/status/2137590241011634329"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Az1992Albert/status/2137590241011634329"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "00d0bfcc78f2",
+      "url": "https://rapid-tide.vercel.app/",
+      "terms": [
+        "speedboat racer",
+        "powerboat racing"
+      ],
+      "name": "Rapid Tide",
+      "maker": "CaffinatedAK",
+      "place": "Speedboat course",
+      "summary": "Race powerboats against computer rivals or take a boat out for a free ride.",
+      "modes": [
+        "Race",
+        "Sail"
+      ],
+      "post": "https://x.com/CaffinatedAK/status/2137334612825436258",
+      "sources": [
+        "https://x.com/CaffinatedAK/status/2137334612825436258"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/CaffinatedAK/status/2137334612825436258"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "f349517df23e",
+      "url": "https://sites.uravation.com/machikudaki-shibuya/",
+      "terms": [
+        "街砕き",
+        "渋谷",
+        "Tokyo",
+        "Naruse Bay"
+      ],
+      "name": "Machikudaki Shibuya",
+      "maker": "SuguruKun_ai",
+      "place": "Shibuya",
+      "country": "Japan",
+      "center": [
+        35.6595,
+        139.7005
+      ],
+      "summary": "Tear down Shibuya as a giant or command the forces defending it.",
+      "modes": [
+        "Combat"
+      ],
+      "post": "https://x.com/SuguruKun_ai/status/2137476718332141783",
+      "sources": [
+        "https://x.com/SuguruKun_ai/status/2137476718332141783"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/SuguruKun_ai/status/2137476718332141783"
+      },
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/SuguruKun_ai/status/2137476718332141783",
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "c723a3ec19bf",
+      "url": "https://alleycat.andrewmichael.net/",
+      "terms": [
+        "Manhattan",
+        "bike messenger"
+      ],
+      "name": "Alleycat NYC",
+      "maker": "andrewmichaelio",
+      "place": "New York City",
+      "country": "United States",
+      "center": [
+        40.713,
+        -74.006
+      ],
+      "summary": "Race a bike to five checkpoints in any order on the streets of New York.",
+      "modes": [
+        "Cycle",
+        "Race"
+      ],
+      "post": "https://x.com/andrewmichaelio/status/2137673144437526997",
+      "sources": [
+        "https://x.com/andrewmichaelio/status/2137673144437526997"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/andrewmichaelio/status/2137673144437526997"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "phone": "touch",
+      "controls": "Tap Free ride. Drag to look around and hold Pedal to ride."
+    },
+    {
+      "id": "683d22baa6a5",
+      "url": "https://damianweb1.github.io/jumping-spider-pov/",
+      "terms": [],
+      "name": "Jumping Spider POV",
+      "maker": "damianweb",
+      "place": "Spider’s view",
+      "summary": "Look through a jumping spider’s eyes.",
+      "modes": [
+        "Explore",
+        "Jump"
+      ],
+      "post": "https://x.com/damianweb/status/2137102578684964935",
+      "sources": [
+        "https://x.com/damianweb/status/2137102578684964935"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/damianweb/status/2137102578684964935"
+      },
+      "model": "Claude Opus 5.6",
+      "modelSource": "https://x.com/damianweb/status/2137102578684964935",
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "88ddf7dde433",
+      "url": "https://moon.capn.io/",
+      "terms": [
+        "CaptainSonic",
+        "https://borrow-the-moon.captainsonic.chatgpt.site/"
+      ],
+      "name": "Borrow the Moon",
+      "maker": "unwaveredcap",
+      "place": "Tidal causeway",
+      "summary": "Drag the moon to lower the tide and guide a keeper and a stranded dog home.",
+      "modes": [
+        "Solve"
+      ],
+      "post": "https://x.com/unwaveredcap/status/2137763227794624909",
+      "sources": [
+        "https://x.com/unwaveredcap/status/2137763227794624909",
+        "https://github.com/FunPineapple/Borrow-The-Moon"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/unwaveredcap/status/2137763227794624909"
+      },
+      "repo": "https://github.com/FunPineapple/Borrow-The-Moon",
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/unwaveredcap/status/2137763227794624909",
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "734124fc686d",
+      "url": "https://crosswind-kestrel.vercel.app/",
+      "terms": [
+        "https://x.com/RackzHQ/status/2137774802672709679"
+      ],
+      "name": "CROSSWIND: Kestrel Sound",
+      "maker": "Buildwahab",
+      "place": "Kestrel Sound",
+      "summary": "Glide the Wren to a runway after the engine cuts out in a storm.",
+      "modes": [
+        "Fly"
+      ],
+      "post": "https://x.com/Buildwahab/status/2137498034741420092",
+      "sources": [
+        "https://x.com/Buildwahab/status/2137498034741420092",
+        "https://x.com/RackzHQ/status/2137774802672709679",
+        "https://aigame.news/en/games/crosswind-kestrel-sound",
+        "https://aicookd.com/c/crosswind-2137498034741420092/"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Buildwahab/status/2137498034741420092"
+      },
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://aicookd.com/c/crosswind-2137498034741420092/",
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "c72144138b0d",
+      "url": "https://www.vexelsgames.com/",
+      "terms": [
+        "Vexel",
+        "Alan"
+      ],
+      "name": "INFERNO: Volcano Escape",
+      "maker": "alannnfx",
+      "place": "Volcano",
+      "summary": "Choose one of four routes to the last helicopter as the volcano erupts.",
+      "modes": [
+        "Survive"
+      ],
+      "post": "https://x.com/alannnfx/status/2137784019005898910",
+      "sources": [
+        "https://x.com/alannnfx/status/2137784019005898910"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/alannnfx/status/2137784019005898910"
+      },
+      "model": "Claude Opus 5.6",
+      "modelSource": "https://x.com/alannnfx/status/2137784019005898910",
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "772975216452",
+      "url": "https://wait-for-me-bobsleigh.enfpdev.workers.dev/",
+      "terms": [],
+      "name": "Wait for Me! Bobsleigh Squad",
+      "maker": "Jaeil Roh",
+      "place": "PyeongChang",
+      "country": "South Korea",
+      "center": [
+        37.653,
+        128.68
+      ],
+      "summary": "Get four teammates into a bobsleigh and steer through 16 turns in PyeongChang.",
+      "modes": [
+        "Race",
+        "Sport"
+      ],
+      "sources": [
+        "https://astra-games.ycombinator.com/g/wait-for-me-bobsleigh-squad-2e8"
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/wait-for-me-bobsleigh-squad-2e8"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "c9a831d3cbda",
+      "url": "https://www.gamefoundry.net/creations/cmumy9fv100017i4mx1lkgaff",
+      "terms": [
+        "Game Foundry",
+        "fractal",
+        "GameFoundryNet",
+        "https://x.com/GameFoundryNet/status/2137651828460548197"
+      ],
+      "name": "The Trip",
+      "maker": "Mandelbro",
+      "place": "Fractal tunnels",
+      "summary": "Fly through fractal tunnels and fire pulses to change their shape.",
+      "modes": [
+        "Fly",
+        "Explore"
+      ],
+      "post": "https://x.com/GameFoundryNet/status/2136938453267066948",
+      "sources": [
+        "https://x.com/GameFoundryNet/status/2136938453267066948",
+        "https://x.com/GameFoundryNet/status/2137651828460548197"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/GameFoundryNet/status/2136938453267066948"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "56a0d55a4e95",
+      "url": "https://portalsois.gruassaez.com/vinilo/",
+      "terms": [],
+      "name": "Conduce tu Tesla",
+      "maker": "shalafi8",
+      "place": "Road",
+      "summary": "Take a Tesla for a drive.",
+      "modes": [
+        "Drive"
+      ],
+      "post": "https://x.com/shalafi8/status/2137638354778779838",
+      "sources": [
+        "https://x.com/shalafi8/status/2137638354778779838"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/shalafi8/status/2137638354778779838"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "3ff180d1be50",
+      "url": "https://nutty.fly.dev/",
+      "terms": [
+        "squirrel",
+        "https://x.com/nftsasha/status/2137719458672132298"
+      ],
+      "name": "The Three Nutsketeers",
+      "maker": "nftsasha",
+      "place": "Forest",
+      "summary": "Gather acorns for winter and dodge the hawk.",
+      "modes": [
+        "Survive",
+        "Explore"
+      ],
+      "post": "https://x.com/nftsasha/status/2137634816069652764",
+      "sources": [
+        "https://x.com/nftsasha/status/2137634816069652764",
+        "https://x.com/nftsasha/status/2137719458672132298"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/nftsasha/status/2137634816069652764"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "c3923b647493",
+      "url": "https://littlezurich.edgarcosta.ch/",
+      "terms": [
+        "Little Zurich",
+        "S-Bahn",
+        "_edgarcosta",
+        "https://x.com/forkthesofa/status/2137719293760446961"
+      ],
+      "name": "Little Zürich",
+      "maker": "Edgar Costa",
+      "place": "Zürich",
+      "country": "Switzerland",
+      "center": [
+        47.3769,
+        8.5417
+      ],
+      "summary": "Ride a tram through Zürich or take the controls and follow the timetable.",
+      "modes": [
+        "Transit",
+        "Walk",
+        "Train"
+      ],
+      "post": "https://x.com/_edgarcosta/status/2136925867653959919",
+      "sources": [
+        "https://x.com/_edgarcosta/status/2136925867653959919",
+        "https://x.com/forkthesofa/status/2137719293760446961"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/_edgarcosta/status/2136925867653959919"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "a2d15e6162ac",
+      "url": "https://lviver.com/",
+      "terms": [
+        "Львів",
+        "Ukraine",
+        "NazarHembara"
+      ],
+      "name": "Lviver",
+      "maker": "Nazar Hembara",
+      "place": "Lviv",
+      "country": "Ukraine",
+      "center": [
+        49.8397,
+        24.0297
+      ],
+      "summary": "Walk or drive along Svobody Avenue in Lviv at Christmas.",
+      "modes": [
+        "Walk",
+        "Drive"
+      ],
+      "post": "https://x.com/NazarHembara/status/2137681059793780877",
+      "sources": [
+        "https://x.com/NazarHembara/status/2137681059793780877"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/NazarHembara/status/2137681059793780877"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "dc5f2cb7f15c",
+      "url": "https://astana.sunggat.com/en/",
+      "terms": [
+        "sunggatalimbet"
+      ],
+      "name": "Drive through Astana",
+      "maker": "Sunggat Alimbetov",
+      "place": "Astana",
+      "country": "Kazakhstan",
+      "center": [
+        51.1694,
+        71.4491
+      ],
+      "summary": "Drive past Baiterek and Khan Shatyr in Astana. Change the weather or switch to night.",
+      "modes": [
+        "Drive"
+      ],
+      "post": "https://x.com/sunggatalimbet/status/2137717495507132764",
+      "sources": [
+        "https://x.com/sunggatalimbet/status/2137717495507132764"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sunggatalimbet/status/2137717495507132764"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "50a9f9d8be83",
+      "url": "https://fogcity.fun/",
+      "terms": [
+        "Ferry Building",
+        "Pier 39",
+        "San Francisco",
+        "broderickhigby",
+        "Fog City · The Waterfront"
+      ],
+      "name": "Fog City: The Waterfront",
+      "maker": "Broderick Higby",
+      "place": "San Francisco",
+      "country": "United States",
+      "center": [
+        37.778,
+        -122.416
+      ],
+      "summary": "Race along the San Francisco waterfront and shoot robots for cash.",
+      "modes": [
+        "Race",
+        "Drive",
+        "Shoot"
+      ],
+      "post": "https://x.com/broderickhigby/status/2137789742272110666",
+      "sources": [
+        "https://x.com/broderickhigby/status/2137789742272110666"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/broderickhigby/status/2137789742272110666"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "cf01ed3fa3aa",
+      "url": "https://warsaw.pawelwrzosek.com/",
+      "terms": [
+        "Halo, tu Warszawa",
+        "wzs",
+        "https://x.com/wzs/status/2137722442412175482"
+      ],
+      "name": "Hello, Warsaw",
+      "maker": "Paweł Wrzosek",
+      "place": "Warsaw",
+      "country": "Poland",
+      "center": [
+        52.23,
+        21.011
+      ],
+      "summary": "Skate through Warsaw’s holiday lights.",
+      "modes": [
+        "Skate",
+        "Explore"
+      ],
+      "post": "https://x.com/wzs/status/2137023434551115813",
+      "sources": [
+        "https://x.com/wzs/status/2137023434551115813",
+        "https://x.com/wzs/status/2137722442412175482"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/wzs/status/2137023434551115813"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "e08cdbddf565",
+      "url": "https://www.leiden3d.com/",
+      "terms": [
+        "patrickroukema"
+      ],
+      "name": "Leiden 3D",
+      "maker": "Patrick Roukema",
+      "place": "Leiden",
+      "country": "Netherlands",
+      "center": [
+        52.1601,
+        4.497
+      ],
+      "summary": "Explore Leiden street by street in 3D.",
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/patrickroukema/status/2137675024035111009",
+      "sources": [
+        "https://x.com/patrickroukema/status/2137675024035111009"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/patrickroukema/status/2137675024035111009"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "65c1afaa7db5",
+      "url": "https://www.shqiperiehapur.com/",
+      "terms": [
+        "Albania",
+        "mygrantguy"
+      ],
+      "name": "Shqipëri e Hapur",
+      "maker": "My Grant Guy",
+      "place": "Albania",
+      "country": "Albania",
+      "summary": "Drive a taxi across Albania or take off with a jetpack.",
+      "modes": [
+        "Drive",
+        "Walk",
+        "Fly"
+      ],
+      "post": "https://x.com/mygrantguy/status/2137711946187055234",
+      "sources": [
+        "https://x.com/mygrantguy/status/2137711946187055234"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mygrantguy/status/2137711946187055234"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "42bf3007f5c6",
+      "url": "https://explore-cambodia.pages.dev/siem-reap/",
+      "terms": [
+        "Angkor Wat"
+      ],
+      "name": "Explore Siem Reap",
+      "maker": "PonitaTy",
+      "place": "Siem Reap",
+      "country": "Cambodia",
+      "center": [
+        13.3633,
+        103.8564
+      ],
+      "summary": "Walk around Angkor Wat or fly over the temples of Siem Reap.",
+      "modes": [
+        "Walk",
+        "Fly"
+      ],
+      "post": "https://x.com/PonitaTy/status/2137681862512324833",
+      "sources": [
+        "https://x.com/PonitaTy/status/2137681862512324833"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/PonitaTy/status/2137681862512324833"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "de677b9a5ff0",
+      "url": "https://streetsofmalta.com/",
+      "terms": [
+        "Koningsbruggen"
+      ],
+      "name": "Streets of Malta",
+      "maker": "Joey van Koningsbruggen",
+      "place": "Malta",
+      "country": "Malta",
+      "summary": "Explore Malta’s streets at full scale.",
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/Koningsbruggen/status/2137719211715666226",
+      "sources": [
+        "https://x.com/Koningsbruggen/status/2137719211715666226"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Koningsbruggen/status/2137719211715666226"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "99f5db9723a4",
+      "url": "https://icelandsimulator.com/",
+      "terms": [
+        "Keflavík"
+      ],
+      "name": "Iceland, safely",
+      "maker": "SirTificate",
+      "place": "Iceland",
+      "country": "Iceland",
+      "summary": "Tour Iceland in a rental car. Scratches and parking tickets come out of your travel budget.",
+      "modes": [
+        "Drive",
+        "Simulate"
+      ],
+      "post": "https://x.com/SirTificate/status/2137671725211087276",
+      "sources": [
+        "https://x.com/SirTificate/status/2137671725211087276"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/SirTificate/status/2137671725211087276"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "0aef835d5dfe",
+      "url": "https://www.explore-sg.app/",
+      "terms": [
+        "Marina Bay",
+        "Orchard Road"
+      ],
+      "name": "Explore SG",
+      "maker": "RaghunathEK",
+      "place": "Singapore",
+      "country": "Singapore",
+      "center": [
+        1.29,
+        103.85
+      ],
+      "summary": "Cross Singapore by bike, bus, cable car or helicopter.",
+      "modes": [
+        "Cycle",
+        "Transit",
+        "Fly"
+      ],
+      "post": "https://x.com/RaghunathEK/status/2137750268200775942",
+      "sources": [
+        "https://x.com/RaghunathEK/status/2137750268200775942"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/RaghunathEK/status/2137750268200775942"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "4e5c47f00860",
+      "url": "https://chios.fragkakis.org/",
+      "terms": [
+        "Genoese",
+        "Ottoman",
+        "markosfragkakis"
+      ],
+      "name": "Chios over the years in 3D",
+      "maker": "Markos Fragkakis",
+      "place": "Chios",
+      "country": "Greece",
+      "center": [
+        38.367,
+        26.1358
+      ],
+      "summary": "Compare the castle and harbour of Chios in 1550, 1850 and today.",
+      "modes": [
+        "Walk",
+        "Fly",
+        "Explore"
+      ],
+      "post": "https://x.com/markosfragkakis/status/2137684271816999135",
+      "sources": [
+        "https://x.com/markosfragkakis/status/2137684271816999135"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/markosfragkakis/status/2137684271816999135"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "318ffb9b617a",
+      "url": "https://athens-406bce.glass-works.workers.dev/",
+      "terms": [
+        "Ancient Greece",
+        "trondw",
+        "https://trond.studio/athens"
+      ],
+      "name": "Athens: Summer 406 BCE",
+      "maker": "Trond Wuellner",
+      "place": "Athens",
+      "country": "Greece",
+      "center": [
+        37.9715,
+        23.7267
+      ],
+      "summary": "Walk through Athens during the summer of 406 BCE.",
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/trondw/status/2137647678288998643",
+      "sources": [
+        "https://x.com/trondw/status/2137647678288998643"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/trondw/status/2137647678288998643"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "df5d1c5ef625",
+      "url": "https://playmedallion.nyc/",
+      "terms": [
+        "taxi",
+        "NYC",
+        "prratek_"
+      ],
+      "name": "Medallion",
+      "maker": "Prratek Ramchandani",
+      "place": "New York City",
+      "country": "United States",
+      "center": [
+        40.713,
+        -74.006
+      ],
+      "summary": "Drive a yellow cab through New York in the city’s current weather.",
+      "modes": [
+        "Drive"
+      ],
+      "post": "https://x.com/prratek_/status/2137729000009244745",
+      "sources": [
+        "https://x.com/prratek_/status/2137729000009244745"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/prratek_/status/2137729000009244745"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "c7618a2b773d",
+      "url": "https://www.cracow3d.com/",
+      "terms": [
+        "Cracow",
+        "Krakow",
+        "Kazimierz",
+        "andrzejtekieli"
+      ],
+      "name": "Cracow3D",
+      "maker": "Andrzej Tekieli",
+      "place": "Kraków",
+      "country": "Poland",
+      "center": [
+        50.0614,
+        19.9372
+      ],
+      "summary": "Walk, cycle or fly through Kraków, from the main square to Wawel Castle.",
+      "modes": [
+        "Walk",
+        "Cycle",
+        "Fly"
+      ],
+      "post": "https://x.com/andrzejtekieli/status/2137763632129978629",
+      "sources": [
+        "https://x.com/andrzejtekieli/status/2137763632129978629"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/andrzejtekieli/status/2137763632129978629"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "570112918c17",
+      "url": "https://tinyosaka.com/",
+      "terms": [
+        "Osaka Station",
+        "BenENewton"
+      ],
+      "name": "Tiny Osaka",
+      "maker": "Ben Newton",
+      "place": "Osaka",
+      "country": "Japan",
+      "center": [
+        34.6937,
+        135.5023
+      ],
+      "summary": "Walk from Osaka Station’s clock plaza to the platforms and rooftop garden.",
+      "modes": [
+        "Walk"
+      ],
+      "post": "https://x.com/BenENewton/status/2137781774369591659",
+      "sources": [
+        "https://x.com/BenENewton/status/2137781774369591659"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/BenENewton/status/2137781774369591659"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "029fa314e428",
+      "url": "https://hypersquid.com.au/playground/magpie/",
+      "terms": [
+        "Melbourne CBD",
+        "hendriSoerianto"
+      ],
+      "name": "Asshole Magpie",
+      "maker": "Hendri Soerianto",
+      "place": "Melbourne",
+      "country": "Australia",
+      "center": [
+        -37.814,
+        144.963
+      ],
+      "summary": "Fly over central Melbourne and swoop at pedestrians as a magpie.",
+      "modes": [
+        "Fly"
+      ],
+      "post": "https://x.com/hendriSoerianto/status/2137721877258989643",
+      "sources": [
+        "https://x.com/hendriSoerianto/status/2137721877258989643"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hendriSoerianto/status/2137721877258989643"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "e312de5f508b",
+      "url": "https://golintas.my/",
+      "terms": [
+        "amirefunded"
+      ],
+      "name": "Lintas",
+      "maker": "amir dzak",
+      "place": "Kuala Lumpur",
+      "country": "Malaysia",
+      "center": [
+        3.139,
+        101.687
+      ],
+      "summary": "Walk the streets of Kuala Lumpur or fly over the city.",
+      "modes": [
+        "Walk",
+        "Fly"
+      ],
+      "post": "https://x.com/amirefunded/status/2137761390660125049",
+      "sources": [
+        "https://x.com/amirefunded/status/2137761390660125049"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/amirefunded/status/2137761390660125049"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "559f809683e0",
+      "url": "https://pedalateresina.netlify.app/",
+      "terms": [
+        "_Art_Carvalho"
+      ],
+      "name": "Pedala Teresina",
+      "maker": "Arthur Carvalho",
+      "place": "Teresina",
+      "country": "Brazil",
+      "center": [
+        -5.0919,
+        -42.8034
+      ],
+      "summary": "Cycle between the rivers of Teresina, from the centre to the east side.",
+      "modes": [
+        "Cycle"
+      ],
+      "post": "https://x.com/_Art_Carvalho/status/2137731526691627265",
+      "sources": [
+        "https://x.com/_Art_Carvalho/status/2137731526691627265"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/_Art_Carvalho/status/2137731526691627265"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "c80d062dc32f",
+      "url": "https://baguio-city-sim.netlify.app/",
+      "terms": [
+        "Baguio City",
+        "Burnham Park",
+        "Luzon",
+        "JoeSabado"
+      ],
+      "name": "Baguio City Simulator",
+      "maker": "Joe Sabado",
+      "place": "Baguio",
+      "country": "Philippines",
+      "center": [
+        16.4023,
+        120.596
+      ],
+      "summary": "Walk from Burnham Park or drive a jeepney through Baguio.",
+      "modes": [
+        "Drive",
+        "Fly",
+        "Walk"
+      ],
+      "post": "https://x.com/JoeSabado/status/2137680966563090801",
+      "sources": [
+        "https://x.com/JoeSabado/status/2137680966563090801"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/JoeSabado/status/2137680966563090801"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "controls": "Select Baguio Cathedral, then hold W to walk forward."
+    },
+    {
+      "id": "37992d4a3300",
+      "url": "https://santa-barbara-walk.netlify.app/",
+      "terms": [
+        "JoeSabado"
+      ],
+      "name": "Santa Barbara Walk",
+      "maker": "Joe Sabado",
+      "place": "Santa Barbara",
+      "country": "United States",
+      "center": [
+        34.4208,
+        -119.6982
+      ],
+      "summary": "Walk Santa Barbara’s streets or see the city from a drone.",
+      "modes": [
+        "Walk",
+        "Fly"
+      ],
+      "post": "https://x.com/JoeSabado/status/2137680613742379403",
+      "sources": [
+        "https://x.com/JoeSabado/status/2137680613742379403"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/JoeSabado/status/2137680613742379403"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "3b21388ef2ba",
+      "url": "https://tinyosijek.vercel.app/",
+      "terms": [
+        "Croatia",
+        "bike",
+        "KarloKonig"
+      ],
+      "name": "Osijek na dva kotača",
+      "maker": "Karlo König",
+      "place": "Osijek",
+      "country": "Croatia",
+      "center": [
+        45.555,
+        18.6955
+      ],
+      "summary": "Cycle through Osijek with the Christmas lights on.",
+      "modes": [
+        "Cycle"
+      ],
+      "post": "https://x.com/KarloKonig/status/2137667761920725339",
+      "sources": [
+        "https://x.com/KarloKonig/status/2137667761920725339"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/KarloKonig/status/2137667761920725339"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "348b6df1bb99",
+      "url": "https://gta.namchinh.com/",
+      "terms": [
+        "Dong Hoi",
+        "Donghoi",
+        "Quảng Bình Quan"
+      ],
+      "name": "ĐỒNG HỚI LÃN ÔNG",
+      "maker": "tylershinkai",
+      "place": "Đồng Hới",
+      "country": "Vietnam",
+      "center": [
+        17.469,
+        106.622
+      ],
+      "summary": "Explore Đồng Hới at night under paper lanterns.",
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/tylershinkai/status/2137753098219299151",
+      "sources": [
+        "https://x.com/tylershinkai/status/2137753098219299151"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tylershinkai/status/2137753098219299151"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "4e1b54bd1ed4",
+      "url": "https://wandiweather.com/valley",
+      "terms": [
+        "WandiWeather",
+        "Victoria",
+        "lox"
+      ],
+      "name": "The Wandiligong valley, live",
+      "maker": "Lachlan Donald",
+      "place": "Wandiligong",
+      "country": "Australia",
+      "center": [
+        -36.784,
+        146.983
+      ],
+      "summary": "Walk, fly or glide over Wandiligong in live weather.",
+      "modes": [
+        "Walk",
+        "Fly"
+      ],
+      "post": "https://x.com/lox/status/2137748611438162164",
+      "sources": [
+        "https://x.com/lox/status/2137748611438162164"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/lox/status/2137748611438162164"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "27e76e581a25",
+      "url": "https://sqcgl.itch.io/new-york-flight-simulator",
+      "terms": [
+        "NYC"
+      ],
+      "name": "New York Flight Simulator",
+      "maker": "sqcgl1",
+      "place": "New York City",
+      "country": "United States",
+      "center": [
+        40.713,
+        -74.006
+      ],
+      "summary": "Fly over all five boroughs of New York City.",
+      "modes": [
+        "Fly"
+      ],
+      "post": "https://x.com/sqcgl1/status/2137772276036546629",
+      "sources": [
+        "https://x.com/sqcgl1/status/2137772276036546629"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sqcgl1/status/2137772276036546629"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "d44f81fda3a4",
+      "url": "https://vanscans.racing/",
+      "terms": [
+        "Barcelona",
+        "sevavar"
+      ],
+      "name": "VANSCANS",
+      "maker": "RETRY.STUDIO",
+      "place": "Barcelona",
+      "country": "Spain",
+      "center": [
+        41.387,
+        2.17
+      ],
+      "summary": "Race through Barcelona in one of 74 scanned vans.",
+      "modes": [
+        "Race",
+        "Drive"
+      ],
+      "post": "https://x.com/sevavar/status/2137784680388976703",
+      "sources": [
+        "https://x.com/sevavar/status/2137784680388976703"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/sevavar/status/2137784680388976703"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "b6fd8c497a58",
+      "url": "https://vibex.games/world/",
+      "terms": [
+        "StevenDarlow"
+      ],
+      "name": "VibeX World",
+      "maker": "Steve Darlow",
+      "place": "VibeX World",
+      "summary": "Visit a city in six different time periods.",
+      "modes": [
+        "Explore"
+      ],
+      "post": "https://x.com/StevenDarlow/status/2137727191148527654",
+      "sources": [
+        "https://x.com/StevenDarlow/status/2137727191148527654"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/StevenDarlow/status/2137727191148527654"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "57d6ad0399ab",
+      "url": "https://hyperhoods.com/",
+      "terms": [],
+      "name": "Hyperhoods",
+      "maker": "rscirl",
+      "place": "Neighborhoods",
+      "summary": "Choose a city, explore its streets and pick up jobs.",
+      "modes": [
+        "Drive",
+        "Walk",
+        "Fly"
+      ],
+      "post": "https://x.com/rscirl/status/2137792534906826909",
+      "sources": [
+        "https://x.com/rscirl/status/2137792534906826909"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rscirl/status/2137792534906826909"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "a71fea7951ea",
+      "url": "https://www.globaltankwar.com/",
+      "terms": [
+        "tank game",
+        "GordanKnott"
+      ],
+      "name": "Global Tank War",
+      "maker": "Gordan Knott",
+      "place": "World",
+      "summary": "Fight a tank battle on real streets, then fly around the replay.",
+      "modes": [
+        "Combat"
+      ],
+      "post": "https://x.com/GordanKnott/status/2137693749920903670",
+      "sources": [
+        "https://x.com/GordanKnott/status/2137693749920903670"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/GordanKnott/status/2137693749920903670"
+      },
+      "added": "2026-12-28",
+      "checked": "2026-12-28"
     }
   ],
   "featured": [
