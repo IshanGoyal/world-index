@@ -1,24 +1,30 @@
-name: Review creator attribution and directory artwork
+name: Review visible control responses on desktop and touch
 on:
   push:
     branches: ['intake/dec28-2137552480514998388']
 permissions:
   contents: read
 jobs:
-  sources:
+  play:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 54
     strategy:
       fail-fast: false
       matrix:
-        group: [0,1,2,3]
+        shard: [0,1,2,3,4,5,6,7,8,9]
+        device: [desktop,touch]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-      - name: Confirm public credits and screenshots
-        env:
-          GROUP: ${{ matrix.group }}
+      - name: Prepare isolated control checks
         run: |
-          npm install --prefix "$RUNNER_TEMP/thumb" --no-audit --no-fund --ignore-scripts sharp@0.34.5
-          NODE_PATH="$RUNNER_TEMP/thumb/node_modules" node review/cover-check.cjs
+          npm install --prefix "$RUNNER_TEMP/driver" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+      - name: Test unverified devices in the player sandbox
+        env:
+          DEVICE: ${{ matrix.device }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: "10"
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          node tests/verify-playable.cjs

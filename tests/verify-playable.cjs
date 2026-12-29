@@ -62,7 +62,7 @@ async function measure(browser,game,row,active){
   const url=new URL(game.hostedUrl||game.url);
   const land=mobile&&(game.landscape||retry.landscape.includes(game.id));
   if(land)row.landscape=true;
-  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):(game.i===46?{width:704,height:420}:{width:960,height:620}),...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+  const ctx=await browser.newContext({viewport:mobile?(land?{width:720,height:350}:{width:390,height:844}):(game.i===46?{width:704,height:420}:{width:740,height:464}),...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
   const page=await ctx.newPage();
   let first=true;
   page.setDefaultTimeout(active?11000:4500);
@@ -118,66 +118,12 @@ async function measure(browser,game,row,active){
   if(summary.guard){row.guard=true;return;}
   row.canvas=summary.canvas;
   row.elapsedToFrame=Date.now()-start;
-  if(game.i===46){await f.locator("#start:visible").waitFor({timeout:75000}).catch(()=>{});await page.waitForTimeout(7500)}else await page.waitForTimeout([9,17,26,29,31,37,39].includes(game.i)?27000:13900);
+  await page.waitForTimeout([17,26,27,29,31,34,35,36,37,39].includes(game.i)?25500:15500);
   console.log("INFO",JSON.stringify({i:game.i,t:await f.title(),s:await f.evaluate(()=>document.body.innerText.slice(0,520))}));
-  if(game.i!==46)await cover(page,game.id,"OBS_").catch(()=>{});
+
   const labels=await f.evaluate(()=>[...document.querySelectorAll("button,[role=button]")].filter(e=>e.offsetWidth).slice(0,30).map(e=>[e.id.slice(0,38), (e.innerText||e.getAttribute("aria-label")||e.title||"").slice(0,42)]));
   console.log("TT_OBS",game.id,JSON.stringify(labels));
-  let evidence=await require("./new-controls.cjs").probe(f,game,mobile,cover).catch(()=>null);
-  if(evidence)row.method="specific";if(!evidence&&game.i===46){await cover(page,game.id).catch(()=>{});return;}
-  if(!evidence&&game.id==="43a0ca99b6de")evidence=await require("./temple-weather.cjs").probe(f,game,mobile);
-  if(evidence&&!row.method)row.method="temple-weather";
-  const isCity=await f.locator("button#mode-person[data-mode=person],#hud-active-camera").count()>0;
-  if(!evidence&&isCity) {
-    evidence=await require("./city-controls.cjs").probe(f,game,mobile);
-    if(evidence)row.method="city-controls";
-    if(!evidence)evidence=await require("./city-camera.cjs").probe(f,game,mobile);
-    if(evidence&&!row.method)row.method="city-camera";
-  }
-  const test=game.hostedUrl?require("./retry-probes.cjs"):require("./ext-probes.cjs");
-  const dedicated=async()=>{if(await require("./device-probes.cjs").probe(f,game,mobile)==="confirmed"&&(!mobile||game.touchControls))
-      return {action:"device-probes",result:"held or tapped control changed game state",controls:mobile?game.touchControls:game.controls};};
-  const original=()=>!f.isDetached()&&sameRoute(f.url())&&!row.block;
-  // Prefer the exact gameplay transition that qualified a reviewed title.
-  // Never substitute a generic input if a dedicated transition fails.
-  if(renew && game.hostedUrl && picks[device].includes(game.id)){
-    const known={...game,known:true};
-    const {intakeControl,exercise,observe}=require("../scripts/creator-review.cjs");
-    const control=intakeControl(known,mobile);
-    if(control){
-      await page.waitForTimeout(["pedal","crack-dam"].includes(control)?15900:5400);
-      if(!original() || (await observe(f)).blocked || !await exercise(f,known,mobile))return;
-      const state=await observe(f);
-      if(!original() || state.blocked || !state.canvas)return;
-      const [action,result]={
-        "castle-horn":["Begin the siege and sound the horn.","The daytime scene changed to dusk."],
-        "crack-dam":["Choose Crack it on the intact dam.","The flood speed and Rebuild the dam appeared."],
-        "exit-car":[mobile?"Tap Get out.":"Press E in the car.","Get out disappeared and Get in appeared."],
-        pedal:["Hold Pedal from rest.","Cycling speed climbed above zero."]
-      }[control];
-      evidence={action,result,controls:mobile?game.touchControls:game.controls};
-    }
-  }
-  if(!evidence&&game.hostedUrl&&picks[device].includes(game.id)&&game.proof?.provider!=="Tab Tourist")evidence=await dedicated();
-  if(!evidence&&game.hostedUrl&&original())evidence=await (test.probe||test)(f,game,mobile).catch(()=>null);
-  if(!evidence&&original()&&(!game.hostedUrl||game.proof?.provider==="Tab Tourist"))evidence=await require("./ext-probes.cjs").probe(f,game,mobile).catch(()=>null);
-  if(!evidence&&original()){
-    const entry=await require("./enter-world.cjs").enterWorld(f,game,mobile);
-    if(entry.blocked){row.guard=true;return;}
-    row.entered=entry.attempted;
-    row.canvas=await f.locator("canvas:visible").count()>0;
-    if(!row.canvas)return;
-    for(const probe of [...(isCity?[]:[require("./city-controls.cjs").probe,require("./city-camera.cjs").probe]),
-        ...(game.id==="d1bb9dc841c1"||game.id==="d055de5f3863"?[require("./scene-controls.cjs").probe,require("./scene-zoom.cjs").probe,require("./control-library.cjs").probe]:[require("./scene-zoom.cjs").probe,require("./control-library.cjs").probe,require("./scene-controls.cjs").probe]),require("./optic-motion.cjs").probe]){
-      if(!original())return;
-      evidence=await probe(f,game,mobile,{timeout:52000});
-      if(evidence){
-        row.method=["targeted-controls","temple-weather","city-controls","city-camera","scene-zoom","control-library","scene-controls","optic-motion"].find(n=>require("./"+n+".cjs").probe===probe);
-        break;
-      }
-    }
-  }
-  if(!evidence&&game.hostedUrl&&!picks[device].includes(game.id)&&original())evidence=await dedicated();
+  let evidence=await require("./new-controls.cjs").probe(f,game,mobile,cover).catch(e=>{console.log("STOPPED",game.i,e.name)});
   row.canvas=await f.evaluate(()=>[...document.querySelectorAll("canvas")].some(c=>c.width>=160&&c.height>=90&&c.getBoundingClientRect().width>=140));
   // The dedicated probe requires same-document takeoff from the exact root.
   const verifiedScout=()=>game.id==="40d23613bf27" && evidence?.action==="device-probes" &&
@@ -189,7 +135,8 @@ async function measure(browser,game,row,active){
       return ["WASD","arrow keys","move","drag","swipe","joystick","steer","walk","jump","start","speed","play","rotate","keyboard","mobile","touch","tap","loading","start game","WebGPU","WebGL"].filter(v=>text.toLowerCase().includes(v.toLowerCase()));
     }).catch(()=>[]);
   }
-  if(!evidence&&valid())await cover(page,game.id).catch(()=>{});
+  if(valid()){row.colors=await colors(page,16500).catch(()=>0);row.ms=Date.now()-start;}
+
   if(evidence&&valid()){
     if(!row.method)row.method="specific";
     await page.waitForTimeout(game.id==="d055de5f3863"?9000:1100);
