@@ -66,6 +66,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/globe-x-d4b242e": false,
       "release/first-visit-c9cbce1": false,
       "release/tour-polish-4961057": false,
       "release/monthly-activity-6a6e4bc": false,

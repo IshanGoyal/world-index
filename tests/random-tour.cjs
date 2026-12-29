@@ -172,7 +172,8 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   const primary=window.matchMedia("(pointer: coarse)");
   const media=window.matchMedia;
   primary.addEventListener=(event,callback)=>{if(event==="change")primary.changed=callback;};
-  window.matchMedia=q=>q==="(pointer: coarse)"?primary:media(q);
+  window.matchMedia=q=>q==="(prefers-reduced-motion: reduce)"?{matches:!!profile?.reducedMotion}:
+    q==="(pointer: coarse)"?primary:media(q);
   window.localStorage=storage;
   const history={replaceState(_state,_title,value){location.href=new URL(value,location).href;}};
   const html="<html><head></head><body>Test world</body></html>";
@@ -582,7 +583,7 @@ test("wheel, drag and pinch can take over a city flight without jumping the came
   }
 });
 
-test("drag coasts to rest, waits four seconds, then resumes automatic rotation",()=>{
+test("drag coasts to rest, waits one second, then resumes automatic rotation",()=>{
   const {$}=shell("globe");
   const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
   let time=performance.now();
@@ -595,12 +596,88 @@ test("drag coasts to rest, waits four seconds, then resumes automatic rotation",
   const dragged=frame();
   canvas.onpointerup({...pointer(355),type:"pointerup"});
   assert.notDeepEqual(frame(),dragged);
-  for(let i=0;i<50;i++)frame();
+  // The flick winds down in just over a second. Allow a short time to aim.
+  for(let i=0;i<30;i++)frame();
   const stopped=ctx.labels;
-  for(let i=0;i<50;i++)frame();
+  for(let i=0;i<18;i++)frame();
   assert.deepEqual(ctx.labels,stopped);
-  for(let i=0;i<60;i++)frame();
+  for(let i=0;i<8;i++)frame();
   assert.notDeepEqual(ctx.labels,stopped);
+});
+
+test("the globe resumes at its current scale after a click, regional zoom, scroll, pinch or key zoom",()=>{
+  for(const input of ["click","cluster","wheel","pinch","key"]){
+    const {$}=shell("globe",undefined,input==="pinch");
+    const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
+    let time=performance.now();
+    const frame=ms=>{canvas.frame(time+=ms);return ctx.labels;};
+    const pointer=(pointerId,clientX,clientY=320)=>({button:0,pointerId,clientX,clientY,
+      timeStamp:time,pointerType:input==="pinch"?"touch":"mouse"});
+    const lift=e=>canvas.onpointerup({...e,type:"pointerup"});
+    const labels=frame(20), start=ctx.radius;
+    if(input==="wheel")canvas.events.wheel({...pointer(1,320),deltaY:-120,preventDefault(){}});
+    else if(input==="key")canvas.onkeydown({key:"+",preventDefault(){}});
+    else if(input==="pinch"){
+      canvas.onpointerdown(pointer(1,270));
+      canvas.onpointerdown(pointer(2,370));
+      canvas.onpointermove(pointer(2,420));
+      lift(pointer(2,420));
+      lift(pointer(1,270));
+    }else{
+      const pin=input==="cluster"?labels.find(p=>p.x<320 && p.y<320 && Number(p.count)>=15):{x:5,y:5};
+      const e=pointer(1,pin.x,pin.y);
+      canvas.onpointerdown(e);
+      lift(e);
+    }
+    for(let step=0;step<16;step++)frame(45);
+    const radius=ctx.radius, settled=ctx.labels;
+    assert.equal(radius>start,input!=="click",input);
+    assert.deepEqual(frame(100),settled,input+" should allow time to aim");
+    assert.notDeepEqual(frame(450),settled,input+" should resume without another gesture");
+    assert.equal(ctx.radius,radius,input+" should preserve zoom");
+  }
+});
+
+test("a stationary pointer releases a pin, while keyboard focus and manual pause stay in control",()=>{
+  const {$}=shell("globe");
+  const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
+  Object.assign(canvas,{offsetLeft:0,offsetTop:0});
+  Object.assign($("pinLabel"),{offsetWidth:80,style:{}});
+  $("planet").clientWidth=canvas.clientWidth;
+  let time=performance.now();
+  const frame=ms=>{canvas.frame(time+=ms);return ctx.labels;};
+  const press=key=>canvas.onkeydown({key,preventDefault(){}});
+  const pin=frame(25).find(p=>Math.hypot(p.x-320,p.y-320)<200);
+  canvas.onpointermove({clientX:pin.x,clientY:pin.y,pointerType:"mouse"});
+  const over=frame(50);
+  assert(!$("pinLabel").hidden);
+  assert.deepEqual(frame(400),over);
+  assert.notDeepEqual(frame(800),over);
+  for(let i=0;i<80;i++)frame(50);
+  assert($("pinLabel").hidden,"the label should leave with the marker");
+  press("ArrowRight");
+  const focused=frame(50);
+  assert.deepEqual(frame(3000),focused);
+  canvas.onblur();
+  assert.notDeepEqual(frame(50),focused);
+  press("p");
+  press("+");
+  const paused=frame(50);
+  assert.deepEqual(frame(5000),paused);
+  press("p");
+  assert.notDeepEqual(frame(50),paused);
+});
+
+test("reduced motion keeps the zoomed globe still",()=>{
+  const {$}=shell("globe",undefined,{device:"desktop",reducedMotion:true,random:()=>.5});
+  const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
+  const t=performance.now();
+  canvas.frame(t);
+  canvas.onkeydown({key:"+",preventDefault(){}});
+  canvas.frame(t+50);
+  const labels=ctx.labels;
+  canvas.frame(t+5000);
+  assert.deepEqual(ctx.labels,labels);
 });
 
 test("arrow keys label the selected city even within a shared marker",()=>{
