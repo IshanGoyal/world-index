@@ -24,6 +24,8 @@ Read the `INTAKE` lines or the seven-day JSONL artifacts. The output uses input 
 
 ## December 29 intake
 
+The [directory review](../review/directory-controls-20261229.csv) covers 320 candidates and 33 additional locations in Instant Cities. We added 62 creator-backed worlds and verified controls for 44 of them. A frame or a menu alone cannot qualify. Touch checks used landscape Chrome emulation. Each review links to the job for that device. Matched posts link to the launch and use the expected X account. The review includes readings for held submissions. Only published worlds contribute to the live rankings. Blank metrics indicate insufficient evidence.
+
 The [Roam Here review](../review/roam-controls-20261229.csv) covers all 465 additions on desktop and emulated touch. We admitted 20 destinations after reviewing the creator source and a visible response to input on at least one device. The review contains 234 measured post totals. Blank fields mean the count or comparison was unavailable at the observation time. A total qualifies as first-day growth only when the post was created within the previous 24 hours.
 
 The [TerraBlocks review](../review/terrablocks-20261229.csv) matched 504 of 701 listings by launch URL or project. We added 10 new launches with creator repositories and a visible document in both profiles. Of these, 2 passed review for the device shuffle. The other 187 unmatched listings remain under review.

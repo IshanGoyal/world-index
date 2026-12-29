@@ -16,11 +16,13 @@ concurrency:
 
 jobs:
   browser:
+    name: ${{ matrix.part == 1 && format('browser ({0})', matrix.device) || format('Additional destinations ({0})', matrix.device) }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         device: [desktop, touch]
+        part: ${{ fromJSON(github.ref == 'refs/heads/main' && '[1,2]' || '[1]') }}
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -37,4 +39,12 @@ jobs:
           python3 -m http.server 8023 --directory dist --bind 127.0.0.1 > "$RUNNER_TEMP/tour-server.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
-          MIRROR_ONLY=1 NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/browser.cjs "${{ matrix.device }}"
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            export MATRIX_PART="${{ matrix.part }}"
+          fi
+          if [ "${{ matrix.part }}" = 1 ]; then
+            MIRROR_ONLY=1 node tests/browser.cjs "${{ matrix.device }}"
+          else
+            node tests/matrix-browser.cjs "${{ matrix.device }}"
+          fi

@@ -236,6 +236,14 @@ function auditRoster(batch,read=path=>readFileSync(join(__dirname,"../dist",path
   return {roster,retiredRows};
 }
 
+// Partition the stable source order before filtering expiry. Both runners
+// must agree on membership even if a creator expires during the audit.
+function partition(batch,part) {
+  if (part === undefined) return new Set(batch || all.keys());
+  assert(!batch && (part === "1" || part === "2"),"Invalid release audit partition");
+  return new Set([...all.keys()].filter((_,i)=>i%2===Number(part)-1));
+}
+
 async function main(device) {
   // The three intake-only controls require their exact reviewed URL and
   // the same document before and after the action. Never repeat a click.
@@ -296,16 +304,19 @@ async function main(device) {
   {
     const batch=process.env.MATRIX_IDS?.split(",");
     const {roster,retiredRows}=auditRoster(batch);
-    for(const row of retiredRows)record(row);
+    const part=process.env.MATRIX_PART;
+    const assigned=partition(batch,part);
+    for(const row of retiredRows)if(assigned.has(row.id))record(row);
     const deadline=Date.now()+(batch?670000:555000);
     for(const a of approvals){
       if(!roster.has(a.id))continue;
       const {checked,expires}=validity(a);
       if(Date.now()<checked || Date.now()>=expires) {
-        record({id:a.id,outcome:"not-eligible"});roster.delete(a.id);
+        if(assigned.has(a.id))record({id:a.id,outcome:"not-eligible"});
+        roster.delete(a.id);
       }
     }
-    if(!batch)await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
+    if(!batch && part!=="2")await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
       console.log("RAPID_FAILED",device,e.name,e.message.slice(0,80));
       process.exitCode=1;
     });
@@ -316,7 +327,7 @@ async function main(device) {
     // external target even when a renderer or its dependencies hang.
     const mirrors=new Set(require("../data/creator-mirrors.json").map(m=>m.id));
     const local=id=>mirrors.has(id)||!all.get(id).hostedUrl;
-    const order=[...roster].sort((a,b)=>Number(local(b))-Number(local(a)));
+    const order=[...roster].filter(id=>assigned.has(id)).sort((a,b)=>Number(local(b))-Number(local(a)));
     for (const [index,id] of order.entries()) {
       const game=all.get(id);
       const row={id,type:game.hostedUrl?"creator":"pin",auditStage:"selection"};
@@ -341,14 +352,16 @@ async function main(device) {
         record(failedAttempt(row,e));
       }
     }
-    if(rows.length!==(batch?.length||all.size) || rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
+    const covered=new Set(rows.map(r=>r.id));
+    if(rows.length!==assigned.size || [...assigned].some(id=>!covered.has(id)) ||
+       rows.some(r=>r.outcome==="time-budget"))process.exitCode=1;
     const policy=require("../src/device-passes.js")[device];
     const misses=rows.filter(r=>r.outcome!=="retired" && policy[r.id] && (r.outcome!=="interaction-confirmed" ||
       policy[r.id] !== (r.type==="pin"?"pin":r.delivery))).map(r=>r.id);
     if(misses.length)console.log("::warning::Recheck previously admitted "+device+" games "+misses.join(", "));
     const timeouts={};
     for(const {timeoutStage:s} of rows)if(s)timeouts[s]=(timeouts[s]||0)+1;
-    console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows),retired:retiredRows.length,timeouts}));
+    console.log("MATRIX_SUMMARY",JSON.stringify({device,...stats(rows),expected:assigned.size,part,retired:rows.filter(r=>r.outcome==="retired").length,timeouts}));
     if(process.env.GITHUB_STEP_SUMMARY) {
       const table=rows.map(r=>[r.id,r.action,r.outcome,r.timeoutStage,r.playerMs,r.nonblankMs,r.input].map(v=>v??"").join(" | "));
       appendFileSync(process.env.GITHUB_STEP_SUMMARY,[
@@ -359,7 +372,7 @@ async function main(device) {
     }
   }
 }
-module.exports={all,stats,permitted,colors,inspect,hudControls,auditRoster,failedAttempt};
+module.exports={partition,all,stats,permitted,colors,inspect,hudControls,auditRoster,failedAttempt};
 if(require.main===module){
   if(!["desktop","touch"].includes(process.argv[2]))throw Error("Expected desktop or touch");
   main(process.argv[2]).catch(error=>{console.error("MATRIX_ERROR",error.name);process.exitCode=1;});

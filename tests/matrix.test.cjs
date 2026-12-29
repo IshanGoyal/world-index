@@ -182,3 +182,14 @@ test("the timed pedal gesture waits for a speed change, not a preset hold durati
   }},4700);
   assert(disposed);
 });
+
+test("main audit partitions cover every source exactly once, including retired IDs",()=>{
+  const {partition}=require("./matrix-browser.cjs");
+  const a=partition(undefined,"1"),b=partition(undefined,"2");
+  assert.equal(a.size+b.size,all.size);
+  assert.deepEqual(new Set([...a,...b]),new Set(all.keys()));
+  assert(Math.abs(a.size-b.size)<=1);
+  assert.deepEqual(partition(),new Set(all.keys()));
+  assert.throws(()=>partition(undefined,"0"));
+  assert.throws(()=>partition([...a],"1"));
+});

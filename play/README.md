@@ -497,6 +497,51 @@ These 480 × 270 images come from live, in-frame gameplay after a control check.
 
 ## December 29 submissions
 
+- Senja District by Jrx ID ([b3b385d7805b](art/b3b385d7805b.webp)). Frame from the [reviewed launch](https://wises-tech.github.io/senja-district/).
+- Seraph by Леназ Фагам ([c143d7b5b738](art/c143d7b5b738.webp)). Frame from the [reviewed launch](https://lzeray.github.io/Seraph/).
+- Kayal Endless by nvlnav ([1a989ce900b1](art/1a989ce900b1.webp)). Frame from the [reviewed launch](https://nvlnav.github.io/kayal-endless/).
+- Starport by duliangkuan ([90e7727538c5](art/90e7727538c5.webp)). Frame from the [reviewed launch](https://duliangkuan.github.io/tieda-gta/).
+- Lantern Town Square by zalo ([3777a86a4851](art/3777a86a4851.webp)). Frame from the [reviewed launch](https://zalo.github.io/LanternTown/town/).
+- Pine Hollow by loktar00 ([8623c32a6711](art/8623c32a6711.webp)). Frame from the [reviewed launch](https://loktar00.github.io/pine-hollow/).
+- Afterglow by Max-code0101 ([af7e8862df80](art/af7e8862df80.webp)). Frame from the [reviewed launch](https://afterglow-green.vercel.app/).
+- FAAFO by VampiricCyborg ([34f5c2586c04](art/34f5c2586c04.webp)). Frame from the [reviewed launch](https://vampiriccyborg.github.io/FAAFO/).
+- Feeling Free by arjunkshah12345-hash ([50ca39ab9498](art/50ca39ab9498.webp)). Frame from the [reviewed launch](https://arjunkshah12345-hash.github.io/feeling-free/).
+- Freedom City by Netanel1010 ([c0846fea469f](art/c0846fea469f.webp)). Frame from the [reviewed launch](https://netanel1010.github.io/freedom-city/).
+- Haan Crossroad by jeiel85 ([1273fdf59bda](art/1273fdf59bda.webp)). Frame from the [reviewed launch](https://jeiel85.github.io/haan-3d-gta/).
+- Midnight Grid by mikenevermiss ([10cdd70d9550](art/10cdd70d9550.webp)). Frame from the [reviewed launch](https://mikenevermiss.github.io/midnight-grid/).
+- MyClawn City by 20vision ([d06d4ce433ac](art/d06d4ce433ac.webp)). Frame from the [reviewed launch](https://20vision.github.io/myclawn-city/).
+- Roadster by NadirAliOfficial ([c33562c1a9c8](art/c33562c1a9c8.webp)). Frame from the [reviewed launch](https://nadiraliofficial.github.io/roadster/).
+- Formosa Flight by Harry Ng ([3290afd0958f](art/3290afd0958f.webp)). Frame from the [reviewed launch](https://formosa-flight.harryworld.workers.dev/).
+- Pocketbound: The Firefly Line by Sairam Koppula ([1d1260b9b2aa](art/1d1260b9b2aa.webp)). Frame from the [reviewed launch](https://pocketbound-game.vercel.app/).
+- The World Within by Toxic Epoch ([06224794d90c](art/06224794d90c.webp)). Frame from the [reviewed launch](https://the-world-within.toxicepoch.chatgpt.site/).
+- Photoreal Room by nkondo-ft ([f03510560e17](art/f03510560e17.webp)). Frame from the [reviewed launch](https://nkondo-ft.github.io/photoreal-room-web/).
+- Aurora Atelier by thefuturrjfhejh ([e5e9f55d99c4](art/e5e9f55d99c4.webp)). Frame from the [reviewed launch](https://thefuturrjfhejh.github.io/aurora-atelier/Aurora.html?v=51).
+- Bird Heights by birnimal ([b1eca3d7136c](art/b1eca3d7136c.webp)). Frame from the [reviewed launch](https://birdheights.birnimal.net/).
+- Cherry Blossom Hollow by Maeva ([dd515f07fc98](art/dd515f07fc98.webp)). Frame from the [reviewed launch](https://cherry-blossom-hollow.icyleopard1.chatgpt.site/).
+- Kowloon 1989 by Nailai7981 ([bc2867ed3a0e](art/bc2867ed3a0e.webp)). Frame from the [reviewed launch](https://nailai-ai-dll.github.io/kowloon/).
+- Long Way Home by ankan_coder ([7c9a27a28126](art/7c9a27a28126.webp)). Frame from the [reviewed launch](https://long-way-home-hooghly.trueoatmeal256.chatgpt.site/).
+- Pinevale Alpine Railway by 饮冰室书童 ([b066723d8338](art/b066723d8338.webp)). Frame from the [reviewed launch](https://pinevale-alpine-railway.richard-mart-0470.chatgpt.site/).
+- Snow Castle by Crypto Kit ([b7ebb75b9f8f](art/b7ebb75b9f8f.webp)). Frame from the [reviewed launch](https://eliz-ice-kingdom-northstar.sparklingnashi64.chatgpt.site/).
+- Tidebound: Sunshard Isles by Ark ([631f8e479260](art/631f8e479260.webp)). Frame from the [reviewed launch](https://tidebound-sunshard-isles.tweedychaff128.chatgpt.site/).
+- Tiger Mountain Flight by Zachary Wiesenthal ([d29ea26dba42](art/d29ea26dba42.webp)). Frame from the [reviewed launch](https://tiger-mountain-flight.zachweezy.chatgpt.site/).
+- 朧町 by フライングマン ([0ec8fb0908ee](art/0ec8fb0908ee.webp)). Frame from the [reviewed launch](https://play-v121.workspace-999917.chatgpt.site/).
+- Sunflower Drive by sepehr071 ([54e0171a71fd](art/54e0171a71fd.webp)). Frame from the [reviewed launch](https://sepehr071.github.io/sunflower-drive/).
+- Yuguang Islands by MoyuChief ([eabb2d1d690c](art/eabb2d1d690c.webp)). Frame from the [reviewed launch](https://yuguang-islands.pages.dev/).
+- Last Train: Shinjuku by 佐田圭一朗 ([04e00bda8966](art/04e00bda8966.webp)). Frame from the [reviewed launch](https://demo.csadvan.com/ai_game3/v3.html).
+- Yuanhai by joey ([7fd3ccdb4a92](art/7fd3ccdb4a92.webp)). Frame from the [reviewed launch](https://yuanghai-ocean-voyage.curvedfolio19.chatgpt.site/).
+- Kandy Drive by Hamdhan Hasmy ([3776987bd2b9](art/3776987bd2b9.webp)). Frame from the [reviewed launch](https://kandydrive.hamdhan.com/).
+- Katwijk in 3D by Gert ([90b15327a560](art/90b15327a560.webp)). Frame from the [reviewed launch](https://kaart.katwijkuitslag.nl/).
+- Ridgeway Simulator by Ammar Adam ([a1438bc4bc5b](art/a1438bc4bc5b.webp)). Frame from the [reviewed launch](https://ridgewaysimulator.xyz/).
+- Astra Marsh by JonBMcGuire ([a0090068dcd7](art/a0090068dcd7.webp)). Frame from the [reviewed launch](https://the-marsh-that-catches-stars.jonathanmcguire.chatgpt.site).
+- Cassini-Huygens by Burntgogi ([dba32b26fefc](art/dba32b26fefc.webp)). Frame from the [reviewed launch](https://burntgogi.github.io/Cassini-Huygens/).
+- El Volcán 3D by tavobarrientos ([d63eca7eee05](art/d63eca7eee05.webp)). Frame from the [reviewed launch](https://el-volcan-3d.famedbrownie3.chatgpt.site/).
+- Hampi 1520: Vittala Bazaar by geekylax ([fc8b35cb0edf](art/fc8b35cb0edf.webp)). Frame from the [reviewed launch](https://hampi.geekylax.store/).
+- Peachcloud Isle by noah_z_zhang ([85d29b2ee48b](art/85d29b2ee48b.webp)). Frame from the [reviewed launch](https://peachcloud-garden.noah-zixin-z-2289.chatgpt.site/).
+- Stillwater: The Abandoned House by 0xnormal_ ([c6b3b8e1337e](art/c6b3b8e1337e.webp)). Frame from the [reviewed launch](https://stillwater-abandoned-house.cleanfluke32.chatgpt.site/).
+- Sunwake by ada0211dada ([14e9bb029f48](art/14e9bb029f48.webp)). Frame from the [reviewed launch](https://sunwake.pages.dev/).
+- Guangzhou River Atlas by YeungByman ([5f58be93c141](art/5f58be93c141.webp)). Frame from the [reviewed launch](https://gz-river-atlas.magicallatch16.chatgpt.site/).
+- Tescar Miami Free Roam by Abid Guliyev ([113fcd08e927](art/113fcd08e927.webp)). Frame from the [reviewed launch](https://tescar.hushedessay8.chatgpt.site/).
+
 - Forty Acres by Palash Pawar ([fc4b78fb8920](art/fc4b78fb8920.webp)). Frame from the [reviewed launch](https://ut-austin-simulator.vercel.app/).
 - Rabbitville by Jacob York ([c465818e4609](art/c465818e4609.webp)). Frame from the [reviewed launch](https://sdsu-simulator.vercel.app/).
 - Ohio State Simulator by Alex ([8871cc0e330a](art/8871cc0e330a.webp)). Frame from the [reviewed launch](https://ohiostatesimulator.vercel.app/).
