@@ -1155,6 +1155,81 @@
         "review": "Manual comparison of the rendered scene before and after the recorded controls",
         "automatedOutcome": "canvas"
       }
+    },
+    "a392047e1363": {
+      "subject": "57fa120cbce1a9cc23dde711972a39053fefe0a1cebd5bc9e719dc1a6db99643",
+      "creator": "https://x.com/amatsusae54/status/2137483754432258426",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52565553955,
+        "job": 162643718882,
+        "ms": 21768,
+        "colors": 222,
+        "action": "Select あそぶ and drag upward from the ice cube.",
+        "result": "The cube moved up the table and left a wet trail toward the cloth.",
+        "controls": "Click あそぶ, then drag and release the ice cube toward the hole.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52563748324,
+        "job": 162637469457,
+        "ms": 18058,
+        "colors": 273,
+        "action": "Tap あそぶ and swipe up from the ice cube.",
+        "result": "The cube slid up the table from the outlined start square, leaving a wet trail below it.",
+        "controls": "Tap あそぶ, then flick the ice cube toward the hole.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "76adf7d9758a": {
+      "subject": "f324052a960e57ad1249e53c2f5e7a7e2c19a943ea52eea90db36ea6d4be5b33",
+      "creator": "https://x.com/alexmichael/status/2137231732944392269",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52564428129,
+        "job": 162639813266,
+        "ms": 87979,
+        "colors": 327,
+        "action": "Select Drive and hold W at the start of the Mong Kok run.",
+        "result": "The car moved, the race clock started and speed rose from 0 to 5 km/h.",
+        "controls": "Select Drive. Hold W to accelerate and steer with A and D.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52564428129,
+        "job": 162639813211,
+        "ms": 70377,
+        "colors": 331,
+        "action": "Tap Drive and hold Gas on the Mong Kok starting grid.",
+        "result": "The car moved down the street, the race clock started and speed rose from 0 to 12 km/h.",
+        "controls": "Tap Drive, hold Gas and use the left and right arrows to steer.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "ab6c6cd00659": {
+      "subject": "afd1a2f3a85fb145dce2d33f925e682dcbf8e136c02abdba0ef32a905507c03e",
+      "creator": "https://x.com/givros/status/2137261596833665385",
+      "checked": "2026-12-29",
+      "touch": {
+        "run": 52564428129,
+        "job": 162639813328,
+        "ms": 146540,
+        "colors": 248,
+        "action": "Enter the village and drag left on the right half of the screen.",
+        "result": "The view rotated from the boathouse and boardwalk to open water, ducks and the mountains across the lake.",
+        "controls": "Enter the village. Use your left thumb to walk and drag on the right to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
     }
   }
 }

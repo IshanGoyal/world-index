@@ -22,6 +22,16 @@ Read the `INTAKE` lines or the seven-day JSONL artifacts. The output uses input 
 - `dns`, `timeout` and `inconclusive` need another attempt or an independent check. A menu or `scene-only` result leaves the controls unverified.
 - `control-confirmed` records a title-specific response in a visible scene. Inspect it before review. The job never publishes games or changes rotation eligibility.
 
+## December 29 intake
+
+Eight new launches have creator links, preview images and public post readings. The [frame checks](https://github.com/IshanGoyal/world-index/actions/runs/52563748202) covered the launch pages on desktop and emulated touch. We reviewed the [first control checks](https://github.com/IshanGoyal/world-index/actions/runs/52563748324), [follow-up](https://github.com/IshanGoyal/world-index/actions/runs/52564428129) and [targeted retries](https://github.com/IshanGoyal/world-index/actions/runs/52565553955) for a change in the scene after input. The recorded times include deliberate waits for input and capture.
+
+City Walk showed a link out of the frame. Open Grand Prix refused framing and its WebGPU launch needs a compatible adapter. The repository's code license does not establish rights to redistribute all circuit assets. OKADEN loaded the route selector, but both isolated browser sessions stopped at the navigation after Start. These games link to the original launch.
+
+In Kowloon Shift, holding W raised the speedometer from 0 to 5 km/h. Holding Gas on touch took it to 12 km/h. In Pita Koori the cube slid up the table and left a wet trail after a mouse drag and a touch swipe. Both enter the random tour on both profiles.
+
+Le Hameau du Lac d’Orsa qualifies on touch. Dragging turned the camera from the boathouse toward ducks on the lake. The desktop run showed the pause panel but did not capture a comparison for walking. Rain or Shine rendered the street without a repeatable response to the umbrella controls. Volta per Barcelona targets desktop and was still loading at 91% in the final capture. Both remain external.
+
 ## December 28 intake
 
 [Hogwarts Castle](https://gptaiacademy.com/experiments/hogwarts-castle/) is an external launch. The [desktop and emulated touch checks](https://github.com/IshanGoyal/world-index/actions/runs/52476851919) both received HTTP 200 and a browser refusal to load the frame. Diego Cabezas lists the project on [AI Academy](https://gptaiacademy.com/ai-games) and describes the model in the [original post](https://x.com/diegocabezas01/status/2137533775915725279). The repository credits individual dependencies and assets. No project-wide redistribution license was verified. In the [standalone viewer](https://github.com/IshanGoyal/world-index/actions/runs/52477070002), G selected Inside the Hall, R returned to Black Lake and L switched the castle to night. A swipe rotated the castle in touch emulation. The first touch run timed out after the reverse swipe, before capturing that second response. Neither device qualifies for in-page play.

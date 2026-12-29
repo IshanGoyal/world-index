@@ -5584,6 +5584,70 @@ const HostedList = [
       "date": "2026-12-28",
       "window": "In-page controls"
     }
+  },
+  {
+    "id": "a392047e1363",
+    "name": "Pita Koori",
+    "maker": "Qrumi",
+    "url": "https://pita-koori.pages.dev/",
+    "hostedUrl": "https://pita-koori.pages.dev/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Click あそぶ, then drag and release the ice cube toward the hole.",
+    "creatorSource": "https://x.com/amatsusae54/status/2137483754432258426",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52565553955/job/162643718882",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap あそぶ, then flick the ice cube toward the hole."
+  },
+  {
+    "id": "76adf7d9758a",
+    "name": "Kowloon Shift",
+    "maker": "@alexmichael",
+    "url": "https://kowloon-shift.friendlydisco2048.chatgpt.site/",
+    "hostedUrl": "https://kowloon-shift.friendlydisco2048.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Select Drive. Hold W to accelerate and steer with A and D.",
+    "creatorSource": "https://x.com/alexmichael/status/2137231732944392269",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52564428129/job/162639813266",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Drive, hold Gas and use the left and right arrows to steer.",
+    "landscape": true
+  },
+  {
+    "id": "ab6c6cd00659",
+    "name": "Le Hameau du Lac d’Orsa",
+    "maker": "Givros",
+    "url": "https://givros-studio.fr/le-hameau-du-lac-d-orsa/",
+    "hostedUrl": "https://givros-studio.fr/le-hameau-du-lac-d-orsa/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Enter the village. Use your left thumb to walk and drag on the right to look around.",
+    "creatorSource": "https://x.com/givros/status/2137261596833665385",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52564428129/job/162639813328",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Enter the village. Use your left thumb to walk and drag on the right to look around."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;
