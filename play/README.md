@@ -488,3 +488,7 @@ These 480 × 270 images come from live, in-frame gameplay after a control check.
 - [Tufts Campus Sim](https://tuftssimulator.com/) by David (d055de5f3863.webp)
 - [Warrior Walk](https://merrimack-college-campuswalk.netlify.app/) by Boosh (db558d04d909.webp)
 - [Manipal Walk](https://manipal-walk.vercel.app/) by Syed Suhaan (fc261a32603b.webp)
+
+## December 28 courtyard capture
+
+- [Alhambra](https://alhambra.lazaroes.com/en/) by [David Lázaro Esparcia](https://x.com/_dlazaro/status/2137677836668612673). [Desktop gameplay capture](https://github.com/IshanGoyal/world-index/actions/runs/52428811043/job/162182872813) of the cat in the Court of the Lions.

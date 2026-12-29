@@ -576,6 +576,20 @@
         "result": "The right arrow lit up, BOOST appeared and the charge meter fell. The race continued after Resume.",
         "controls": "Tap Start Race. Steer with the arrows, tap the double arrow to boost and hold the down arrow to drift."
       }
+    },
+    "4a476d89319a": {
+      "subject": "95954f5d30fe4df6e1401fe89a6a4e543d07b0078ca2cd3ea7fd78dd2c1f061b",
+      "creator": "https://x.com/_dlazaro/status/2137677836668612673",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52428811043,
+        "job": 162182872813,
+        "ms": 190421,
+        "colors": 348,
+        "action": "Select Be the cat in the eagle controls and wait for the courtyard to load.",
+        "result": "The camera switched to ground level behind a cat facing the fountain in Patio de los Leones. The control changed to Be the eagle and the walking instructions appeared.",
+        "controls": "Move the mouse to steer the eagle and hold to dive. Choose Be the cat, then hold the mouse button to walk toward the pointer."
+      }
     }
   }
 }

@@ -5081,6 +5081,26 @@ const HostedList = [
       "window": "In-page controls"
     },
     "touchControls": "Tap Start Race. Steer with the arrows, tap the double arrow to boost and hold the down arrow to drift."
+  },
+  {
+    "id": "4a476d89319a",
+    "name": "Alhambra",
+    "maker": "David Lázaro Esparcia",
+    "url": "https://alhambra.lazaroes.com/en/",
+    "hostedUrl": "https://alhambra.lazaroes.com/en/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Move the mouse to steer the eagle and hold to dive. Choose Be the cat, then hold the mouse button to walk toward the pointer.",
+    "creatorSource": "https://x.com/_dlazaro/status/2137677836668612673",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52428811043/job/162182872813",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;
