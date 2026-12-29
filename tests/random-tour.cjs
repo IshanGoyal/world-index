@@ -198,9 +198,27 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   // Full-roster stress tests deliberately visit every frame. Separate release
   // tests below exercise the shipped scorecard and device lists together.
   const ctx={
-    setTransform(){},clearRect(){this.labels=[];},fillText(count,x,y){this.labels.push({count,x,y});},moveTo(){},beginPath(){},fill(){},stroke(){},
-    createRadialGradient(){return {addColorStop(){}};},
-    arc(x,y,r){if(r>100){this.center={x,y};this.radius=r;}}
+    setTransform(){},clearRect(){this.markers=[];},moveTo(){},beginPath(){this.circle=null;},stroke(){},
+    measureText(){
+      return {actualBoundingBoxLeft:4,actualBoundingBoxRight:2,actualBoundingBoxAscent:8,actualBoundingBoxDescent:1};
+    },
+    fillText(text,x,y,width){
+      const dot=this.markers.at(-1);
+      assert.equal(x,dot.x+1);
+      assert.equal(y,dot.y+3.5);
+      assert(width<2*dot.r);
+      dot.count=Number(text);
+      dot.fontSize=Number(this.font.match(/([\d.]+)px/)[1]);
+    },
+    createRadialGradient(x,y,inner){return {inner,addColorStop(){}};},
+    arc(x,y,r){
+      if(r>100){this.center={x,y};this.radius=r;}
+      else if(r>2)this.circle={x,y,r};
+    },
+    fill(){
+      // A halo begins outside the marker. The face is solid or filled from the center.
+      if(this.circle && !this.fillStyle.inner)this.markers.push(this.circle);
+    }
   };
   const canvas={...node(),getContext:()=>ctx,style:{},clientWidth:640,clientHeight:640,
     setPointerCapture(){},getBoundingClientRect:()=>({left:0,top:0})};
@@ -496,7 +514,8 @@ test("home parks the tour until a visitor chooses to play",()=>{
   $("cities").onchange();
   assert.equal($("cityName").textContent,"San Francisco");
   assert.match($("cityRows").innerHTML,/Ride Around SF/);
-  assert($("citySort").hidden,"no measurements loaded");
+  assert($("cityMetric").hidden,"no measurements loaded");
+  assert.equal($("cityRows").innerHTML.match(/data-world=/g).length,5);
   $("dismissCity").onclick();
   assert($("cityMenu").hidden);
   $("tourView").onclick();
@@ -505,12 +524,36 @@ test("home parks the tour until a visitor chooses to play",()=>{
   assert($("directory").hidden);
 });
 
+test("a multi-world pin shows the top five by total X views even with one playable world",async()=>{
+  const ranked=["ef09d5ea20bb","55d410e92aac","0492c39504b9","fadf3be5590b","06f8662d93e0","5a7bf1eb690e"];
+  const readings=Object.fromEntries(ranked.map((id,i)=>[id,{at:now,total:600-i*50,day:i*10}]));
+  const {$}=shell("globe",undefined,{device:"desktop",random:()=>.5,rankings:{
+    "/data/x-views.json":readings,
+    "/data/trending.json":{at:now,counts:{"5a7bf1eb690e":2000}}
+  }},undefined,{desktop:{fadf3be5590b:"pin"},touch:{}});
+  const canvas=$("planet").querySelector("canvas");
+  const press=key=>canvas.onkeydown({key,preventDefault(){}});
+  const index=$("cities").children.findIndex(o=>o.text==="San Francisco, United States");
+  assert(index>0);
+  for(let i=0;i<index;i++)press("ArrowRight");
+  press("Enter");
+  assert.equal($("player").dataset.world,undefined);
+  assert.equal($("cityMenu").hidden,false);
+  await tick(0);
+  const rows=$("cityRows").innerHTML;
+  assert.deepEqual([...rows.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]),ranked.slice(0,5));
+  assert.match(rows,/<button [^>]*data-world="fadf3be5590b"/);
+  assert.match(rows,/>600</);
+  for(const id of ["citySort","cityViews","cityTrending","cityWindow"])assert.equal($(id),undefined);
+});
+
 test("city panels show only meaningful comparisons, retaining measured zeroes and accessible launch actions",async()=>{
   const {$}=shell("globe",undefined,{device:"desktop",random:()=>.5,rankings:{
     "/data/trending.json":{at:now,counts:{"5a7bf1eb690e":9}},
     "/data/x-views.json":{
       "5a7bf1eb690e":{at:now,total:1234567,day:0},
-      "fadf3be5590b":{at:now,total:128,day:7}
+      "fadf3be5590b":{at:now,total:128,day:7},
+      "06f8662d93e0":{at:now,total:0,day:0}
     }
   }});
   await tick(0);
@@ -527,44 +570,39 @@ test("city panels show only meaningful comparisons, retaining measured zeroes an
   assert.doesNotMatch(options.join("\n"),/[·•—]|\d+ worlds/);
   choose("San Francisco, United States");
   assert.equal($("cityCountry"),undefined);
-  assert.equal($("citySort").hidden,false);
-  assert.equal($("cityViews")["aria-pressed"],"true");
+  assert.equal($("cityMetric").hidden,false);
   assert.match(rows.innerHTML,/^<a [^>]*data-world="5a7bf1eb690e"/);
   assert.match(rows.innerHTML,/>1.23M</);
   assert.match(rows.innerHTML,/aria-label="1,234,567 X post views/);
   assert.match(rows.innerHTML,/aria-label="No X measurement available">—</);
-  assert.doesNotMatch(rows.innerHTML,/>0<|United States/);
+  assert.match(rows.innerHTML,/aria-label="0 X post views/);
+  assert.doesNotMatch(rows.innerHTML,/>7<|United States/);
   assert.match(rows.innerHTML,/<span class="srOnly">Play here<\/span>/);
   assert.match(rows.innerHTML,/<span class="srOnly">Open creator site in a new tab<\/span>/);
-  $("cityTrending").onclick();
-  assert.equal($("cityTrending")["aria-pressed"],"true");
-  assert.match(rows.innerHTML,/>9</);
-  $("cityWindow").value="day";
-  $("cityWindow").onchange();
-  assert.match(rows.innerHTML,/^<button [^>]*data-world="fadf3be5590b"/);
-  assert.match(rows.innerHTML,/>7</);
-  assert.match(rows.innerHTML,/aria-label="No 24h X measurement available">—</);
-  assert.match(rows.innerHTML,/>0</);
   for(const name of ["Oakland, United States","Taipei, Taiwan"]){
     choose(name);
-    assert($("citySort").hidden);
+    assert($("cityMetric").hidden);
     assert.doesNotMatch(rows.innerHTML,/class="metric"|[·•—]/);
     assert.match(rows.innerHTML,/data-world=/);
   }
 });
 
-test("every city uses its own reviewed images and keeps unillustrated worlds as text rows",()=>{
+test("every city uses its own reviewed images and keeps unillustrated worlds as text rows",async()=>{
   const art=require("../play/art.js");
   const {worlds,featured}=vm.runInNewContext(source("data/catalog.js")+";catalog");
   extend(worlds,now);
   const byId=new Map(worlds.map(w=>[w.id,w]));
-  const {$}=shell("globe"), picker=$("cities"), rows=$("cityRows");
+  const {$}=shell("globe",undefined,{device:"desktop",random:()=>.5,rankings:{
+    "/data/x-views.json":{"ef09d5ea20bb":{at:now,total:1000,day:0}}
+  }});
+  await tick(0);
+  const picker=$("cities"), rows=$("cityRows");
   const seen=new Set();
   for(const city of picker.children.filter(o=>o.value)){
     picker.value=city.value;
     picker.onchange();
     const items=[...rows.innerHTML.matchAll(/<(a|button) [^>]*data-world="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];
-    assert(items.length,city.text);
+    assert(items.length>0 && items.length<=5,city.text);
     for(const [,tag,id,html] of items){
       const w=byId.get(id);
       assert(w && !seen.has(id),id);
@@ -649,7 +687,7 @@ test("wheel, drag and pinch can take over a city flight without jumping the came
     assert.equal(ctx.center.x,320);
     if(action==="out")assert.equal(ctx.radius,start);
     assert($("cityMenu").hidden);
-    assert(ctx.labels.length>0);
+    assert(ctx.markers.length>0);
   }
 });
 
@@ -657,7 +695,7 @@ test("drag coasts to rest, waits one second, then resumes automatic rotation",()
   const {$}=shell("globe");
   const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
   let time=performance.now();
-  const frame=()=>{canvas.frame(time+=40);return ctx.labels;};
+  const frame=()=>{canvas.frame(time+=40);return ctx.markers;};
   const pointer=x=>({pointerId:1,button:0,clientX:x,clientY:320,timeStamp:time});
   frame();
   canvas.onpointerdown(pointer(320));
@@ -668,11 +706,11 @@ test("drag coasts to rest, waits one second, then resumes automatic rotation",()
   assert.notDeepEqual(frame(),dragged);
   // The flick winds down in just over a second. Allow a short time to aim.
   for(let i=0;i<30;i++)frame();
-  const stopped=ctx.labels;
+  const stopped=ctx.markers;
   for(let i=0;i<18;i++)frame();
-  assert.deepEqual(ctx.labels,stopped);
+  assert.deepEqual(ctx.markers,stopped);
   for(let i=0;i<8;i++)frame();
-  assert.notDeepEqual(ctx.labels,stopped);
+  assert.notDeepEqual(ctx.markers,stopped);
 });
 
 test("the globe resumes at its current scale after a click, regional zoom, scroll, pinch or key zoom",()=>{
@@ -680,11 +718,11 @@ test("the globe resumes at its current scale after a click, regional zoom, scrol
     const {$}=shell("globe",undefined,input==="pinch");
     const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
     let time=performance.now();
-    const frame=ms=>{canvas.frame(time+=ms);return ctx.labels;};
+    const frame=ms=>{canvas.frame(time+=ms);return ctx.markers;};
     const pointer=(pointerId,clientX,clientY=320)=>({button:0,pointerId,clientX,clientY,
       timeStamp:time,pointerType:input==="pinch"?"touch":"mouse"});
     const lift=e=>canvas.onpointerup({...e,type:"pointerup"});
-    const labels=frame(20), start=ctx.radius;
+    const markers=frame(20), start=ctx.radius;
     if(input==="wheel")canvas.events.wheel({...pointer(1,320),deltaY:-120,preventDefault(){}});
     else if(input==="key")canvas.onkeydown({key:"+",preventDefault(){}});
     else if(input==="pinch"){
@@ -694,13 +732,13 @@ test("the globe resumes at its current scale after a click, regional zoom, scrol
       lift(pointer(2,420));
       lift(pointer(1,270));
     }else{
-      const pin=input==="cluster"?labels.find(p=>p.x<320 && p.y<320 && Number(p.count)>=15):{x:5,y:5};
+      const pin=input==="cluster"?markers.find(p=>p.x<320 && p.y<320 && p.count>=12):{x:5,y:5};
       const e=pointer(1,pin.x,pin.y);
       canvas.onpointerdown(e);
       lift(e);
     }
     for(let step=0;step<16;step++)frame(45);
-    const radius=ctx.radius, settled=ctx.labels;
+    const radius=ctx.radius, settled=ctx.markers;
     assert.equal(radius>start,input!=="click",input);
     assert.deepEqual(frame(100),settled,input+" should allow time to aim");
     assert.notDeepEqual(frame(450),settled,input+" should resume without another gesture");
@@ -715,7 +753,7 @@ test("a stationary pointer releases a pin, while keyboard focus and manual pause
   Object.assign($("pinLabel"),{offsetWidth:80,style:{}});
   $("planet").clientWidth=canvas.clientWidth;
   let time=performance.now();
-  const frame=ms=>{canvas.frame(time+=ms);return ctx.labels;};
+  const frame=ms=>{canvas.frame(time+=ms);return ctx.markers;};
   const press=key=>canvas.onkeydown({key,preventDefault(){}});
   const pin=frame(25).find(p=>Math.hypot(p.x-320,p.y-320)<200);
   canvas.onpointermove({clientX:pin.x,clientY:pin.y,pointerType:"mouse"});
@@ -745,9 +783,9 @@ test("reduced motion keeps the zoomed globe still",()=>{
   canvas.frame(t);
   canvas.onkeydown({key:"+",preventDefault(){}});
   canvas.frame(t+50);
-  const labels=ctx.labels;
+  const markers=ctx.markers;
   canvas.frame(t+5000);
-  assert.deepEqual(ctx.labels,labels);
+  assert.deepEqual(ctx.markers,markers);
 });
 
 test("arrow keys label the selected city even within a shared marker",()=>{
@@ -766,6 +804,40 @@ test("arrow keys label the selected city even within a shared marker",()=>{
   assert(Math.abs(parseFloat(label.style.top)-303)<44);
 });
 
+test("city counts and dot sizes adapt to screen and zoom without overlapping",()=>{
+  const {$}=shell("globe",undefined,{device:"desktop",reducedMotion:true,random:()=>.5});
+  const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
+  let t=performance.now();
+  function snapshot(width,height){
+    Object.assign(canvas,{clientWidth:width,clientHeight:height});
+    canvas.resize();
+    canvas.frame(t+=100);
+    const scale=Math.min(width,height)/640;
+    const dots=ctx.markers;
+    assert(dots.some(p=>!p.count && p.r*scale<6),"single worlds use small dots");
+    for(const [i,p] of dots.entries()){
+      if(p.count){
+        assert(p.count>=2 && p.fontSize*scale>=9 && p.fontSize<1.4*p.r);
+        assert(p.r*scale<25,"keep close-ups compact");
+      }
+      for(const q of dots.slice(i+1)){
+        assert(Math.hypot(p.x-q.x,p.y-q.y)>p.r+q.r,"separate adjacent markers");
+        if(p.count && p.count>q.count)assert(p.r>=q.r);
+      }
+    }
+    const largest=dots.reduce((a,b)=>a.r>b.r?a:b);
+    assert(largest.count>=12);
+    return {count:largest.count,r:largest.r*scale,font:largest.fontSize*scale};
+  }
+  const phone=snapshot(320,505), desktop=snapshot(1440,900);
+  assert.equal(phone.count,desktop.count);
+  assert(phone.r<desktop.r && phone.font<desktop.font);
+  canvas.onkeydown({key:"+",preventDefault(){}});
+  const zoomed=snapshot(1440,900);
+  assert.equal(zoomed.count,desktop.count);
+  assert(zoomed.r>desktop.r && zoomed.font>desktop.font);
+});
+
 test("regional markers zoom first, then reveal the city panel and restore the camera",()=>{
   const {$}=shell("globe");
   const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
@@ -778,9 +850,11 @@ test("regional markers zoom first, then reveal the city panel and restore the ca
   };
   step();
   const start=ctx.radius;
-  const pin=ctx.labels.find(p=>p.x<320 && p.y<320 && Number(p.count)>=15);
-  assert(pin);
-  tap(pin.x,pin.y);
+  const pin=ctx.markers.find(p=>p.x<320 && p.y<320 && p.count>=12);
+  assert(pin.r>14);
+  canvas.onpointermove({clientX:pin.x,clientY:pin.y,pointerType:"mouse"});
+  assert.equal($("pinLabel").textContent,"San Francisco + nearby");
+  tap(pin.x-pin.r+.5,pin.y);
   step();
   assert(ctx.radius>start);
   assert($("cityMenu").hidden);
@@ -788,11 +862,12 @@ test("regional markers zoom first, then reveal the city panel and restore the ca
   step();
   assert.equal($("cityMenu").hidden,false);
   assert.equal(ctx.center.x,$("cityMenu").offsetLeft/2);
-  assert.equal(ctx.labels.length,0,"inactive counts should fade while a city is open");
+  assert.equal(ctx.markers.length,1,"only the selected city stays visible");
+  assert.equal(ctx.markers[0].count,pin.count,"the count belongs to the city, independent of neighboring dots");
   $("dismissCity").onclick();
   step();
   assert.equal(ctx.center.x,320);
-  assert(ctx.labels.length>0,"counts return with the regional view");
+  assert(ctx.markers.length>1,"other dots return with the regional view");
   tap(5,5);
   step();
   assert.equal(ctx.radius,start);
@@ -811,7 +886,7 @@ test("the selected pin stays halfway between the header and the top of a phone s
     const ctx=canvas.getContext("2d");
     assert.equal(ctx.center.x,320);
     assert.equal(ctx.center.y,top/2);
-    assert.equal(ctx.labels.length,0);
+    assert.equal(ctx.markers.length,1);
   }
 });
 
@@ -835,13 +910,13 @@ test("scrolling past the visible pole at minimum zoom keeps the same hemisphere"
   const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
   const t=performance.now();
   canvas.frame(t);
-  const before=ctx.labels;
+  const before=ctx.markers;
   assert(before.length);
   canvas.events.wheel({clientX:320,clientY:58,deltaY:120,preventDefault(){}});
   canvas.frame(t+40);
-  assert.equal(ctx.labels.length,before.length);
+  assert.equal(ctx.markers.length,before.length);
   for(const [i,pin] of before.entries()){
-    const after=ctx.labels[i];
+    const after=ctx.markers[i];
     assert(Math.hypot(after.x-pin.x,after.y-pin.y)<.001);
   }
 });
@@ -948,13 +1023,16 @@ test("switching between X totals and 24h changes only reorders the same filtered
   assert($("trendSummary").hidden);
 });
 
-test("city choices respect device checks and preserve the globe for creator links",()=>{
+test("city choices respect device checks and preserve the globe for creator links",async()=>{
   for(const touch of [false,true]){
     const evidence=require("../src/device-passes.js");
     // Exercise the desktop-only route even if the live review now clears both devices.
     const passes={...evidence,touch:{...evidence.touch}};
     delete passes.touch.dcd5e1c8caad;
-    const {$}=shell("globe",undefined,touch,undefined,passes);
+    const {$}=shell("globe",undefined,{device:touch?"touch":"desktop",random:()=>.5,rankings:{
+      "/data/x-views.json":Object.fromEntries(["5a7bf1eb690e","fadf3be5590b","dcd5e1c8caad"].map(id=>[id,{at:now,total:100}]))
+    }},undefined,passes);
+    await tick(0);
     $("cities").value=$("cities").children.find(o=>o.text.startsWith("San Francisco,")).value;
     $("cities").onchange();
     const menu=$("cityRows");

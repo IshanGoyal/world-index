@@ -206,18 +206,20 @@ const WorldGlobe = {
         paint(1-detail);
       }
       ctx.globalAlpha=1;
-      // Anchor clusters at the busiest city so the target stays on land.
+      // Nearby cities share a hit target. Keep the busiest city's own dot
+      // stable as neighbors join or leave the group during rotation.
       visible=[];
-      const spacing=touch.matches || canvas.clientWidth<=500?44:34;
+      const spacing=(touch.matches || canvas.clientWidth<=500?44:34)/scale;
+      // Scale gently in screen space so a close-up never covers its neighbors.
+      const size=clamp(scale**.3*(1+.14*Math.log2(zoom)),.86,1.42)/scale;
       const candidates=selected?[selected,...(otherPins?ordered.filter(p=>p!==selected):[])]:ordered;
       for(const place of candidates){
         const [x,y,z]=project(place.xyz);
         if(z<=0 || x< -left || y< -top || x>640+left || y>640+top)continue;
-        const near=visible.find(p=>(p.x-x)**2+(p.y-y)**2<(spacing/scale)**2);
-        if(near){
-          near.members.push(place);
-          near.count+=place.worlds.length;
-        }else visible.push({x,y,place,members:[place],count:place.worlds.length});
+        const r=place.radius*size;
+        const near=visible.find(p=>(p.x-x)**2+(p.y-y)**2<Math.max(spacing,p.r+r+7/scale)**2);
+        if(near)near.members.push(place);
+        else visible.push({x,y,r,place,members:[place]});
       }
       if(rotating && hoverPointer && hit(hoverPointer)!==hover){
         highlight(null);
@@ -225,24 +227,42 @@ const WorldGlobe = {
       }
       // Arrow keys can select any city within a shared marker.
       const pin=hover && visible.find(p=>p.members.includes(hover));
-      for(const {x,y,place,count} of visible){
+      ctx.textAlign="center";
+      ctx.textBaseline="alphabetic";
+      for(const {x,y,place,r} of visible){
         const active=selected===place;
         ctx.globalAlpha=active?1:otherPins;
-        const r=(active?6:count>1?11:4)/scale;
-        const glow=ctx.createRadialGradient(x,y,0,x,y,r+12/scale);
-        glow.addColorStop(0,"#ffb64acf");glow.addColorStop(1,"#ff971000");
-        circle(x,y,r+12/scale,glow);
+        const lit=active || pin?.place===place;
+        const multi=place.worlds.length>1;
+        const halo=r+(lit?12:8)*size;
+        const glow=ctx.createRadialGradient(x,y,r,x,y,halo);
+        glow.addColorStop(0,lit?"#ffd08496":"#ffb44760");glow.addColorStop(1,"#ff981000");
+        circle(x,y,halo,glow);
         if(active || (pulse && place===ordered[0])){
           ctx.lineWidth=2/scale;
           const f=active?0:clamp((t-pulse)/1800,0,1);
           ctx.strokeStyle=active?"#ff8ec4":"rgba(255,193,92,"+(1-f)+")";
-          ctx.beginPath();ctx.arc(x,y,(active?12:14+20*f)/scale,0,7);ctx.stroke();
+          ctx.beginPath();ctx.arc(x,y,r+(5+20*f)/scale,0,7);ctx.stroke();
         }
-        circle(x,y,r,active || pin?.place===place?"#fff6d9":"#ffc369");
-        if(!active && count>1){
-          ctx.fillStyle="#2e1c10";ctx.font="600 "+11/scale+"px system-ui";
-          ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(count),x,y);
+        if(!multi){
+          circle(x,y,r,lit?"#fff6d9":"#ffca73");
+          continue;
         }
+        // A thin gold rim separates the numeral from the land underneath.
+        const face=ctx.createRadialGradient(x-r*.24,y-r*.48,0,x,y,r);
+        face.addColorStop(0,lit?"#fffef3":"#ffe8ae");
+        face.addColorStop(1,lit?"#ffde91":"#ffb654");
+        circle(x,y,r,face);
+        ctx.lineWidth=1.2*size;
+        ctx.strokeStyle=lit?"#fffef3":"#ffe4a7";
+        ctx.stroke();
+        const text=String(place.worlds.length);
+        ctx.font="700 "+Math.min(1.26*r,.56*r+6.5/scale)+"px ui-rounded, system-ui, sans-serif";
+        ctx.fillStyle="#192134";
+        // Align the ink itself, including the asymmetric bearings of a 1.
+        const box=ctx.measureText(text);
+        ctx.fillText(text,x+(box.actualBoundingBoxLeft-box.actualBoundingBoxRight)/2,
+          y+(box.actualBoundingBoxAscent-box.actualBoundingBoxDescent)/2,1.5*r);
       }
       ctx.globalAlpha=1;
       if(pin){
@@ -250,7 +270,8 @@ const WorldGlobe = {
         const y=canvas.offsetTop+(pin.y+top)*scale;
         const half=label.offsetWidth/2+5;
         label.style.left=Math.max(half,Math.min(panel.clientWidth-half,x))+"px";
-        label.style.top=(y<40?y+47:y-17)+"px";
+        const gap=pin.r*scale+7;
+        label.style.top=(y<gap+28?y+gap+26:y-gap)+"px";
       }
       frame=requestAnimationFrame(draw);
     }
@@ -281,13 +302,15 @@ const WorldGlobe = {
       label.hidden=!place && points.length>0;
       const group=visible.find(p=>p.place===place);
       label.textContent=pointer && group?.members.length>1 && zoom<2?
-        group.members.length+" cities":place?.name || (points.length?"":"No mapped cities");
+        place.name+" + nearby":place?.name || (points.length?"":"No mapped cities");
       if(!points.length){label.style.left="50%";label.style.top="54%";}
     }
     const cities=$("cities");
     function update(rows){
       const {places}=WorldPlaces.groups(rows);
-      points=places.map(p=>({...p,xyz:vector(p.lat,p.lon)}))
+      // Multi-world cities need room for the count even at the smallest scale.
+      points=places.map(p=>({...p,xyz:vector(p.lat,p.lon),
+        radius:p.worlds.length===1?3.9:Math.min(17,5.5+2.6*Math.sqrt(p.worlds.length))}))
         .sort((a,b)=>a.name.localeCompare(b.name));
       ordered=points.slice().sort((a,b)=>b.worlds.length-a.worlds.length);
       cities.replaceChildren(new Option("Find a city",""),
@@ -302,10 +325,11 @@ const WorldGlobe = {
     };
     function hit(e){
       const [x,y]=coords(e.clientX,e.clientY);
-      let best=(e.pointerType==="touch"?22:14)/scale, place;
+      const minimum=(e.pointerType==="touch"?22:14)/scale;
+      let best=Infinity, place;
       for(const p of visible){
         const d=Math.hypot(p.x-x,p.y-y);
-        if(d<best){best=d;place=p.place;}
+        if(d<best && d<Math.max(minimum,p.r+3/scale)){best=d;place=p.place;}
       }
       return place;
     }
