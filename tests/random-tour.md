@@ -20,4 +20,13 @@ The foreground check holds a resource open on an isolated creator page that hand
 
 On a `perf/` pull request the desktop and touch jobs compare two fresh Chromium processes on the same runner using verified game files from the local mirror. The previous and proposed players use the same page, route order and input script. The comparison advances immediately after the current game's control check. It does not wait for the next scene to be prepared.
 
-The **Player** column measures time until the player signals readiness. **Controls** includes the automation driver, visibility and geometry checks. **Exercise** also includes the scripted interaction, which may contain several steps. Some touch probes only dispatch a tap. Each job reports cold navigation separately. The prepared desktop test measures the best case after staging, so keep it separate from the immediate switches.
+The **Wall** column starts immediately before the driver presses Tab or taps Next and ends at the destination's `world-ready` mark. It includes time spent dispatching the input and crossing the iframe boundary. **Player** starts when the page handles the action. **Controls** includes the automation driver, visibility and geometry checks. **Exercise** also includes the scripted interaction, which may contain several steps. Each job reports cold navigation separately. The prepared desktop test measures the best case after staging, so keep it separate from the immediate switches.
+
+Set `VERIFY_SWITCH_TOUCH=1` for the local comparison to verify Cargo's transition from lock to transit and a jump in Campus Explorer. The default checks that each tap reaches the control. Use the same setting on both builds because the extra interaction can affect how long the following scene has to prepare.
+
+For a local comparison with Chromium's default renderer, serve the verified mirror on port 8023 and run the following from the project root. Replace the last argument with the baseline player file. CI continues to use SwiftShader.
+
+```sh
+MIRROR_ONLY=1 SWITCH_RENDERER=native node tests/switch-browser.cjs desktop /path/to/baseline-player.js
+MIRROR_ONLY=1 SWITCH_RENDERER=native VERIFY_SWITCH_TOUCH=1 node tests/switch-browser.cjs touch /path/to/baseline-player.js
+```

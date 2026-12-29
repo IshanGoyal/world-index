@@ -19,7 +19,13 @@ class LaunchFailure extends Error {}
 
 async function play(browser, mobile, results, probe = null) {
   const comparison = results.comparison;
-  if (comparison) assert(!production && !probe && process.env.MIRROR_ONLY === "1");
+  if (comparison) {
+    assert(!production && !probe && process.env.MIRROR_ONLY === "1");
+    comparison.wallMs ??= [];
+  }
+  // Optional local checks use the reviewed single-tap probes for the two
+  // touch controls where the normal tour only checks tap delivery.
+  const verifyTouch = comparison && mobile && process.env.VERIFY_SWITCH_TOUCH === "1";
   const viewport = mobile ? { width: 390, height: 844 } : { width: 960, height: 600 };
   const context = await browser.newContext({
     viewport,
@@ -246,21 +252,35 @@ async function play(browser, mobile, results, probe = null) {
     console.log(prefix, "playing", name);
   }
 
-  async function observe(stop, entry, started, position) {
+  async function observe(stop, entry, started, position, wallStart) {
     let controlsMs, timing, outcome = "probe_failed";
     try {
       await verify(stop.name, stop.control);
       controlsMs = performance.now() - started;
       // Older deployments may not emit the player measurement yet.
-      timing = await page.evaluate(() => {
-        const detail = performance.getEntriesByName("world-ready", "measure").at(-1)?.detail;
-        if (!detail) return null;
-        const {id, path, total, handoff, download, graphics} = detail;
-        return {id, path, total, handoff, download, graphics};
-      });
+      timing = await page.evaluate(measureWall => {
+        const mark = performance.getEntriesByName("world-ready", "measure").at(-1);
+        if (!mark?.detail) return null;
+        const {id, path, total, handoff, download, graphics} = mark.detail;
+        const timing = {id, path, total, handoff, download, graphics};
+        if (measureWall) timing.readyAt = performance.timeOrigin + mark.startTime + mark.duration;
+        return timing;
+      }, wallStart != null);
+      if (comparison && entry === "next") {
+        assert.equal(timing?.id, stop.id, "Missing or stale world-ready measurement");
+        const elapsed = Math.round(timing.readyAt - wallStart);
+        assert(Number.isFinite(elapsed) && elapsed >= 0, "Invalid input-to-ready time");
+        comparison.wallMs.push(elapsed);
+      }
       if (position) assert.equal(await count.textContent(), position);
       outcome = "input_failed";
-      if (entry !== "direct") await stop.play?.();
+      const pin = verifyTouch && entry === "next" &&
+        require("../src/player.js").lineup.find(g => g.id === stop.id);
+      if (pin && (pin.credit === "oakland" || pin.credit === "harbin")) {
+        const frame = await (await page.locator("#screen iframe").elementHandle()).contentFrame();
+        const response = await require("./device-probes.cjs").probe(frame, pin, true, error => { throw error; });
+        assert.equal(response, "confirmed", stop.name + " did not respond to touch");
+      } else if (entry !== "direct") await stop.play?.();
       if (comparison && entry === "next")
         comparison.exercises.push(Math.round(performance.now() - started));
       outcome = "passed";
@@ -501,12 +521,16 @@ async function play(browser, mobile, results, probe = null) {
     // during temporary pauses. The actual tour must skip those positions.
     const order = rotation(reviewed, opening);
     const visited = rotation(stops, opening);
+    let wallStart;
     for (const [i, stop] of visited.entries()) {
       await observe(stop, i ? "next" : "first", started,
-        excluded.length ? undefined : `${order.indexOf(stop) + 1} / ${total}`);
+        excluded.length ? undefined : `${order.indexOf(stop) + 1} / ${total}`, wallStart);
       if (!legacy && i === stops.length-1) break;
       if (stops.length === 1) break;
       started = performance.now();
+      // Node and Chromium share the host clock. Include dispatch and the
+      // iframe-to-parent hop, but exclude the later visibility checks.
+      if (comparison) wallStart = Date.now();
       if (mobile) await action(next);
       else await page.keyboard.press("Tab");
     }

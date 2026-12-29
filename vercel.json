@@ -69,6 +69,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/graphics-4d1e48e": false,
       "release/kailasa-d1ab594": false,
       "release/performance-transitions-4d7d706": false,
       "release/metrics-c95147d": false,

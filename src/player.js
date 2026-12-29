@@ -526,8 +526,10 @@ const LiveTour = (() => {
           if (reported) return;
           let button = start && document.getElementById(start);
           if (start === "free") button = document.querySelector('button[data-action="free"]');
-          if (start === "playShift" && document.documentElement.classList.contains("touch"))
+          if (start === "playShift" && document.documentElement.classList.contains("touch")) {
+            if (window.__touch?.lost) return failed();
             button = document.getElementById("startTouch");
+          }
           if (button && !button.disabled && button.getClientRects().length) {
             if (staged) return promote(startWhenReady);
             button.click();
@@ -543,7 +545,10 @@ const LiveTour = (() => {
             let playable = true;
             if (start === "playShift") {
               if (document.documentElement.classList.contains("touch")) {
-                playable = window.__touch?.ready && window.__game?.screen === "play";
+                const cover = document.getElementById("touchLoad");
+                if (window.__touch?.lost) return failed();
+                playable = window.__touch?.ready && window.__game?.screen === "play" &&
+                  (!cover || cover.hidden);
               } else playable = window.__game?.screen === "game" &&
                 !!document.getElementById("hud")?.getClientRects().length;
             } else if (start === "go") {
@@ -705,17 +710,6 @@ const LiveTour = (() => {
       // paths keep the real Free click, start, HUD and clock reset.
       html = html.replace(load, 's=e==="free"&&ttPrepared&&ttPrepared===re.state?(ttPrepared=null,re.state):re.load(i,')
         .replace(first, 'var ttPrepared;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});if(c1()){Ee.draw();ttPrepared=re.state}}else ys(wf,{');
-      // Free Dig draws synchronously when its controls go live. The
-      // native loop otherwise submits another scene before the first one
-      // has cleared the GPU. Include that initial draw in its own queue.
-      const submit = 'Ks=performance.now(),lo=!0,No(),s}';
-      const gate = 'if(!i||t.length<2)return!0;if(e.isContextLost())';
-      if (html.includes('var ttPrepared;') && html.includes(submit) && html.includes(gate) && html.includes('Tf.submitted(e)')) {
-        html=html.replace(submit,'Ks=performance.now(),lo=!0,No(),Nt==="play"&&!ttLaunched&&(ttLaunched=ttFirst=true,Tf.submitted(Ks)),s}')
-          .replace('var ttPrepared;', 'var ttPrepared,ttLaunched,ttFirst;')
-          .replace('Tf.submitted(e)', '(ttFirst=false,Tf.submitted(e))')
-          .replace(gate,'if(!i||t.length<(ttFirst?1:2))return!0;if(e.isContextLost())');
-      }
     } else if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
       // Replace the first desktop title draw with the real cab lens at t=0.
       // The title remains active. No playForTools(), focus, dispatch or audio.
@@ -1078,7 +1072,7 @@ const LiveTour = (() => {
 
   // Tune only the checked-in, reviewed builds. Both games keep their native
   // WebGL contexts. Missing renderer information means normal hardware quality.
-  function machineLaunch(game, html, staged) {
+  function machineLaunch(game, html, staged, stagedTouch = false) {
     const software = '(()=>{try{const x=i.getExtension("WEBGL_debug_renderer_info");return !!x&&/swiftshader|llvmpipe|software/i.test(i.getParameter(x.UNMASKED_RENDERER_WEBGL))}catch{return false}})()';
     if (game.credit === "oakland" && game.ref === "46200dbe5c43427e8b366e7fe9eacf3779ebcd76") {
       // Do not decode a 1.85 MB title picture that is covered by the host.
@@ -1100,8 +1094,9 @@ const LiveTour = (() => {
       const marker = 'delete window.__berthAssets;';
       const start = html.indexOf(desktop), stop = html.indexOf(marker, start);
       const choose = "if(override==='1'||media.matches)return useTouch();";
-      if (!staged && start >= 0 && stop > start && html.includes(choose) &&
-          smallScreen()) {
+      const phoneStandby = staged && stagedTouch;
+      if (start >= 0 && stop > start && html.includes(choose) &&
+          (phoneStandby || (!staged && smallScreen()))) {
         html = (html.slice(0,start) + html.slice(stop)).replace(choose, "return useTouch();");
       }
       {
@@ -1141,6 +1136,32 @@ const LiveTour = (() => {
         html = html.replace(phone, 'const ttCPU='+software+';a.shadowMap.enabled=!ttCPU;u.configure(Do),Object.assign(u.sun.shadow.camera')
           .replace('X=Do.pixelRatio;function H()', 'X=ttCPU?0.8:Do.pixelRatio;function H()');
       }
+      // The native phone warm-up waits two frames. The relay would otherwise
+      // freeze those callbacks as soon as Start exists. Allow one layout,
+      // then prepare the bay behind the menu without starting a shift.
+      const boot = 'a.has("play")?ue(0):requestAnimationFrame(()=>requestAnimationFrame(()=>{z||oe()})),requestAnimationFrame(St)';
+      if (phoneStandby && html.includes(boot) && html.includes('we("startTouch").onclick=()=>ue(c)') &&
+          html.includes('function oe(){return z||(z=(async()=>(n=zm(i,R,()=>{m=!0}),n?(await n.loaded,u?!1:(N=!0,!0))')) {
+        html = html.replace(boot,`(()=>{
+          const button=we("startTouch");
+          if(button.disabled)return;
+          button.disabled=true;
+          let waiting=true;
+          const release=()=>{waiting=false;button.disabled=false};
+          const timer=setTimeout(release,2500);
+          requestAnimationFrame(async()=>{
+            if(!waiting)return;
+            try {
+              if(await oe() && waiting && !u && o==="home"){n.frame();Xe(0)}
+            } catch {
+              // Discard the rejected preload promise so Start can retry.
+              if(!N && o==="home")z=null;
+            } finally {
+              if(waiting){clearTimeout(timer);release()}
+            }
+          });
+        })(),requestAnimationFrame(St)`);
+      }
       if (start >= 0) html = original.slice(0, start) + html + original.slice(end);
       }
     } else if (game.credit === "san-francisco" && game.ref === "a8bfd728ce18a61726455ac066bbdab09cd51c81") {
@@ -1151,6 +1172,17 @@ const LiveTour = (() => {
       if (!staged && html.includes(first) && html.includes(level)) {
         html = html.replace(level, 's=e==="free"&&ttLevel&&ttLevel===re.state?(ttLevel=null,re.state):re.load(i,')
           .replace(first, 'var ttLevel;if(eb){ys("free",{title:true,...Ja(xl.get("free"))});ttLevel=re.state}else ys(wf,{');
+      }
+      // Both starts draw Free Dig synchronously. Count that first submission
+      // in the game's own GPU queue so its first rAF doesn't double-submit.
+      const state = staged ? "var ttPrepared;" : "var ttLevel;";
+      const submit = 'Ks=performance.now(),lo=!0,No(),s}';
+      const gate = 'if(!i||t.length<2)return!0;if(e.isContextLost())';
+      if ([state,submit,gate,'Tf.submitted(e)'].every(token=>html.includes(token))) {
+        html=html.replace(submit,'Ks=performance.now(),lo=!0,No(),Nt==="play"&&!ttLaunched&&(ttLaunched=ttFirst=true,Tf.submitted(Ks)),s}')
+          .replace(state, 'var ttLaunched,ttFirst;'+state)
+          .replace('Tf.submitted(e)', '(ttFirst=false,Tf.submitted(e))')
+          .replace(gate,'if(!i||t.length<(ttFirst?1:2))return!0;if(e.isContextLost())');
       }
       // The initial menu is covered by the host for both cold and staged
       // starts. Keep all artwork available when the player revisits it.
@@ -1227,9 +1259,10 @@ const LiveTour = (() => {
       `);
   }
 
-  function adapt(game, [html, script, three, map], preview, staged) {
-    if (preview && staged) ({html, script} = prepaint(game, html, script));
-    if (preview) html = machineLaunch(game, html, staged);
+  function adapt(game, [html, script, three, map], preview, staged, stagedTouch = false) {
+    if (preview && staged && !(stagedTouch && game.credit === "oakland"))
+      ({html, script} = prepaint(game, html, script));
+    if (preview) html = machineLaunch(game, html, staged, stagedTouch);
     if (preview && game.credit === "madrid" && game.ref === "883c945be82dd6646456d1fab8532ccd1c35237f") {
       // setStyle already paints the city. The embedded game has no web fonts.
       // On CPU renderers avoid the six-face reflection bake and large shadow
@@ -1360,6 +1393,25 @@ const LiveTour = (() => {
           roads.setAttribute("normal",new THREE.BufferAttribute(normal,3));
           const roadMesh=new THREE.Mesh(roads,`);
       }
+      // This renderer has no shadow maps. Three otherwise expands the entire
+      // lighting calculation once per neon lamp, per material. Keep a single
+      // WebGL2 loop over the same lights in the same order. Restrict the edit
+      // to this module and its exact point-light chunk.
+      const setup = "renderer.outputColorSpace=THREE.SRGBColorSpace;";
+      if (script.includes(setup) && !script.includes("shadowMap.enabled")) {
+        script = script.replace(setup, setup + `
+          if (renderer.capabilities.isWebGL2 && !renderer.shadowMap.enabled &&
+              (typeof ttSoftware==="undefined" || !ttSoftware)) {
+            const chunk=THREE.ShaderChunk.lights_fragment_begin;
+            const loop="#pragma unroll_loop_start\\n\\tfor ( int i = 0; i < NUM_POINT_LIGHTS; i ++ )";
+            const from=chunk.indexOf(loop), to=chunk.indexOf("#pragma unroll_loop_end",from);
+            if(from>=0 && to>from && chunk.slice(from,to).includes("getPointLightInfo(")){
+              THREE.ShaderChunk.lights_fragment_begin=chunk.slice(0,from)+
+                chunk.slice(from+"#pragma unroll_loop_start".length,to)+
+                chunk.slice(to+"#pragma unroll_loop_end".length);
+            }
+          }`);
+      }
       // The 118 lamp sites share a single glow. Text, tint and orientation
       // fully specify each neon texture. Neither cache outlives this game.
       script = script.replace("function glowSprite(", "let ttHalo; function glowSprite(")
@@ -1445,8 +1497,7 @@ const LiveTour = (() => {
     // Preserve each game's own touch controls for narrow in-app browsers,
     // including those that report a mouse as the primary pointer.
     // Chromium may expose the default 300px iframe width while first parsing
-    // a hidden slot. The host already confirmed a full-width, fine pointer
-    // desktop before creating a standby. Keep its real desktop controls.
+    // a hidden slot. For standby, use the layout selected by the visible host.
     if (game.credit === "oakland" && !staged) {
       html = html.replace(
         "matchMedia('(pointer: coarse)')",
@@ -1473,7 +1524,8 @@ const LiveTour = (() => {
         // Keyboard activation can grant transient user activation. Only a
         // deliberate click on the game's canvas should capture the mouse.
         .replace("if(!isTouch){try{renderer.domElement.requestPointerLock();}catch(e){}}", "")
-        .replace("navigator.maxTouchPoints>0", staged ? "false" : "navigator.maxTouchPoints>0||innerWidth<=600")
+        .replace(staged ? /(?:\('ontouchstart' in window\)\|\|)?navigator\.maxTouchPoints>0/ : "navigator.maxTouchPoints>0",
+          staged ? String(stagedTouch) : "navigator.maxTouchPoints>0||innerWidth<=600")
         .replace(
           "import * as THREE from 'three';",
           `import * as THREE from "data:text/javascript;base64,${btoa(unescape(encodeURIComponent(three)))}";\nconst best=new Map();const localStorage={getItem:k=>best.get(k),setItem:(k,v)=>best.set(k,v)};`,
@@ -1490,11 +1542,11 @@ const LiveTour = (() => {
     return html;
   }
 
-  function bind(game, html, key, origin, preview, staged) {
+  function bind(game, html, key, origin, preview, staged, stagedTouch) {
     const policy =
       "default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; worker-src blob: data:; connect-src data: blob:";
     const args = JSON.stringify([origin === "null" ? "*" : origin, key, game.start, preview, staged]);
-    const touch = game.credit === "harbin" && !staged ? `(${campusTouch})();` : "";
+    const touch = game.credit === "harbin" && (!staged || stagedTouch) ? `(${campusTouch})();` : "";
     return html.replace(
       /<head>/i,
       () =>
@@ -1584,8 +1636,8 @@ const LiveTour = (() => {
     typeof Travel !== "undefined" ? begin(Travel) : undefined;
 
 
-  function page(game, files, key, origin, preview = false, staged = false) {
-    return bind(game, adapt(game, files, preview, staged), key, origin, preview, staged);
+  function page(game, files, key, origin, preview = false, staged = false, stagedTouch = false) {
+    return bind(game, adapt(game, files, preview, staged, stagedTouch), key, origin, preview, staged, stagedTouch);
   }
 
   function create(byId, $, options = {}) {
@@ -1722,7 +1774,7 @@ const LiveTour = (() => {
       cacheSize += entry.size;
     }
     async function read(game, controller, first, selection = first?.entry ?? (preview ? cargoEntry(game) : undefined), background=false) {
-      if (cache.has(game)) {
+      if (selection !== cargo.phone && cache.has(game)) {
         const entry = cache.get(game);
         cache.delete(game);
         cache.set(game, entry);
@@ -1730,7 +1782,7 @@ const LiveTour = (() => {
       }
       const files = await (first?.files ?? Promise.all(game.files.map(file => source(game, file, controller.signal,selection,background))));
       if (!files) throw Error("Build unavailable");
-      const entry = {files, size:files.reduce((sum, s) => sum + 2 * s.length, 0)};
+      const entry = {files, size:files.reduce((sum, s) => sum + 2 * s.length, 0), phone:selection===cargo.phone};
       if (preview && selection!==cargo.phone && !controller.signal.aborted) remember(game, entry);
       return entry;
     }
@@ -1738,10 +1790,13 @@ const LiveTour = (() => {
     // sandbox, relay, origin and random key. Never displace verified files
     // just to save a second pass over a build on Back or Retry.
     function foregroundHTML(game, entry) {
-      if (entry.html != null) return entry.html;
+      // A desktop request may complete on a narrow screen. It includes all
+      // the phone assets, but its phone rewrite must never enter the cache.
+      const sameLayout = game.credit !== "oakland" || entry.phone === smallScreen();
+      if (sameLayout && entry.html != null) return entry.html;
       const html = adapt(game, entry.files, preview, false);
       const cost = 2 * html.length;
-      if (cache.get(game) === entry && cacheSize + cost <= limit) {
+      if (sameLayout && cache.get(game) === entry && cacheSize + cost <= limit) {
         entry.html = html;
         entry.size += cost;
         cacheSize += cost;
@@ -1757,12 +1812,13 @@ const LiveTour = (() => {
       );
       frame.referrerPolicy = "no-referrer";
       if (staged) {
+        target.touch = smallScreen();
         frame.width = screen.clientWidth;
         frame.height = screen.clientHeight;
       }
       frame.title = byId.get(game.id).name;
       frame.srcdoc = staged
-        ? page(game, entry.files, target.key, location.origin, preview, true)
+        ? page(game, entry.files, target.key, location.origin, preview, true, target.touch)
         : bind(game, foregroundHTML(game, entry), target.key, location.origin, preview, false);
       return frame;
     }
@@ -1794,11 +1850,13 @@ const LiveTour = (() => {
     }
     // A creator closes just before promotion. Its frame-load flag gates
     // background work only, never reuse of an already prepared document.
-    function primePlan() {
+    function primePlan(game = upcoming?.game) {
       const nav = window.navigator;
-      const touch = options.nextId && ["madrid","san-francisco"].includes(upcoming?.game?.credit) &&
+      // A slow transfer needn't rule out touch preparation. Use the cost
+      // of the foreground graphics work and keep the memory and data gates.
+      const touch = options.nextId && ["madrid","san-francisco","harbin","hong-kong","oakland"].includes(game?.credit) &&
         nav?.hardwareConcurrency>=8 && nav?.deviceMemory>=8 && nav?.connection?.effectiveType==="4g" &&
-        (active?.timing?.total ?? lastReadyMs)<1000 && window.matchMedia?.("(pointer: coarse)").matches;
+        (active?.timing?.graphics ?? lastReadyMs)<1000 && window.matchMedia?.("(pointer: coarse)").matches;
       if (!preview || options.prepare !== true || document.hidden || !(nav?.hardwareConcurrency >= 4) ||
           nav.connection?.saveData || /^(slow-2g|2g|3g)$/.test(nav.connection?.effectiveType) ||
           (!touch && !window.matchMedia?.("(pointer: fine) and (min-width: 960px)").matches)) return;
@@ -1851,7 +1909,6 @@ const LiveTour = (() => {
       job.raf = window.requestAnimationFrame(step);
     }
     function prepareScene(job, entry) {
-      if (job.entry===cargo.phone) return;
       if (entry && job===upcoming && !parked && !active?.ready) {job.pending=entry;return;}
       if (!entry?.files || job !== upcoming || job.delay != null || job.idle != null ||
           job.stage || job.spent || active?.retired || !mayPrepare()) return;
@@ -1860,15 +1917,20 @@ const LiveTour = (() => {
         // Single-context devices may move the expensive, deterministic text
         // rewrites off the Tab path. The HTML stays inert until a user visit
         // binds a fresh key and installs the policy in a new opaque sandbox.
-        if (!window.requestIdleCallback || entry.html != null ||
-            2 * entry.size > limit || cache.get(job.game) !== entry) return;
+        const phone = job.entry === cargo.phone;
+        if (!window.requestIdleCallback || entry.html != null || 2 * entry.size > limit ||
+            (phone ? cacheSize + 2 * entry.size > limit : cache.get(job.game) !== entry)) return;
         job.idle = window.requestIdleCallback(deadline => {
           job.idle = null;
           if (job !== upcoming || active?.crashed || !mayPrepare() || primePlan() || document.hidden ||
-              window.navigator?.connection?.saveData || cache.get(job.game) !== entry ||
+              window.navigator?.connection?.saveData || (!phone && cache.get(job.game) !== entry) ||
+              (job.game.credit === "oakland" && phone !== smallScreen()) ||
               deadline.timeRemaining() < 12) return;
           try {
-            foregroundHTML(job.game, entry);
+            const html=foregroundHTML(job.game, entry);
+            // This variant belongs to this reservation only, never the
+            // desktop cache. A layout change discards it before selection.
+            if (phone && cacheSize + entry.size + 2 * html.length <= limit) entry.html=html;
           } catch { /* A failed optimization keeps the verified originals. */ }
         });
         return;
@@ -1878,6 +1940,7 @@ const LiveTour = (() => {
       function mount() {
         job.delay = null;
         if (job !== upcoming || (!parked && !active?.ready) || active?.crashed || !mayPrepare() || !canPrime()) return;
+        if (job.game.credit === "oakland" && (job.entry === cargo.phone) !== smallScreen()) return;
         job.spent = true;
         try {
           const stage = job.stage = document.createElement("div");
@@ -1934,7 +1997,7 @@ const LiveTour = (() => {
         return;
       }
       if (!game || game.id === active?.id || paused(game) ||
-          (cache.get(game)?.html != null && !primePlan())) return;
+          (cache.get(game)?.html != null && !primePlan(game))) return;
       const controller = new AbortController();
       const job = upcoming = { game, controller,entry:preview?cargoEntry(game):undefined };
       job.files = read(game, controller,undefined,job.entry,true).catch(() => null);
@@ -2070,7 +2133,7 @@ const LiveTour = (() => {
         w = byId.get(game.id);
       // A phone layout, reduced data mode or loss of a fine pointer can
       // invalidate desktop controls while a game waits. Keep verified bytes.
-      if (upcoming?.stage && !canPrime()) dropScene(upcoming);
+      if (upcoming?.stage && (!canPrime() || upcoming.touch !== smallScreen())) dropScene(upcoming);
       const reuse = upcoming?.game === game && !!upcoming.stage && !remote.has(game.id) && (explicit || !paused(game));
       clear("skipped", reuse);
       parked = false;
@@ -2109,12 +2172,13 @@ const LiveTour = (() => {
       const cached = upcoming;
       upcoming = null;
       cancelPending(cached);
+      const entry = first?.entry ?? cached?.entry ?? (preview ? cargoEntry(game) : undefined);
       const session = (active = {
         controller: first?.controller ?? cached?.controller ?? new AbortController(),
         id: game.id,
         started, navigation, explicit,
         path: cached?.stage ? (cached.primed ? "primed" : "preparing")
-          : cache.has(game) ? "cached" : cached ? "prefetch" : "cold",
+          : entry !== cargo.phone && cache.has(game) ? "cached" : cached ? "prefetch" : "cold",
         timer: setTimeout(() => {
           if (active === session) fail("download_timeout", "Download timed out.");
         }, 30000),

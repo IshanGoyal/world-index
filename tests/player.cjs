@@ -1211,7 +1211,8 @@ test("Oakland on touch waits for the active bay, then reports ready once", () =>
   const frame = child(page({start:"playShift"}, [documentHTML], "s", origin, true),
     d=>sent.push(d.action));
   frame.document.documentElement = { classList: { contains: name=>name==="touch" } };
-  frame.document.getElementById = id => id==="startTouch" ? frame.button : null;
+  const cover={hidden:false};
+  frame.document.getElementById = id => id==="startTouch" ? frame.button : id==="touchLoad" ? cover : null;
   frame.button.disabled = false;
   frame.window.load();
   frame.step();
@@ -1221,8 +1222,30 @@ test("Oakland on touch waits for the active bay, then reports ready once", () =>
   assert.deepEqual(sent,[]);
   frame.window.__game.screen = "play";
   frame.step();
+  assert.deepEqual(sent,[],"loading overlay is still intercepting input");
+  cover.hidden=true;
+  frame.step();
   assert.deepEqual(sent,["ready"]);
   assert.equal(frame.button.clicks,1);
+});
+
+test("a lost Cargo renderer fails during standby or an active phone start",()=>{
+  for(const standby of [false,true]){
+    const actions=[];
+    const frame=child(page({start:"playShift"},[documentHTML],"s",origin,true),
+      msg=>actions.push(msg.action));
+    frame.document.documentElement={classList:{contains:name=>name==="touch"}};
+    frame.document.getElementById=id=>id==="startTouch"?frame.button:null;
+    frame.button.disabled=standby;
+    frame.window.__touch={lost:standby};
+    frame.window.load();
+    if(!standby){
+      frame.window.__touch.lost=true;
+      frame.step();
+    }
+    assert.deepEqual(actions,["error"]);
+    assert.equal(frame.button.clicks,Number(!standby));
+  }
 });
 
 test("unsupported renderer does not get a stamp", () => {
@@ -2379,16 +2402,17 @@ test("Free Dig accounts for the synchronous draw once and restores normal frame 
     ys(wf,{});
   </script></body></html>`;
   const build=staged=>page(game,[html],"k",origin,true,staged).split('<script id="dig">')[1].split('</script>')[0];
-  assert.doesNotMatch(build(false),/ttLaunched/);
-  const t=[],test={t,i:1,e:{isContextLost:()=>false},eb:false,ys(){},wf:"",re:{load:()=>1},
-    Nt:"play",performance:{now:()=>120},No(){},Tf:{submitted:v=>t.push(v)}};
-  vm.runInNewContext(build(true),test);
-  test.enter();test.enter();
-  assert.deepEqual(t,[120]);
-  assert.equal(test.ready(),false);
-  t.shift();
-  test.animate();
-  assert.equal(test.ready(),true);
+  for(const staged of [false,true]){
+    const t=[],test={t,i:1,e:{isContextLost:()=>false},eb:false,ys(){},wf:"",re:{load:()=>1},
+      Nt:"play",performance:{now:()=>120},No(){},Tf:{submitted:v=>t.push(v)}};
+    vm.runInNewContext(build(staged),test);
+    test.enter();test.enter();
+    assert.deepEqual(t,[120]);
+    assert.equal(test.ready(),false);
+    t.shift();
+    test.animate();
+    assert.equal(test.ready(),true);
+  }
 });
 
 async function samplingHost(cores=4, memory=8, fromPin=false) {
@@ -2532,6 +2556,80 @@ test("parked prefetch waits for the current creator, rearms after the menu and p
   assert(!slot.removed);
 });
 
+test("touch preparation measures graphics separately from the initial transfer and respects device limits",async()=>{
+  for(const [cores,memory,graphics,permit] of [[8,8,240,true],[8,8,1000,false],[6,8,100,false],[8,4,100,false]]){
+    const h=host({preview:true,prepare:true,nextId:()=>"two"});
+    h.api.lineup[1].credit="harbin";
+    h.window.navigator={hardwareConcurrency:cores,deviceMemory:memory,connection:{effectiveType:"4g"}};
+    h.window.matchMedia=h.context.matchMedia=q=>({matches:q.includes("pointer: coarse")});
+    h.window.now=0;
+    h.player.start("one");
+    h.window.now=3100;
+    const ready=await mount(h);
+    h.window.now+=graphics;
+    ready("ready");
+    assert.equal(h.player.canPrime(),permit);
+    h.ui.leave.onclick();
+  }
+});
+
+test("touch standby keeps the game controls and never assumes a desktop layout on promotion",async()=>{
+  for(const credit of ["harbin","hong-kong"]){
+    let slot, phone=true;
+    const h=host({preview:true,prepare:true,nextId:()=>"two"});
+    h.api.lineup[1].credit=credit;
+    if(credit==="hong-kong"){
+      h.api.lineup[1].files=Array(4).fill(["source",blobId]);
+      h.context.btoa=btoa;
+    }
+    h.window.navigator={hardwareConcurrency:8,deviceMemory:8,connection:{effectiveType:"4g"}};
+    h.window.matchMedia=h.context.matchMedia=q=>({matches:q.includes(phone?"pointer: coarse":"pointer: fine")});
+    const create=h.document.createElement;
+    h.screen.before=node=>{slot=node};
+    h.document.createElement=tag=>tag==="div"?{
+      setAttribute(){},append(frame){this.frame=frame},remove(){this.removed=true}
+    }:create(tag);
+    h.window.now=0;
+    h.player.start("one");
+    const ready=await mount(h);
+    for(const request of h.requests.slice(1))request.respond();
+    h.window.now=300;
+    ready("ready");
+    await until(()=>h.timers.size===1,"missing touch reservation");
+    const [mountScene]=h.timers;
+    h.timers.delete(mountScene);
+    mountScene();
+    assert(slot?.inert,credit);
+    if(credit==="harbin")assert.match(slot.frame.srcdoc,/function campusTouch/);
+    phone=false;
+    h.player.visit("two","next");
+    await until(()=>h.screen.frame?.title==="two","did not recover from a pointer change");
+    assert(slot.removed);
+    assert.notEqual(h.screen.frame,slot.frame);
+    assert.equal(h.requests.length,1+h.api.lineup[1].files.length);
+    h.ui.leave.onclick();
+  }
+});
+
+test("Night Patrol preserves the phone layout and all point lights while linking one loop",()=>{
+  const game=lineup.find(g=>g.credit==="hong-kong");
+  const html='<head></head><script type="importmap"></script><script type="module" src="./game.js"></script>';
+  const script="const isTouch=('ontouchstart' in window)||navigator.maxTouchPoints>0;renderer.outputColorSpace=THREE.SRGBColorSpace;";
+  const build=(mobile,src=script)=>page(game,[html,src,"","{}"],"key",origin,true,true,mobile)
+    .split('<script type="module">')[1].split('</script>')[0];
+  assert.match(build(false),/const isTouch=false/);
+  assert.match(build(true),/const isTouch=true/);
+  const point="for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {getPointLightInfo( pointLight );}";
+  const loop="#pragma unroll_loop_start\n\t"+point+"\n\t#pragma unroll_loop_end";
+  const spot=loop.replace("POINT","SPOT");
+  for(const [webgl2,shadows,expected] of [[true,false,"\n\t"+point+"\n\t"],[false,false,loop],[true,true,loop]]){
+    const chunk={lights_fragment_begin:loop+spot};
+    const ctx={renderer:{capabilities:{isWebGL2:webgl2},shadowMap:{enabled:shadows}},THREE:{ShaderChunk:chunk}};
+    vm.runInNewContext(build(true),ctx);
+    assert.equal(chunk.lights_fragment_begin,expected+spot);
+  }
+});
+
 test("a touch prefetch adapts only text while idle and binds a fresh key per visit",async()=>{
   const h=host({preview:true,prepare:true,nextId:()=>"two"});
   h.window.navigator={hardwareConcurrency:8,deviceMemory:4,connection:{effectiveType:"4g"}};
@@ -2620,6 +2718,53 @@ test("pinned switches overlap the download with retirement but never allocate a 
   assert.equal(slots.length,2);
   assert.equal(slots[1].frame.title,"three");
   assert.equal(h.requests.length,3);
+});
+
+test("switching to the phone Cargo entry reports a download despite a cached desktop visit", async () => {
+  const boot = {cargo:true, phone:false, hash:"#world=one"};
+  let timing;
+  const h = host({site:"http://127.0.0.1:8023", preview:true, boot, onReady:(_, t)=>timing=t});
+  h.window.navigator = {connection:{saveData:true}};
+  h.player.start("one");
+  h.requests[0].resolve({ok:false});
+  await until(()=>h.requests.length===2);
+  (await mount(h))("ready");
+  h.player.visit("two","next");
+  (await mount(h))("ready");
+  boot.phone = true;
+  h.player.visit("one","previous");
+  assert.equal(h.requests.at(-1).url,"/_worlds/"+h.api.cargo.phone+".bin");
+  h.requests.at(-1).resolve({ok:false});
+  await until(()=>h.requests.length===5);
+  timing = null;
+  (await mount(h))("ready");
+  assert.equal(timing.path,"cold");
+  h.ui.leave.onclick();
+});
+
+test("a screen change while Cargo downloads does not cache the phone rewrite for Back",async()=>{
+  const h=host({preview:true,prepare:true});
+  h.window.navigator={connection:{saveData:true}};
+  let narrow=false,passes=0;
+  h.context.matchMedia=()=>({matches:narrow});
+  const game=h.api.lineup[0];
+  game.credit="oakland";
+  Object.defineProperty(game,"ref",{get(){passes++;return "a".repeat(40);}});
+  h.player.open("one");
+  narrow=true;
+  const first=await mount(h);
+  first("ready");
+  const before=passes;
+  assert(before>0);
+  h.player.visit("two","start");
+  const second=await mount(h);
+  second("ready");
+  narrow=false;
+  h.player.visit("one","previous");
+  await until(()=>h.screen.frame?.title==="one","cached source missing");
+  assert(passes>before,"desktop must rebuild the document");
+  assert.equal(h.requests.length,2);
+  h.ui.leave.onclick();
 });
 
 test("a manual revisit reuses inert markup and rotates the session key", async () => {
