@@ -75,7 +75,13 @@ test("every reviewed world has a distinct, stable address and an exact GET and H
       }
     }
   }
-  for (const path of ["/", "/catalog.html", "/fake", "/night-patrol/a", "/night-patrol//", "/%6Eight-patrol", "/api/world-health"]) {
+  // A syntactically valid but missing slug may only reach a missing
+  // static file. It must not fall through to the globe or any live route.
+  assert.equal(Travel.sharedId(liveIds,"","/fake"),undefined);
+  const [missing]=matches("/fake","GET").filter(r=>r.dest);
+  assert.equal("/fake".replace(new RegExp("^"+missing.src+"$"),missing.dest),"/fake/index.html");
+  assert(!require("../scripts/link-cards.cjs").pages().some(page=>page.file==="fake/index.html"));
+  for (const path of ["/", "/catalog.html", "/api", "/play/", "/src", "/assets", "/night-patrol/a", "/night-patrol//", "/%6Eight-patrol", "/api/world-health"]) {
     assert.equal(Travel.sharedId(liveIds,"",path),undefined);
     assert(!matches(path,"GET").some(r=>r.dest));
   }

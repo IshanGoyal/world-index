@@ -18,7 +18,7 @@ function publish(path) {
   copyFileSync(path, join(output, path), constants.COPYFILE_EXCL);
 }
 
-for (const path of ["robots.txt", "sitemap.xml", "world.svg", "README.md", "SOURCES.md", "TOUR.md",
+for (const path of ["robots.txt", "llms.txt", "world.svg", "README.md", "SOURCES.md", "TOUR.md",
                     "CHANGELOG.md", "CONTRIBUTING.md"]) publish(path);
 for (const [dir, allowed] of [
   ["src", /^[\w-]+\.(?:css|js)$/],
@@ -41,7 +41,7 @@ publish("play/README.md");
 publish("41197f768bb01252197ed9cd795a4a65.txt");
 
 // Link readers do not need JavaScript, a cookie or a running game.
-const { pages } = require("./link-cards.cjs");
+const { pages, sitemap } = require("./link-cards.cjs");
 const { playerCatalog } = require("./player-catalog.cjs");
 const { home } = require("./opening-hint.cjs");
 const slim = playerCatalog(exportsByPath.get("data/catalog.js"));
@@ -61,7 +61,9 @@ async function finish() {
     mkdirSync(dirname(path),{recursive:true});
     writeFileSync(path,source,{flag:"wx"});
   }
-  for (const {file,html,image} of pages()) {
+  const entries = pages();
+  writeFileSync(join(output,"sitemap.xml"), sitemap(entries), {flag:"wx"});
+  for (const {file,html,image} of entries) {
     assert(lstatSync(join(output,image)).isFile(), "Missing published preview " + image);
     const path=join(output,file);
     mkdirSync(dirname(path),{recursive:true});

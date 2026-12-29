@@ -14,7 +14,8 @@ Add `evidence` with `kind` set to `repo`, `post` or `showcase` and the exact pub
 2. For a new world, choose a unique 12-digit lowercase hexadecimal ID. Add its name, HTTPS launch URL, place, activities in `modes`, a `checked` date and an array of public `sources`. Give the maker credit. Include names that someone might remember in `terms`.
 3. Describe the controls you verified. For example, [Road Zipper](https://github.com/snowmaker/road-zipper) lets players steer by touch. [Bay Pilot](https://github.com/snowmaker/bay-pilot) has shorter phone missions. Mark the first `touch` and the second `limited`. Reserve `desktop` for documented desktop requirements. Omit `phone` when unsure.
 4. A picture is optional. With permission to share it, add a small WebP to `assets/<id>.webp` and its public source to `imageSource`. Without a picture the index shows a location marker.
-5. Run `node tests/index.cjs`. Update the snapshot counts in the tests and README if coverage changed. Explain the difference in the commit.
+5. After adding a listing or a reviewed creator supplement, run `node scripts/world-links.cjs` to save its address in `data/world-slugs.json` and refresh the `sitemap.xml` snapshot. Keep previous aliases reserved. The build generates the static pages and sitemap from the public catalog and eligible creator listings.
+6. Run `node tests/index.cjs`. Update the snapshot counts in the tests and README if coverage changed. Explain the difference in the commit.
 
 ## Keep measurements comparable
 

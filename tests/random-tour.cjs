@@ -138,7 +138,7 @@ test("blocked, corrupted, or stale storage cannot break the lap or expand its ro
 
 function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,touch:touchPool},renewal){
   const profile=typeof coarse==="object"?coarse:null;
-  const location=new URL((renewal?"https://tabtourist.com/":"https://test.example/")+(opener==="globe"?"":opener?"#world="+opener:opener===null?"#directory":"#play"));
+  const location=new URL((renewal?"https://tabtourist.com/":"https://test.example/")+(opener?.path??(opener==="globe"?"":opener?"#world="+opener:opener===null?"#directory":"#play")));
   function node(){
     return {
       value:"",removeAttribute(k){delete this[k];},firstElementChild:{},lastElementChild:{},dataset:{},children:[],events:{},classList:{toggle(){},add(){},remove(){}},
@@ -160,6 +160,7 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   const document={...node(),getElementById:$,body:node(),head:node(),
     createElement(){return {...node(),contentWindow:{},contentDocument:{body:node(),createElement:node}};},
     querySelectorAll:sel=>sel==="[data-scope]"?[{...node(),dataset:{scope:"live"}}]:[],querySelector:()=>node()};
+  if(opener?.path)document.documentElement={dataset:{worldId:opener.id,worldSlug:opener.slug}};
   document.activeElement=document.body;
   const window={...node(),navigator:{webdriver:true},matchMedia:q=>({matches:coarse && q==="(pointer: coarse)"})};
   const requests=[];
@@ -1138,3 +1139,53 @@ test("weekly results restore expired creator routes before a shared link or firs
   }
 });
 
+
+test("a clean creator URL opens the same world as the old hash and keeps Back and Next in-page",async()=>{
+  const picks=vm.runInNewContext(require("../scripts/world-export.cjs").publicFiles().get("src/tour-picks.js")+";TourPicks");
+  const evidence=require("../src/device-passes.js");
+  const id="91d6ec148314", slug="strada";
+  for(const phone of [false,true]){
+    const fixture=shell({id,slug,path:slug+"/?ref=external"},undefined,phone,0,evidence,picks);
+    assert.equal(fixture.$("player").dataset.world,id);
+    assert.equal(fixture.location.href,"https://test.example/strada");
+    assert.equal(fixture.$("directory").hidden,true);
+    await fixture.mounted();
+    fixture.$("liveNext").onclick();
+    const next=fixture.$("player").dataset.world;
+    assert.notEqual(next,id);
+    assert.equal(fixture.location.pathname,"/"+(picks.links[next]||require("../play/travel.js").slugs[next]));
+    assert.equal(fixture.location.hash,"");
+    fixture.$("livePrev").onclick();
+    assert.equal(fixture.$("player").dataset.world,id);
+    assert.equal(fixture.location.pathname,"/strada");
+  }
+});
+
+test("original-only URLs show a single listing without launching a different world",()=>{
+  const picks=require("../src/tour-picks.js"), evidence=require("../src/device-passes.js");
+  for(const [id,slug] of [["a3e543f8f832","manhattan"],["86f7bc25fd5c","mit-simulator-rivka-lipkovitz"]]){
+    const {$,location}=shell({id,slug,path:slug+"/"},undefined,false,0,evidence,picks);
+    assert.equal(location.pathname,"/"+slug);
+    assert.equal($("player").dataset.world,undefined);
+    assert.equal($("directory").hidden,false);
+    assert.equal($("planet").hidden,true);
+    assert.equal($("continueTour").hidden,false);
+    assert.equal($("results").innerHTML.match(/data-world=/g).length,1);
+    assert($("results").innerHTML.includes('data-world="'+id+'"'));
+    assert($("results").innerHTML.includes('rel="noopener noreferrer"'));
+    $("query").value="Madrid";
+    $("query").oninput();
+    assert.equal(location.pathname,"/");
+  }
+});
+
+test("a listing is ready before an unrelated expired creator review returns",()=>{
+  const id="a3e543f8f832", slug="manhattan";
+  const picks=require("../src/tour-picks.js"), evidence=require("../src/device-passes.js");
+  const expired={now:now+40*86400000,data:{version:1,worlds:{}}};
+  const {$,location}=shell({id,slug,path:slug},undefined,false,0,evidence,picks,expired);
+  assert.equal(location.pathname,"/manhattan");
+  assert.equal($("directory").hidden,false);
+  assert($("results").innerHTML.includes('data-world="'+id+'"'));
+  assert.equal($("player").dataset.world,undefined);
+});
