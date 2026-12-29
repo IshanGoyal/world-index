@@ -1,0 +1,36 @@
+name: Check December 29 directory launches
+on:
+  push:
+    branches: ['intake/directory-controls-dec29']
+permissions:
+  contents: read
+jobs:
+  readings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - run: node tests/roam-counts.cjs
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
+        device: [desktop, touch]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Check sandboxed creator launches
+        env:
+          DEVICE: ${{ matrix.device }}
+          SHARD: ${{ matrix.part }}
+          SHARDS: 23
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/roam-controls.cjs
