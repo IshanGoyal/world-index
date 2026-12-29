@@ -18523,6 +18523,48 @@ const catalog = {
       },
       "added": "2026-12-28",
       "checked": "2026-12-28"
+    },
+    {
+      "id": "171fc73a56d6",
+      "url": "https://gptaiacademy.com/experiments/hogwarts-castle/",
+      "terms": [
+        "diegocabezas01",
+        "diegocp01",
+        "Harry Potter",
+        "AI Academy",
+        "Great Hall",
+        "Black Lake",
+        "Three.js",
+        "WebGL 2",
+        "GPT-6.3 Astra Persistent"
+      ],
+      "name": "Hogwarts Castle",
+      "maker": "Diego Cabezas",
+      "place": "Hogwarts",
+      "summary": "Orbit Hogwarts at sunset, step inside the Great Hall or cut through a tower to see its floors.",
+      "controls": "Drag to orbit. Scroll or pinch to zoom. Press G for the Great Hall and R to return to the lake.",
+      "modes": [
+        "Orbit",
+        "Walk",
+        "Explore"
+      ],
+      "post": "https://x.com/diegocabezas01/status/2137533775915725279",
+      "sources": [
+        "https://x.com/diegocabezas01/status/2137533775915725279",
+        "https://github.com/diegocp01/experiments_and_benchmarks",
+        "https://github.com/diegocp01/experiments_and_benchmarks/tree/main/hogwarts-gpt-6.3-astra-persistent",
+        "https://gptaiacademy.com/ai-games"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/diegocabezas01/status/2137533775915725279"
+      },
+      "repo": "https://github.com/diegocp01/experiments_and_benchmarks",
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/diegocabezas01/status/2137533775915725279",
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "phone": "touch"
     }
   ],
   "featured": [

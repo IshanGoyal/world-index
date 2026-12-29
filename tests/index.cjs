@@ -51,8 +51,8 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 212, post: 279, showcase: 39 });
-assert.equal(summary.total, 530);
+assert.deepEqual(summary.byEvidence, { repo: 212, post: 280, showcase: 39 });
+assert.equal(summary.total, 531);
 assert.equal(summary.openSource, 125);
 const licensed = orig.find((w) => w.license);
 for (const override of [
@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 213,
+  phone: 214,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -949,7 +949,7 @@ const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
 assert.equal(geo.places.length, 209);
-assert.equal(geo.unmapped.length, 213);
+assert.equal(geo.unmapped.length, 214);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
@@ -982,9 +982,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "317 of 530 worlds mapped across 209 places");
+assert.equal(elements.mapTotals.textContent, "317 of 531 worlds mapped across 209 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "213 unmapped");
+assert.equal(elements.unplaced.textContent, "214 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -1100,7 +1100,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 64);
+assert.equal(latest.length, 65);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1177,6 +1177,7 @@ for (const [id, status] of [
   ["b6fd8c497a58","2137727191148527654"],
   ["57d6ad0399ab","2137792534906826909"],
   ["a71fea7951ea","2137693749920903670"],
+  ["171fc73a56d6","2137533775915725279"],
   ["912fedae7c5e","2137707171622379788"],
   ["b4b2fe8d7757","2134012526132179212"],
   ["c25f64856258","2136574521075441679"],
@@ -1196,6 +1197,9 @@ for (const q of ["Birdwatching at Pallikaranai Marsh", "First Light", "venkatchm
 
 for (const q of ["One Bowl", "Todd Goldberg", "toddgoldberg", "Amayo", "ramen"])
   assert(run({ q, sort: "relevance" }).rows.some(w => w.id === "d8561311312d"), q);
+
+for (const q of ["Hogwarts Castle", "Diego Cabezas", "diegocabezas01", "Harry Potter"])
+  assert(run({ q, sort: "relevance" }).rows.some(w => w.id === "171fc73a56d6"), q);
 
 // Verify the built public catalog as well as the private review inventory.
 {
@@ -1272,6 +1276,7 @@ for (const q of ["One Bowl", "Todd Goldberg", "toddgoldberg", "Amayo", "ramen"])
     ["b6fd8c497a58",[]],
     ["57d6ad0399ab",[]],
     ["a71fea7951ea",[]],
+    ["171fc73a56d6",[]],
     ["912fedae7c5e",[]],
     ["b4b2fe8d7757",["desktop","touch"]],
     ["960df9af5540",["desktop","touch"]],
