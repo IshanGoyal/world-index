@@ -1,4 +1,4 @@
-name: Confirm in-game actions on desktop and touch
+name: Check court positions and delivery progress on desktop and touch
 on:
   push:
     branches: ['intake/dec28-demolition-to-jiufen']
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4,5]
+        shard: [0,1]
         device: [desktop,touch]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
@@ -24,7 +24,7 @@ jobs:
         env:
           DEVICE: ${{ matrix.device }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: "6"
+          SHARDS: "2"
         run: |
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
           node tests/verify-playable.cjs

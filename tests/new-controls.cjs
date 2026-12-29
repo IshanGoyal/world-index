@@ -1,5 +1,5 @@
 "use strict";
-exports.probe=async(f,game,mobile)=>{
+exports.probe=async(f,game,mobile,capture)=>{
  const page=f.page(),wait=n=>page.waitForTimeout(n),verb=mobile?"Tap":"Click";
  const body=async()=>await f.locator("body").innerText({timeout:24000});
  const log=async(tag)=>console.log("TT_UI",game.id,tag,JSON.stringify(await f.evaluate(()=>[document.body.innerText.trim().slice(0,225),[...document.querySelectorAll("button,[role=button]")].filter(e=>e.offsetWidth).slice(0,18).map(e=>[e.id.slice(0,30),(e.innerText||e.getAttribute("aria-label")||"").slice(0,25)])])));
@@ -14,17 +14,17 @@ exports.probe=async(f,game,mobile)=>{
  await choose(/^not now$/i);
  if(!await choose(/^practice$/i))return;
  await choose(/^next\s*[→›]?$/i);await log("next");
- for(let i=0;i<5;i++){
- if(await visible("canvas")&&/next spot|shoot|warm up/i.test(await body())&&!/select|choose a|choose your/i.test(await body()))break;
- if(!await choose(/^(?:next|play|start|start practice|begin practice|shoot around|practice|select|confirm|tip off|let.s play|continue|go|start game|ready)(?:\s*[→›!])?$/i))break;
- await log("player");
- }
- await wait(9000);await log("court");
- if(!await visible("canvas"))return;
- if(await choose(/^next spot$/i)){await wait(3000);await log("spot");}
+ if(!await choose(/^play ball$/i))return;
+ await wait(12000);await log("court");
+ if(!await visible("canvas")||/pick your player/i.test(await body()))return;
+ await capture();
+ const changed=await choose(/^next spot$/i);
+ if(changed){await wait(3200);await log("spot");}
  if(mobile){const shot=f.getByRole("button",{name:/^(shoot|shot|hold to shoot)$/i}).first();if(await shot.isVisible())await shot.tap({timeout:4200});}
- else {await page.keyboard.down("Space");await wait(720);await page.keyboard.up("Space");}
- await wait(2500);await log("shot");
+ else {await page.keyboard.down("Space");await wait(670);await page.keyboard.up("Space");}
+ await wait(1800);await log("shot");
+ if(changed&&await visible("canvas")&& !/choose a court|pick your player/i.test(await body()))
+ return {action:"Choose Practice, Next and Play Ball, then "+verb.toLowerCase()+" Next spot.",result:"The practice court opened and the player moved to a new shooting position.",controls:"Choose Practice, Next and Play Ball. "+verb+" Next spot to move."};
  }
  if(game.id==="da5b76b72676"){
  await hit("button#play");await wait(3200);
@@ -32,10 +32,14 @@ exports.probe=async(f,game,mobile)=>{
  await hit("button#go"); await wait(5900);await log("run");
  const s=await body();
  if(await visible("#go")||!await visible("canvas"))return;
- if(mobile){await choose(/^跳躍$/);}else await page.keyboard.press("Space");
- await wait(2200);await log("jump");
- if(!await visible("#go")&&/跳躍|×\s*\d|[0-9]\s*(?:m|公尺)/i.test(s)){
- return {action:verb+" Start delivery, then "+verb.toLowerCase()+" Depart on the first tea house mission.",result:"The mission card disappeared and the cat started running uphill with the delivery HUD visible.",controls:mobile?"Tap the two gold buttons to start. Swipe to change lanes or jump.":"Click both gold buttons to start. Use the arrow keys to change lanes."};
+ const distance=async()=>Number((await body()).match(/(\d+)\s*m\b/i)?.[1]);
+ const start=await distance();
+ if(!start||start>99)return;
+ if(!await until(async()=>{const d=await distance();return d>0&&d<start;},45))return;
+ if(mobile){await hit("#jump");}else await page.keyboard.press("Space");
+ await wait(3100);await log("jump");let end=await distance();
+ if(end>0&&end<start&&!await visible("#go")){
+ return {action:verb+" the two gold buttons to start the first delivery.",result:"The cat ran uphill toward the tea house. The distance remaining fell from "+start+" to "+end+" meters.",controls:mobile?"Tap the two gold buttons, then swipe to switch lanes or jump.":"Click the two gold buttons to start the delivery. Use the arrows to switch lanes."};
  }}
  if(game.id==="daae9152e80d"){
  await hit("button#fly");await wait(8500);await log("flying");const mode=async()=>await f.locator("#switch").innerText();

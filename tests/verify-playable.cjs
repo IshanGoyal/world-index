@@ -7,7 +7,7 @@ const {resolveHost,cdns:deps,startChrome}=require("../scripts/capture.cjs");
 const device=process.env.DEVICE,shard=Number(process.env.SHARD||0),shards=Number(process.env.SHARDS||1);
 if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isInteger(shards)||shard<0||shard>=shards)throw Error("Invalid profile");
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
-const batch=require("../review/candidates-dec27.json"), retry={landscape:["b4b2fe8d7757","960df9af5540","daae9152e80d"],vulkan:["daae9152e80d","ca55b6416e9b"]},needed=batch.map(w=>w.id),recovering=false; const queue=["b4b2fe8d7757","960df9af5540","da5b76b72676","daae9152e80d","ca55b6416e9b","22bbb999fca2","c25f64856258","912fedae7c5e"].filter(id=>mobile?!["22bbb999fca2","912fedae7c5e"].includes(id):id!=="c25f64856258").map(id=>batch.find(g=>g.id===id)).filter((_,i)=>i%shards===shard);
+const batch=require("../review/candidates-dec27.json"), retry={landscape:["b4b2fe8d7757","960df9af5540","daae9152e80d"],vulkan:["daae9152e80d","ca55b6416e9b"]},needed=batch.map(w=>w.id),recovering=false; const queue=["b4b2fe8d7757","da5b76b72676"].map(id=>batch.find(g=>g.id===id)).filter((_,i)=>i%shards===shard);
 console.log("TT_BATCH",device,queue.length);
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
@@ -133,11 +133,11 @@ async function measure(browser,game,row,active){
   if(summary.guard){row.guard=true;return;}
   row.canvas=summary.canvas;
   row.elapsedToFrame=Date.now()-start;
-  await page.waitForTimeout(game.id==="22bbb999fca2"?36000:14500);
+  await page.waitForTimeout(12800);
   await cover(page,game.id,"OBS_").catch(()=>{});
   const labels=await f.evaluate(()=>[...document.querySelectorAll("button,[role=button]")].filter(e=>e.offsetWidth).slice(0,30).map(e=>[e.id.slice(0,38), (e.innerText||e.getAttribute("aria-label")||e.title||"").slice(0,42)]));
   console.log("TT_OBS",game.id,JSON.stringify(labels));
-  let evidence=await require("./new-controls.cjs").probe(f,game,mobile).catch(()=>null);
+  let evidence=await require("./new-controls.cjs").probe(f,game,mobile,()=>cover(page,game.id,"BEFORE_").catch(()=>{})).catch(()=>null);
   if(evidence)row.method="specific";
   await cover(page,game.id,"POST_").catch(()=>{});
   if(!evidence&&game.id==="b4b2fe8d7757")evidence=await require("./control-library.cjs").probe(f,game,mobile,{timeout:37000}).catch(()=>null);
