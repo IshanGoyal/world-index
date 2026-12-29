@@ -10,7 +10,7 @@ async function review(i,rules){
  const site=urlFor(input[i][0]),row={i,device};
  const host=await resolveHost(site.hostname);if(!host)return emit("REPORT",{...row,dns:true});
  let browser;for(let pass=0;pass<2&&!browser;pass++)browser=await startChrome([host,...rules]).catch(()=>null);if(!browser)return emit("REPORT",{...row,error:"browser"});
- const limit=setTimeout(()=>{row.expired=true;browser.close().catch(()=>{})},420000);
+ const limit=setTimeout(()=>{row.expired=true;browser.close().catch(()=>{})},330000);
  try{
  const ctx=await browser.newContext({viewport:touch?{width:375,height:690}:{width:640,height:360},isMobile:touch,hasTouch:touch,permissions:[],serviceWorkers:"block",acceptDownloads:false});
  await ctx.routeWebSocket("**/*",s=>s.close());
@@ -51,7 +51,7 @@ async function review(i,rules){
    if(!solo)throw Error("blocked");
  }
  return state};
- const action=async loc=>{await guard();await loc.waitFor({state:"visible",timeout:17000});if(!await loc.evaluate(e=>!e.closest("a,form")&&!e.form&&!e.hasAttribute("form")))throw Error("form");await (touch?loc.tap({timeout:46000}):loc.click({timeout:46000}));};
+ const action=async loc=>{await guard();await loc.waitFor({state:"visible",timeout:17000});if(!await loc.evaluate(e=>!e.closest("a,form")&&!e.form&&!e.hasAttribute("form")))throw Error("form");await (touch?loc.tap({timeout:22000}):loc.click({timeout:22000}));};
  const btn=name=>f.getByRole("button",{name,exact:true}).first();
  const snap=async label=>{
   const s=await f.evaluate(inspect);const t=await text();const clock=Date.now()-start;
@@ -78,14 +78,24 @@ async function review(i,rules){
    if(!await target.isVisible())return false;
    await action(target);await sleep(6800);return true;
  };
- await snap("flight");
- if(await change(/^Be the cat$/i)){
-   await snap("cat");
-   const back=f.getByRole("button",{name:/^(?:be the eagle|fly|back to the eagle|fly again)$/i}).first();
-   if(await back.isVisible()){await action(back);await sleep(5400);await snap("eagle")}
- }else if(await change(/change the hour|^afternoon$/i)){
-   await snap("light");
- }
+ await sleep(34000);if(!await change(/^Be the cat$/i))throw Error("No cat control");
+ const target=async()=>{
+   await guard();
+   const rect=await f.evaluate(()=>{const c=document.querySelector("canvas");if(!c)return null;
+     const x=Math.round(innerWidth*.66),y=Math.round(innerHeight*.62);
+     if(document.elementFromPoint(x,y)!==c)return null;
+     return {x,y}});
+   if(!rect)return false;
+   if(touch)await p.touchscreen.tap(rect.x,rect.y);
+   else {await p.mouse.move(rect.x,rect.y);await p.mouse.down();await sleep(3900);await p.mouse.up()}
+   return true;
+ };
+ await sleep(55000);
+ await snap("courtyard");
+ row.aim=await target();
+ await sleep(25800);
+ await snap("walk");
+ if(!row.aim){row.retry=await target();await sleep(21000);await snap("walkagain")}
  row.end=await text();
  }catch(err){row.error=String(err.message).split("\n")[0].slice(0,110)}
  finally{clearTimeout(limit);await browser.close().catch(()=>{});emit("REPORT",row)}
