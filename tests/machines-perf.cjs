@@ -78,6 +78,93 @@ test("a fully loaded cab keeps its first frame through a native start only once"
 
 test("stalled Oakland textures fall back to a native draw without a late cab repaint",()=>run(undefined,true));
 
+const phoneBay = `(()=>{
+  let n,z,u=false,m=false,N=false,o="home",c=0;
+  const i={},R={},a={has:()=>false};
+  function oe(){return z||(z=(async()=>(n=zm(i,R,()=>{m=!0}),n?(await n.loaded,u?!1:(n.frame(),Xe(0),N=!0,!0)):(ie(),!1)))(),z)}
+  async function ue(job){
+    if(!N&&!await oe())return;
+    events.push("shift "+job);o="play";n.frame();Xe(0);
+  }
+  function Xe(){events.push(o)}
+  function St(){}
+  we("startTouch").onclick=()=>ue(c);
+  a.has("play")?ue(0):requestAnimationFrame(()=>requestAnimationFrame(()=>{z||oe()})),requestAnimationFrame(St)
+})()`;
+const oakland = lineup.find(game=>game.credit==="oakland");
+const phonePage = fixture=>page(oakland,[fixture],"key","https://tour.example",true,true,true);
+
+function reserveBay(){
+  const events=[],frames=[],button={disabled:false};
+  const textures=Promise.withResolvers();
+  let timeout;
+  vm.runInNewContext(phonePage(phoneBay),{
+    events,we:key=>key==="startTouch"?button:null,
+    zm() {
+      events.push("load");
+      return {loaded:events.length===1?textures.promise:Promise.resolve(),frame(){events.push("frame")}};
+    },
+    requestAnimationFrame(fn){frames.push(fn)},
+    setTimeout(fn){timeout=fn},clearTimeout(){timeout=null},
+  });
+  assert(button.disabled);
+  assert.deepEqual(events,[]);
+  return {button,events,textures,paint:frames[0],expire:()=>timeout()};
+}
+
+test("the phone crane warms its home view without starting a shift",async()=>{
+  const {button,events,textures,paint}=reserveBay();
+  const preparing=paint();
+  assert.deepEqual(events,["load"]);
+  assert(button.disabled);
+  textures.resolve();
+  await preparing;
+  assert.deepEqual(events,["load","frame","home"]);
+  assert.equal(button.disabled,false);
+  await button.onclick();
+  assert.deepEqual(events,["load","frame","home","shift 0","frame","play"]);
+});
+
+test("a late phone preview cannot paint over a selected shift",async()=>{
+  for(const started of [true,false]){
+    const {button,events,textures,paint,expire}=reserveBay();
+    const preparing=started && paint();
+    expire();
+    assert.equal(button.disabled,false);
+    const shift=button.onclick();
+    textures.resolve();
+    await (preparing || paint());
+    await shift;
+    assert.deepEqual(events,["load","shift 0","frame","play"]);
+  }
+});
+
+test("a failed phone preload permits a fresh load on Start",async()=>{
+  for (const late of [false,true]) {
+    const {button,events,textures,paint,expire}=reserveBay();
+    const preparing=paint();
+    if(late)expire();
+    textures.reject(Error("Textures unavailable"));
+    await preparing;
+    assert.equal(button.disabled,false);
+    await button.onclick();
+    assert.deepEqual(events,["load","load","shift 0","frame","play"]);
+  }
+});
+
+test("only the reserved touch version forces the phone controls and primes its renderer",()=>{
+  const source=`if(override==='1'||media.matches)return useTouch();
+    if(!document.documentElement.classList.contains("touch")){const {bakes,cabLines,...maps}=desktop}
+    delete window.__berthAssets;`+phoneBay;
+  assert(!phonePage(source).includes("media.matches"));
+  assert(!phonePage(source).includes("...maps"));
+  assert(build("oakland",source).includes("media.matches"));
+  assert(!build("oakland",phoneBay).includes("button.disabled"));
+  assert(!build("oakland",phoneBay,false).includes("button.disabled"));
+  assert(!phonePage(phoneBay.replace("startTouch","changed")).includes("button.disabled"));
+  assert.equal(page({...oakland,ref:"other"},[source],"key","https://tour.example",true,true,true),source);
+});
+
 test("stale Oakland frames take the original draw path",async()=>{
   for (const change of [
     e=>e.flags.dirty(), e=>e.flags.other=true, e=>e.r.width++, e=>e.E.tier="high",
