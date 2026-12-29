@@ -14,13 +14,14 @@ const WorldGlobe = {
     const onLand=(lat,lon)=>pixels[Math.floor((84-lat)*10)*mapWidth+Math.floor(((lon+180)%360+360)%360*10)]>90;
     const limit=24, clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
     const motion=matchMedia("(prefers-reduced-motion: reduce)");
-    let spinning=!motion.matches,dirty=true;
+    const spinRate=.0000525, idleDelay=1000; // radians per ms at 1×, ms since input
+    let spinning=!motion.matches,dirty=true,hoverPointer;
     motion.addEventListener?.("change",()=>{spinning=!motion.matches;});
     let flight,previous,scrollGoal,glide,resumeAt=0,pulse,focus=0;
     const pose=()=>({yaw,pitch,zoom,focus});
     function interrupt(){
       flight=glide=scrollGoal=pulse=null;
-      resumeAt=performance.now()+4000;
+      resumeAt=performance.now()+idleDelay;
     }
     function fly(to){
       interrupt();
@@ -57,7 +58,7 @@ const WorldGlobe = {
         pitch=clamp(pitch+glide.y*215*(1-decay),-Math.PI/2,Math.PI/2);
         glide.x*=decay;glide.y*=decay;
         if(motion.matches || Math.hypot(glide.x,glide.y)<.000025){
-          glide=null;resumeAt=t+4000;
+          glide=null;resumeAt=t+idleDelay;
         }
         dirty=true;
       }
@@ -130,13 +131,17 @@ const WorldGlobe = {
     function draw(t){
       if(panel.hidden)return;
       advance(t);
-      const rotating=t>=resumeAt && !flight && !glide && zoom===1 && spinning && !selected && !drag && !hover;
+      // Keyboard navigation holds the chosen city. Pointer hover only pauses
+      // briefly so a stationary cursor cannot leave the globe stuck.
+      const rotating=spinning && t>=resumeAt && !flight && !glide && !scrollGoal &&
+        !selected && !drag && (!hover || hoverPointer);
       if(!dirty && (!rotating || t-last<15)){
         frame=requestAnimationFrame(draw);
         return;
       }
       dirty=false;
-      if(rotating)yaw-=Math.min(50,t-last)*.000042;
+      // Keep the same screen speed when zoomed in so pins stay easy to hit.
+      if(rotating)yaw-=clamp(t-Math.max(last,resumeAt),0,50)*spinRate/zoom;
       last=t;
       const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch);
       const radius=292*zoom;
@@ -214,6 +219,10 @@ const WorldGlobe = {
           near.count+=place.worlds.length;
         }else visible.push({x,y,place,members:[place],count:place.worlds.length});
       }
+      if(rotating && hoverPointer && hit(hoverPointer)!==hover){
+        highlight(null);
+        canvas.style.cursor="grab";
+      }
       // Arrow keys can select any city within a shared marker.
       const pin=hover && visible.find(p=>p.members.includes(hover));
       for(const {x,y,place,count} of visible){
@@ -263,13 +272,15 @@ const WorldGlobe = {
       pointers.clear();
       select(null);
     }
-    function highlight(place,keyboard=false){
+    function highlight(place,pointer){
+      hoverPointer=place && pointer;
+      if(hoverPointer)resumeAt=performance.now()+idleDelay;
       dirty=true;
       if(!place && !hover && label.hidden && points.length)return;
       hover=place;
       label.hidden=!place && points.length>0;
       const group=visible.find(p=>p.place===place);
-      label.textContent=!keyboard && group?.members.length>1 && zoom<2?
+      label.textContent=pointer && group?.members.length>1 && zoom<2?
         group.members.length+" cities":place?.name || (points.length?"":"No mapped cities");
       if(!points.length){label.style.left="50%";label.style.top="54%";}
     }
@@ -390,7 +401,10 @@ const WorldGlobe = {
       }
       if(e.key.toLowerCase()==="p"){
         e.preventDefault();
-        if(!e.repeat)spinning=!spinning;
+        if(!e.repeat){
+          spinning=!spinning;
+          if(spinning){highlight(null);resumeAt=0;}
+        }
         return;
       }
       if(e.key==="Enter" || e.key===" "){
@@ -404,7 +418,7 @@ const WorldGlobe = {
       const start=hover?points.indexOf(hover):step>0?-1:0;
       const place=points[(start+step+points.length)%points.length];
       yaw=-place.lon*rad;pitch=place.lat*rad;
-      highlight(place,true);
+      highlight(place);
     };
     function gesture(){
       const [a,b]=pointers.values();
@@ -455,7 +469,7 @@ const WorldGlobe = {
                        y:blend(drag.velocity?.y||0,pitch-oldPitch,.003/zoom)};
         drag.time=e.timeStamp;
       }
-      highlight(drag?null:hit(e));
+      highlight(drag?null:hit(e),e);
       canvas.style.cursor=drag?"grabbing":hover?"pointer":"grab";
     };
     function release(e){
@@ -469,7 +483,7 @@ const WorldGlobe = {
       const target=drag.place;
       if(!tap && !motion.matches && e.type==="pointerup" && e.timeStamp-drag.time<80)
         glide=drag.velocity;
-      resumeAt=performance.now()+4000;
+      resumeAt=performance.now()+idleDelay;
       drag=null;
       highlight(null);
       canvas.style.cursor="grab";
@@ -482,7 +496,7 @@ const WorldGlobe = {
       }else activate(selected?null:target,selected?[]:group?.members);
     }
     canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
-    canvas.onpointerleave=()=>highlight(null);
+    canvas.onblur=canvas.onpointerleave=()=>highlight(null);
     function dismiss(){
       select(null);
       canvas.focus({preventScroll:true});
