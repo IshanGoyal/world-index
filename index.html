@@ -81,6 +81,11 @@
     <section id="directory" aria-label="World directory" hidden>
       <section id="planet" aria-label="World globe" hidden>
         <canvas tabindex="0" aria-label="Drag to rotate. Scroll, pinch or use plus and minus to zoom. Press 0 to reset zoom or P to pause and resume rotation. Tap a city or use arrow keys and Enter to play or choose a world."></canvas>
+        <aside id="firstStop" aria-label="Globe controls" hidden>
+          <img src="play/art/runner.png" width="44" height="44" alt="">
+          <p id="globeTip">Drag to rotate. <span class="mouseTip">Scroll to zoom.<br>Click</span><span class="touchTip">Pinch to zoom.<br>Tap</span> a <strong>city</strong> to play.</p>
+          <button type="button" id="dismissGuide" data-icon="x" aria-label="Dismiss tip"></button>
+        </aside>
         <output id="pinLabel" hidden></output>
         <select id="cities" aria-label="Find a city"></select>
         <section id="cityMenu" aria-labelledby="cityName" tabindex="-1" hidden>
