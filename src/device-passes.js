@@ -165,7 +165,28 @@ const DevicePasses = {
     "d8561311312d": "creator",
     "c80d062dc32f": "creator",
     "a392047e1363": "creator",
-    "76adf7d9758a": "creator"
+    "76adf7d9758a": "creator",
+    "fc4b78fb8920": "creator",
+    "c465818e4609": "creator",
+    "0d2d952fc1f9": "creator",
+    "cecccaea3079": "creator",
+    "b23a6d161a3a": "creator",
+    "18370ca6e345": "creator",
+    "80a14c9eb39b": "creator",
+    "bc7c03f3f9d2": "creator",
+    "83e3531ef5eb": "creator",
+    "efa550e6dee2": "creator",
+    "5e3136b32bba": "creator",
+    "47ff09f0442e": "creator",
+    "97dc97e8cff8": "creator",
+    "46b5cdc8ab6b": "creator",
+    "18ea9b967a8a": "creator",
+    "fba2249afa04": "creator",
+    "080edda15132": "creator",
+    "c9926e956290": "creator",
+    "ec6880e188d6": "creator",
+    "01147744a9dc": "creator",
+    "bb792ee24656": "creator"
   },
   "touch": {
     "578a079f09ec": "pin",
@@ -293,7 +314,22 @@ const DevicePasses = {
     "c723a3ec19bf": "creator",
     "a392047e1363": "creator",
     "76adf7d9758a": "creator",
-    "ab6c6cd00659": "creator"
+    "ab6c6cd00659": "creator",
+    "fc4b78fb8920": "creator",
+    "8871cc0e330a": "creator",
+    "0d2d952fc1f9": "creator",
+    "cecccaea3079": "creator",
+    "18370ca6e345": "creator",
+    "bc7c03f3f9d2": "creator",
+    "5e3136b32bba": "creator",
+    "47ff09f0442e": "creator",
+    "46b5cdc8ab6b": "creator",
+    "18ea9b967a8a": "creator",
+    "080edda15132": "creator",
+    "c9926e956290": "creator",
+    "ec6880e188d6": "creator",
+    "01147744a9dc": "creator",
+    "bb792ee24656": "creator"
   }
 };
 if (typeof module!=="undefined" && module.exports) module.exports=DevicePasses;

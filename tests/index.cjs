@@ -51,8 +51,8 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 214, post: 286, showcase: 39, directory: 465 });
-assert.equal(summary.total, 1004);
+assert.deepEqual(summary.byEvidence, { repo: 224, post: 286, showcase: 39, directory: 465 });
+assert.equal(summary.total, 1014);
 assert.equal(summary.openSource, 127);
 const licensed = orig.find((w) => w.license);
 for (const override of [
@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 218,
+  phone: 233,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -948,12 +948,12 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 470);
-assert.equal(geo.unmapped.length, 218);
+assert.equal(geo.places.length, 475);
+assert.equal(geo.unmapped.length, 219);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 4).map((p) => [p.id, p.worlds.length]),
-  [["new-york-city",24],["san-francisco",22],["singapore",11],["mumbai",10]],
+  [["new-york-city",24],["san-francisco",22],["singapore",11],["tokyo",11]],
 );
 assert(geo.unmapped.some((w) => w.name === "CamWalk"));
 assert.equal(new Set([...geo.unmapped, ...geo.places.flatMap((p) => p.worlds)]).size, N);
@@ -978,9 +978,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "786 of 1004 worlds mapped across 470 places");
+assert.equal(elements.mapTotals.textContent, "795 of 1014 worlds mapped across 475 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "218 unmapped");
+assert.equal(elements.unplaced.textContent, "219 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -1096,7 +1096,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 473);
+assert.equal(latest.length, 483);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1300,6 +1300,28 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     ["57d6ad0399ab",[]],
     ["a71fea7951ea",[]],
     ["171fc73a56d6",[]],
+    ["fc4b78fb8920",["desktop","touch"]],
+    ["c465818e4609",["desktop"]],
+    ["8871cc0e330a",["touch"]],
+    ["0d2d952fc1f9",["desktop","touch"]],
+    ["cecccaea3079",["desktop","touch"]],
+    ["b23a6d161a3a",["desktop"]],
+    ["18370ca6e345",["desktop","touch"]],
+    ["80a14c9eb39b",["desktop"]],
+    ["bc7c03f3f9d2",["desktop","touch"]],
+    ["83e3531ef5eb",["desktop"]],
+    ["efa550e6dee2",["desktop"]],
+    ["5e3136b32bba",["desktop","touch"]],
+    ["47ff09f0442e",["desktop","touch"]],
+    ["97dc97e8cff8",["desktop"]],
+    ["46b5cdc8ab6b",["desktop","touch"]],
+    ["18ea9b967a8a",["desktop","touch"]],
+    ["fba2249afa04",["desktop"]],
+    ["080edda15132",["desktop","touch"]],
+    ["c9926e956290",["desktop","touch"]],
+    ["ec6880e188d6",["desktop","touch"]],
+    ["01147744a9dc",["desktop","touch"]],
+    ["bb792ee24656",["desktop","touch"]],
     ["9ddbbce140a7",[]],
     ["c308d009fc00",[]],
     ["a392047e1363",["desktop","touch"]],
