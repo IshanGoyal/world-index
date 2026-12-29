@@ -94,21 +94,28 @@ test("private blob round trip uses conditional updates and fails closed on inval
   bytes=Buffer.from("broken");
   await assert.rejects(store.load(sdk));
 });
-test("one private pairing, authenticated submissions, expiry, safe retries and public status",async()=>{
+test("one private pairing, authenticated submissions, expiry, safe retries and private reads",async()=>{
   const key="a".repeat(64),expiry=now+60000,nonce="b".repeat(64);
   const code=createHmac("sha256",key).update("pair:"+expiry).digest("hex");
   let state=initial(),writes=0,time=now,broken=false;
   const api=handler({configured:()=>true,daily:async()=>({}),load:async()=>({state:structuredClone(state)}),
     save:async s=>{if(broken)throw Error("conflict");state=s;writes++;}},expiry+"."+key,()=>time);
-  const call=async(auth,body,method="POST")=>{
-    const res={setHeader(){},end(s){this.data=JSON.parse(s);}};
-    await api({method,url:"/api/grok-views?status=1",headers:{
+  const call=async(auth,body,method="POST",query="")=>{
+    const res={setHeader(){},end(s){this.data=s?JSON.parse(s):{};}};
+    await api({method,url:"/api/grok-views"+query,headers:{
       authorization:"Bearer "+auth,"content-type":"application/json"},body},res);
     return {code:res.statusCode,...res.data};
   };
   const pair={action:"pair",nonce};
   assert.equal((await call("ignored",pair)).code,401);
+  assert.equal((await call(code,null,"GET")).targets.length,targets().size);
+  for(const query of ["?setup=1","?status=1","?missing=1"])
+    assert.equal((await call(code,null,"GET",query)).code,404);
   const {token}=await call(code,pair);
+  assert.equal((await call(code,null,"GET")).code,404);
+  assert.equal((await call(token,null,"GET","?setup=1")).code,404);
+  assert.equal((await call(token,null,"HEAD")).code,200);
+  assert.equal((await call(token,null,"GET")).targets.length,targets().size);
   assert.equal(typeof token,"string");
   assert.equal((await call(code,pair)).token,token);
   assert.equal((await call(code,{...pair,nonce:"f".repeat(64)})).code,409);
@@ -122,7 +129,7 @@ test("one private pairing, authenticated submissions, expiry, safe retries and p
   assert.equal((await call(token,sample)).accepted,1);
   assert.equal((await call(token,sample)).accepted,0);
   assert.equal(writes,2);
-  const status=await call(null,null,"GET");
+  const status=await call(token,null,"GET","?status=1");
   assert.equal(status.paired,true);
   assert.equal(status.intervalMinutes,1440);
   assert.equal(status.fresh,1);
@@ -142,9 +149,13 @@ test("a daily sample repeats for a second observation before rotating to cover t
   }
   assert.equal(seen.size,targets().size);
 });
-test("daily fallback skips only recent bot posts and resumes after missed runs",async()=>{
+test("daily fallback skips only recently published readings and resumes after missed runs",async()=>{
   const {collect,coverage}=require("../scripts/x-daily.cjs");
-  const fake=async()=>Response.json({enabled:true,paired:true,targets:[{post,last:now}]});
+  const fake=async(url,opts)=>{
+    assert.equal(url,"https://tabtourist.com/api/x-views");
+    assert.equal(opts.credentials,"omit");
+    return Response.json({abc123abc123:{post,at:now,total:105,day:null}});
+  };
   const rows=[{post_url:"https://x.com/creator/status/"+post,world_id:"abc123abc123"}];
   const prior={abc123abc123:{post,at:now-day,total:100,day:null}};
   const opts={clock:()=>now,pause:async()=>{},fetchCount:async()=>105};
@@ -173,9 +184,13 @@ test("a daily baseline survives rollover for a later, closer Grok reading",()=>{
 });
 
 test("discovery uses only active worlds with no eligible X post and cannot change the ranking list",async()=>{
-  const api=handler({},undefined);
+  const nonce="1".repeat(64),key="2".repeat(64);
+  const mac=value=>createHmac("sha256",key).update(value).digest("hex");
+  const state={...initial(),owner:mac("owner:"+nonce)};
+  const api=handler({configured:()=>true,load:async()=>({state})},now+"."+key,()=>now);
   const res={setHeader(){},end(text){this.body=JSON.parse(text);}};
-  await api({method:"GET",url:"/api/grok-views?missing=1"},res);
+  const headers={authorization:"Bearer "+nonce+"."+mac("write:"+nonce)};
+  await api({method:"GET",url:"/api/grok-views?missing=1",headers},res);
   assert.equal(res.statusCode,200);
   const {total,worlds}=res.body,picks=require("../src/tour-picks.js");
   const tracked=new Set([...targets().values()].flatMap(t=>t.worlds.map(w=>w.id)));
@@ -192,12 +207,24 @@ test("discovery uses only active worlds with no eligible X post and cannot chang
   }
 });
 
-test("setup prompts one daily routine and no quarter-hour runs",async()=>{
-  const api=handler({},undefined);
-  const res={setHeader(){},end(s){this.body=s;}};
-  await api({method:"GET",url:"/api/grok-views?setup=1"},res);
-  const message=decodeURIComponent(res.body.match(/prompt\?text=([^"]+)/)[1]);
-  assert.match(message,/daily at 23:21 UTC/);
-  assert.ok(message.length<=1000);
-  assert.doesNotMatch(res.body,/every 15 minutes|quarter hour/i);
+test("no setup page, public manifest, status or discovery queue",async()=>{
+  const key="a".repeat(64);
+  let reads=0;
+  const api=handler({configured:()=>true,load:async()=>{reads++;throw Error();}},
+    (now+60000)+"."+key,()=>now);
+  for(const method of ["GET","HEAD"]){
+    for(const query of ["","?setup=1","?setup","?%73etup=1","?status=1","?missing=1",
+      "?setup=0&status=1&missing=1","?token="+key]){
+      for(const authorization of [undefined,"Bearer "+key,"Bearer "+key+"."+key]){
+        const headers={};
+        const res={setHeader(k,v){headers[k]=v;},end(body){this.body=body;}};
+        await api({method,url:"/api/grok-views"+query,headers:{authorization}},res);
+        assert.equal(res.statusCode,404);
+        assert.equal(res.body,undefined);
+        assert.equal(headers["Cache-Control"],"private, no-store");
+        assert.equal(headers["Vercel-CDN-Cache-Control"],"no-store");
+      }
+    }
+  }
+  assert.equal(reads,0);
 });
