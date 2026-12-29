@@ -130,6 +130,46 @@ function element() {
   };
 }
 
+test("published credits preserve exact approval bytes and device-specific renewals",async()=>{
+  const {publicFiles,retired}=require("../scripts/world-export.cjs");
+  const {hash,roster}=require("../scripts/renew.cjs");
+  const files=publicFiles(), nodes={};
+  const now=Math.max(...approvals.map(a=>validity(a).expires));
+  const {shipped,credits}=require("node:vm").runInNewContext([
+    files.get("src/tour-picks.js"),files.get("src/hosted-list.js"),read("src/hosted.js"),
+    "({shipped:HostedPlayer,credits:TourPicks.credits})"
+  ].join("\n"),{
+    URL,TextEncoder,crypto:require("node:crypto").webcrypto,Date:class extends Date{static now(){return now;}},
+    location:{hostname:own},window:element(),document:{...element(),getElementById:id=>nodes[id]??=element()}
+  });
+  const reviewed=approvals.filter(a=>!retired.has(a.id));
+  assert.equal(shipped.approvals.length,reviewed.length);
+  const rows=[];
+  shipped.extend(rows,now,true);
+  for(const [i,a] of reviewed.entries())assert.equal(hash(shipped.approvals[i]),hash(a),a.name);
+  const reviews=roster();
+  const row=rows.find(w=>w.modelSource && w.creatorPosts?.length && reviews.get(w.id)?.desktop && reviews.get(w.id).touch);
+  assert(row,"expected a published supplement with both model and creator attribution");
+  const {id}=row, approval=reviewed.find(a=>a.id===id);
+  const check=reviews.get(id);
+  Object.assign(credits[id],{id:"a".repeat(12),name:"Changed",maker:"Other",phone:"desktop",
+    url:"https://changed.test/",hostedUrl:"https://changed.test/",repo:"changed",status:"blocked",
+    unconfirmed:true,interstitial:true,landscape:true,touchControls:"Changed controls"});
+  const altered=[];
+  shipped.extend(altered,now,true);
+  assert.deepEqual(altered,rows,"credits cannot supply identity, device or launch fields");
+  let touch=false;
+  const player=shipped.create(new Map([[id,row]]),pins,{touch:()=>touch});
+  const renew=digest=>player.renew({version:1,worlds:{[id]:{hash:digest,desktop:now}}});
+  assert(!player.has(id));
+  await renew(hash({...approval,supplement:row}));
+  assert(!player.has(id),"rendered metadata cannot authorize a renewal");
+  await renew(check.hash);
+  assert(player.has(id));
+  touch=true;
+  assert(!player.has(id));
+});
+
 test("at most one anonymous origin hint survives eligibility and data preferences", t=>{
   const game=approvals[0], {checked,expires}=validity(game);
   let now=checked;

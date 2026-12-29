@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 240" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#834664"/><stop offset="1" stop-color="#2b2349"/>
+    </linearGradient>
+    <pattern id="windows" width="12" height="17" patternUnits="userSpaceOnUse">
+      <path fill="#eda476" d="M4 2h5v8H4Z"/>
+      <path fill="#45284d" d="M2 10h9v3H2Z"/>
+    </pattern>
+    <g id="block">
+      <path fill="#3b2c54" d="M0 0h94v102H0ZM-5-5h104v7H-5Zm8-4h74v4H3Zm9-7h5v8h-5Zm49-4h5v12h-5Z"/>
+      <path fill="url(#windows)" opacity=".8" d="M0 8h92v59H0Z"/>
+      <path fill="#241e40" d="M0 29h94v3H0ZM0 62h94v6H0Z"/>
+    </g>
+  </defs>
+  <path fill="#ffd6b5" opacity=".4" d="M143 71l124-7 35-5 52 7 54 6Zm315-14 52-5 36-8 34 9 138 4zm305-9 171-7 23-9 46 11 83 5Z"/>
+  <path fill="#9f607f" d="M0 81l61-17 122 47 52-8 80 21 102-24 156 36 54-13 78 7 103-28 41 4 37-17 42 11 135-43 137 9v152H0Z"/>
+  <path fill="#7c466c" d="M0 111h83V70h26v19h120v37h76v-18h58v18h47v15h68v-13h28v-20h16v-8h7V87h2v13h8v10h12v31h76v-14h32v-6h20v16h38v-6h20v-10h19v-12h35v22h50V88h94V62h100v29h165v131H0Z"/>
+  <!-- The stepped crown of the Telefónica building -->
+  <path fill="url(#stone)" d="M327 195V77h14V63h8V49h9V28h8V18h7V5h3v13h8v10h7v21h9v14h8v14h14v118Z"/>
+  <path fill="url(#windows)" d="M340 79h66v86h-66zm16-25h36v16h-36Z"/>
+  <circle cx="375" cy="40" r="8" fill="#fed8a0"/>
+  <path fill="none" stroke="#74394f" stroke-width="2" d="M375 34v6l5 2"/>
+  <path fill="#ffc283" d="M387 28h4v21h-4zm10 21h3v14h-3zm8 14h3v14h-3zm13 14h4v90h-4Z"/>
+  <!-- Gran Vía -->
+  <g>
+    <use xlink:href="#block" transform="translate(164 103)"/>
+    <use xlink:href="#block" transform="translate(259 129)"/>
+    <use xlink:href="#block" transform="translate(421 129) scale(.84)"/>
+    <use xlink:href="#block" transform="translate(505 151) scale(.74)"/>
+    <use xlink:href="#block" transform="translate(650 149) scale(.7)"/>
+    <use xlink:href="#block" transform="translate(715 136) scale(.8)"/>
+    <use xlink:href="#block" transform="translate(845 120)"/>
+    <use xlink:href="#block" transform="translate(932 102)"/>
+  </g>
+  <path fill="url(#stone)" d="M756 195V96h6Q760 60 797 53Q834 60 832 96h6v99Z"/>
+  <path fill="#231f41" d="M760 94Q761 57 797 51Q834 57 834 94Zm29-39v-6h7l-1-7q-17-5-12-21l14 13 12-7-9 14v8h5v6Z"/>
+  <path stroke="#ffc48b" fill="none" stroke-width="2" d="M768 92q3-29 27-38-13 12-13 38m21 0q2-25-6-38"/>
+  <path fill="#fab680" d="M752 95h90v4h-90zm5 29h80v4h-80zm7-22h4v18h-4zm14 0h4v18h-4zm15 0h4v18h-4zm15 0h4v18h-4zm15 0h4v18h-4Z"/>
+  <path fill="url(#windows)" d="M761 133h72v43h-72Z"/>
+  <path fill="#201d40" d="M0 71h88v51h118v30h71v11h114v10h56v10h119v-12h82v9h73v-6h118v-21h94v-13h88V83h96V68h83v172H0Z"/>
+  <path fill="#141931" d="M0 120h139v45h79v13h116v18h116v15h230v-9h142v-24h121v-16h72v-32h80v-18h105v128H0Z"/>
+</svg>

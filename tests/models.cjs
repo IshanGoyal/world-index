@@ -58,13 +58,17 @@ test("browser and Node agree on every credited world and retain its project sour
 test("creator additions receive reviewed credits only at export",()=>{
   const approved=require("../src/hosted-list.js");
   const credits=require("../tracking/hosted-models.json");
-  const js=require("../scripts/world-export.cjs").publicFiles().get("src/hosted-list.js");
-  const shipped=runInNewContext(js+";HostedList");
+  const files=require("../scripts/world-export.cjs").publicFiles();
+  const player=runInNewContext([files.get("src/tour-picks.js"),files.get("src/hosted-list.js"),
+    readFileSync(require.resolve("../src/hosted.js"),"utf8"),"HostedPlayer"].join("\n"),{URL});
+  const shipped=[];
+  player.extend(shipped,Math.max(...player.approvals.map(a=>player.validity(a).checked)),true);
   for(const [id,credit] of Object.entries(credits)){
-    const w=shipped.find(row=>row.id===id)?.supplement;
+    const w=shipped.find(row=>row.id===id);
     assert(w && M.label(w),id);
     assert.equal(w.url,credit.url);
     assert.equal(M.source(w),credit.source);
     assert.equal(approved.find(row=>row.id===id).supplement.modelSource,undefined);
+    assert.equal(player.approvals.find(row=>row.id===id).supplement.modelSource,undefined);
   }
 });

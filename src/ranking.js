@@ -93,6 +93,9 @@ const WorldRanking = {
       }
       pending=true;
       try{
+        // Reopening List or returning to the tab during an outage shouldn't
+        // retry both the endpoint and its fallback on every gesture.
+        if(live)nextRead=now+15000;
         // The bundled snapshot covers static development and first load during
         // an outage. Never replace a live reading with the older bundled file.
         const paths=live?["/api/x-views"]:["/data/x-views.json"];

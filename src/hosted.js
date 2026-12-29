@@ -89,7 +89,14 @@ const HostedPlayer = (() => {
           (w.repo||null)!==a.repo || w.maker!==a.maker ||
           ids.has(w.id) || urls.has(w.url) || (w.repo && repos.has(w.repo)) || titles.has(title(w))) continue;
       remember(w);
-      worlds.push({...w});
+      // Enrich only the rendered copy. The approval and all launch, device
+      // and identity fields must remain exactly as the verifier saw them.
+      const row={...w};
+      const credit=typeof TourPicks!=="undefined" && TourPicks.credits?.[w.id];
+      if(credit)for(const key of ["creatorPosts","model","modelSource","sources"]){
+        if(Object.hasOwn(credit,key))row[key]=credit[key];
+      }
+      worlds.push(row);
     }
   }
 

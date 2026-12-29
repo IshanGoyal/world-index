@@ -37,6 +37,7 @@
   </article>
   <dialog id="player" aria-label="Tab Tourist player">
     <header>
+      <span class="passage" aria-hidden="true"><span id="glint"></span></span>
       <button id="leave" aria-controls="planet" aria-label="Tab Tourist home">
         <span class="brandArt"><img src="play/art/brand.webp" alt="Tab Tourist" width="660" height="134"></span>
       </button>
@@ -59,7 +60,6 @@
     <main>
       <div id="screen"></div>
       <section id="loading" aria-live="polite">
-        <span class="journey" aria-hidden="true"><span class="hopper"><img src="play/art/runner.png" width="78" height="78" alt=""></span></span>
         <h1 id="liveTitle"></h1>
         <p id="liveMaker" hidden></p>
         <p id="loadText"></p>
@@ -67,11 +67,45 @@
         <a id="loadOriginal" target="_blank" rel="noopener noreferrer">Open original <span data-icon="out"></span></a>
         <span id="liveCount" hidden></span>
       </section>
+      <div id="journey" class="journey" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="skyline">
+          <svg class="valley" viewBox="0 0 1200 240" preserveAspectRatio="none">
+            <path fill="#ffdfbb" opacity=".35" d="M73 82l117-12 63 6 90 5Zm332-22 155-10 74 9zm338 18 142-8 104 7Z"/>
+            <path fill="#865880" d="M0 69l69 13 92-41 70 39 94-10 133 47 53-12 94 26 40-10 44 9 146-38 67-33 27 10 135-26 136 30v147H0Z"/>
+            <path fill="#584470" d="M0 71l168 14 93 31 88-8 154 41 175-6 85-13 35-11 33 4 95-15 85-47 189-45v197H0Z"/>
+            <path fill="#35325b" d="M0 114l99-20 175 43 89-1 90 20 153 24 137-21 131-43 95 8 66-8 63-30 102 14v132H0Z"/>
+            <path fill="#1c2145" d="M0 88q126 53 193 46t233 46l163 37 183-38 200-30 228-60v151H0Z"/>
+          </svg>
+        </div>
+        <div class="ridge"></div>
+        <svg class="traveller" viewBox="0 0 120 110" fill="none">
+          <ellipse class="shadow" cx="60" cy="103" rx="37" ry="4" fill="#070c1d"/>
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <g class="step rear" stroke="#f5ab38">
+              <path d="M49 63 Q48 78 39 92" stroke-width="11"/>
+              <path d="M37 96 Q39 91 47 91" stroke-width="13"/>
+            </g>
+            <g class="step" stroke="#ffe066">
+              <path d="M69 63 Q71 78 69 92" stroke-width="11"/>
+              <path d="M68 96 Q73 92 81 93" stroke-width="13"/>
+            </g>
+          </g>
+          <g class="folder">
+            <path fill="#af79df" d="M22 25Q24 14 35 14L53 13Q59 13 62 19L66 25L96 23Q109 23 107 37L103 60Q102 70 91 71L26 77Q11 78 14 64Z"/>
+            <path fill="#e0b2ff" d="M22 22Q24 11 35 11L53 10Q59 10 62 16L66 22L96 20Q109 20 107 34L103 57Q102 67 91 68L26 74Q11 75 14 61Z"/>
+            <path stroke="#ffe9ed" stroke-width="2.5" stroke-linecap="round" d="M67 23L96 21Q108 21 106 34L104 47"/>
+            <g class="eyes" fill="#140f24" transform="skewX(-6)">
+              <ellipse cx="77" cy="42" rx="6" ry="10"/>
+              <ellipse cx="95" cy="41" rx="6" ry="10"/>
+            </g>
+          </g>
+        </svg>
+      </div>
       <dialog id="hosted">
         <div id="hostedScreen"></div>
         <button id="hostedLoader" hidden aria-label="Show world while it loads">
-          <span class="journey" aria-hidden="true"><span class="hopper"><img src="play/art/runner.png" width="78" height="78" alt=""></span></span>
-          <span class="reveal">Show world</span>
+          <span class="reveal"><img src="play/art/runner.png" width="38" height="38" alt="">Show world</span>
         </button>
         <section id="hostedRecovery" aria-label="World unavailable" hidden>
           <p id="hostedStatus" role="status"></p>

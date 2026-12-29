@@ -1146,6 +1146,37 @@ test("history skips paused worlds while explicit retries can recover them and di
   assert(!h.requests.some((request) => request.url.includes("/sample/one/")));
 });
 
+test("the directory suspends only ready pins and never wakes an outgoing scene", async () => {
+  const h = host({ preview: true, onScene() {} });
+  h.player.start("one");
+  const send = await mount(h);
+  const frame = h.screen.frame, messages = [];
+  frame.contentWindow.postMessage = data => messages.push(data.action);
+  h.player.setBrowsing(true);
+  assert.deepEqual(messages, []);
+  assert([...h.timers].some(t => t.delayMs === 90000), "keep graphics deadline during startup");
+  send("ready");
+  h.player.setBrowsing(true);
+  h.player.capture();
+  h.player.focus();
+  assert.notEqual(h.document.activeElement, frame);
+  assert.deepEqual(messages, ["suspend", "capture"]);
+  assert.equal(h.timers.size, 0);
+  h.player.setBrowsing(false);
+  h.player.setBrowsing(false);
+  h.player.focus();
+  assert.equal(h.document.activeElement, frame);
+  assert.equal(h.screen.frame, frame);
+  assert.equal(h.requests.length, 1);
+  h.player.setBrowsing(true);
+  h.player.setBrowsing(false, false);
+  h.player.visit("two", "start");
+  const next = await mount(h);
+  next("ready");
+  assert.deepEqual(messages, ["suspend", "capture", "resume", "suspend"]);
+  assert.equal(h.document.activeElement, h.screen.frame);
+});
+
 test("a smaller viewport drops the staged desktop but reuses verified files", async () => {
   const changes = [];
   const h = host({preview:true, prepare:true, onChange:(w,action,primed)=>changes.push([w.id,primed])});
@@ -2161,6 +2192,76 @@ test("distant signs fill progressively after play while near signs appear immedi
   assert.deepEqual([...api.shown],[0,145,170,180,200,240]);
   api.frame();
   assert.equal(api.shown.at(-1),260);
+});
+
+test("browsing parks animation tickets, preserving activation, cancellation and optional capture", () => {
+  const script = page({start:"go"}, [documentHTML], "k", origin, true, true)
+    .match(/<script>([\s\S]*?)<\/script>/)[1];
+  const frames = new Map(), listeners = new Set(), posted = [], draws = [];
+  let ticket = 0, load;
+  const canvas = {width:400, height:225, hasAttribute:()=>true, getClientRects:()=>[1]};
+  const pixels = new Uint8ClampedArray(400 * 225 * 4).fill(100);
+  for (let i = 3; i < pixels.length; i += 4) pixels[i] = 255;
+  const scope = {
+    document:{
+      addEventListener(){}, querySelectorAll: selector => selector === "canvas" ? [canvas] : [],
+      activeElement:canvas,
+      createElement:() => ({
+        getContext:() => ({drawImage(){}, getImageData:() => ({data:pixels})}),
+        toDataURL:() => "data:image/webp;base64," + "a".repeat(1900),
+      }),
+      getElementById:id=>id==="go" ? {getClientRects:()=>[1],click(){}} : {hidden:true},
+    },
+    requestAnimationFrame(fn){frames.set(++ticket, fn); return ticket;},
+    cancelAnimationFrame(id){frames.delete(id);},
+    parent:{postMessage:m => posted.push(m.action)},
+    addEventListener(type, fn) {
+      if (type === "message") listeners.add(fn);
+      if (type === "load") load = fn;
+    },
+    removeEventListener(type, fn){listeners.delete(fn);},
+  };
+  scope.window = scope;
+  const send = (action, overrides = {}) => {
+    for (const fn of listeners) fn({source:scope.parent, origin, data:{key:"k", action}, ...overrides});
+  };
+  const flush = t => {for (const [id, fn] of [...frames]) if (frames.delete(id)) fn(t);};
+  vm.runInNewContext(script, scope);
+  load();
+  send("resume");
+  flush(0);
+  assert.deepEqual(posted, ["primed"], "resume cannot activate a staged title");
+  send("activate");
+  send("suspend");
+  flush(16);
+  assert.deepEqual(posted, ["primed", "ready"], "suspend cannot delay readiness");
+  const first = scope.requestAnimationFrame(() => draws.push("cancelled"));
+  scope.requestAnimationFrame(() => draws.push("before"));
+  send("suspend", {source:{}});
+  send("suspend", {origin:"https://elsewhere.example"});
+  send("suspend", {data:{key:"wrong", action:"suspend"}});
+  assert.equal(frames.size, 2);
+  send("suspend");
+  send("suspend");
+  scope.cancelAnimationFrame(first);
+  const other = scope.requestAnimationFrame(() => draws.push("cancelled"));
+  scope.requestAnimationFrame(() => draws.push("during"));
+  assert.equal(frames.size, 0, "no polling while browsing");
+  send("capture");
+  flush(2000);
+  assert.deepEqual(posted, ["primed", "ready", "scene"]);
+  assert.deepEqual(draws, []);
+  send("resume");
+  send("resume");
+  scope.cancelAnimationFrame(other);
+  assert.equal(frames.size, 2);
+  flush(6000);
+  assert.deepEqual(draws, ["before", "during"]);
+  scope.requestAnimationFrame(() => draws.push("retired"));
+  send("suspend");
+  send("retire");
+  send("resume");
+  assert.equal(frames.size, 0);
 });
 
 for(const profile of ["hardware","sw","stalled","error"]) {

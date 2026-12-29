@@ -252,7 +252,9 @@ const LiveTour = (() => {
     const send = (action) => parent.postMessage({ key, action }, origin);
     // A primed scene stops at its own Start control. Never simulate a click,
     // start its audio or leave its render loop spinning before it is selected.
-    let promote, retired = false, onPlayable, yieldingUntil = 0;
+    let promote, retired = false, onPlayable, setBrowsing, yieldingUntil = 0;
+    // An explicit canvas snapshot may be requested while the game is asleep.
+    const captureFrame = window.requestAnimationFrame?.bind(window) ?? globalThis.requestAnimationFrame;
     if (preview) {
       const audio = new Set();
       if (window.AudioContext) {
@@ -268,8 +270,11 @@ const LiveTour = (() => {
         };
       }
       window.addEventListener("message", e => {
-        if (e.source !== parent || (origin !== "*" && e.origin !== origin) ||
-            e.data?.key !== key || e.data.action !== "retire") return;
+        if (retired || e.source !== parent || (origin !== "*" && e.origin !== origin) ||
+            e.data?.key !== key) return;
+        if (e.data.action === "suspend") return setBrowsing?.(true);
+        if (e.data.action === "resume") return setBrowsing?.(false);
+        if (e.data.action !== "retire") return;
         // The old frame will never be reactivated. Stop queuing render work
         // while the new frame takes focus and the host schedules removal.
         retired = true;
@@ -308,6 +313,9 @@ const LiveTour = (() => {
           } catch {}
         }
         contexts.clear();
+        // Only a playable frame may sleep. Loading, standby fences and
+        // activation all need their regular animation callbacks.
+        setBrowsing = pauseFrames;
       };
       function blocked(t) {
         if (yieldingUntil && t < yieldingUntil) return true;
@@ -354,6 +362,17 @@ const LiveTour = (() => {
         if (task?.handle != null) cancel(task.handle);
         queued.delete(ticket);
       };
+      function pauseFrames(value) {
+        if (paused === value) return;
+        paused = value;
+        for (const [ticket, task] of queued) {
+          if (!paused) schedule(ticket, task.fn);
+          else if (task.handle != null) {
+            cancel(task.handle);
+            task.handle = null;
+          }
+        }
+      }
       // A selected standby can still be loading or waiting for an enabled
       // title button. Latch activation now, without starting until the title
       // is ready. Once paused, the same authenticated message resumes it.
@@ -367,8 +386,7 @@ const LiveTour = (() => {
       }
       if (staged) window.addEventListener("message", activate);
       promote = begin => {
-        paused = true;
-        for (const task of queued.values()) if (task.handle != null) cancel(task.handle);
+        pauseFrames(true);
         if (canvas?.getContext === observe) canvas.getContext = getContext;
         // Drawing can just enqueue shader compilation and rasterization.
         // Poll WebGL2 fences without blocking the current game's renderer.
@@ -390,10 +408,9 @@ const LiveTour = (() => {
           else send("primed");
         }
         resume = () => {
-          paused = false;
           for (const [gl, sync] of pending) gl.deleteSync(sync);
           pending.clear();
-          for (const [ticket, task] of queued) schedule(ticket, task.fn);
+          pauseFrames(false);
           begin();
         };
         prepared();
@@ -567,6 +584,7 @@ const LiveTour = (() => {
       let pending = false;
       function capture(attempt = 0) {
         pending = false;
+        if (retired) return;
         try {
           const source = [...document.querySelectorAll("canvas")].filter(c =>
             c.width >= 200 && c.height >= 100 && c.getClientRects().length)
@@ -590,7 +608,7 @@ const LiveTour = (() => {
             if (value>125) light++;
           }
           if (filled<950 || dark<25 || light<50) {
-            if (attempt<1) requestAnimationFrame(()=>capture(attempt+1));
+            if (attempt<1) captureFrame(()=>capture(attempt+1));
             return;
           }
           const photo=out.toDataURL("image/webp",.82);
@@ -599,10 +617,10 @@ const LiveTour = (() => {
         } catch { /* Optional, including when readable WebGL pixels are unavailable. */ }
       }
       window.addEventListener("message",e=>{
-        if (pending || e.source!==parent || (origin!=="*" && e.origin!==origin) ||
+        if (!captureFrame || pending || e.source!==parent || (origin!=="*" && e.origin!==origin) ||
             e.data?.key!==key || e.data.action!=="capture") return;
         pending=true;
-        requestAnimationFrame(()=>capture());
+        captureFrame(()=>capture());
       });
     }
   }
@@ -1583,7 +1601,8 @@ const LiveTour = (() => {
     let screen = $("screen");
     let openerMemory = "", pendingOpener;
     const history = [];
-    const canFocus = () => !preview || options.canFocus?.() !== false;
+    let browsing = false;
+    const canFocus = () => !preview || (!browsing && options.canFocus?.() !== false);
     const focus = () => {
       // A just-mounted frame can still be on about:blank before the relay
       // exists. Keep Escape and Tab in the shell until the ready handshake.
@@ -1934,6 +1953,12 @@ const LiveTour = (() => {
     function capture() {
       if (preview && active?.ready && options.onScene) post(active, "capture");
     }
+    function setBrowsing(open, resume = true) {
+      if (!preview || browsing === open) return;
+      browsing = open;
+      // Going directly to another world leaves the outgoing game asleep.
+      if (active?.ready && (open || resume)) post(active, open ? "suspend" : "resume");
+    }
     function activate(session, job) {
       // Reparenting a live iframe reloads it. Change the slot identity in
       // place, keeping the verified document and its unique message key.
@@ -2077,7 +2102,7 @@ const LiveTour = (() => {
       rememberVisit(game.id);
       $("loading").hidden = false;
       $("loading").classList.add("waiting");
-      $("loadText").textContent = navigation === "previous" ? "Retracing our steps…" : "Packing our tiny bags…";
+      $("loadText").textContent = "Loading";
       $("retry").hidden = true;
       if (!reuse) focus();
       if (upcoming?.game !== game) cancelWarmup();
@@ -2115,13 +2140,6 @@ const LiveTour = (() => {
         // fetching the game. The player stays responsive during both phases.
         clearTimeout(session.timer);
         session.mounted = now();
-        $("loadText").textContent = {
-          madrid: "Buckling up…",
-          oakland: "Calling the tugboats…",
-          harbin: "Tying our shoelaces…",
-          "san-francisco": "Hard hats on…",
-          "hong-kong": "Lighting the neon…",
-        }[game.credit] || "Off we go…";
         session.timer = setTimeout(() => {
           if (active === session && !session.outcome)
             fail("graphics_timeout", "Graphics took too long to start.");
@@ -2295,6 +2313,7 @@ const LiveTour = (() => {
           finish("ready");
           clearTimeout(active.timer);
           active.ready = true;
+          if (browsing) post(active, "suspend");
           prepareFrom = now();
           lastReadyMs = active.timing.total;
           $("loading").hidden = true;
@@ -2349,7 +2368,7 @@ const LiveTour = (() => {
       options.onRoster?.();
     });
     return {
-      start, park, visit,
+      start, park, visit, setBrowsing,
       canPrime,
       prepare() {
         if (parked && !parkRequested) {

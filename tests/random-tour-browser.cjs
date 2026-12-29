@@ -500,6 +500,66 @@ async function run(browser, mobile, mirror) {
   } finally { await context.close(); }
 }
 
+// Hold the first download, then release it through the normal frame relay.
+// The landscape must never own input or delay the switch to a ready frame.
+async function checkPassage(browser,mobile) {
+  const context=await browser.newContext({
+    isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",reducedMotion:"no-preference",
+    viewport:mobile?{width:320,height:568}:{width:1280,height:800},
+  });
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  try {
+    await isolate(context,false);
+    const page=await context.newPage();
+    page.setDefaultTimeout(8000);
+    // Fix the review date in the shell without replacing the frame's RAF.
+    await page.addInitScript(now=>{if(self===top)Date.now=()=>now;},snapshot);
+    await page.route("**/_worlds/*.bin",async route=>{await gate;await route.fallback();});
+    const pin=pins[0], world=catalog.find(w=>w.id===pin.id);
+    await page.goto(origin+"/#world="+pin.id,{waitUntil:"domcontentloaded"});
+    const scene=page.locator("#journey");
+    await scene.waitFor();
+    assert.equal(await scene.getAttribute("data-title"),world.name);
+    assert.equal(await scene.getAttribute("data-place"),world.place);
+    assert.equal(await scene.evaluate(el=>getComputedStyle(el).pointerEvents),"none");
+    assert(await scene.evaluate(el=>el.getAnimations({subtree:true}).some(a=>a.animationName==="stride")));
+    await page.emulateMedia({reducedMotion:"reduce"});
+    assert.equal(await scene.evaluate(el=>el.getAnimations({subtree:true}).length),0);
+    assert(await scene.isVisible());
+    await page.emulateMedia({reducedMotion:"no-preference"});
+    release();
+    await page.locator("#loading").waitFor({state:"hidden"});
+    await scene.waitFor({state:"hidden"});
+    assert(await page.locator("#screen iframe").isVisible());
+    // Run an actual loop inside the pinned fixture. Opening the menu must
+    // stop its callbacks and keep this same document alive for Resume.
+    const pinFrame=await (await page.locator("#screen iframe").elementHandle()).contentFrame();
+    await pinFrame.evaluate(()=>{
+      window.draws=0;
+      requestAnimationFrame(function tick(){
+        window.draws++;
+        requestAnimationFrame(tick);
+      });
+      addEventListener("message",e=>{
+        if(e.source===parent && e.data?.action==="suspend")window.pausedAt=window.draws;
+      });
+    });
+    await pinFrame.waitForFunction(()=>window.draws>=2);
+    const press=selector=>mobile?page.tap(selector):page.click(selector);
+    await press("#leave");
+    await pinFrame.waitForFunction(()=>window.pausedAt>0,null,{polling:25});
+    await press("#listView");
+    await press("#atlas");
+    assert(await pinFrame.evaluate(()=>window.draws===window.pausedAt));
+    await press("#tourView");
+    await pinFrame.waitForFunction(()=>window.draws>window.pausedAt);
+  } finally {
+    release();
+    await context.close();
+  }
+}
+
 // Hold back one subresource in an isolated creator fixture. The game can
 // already accept input while load is pending. It must get the device first.
 async function checkForeground(browser) {
@@ -534,7 +594,9 @@ async function checkForeground(browser) {
     });
     await page.route(url,route=>route.fulfill({contentType:"text/html",
       body:'<button>Play</button><img src="'+delayed+'"><script>'+
-        'document.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();document.querySelector("button").textContent="Captured";}}</script>'}));
+        'const play=document.querySelector("button");'+
+        'play.onclick=e=>{if(e.isTrusted)play.textContent="Playing"};'+
+        'document.onkeydown=e=>{if(e.key==="Tab" && play.textContent==="Playing"){e.preventDefault();play.textContent="Captured";}}</script>'}));
     await page.goto(origin+"/#world="+guest.id,{waitUntil:"domcontentloaded"});
     const button=page.frameLocator("#hostedScreen iframe").frameLocator("iframe").getByRole("button");
     const loader=page.locator("#hostedLoader");
@@ -543,6 +605,14 @@ async function checkForeground(browser) {
     // The creator is playable while the test image remains in flight.
     // A visitor should not have to dismiss the loading animation first.
     await loader.waitFor({state:"hidden",timeout:1500});
+    assert.equal(await page.locator("#hostedScreen iframe").evaluate(frame=>getComputedStyle(frame).colorScheme),"light");
+    assert(await page.locator("#journey").isVisible());
+    // On a cold software renderer the button can have a layout box while
+    // clicks still hit the enclosing iframe. Click the first painted content
+    // with the unrelated image still blocked and require a trusted response.
+    await button.waitFor();
+    await page.frame({url}).waitForFunction(()=>
+      performance.getEntriesByName("first-contentful-paint","paint").length>0);
     await button.click();
     await keyboardInput(page,"press","Tab",guest.id);
     await button.filter({hasText:"Captured"}).waitFor();
@@ -552,6 +622,8 @@ async function checkForeground(browser) {
     assert.deepEqual(files,[],"speculative pin competed with a loading creator");
     await page.locator("#leave").click();
     await page.locator("#planet canvas").waitFor();
+    assert(await page.locator("#journey").evaluate(el=>
+      el.getAnimations({subtree:true}).every(a=>a.playState!=="running")));
     release();
     await page.locator('#hostedScreen[aria-busy="false"]').waitFor({state:"attached"});
     assert.deepEqual(files,[],"directory opening caused preparation");
@@ -569,11 +641,13 @@ async function checkForeground(browser) {
     },pins[0].id);
     assert.equal(await page.evaluate(()=>performance.getEntriesByName("world-ready").at(-1).detail.path),"primed");
     assert(await standby.evaluate(el=>el===document.querySelector("#screen iframe")),"discarded a primed game");
+    assert(await page.locator("#journey").isHidden(),"covered a promoted game");
     await standby.dispose();
     assert.equal(await page.locator("#hostedScreen iframe").count(),0);
     await page.locator("#livePrev").click();
     await button.waitFor();
     assert.equal(await current(),guest.id);
+    assert(await page.locator("#journey").evaluate(el=>el.classList.contains("backward")));
     assert.equal(await page.locator("#hostedScreen iframe").count(),1);
     console.log("Foreground priority, resume, captured Tab, promotion and Back passed");
   } finally {
@@ -608,7 +682,7 @@ async function main() {
   // out of the shared SwiftShader process used for timed switches and WebGL.
   if(!mode)for(const mobile of [false,true]){
     const browser=await chromium.launch({...options,args:["--disable-accelerated-2d-canvas"]});
-    try{await checkRelease(browser,mobile);}
+    try{await checkPassage(browser,mobile);await checkRelease(browser,mobile);}
     finally{await browser.close();}
   }
   const browser = await chromium.launch({...options,args:["--use-angle=swiftshader"]});

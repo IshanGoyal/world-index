@@ -13,7 +13,7 @@ const html=home(readFileSync("index.html","utf8"),slim);
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const now=Math.max(...rows.filter(r=>r.origin).map(r=>r.checked));
 
-function run({touch=false,hidden=false,location={},nav={},time=now,saved=null,sample=0}={}) {
+function run({touch=false,hidden=false,location={},nav={},time=now,saved=null,sample=0,globe=false}={}) {
   const links=[],writes=[];
   const openerKey="tab-tourist.shuffle.v1."+(touch?"touch":"desktop");
   const window={navigator:nav,matchMedia:()=>({matches:touch}),
@@ -23,6 +23,7 @@ function run({touch=false,hidden=false,location={},nav={},time=now,saved=null,sa
     window,document,Date:{now:()=>time},Math:Object.assign(Object.create(Math),{random:()=>sample})});
   if(location.hash==="")assert.equal(hint,undefined,"the globe must not draw a world");
   assert.deepEqual(writes,[]);
+  if(globe)assert.deepEqual(links.shift(),{type:"link",rel:"preload",as:"image",href:"/assets/continents.svg"});
   assert.equal(links.length,Number(!!hint?.link));
   if(hint)assert.equal(hint.sample,sample);
   if(hint?.link){
@@ -34,6 +35,15 @@ function run({touch=false,hidden=false,location={},nav={},time=now,saved=null,sa
   }
   return hint?.link?.href;
 }
+
+test("only the homepage preloads the globe, without predicting a trip",()=>{
+  for(const pathname of ["/","/index.html"]){
+    for(const touch of [true,false])run({location:{pathname,hash:""},globe:true,touch});
+  }
+  for(const location of [{hash:"",pathname:"/night-patrol"},{hash:"",protocol:"file:"},{hash:"#directory"},{hash:"#open=abc"}]){
+    assert.equal(run({location}),undefined);
+  }
+});
 
 test("the direct tour predicts exactly one reviewed origin in draw order without consuming the draw",()=>{
   assert.match(html,/url\("\/play\/art\/bay-evening.webp"\)/);
@@ -62,7 +72,7 @@ test("the direct tour predicts exactly one reviewed origin in draw order without
 });
 
 test("skip early connections on direct links, privacy signals, constrained networks and stale reviews",()=>{
-  for(const location of [{hash:""},{origin:"https://preview.example.com"},{pathname:"/night-patrol"},
+  for(const location of [{origin:"https://preview.example.com"},{pathname:"/night-patrol"},
       {hash:"#world=123"},{hash:"#play&world=123"},{hash:"#new"},{hash:"#index"}])assert.equal(run({location}),undefined);
   for(const nav of [{webdriver:true},{doNotTrack:"1"},{globalPrivacyControl:true},{onLine:false},
       {connection:{saveData:true}},{connection:{effectiveType:"3g"}}])assert.equal(run({nav}),undefined);

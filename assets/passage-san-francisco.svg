@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 240" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="bay" x2="0" y2="1">
+      <stop stop-color="#d48da0"/><stop offset="1" stop-color="#33335e"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#a74452"/><stop offset="1" stop-color="#43274e"/>
+    </linearGradient>
+    <g id="tower">
+      <path fill="url(#steel)" fill-rule="evenodd" d="M-15 149v-9h3L-9 0h5v5h8V0h5l3 140h3v9ZM-4 10h8v14h-8ZM-4 29h8v16h-8ZM-4 51h8v17h-8ZM-5 74h10v17H-5ZM-5 98h10v17H-5ZM-6 123H6v17H-6Z"/>
+      <path stroke="#fa9470" stroke-width="2" d="M9 0l3 140M-4 0l-1 118"/>
+      <path stroke="#ffc48b" stroke-width="3" d="M-9 0h5M4 0h5"/>
+    </g>
+    <pattern id="wires" patternUnits="userSpaceOnUse" width="9" height="120">
+      <path stroke="#79394e" stroke-width=".85" d="M1 0v120"/>
+    </pattern>
+    <pattern id="lights" width="27" height="17" patternUnits="userSpaceOnUse">
+      <path fill="#ffdcab" d="M4 5h2v2H4zm14 0h5v2h-5zm-7 7h2v2h-2z"/>
+    </pattern>
+  </defs>
+  <g fill="#fff5d5" opacity=".3">
+    <path d="M59 68q36-4 79-4 34-14 77-2l86 6ZM663 86l92-4 31-6 47 5 91 5Z"/>
+    <path d="M550 40l61-4 24-4 59 5 46 3Zm300 14 132-9 71 7Z" opacity=".55"/>
+  </g>
+  <path fill="#775582" opacity=".44" d="M0 77l89 15 41-5 128 44 50-12 116 23 59-9 90 22 117-22 46 3 89-28 33-3 47-23 89 5 67-24 139-26v154H0Z"/>
+  <path fill="#6c517d" d="M0 108l83-9 103 15 78 36 121-8 50 20 145 2 93-8 99-19 40 4 42-13 29 2 131-20 78-41 108 3v108H0Z"/>
+  <path fill="url(#bay)" d="M0 169h1200v71H0Z"/>
+  <path fill="#ffcea0" opacity=".82" d="M690 171h88l-86 2zm-48 5h85l-38 1zm64 3h90l-65 2zm-38 6h89l-29 2zM415 172h52l-43 2zm18 9h56l-72 2z"/>
+  <path fill="#343360" d="M658 170l32-19 31-2v-7h21v-8h9v7h18v-13h7v-6h6v17h7v-12h10v-12h4v-9h5v7h3v14h9v-31h8v-6h5v6h4v27h10l11-65 10 61h8v-16h15v-20h9V91h6v12h5v24h8V87q6-41 17 0v39h7v-15h16v8h9V93h20v30h15v-18h26v-6h13v13h20v-10h39V72h50v14h79v91Z"/>
+  <path fill="url(#lights)" d="M774 161v-22h5v22zm18-36h14v28h-14zm55 2h13v19h-13zm18-19h15v30h-15zm26-19h13v44h-13zm52 12h14v24h-14z"/>
+  <g fill="url(#wires)" stroke="#733449" stroke-width="2.5">
+    <path d="M51 144Q132 98 212 59Q300 167 398 26Q498 152 696 148L51 143Z"/>
+    <path fill="#39284d" stroke="none" d="M0 142l700 3v5L0 151Z"/>
+    <path fill="none" stroke="#ed8366" stroke-width="1.8" d="M0 142l690 3"/>
+  </g>
+  <use xlink:href="#tower" transform="translate(212 53) scale(.8 .82)"/>
+  <use xlink:href="#tower" transform="translate(398 20)"/>
+  <path fill="#24234a" d="M0 120l107 18 69 23 51 2 38 17 72 15 67 9 207 1 116-12 79-22 64-7 77-32 75-12 73-30 105-5v155H0Z"/>
+  <path fill="#151c38" d="M0 136l76 16 103 13 87 26 121 20 373-5 98-17 55-29 88-3 72-20 127-29v132H0Z"/>
+</svg>

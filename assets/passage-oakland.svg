@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 240" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="bay" x2="0" y2="1">
+      <stop stop-color="#b080aa"/><stop offset="1" stop-color="#29345b"/>
+    </linearGradient>
+    <g id="crane">
+      <path stroke="currentColor" fill="none" stroke-width="2" d="M-60-97l45-53 129 53m-158 0 36-49 74 49M93-96v39M87-96v39"/>
+      <path fill="currentColor" d="M-59-101h179v8H-59ZM-34-94l13-58h12L9-94H1l-15-49-13 49ZM-54 0l15-96h10l-2 18H8L7-96h10L34 0H22L10-62h-43L-43 0ZM-49-27h76v6h-76ZM-61-114h40v13h-40ZM84-91h12v9H84ZM80-58h20v6H80Z"/>
+      <path fill="#f8ac91" d="M-59-111h9v6h-9Zm13 0h9v6h-9ZM19-101h101v2H19Zm-40-51h12v3h-12Z"/>
+    </g>
+    <g id="ship">
+      <path fill="#343154" d="M-149-19H0v-7h62v7h69l-12 24h-248ZM35-25v-48h2v48ZM88-20v-29h2v29Z"/>
+      <path fill="#48416a" d="M16-30v-31h35v31ZM11-62h45v8H11Z"/>
+      <path stroke="#ffcc88" stroke-width="3" stroke-dasharray="6 3" d="M14-59h41M24-41h21M-132-12h212"/>
+      <path fill="#964961" d="M-118-21v-15h32v15Zm39 0v-32h34v32Zm37 0v-15h32v15Zm112 0v-15h29v15ZM-128 1h249v5h-244Z"/>
+      <path fill="#52598a" d="M-118-38v-15h32v15Zm40 0v-15h33v15Zm35 0v-15h32v15Zm77 17v-13h33v13Z"/>
+    </g>
+  </defs>
+  <path fill="#fbe2dc" opacity=".4" d="M165 60l37-5 65-2 35-8 93 10 187 5Zm464 25 134-9 33-10 76 9 95 2 122 9ZM489 28l156-6 84 6Z"/>
+  <path fill="#856190" d="M0 79l86-10 64 16 96-14 75 27 44-4 199 41 94-13 87-19 52-3 25-14 32 9 29-10 44 15 121-40 152 21v121H0Z"/>
+  <path fill="#565280" d="M0 132l93-35 110 36 56-22 52 14 61-6 158 31 120-7 99-16 57-7 106 13 56-22 71-4 161-34v126H0Z"/>
+  <path fill="#444270" d="M387 174v-27h47v11h25v-14h34v-19h9v-6h12v5h7v24h10v-12h16v-25h13v29h16v-11h29v22h58v-15h14v12h80v-18h52v11h203v53H382Z"/>
+  <path fill="url(#bay)" d="M0 163h1200v77H0Z"/>
+  <g color="#484066">
+    <use xlink:href="#crane" transform="translate(282 163) scale(.76)"/>
+    <use xlink:href="#crane" transform="translate(965 164) scale(-.7 .7)"/>
+    <use xlink:href="#crane" transform="translate(1040 165) scale(-.82 .82)"/>
+  </g>
+  <g color="#29294d">
+    <use xlink:href="#crane" transform="translate(147 172) scale(1.12)"/>
+    <use xlink:href="#crane" transform="translate(383 172)"/>
+    <use xlink:href="#crane" transform="translate(833 178) scale(-.77 .77)"/>
+  </g>
+  <use xlink:href="#ship" x="709" y="172"/>
+  <path fill="#212342" d="M0 158h89v-18h60v24h88v-13h69v18h177v12H0Zm800 12h70v-32h91v12h81v-17h158v49H800Z"/>
+  <path fill="#f9b695" d="M215 184h271l-83 3zm225-16h154l-71 2zm89 9h57l-38 2zm116 8h163l-81 2zm171 5h240l-131 3Z"/>
+  <path fill="#171f3d" d="M0 172l238 13 151 28h372l268-29 171-18v74H0Z"/>
+</svg>
