@@ -1,4 +1,4 @@
-name: Review interactive scenes on desktop and touch
+name: Confirm in-game actions on desktop and touch
 on:
   push:
     branches: ['intake/dec28-demolition-to-jiufen']
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4]
+        shard: [0,1,2,3,4,5]
         device: [desktop,touch]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
@@ -20,33 +20,11 @@ jobs:
       - name: Prepare isolated control checks
         run: |
           npm install --prefix "$RUNNER_TEMP/driver" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-      - name: Check public game metadata
-        if: matrix.shard == 0 && matrix.device == 'desktop'
-        run: |
-          node - <<'JS'
-          const call=async(method,params)=>{
-            const response=await fetch("https://astra-games.ycombinator.com/mcp/public",{method:"POST",redirect:"error",signal:AbortSignal.timeout(12000),headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
-            const raw=await response.text();return JSON.parse(raw.startsWith("{")?raw:raw.split("\n").find(l=>l.startsWith("data:")).slice(5)).result;};
-          (async()=>{
-            const schema=(await call("tools/list",{})).tools.find(t=>t.name==="list_games").inputSchema.properties;
-            let args={},q=["query","search","q"].find(k=>schema[k]);if(q)args[q]="Kailasa";else if(schema.sort?.enum?.includes("new"))args.sort="new";
-            console.log("TT_FIELDS",JSON.stringify(Object.keys(schema)));
-            for(let i=0;i<10;i++){
-             const m=await call("tools/call",{name:"list_games",arguments:args});
-             const d=m.structuredContent||JSON.parse(m.content[0].text);
-             const entries=d.games||d.items||d.results||d;
-             if(!Array.isArray(entries))break;
-             const g=entries.find(row=>/janagouda|Kailasa/i.test(JSON.stringify(row)));
-             if(g){console.log("TT_GAME",JSON.stringify(g).slice(0,900));break}
-             if(!d.next_cursor||q)break;args.cursor=d.next_cursor;
-            }
-          })().catch(e=>console.log("TT_FETCH",e.name));
-          JS
       - name: Test unverified devices in the player sandbox
         env:
           DEVICE: ${{ matrix.device }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: "5"
+          SHARDS: "6"
         run: |
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
           node tests/verify-playable.cjs

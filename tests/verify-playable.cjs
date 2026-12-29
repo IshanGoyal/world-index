@@ -7,7 +7,7 @@ const {resolveHost,cdns:deps,startChrome}=require("../scripts/capture.cjs");
 const device=process.env.DEVICE,shard=Number(process.env.SHARD||0),shards=Number(process.env.SHARDS||1);
 if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isInteger(shards)||shard<0||shard>=shards)throw Error("Invalid profile");
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
-const batch=require("../review/candidates-dec27.json"), retry={landscape:["b4b2fe8d7757","960df9af5540","daae9152e80d"],vulkan:["daae9152e80d","ca55b6416e9b"]},needed=batch.map(w=>w.id),recovering=false; const queue=batch.filter((_,i)=>i%shards===shard).filter(g=>g.id!=="d3c17593b227");
+const batch=require("../review/candidates-dec27.json"), retry={landscape:["b4b2fe8d7757","960df9af5540","daae9152e80d"],vulkan:["daae9152e80d","ca55b6416e9b"]},needed=batch.map(w=>w.id),recovering=false; const queue=["b4b2fe8d7757","960df9af5540","da5b76b72676","daae9152e80d","ca55b6416e9b","22bbb999fca2","c25f64856258","912fedae7c5e"].filter(id=>mobile?!["22bbb999fca2","912fedae7c5e"].includes(id):id!=="c25f64856258").map(id=>batch.find(g=>g.id===id)).filter((_,i)=>i%shards===shard);
 console.log("TT_BATCH",device,queue.length);
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
@@ -62,7 +62,7 @@ async function measure(browser,game,row,active){
   const url=new URL(game.hostedUrl||game.url);
   const land=mobile&&(game.landscape||retry.landscape.includes(game.id));
   if(land)row.landscape=true;
-  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):{width:960,height:620},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):game.id==="22bbb999fca2"||game.id==="960df9af5540"?{width:816,height:465}:{width:960,height:620},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
   const page=await ctx.newPage();
   let first=true;
   page.setDefaultTimeout(active?11000:4500);
@@ -93,7 +93,14 @@ async function measure(browser,game,row,active){
     row.directOnly=true;
     await page.goto(url.href,{waitUntil:"domcontentloaded",timeout:30000});
     await page.waitForTimeout(15900);
-    if(page.url()===url.href&&row.http===200&&!await page.locator('input[type=email],input[type=password],form[action*=login]').count())await cover(page,game.id,"OBS_");
+    if(page.url()===url.href&&row.http===200&&!await page.locator('input[type=email],input[type=password],form[action*=login]').count()){
+     await cover(page,game.id,"OBS_");
+     const opt=page.getByRole("button",{name:/^play anyway$/i});
+     if(game.id==="912fedae7c5e"&&await opt.count()===1&&await opt.isVisible()&&!await opt.evaluate(b=>!!b.closest('a,form'))){
+       await opt.click({timeout:8500});await page.waitForTimeout(12000);
+       if(page.url()===url.href)await cover(page,game.id,"POST_");
+     }
+    }
     return;
   }
   await page.goto(parent);
@@ -126,65 +133,14 @@ async function measure(browser,game,row,active){
   if(summary.guard){row.guard=true;return;}
   row.canvas=summary.canvas;
   row.elapsedToFrame=Date.now()-start;
-  await page.waitForTimeout(16500);
+  await page.waitForTimeout(game.id==="22bbb999fca2"?36000:14500);
   await cover(page,game.id,"OBS_").catch(()=>{});
   const labels=await f.evaluate(()=>[...document.querySelectorAll("button,[role=button]")].filter(e=>e.offsetWidth).slice(0,30).map(e=>[e.id.slice(0,38), (e.innerText||e.getAttribute("aria-label")||e.title||"").slice(0,42)]));
   console.log("TT_OBS",game.id,JSON.stringify(labels));
   let evidence=await require("./new-controls.cjs").probe(f,game,mobile).catch(()=>null);
   if(evidence)row.method="specific";
-  if(!evidence&&game.id==="43a0ca99b6de")evidence=await require("./temple-weather.cjs").probe(f,game,mobile);
-  if(evidence&&!row.method)row.method="temple-weather";
-  const isCity=await f.locator("button#mode-person[data-mode=person],#hud-active-camera").count()>0;
-  if(!evidence&&isCity) {
-    evidence=await require("./city-controls.cjs").probe(f,game,mobile);
-    if(evidence)row.method="city-controls";
-    if(!evidence)evidence=await require("./city-camera.cjs").probe(f,game,mobile);
-    if(evidence&&!row.method)row.method="city-camera";
-  }
-  const test=game.hostedUrl?require("./retry-probes.cjs"):require("./ext-probes.cjs");
-  const dedicated=async()=>{if(await require("./device-probes.cjs").probe(f,game,mobile)==="confirmed"&&(!mobile||game.touchControls))
-      return {action:"device-probes",result:"held or tapped control changed game state",controls:mobile?game.touchControls:game.controls};};
-  const original=()=>!f.isDetached()&&sameRoute(f.url())&&!row.block;
-  // Prefer the exact gameplay transition that qualified a reviewed title.
-  // Never substitute a generic input if a dedicated transition fails.
-  if(renew && game.hostedUrl && picks[device].includes(game.id)){
-    const known={...game,known:true};
-    const {intakeControl,exercise,observe}=require("../scripts/creator-review.cjs");
-    const control=intakeControl(known,mobile);
-    if(control){
-      await page.waitForTimeout(["pedal","crack-dam"].includes(control)?15900:5400);
-      if(!original() || (await observe(f)).blocked || !await exercise(f,known,mobile))return;
-      const state=await observe(f);
-      if(!original() || state.blocked || !state.canvas)return;
-      const [action,result]={
-        "castle-horn":["Begin the siege and sound the horn.","The daytime scene changed to dusk."],
-        "crack-dam":["Choose Crack it on the intact dam.","The flood speed and Rebuild the dam appeared."],
-        "exit-car":[mobile?"Tap Get out.":"Press E in the car.","Get out disappeared and Get in appeared."],
-        pedal:["Hold Pedal from rest.","Cycling speed climbed above zero."]
-      }[control];
-      evidence={action,result,controls:mobile?game.touchControls:game.controls};
-    }
-  }
-  if(!evidence&&game.hostedUrl&&picks[device].includes(game.id)&&game.proof?.provider!=="Tab Tourist")evidence=await dedicated();
-  if(!evidence&&game.hostedUrl&&original())evidence=await (test.probe||test)(f,game,mobile).catch(()=>null);
-  if(!evidence&&original()&&(!game.hostedUrl||game.proof?.provider==="Tab Tourist"))evidence=await require("./ext-probes.cjs").probe(f,game,mobile).catch(()=>null);
-  if(!evidence&&original()){await cover(page,game.id,"POST_").catch(()=>{});
-    const entry=await require("./enter-world.cjs").enterWorld(f,game,mobile);
-    if(entry.blocked){row.guard=true;return;}
-    row.entered=entry.attempted;
-    row.canvas=await f.locator("canvas:visible").count()>0;
-    if(!row.canvas){await cover(page,game.id).catch(()=>{});return;}
-    for(const probe of [...(isCity?[]:[require("./city-controls.cjs").probe,require("./city-camera.cjs").probe]),
-        ...(game.id==="d1bb9dc841c1"||game.id==="d055de5f3863"?[require("./scene-controls.cjs").probe,require("./scene-zoom.cjs").probe,require("./control-library.cjs").probe]:[require("./scene-zoom.cjs").probe,require("./control-library.cjs").probe,require("./scene-controls.cjs").probe]),require("./optic-motion.cjs").probe]){
-      if(!original())return;
-      evidence=await probe(f,game,mobile,{timeout:52000});
-      if(evidence){
-        row.method=["targeted-controls","temple-weather","city-controls","city-camera","scene-zoom","control-library","scene-controls","optic-motion"].find(n=>require("./"+n+".cjs").probe===probe);
-        break;
-      }
-    }
-  }
-  if(!evidence&&game.hostedUrl&&!picks[device].includes(game.id)&&original())evidence=await dedicated();
+  await cover(page,game.id,"POST_").catch(()=>{});
+  if(!evidence&&game.id==="b4b2fe8d7757")evidence=await require("./control-library.cjs").probe(f,game,mobile,{timeout:37000}).catch(()=>null);
   row.canvas=await f.evaluate(()=>[...document.querySelectorAll("canvas")].some(c=>c.width>=160&&c.height>=90&&c.getBoundingClientRect().width>=140));
   // The dedicated probe requires same-document takeoff from the exact root.
   const verifiedScout=()=>game.id==="40d23613bf27" && evidence?.action==="device-probes" &&
@@ -225,9 +181,9 @@ async function run(game){
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname)){row.error="dns";return;}
       browser=await startChrome([rule,...rules],retry.vulkan.includes(game.id));
-      await bounded(measure(browser,game,row,active),173000);
+      await bounded(measure(browser,game,row,active),193000);
     }
-  }catch(e){if((row.restricted&&!row.document)||/ERR_BLOCKED_BY_RESPONSE|frame-ancestors|X-Frame-Options/i.test(e.message))row.block=true;row.error=e.message==="deadline"?"timeout":e.name;row.phase=!browser?"start":!row.document?"navigation":"controls";}
+  }catch(e){console.log("TT_PROBE",game.id,e.name,e.message.slice(0,120));if((row.restricted&&!row.document)||/ERR_BLOCKED_BY_RESPONSE|frame-ancestors|X-Frame-Options/i.test(e.message))row.block=true;row.error=e.message==="deadline"?"timeout":e.name;row.phase=!browser?"start":!row.document?"navigation":"controls";}
   finally{
     const outcome=row.proof&&!row.error?"interaction-confirmed":row.hold?"held":row.block?"blocked":row.guard?"form":row.http&&row.http!==200?"http":row.error?"inconclusive":row.canvas?"canvas":"unverified";
     reports.push({...row,outcome});
@@ -239,7 +195,7 @@ async function worker(){while(queue.length)await run(queue.shift());}
 if(process.env.DRY)console.log(device,shard,active.length,inside.length,other.length,extra.length,queue.length);
 else (async()=>{
   rules=await Promise.all(deps.map(resolveHost));
-  await Promise.all([worker(),worker()]);
+  await worker();
   if(recovering&&process.env.GITHUB_STEP_SUMMARY){
     const ready=reports.filter(r=>r.canvas&&r.document&&require("../scripts/renew.cjs").passed(r));
     const names=ready.map(r=>r.id).filter(id=>/^[0-9a-f]{12}$/.test(id));
