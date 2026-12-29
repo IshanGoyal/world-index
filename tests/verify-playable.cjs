@@ -9,8 +9,10 @@ if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isIn
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
 const inside=games.filter(g=>g.hostedUrl&&!picks.arcade.includes(g.id)).sort((a,b)=>validity(a).expires-validity(b).expires);
 const active=inside.filter(g=>picks[device].includes(g.id));
-const {targets,needed}=renew?{targets:[],needed:[]}:require("../review/queue-dec27.json");
-const extra=renew?[]:require("../review/candidates-dec27.json");
+const queueData=renew?{targets:[],needed:[]}:require("../review/queue-dec27.json");
+const targets=require("../scripts/review-gaps.cjs").targets(queueData),needed=queueData.needed;
+const extra=renew?[]:require("../review/candidates-dec27.json")
+  .filter(w=>process.env.RECOVER_ONLY!=="1"||!targets.includes(w.id));
 const other=inputs().worlds.filter(w=>targets.includes(w.id)&&!games.some(g=>g.id===w.id)&&!picks.arcade.includes(w.id));
 const batch=renew?active:[...active,...inside.filter(g=>!active.includes(g)),...other,...extra.filter(w=>!games.some(g=>g.id===w.id))];
 if(new Set(batch.map(w=>w.id)).size!==batch.length)throw Error("Duplicate id");
@@ -61,7 +63,7 @@ async function cover(page,id){
 }
 async function measure(browser,game,row,active){
   const url=new URL(game.hostedUrl||game.url);
-  const land=mobile&&(game.landscape||game.id==="e1430a32a099");
+  const land=mobile&&(game.landscape||game.id==="e1430a32a099"||game.id==="5c6072b4d952");
   const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):{width:960,height:620},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
   const page=await ctx.newPage();
   let first=true;
@@ -138,6 +140,8 @@ async function measure(browser,game,row,active){
       evidence={action,result,controls:mobile?game.touchControls:game.controls};
     }
   }
+  if(!evidence&&(!renew||["touch:5c6072b4d952","touch:302c9c35d3fc","desktop:89a604c802f4","desktop:81c55882048f","desktop:1475643dfd6a","desktop:19068000e4eb"].includes(device+":"+game.id))&&original())evidence=await require("./targeted-controls.cjs").probe(f,game,mobile);
+  if(!evidence&&game.id==="43a0ca99b6de"&&original())evidence=await require("./temple-weather.cjs").probe(f,game,mobile);
   if(!evidence&&game.hostedUrl&&picks[device].includes(game.id)&&game.proof?.provider!=="Tab Tourist")evidence=await dedicated();
   if(!evidence&&game.hostedUrl&&original())evidence=await (test.probe||test)(f,game,mobile).catch(()=>null);
   if(!evidence&&original()&&(!game.hostedUrl||game.proof?.provider==="Tab Tourist"))evidence=await require("./ext-probes.cjs").probe(f,game,mobile).catch(()=>null);
@@ -147,7 +151,10 @@ async function measure(browser,game,row,active){
     row.entered=entry.attempted;
     row.canvas=await f.locator("canvas:visible").count()>0;
     if(!row.canvas)return;
-    for(const probe of [require("./city-controls.cjs").probe,require("./control-library.cjs").probe,
+    for(const probe of [require("./city-controls.cjs").probe,
+        ...(!renew?[require("./city-camera.cjs").probe]:[]),
+        ...((!renew||["desktop:d1bb9dc841c1"].includes(device+":"+game.id))?[require("./scene-zoom.cjs").probe]:[]),
+        require("./control-library.cjs").probe,
         require("./scene-controls.cjs").probe,require("./optic-motion.cjs").probe]){
       if(!original())return;
       evidence=await probe(f,game,mobile);
@@ -186,7 +193,7 @@ async function run(game){
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname))throw Error("Unresolved route");
       browser=await startChrome([rule,...rules]);
-      await bounded(measure(browser,game,row,active),(game.id==="e1430a32a099"||renew&&game.id==="62bf2fd44375")?185000:game.hostedUrl?125000:106000);
+      await bounded(measure(browser,game,row,active),(game.id==="e1430a32a099"||renew&&["62bf2fd44375","8d4664dc526e","b025500c294d","c25366c6e0a1","c33678000d11","10cac96d6514"].includes(game.id))?185000:game.hostedUrl?125000:106000);
     }
   }catch(e){row.error=e.message==="deadline"?"timeout":e.name;}
   finally{

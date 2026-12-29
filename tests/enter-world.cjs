@@ -13,7 +13,7 @@ function subject(game){
     const queue=record("review/queue-dec27.json",{targets:[]});
     const excluded=new Set([...record("src/tour-picks.js",{}).arcade||[],"84aece4c4e21","c51e0f809bf7"]);
     allowed=new Map();
-    for(const id of queue.targets)if(worlds.has(id))allowed.set(id,worlds.get(id));
+    for(const id of require(path.join(root,"scripts/review-gaps.cjs")).targets(queue))if(worlds.has(id))allowed.set(id,worlds.get(id));
     for(const w of record("review/candidates-dec27.json",[])){
       if(allowed.has(w.id)||worlds.has(w.id)){
         const old=allowed.get(w.id)||worlds.get(w.id);

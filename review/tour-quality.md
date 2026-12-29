@@ -1,8 +1,16 @@
 # Tab Tourist quality review
 
-On December 28, 2026, **65 desktop worlds and 66 touch worlds** qualify for random travel. There are 54 shared, 11 desktop-only and 12 touch-only. At release the two lists contain 77 distinct destinations. Retired Arcade titles remain out of public listings and the player.
+On December 28, 2026, the public index contains 496 worlds. Random travel includes **83 on desktop and 76 on touch**. The 91 distinct destinations include 68 available on both devices, 15 desktop-only and 8 touch-only. The other 405 stay in the directory. The 73 retired Arcade records stay out of both lists.
 
-The [inventory by ID](coverage-20261227.csv) reconciles 568 records. It includes 77 tour worlds, 73 retired records and 418 other listings. Archive status can reflect missing evidence, a host policy or a failed launch. Review a title again before labeling it broken. The detailed catalog remains a separate source index.
+## December 28 device review
+
+The [first pass](https://github.com/IshanGoyal/world-index/actions/runs/52446254815) covered all 860 missing device approvals across 442 worlds. The [follow-up](https://github.com/IshanGoyal/world-index/actions/runs/52448179422) repeated 550 checks, including every inconclusive first result. A further [isolated run](https://github.com/IshanGoyal/world-index/actions/runs/52450166148) gave 28 priority checks a longer browser startup window and a dedicated worker. Each run used sandboxed Chrome on a desktop viewport or a touch-emulated phone. Physical devices were outside this review.
+
+Alpenrush, Chicago Streets, GTA Latur, Harvard Simulator, Islamabad Open World, Jungle Cenote Temple, Leuven Social, Paseo Providencia, Penn State Simulator, Querétaro 3D, Slop New York Lite, Trudering open world, Tufts Campus Sim, and Warrior Walk now qualify on both profiles.
+
+See the [device results](devices-20261228.csv) for each world and job IDs for each attempt. A prior pass remains valid on its original device. A new approval requires a creator source, a visible scene, a confirmed control response in the approved frame and reviewed artwork. Opening a page, showing a menu or rendering alone cannot qualify. The [interaction records](embedded-controls.json) describe each action and response.
+
+A guarded result means the test stopped at a form or ambiguous prompt. A frame block records a browser refusal. A timeout or inconclusive result leaves compatibility unknown. A review flag marks a control response without enough visible scene evidence. Job IDs refer to the linked runs. The [December 27 inventory](coverage-20261227.csv) is a historical snapshot.
 
 ## Alternate delivery
 

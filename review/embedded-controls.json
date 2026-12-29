@@ -12,6 +12,16 @@
         "action": "In GTA Latur, hold GO.",
         "result": "The rickshaw accelerated from 0 to 2 km/h on the speed display.",
         "controls": "Hold GO to accelerate the rickshaw."
+      },
+      "desktop": {
+        "run": 52450166148,
+        "job": 162254065416,
+        "ms": 15559,
+        "colors": 341,
+        "action": "Hold W.",
+        "result": "The stationary speedometer rose from zero to 2 and then to 5.",
+        "controls": "Hold W to accelerate.",
+        "checked": "2026-12-28"
       }
     },
     "2060157afa1c": {
@@ -90,6 +100,16 @@
         "action": "Hold the forward control.",
         "result": "The stationary speed display rose from 0 to 1 and then to 3 km/h.",
         "controls": "Hold the forward control to accelerate."
+      },
+      "desktop": {
+        "run": 52450166148,
+        "job": 162254064925,
+        "ms": 45606,
+        "colors": 506,
+        "action": "Press C three times, pausing between views.",
+        "result": "The driving view switched to the cockpit, then overhead, then back to the chase camera.",
+        "controls": "Press C to switch between chase, cockpit and overhead views.",
+        "checked": "2026-12-28"
       }
     },
     "2610da100fe0": {
@@ -171,6 +191,16 @@
         "action": "Hold W and Up Arrow.",
         "result": "The stationary speed display rose from 0 to 9 and then to 19 mph.",
         "controls": "Hold W and Up Arrow to accelerate."
+      },
+      "touch": {
+        "run": 52448179422,
+        "job": 162247468693,
+        "ms": 33016,
+        "colors": 200,
+        "action": "Turn your phone sideways and drag up on the left.",
+        "result": "The stationary speedometer rose from zero to 22 and then to 26.",
+        "controls": "Turn your phone sideways and drag up on the left to accelerate.",
+        "checked": "2026-12-28"
       }
     },
     "643c05d9d08b": {
@@ -229,6 +259,16 @@
         "action": "Hold the forward control.",
         "result": "The stationary speed display rose from 0 to 33 and then to 57 km/h.",
         "controls": "Hold the forward control to accelerate."
+      },
+      "desktop": {
+        "run": 52450166148,
+        "job": 162254064925,
+        "ms": 6526,
+        "colors": 160,
+        "action": "Hold W.",
+        "result": "The stationary speedometer rose from zero to 6 and then to 16.",
+        "controls": "Hold W to accelerate.",
+        "checked": "2026-12-28"
       }
     },
     "8d4664dc526e": {
@@ -242,6 +282,16 @@
         "action": "Open Map",
         "result": "The map destinations or navigation controls appeared.",
         "controls": "Tap Play. Push the left thumbstick to walk, drag on the right to look and tap Map to see the campus."
+      },
+      "desktop": {
+        "run": 52448179422,
+        "job": 162247468712,
+        "ms": 130492,
+        "colors": 264,
+        "action": "Press M and return to the scene.",
+        "result": "The campus map showed destinations, then closed on command.",
+        "controls": "Press M to open the map.",
+        "checked": "2026-12-28"
       }
     },
     "9decb6a08423": {
@@ -268,6 +318,16 @@
         "action": "Select the plane.",
         "result": "The aircraft instrument display appeared with a new flight gauge.",
         "controls": "Select the plane to switch to the aircraft."
+      },
+      "desktop": {
+        "run": 52448179422,
+        "job": 162247468710,
+        "ms": 113181,
+        "colors": 278,
+        "action": "Drag right and then left with the mouse.",
+        "result": "The view turned 54 degrees from rest and reversed 54 degrees while the page stayed fixed.",
+        "controls": "Drag across the scene with the mouse to turn the view.",
+        "checked": "2026-12-28"
       }
     },
     "c1d7f7be719a": {
@@ -305,7 +365,17 @@
         "result": "The stationary speed display rose from 0 to 15 and then to 27 km/h.",
         "controls": "Hold the forward control to accelerate."
       },
-      "sourceId": "queretaro-3d"
+      "sourceId": "queretaro-3d",
+      "desktop": {
+        "run": 52448179422,
+        "job": 162247468744,
+        "ms": 50144,
+        "colors": 470,
+        "action": "Hold W and Up Arrow.",
+        "result": "The stationary speed display rose from 0 to 5 and then to 15 km/h.",
+        "controls": "Hold W and Up Arrow to accelerate.",
+        "checked": "2026-12-28"
+      }
     },
     "d055de5f3863": {
       "subject": "3eed9052e6c145b2334ac4661ff49717f05cdeaf1dbca55a678937da333fb00c",
@@ -319,7 +389,17 @@
         "result": "The stationary speed display rose from 0 to 8 and then to 15 mph.",
         "controls": "Hold W and Up Arrow to accelerate."
       },
-      "sourceId": "tufts-campus-sim"
+      "sourceId": "tufts-campus-sim",
+      "touch": {
+        "run": 52450166148,
+        "job": 162254065443,
+        "ms": 32537,
+        "colors": 268,
+        "action": "Push the stick up, then drag down.",
+        "result": "The stationary viewpoint moved 16.024 scene units and returned to within 8.284 of its start.",
+        "controls": "Push the stick up to move, then drag down to reverse.",
+        "checked": "2026-12-28"
+      }
     },
     "db558d04d909": {
       "subject": "f505650a3e1f51365f26ed8d224178fd8128dca7fd40e6c357c31e61261a5e2b",
@@ -333,7 +413,17 @@
         "result": "The stationary viewpoint moved 3.705 scene units and returned to within 0.418 of its start.",
         "controls": "Push the stick up to move, then drag down to reverse."
       },
-      "sourceId": "warrior-walk"
+      "sourceId": "warrior-walk",
+      "desktop": {
+        "run": 52450166148,
+        "job": 162254065241,
+        "ms": 50040,
+        "colors": 180,
+        "action": "Hold W and Up Arrow, then hold S and Down Arrow.",
+        "result": "The stationary viewpoint moved 0.899 scene units and returned to within 0.52 of its start.",
+        "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
+        "checked": "2026-12-28"
+      }
     },
     "e40ac4772d77": {
       "subject": "d1d645282e663521637f65018b995879ac488128157b0b0e836c70efc9a4b39a",
@@ -589,6 +679,251 @@
         "action": "Select Be the cat in the eagle controls and wait for the courtyard to load.",
         "result": "The camera switched to ground level behind a cat facing the fountain in Patio de los Leones. The control changed to Be the eagle and the walking instructions appeared.",
         "controls": "Move the mouse to steer the eagle and hold to dive. Choose Be the cat, then hold the mouse button to walk toward the pointer."
+      }
+    },
+    "81c55882048f": {
+      "subject": "62cd9626a81538337cd2aef03abcd59c44bdf0bd2105fb33a03306ca2569dd7f",
+      "creator": "https://x.com/youtubedubbing/status/2134294223012929589",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52448179422,
+        "job": 162247468891,
+        "ms": 8600,
+        "colors": 499,
+        "action": "Press Space.",
+        "result": "The score increased from zero to 100.",
+        "controls": "Press Space to punch the opponent.",
+        "checked": "2026-12-28"
+      }
+    },
+    "f85957b38ad8": {
+      "subject": "92f65aa964480cfa3c0fbdc1d2af5f683193ba57273bae8e0efbe580d2008035",
+      "creator": "https://x.com/agoeldi/status/2131809366533865654",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52446254815,
+        "job": 162241087938,
+        "ms": 88591,
+        "colors": 523,
+        "action": "Hold W and Up Arrow twice, releasing between holds.",
+        "result": "The viewpoint moved 1.418 and 1.102 scene units in the same direction, settling after each release.",
+        "controls": "Hold W and Up Arrow to move.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52446254815,
+        "job": 162241087873,
+        "ms": 73199,
+        "colors": 395,
+        "action": "Push the stick up twice, releasing between holds.",
+        "result": "The viewpoint moved 3.43 and 3.115 scene units in the same direction, settling after each release.",
+        "controls": "Push the stick up to move.",
+        "checked": "2026-12-28"
+      }
+    },
+    "dac267b2f526": {
+      "subject": "22243272ce596dcd37017a6bdca90b4d438a89e422b8be210da6593afca9409f",
+      "creator": "https://github.com/Denzy7/slop-newyork",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52446254815,
+        "job": 162241087938,
+        "ms": 78175,
+        "colors": 406,
+        "action": "Hold W and Up Arrow.",
+        "result": "The stationary speed display rose from 0 to 3 and then to 7 mph.",
+        "controls": "Hold W and Up Arrow to accelerate.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52446254815,
+        "job": 162241087873,
+        "ms": 42868,
+        "colors": 389,
+        "action": "Tap the person icon, then the car icon.",
+        "result": "The player switched from car to person and back. The separate vehicle instrument label changed and returned with each switch.",
+        "controls": "Tap the person or car icon to switch between walking and driving.",
+        "checked": "2026-12-28"
+      }
+    },
+    "d1bb9dc841c1": {
+      "subject": "63eb3382524172510df2fb64254ca54aac80fe75b8adaeb86282747abcf4ad47",
+      "creator": "https://github.com/basteau/leuven.social",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52450166148,
+        "job": 162254065451,
+        "ms": 69015,
+        "colors": 238,
+        "action": "Scroll the wheel up over the scene, then down. Repeat once.",
+        "result": "54 landmarks across all four quadrants scaled 6.3% and returned twice, with stable frame and page geometry.",
+        "controls": "Use the mouse wheel over the scene to zoom.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52446254815,
+        "job": 162241087957,
+        "ms": 83434,
+        "colors": 216,
+        "action": "Drag right and left, then left and right across the scene.",
+        "result": "66 scene landmarks in 12 regions moved sideways and returned twice. Median shifts on a 192 px sample were 11, -11, -9, 9 px, with the view still between moves.",
+        "controls": "Drag horizontally on the right side of the scene to change the view.",
+        "checked": "2026-12-28"
+      }
+    },
+    "b9ae22a093dd": {
+      "subject": "54fa6c3968d683e1b5ce25d5078233ca40f3260244fc86e3a3a792f435773b4d",
+      "creator": "https://github.com/ajzz1234/yavatmal-postal-ground",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52446254815,
+        "job": 162241087970,
+        "ms": 79608,
+        "colors": 229,
+        "action": "Hold W and Up Arrow.",
+        "result": "The stationary speed display rose from 0 to 9 and then to 10 km/h.",
+        "controls": "Hold W and Up Arrow to accelerate.",
+        "checked": "2026-12-28"
+      }
+    },
+    "fc9df8efceec": {
+      "subject": "213a9d1c6aa44dd283abe315c6dab3435974c077fbb97abaefdb0acfc84400cb",
+      "creator": "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52446254815,
+        "job": 162241088021,
+        "ms": 43443,
+        "colors": 462,
+        "action": "Hold W and Up Arrow, then hold S and Down Arrow.",
+        "result": "The stationary viewpoint moved 2.731 scene units and returned to within 1.486 of its start.",
+        "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
+        "checked": "2026-12-28"
+      }
+    },
+    "c33678000d11": {
+      "subject": "75cacbf3a92120819e40d9e3ec367693686f684b3cc872d927e8ef2fe3deaa91",
+      "creator": "https://github.com/dev1niscool/harvard-simulator",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52450166148,
+        "job": 162254065416,
+        "ms": 118126,
+        "colors": 444,
+        "action": "Drag right and then left with the mouse.",
+        "result": "The view turned 35 degrees from rest and reversed 35 degrees while the page stayed fixed.",
+        "controls": "Drag across the scene with the mouse to turn the view.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52446254815,
+        "job": 162241088239,
+        "ms": 65650,
+        "colors": 408,
+        "action": "Drag up on the lower left twice, releasing between holds.",
+        "result": "The viewpoint moved 16.289 and 16.188 scene units in the same direction, settling after each release.",
+        "controls": "Drag up on the lower left to move.",
+        "checked": "2026-12-28"
+      }
+    },
+    "36f09e08a4dd": {
+      "subject": "47635bc9ac0fa42871be71f246ff843dab6530132a3efc97db5e083e3c723e4e",
+      "creator": "https://github.com/Robertboy18/caltech-explorer",
+      "checked": "2026-12-28",
+      "touch": {
+        "run": 52446254815,
+        "job": 162241088239,
+        "ms": 87966,
+        "colors": 195,
+        "action": "Push the stick up twice, releasing between holds.",
+        "result": "The viewpoint moved 25.885 and 25.52 scene units in the same direction, settling after each release.",
+        "controls": "Push the stick up to move.",
+        "checked": "2026-12-28"
+      }
+    },
+    "e3cc09811c2c": {
+      "subject": "26ff3c6a2a3645a7c48173b84651577e0d0e392b0f4dc825ea6d1c88124f801d",
+      "creator": "https://x.com/Unseensevenx/status/2134297613021401106",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52446254815,
+        "job": 162241088285,
+        "ms": 46069,
+        "colors": 276,
+        "action": "Drag right and then left with the mouse.",
+        "result": "The view turned 40 degrees from rest and reversed 40 degrees while the page stayed fixed.",
+        "controls": "Drag across the scene with the mouse to turn the view.",
+        "checked": "2026-12-28"
+      }
+    },
+    "43a0ca99b6de": {
+      "subject": "8e991dd3cdf0dcbf9c3a44bf1fd9e224538eed12e1bc4376ed0335277b1cad27",
+      "creator": "https://x.com/superalesha/status/2135196210420171024",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52448179422,
+        "job": 162247468710,
+        "ms": 27606,
+        "colors": 399,
+        "action": "Click Pause, Torchlight Midnight Rain, then Golden Jungle.",
+        "result": "The rain switch turned on and off. 12 of 12 scene regions changed with the weather and returned to daylight.",
+        "controls": "Click Torchlight Midnight Rain or Golden Jungle to change the weather.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52448179422,
+        "job": 162247468708,
+        "ms": 31348,
+        "colors": 399,
+        "action": "Tap Pause, Torchlight Midnight Rain, then Golden Jungle.",
+        "result": "The rain switch turned on and off. 12 of 12 scene regions changed with the weather and returned to daylight.",
+        "controls": "Tap Torchlight Midnight Rain or Golden Jungle to change the weather.",
+        "checked": "2026-12-28"
+      }
+    },
+    "c25366c6e0a1": {
+      "subject": "00880334f03a685eb3b76a986f7e1adcc864a7d37c6f44d80b24b86ace5eca73",
+      "creator": "https://github.com/selakavon/slop-pardubice",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52448179422,
+        "job": 162247468744,
+        "ms": 152827,
+        "colors": 200,
+        "action": "Hold W and Up Arrow.",
+        "result": "The stationary speed display rose from 0 to 1 and then to 2 mph.",
+        "controls": "Hold W and Up Arrow to accelerate.",
+        "checked": "2026-12-28"
+      }
+    },
+    "302c9c35d3fc": {
+      "subject": "fcc45fef0f51abf817f2d012685e1445d022e40bef298342e8abb2af97fb49f4",
+      "creator": "https://github.com/Phytonking/dawg-daze",
+      "checked": "2026-12-28",
+      "touch": {
+        "run": 52448179422,
+        "job": 162247468752,
+        "ms": 34545,
+        "colors": 295,
+        "action": "Tap the whistle.",
+        "result": "The game confirmed the whistle and reported that Dubs perked up.",
+        "controls": "Tap Play, then the music note to whistle for Dubs.",
+        "checked": "2026-12-28"
+      }
+    },
+    "10cac96d6514": {
+      "subject": "bc808c17bbaf3007b37565711521de01c22dd44c381acf00b3d792eda5e33850",
+      "creator": "https://github.com/alive-einstein/higashiyama-blue-hour",
+      "checked": "2026-12-28",
+      "touch": {
+        "run": 52450166148,
+        "job": 162254065443,
+        "ms": 154795,
+        "colors": 32,
+        "action": "Drag right and then left on the scene.",
+        "result": "The view turned 15 degrees from rest and reversed 15 degrees while the page stayed fixed.",
+        "controls": "Drag on the right side of the scene to turn the view.",
+        "checked": "2026-12-28"
       }
     }
   }
