@@ -1,10 +1,18 @@
-# Daily X rankings
+# X view rankings
 
 Each directory row uses the public view count of one verified X post. Two worlds can share a post. Missing posts and unreadable counts do not count as zero.
 
-## Production
+## Grok Bot
 
-[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 23:22 UTC. Recovery passes at 23:54 UTC and 00:52 UTC the following day skip recent samples. If a reading misses the comparison window, it becomes a fresh baseline for the next day. Each pass prioritizes comparisons about to expire and saves partial results before the runner times out. The workflow also runs after the collector, verified mappings or bundled view snapshot change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. Public post lookups through FxTwitter need no account cookies. A rate limit stops collection and a partial run retains previously known totals.
+Use the [owner setup page](https://tabtourist.com/api/grok-views?setup=1) to connect one primary Bot. A setup link alone grants no access. Only schedule after a real test yields exact X post view counts. Never convert likes or rounded counts. The intended cadence is once per quarter hour, subject to the Bot's available tools and usage. The [status page](https://tabtourist.com/api/grok-views?status=1) shows pairing, last accepted batch and coverage over the last 15 minutes. A pairing alone does not establish that the schedule is running.
+
+The manifest at GET /api/grok-views deduplicates active posts. Trending means positive measured growth, Shuffle covers either device, Tab friendly covers both, and nonplayable means outside the shuffle. Groups overlap. Smaller batches rotate by UTC time to repeat the comparison slots tomorrow. This does not affect the random player order.
+
+The production-only writer uses TOURIST_GROK_KEY and a private Blob store. A one-time pairing binds one writer. POST accepts a batch of post IDs, exact integer views and UTC observation times. The server derives all labels and changes. Conditional writes keep roughly two days of readings and the last known total for each active post. These batches never write to GitHub. A newer total may have an older, still-valid change with its own dayAt timestamp. Failed storage reads leave the daily feed available.
+
+## Daily fallback
+
+[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 23:22 UTC. Recovery passes at 23:54 UTC and 00:52 UTC the following day skip recent samples. If a reading misses the comparison window, it becomes a fresh baseline for the next day. Each pass prioritizes comparisons about to expire and saves partial results before the runner times out. The workflow also runs after the collector, verified mappings or bundled view snapshot change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. The daily job skips retired posts and posts with a Grok reading in the last 30 minutes. It still checks remaining posts through FxTwitter without account cookies. A rate limit stops collection and a partial run retains previously known totals.
 
 The writer updates only [views.json](https://github.com/IshanGoyal/world-index/blob/x-views/views.json) on the x-views branch. Its Git history preserves previous readings. The branch is excluded from Vercel deployments. [The public endpoint](https://tabtourist.com/api/x-views) validates and caches the file. The directory polls for updates and keeps its last readings during outages. New visitors can fall back to the snapshot bundled with the release.
 

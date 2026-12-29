@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node scripts/check.cjs && node scripts/build.cjs",
   "outputDirectory": "dist",
+  "functions": {
+    "api/{grok-views,x-views}.js": { "includeFiles": "data/catalog.js" }
+  },
   "routes": [
     {
       "src": "/(?:\\.env(?:\\.[^/]*)?|\\.git(?:/.*)?|wp-login\\.php|wp-admin(?:/.*)?|xmlrpc\\.php|phpmyadmin(?:/.*)?)",
