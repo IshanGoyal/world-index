@@ -8,7 +8,7 @@ The homepage opens on a rotating globe. Tap a city pin to start its only playabl
 
 A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. During play, press **Escape** to return to your search or choose the Tab Tourist logo to open the globe. **Resume tour** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. The directory keeps the original link available.
 
-The [source index](https://tabtourist.com/catalog.html) lists 536 worlds, including sites that cannot run inside the player. The player also includes 22 separately reviewed creator submissions. See the [December 27 inventory](review/coverage-20261227.csv) for the earlier breakdown.
+The [source index](https://tabtourist.com/catalog.html) lists 1,001 worlds, including sites that cannot run inside the player. The player also includes 22 separately reviewed creator submissions. See the [December 27 inventory](review/coverage-20261227.csv) for the earlier breakdown.
 
 ## Find a world from the part you remember
 
@@ -16,7 +16,7 @@ Try [Golden Gate Bridge](https://tabtourist.com/catalog.html#q=Golden+Gate+Bridg
 
 ## What gets listed
 
-Each world has a creator credit and a public link to the project. The December 29 public catalog includes 214 worlds with project repositories, 283 more with creator posts and 39 more with project showcases. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
+Each entry links to a particular project. The December 29 public catalog has 536 listings supported by first-party sources and 465 additional listings from [Roam Here](https://github.com/ivo/roamhere). Of those 465, 17 have no named creator. The directory source appears in their credits. Only separate in-page control reviews qualify a world for shuffle. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
 
 In the detailed index, click a title to open the world in another tab. Select a creator’s name to inspect the source, controls and measurements. The **Open source** filter shows 127 worlds with a documented code license. The license may cover only the code.
 

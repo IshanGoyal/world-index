@@ -24,6 +24,20 @@ function matchesProject(w, kind, source) {
     expected[2] === w.maker && expected[3] === w.url && expected[4] === source;
 }
 
+// Roam Here records have independent provenance. They never count as
+// creator reviews, open-source licenses or authorization to embed a game.
+function directoryEntry(w, link) {
+  const {source,records}=require("../review/roam-here.json");
+  const base="https://github.com/ivo/roamhere/blob/"+source+"/worlds/";
+  if(!link.startsWith(base)||!link.endsWith(".json")||w.license)return false;
+  const key=link.slice(base.length,-5);
+  if(!Object.hasOwn(records,key))return false;
+  const [id,digest]=records[key];
+  const fields=[w.id,w.url,w.name,w.maker,w.checked,w.post,w.repo];
+  return w.id===id && digest===require("node:crypto").createHash("sha256")
+    .update(JSON.stringify(fields)).digest("hex");
+}
+
 function evidence(w) {
   const fail = (why) => {
     throw Error((w.name || w.id) + " — " + why);
@@ -40,6 +54,7 @@ function evidence(w) {
   if (w.post && ((!status.test(w.post) && !linkedIn.test(w.post) && !matchesProject(w, "post", w.post)) || !w.sources.includes(w.post)))
     fail("expected specific post");
   if (!(
+    (kind === "directory" && directoryEntry(w, url)) ||
     (kind === "repo" && url === w.repo) ||
     (kind === "post" && url === w.post) ||
     (kind === "showcase" && (showcase.test(url) || matchesProject(w, "showcase", url)))
@@ -65,7 +80,7 @@ function audit(worlds) {
     total: worlds.length,
     labels: new Set(worlds.map((w) => w.maker)).size,
     byEvidence: Object.fromEntries(
-      ["repo", "post", "showcase"].map((kind) => [kind, types.filter((t) => t === kind).length]),
+      ["repo", "post", "showcase", "directory"].map((kind) => [kind, types.filter((t) => t === kind).length]),
     ),
     withRepo: worlds.filter((w) => w.repo).length,
     withPost: worlds.filter((w) => w.post).length,

@@ -144,12 +144,14 @@ function manifest(state,daily,now,allowed=targets()){
     return pool.slice(offset).concat(pool.slice(0,offset));
   }
   const pools=[rows.filter(r=>r.trending).sort((a,b)=>b.growth-a.growth||a.last-b.last),
-    rotate(rows.filter(r=>r.shuffle&&!r.tabFriendly),3),rotate(rows.filter(r=>r.tabFriendly),6),
-    rotate(rows.filter(r=>r.nonplayable),11)];
+    rotate(rows.filter(r=>r.shuffle&&!r.tabFriendly),2),rotate(rows.filter(r=>r.tabFriendly),4),
+    rotate(rows.filter(r=>r.nonplayable),16)];
   const ordered=new Set();
+  // Per 24 readings, reserve 16 for the expanded external catalog,
+  // four for both devices, two for one device and two for current movers.
   const cursor=[0,0,0,0];
   while(ordered.size<rows.length){
-    for(const index of [0,1,2,3,3,2,3,3]){
+    for(const index of [0,1,2,3,3,3,3,2,3,3,3,3]){
       const pool=pools[index];
       while(cursor[index]<pool.length && ordered.has(pool[cursor[index]]))cursor[index]++;
       if(cursor[index]<pool.length)ordered.add(pool[cursor[index]++]);

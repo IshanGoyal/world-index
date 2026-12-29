@@ -51,8 +51,8 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 214, post: 286, showcase: 39 });
-assert.equal(summary.total, 539);
+assert.deepEqual(summary.byEvidence, { repo: 214, post: 286, showcase: 39, directory: 465 });
+assert.equal(summary.total, 1004);
 assert.equal(summary.openSource, 127);
 const licensed = orig.find((w) => w.license);
 for (const override of [
@@ -451,7 +451,7 @@ const rowIds = () => [...results().matchAll(/data-row="([^"]+)"/g)].map((m) => m
 const itemCount = () => rowIds().length;
 const expectedIds = (options) => run(options).rows.map((w) => w.id);
 assert.deepEqual(rowIds(), expectedIds({}));
-assert.equal(elements.count.textContent, String(N));
+assert.equal(elements.count.textContent, N.toLocaleString("en-US"));
 assert(!elements.featured.hidden);
 assert.match(html, /<a\b[^>]*id="enter"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
 assert(results().includes("7,850"));
@@ -948,17 +948,12 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 210);
+assert.equal(geo.places.length, 470);
 assert.equal(geo.unmapped.length, 218);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 4).map((p) => [p.id, p.worlds.length]),
-  [
-    ["san-francisco", 16],
-    ["new-york-city", 15],
-    ["hong-kong", 7],
-    ["singapore", 7],
-  ],
+  [["new-york-city",24],["san-francisco",22],["singapore",11],["mumbai",10]],
 );
 assert(geo.unmapped.some((w) => w.name === "CamWalk"));
 assert.equal(new Set([...geo.unmapped, ...geo.places.flatMap((p) => p.worlds)]).size, N);
@@ -983,7 +978,7 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "321 of 539 worlds mapped across 210 places");
+assert.equal(elements.mapTotals.textContent, "786 of 1004 worlds mapped across 470 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
 assert.equal(elements.unplaced.textContent, "218 unmapped");
 const choosePlace = (place) =>
@@ -994,7 +989,7 @@ const choosePlace = (place) =>
 choosePlace("san-francisco");
 assert.equal(ctx.location.hash, "#map=san-francisco");
 assert.doesNotMatch(elements.mapFocus.innerHTML + elements.mapItems.innerHTML, /[·•—]/);
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 16);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 22);
 for (const w of geo.places.find((p) => p.id === "san-francisco").worlds) {
   const playable = enabled.some((game) => game.id === w.id);
   assert.equal(elements.mapItems.innerHTML.includes(`data-live="${w.id}"`), playable);
@@ -1004,7 +999,7 @@ assert.match(elements.mapItems.innerHTML, /target="_blank" rel="noopener norefer
 ctx.location.hash = "#map=new-york-city";
 ctx.window.hashchange();
 assert.match(elements.mapFocus.innerHTML, /New York City/);
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 15);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 24);
 choosePlace("");
 elements.unplaced.onclick({ detail: 1 });
 assert.match(elements.mapItems.innerHTML, /CamWalk/);
@@ -1101,7 +1096,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 8);
+assert.equal(latest.length, 473);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1212,6 +1207,22 @@ for (const q of ["Hogwarts Castle", "Diego Cabezas", "diegocabezas01", "Harry Po
 
 for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363"], ["ironcarbs", "4894aea67046"], ["OKADEN", "c11e85af7e8a"], ["Mong Kok", "76adf7d9758a"]])
   assert(run({ q, sort: "relevance" }).rows.some(w => w.id === id), q);
+
+// A source snapshot maps to one catalog ID per entry, including URL aliases.
+{
+  const {records} = require("../review/roam-here.json");
+  const ids = new Set([...orig, ...require("../src/hosted-list.js")].map(w=>w.id));
+  const dest = Object.values(records).map(([id]) => id);
+  assert.equal(dest.length, 724);
+  assert.equal(new Set(dest).size, dest.length);
+  assert(dest.every(id => ids.has(id)));
+  const listings = orig.filter(w=>w.evidence.kind==="directory");
+  assert.equal(listings.length, 465);
+  const sample = listings[0];
+  for(const override of [{id:licensed.id},{name:"Different"},{maker:"Other"},{url:licensed.url},
+    {license:licensed.license},{evidence:listings[1].evidence,sources:listings[1].sources}])
+    assert.throws(() => evidence({...sample,...override}));
+}
 
 // Verify the built public catalog as well as the private review inventory.
 {

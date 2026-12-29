@@ -447,7 +447,7 @@ function detail(w) {
   const proof = [
     [
       w.evidence.url,
-      { repo: "Project repository", post: "Creator post", showcase: sourceName(w.evidence.url) }[
+      { repo: "Project repository", post: "Creator post", showcase: sourceName(w.evidence.url), directory: "Roam Here listing" }[
         w.evidence.kind
       ],
     ],

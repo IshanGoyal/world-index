@@ -1000,14 +1000,15 @@ test("globe zooms both ways with trackpad scroll and two-finger pinch",()=>{
 });
 
 test("a city pin launches the only playable world on tap or Enter, respecting the device",()=>{
-  const game=creators.find(a=>a.name==="Bogotown");
+  // Use a city with one destination. Bogotá now has multiple listings.
+  const game=creators.find(a=>a.name==="Doha by bike");
   assert(game);
   for(const action of ["tap","Enter","unsupported"]){
     const passes={desktop:{[game.id]:"creator"},touch:action==="unsupported"?{}:{[game.id]:"creator"}};
     const {$}=shell("globe",undefined,action!=="Enter",undefined,passes);
     const canvas=$("planet").querySelector("canvas");
     const press=key=>canvas.onkeydown({key,preventDefault(){}});
-    const index=$("cities").children.findIndex(o=>o.text.startsWith("Bogotá,"));
+    const index=$("cities").children.findIndex(o=>o.text.startsWith("Doha,"));
     assert(index>0);
     for(let i=0;i<index;i++)press("ArrowRight");
     assert.equal($("player").dataset.world,undefined);

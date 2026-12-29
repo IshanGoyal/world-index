@@ -219,7 +219,7 @@ const WorldSearch = (() => {
       return matches;
     }
 
-    function query(input, eligible) {
+    function query(input, eligible, corrected = false) {
       // Preserve query strings when they identify a specific game on a shared host.
       const inputText = String(input).trim();
       if (/^(?:https?:\/\/|[^\s/]+\.[a-z]{2,}(?:\/|$))/i.test(inputText)) {
@@ -231,7 +231,9 @@ const WorldSearch = (() => {
           /* An incomplete URL can still be searched as text. */
         }
       }
-      const raw = norm(
+      // Retain dotted initials when they belong to a known title or credit.
+      const literal = norm(inputText);
+      const raw = exact.has(literal) ? literal : norm(
         String(input)
           .replace(/^https?:\/\/(?:www\.)?/i, "")
           .replace(/\b(?:[a-z]\.)+[a-z]\b\.?/gi, (v) => v.replaceAll(".", "")),
@@ -299,7 +301,19 @@ const WorldSearch = (() => {
       }
       // Apply filters first. A precise match elsewhere must not suppress typo
       // recovery inside the selected country, license, or saved list.
-      if (!scores.size) run(true);
+      if (!scores.size) {
+        run(true);
+        // If every hit suggests the same spelling, rank those hits as if
+        // that spelling had been typed. Keep the original correction hints.
+        const hints = new Set(corrections.values());
+        if (!corrected && hints.size === 1) {
+          const [fixed] = hints;
+          if (fixed !== q) {
+            const exactScores = query(fixed, new Set(scores.keys()), true).scores;
+            for (const [w, value] of exactScores || []) scores.set(w, value);
+          }
+        }
+      }
       // "LA walk" means Los Angeles. Keep literal names such as La Jolla searchable.
       const cityCode =
         parts.includes("la") &&
