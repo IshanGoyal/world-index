@@ -7,7 +7,7 @@ const {resolveHost,cdns:deps,startChrome}=require("../scripts/capture.cjs");
 const device=process.env.DEVICE,shard=Number(process.env.SHARD||0),shards=Number(process.env.SHARDS||1);
 if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isInteger(shards)||shard<0||shard>=shards)throw Error("Invalid profile");
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
-const queue=require("./roam-targets.json").filter((g,k)=>Math.floor(k/5)===shard).map(g=>({...g,id:require("node:crypto").createHash("sha256").update(new URL(g.url).href).digest("hex").slice(0,12)}));
+const queue=require("./roam-targets.json").filter((g,k)=>Math.floor(k/4)===shard).map(g=>({...g,id:require("node:crypto").createHash("sha256").update(new URL(g.url).href).digest("hex").slice(0,12)}));
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
 const parent="http://127.0.0.1:8023/audit";
@@ -160,12 +160,18 @@ async function measure(browser,game,row,active){
  if(!game.probe){await pause(3600);const passive=await read();row.canvas=passive[2];row.guard=passive[3];row.before=passive[3]?[]:passive.slice(0,2);row.passive=true;row.ms=Date.now()-start;return}
  await pause(7900);if(!await valid())throw Error('guard');
  let state=await read();
- const begin=/^[\s▶►▷]*(?:start exploring|start game|start adventure|enter world|enter city|explore freely|press to start|play offline|enter the grounds|enter the city|play as rono|fly the tuk-tuk|drive it|play as guest|onto the ice|new game|войти в город|はじめる|enter the grounds when ready|explore campus|walk freely|开始游戏|explore delhi|start at the gate|step outside|play\s+free roam, no timer|खेल शुरू|ขับรถ|play\s+solo, right now|play in thane|just walk|play anyway, with simple graphics|free roam – deccan gymkhana|play solo|play|start|enter|begin ascent|enter the valley|explore forest|start engine|fly freely.*|start flight.*|play game.*|set sail|new drive|take the handlebars|enter kowloon|begin journey|200 m|enter barovia|press to begin|start race|free flight|走进森林.*|start the sleigh|free sail\s+take the ferry anywhere|start free roam|start run|ride to the sea|play free roam|go back to 1520|开始飞行|ゲームスタート|enter house|start the night|enter bay|pular abertura esc|click to start|起飞|踏入仙途|hrát|进入星港.*|はじめから|직접 탐사|explore|drive|ride|fly|walk|go|explorar|entrar|volar|iniciar|start (?:game|tour|driving|riding|walking|exploring|flight)|play (?:now|solo|offline)|free roam|single player|solo|starten|jugar|empezar|jogar|começar|jouer|démarrer|commencer|inizia|開始|スタート|开始|시작)(?:[.! \s»→↗›▶]*)$/i;
+ const begin=/^[\s▶►▷]*(?:start exploring|start game|start adventure|enter world|enter city|explore freely|press to start|play offline|enter the grounds|enter the city|play as rono|fly the tuk-tuk|drive it|play as guest|onto the ice|new game|войти в город|はじめる|enter the grounds when ready|explore campus|walk freely|开始游戏|explore delhi|start at the gate|step outside|play\s+free roam, no timer|खेल शुरू|ขับรถ|play\s+solo, right now|play in thane|just walk|play anyway, with simple graphics|free roam – deccan gymkhana|play solo|play|start|enter|explore meadow|new journey|ride from perry st|stage 1.*200 m.*|enter the valley|explore forest|start engine|fly freely.*|start flight.*|play game.*|set sail|new drive|take the handlebars|enter kowloon|begin journey|enter barovia|press to begin|start race|free flight|走进森林.*|start the sleigh|free sail\s+take the ferry anywhere|start free roam|start run|ride to the sea|play free roam|go back to 1520|开始飞行|ゲームスタート|enter house|start the night|enter bay|pular abertura esc|click to start|起飞|踏入仙途|hrát|进入星港.*|はじめから|직접 탐사|explore|drive|ride|fly|walk|go|explorar|entrar|volar|iniciar|start (?:game|tour|driving|riding|walking|exploring|flight)|play (?:now|solo|offline)|free roam|single player|solo|starten|jugar|empezar|jogar|começar|jouer|démarrer|commencer|inizia|開始|スタート|开始|시작)(?:[.! \s»→↗›▶]*)$/i;
  if(state[3]){row.guard=true;return}
  if(!state[2]||/loading|preparing|building|downloading/i.test(state[0])){await pause(6900);state=await read()}
  if(!await valid()||state[3]){row.guard=true;return}
  for(let tries=0;tries<1&&!state[1].some(x=>begin.test(x))&&(!state[2]||/loading|preparing|building/i.test(state[0]));tries++){await pause(4300);state=await read();if(state[3]||!await valid())return}
- if(state[1].some(x=>begin.test(x))){let label=state[1].find(x=>begin.test(x));if(await button(begin,6700))row.started=label}
+ if(i===167&&state[2]){if(await point(w*.50,h*.862,125))await pause(5800)}
+ else if(i===121&&state[2]){if(await point(w*.59,h*.89,125))await pause(5900)}
+ else if([120,197,20,33,58,26,70,110].includes(i)){
+ const el=f.getByText(i===120?/^Free Roam$/i:i===197?/^Enter World$/i:i===20?/click to fly/i:i===33?/take the handlebars/i:i===58?/^start driving$/i:i===26?/press to begin/i:i===70?/ride from perry st/i:/^stage 1.*200 m/i).first();
+ try{await el.waitFor({state:"visible",timeout:9000});let b=await el.boundingBox();if(b&&await point(b.x+b.width/2,b.y+b.height/2,120,0,0,false))await pause(7200);
+ if(i===26)await button(/^new journey$/i,5000)}catch{}}
+ else if(state[1].some(x=>begin.test(x))){let label=state[1].find(x=>begin.test(x));if(await button(begin,6700))row.started=label}
  else if(/(?:press|hit) (?:the )?(?:enter|return)(?!.*name)/i.test(state[0])&&!mobile){await key("Enter");await pause(2000)}
  state=await read();
  if(!state[2]||/loading|preparing|building|downloading/i.test(state[0])){await pause(6200);state=await read()}
@@ -179,11 +185,11 @@ async function measure(browser,game,row,active){
  };
  await snap(1);
  let p=false;
- if(!mobile)await point(w*.52,h*.53,95);
+ if(!mobile&&![4,13,37,58,120,121,167,197].includes(i))await point(w*.52,h*.53,95);
  if(mobile){
     
     
-    if(i===58)p=await point(674,303,3000,0,0,false); if(i===22)p=await point(680,324,3000,0,0,false); if(!p)p=await button(/^(?:gas|accelerate|throttle|forward|drive forward|▲|↑|⬆|pedal)$/i,360,2300);
+    if(i===13)p=await point(166,311,3200,0,-63,false); if(i===37)p=await point(69,276,3400,0,-52,false); if(i===58)p=await point(674,303,3000,0,0,false); if(i===22)p=await point(680,324,3000,0,0,false); if(!p)p=await button(/^(?:gas|accelerate|throttle|forward|drive forward|▲|↑|⬆|pedal)$/i,360,2300);
     if(!p)p=await point(.114*w,.808*h,2900,0,-76);
     if(!p)p=await point(.72*w,.52*h,180,-91,3);
  }else{
@@ -213,7 +219,7 @@ async function run(game){
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname))throw Error("Unresolved route");
       let launch=startChrome;browser=await launch([rule,...rules]).catch(()=>launch([rule,...rules]));
-      await bounded(measure(browser,game,row,active),game.probe?105000:36000);
+      await bounded(measure(browser,game,row,active),game.probe?145000:36000);
     }
   }catch(e){console.log("STOP",game.i,e.name,e.message.slice(0,120));row.error=e.message==="deadline"?"timeout":e.name;}
   finally{
