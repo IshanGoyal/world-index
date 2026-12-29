@@ -488,6 +488,7 @@ test("the globe, directory, pinned and hosted worlds replace the readable entry 
 
 test("List keeps the trip in place on click and Space, preserving native new-tab navigation",()=>{
   const {$}=shell(pins[0]);
+  $("leave").onclick();
   const list=$("listView");
   const active=$("player").dataset.world;
   assert(active);
@@ -495,7 +496,7 @@ test("List keeps the trip in place on click and Space, preserving native new-tab
   const preventDefault=()=>{prevented++;};
   for(const modifier of ["ctrlKey","metaKey","shiftKey","altKey"]) {
     list.onclick({[modifier]:true,preventDefault});
-    assert($("directory").hidden);
+    assert(!$("planet").hidden);
   }
   assert.equal(prevented,0);
   list.click=()=>list.onclick({preventDefault});
@@ -1183,6 +1184,25 @@ test("Tab from an empty home search opens exactly one world without intercepting
   assert.equal($("player").dataset.world,ids[0]);
   assert(key());
   assert.equal($("player").dataset.world,ids[1]);
+});
+
+test("Globe and List count the full public index while Random follows the device pool",()=>{
+  const picks=require("../src/tour-picks.js"), passes=require("../src/device-passes.js");
+  const {worlds}=require("../scripts/world-export.cjs").publicCatalog();
+  extend(worlds,now);
+  const total=new Set(worlds.filter(w=>!picks.arcade.includes(w.id)).map(w=>w.id)).size;
+  for(const device of ["desktop","touch"]){
+    const {$}=shell("globe",undefined,device==="touch",0,passes,picks);
+    for(const view of ["atlas","listView","atlas"]){
+      $(view).onclick();
+      assert.equal($("worldTotal").textContent,total.toLocaleString("en-US"));
+      assert(!$("randomOriginal").hidden);
+      assert.equal(+$("randomCount").textContent,picks[device].length);
+    }
+    $("randomOriginal").onclick();
+    assert(picks[device].includes($("player").dataset.world));
+    assert($("directory").hidden);
+  }
 });
 
 test("the directory button starts an in-page world and shares its lap with Tab and reloads",()=>{

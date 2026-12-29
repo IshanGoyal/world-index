@@ -61,6 +61,7 @@ async function smoke(browser,mobile) {
   const act=l=>mobile?l.tap():l.click();
   const list=page.getByRole("button",{name:"List",exact:true});
   async function openList(){
+    if(await list.isHidden())await act(page.locator("#leave"));
     await act(list);
     await page.locator("#directory").waitFor();
     assert(await page.locator("#planet").isHidden());
@@ -69,13 +70,14 @@ async function smoke(browser,mobile) {
     const sizes=mobile?[320,375,360]:[1280];
     for(const width of sizes){
       if(mobile)await page.setViewportSize({width,height:780});
-      assert(await page.locator("#listView svg").isVisible());
+      assert(await page.locator("#viewsNav").isHidden());
+      assert(await page.locator("#worldCount").isHidden());
       assert(await page.locator("#livePrev [data-icon=previous]").isVisible());
       assert(await page.locator("header :is(button, a[role=button]):visible").evaluateAll(buttons=>{
         const rects=buttons.map(b=>b.getBoundingClientRect());
-        return rects.length===5 && rects.every((r,i)=>r.width>=44 && r.height>=44 &&
+        return rects.length===4 && rects.every((r,i)=>r.width>=44 && r.height>=44 &&
           r.left>=0 && r.right<=innerWidth && (!i || rects[i-1].right<=r.left));
-      }),"five distinct player targets must fit at "+width+"px");
+      }),"four distinct player targets must fit at "+width+"px");
     }
   }
   page.setDefaultTimeout(7500);
@@ -220,7 +222,10 @@ async function smoke(browser,mobile) {
         await act(page.locator("#source"));
         await act(page.locator("#tourView"));
         if(mobile)await openList();
-        else await list.press("Enter");
+        else {
+          await page.locator("#leave").press("Enter");
+          await list.press("Enter");
+        }
         assert.equal(await page.locator("#source").getAttribute("aria-pressed"),"true");
         assert.equal(await query.inputValue(),a.name);
         await act(page.locator("#source"));

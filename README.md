@@ -4,7 +4,9 @@
 
 The December 28 review cleared 91 desktop worlds and 85 touch worlds, 101 distinct destinations in all. The directory follows the device shuffle. Switching between X views and Trending 24h keeps the same worlds and filters. A review may expire or a host may go offline.
 
-The homepage opens on a rotating globe. Tap a city pin to start its only playable world or choose among multiple games. A play icon opens a world here. An arrow opens the creator’s site in a new tab. Choose **List** to search or **Tab** to start a trip. **Next world** and **Tab** draw uniformly from all unseen eligible worlds. A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. **List** or **Escape** returns to your search. **Resume tour** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. The directory keeps the original link available.
+The homepage opens on a rotating globe. Tap a city pin to start its only playable world or choose among multiple games. A play icon opens a world here. An arrow opens the creator’s site in a new tab. Choose **List** to search or **Tab** to start a trip. On desktop, Globe and List show the total number of indexed worlds beside **Random**. On smaller screens, use the shuffle icon for **Random**. **Random**, **Next world** and **Tab** draw from unseen worlds eligible on this device.
+
+A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. During play, press **Escape** to return to your search or choose the Tab Tourist logo to open the globe. **Resume tour** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. The directory keeps the original link available.
 
 The [source index](https://tabtourist.com/catalog.html) lists 527 worlds, including sites that cannot run inside the player. The player also includes 22 separately reviewed creator submissions. See the [December 27 inventory](review/coverage-20261227.csv) for the earlier breakdown.
 

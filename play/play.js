@@ -37,6 +37,9 @@
   if (hasHosted) HostedPlayer.extend(worlds, Date.now(), !!renewHere || !!document.documentElement?.dataset?.worldId);
   worlds = worlds.filter(w=>!Travel.isArcade(w.id));
   const byId = new Map(worlds.map(w => [w.id,w]));
+  // The public index includes direct links outside this device's shuffle.
+  const worldTotal=$("worldTotal");
+  if(worldTotal)worldTotal.textContent=byId.size.toLocaleString("en-US");
   const ids = LiveTour.lineup.filter(g=>!g.disabled && catalogById.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
   const catalogPage=location.protocol==="file:" ? "catalog.html" : "/catalog.html";
   if(!ids.length || Travel.catalogRoute(location.hash)){
@@ -628,7 +631,7 @@
     dir.classList.remove("mapping");
     $("atlas").setAttribute("aria-pressed","false");
     $("listView").setAttribute("aria-pressed",String(open && !mapping));
-    $("tourView").innerHTML=svg("play")+(active?"Resume tour":"Tab");
+    $("tourView").innerHTML=svg("play")+(active?'<span>Resume<span class="tourSuffix"> tour</span></span>':"Tab");
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
     syncBrowsing();

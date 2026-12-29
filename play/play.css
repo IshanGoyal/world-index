@@ -319,17 +319,11 @@ h1, h2, p { margin: 0; }
 }
 #randomOriginal {
   display:inline-flex; align-items:center; gap:5px; min-height:44px;
-  margin:0 14px 0 auto; color:#deebf6; font-size:14px; font-weight:650;
+  color:#deebf6; font-size:14px; font-weight:650;
 }
 #randomOriginal svg {width:16px; height:16px}
 #randomOriginal:hover {text-decoration:underline}
-@media (max-width:510px) {
-  .browsing #leave .brandArt {display:block; width:36px; overflow:hidden}
-  #player.browsing #leave img {width:168px}
-  #randomOriginal {font-size:13px; margin-right:9px}
-}
 #close { gap: 8px; }
-#player #continueTour { margin-left:auto; }
 @media (max-width:520px) {
   #player #continueTour { font-size:14px; padding-inline:12px; }
   #player #continueTour:not([hidden]) + #close { padding-inline:10px; }
@@ -662,17 +656,15 @@ footer {flex-wrap:wrap}
   #player:not(.browsing) #leave .brandArt {display:block;width:31px;overflow:hidden}
   #player:not(.browsing) #leave img {width:148px}
 }
-@media(max-width:550px){
-  .browsing #randomOriginal {margin-right:8px}
-  #player.browsing #leave .brandArt {width:28px}
-  #player.browsing #leave img {width:135px}
-}
 
 /* The globe and list share the player header and keep the current trip parked. */
-#player:not(.browsing) #viewsNav {margin-inline:6px auto}
-#player:not(.browsing) #viewsNav button:not(#listView) {display:none}
-#player:not(.browsing) #listView {color:var(--ice);padding-inline:10px}
+#player:not(.browsing) :is(#viewsNav,#worldCount),.browsing #close {display:none}
 .browsing header {position:relative;padding-inline:calc(var(--left) + 20px) calc(var(--right) + 20px)}
+#worldCount {
+  margin-left:auto;white-space:nowrap;color:var(--muted);font-size:14px;
+  padding-right:18px;margin-right:18px;border-right:1px solid #c4d6ed38;
+}
+#worldTotal {color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums}
 .browsing #viewsNav {display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
 #viewsNav :is(button,a) {
   display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;
@@ -682,7 +674,6 @@ footer {flex-wrap:wrap}
 #viewsNav :is(button,a)[aria-pressed=true] {background:#ffcd8620;color:var(--accent)}
 #viewsNav svg {width:17px;height:17px}
 #directory.mapping > :not(#planet) {display:none}
-#player:has(.mapping) :is(#randomOriginal,#continueTour),.browsing #close {display:none}
 #planet {
   container:atlas / size;
   position:relative;flex:1;min-height:0;overflow:hidden;
@@ -697,8 +688,15 @@ footer {flex-wrap:wrap}
 /* Show keyboard selection at the city the arrow keys moved to. */
 #planet canvas.keyboard:focus-visible ~ #pinLabel {background:var(--ice);color:var(--ink)}
 #continueTour [data-icon] {display:none}
+@media(max-width:900px){
+  .browsing #viewsNav {position:static;transform:none;margin-left:auto}
+  #viewsNav :is(button,a) {padding-inline:10px}
+  #worldCount {padding-right:12px;margin-right:12px}
+}
 @media(max-width:820px){
-  .browsing #randomOriginal,#player.browsing #continueTour {width:44px;height:44px;margin-right:0;padding:0}
+  #worldCount {display:none}
+  .browsing #viewsNav {margin-right:auto}
+  .browsing #randomOriginal,#player.browsing #continueTour {width:44px;height:44px;padding:0}
   .browsing #randomOriginal {font-size:0;gap:0}
   .browsing #randomOriginal svg {width:19px;height:19px}
   #continueTour span:first-child {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -706,22 +704,13 @@ footer {flex-wrap:wrap}
 }
 @media(max-width:720px){
   .browsing header {padding-inline:calc(10px + var(--left)) calc(10px + var(--right))}
-  .browsing #viewsNav {position:static;transform:none;margin-left:auto}
-  #viewsNav :is(button,a) {padding-inline:10px}
 }
-@media(max-width:550px){
+@media(max-width:620px){
   #player.browsing #leave .brandArt {display:block;width:30px;overflow:hidden}
+  #player.browsing #leave img {width:135px}
+  #tourView .tourSuffix {display:none}
 }
-@media(max-width:410px){
-  #viewsNav :is(button,a) {padding-inline:7px;gap:5px}
-  .browsing #viewsNav {gap:1px}
-}
-@media(max-width:370px){
-  #viewsNav :is(button,a) {padding-inline:5px;gap:4px}
-  /* Allow room for both Resume tour and the random button on small phones. */
-  #player.browsing:has(#close:not([hidden])):has(#directory:not(.mapping)) #viewsNav :is([data-icon],svg) {display:none}
-}
-@media(max-width:310px){
+@media(max-width:374px){
   #viewsNav [data-icon],#viewsNav svg {display:none}
 }
 
