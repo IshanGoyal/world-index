@@ -5522,6 +5522,68 @@ const HostedList = [
       "window": "In-page controls"
     },
     "touchControls": "Tap the two gold buttons, then swipe to switch lanes or jump."
+  },
+  {
+    "id": "d8561311312d",
+    "name": "One Bowl",
+    "maker": "Todd Goldberg",
+    "url": "https://one-bowl-amayo.toddgoldberg.chatgpt.site/",
+    "hostedUrl": "https://one-bowl-amayo.toddgoldberg.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Click Start, then Order a bowl.",
+    "creatorSource": "https://x.com/toddgoldberg/status/2137739515984744853",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52464412264/job/162300803911",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Start. At the counter, choose Order a bowl."
+  },
+  {
+    "id": "c723a3ec19bf",
+    "name": "Alleycat NYC",
+    "maker": "andrewmichaelio",
+    "url": "https://alleycat.andrewmichael.net/",
+    "hostedUrl": "https://alleycat.andrewmichael.net/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Tap Free ride. Drag to look around and hold Pedal to ride.",
+    "creatorSource": "https://x.com/andrewmichaelio/status/2137673144437526997",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52465896088/job/162305685705",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Free ride. Drag to look around and hold Pedal to ride."
+  },
+  {
+    "id": "c80d062dc32f",
+    "name": "Baguio City Simulator",
+    "maker": "Joe Sabado",
+    "url": "https://baguio-city-sim.netlify.app/",
+    "hostedUrl": "https://baguio-city-sim.netlify.app/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Select Baguio Cathedral, then hold W to walk forward.",
+    "creatorSource": "https://x.com/JoeSabado/status/2137680966563090801",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52465896088/job/162305685696",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    }
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

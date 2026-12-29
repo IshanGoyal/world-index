@@ -1094,6 +1094,67 @@
         "controls": "Tap the two gold buttons, then swipe to switch lanes or jump.",
         "checked": "2026-12-28"
       }
+    },
+    "d8561311312d": {
+      "subject": "d2cb520fa52ef06e9b65cb7601b5623cffacb3edb433d04ba8c6b5bb9b632231",
+      "creator": "https://x.com/toddgoldberg/status/2137739515984744853",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52464412264,
+        "job": 162300803911,
+        "ms": 161255,
+        "colors": 506,
+        "action": "Clicked Order a bowl at the ramen shop",
+        "result": "The counter gave way to a ticket machine with ramen prices and a Cancel order button.",
+        "controls": "Click Start, then Order a bowl.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52463373917,
+        "job": 162297406826,
+        "ms": 116383,
+        "colors": 480,
+        "action": "Tap Start, then Order a bowl at the counter.",
+        "result": "The view moved to the ticket machine. Ramen, toppings and prices appeared with a Cancel order control.",
+        "controls": "Tap Start. At the counter, choose Order a bowl.",
+        "checked": "2026-12-28",
+        "review": "Manual review of the counter, ticket machine and order controls before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "c723a3ec19bf": {
+      "subject": "034aa34b2552806c8ed0f2b9f491595734fbc61613b6b219f944923173a606a7",
+      "creator": "https://x.com/andrewmichaelio/status/2137673144437526997",
+      "checked": "2026-12-28",
+      "touch": {
+        "run": 52465896088,
+        "job": 162305685705,
+        "ms": 146278,
+        "colors": 256,
+        "action": "Tapped Free ride, then dragged left and right across the street scene.",
+        "result": "The view swung from the bike lane to the taxi by the scaffolding, then turned back across the street. The bike controls stayed in place.",
+        "controls": "Tap Free ride. Drag to look around and hold Pedal to ride.",
+        "checked": "2026-12-28",
+        "review": "Manual comparison of the rendered scene before and after the recorded controls",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "c80d062dc32f": {
+      "subject": "d1a07a123182497e21a0382b5e57000d6ef5b62da07a71f2a7068ecc80481864",
+      "creator": "https://x.com/JoeSabado/status/2137680966563090801",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52465896088,
+        "job": 162305685696,
+        "ms": 112357,
+        "colors": 496,
+        "action": "Selected Baguio Cathedral and held W in Walk mode.",
+        "result": "The camera crossed the paving stones onto the lawn and the cathedral grew larger in view.",
+        "controls": "Select Baguio Cathedral, then hold W to walk forward.",
+        "checked": "2026-12-28",
+        "review": "Manual comparison of the rendered scene before and after the recorded controls",
+        "automatedOutcome": "canvas"
+      }
     }
   }
 }

@@ -495,6 +495,41 @@ These 480 × 270 images come from live, in-frame gameplay after a control check.
 
 ## December 28 submissions
 
+- One Bowl by Todd Goldberg ([d8561311312d](art/d8561311312d.webp)) from the [creator’s site](https://one-bowl-amayo.toddgoldberg.chatgpt.site/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52462929798/job/162295922654).
+- Endless Road: Southern Alps by Denis Nekliudov ([4017b0c36d32](art/4017b0c36d32.webp)). [Site preview](https://endlessroad-alps.vercel.app/cover.webp).
+- Every City Map by Albert Zhang ([4e8339b917d3](art/4e8339b917d3.webp)). [Launch post](https://x.com/Az1992Albert/status/2137590241011634329).
+- Rapid Tide by CaffinatedAK ([00d0bfcc78f2](art/00d0bfcc78f2.webp)). [Launch post](https://x.com/CaffinatedAK/status/2137334612825436258).
+- Machikudaki Shibuya by SuguruKun_ai ([f349517df23e](art/f349517df23e.webp)). [Launch post](https://x.com/SuguruKun_ai/status/2137476718332141783).
+- Alleycat NYC by andrewmichaelio ([c723a3ec19bf](art/c723a3ec19bf.webp)). [Launch post](https://x.com/andrewmichaelio/status/2137673144437526997).
+- Borrow the Moon by unwaveredcap ([88ddf7dde433](art/88ddf7dde433.webp)). [Launch post](https://x.com/unwaveredcap/status/2137763227794624909).
+- CROSSWIND: Kestrel Sound by Buildwahab ([734124fc686d](art/734124fc686d.webp)) from the [creator’s site](https://crosswind-kestrel.vercel.app/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52464412264/job/162300803553).
+- INFERNO: Volcano Escape by alannnfx ([c72144138b0d](art/c72144138b0d.webp)). [Site preview](https://www.vexelsgames.com/media/inferno/v3-wide.jpg).
+- Conduce tu Tesla by shalafi8 ([56a0d55a4e95](art/56a0d55a4e95.webp)). [Site preview](https://portalsois.gruassaez.com/vinilo/f/enlace.da3a8e885c.jpg).
+- Little Zürich by Edgar Costa ([c3923b647493](art/c3923b647493.webp)). [Site preview](https://littlezurich.edgarcosta.ch/share/bahnhofstrasse-line-11-v1.png).
+- Lviver by Nazar Hembara ([a2d15e6162ac](art/a2d15e6162ac.webp)). [Launch post](https://x.com/NazarHembara/status/2137681059793780877).
+- Drive through Astana by Sunggat Alimbetov ([dc5f2cb7f15c](art/dc5f2cb7f15c.webp)). [Site preview](https://astana.sunggat.com/og/en.jpg).
+- Fog City: The Waterfront by Broderick Higby ([50a9f9d8be83](art/50a9f9d8be83.webp)) from the [creator’s site](https://fogcity.fun/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52464412264/job/162300803849).
+- Hello, Warsaw by Paweł Wrzosek ([cf01ed3fa3aa](art/cf01ed3fa3aa.webp)). [Site preview](https://warsaw.pawelwrzosek.com/share.jpg).
+- Explore Siem Reap by PonitaTy ([42bf3007f5c6](art/42bf3007f5c6.webp)). [Site preview](https://explore-cambodia.pages.dev/siem-reap/preview.jpg).
+- Streets of Malta by Joey van Koningsbruggen ([de677b9a5ff0](art/de677b9a5ff0.webp)). [Site preview](https://streetsofmalta.com/assets/start-first-0548f738.webp).
+- Iceland, safely by SirTificate ([99f5db9723a4](art/99f5db9723a4.webp)). [Site preview](https://icelandsimulator.com/share.jpg).
+- Explore SG by RaghunathEK ([0aef835d5dfe](art/0aef835d5dfe.webp)). [Site preview](https://www.explore-sg.app/brand/share.jpg).
+- Chios over the years in 3D by Markos Fragkakis ([4e5c47f00860](art/4e5c47f00860.webp)). [Site preview](https://chios.fragkakis.org/preview.jpg).
+- Medallion by Prratek Ramchandani ([df5d1c5ef625](art/df5d1c5ef625.webp)). [Site preview](https://playmedallion.nyc/assets/icon/link.jpg).
+- Tiny Osaka by Ben Newton ([570112918c17](art/570112918c17.webp)). [Site preview](https://tinyosaka.com/og-dusk.jpg).
+- Asshole Magpie by Hendri Soerianto ([029fa314e428](art/029fa314e428.webp)). [Launch post](https://x.com/hendriSoerianto/status/2137721877258989643).
+- Lintas by amir dzak ([e312de5f508b](art/e312de5f508b.webp)). [Site preview](https://golintas.my/share.jpg).
+- Pedala Teresina by Arthur Carvalho ([559f809683e0](art/559f809683e0.webp)) from the [creator’s site](https://pedalateresina.netlify.app/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52464412264/job/162300803849).
+- Baguio City Simulator by Joe Sabado ([c80d062dc32f](art/c80d062dc32f.webp)) from the [creator’s site](https://baguio-city-sim.netlify.app/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52465896088/job/162305685696).
+- Santa Barbara Walk by Joe Sabado ([37992d4a3300](art/37992d4a3300.webp)). [Site preview](https://santa-barbara-walk.netlify.app/card.jpg).
+- Osijek na dva kotača by Karlo König ([3b21388ef2ba](art/3b21388ef2ba.webp)). [Site preview](https://tinyosijek.vercel.app/dijeli.jpg).
+- ĐỒNG HỚI LÃN ÔNG by tylershinkai ([348b6df1bb99](art/348b6df1bb99.webp)) from the [creator’s site](https://gta.namchinh.com/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52464412264/job/162300803911).
+- The Wandiligong valley, live by Lachlan Donald ([4e1b54bd1ed4](art/4e1b54bd1ed4.webp)) from the [creator’s site](https://wandiweather.com/valley), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52464412264/job/162300803831).
+- VANSCANS by RETRY.STUDIO ([d44f81fda3a4](art/d44f81fda3a4.webp)). [Launch post](https://x.com/sevavar/status/2137784680388976703).
+- VibeX World by Steve Darlow ([b6fd8c497a58](art/b6fd8c497a58.webp)). [Launch post](https://x.com/StevenDarlow/status/2137727191148527654).
+- Hyperhoods by rscirl ([57d6ad0399ab](art/57d6ad0399ab.webp)). [Site preview](https://hyperhoods.com/og-image.jpg).
+- Global Tank War by Gordan Knott ([a71fea7951ea](art/a71fea7951ea.webp)) from the [creator’s site](https://www.globaltankwar.com/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52464412264/job/162300803609).
+
 - 1on1 Jam by cemnahit ([b4b2fe8d7757](art/b4b2fe8d7757.webp)) from the [creator’s site](https://1on1jam.com/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52458026727/job/162279900159).
 - Holmvarv by Shuang Zheng ([960df9af5540](art/960df9af5540.webp)) from the [creator’s site](https://holmvarv.fikamon.chatgpt.site/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52457154432/job/162277027684).
 - Base Reality by Artin Entezarjou ([d3c17593b227](art/d3c17593b227.webp)) from the [creator’s site](https://playbasereality.com/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52456570202/job/162275135055).

@@ -51,8 +51,8 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 212, post: 237, showcase: 38 });
-assert.equal(summary.total, 487);
+assert.deepEqual(summary.byEvidence, { repo: 212, post: 279, showcase: 39 });
+assert.equal(summary.total, 530);
 assert.equal(summary.openSource, 125);
 const licensed = orig.find((w) => w.license);
 for (const override of [
@@ -264,7 +264,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 211,
+  phone: 213,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -948,15 +948,15 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 192);
-assert.equal(geo.unmapped.length, 197);
+assert.equal(geo.places.length, 209);
+assert.equal(geo.unmapped.length, 213);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 3).map((p) => [p.id, p.worlds.length]),
   [
-    ["san-francisco", 15],
-    ["new-york-city", 12],
-    ["toronto", 7],
+    ["san-francisco", 16],
+    ["new-york-city", 15],
+    ["singapore", 7],
   ],
 );
 assert(geo.unmapped.some((w) => w.name === "CamWalk"));
@@ -982,9 +982,9 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "290 of 487 worlds mapped across 192 places");
+assert.equal(elements.mapTotals.textContent, "317 of 530 worlds mapped across 209 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
-assert.equal(elements.unplaced.textContent, "197 unmapped");
+assert.equal(elements.unplaced.textContent, "213 unmapped");
 const choosePlace = (place) =>
   elements.worldMap.click({
     detail: 1,
@@ -993,7 +993,7 @@ const choosePlace = (place) =>
 choosePlace("san-francisco");
 assert.equal(ctx.location.hash, "#map=san-francisco");
 assert.doesNotMatch(elements.mapFocus.innerHTML + elements.mapItems.innerHTML, /[·•—]/);
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 15);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 16);
 for (const w of geo.places.find((p) => p.id === "san-francisco").worlds) {
   const playable = enabled.some((game) => game.id === w.id);
   assert.equal(elements.mapItems.innerHTML.includes(`data-live="${w.id}"`), playable);
@@ -1003,7 +1003,7 @@ assert.match(elements.mapItems.innerHTML, /target="_blank" rel="noopener norefer
 ctx.location.hash = "#map=new-york-city";
 ctx.window.hashchange();
 assert.match(elements.mapFocus.innerHTML, /New York City/);
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 12);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 15);
 choosePlace("");
 elements.unplaced.onclick({ detail: 1 });
 assert.match(elements.mapItems.innerHTML, /CamWalk/);
@@ -1100,7 +1100,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 21);
+assert.equal(latest.length, 64);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1135,6 +1135,48 @@ for (const [id, status] of [
   ["c00dc1b7f603","2136873907995148299"],
   ["51c53c2b8aef","2137509490672992524"],
   ["4a476d89319a","2137677836668612673"],
+  ["d8561311312d","2137739515984744853"],
+  ["4017b0c36d32","2137609375770714197"],
+  ["4e8339b917d3","2137590241011634329"],
+  ["00d0bfcc78f2","2137334612825436258"],
+  ["f349517df23e","2137476718332141783"],
+  ["c723a3ec19bf","2137673144437526997"],
+  ["683d22baa6a5","2137102578684964935"],
+  ["88ddf7dde433","2137763227794624909"],
+  ["734124fc686d","2137498034741420092"],
+  ["c72144138b0d","2137784019005898910"],
+  ["c9a831d3cbda","2136938453267066948"],
+  ["56a0d55a4e95","2137638354778779838"],
+  ["3ff180d1be50","2137634816069652764"],
+  ["c3923b647493","2136925867653959919"],
+  ["a2d15e6162ac","2137681059793780877"],
+  ["dc5f2cb7f15c","2137717495507132764"],
+  ["50a9f9d8be83","2137789742272110666"],
+  ["cf01ed3fa3aa","2137023434551115813"],
+  ["e08cdbddf565","2137675024035111009"],
+  ["65c1afaa7db5","2137711946187055234"],
+  ["42bf3007f5c6","2137681862512324833"],
+  ["de677b9a5ff0","2137719211715666226"],
+  ["99f5db9723a4","2137671725211087276"],
+  ["0aef835d5dfe","2137750268200775942"],
+  ["4e5c47f00860","2137684271816999135"],
+  ["318ffb9b617a","2137647678288998643"],
+  ["df5d1c5ef625","2137729000009244745"],
+  ["c7618a2b773d","2137763632129978629"],
+  ["570112918c17","2137781774369591659"],
+  ["029fa314e428","2137721877258989643"],
+  ["e312de5f508b","2137761390660125049"],
+  ["559f809683e0","2137731526691627265"],
+  ["c80d062dc32f","2137680966563090801"],
+  ["37992d4a3300","2137680613742379403"],
+  ["3b21388ef2ba","2137667761920725339"],
+  ["348b6df1bb99","2137753098219299151"],
+  ["4e1b54bd1ed4","2137748611438162164"],
+  ["27e76e581a25","2137772276036546629"],
+  ["d44f81fda3a4","2137784680388976703"],
+  ["b6fd8c497a58","2137727191148527654"],
+  ["57d6ad0399ab","2137792534906826909"],
+  ["a71fea7951ea","2137693749920903670"],
   ["912fedae7c5e","2137707171622379788"],
   ["b4b2fe8d7757","2134012526132179212"],
   ["c25f64856258","2136574521075441679"],
@@ -1151,6 +1193,9 @@ for (const q of ["@_dlazaro", "Alhambra digital twin", "https://alhambra.lazaroe
 
 for (const q of ["Birdwatching at Pallikaranai Marsh", "First Light", "venkatchm"])
   assert(run({ q, sort: "relevance" }).rows.some(w => w.id === "c25f64856258"), q);
+
+for (const q of ["One Bowl", "Todd Goldberg", "toddgoldberg", "Amayo", "ramen"])
+  assert(run({ q, sort: "relevance" }).rows.some(w => w.id === "d8561311312d"), q);
 
 // Verify the built public catalog as well as the private review inventory.
 {
@@ -1184,6 +1229,49 @@ for (const q of ["Birdwatching at Pallikaranai Marsh", "First Light", "venkatchm
     ["c00dc1b7f603",[]],
     ["51c53c2b8aef",[]],
     ["4a476d89319a",["desktop"]],
+    ["d8561311312d",["desktop","touch"]],
+    ["4017b0c36d32",[]],
+    ["4e8339b917d3",[]],
+    ["00d0bfcc78f2",[]],
+    ["f349517df23e",[]],
+    ["c723a3ec19bf",["touch"]],
+    ["683d22baa6a5",[]],
+    ["88ddf7dde433",[]],
+    ["734124fc686d",[]],
+    ["c72144138b0d",[]],
+    ["772975216452",[]],
+    ["c9a831d3cbda",[]],
+    ["56a0d55a4e95",[]],
+    ["3ff180d1be50",[]],
+    ["c3923b647493",[]],
+    ["a2d15e6162ac",[]],
+    ["dc5f2cb7f15c",[]],
+    ["50a9f9d8be83",[]],
+    ["cf01ed3fa3aa",[]],
+    ["e08cdbddf565",[]],
+    ["65c1afaa7db5",[]],
+    ["42bf3007f5c6",[]],
+    ["de677b9a5ff0",[]],
+    ["99f5db9723a4",[]],
+    ["0aef835d5dfe",[]],
+    ["4e5c47f00860",[]],
+    ["318ffb9b617a",[]],
+    ["df5d1c5ef625",[]],
+    ["c7618a2b773d",[]],
+    ["570112918c17",[]],
+    ["029fa314e428",[]],
+    ["e312de5f508b",[]],
+    ["559f809683e0",[]],
+    ["c80d062dc32f",["desktop"]],
+    ["37992d4a3300",[]],
+    ["3b21388ef2ba",[]],
+    ["348b6df1bb99",[]],
+    ["4e1b54bd1ed4",[]],
+    ["27e76e581a25",[]],
+    ["d44f81fda3a4",[]],
+    ["b6fd8c497a58",[]],
+    ["57d6ad0399ab",[]],
+    ["a71fea7951ea",[]],
     ["912fedae7c5e",[]],
     ["b4b2fe8d7757",["desktop","touch"]],
     ["960df9af5540",["desktop","touch"]],
