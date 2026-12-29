@@ -1,0 +1,12 @@
+"use strict";
+const input=[["47990716abb4","https://x.com/joelstrait/status/786595789720084480"],["cbfb93c86be8","https://x.com/capitanhyatt/status/2135581709966172449"],["d055de5f3863","https://x.com/d5vid_/status/2130461895597646022"],["807afcd3d082","https://x.com/neshantt_sikri/status/2135929941632176175"],["855e69e311ed","https://x.com/ralph_zoro/status/2126359208992125438"],["d063eac90608","https://x.com/pvncher/status/2122756870771200470"],["928d77a07ef9","https://x.com/pvncher/status/2095980659030315175"],["4dd13387503d","https://x.com/Dimillian/status/2075270043764453451"],["6779c1695a4e","https://x.com/aryaniyaps/status/2135012430002741391"],["c8bff650dcd7","https://x.com/DigitaliON/status/2133643819069608301"],["f8408d2cb612","https://x.com/TamJohn20765624/status/2131986449931338227"],["3568b4caba24","https://x.com/sometimesfunc/status/2115479118888444187"],["4c761d524cfd","https://x.com/backmeupplz/status/2119490339472122306"],["e6d305b251ab","https://x.com/onlymake_ai/status/2136432727994101774"],["396661983eb0","https://x.com/konstipaulus/status/2137244696971760101"],["d7f06f2b7cfd","https://x.com/KilledByAPixel/status/1967047617055257007"],["5f7cef06cb26","https://x.com/hxtnv44/status/2125687731535622460"],["b845ba1dff7a","https://x.com/KilledByAPixel/status/2099251436336873666"],["cb839dc659c0","https://x.com/juhosnellman/status/1087716779877679111"],["bb0a32917f2d","https://x.com/susam/status/1737431654128398374"],["fc11d447604b","https://x.com/samithecoder/status/1905029354146447753"],["0c41fe623d9c","https://x.com/flipbit03/status/2047133615583031381"],["221c941bad9f","https://x.com/mahdif/status/955467071512555520"]];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function read(url){
+ const [,user,id]=url.match(/^https:\/\/x\.com\/(\w+)\/status\/(\d+)$/);
+ const res=await fetch("https://api.fxtwitter.com/"+user+"/status/"+id,{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(9000)});
+ if(!res.ok)return {code:res.status};
+ let t=(await res.json()).tweet;
+ return {id:t?.id,author:t?.author?.screen_name,name:t?.author?.name,views:t?.views,at:new Date().toISOString(),text:t?.text?.slice(0,570),reply:t?.replying_to,replyId:t?.replying_to_status,site:t?.author?.website?.url};
+}
+(async()=>{for(let [world,url] of input){await sleep(770);let r=await read(url).catch(()=>({code:'network'}));if(r.code===429)break;
+ console.log("POST "+JSON.stringify({world,...r}));}})();
