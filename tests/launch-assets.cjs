@@ -14,7 +14,10 @@ const read=p=>p==="data/play-catalog.js"?slim:readFileSync(p,"utf8");
 test("all launch templates retain early selection and at most five script requests",()=>{
   const {files,render}=assets(read);
   const templates=pages().filter(p=>p.file==="index.html" || (p.file.endsWith("/index.html")&&p.file!=="play/index.html"));
-  assert.equal(templates.length,6);
+  const {publicCatalog,retired}=require("../scripts/world-export.cjs");
+  const {worlds}=require("../scripts/world-links.cjs").worldLinks(publicCatalog(),retired);
+  assert.equal(templates.length,worlds.length+1);
+  const compiled=new Set();
   for(const {html,file} of templates){
     const result=render(html);
     const tags=[...result.matchAll(/<script src="\/?([^"]+)" defer[^>]*><\/script>/g)];
@@ -31,7 +34,11 @@ test("all launch templates retain early selection and at most five script reques
     assert(parts[3].startsWith("const catalog = "));
     assert.match(parts[3],/const WorldRanking =/);
     assert.match(parts[3],/const WorldGlobe =/);
-    new Script(parts.join("\n;\n"));
+    const signature=tags.map(m=>m[1]).join(",");
+    if(!compiled.has(signature)){
+      new Script(parts.join("\n;\n"));
+      compiled.add(signature);
+    }
     assert.throws(()=>render(html.replace("src/models.js","src/new-models.js")));
   }
 });

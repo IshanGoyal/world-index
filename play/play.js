@@ -29,10 +29,12 @@
   // join only this copy of the directory, never the pinned roster.
   let worlds = catalog.worlds.filter(w=>!Travel.isArcade(w.id));
   const catalogById = new Map(worlds.map(w=>[w.id,w]));
+  // Keep the established short tab label after the static search card.
+  if (document.title === "Tab Tourist | Explore Playable Worlds") document.title="Tab Tourist";
   const hasHosted = typeof HostedPlayer !== "undefined" && $("hosted");
   const coarse=matchMedia("(pointer: coarse)");
   const renewHere=location.origin==="https://tabtourist.com" && hasHosted;
-  if (hasHosted) HostedPlayer.extend(worlds, Date.now(), !!renewHere);
+  if (hasHosted) HostedPlayer.extend(worlds, Date.now(), !!renewHere || !!document.documentElement?.dataset?.worldId);
   worlds = worlds.filter(w=>!Travel.isArcade(w.id));
   const byId = new Map(worlds.map(w => [w.id,w]));
   const ids = LiveTour.lineup.filter(g=>!g.disabled && catalogById.get(g.id)?.repo === "https://github.com/" + g.repo).map(g=>g.id);
@@ -434,8 +436,7 @@
     const selectedActivity=activity.value || "";
     $("tune").classList.toggle("filtered",!!enabled.length || !!selectedActivity);
     activity.classList.toggle("filtered",!!selectedActivity);
-    const linked=originalRoute && originalRoute===location.hash &&
-      catalogById.get(Travel.sharedId([...catalogById.keys()],originalRoute));
+    const linked=originalRoute?.href===location.href && originalRoute.world;
     const explicit=linked && input.value===linked.name && !enabled.length;
     const filtered=worlds.filter(w=>(explicit ? w===linked : inTour(w)) &&
       (source.getAttribute("aria-pressed")!=="true" || !!w.license?.spdx) &&
@@ -530,7 +531,7 @@
   // offer a return control, without adding the original to that trip.
   const randomButton=$("randomOriginal");
   const onward=$("continueTour");
-  let originalRoute="";
+  let originalRoute;
   // Keep the creator launch a normal, isolated link. No navigation supplied
   // by a hash or user input can become the address of a frame or a popup.
   function offerReturn(event){
@@ -601,7 +602,7 @@
     if(open){offerRandom();refreshVisits();loadDetails();}
     document.querySelector("main").inert=open;
     if(!open){
-      clearDirectoryLink();
+      clearDirectoryLink(!resume);
       if(returnToDirectory){
         reportSearch();
         returnToDirectory();
@@ -905,14 +906,18 @@
   });
   // Open a collection without replacing the active game. These fragments
   // never supply an iframe URL or a player approval.
-  function clearDirectoryLink(){
-    if(location.hash==="#directory" || location.hash==="#new" || location.hash==="#arcade" || (originalRoute && originalRoute===location.hash)){
+  function clearDirectoryLink(travelling=false){
+    if(location.hash==="#directory" || location.hash==="#new" || location.hash==="#arcade" || originalRoute?.href===location.href){
       if(originalRoute){
         onward.hidden=true;
         offerRandom();
       }
-      originalRoute="";
-      try { history.replaceState(history.state,"",location.pathname+location.search); } catch {}
+      // Editing a linked listing leaves its address. On Next, preserve the
+      // shared path until changed() replaces it with the selected world.
+      const leavePath=originalRoute && !travelling && !location.hash;
+      originalRoute=undefined;
+      if(leavePath)document.title="Tab Tourist";
+      try { history.replaceState(history.state,"",(leavePath?"/":location.pathname)+location.search); } catch {}
     }
   }
   function directoryLink(){
@@ -931,10 +936,14 @@
     return true;
   }
   function originalFromLink(){
-    const id=Travel.sharedId([...catalogById.keys()],location.hash);
-    const w=catalogById.get(id);
+    const id=Travel.sharedId([...byId.keys()],location.hash,location.pathname);
+    const w=byId.get(id);
     if(!w || playable(w))return false;
-    originalRoute=location.hash;
+    if(!location.hash){
+      const address=Travel.address(location.href,id,true,[id]);
+      if(address)try {history.replaceState(history.state,"",address);} catch {}
+    }
+    originalRoute={href:location.href,world:w};
     if(!active)player.park();
     explicitSort=false;
     model.value="";
@@ -1015,9 +1024,11 @@
     else if(opening || (autoPlay && (autoPins().length || creatorPool().length)))player.start(opening);
     else {player.park();setMenu(true);}
   }
-  // A fresh deployment starts synchronously. After the baked dates age out,
-  // resolve the real device pool before the first draw or a shared launch.
-  if(initialReview && (autoPlay || Travel.sharedId([...byId.keys()],location.hash,location.pathname))){
+  // Only a first draw or an expired creator link needs the renewal response.
+  // A pinned world or a listing should never wait on an unrelated review.
+  const pendingId=initialReview && Travel.sharedId([...byId.keys()],location.hash,location.pathname);
+  if(initialReview && (autoPlay || (pendingId && HostedPlayer.approvals.some(a=>
+    a.id===pendingId && Date.now()>=HostedPlayer.validity(a).expires)))){
     const here=location.href;
     let touched=false;
     const interrupt=()=>{touched=true;};
