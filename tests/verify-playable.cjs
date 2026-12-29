@@ -7,7 +7,7 @@ const {resolveHost,cdns:deps,startChrome}=require("../scripts/capture.cjs");
 const device=process.env.DEVICE,shard=Number(process.env.SHARD||0),shards=Number(process.env.SHARDS||1);
 if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isInteger(shards)||shard<0||shard>=shards)throw Error("Invalid profile");
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
-const batch=require("../review/candidates-dec27.json"), retry={landscape:[],vulkan:["4017b0c36d32"]},needed=batch.map(w=>w.id),recovering=false; const queue=batch.filter((_,i)=>i%shards===shard&&!(mobile&&i===46));
+const batch=require("../review/candidates-dec27.json"), retry={landscape:["00d0bfcc78f2","734124fc686d","dc5f2cb7f15c","029fa314e428","d44f81fda3a4"],vulkan:["772975216452","3ff180d1be50"]},needed=batch.map(w=>w.id),recovering=false; const queue=batch.filter((_,i)=>i%shards===shard&&!(mobile&&i===46));
 console.log("TT_BATCH",device,queue.length);
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
@@ -118,7 +118,7 @@ async function measure(browser,game,row,active){
   if(summary.guard){row.guard=true;return;}
   row.canvas=summary.canvas;
   row.elapsedToFrame=Date.now()-start;
-  if(game.i===46){await f.locator("#start:visible").waitFor({timeout:75000}).catch(()=>{});await page.waitForTimeout(7500)}else await page.waitForTimeout(9500);
+  if(game.i===46){await f.locator("#start:visible").waitFor({timeout:75000}).catch(()=>{});await page.waitForTimeout(7500)}else await page.waitForTimeout([9,17,26,29,31,37,39].includes(game.i)?27000:13900);
   console.log("INFO",JSON.stringify({i:game.i,t:await f.title(),s:await f.evaluate(()=>document.body.innerText.slice(0,520))}));
   if(game.i!==46)await cover(page,game.id,"OBS_").catch(()=>{});
   const labels=await f.evaluate(()=>[...document.querySelectorAll("button,[role=button]")].filter(e=>e.offsetWidth).slice(0,30).map(e=>[e.id.slice(0,38), (e.innerText||e.getAttribute("aria-label")||e.title||"").slice(0,42)]));
@@ -218,7 +218,7 @@ async function run(game){
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname)){row.error="dns";return;}
       browser=await startChrome([rule,...rules],retry.vulkan.includes(game.id));
-      await bounded(measure(browser,game,row,active),game.i===46?199000:127000);
+      await bounded(measure(browser,game,row,active),164000);
     }
   }catch(e){if((row.restricted&&!row.document)||/ERR_BLOCKED_BY_RESPONSE|frame-ancestors|X-Frame-Options/i.test(e.message))row.block=true;row.error=e.message==="deadline"?"timeout":e.name;row.phase=!browser?"start":!row.document?"navigation":"controls";}
   finally{
