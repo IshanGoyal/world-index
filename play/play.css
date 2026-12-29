@@ -577,7 +577,7 @@ footer {flex-wrap:wrap}
 
 /* The globe and list share the player header and keep the current trip parked. */
 #player:not(.browsing) #viewsNav {margin-inline:6px auto}
-#player:not(.browsing) #viewsNav button:not(#listView),.browsing #listView [data-icon] {display:none}
+#player:not(.browsing) #viewsNav button:not(#listView) {display:none}
 #player:not(.browsing) #listView {color:var(--ice);padding-inline:10px}
 .browsing header {position:relative;padding-inline:calc(var(--left) + 20px) calc(var(--right) + 20px)}
 .browsing #viewsNav {display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
@@ -595,13 +595,14 @@ footer {flex-wrap:wrap}
   position:relative;flex:1;min-height:0;overflow:hidden;
   background:radial-gradient(ellipse closest-side,#112a46,#060e1c);
 }
-#planet canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#planet canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
 /* Keep city search available to keyboard and screen reader users. */
 #cities {position:absolute;top:12px;left:calc(12px + var(--left));max-width:85vw;
   padding:10px 12px;border-radius:12px;background:#101e32;color:var(--ice);font:500 16px system-ui}
 #cities:not(:focus) {width:1px;height:1px;clip-path:inset(50%);padding:0;pointer-events:none}
 #player:has(.mapping) header {background:#060e1c}
-#planet canvas:not(.keyboard):focus {outline:none}
+/* Show keyboard selection at the city the arrow keys moved to. */
+#planet canvas.keyboard:focus-visible ~ #pinLabel {background:var(--ice);color:var(--ink)}
 #continueTour [data-icon] {display:none}
 @media(max-width:820px){
   .browsing #randomOriginal,#player.browsing #continueTour {width:44px;height:44px;margin-right:0;padding:0}
@@ -618,12 +619,14 @@ footer {flex-wrap:wrap}
 @media(max-width:550px){
   #player.browsing #leave .brandArt {display:block;width:30px;overflow:hidden}
 }
-@media(max-width:355px){
+@media(max-width:410px){
   #viewsNav button {padding-inline:7px;gap:5px}
   .browsing #viewsNav {gap:1px}
 }
-@media(max-width:375px){
-  #player.browsing:has(#directory:not(.mapping)) #viewsNav [data-icon] {display:none}
+@media(max-width:370px){
+  #viewsNav button {padding-inline:5px;gap:4px}
+  /* Allow room for both Resume tour and the random button on small phones. */
+  #player.browsing:has(#close:not([hidden])):has(#directory:not(.mapping)) #viewsNav :is([data-icon],svg) {display:none}
 }
 @media(max-width:310px){
   #viewsNav [data-icon],#viewsNav svg {display:none}
@@ -788,4 +791,39 @@ footer {flex-wrap:wrap}
 @media(prefers-reduced-motion:no-preference){
   #cityMenu {animation:cityArrival .4s cubic-bezier(.2,.75,.25,1) both}
   @keyframes cityArrival {from {opacity:0;translate:var(--entry-x) var(--entry-y)} to {opacity:1;translate:0 0}}
+}
+
+/* The first-visit hint leaves the globe interactive underneath. */
+#firstStop {
+  --edge:24px;
+  position:absolute;left:calc(var(--edge) + var(--left));bottom:24px;
+  display:flex;align-items:center;gap:7px;pointer-events:none;
+  width:max-content;max-width:calc(100% - 2 * var(--edge) - var(--left) - var(--right));
+  background:#101e33f5;box-shadow:0 8px 32px #020a1666;
+  border:1px solid #adcdf533;border-radius:15px;padding:7px 2px 7px 12px;
+  color:#e0e9f5;
+}
+#firstStop img {width:38px;height:38px;margin-right:3px;mix-blend-mode:lighten;rotate:-4deg;flex:none}
+#globeTip {
+  margin:0;font:550 14.5px/1.32 "Avenir Next",Avenir,system-ui,sans-serif;
+  letter-spacing:-.01em;
+}
+#globeTip strong {font-weight:650;color:#ffc369}
+#globeTip .touchTip {display:none}
+@media(pointer:coarse) {
+  #globeTip .mouseTip {display:none}
+  #globeTip .touchTip {display:inline}
+}
+#dismissGuide {
+  pointer-events:auto;width:44px;height:44px;border-radius:50%;
+  color:#a8b9d2;
+}
+#dismissGuide:hover {color:white;background:#ffffff0c}
+@container atlas (max-width:800px) {
+  #firstStop {--edge:12px;bottom:20px}
+}
+@container atlas (max-width:350px) {
+  #firstStop {--edge:8px;gap:6px;padding-inline:8px 2px}
+  #firstStop img {width:34px;height:34px;margin-right:0}
+  #globeTip {font-size:13px}
 }

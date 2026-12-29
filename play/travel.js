@@ -1,6 +1,20 @@
 "use strict";
 
 const Travel = (() => {
+  // All entry routes count, even a direct game or catalog link. Record arrival
+  // before showing the tip so closing the tab or reloading counts as a visit.
+  function firstVisit() {
+    try {
+      const store = window.localStorage;
+      const key = "tab-tourist.visited";
+      if (!store || store.getItem(key) != null) return false;
+      store.setItem(key, "1");
+      // Spare returning visitors from before the tip shipped.
+      return [LiveTour.openerKey, "tab-tourist.shuffle.v1.desktop", "tab-tourist.shuffle.v1.touch",
+        "tabtourist.passport.v1", "project-activity-v1"].every(k => store.getItem(k) == null);
+    } catch { return false; } // No reliable way to remember a visit.
+  }
+
   // Keep these public routes stable across title or creator changes. Only
   // IDs in the current player lineup may be used to start a world.
   // Deployed bundles include creator aliases. A listing outside the player
@@ -391,6 +405,6 @@ const Travel = (() => {
     if(mirrored && CreatorMirror.alternate?.(id))return list[id]==="creator";
     return mirrored?list[id]==="mirror":list[id]==="pin" || list[id]==="creator";
   }
-  return { modeLabel, byActivity, sections, gallery, qualified, featured, isFeatured, isArcade, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
+  return { firstVisit, modeLabel, byActivity, sections, gallery, qualified, featured, isFeatured, isArcade, starters, deck, slugs, tabTitle, catalogRoute, sharedId, startId, link, address, passport, search };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Travel;

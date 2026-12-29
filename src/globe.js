@@ -214,6 +214,8 @@ const WorldGlobe = {
           near.count+=place.worlds.length;
         }else visible.push({x,y,place,members:[place],count:place.worlds.length});
       }
+      // Arrow keys can select any city within a shared marker.
+      const pin=hover && visible.find(p=>p.members.includes(hover));
       for(const {x,y,place,count} of visible){
         const active=selected===place;
         ctx.globalAlpha=active?1:otherPins;
@@ -227,22 +229,19 @@ const WorldGlobe = {
           ctx.strokeStyle=active?"#ff8ec4":"rgba(255,193,92,"+(1-f)+")";
           ctx.beginPath();ctx.arc(x,y,(active?12:14+20*f)/scale,0,7);ctx.stroke();
         }
-        circle(x,y,r,active || hover===place?"#fff6d9":"#ffc369");
+        circle(x,y,r,active || pin?.place===place?"#fff6d9":"#ffc369");
         if(!active && count>1){
           ctx.fillStyle="#2e1c10";ctx.font="600 "+11/scale+"px system-ui";
           ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(count),x,y);
         }
       }
       ctx.globalAlpha=1;
-      if(hover){
-        const pin=visible.find(p=>p.place===hover);
-        if(pin){
-          const x=canvas.offsetLeft+(pin.x+left)*scale;
-          const y=canvas.offsetTop+(pin.y+top)*scale;
-          const half=label.offsetWidth/2+5;
-          label.style.left=Math.max(half,Math.min(panel.clientWidth-half,x))+"px";
-          label.style.top=(y<40?y+47:y-17)+"px";
-        }
+      if(pin){
+        const x=canvas.offsetLeft+(pin.x+left)*scale;
+        const y=canvas.offsetTop+(pin.y+top)*scale;
+        const half=label.offsetWidth/2+5;
+        label.style.left=Math.max(half,Math.min(panel.clientWidth-half,x))+"px";
+        label.style.top=(y<40?y+47:y-17)+"px";
       }
       frame=requestAnimationFrame(draw);
     }
@@ -264,13 +263,13 @@ const WorldGlobe = {
       pointers.clear();
       select(null);
     }
-    function highlight(place){
+    function highlight(place,keyboard=false){
       dirty=true;
       if(!place && !hover && label.hidden && points.length)return;
       hover=place;
       label.hidden=!place && points.length>0;
       const group=visible.find(p=>p.place===place);
-      label.textContent=group?.members.length>1 && zoom<2?
+      label.textContent=!keyboard && group?.members.length>1 && zoom<2?
         group.members.length+" cities":place?.name || (points.length?"":"No mapped cities");
       if(!points.length){label.style.left="50%";label.style.top="54%";}
     }
@@ -405,7 +404,7 @@ const WorldGlobe = {
       const start=hover?points.indexOf(hover):step>0?-1:0;
       const place=points[(start+step+points.length)%points.length];
       yaw=-place.lon*rad;pitch=place.lat*rad;
-      highlight(place);
+      highlight(place,true);
     };
     function gesture(){
       const [a,b]=pointers.values();

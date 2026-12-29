@@ -317,6 +317,27 @@ async function play(browser, mobile, results, probe = null) {
       assert(!collectorRequested, "Probe attempted to load telemetry");
       return;
     }
+    if (!production && !comparison) {
+      stage = "checking first-visit globe controls";
+      await open();
+      const globe = page.locator("#planet canvas");
+      const tip = page.locator("#firstStop");
+      await globe.waitFor();
+      assert(await page.locator("#listView svg").isVisible());
+      assert.equal((await page.locator("#tourView").innerText()).trim(), "Tab");
+      assert(await tip.isVisible());
+      assert.equal((await page.locator("#globeTip").innerText()).replace(/\s+/g, " ").trim(), mobile
+        ? "Drag to rotate. Pinch to zoom. Tap a city to play."
+        : "Drag to rotate. Scroll to zoom. Click a city to play.");
+      for (let visit = 2; visit <= 3; visit++) {
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await globe.waitFor();
+        assert(await tip.isHidden(), "globe tip returned on visit " + visit);
+      }
+      await globe.press("ArrowRight");
+      assert(await page.locator("#pinLabel").isVisible());
+      assert.equal(await globe.evaluate(el => getComputedStyle(el).outlineStyle), "none");
+    }
     // Test a real pointer on the canvas, then reach a second city without it.
     await open("#map");
     if (comparison) console.log("Runner profile",await page.evaluate(()=>({

@@ -67,6 +67,7 @@
   "git": {
     "deploymentEnabled": {
       "release/world-links-73312ce": false,
+      "release/first-visit-c9cbce1": false,
       "release/tour-polish-4961057": false,
       "release/monthly-activity-6a6e4bc": false,
       "release/discovery-41197f7": false,

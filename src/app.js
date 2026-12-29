@@ -117,6 +117,7 @@ document.addEventListener("error", e => {
 }, true);
 const tour = WorldTour.create(worlds, featured);
 const stage = $("featured");
+Travel.firstVisit();
 const eligibleForTour = id => Travel.isFeatured(id, window.matchMedia?.("(pointer: coarse)").matches === true);
 const player = LiveTour.create(byId, $, {
   automatic: eligibleForTour,
