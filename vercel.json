@@ -66,7 +66,6 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "release/latency-f780110": false,
       "release/globe-x-d4b242e": false,
       "release/world-links-73312ce": false,
       "release/first-visit-c9cbce1": false,
@@ -78,6 +77,7 @@
       "release/globe-search-c977827": false,
       "release/creator-timeouts-4961057": false,
       "release/x-views-13-c9cbce1": false,
+      "release/latency-f780110": false,
       "tour-health": false,
       "world-opens": false,
       "x-views": false
