@@ -236,7 +236,7 @@
   document.addEventListener("focusin",dismissPicker);
   const visits=WorldRanking.create();
   const mappable=w=>!unavailable(w) && !w.interstitial && !w.contentAdvisory;
-  let city,cityMode="total";
+  let city;
   const cityRows=$("cityRows");
   cityRows.addEventListener("error",event=>{
     if(event.target.matches?.("img.cityThumb"))event.target.remove();
@@ -273,29 +273,21 @@
     if(!city)return;
     const items=city.worlds.slice();
     const views=items.some(w=>visits.count(w,"total")!=null);
-    const opens=items.some(w=>visits.count(w,"opens")>0);
-    const ranked=items.length>1 && (views || opens);
-    const mode=!views && opens?"opens":cityMode==="opens" && !opens?"total":cityMode;
+    if(views)visits.sort(items,"total",false);
     $("cityName").textContent=city.name;
-    $("citySort").hidden=!ranked;
-    $("cityViews").disabled=$("cityWindow").disabled=!views;
-    $("cityTrending").disabled=!opens;
-    $("cityTrending").title=opens?visits.note("opens"):"No recorded opens here in the last 24 hours";
-    updateRange($("cityViews"),$("cityWindow"),mode);
-    $("cityTrending").setAttribute("aria-pressed",String(mode==="opens"));
-    if(ranked)visits.sort(items,mode,false);
+    $("cityMetric").hidden=!views;
     const focused=document.activeElement?.closest?.("#cityRows [data-world]")?.dataset.world;
-    cityRows.innerHTML=items.map(w=>{
+    cityRows.innerHTML=items.slice(0,5).map(w=>{
       const local=here(w);
       const tag=local?"button":"a";
       const attrs=local?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
       const cover=TourArt.path(w,catalog.featured || []);
       const thumb=cover?`<img class="cityThumb" src="${plain(cover)}" alt="" loading="lazy" decoding="async">`:"";
       return `<${tag} ${attrs} data-world="${w.id}">
-        ${thumb}${worldName(w)}${ranked?metric(w,mode):""}${action(local)}
+        ${thumb}${worldName(w)}${views?metric(w,"total"):""}${action(local)}
       </${tag}>`;
     }).join("");
-    if(focused)cityRows.querySelector('[data-world="'+focused+'"]')?.focus({preventScroll:true});
+    if(focused)(cityRows.querySelector('[data-world="'+focused+'"]') || $("cityMenu")).focus({preventScroll:true});
   }
   const globe=WorldGlobe.create($,place=>{
     const changed=city?.id!==place?.id;
@@ -307,13 +299,9 @@
       if(document.activeElement!==$("nearby"))$("cityMenu").focus({preventScroll:true});
     }
   },place=>{
-    const choices=place.worlds.filter(here);
-    return choices.length===1 && visit(choices[0].id);
+    const [world]=place.worlds;
+    return place.worlds.length===1 && here(world) && visit(world.id);
   });
-  function chooseCitySort(mode){cityMode=mode;renderCity();cityRows.scrollTop=0;}
-  $("cityViews").onclick=()=>chooseCitySort("total");
-  $("cityTrending").onclick=()=>chooseCitySort("opens");
-  $("cityWindow").onchange=()=>chooseCitySort($("cityWindow").value);
   cityRows.onclick=e=>{
     const target=e.target.closest("[data-world]");
     if(!target)return;
@@ -1110,7 +1098,7 @@
   function refreshVisits(){
     if(document.hidden || dir.hidden)return;
     function update(site){
-      if(city)renderCity();
+      if(!site && city)renderCity();
       if((ranking==="opens")!==site)return;
       rendered=false;
       applyReadings();
