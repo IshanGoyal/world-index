@@ -9,7 +9,7 @@ function playerCatalog(source) {
     const {id, name, url, maker, repo, post, terms, country, place, modes, phone, multi,
       model, summary, controls, added, status, unconfirmed, interstitial, contentAdvisory} = w;
     const evidence = w.evidence?.url;
-    return {id, name, url, maker, repo, post, terms, country, place, modes, phone, multi,
+    return {id, name, url, maker, repo, post, creatorPosts:w.creatorPosts, terms, country, place, modes, phone, multi,
       model, summary, controls, added, status, unconfirmed, interstitial, contentAdvisory,
       imageSource:w.imageSource ? true : undefined,
       center:w.center,

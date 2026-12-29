@@ -113,7 +113,8 @@ const WorldSearch = (() => {
         if (group.some((a) => aliases.has(a))) for (const t of group) aliases.add(t);
       const full = new URL(w.url || "https://example.invalid");
       // A copied post or repository link should find the same entry as the game.
-      for (const href of new Set([w.url, w.repo, w.post, w.evidence?.url].filter(Boolean))) {
+      const posts = [w.post, ...(w.creatorPosts || [])].filter(Boolean);
+      for (const href of new Set([w.url, w.repo, ...posts, w.evidence?.url].filter(Boolean))) {
         const url = new URL(href);
         add(addresses, url.href, w, 1);
         add(addresses, address(url), w, 1);
@@ -135,7 +136,7 @@ const WorldSearch = (() => {
             w.model,
           ],
         ],
-        [4, [host, w.repo?.split("/")[3], w.post?.match(/\.com\/([^/]+)\/status/)?.[1]]],
+        [4, [host, w.repo?.split("/")[3], ...posts.map((url) => url.match(/\.com\/([^/]+)\/status/)?.[1])]],
         [2, [w.summary, w.controls]],
       ];
       const bag = new Set();

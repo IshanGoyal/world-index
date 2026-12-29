@@ -454,6 +454,10 @@ function detail(w) {
   ];
   if (w.repo && w.repo !== w.evidence.url) proof.push([w.repo, "Project repository"]);
   if (w.post && w.post !== w.evidence.url) proof.push([w.post, "Creator post"]);
+  for (const url of w.creatorPosts || []) {
+    const handle = /^https:\/\/x\.com\/(\w+)\/status\/\d{14,21}$/.exec(url)?.[1];
+    if (handle && !proof.some(([link]) => link === url)) proof.push([url, "@" + handle + " on X"]);
+  }
   if (w.license) proof.push([w.license.url, w.license.spdx + " license"]);
   for (const [url] of proof) used.add(url);
   const proofLinks = proof.map(([url, label]) => external(url, esc(label))).join("");

@@ -4,7 +4,7 @@ Each directory row uses the public view count of one verified X post. Two worlds
 
 ## Production
 
-[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 23:22 UTC. Recovery passes at 23:39 UTC and 00:16 UTC the following day skip recent samples. If a reading misses the comparison window, it becomes a fresh baseline for the next day. Each pass prioritizes comparisons about to expire and saves partial results before the runner times out. The workflow also runs after the collector or verified mappings change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. Public post lookups through FxTwitter need no account cookies. A rate limit stops collection and a partial run retains previously known totals.
+[Refresh X views](https://github.com/IshanGoyal/world-index/actions/workflows/x-views.yml) runs from main every day at 23:22 UTC. Recovery passes at 23:39 UTC and 00:24 UTC the following day skip recent samples. If a reading misses the comparison window, it becomes a fresh baseline for the next day. Each pass prioritizes comparisons about to expire and saves partial results before the runner times out. The workflow also runs after the collector, verified mappings or bundled view snapshot change. Use **Run workflow** on main to retry a failed collection. The workflow uses its own GitHub token only for repository operations. Public post lookups through FxTwitter need no account cookies. A rate limit stops collection and a partial run retains previously known totals.
 
 The writer updates only [views.json](https://github.com/IshanGoyal/world-index/blob/x-views/views.json) on the x-views branch. Its Git history preserves previous readings. The branch is excluded from Vercel deployments. [The public endpoint](https://tabtourist.com/api/x-views) validates and caches the file. The directory polls for updates and keeps its last readings during outages. New visitors can fall back to the snapshot bundled with the release.
 
@@ -15,6 +15,10 @@ For a post published during that 24-hour window, all views measured at the obser
 ## Adding coverage
 
 For a missing link, verify the original creator and the playable URL or the creator's project announcement against the official project page. Add the world ID and canonical X status URL to verified-posts.json via review. A different post ID starts a new comparison. A profile, repost, or third-party roundup cannot establish a count.
+
+The public export also indexes verified creator handles and post URLs. Keep other confirmed creator links in `reference-posts.json` when a post has no public count or a different post already supplies the ranking. These links can be used for attribution and search. The collector continues tracking one post per world. Do not combine their counts or copy a zero into an unknown field.
+
+The [December 28 creator check](https://github.com/IshanGoyal/world-index/actions/runs/52420173387) matched 23 posts. Eighteen matched existing ranking posts, Vancouver in Code and SP13KTRA had alternate posts, and City Tour, Linjat and Tap Tap Tap had no public view counts. Light & Matter, Backroom Center and Ravine received newer readings of their existing posts. The [launch checks](https://github.com/IshanGoyal/world-index/actions/runs/52420173294) are independent of this attribution review.
 
 For a local preview, run the following from the repository root. Keep the local inbox between runs. Back up a checked-in snapshot before replacing it with local results.
 

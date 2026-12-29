@@ -249,3 +249,41 @@ test("urgent X pairs are saved before timeout and the next pass collects only ou
   assert.equal(resumed.metrics[same].day,null);
   assert.deepEqual(requests,[post_url,post_url+"1"]);
 });
+
+test("reviewed posts are searchable without changing attribution, ranking or eligibility",()=>{
+  const {publicFiles,retired}=require("../scripts/world-export.cjs");
+  const files=publicFiles();
+  const parse=s=>JSON.parse(s.slice(s.indexOf(" = ")+3).trim().slice(0,-1));
+  const full=parse(files.get("data/catalog.js")).worlds;
+  const slim=parse(require("../scripts/player-catalog.cjs").playerCatalog(files.get("data/catalog.js"))).worlds;
+  const extra=parse(files.get("src/hosted-list.js")).flatMap(g=>g.supplement?[g.supplement]:[]);
+  const rows=[...slim,...extra], scope=new Set(rows);
+  const index=require("../src/search.js").build(rows);
+  const byId=new Map(rows.map(w=>[w.id,w]));
+  const ranked=require("../tracking/verified-posts.json");
+  const references=require("../tracking/reference-posts.json");
+  const targets=require("../scripts/x-targets.cjs")(require("../tracking/baseline.json"));
+  const target=new Map(targets.map(w=>[w.world_id,w.post_url]));
+  for(const [id,url] of [...Object.entries(ranked),...Object.entries(references)]){
+    assert.match(url,/^https:\/\/x\.com\/\w+\/status\/\d{14,21}$/);
+    if(retired.has(id)){
+      assert(!byId.has(id));
+      continue;
+    }
+    const world=byId.get(id);
+    assert(world,id);
+    for(const query of [url,"@"+url.split("/")[3]])
+      assert(index.query(query,scope).scores?.has(world),query);
+    if(references[id]===url)assert.notEqual(target.get(id),url);
+  }
+  const ride=full.find(w=>w.id==="e6d305b251ab");
+  assert.equal(ride.post,ride.evidence.url);
+  assert.match(ride.post,/reddit\.com/);
+  assert(ride.creatorPosts.includes(ranked[ride.id]));
+  const vancouver="4c761d524cfd";
+  assert.deepEqual(byId.get(vancouver).creatorPosts,[ranked[vancouver],references[vancouver]]);
+  assert.equal(target.get(vancouver),ranked[vancouver]);
+  const city="47990716abb4";
+  assert(byId.get(city).creatorPosts.includes(references[city]));
+  assert.equal(require("../data/x-views.json")[city],undefined);
+});

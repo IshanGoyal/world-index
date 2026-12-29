@@ -26,7 +26,7 @@ function splitCatalog(source,files) {
   for(const w of catalog.worlds){
     if(keep.has(w.id))continue;
     const fields={};
-    for(const key of ["terms","multi","model","summary","controls","modes","added","license","post","evidence"]){
+    for(const key of ["terms","multi","model","summary","controls","modes","added","license","post","creatorPosts","evidence"]){
       if(Object.hasOwn(w,key)){fields[key]=w[key];delete w[key];}
     }
     if(Object.keys(fields).length)extra[w.id]=fields;

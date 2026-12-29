@@ -4,7 +4,7 @@ on:
   schedule:
     # Keep retries near the daily baseline. Each pass skips fresh measurements.
     - cron: '22,39 23 * * *'
-    - cron: '16 0 * * *'
+    - cron: '24 0 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -12,6 +12,7 @@ on:
       - '.github/workflows/x-views.yml'
       - 'scripts/x-*.cjs'
       - 'tracking/verified-posts.json'
+      - 'data/x-views.json'
 
 permissions:
   contents: read
