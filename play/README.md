@@ -495,6 +495,17 @@ These 480 × 270 images come from live, in-frame gameplay after a control check.
 
 - [Alhambra](https://alhambra.lazaroes.com/en/) by [David Lázaro Esparcia](https://x.com/_dlazaro/status/2137677836668612673). [Desktop gameplay capture](https://github.com/IshanGoyal/world-index/actions/runs/52428811043/job/162182872813) of the cat in the Court of the Lions.
 
+## December 29 submissions
+
+- City Walk by @M00000000net ([9ddbbce140a7](art/9ddbbce140a7.webp)). Still from the [creator’s video](https://x.com/M00000000net/status/2137091342950125634).
+- Rain or Shine by AsobiLab Works ([c308d009fc00](art/c308d009fc00.webp)). Still from the [creator’s video](https://x.com/AsobiLabWorks/status/2137505087778120138).
+- Pita Koori by Qrumi ([a392047e1363](art/a392047e1363.webp)). Still from the [creator’s video](https://x.com/amatsusae54/status/2137483754432258426).
+- OKADEN Okayama Simulator by @ep6cikD1Wd53952 ([c11e85af7e8a](art/c11e85af7e8a.webp)). Still from the [creator’s video](https://x.com/ep6cikD1Wd53952/status/2137203694420766735).
+- Kowloon Shift by @alexmichael ([76adf7d9758a](art/76adf7d9758a.webp)). Still from the [creator’s video](https://x.com/alexmichael/status/2137231732944392269).
+- Le Hameau du Lac d’Orsa by Givros ([ab6c6cd00659](art/ab6c6cd00659.webp)). Still from the [creator’s video](https://x.com/givros/status/2137261596833665385).
+- Open Grand Prix by Rami Maalouf ([146708fa4cd1](art/146708fa4cd1.webp)). Still from the [creator’s video](https://x.com/rami__maalouf/status/2137232249569280350).
+- Volta per Barcelona by Jan Carbonell ([4894aea67046](art/4894aea67046.webp)). Still from the [creator’s video](https://x.com/ironcarbs/status/2137837840578830344).
+
 ## December 28 submissions
 
 - Hogwarts Castle by Diego Cabezas ([171fc73a56d6](art/171fc73a56d6.webp)). Still from the [creator’s video](https://x.com/diegocabezas01/status/2137533775915725279).

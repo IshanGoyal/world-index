@@ -84,6 +84,7 @@
   <url><loc>https://tabtourist.com/chronorush</loc><image:image><image:loc>https://tabtourist.com/play/art/5a503b7083b8.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/cinderwake</loc><image:image><image:loc>https://tabtourist.com/play/art/a549f4bad4f4.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/city-tour</loc><image:image><image:loc>https://tabtourist.com/play/art/47990716abb4.webp</image:loc></image:image></url>
+  <url><loc>https://tabtourist.com/city-walk</loc><image:image><image:loc>https://tabtourist.com/play/art/9ddbbce140a7.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/claude-gta-port-solana</loc><image:image><image:loc>https://tabtourist.com/play/art/bc91752b9ee5.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/closer</loc></url>
   <url><loc>https://tabtourist.com/cmu-simulator</loc><image:image><image:loc>https://tabtourist.com/play/art/521b762c406f.webp</image:loc></image:image></url>
@@ -236,6 +237,7 @@
   <url><loc>https://tabtourist.com/kitesurf-at-golden-hour</loc><image:image><image:loc>https://tabtourist.com/play/art/e5c6d3916c58.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/koenji-station</loc><image:image><image:loc>https://tabtourist.com/assets/d3286bef41ff.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/kopala-city</loc></url>
+  <url><loc>https://tabtourist.com/kowloon-shift</loc><image:image><image:loc>https://tabtourist.com/play/art/76adf7d9758a.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/kowloon-walled-city</loc></url>
   <url><loc>https://tabtourist.com/kuznechnoe</loc><image:image><image:loc>https://tabtourist.com/play/art/5a022f475ab1.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/la-twopointfive</loc><image:image><image:loc>https://tabtourist.com/play/art/a823bd2c501a.webp</image:loc></image:image></url>
@@ -246,6 +248,7 @@
   <url><loc>https://tabtourist.com/last-human-driver</loc><image:image><image:loc>https://tabtourist.com/play/art/030e8a7e2812.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/last-watch</loc></url>
   <url><loc>https://tabtourist.com/le-grand-banquet</loc></url>
+  <url><loc>https://tabtourist.com/le-hameau-du-lac-d-orsa</loc><image:image><image:loc>https://tabtourist.com/play/art/ab6c6cd00659.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/leiden-3d</loc></url>
   <url><loc>https://tabtourist.com/leuven-social</loc><image:image><image:loc>https://tabtourist.com/play/art/d1bb9dc841c1.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/leviatan-ciudad-ambulante</loc></url>
@@ -313,8 +316,10 @@
   <url><loc>https://tabtourist.com/noosa-heads-in-3d</loc><image:image><image:loc>https://tabtourist.com/play/art/037814c6df21.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/notre-damn</loc><image:image><image:loc>https://tabtourist.com/play/art/5fec879de0ab.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/office-printer</loc><image:image><image:loc>https://tabtourist.com/play/art/78bda92a7b2b.webp</image:loc></image:image></url>
+  <url><loc>https://tabtourist.com/okaden-okayama-simulator</loc><image:image><image:loc>https://tabtourist.com/play/art/c11e85af7e8a.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/one-bowl</loc><image:image><image:loc>https://tabtourist.com/play/art/d8561311312d.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/ong-hoi-lan-ong</loc><image:image><image:loc>https://tabtourist.com/play/art/348b6df1bb99.webp</image:loc></image:image></url>
+  <url><loc>https://tabtourist.com/open-grand-prix</loc><image:image><image:loc>https://tabtourist.com/play/art/146708fa4cd1.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/openkfc</loc><image:image><image:loc>https://tabtourist.com/play/art/948b4edcae42.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/osijek-na-dva-kotaca</loc><image:image><image:loc>https://tabtourist.com/play/art/3b21388ef2ba.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/pa-a-the-eel-the-pacific-chronicles</loc></url>
@@ -332,6 +337,7 @@
   <url><loc>https://tabtourist.com/pickmerge</loc></url>
   <url><loc>https://tabtourist.com/pilani-simulator</loc></url>
   <url><loc>https://tabtourist.com/ping-pong-circular-brick-challenge</loc><image:image><image:loc>https://tabtourist.com/play/art/d8602a756a06.webp</image:loc></image:image></url>
+  <url><loc>https://tabtourist.com/pita-koori</loc><image:image><image:loc>https://tabtourist.com/play/art/a392047e1363.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/plasma-pong</loc><image:image><image:loc>https://tabtourist.com/play/art/e64ce7920d83.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/play-kolkata</loc><image:image><image:loc>https://tabtourist.com/play/art/a651daac9d49.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/play-valletta</loc></url>
@@ -348,6 +354,7 @@
   <url><loc>https://tabtourist.com/quete-d-akwa</loc><image:image><image:loc>https://tabtourist.com/play/art/c81cd424aab1.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/radar-normativo-mx</loc></url>
   <url><loc>https://tabtourist.com/rain-city</loc><image:image><image:loc>https://tabtourist.com/play/art/489542439e07.webp</image:loc></image:image></url>
+  <url><loc>https://tabtourist.com/rain-or-shine</loc><image:image><image:loc>https://tabtourist.com/play/art/c308d009fc00.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/rain-stage-viii</loc></url>
   <url><loc>https://tabtourist.com/rapid-tide</loc><image:image><image:loc>https://tabtourist.com/play/art/00d0bfcc78f2.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/ratikka</loc><image:image><image:loc>https://tabtourist.com/play/art/6a7c2d98bdb2.webp</image:loc></image:image></url>
@@ -533,6 +540,7 @@
   <url><loc>https://tabtourist.com/virtua-city-new-york</loc><image:image><image:loc>https://tabtourist.com/play/art/c69bdd1522f1.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/virtual-waterloo</loc><image:image><image:loc>https://tabtourist.com/play/art/5c9a8f851425.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/void-explorer</loc><image:image><image:loc>https://tabtourist.com/play/art/c8f94ac78694.webp</image:loc></image:image></url>
+  <url><loc>https://tabtourist.com/volta-per-barcelona</loc><image:image><image:loc>https://tabtourist.com/play/art/4894aea67046.webp</image:loc></image:image></url>
   <url><loc>https://tabtourist.com/voltane</loc></url>
   <url><loc>https://tabtourist.com/wait-for-me-bobsleigh-squad</loc></url>
   <url><loc>https://tabtourist.com/wakebreak</loc><image:image><image:loc>https://tabtourist.com/play/art/9223373b6de0.webp</image:loc></image:image></url>

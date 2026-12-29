@@ -1,7 +1,7 @@
 // Each entry links to a reviewed project repository, public post or showcase.
 const catalog = {
   "date": "2026-12-25",
-  "latest": "2026-12-28",
+  "latest": "2026-12-29",
   "worlds": [
     {
       "id": "5f46f029cd8a",
@@ -18565,6 +18565,293 @@ const catalog = {
       "added": "2026-12-28",
       "checked": "2026-12-28",
       "phone": "touch"
+    },
+    {
+      "id": "9ddbbce140a7",
+      "url": "https://citywalk-shinjuku.pipedmyrrh32.chatgpt.site/",
+      "terms": [
+        "M00000000net",
+        "Shinjuku",
+        "Giant Simulator",
+        "City Walk v0.3",
+        "新宿",
+        "棉花躺糖",
+        "mhtt",
+        "Challenge"
+      ],
+      "name": "City Walk",
+      "maker": "@M00000000net",
+      "place": "Tokyo",
+      "country": "Japan",
+      "summary": "Stomp through Shinjuku as a giant. Roam freely or take down eight towers in a minute.",
+      "controls": "Choose Free Walk or Challenge. Move with WASD and stomp with Space. On touch, use the joystick and tap to stomp.",
+      "modes": [
+        "Walk"
+      ],
+      "post": "https://x.com/M00000000net/status/2137091342950125634",
+      "sources": [
+        "https://x.com/M00000000net/status/2137091342950125634"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/M00000000net/status/2137091342950125634"
+      },
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "c308d009fc00",
+      "url": "https://ykobashi.github.io/asobilab-mocks/rain-or-shine/",
+      "terms": [
+        "AsobiLabWorks",
+        "雨天決行",
+        "傘バトル",
+        "umbrella",
+        "ykobashi",
+        "Unity",
+        "Duel"
+      ],
+      "name": "Rain or Shine",
+      "maker": "AsobiLab Works",
+      "place": "Japan",
+      "summary": "Turn a rainy walk home into an umbrella duel.",
+      "controls": "Choose a language, start the walk home and follow the umbrella prompts.",
+      "modes": [
+        "Fight"
+      ],
+      "post": "https://x.com/AsobiLabWorks/status/2137505087778120138",
+      "sources": [
+        "https://x.com/AsobiLabWorks/status/2137505087778120138",
+        "https://github.com/ykobashi/asobilab-mocks",
+        "https://github.com/ykobashi/asobilab-mocks/tree/main/rain-or-shine"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/AsobiLabWorks/status/2137505087778120138"
+      },
+      "added": "2026-12-29",
+      "checked": "2026-12-29",
+      "repo": "https://github.com/ykobashi/asobilab-mocks"
+    },
+    {
+      "id": "a392047e1363",
+      "url": "https://pita-koori.pages.dev/",
+      "terms": [
+        "amatsusae54",
+        "ぴた氷",
+        "ice cube",
+        "sliding puzzle"
+      ],
+      "name": "Pita Koori",
+      "maker": "Qrumi",
+      "place": "Ice puzzle",
+      "summary": "Slide an ice cube into a square hole. Puddles speed it up and cloth slows it down.",
+      "controls": "Click あそぶ, then drag and release the ice cube toward the hole.",
+      "modes": [
+        "Puzzle"
+      ],
+      "post": "https://x.com/amatsusae54/status/2137483754432258426",
+      "sources": [
+        "https://x.com/amatsusae54/status/2137483754432258426"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/amatsusae54/status/2137483754432258426"
+      },
+      "added": "2026-12-29",
+      "checked": "2026-12-29",
+      "phone": "touch"
+    },
+    {
+      "id": "c11e85af7e8a",
+      "url": "https://okayama-sim.pages.dev/",
+      "terms": [
+        "ep6cikD1Wd53952",
+        "岡山",
+        "岡山シミュレーター",
+        "岡電",
+        "okayama-sim",
+        "Shinkansen",
+        "tram",
+        "bus",
+        "taxi"
+      ],
+      "name": "OKADEN Okayama Simulator",
+      "maker": "@ep6cikD1Wd53952",
+      "place": "Okayama",
+      "country": "Japan",
+      "center": [
+        34.65,
+        133.917
+      ],
+      "summary": "Drive a streetcar across Okayama, switch to a bullet train or explore on foot.",
+      "controls": "Choose a vehicle and a route. English is available on the start screen.",
+      "modes": [
+        "Drive",
+        "Walk",
+        "Train"
+      ],
+      "post": "https://x.com/ep6cikD1Wd53952/status/2137203694420766735",
+      "sources": [
+        "https://x.com/ep6cikD1Wd53952/status/2137203694420766735"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ep6cikD1Wd53952/status/2137203694420766735"
+      },
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "76adf7d9758a",
+      "url": "https://kowloon-shift.friendlydisco2048.chatgpt.site/",
+      "terms": [
+        "alexmichael",
+        "Mong Kok",
+        "九龍逆流",
+        "Vetta GT",
+        "Kowloon"
+      ],
+      "name": "Kowloon Shift",
+      "maker": "@alexmichael",
+      "place": "Hong Kong",
+      "country": "China",
+      "summary": "Race through Mong Kok as Hong Kong folds in on itself.",
+      "controls": "Select Drive. Hold W to accelerate and steer with A and D.",
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "post": "https://x.com/alexmichael/status/2137231732944392269",
+      "sources": [
+        "https://x.com/alexmichael/status/2137231732944392269"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/alexmichael/status/2137231732944392269"
+      },
+      "added": "2026-12-29",
+      "checked": "2026-12-29",
+      "phone": "touch"
+    },
+    {
+      "id": "ab6c6cd00659",
+      "url": "https://givros-studio.fr/le-hameau-du-lac-d-orsa/",
+      "terms": [
+        "givros",
+        "Lac d'Orsa",
+        "Alps",
+        "French Alps",
+        "Alpine village",
+        "rowboat",
+        "WebGPU",
+        "Three.js",
+        "Blender"
+      ],
+      "name": "Le Hameau du Lac d’Orsa",
+      "maker": "Givros",
+      "place": "Lac d’Orsa",
+      "country": "France",
+      "model": "GPT-6.3 Astra",
+      "summary": "Walk through an Alpine village to the boathouse and row out onto the lake.",
+      "controls": "Enter the village. Use your left thumb to walk and drag on the right to look around.",
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "post": "https://x.com/givros/status/2137261596833665385",
+      "sources": [
+        "https://x.com/givros/status/2137261596833665385"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/givros/status/2137261596833665385"
+      },
+      "added": "2026-12-29",
+      "checked": "2026-12-29",
+      "modelSource": "https://x.com/givros/status/2137261596833665385",
+      "phone": "touch"
+    },
+    {
+      "id": "146708fa4cd1",
+      "url": "https://race.opencitystreets.com/",
+      "terms": [
+        "rami__maalouf",
+        "Exact Racing",
+        "Spa",
+        "Formula 1",
+        "F1",
+        "WebGPU",
+        "Open City Streets",
+        "Multiplayer"
+      ],
+      "name": "Open Grand Prix",
+      "maker": "Rami Maalouf",
+      "place": "Racing circuits",
+      "summary": "Race 19 rivals at Spa or chase your own ghost on a time trial.",
+      "controls": "Use a WebGPU browser. Choose a circuit and a car, then press Enter to race.",
+      "modes": [
+        "Race"
+      ],
+      "post": "https://x.com/rami__maalouf/status/2137232249569280350",
+      "sources": [
+        "https://x.com/rami__maalouf/status/2137232249569280350",
+        "https://github.com/rami-maalouf/exact-racing"
+      ],
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/rami-maalouf/exact-racing"
+      },
+      "added": "2026-12-29",
+      "checked": "2026-12-29",
+      "repo": "https://github.com/rami-maalouf/exact-racing",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/rami-maalouf/exact-racing/blob/main/LICENSE"
+      }
+    },
+    {
+      "id": "4894aea67046",
+      "url": "https://tourbarcelona.live/",
+      "terms": [
+        "ironcarbs",
+        "Volta",
+        "Barcelona",
+        "Bicing",
+        "Catalonia",
+        "La Rambla",
+        "Sagrada Família",
+        "jcllobet",
+        "pigeon"
+      ],
+      "name": "Volta per Barcelona",
+      "maker": "Jan Carbonell",
+      "place": "Barcelona",
+      "phone": "desktop",
+      "country": "Spain",
+      "summary": "Ride a Bicing bike down La Rambla, catch the metro or take flight as a pigeon.",
+      "controls": "On desktop, choose a vehicle and select Start game. Press Tab to fly as a pigeon.",
+      "modes": [
+        "Cycle",
+        "Fly",
+        "Explore"
+      ],
+      "post": "https://x.com/ironcarbs/status/2137837840578830344",
+      "sources": [
+        "https://x.com/ironcarbs/status/2137837840578830344",
+        "https://github.com/jcllobet/volta"
+      ],
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/jcllobet/volta"
+      },
+      "added": "2026-12-29",
+      "checked": "2026-12-29",
+      "repo": "https://github.com/jcllobet/volta",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/jcllobet/volta/blob/main/LICENSE"
+      }
     }
   ],
   "featured": [
