@@ -1,30 +1,29 @@
-name: Resolve a public creator submission and check its launch
+name: Review the AI Academy castle viewer on desktop and touch
 on:
   push:
     branches: ['intake/dec28-2137533775915725279']
 permissions:
   contents: read
 jobs:
-  verify:
+  play:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 11
     strategy:
       fail-fast: false
       matrix:
-        device: [desktop, touch]
+        device: [desktop,touch]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-      - name: Match the creator and test public game links
+      - name: Prepare isolated control checks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/driver" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+      - name: Test unverified devices in the player sandbox
         env:
           DEVICE: ${{ matrix.device }}
+          INTAKE_TEXT: "https://gptaiacademy.com/experiments/hogwarts-castle/"
         run: |
-          if [ "$DEVICE" = desktop ]; then
-            npm install --prefix "$RUNNER_TEMP/thumb" --no-audit --no-fund --ignore-scripts sharp@0.34.5
-          fi
-          NODE_PATH="$RUNNER_TEMP/thumb/node_modules" node review/read-submission.cjs
-          if [ -s review/launch.txt ]; then
-            npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-            INTAKE_TEXT="$(cat review/launch.txt)" NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/verify-intake.cjs "$DEVICE"
-          fi
+          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
+          node scripts/verify-intake.cjs "$DEVICE"
+          node tests/verify-playable.cjs

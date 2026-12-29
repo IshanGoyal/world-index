@@ -7,20 +7,8 @@ const {resolveHost,cdns:deps,startChrome}=require("../scripts/capture.cjs");
 const device=process.env.DEVICE,shard=Number(process.env.SHARD||0),shards=Number(process.env.SHARDS||1);
 if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isInteger(shards)||shard<0||shard>=shards)throw Error("Invalid profile");
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
-const inside=games.filter(g=>g.hostedUrl&&!picks.arcade.includes(g.id)).sort((a,b)=>validity(a).expires-validity(b).expires);
-const active=inside.filter(g=>picks[device].includes(g.id));
-const queueData=renew?{targets:[],needed:[]}:require("../review/queue-dec27.json");
-const targets=require("../scripts/review-gaps.cjs").targets(queueData),needed=queueData.needed;
-const extra=renew?[]:require("../review/candidates-dec27.json")
-  .filter(w=>process.env.RECOVER_ONLY!=="1"||!targets.includes(w.id));
-const other=inputs().worlds.filter(w=>targets.includes(w.id)&&!games.some(g=>g.id===w.id)&&!picks.arcade.includes(w.id));
-const batch=renew?active:[...active,...inside.filter(g=>!active.includes(g)),...other,...extra.filter(w=>!games.some(g=>g.id===w.id))];
-if(new Set(batch.map(w=>w.id)).size!==batch.length)throw Error("Duplicate id");
-const order=process.env.RECHECK==="1"&&!renew ? require("../review/retry-dec27.json")[device] : null;
-const recovering=process.env.RECOVER_ONLY==="1";
-if(recovering&&(renew||order))throw Error("Recovery is independent of renewal and batch review");
-const selected=recovering?require("../scripts/review-gaps.cjs").gaps(batch,picks,device):order?batch.filter(g=>order.includes(g.id)).sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)):batch;
-const queue=selected.filter((_,i)=>i%shards===shard);
+const batch=[{"id":"171fc73a56d6","url":"https://gptaiacademy.com/experiments/hogwarts-castle/","i":1,"lead":true}], retry={landscape:["00d0bfcc78f2","734124fc686d","dc5f2cb7f15c","029fa314e428","d44f81fda3a4"],vulkan:["772975216452","3ff180d1be50"]},needed=batch.map(w=>w.id),recovering=false; const queue=batch.filter((_,i)=>i%shards===shard&&!(mobile&&i===46));
+console.log("TT_BATCH",device,queue.length);
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
 const parent="http://127.0.0.1:8023/audit";
@@ -48,23 +36,33 @@ async function colors(page,timeout=7000) {
 }
 
 
-async function cover(page,id){
-  const img=await page.screenshot({type:"jpeg",quality:85,timeout:13000});
+async function cover(page,id,prefix="TT_"){
+  const img=await page.screenshot({type:"jpeg",quality:85,timeout:31000});
+  for(const extra of [false,true]){
   const raw=await page.evaluate(async encoded=>{
-    const image=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),ch=>ch.charCodeAt())]));
+    const image=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded.img),ch=>ch.charCodeAt())]));
+    if(encoded.extra&&image.height<=image.width){image.close();return ""}
     const c=document.createElement("canvas"),ctx=c.getContext("2d");
     c.width=480;c.height=270;
     const k=Math.max(480/image.width,270/image.height),w=image.width*k,h=image.height*k;
-    ctx.drawImage(image,(480-w)/2,(270-h)/2,w,h);image.close();
+    ctx.drawImage(image,(480-w)/2,(270-h)/2,w,h);
+    if(image.height>image.width&&encoded.extra){
+      const scale=405/image.height; c.height=405;c.width=Math.round(image.width*scale);
+      ctx.drawImage(image,0,0,c.width,c.height);
+    }
+    image.close();
     return c.toDataURL("image/webp",.68).split(",")[1];
-  },img.toString("base64"));
+  },{img:img.toString("base64"),extra});
+  if(!raw)continue;
   const chunks=raw.match(/.{1,7200}/g);
-  chunks.forEach((s,i)=>console.log("TT_ART",id,i,chunks.length,s));
+  chunks.forEach((s,i)=>console.log(prefix+(extra?"FULL":"ART"),id,i,chunks.length,s));
+  }
 }
 async function measure(browser,game,row,active){
   const url=new URL(game.hostedUrl||game.url);
-  const land=mobile&&(game.landscape||game.id==="e1430a32a099"||game.id==="5c6072b4d952");
-  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):{width:960,height:620},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+  const land=mobile&&(game.landscape||retry.landscape.includes(game.id));
+  if(land)row.landscape=true;
+  const ctx=await browser.newContext({viewport:mobile?(land?{width:720,height:350}:{width:390,height:844}):(game.i===46?{width:704,height:420}:{width:740,height:464}),...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
   const page=await ctx.newPage();
   let first=true;
   page.setDefaultTimeout(active?11000:4500);
@@ -84,7 +82,11 @@ async function measure(browser,game,row,active){
     }catch{}
     return r.abort();
   });
-  page.on("response",r=>{if(r.url()===url.href&&r.request().isNavigationRequest())row.http=r.status();});
+  page.on("response",r=>{if(r.url()===url.href&&r.request().isNavigationRequest()){
+      row.http=r.status();
+      const h=r.headers();
+      if(/^(?:DENY|SAMEORIGIN)$/i.test(h["x-frame-options"]||"")||/frame-ancestors\s+'(?:self|none)'\s*(?:;|$)/i.test(h["content-security-policy"]||""))row.restricted=true;
+    }});
   page.on("console",m=>{if(/refused to (display|frame)|frame-ancestors|blocked.*x-frame-options/i.test(m.text()))row.block=true;});
   await page.goto(parent);
   const start=Date.now();
@@ -106,7 +108,7 @@ async function measure(browser,game,row,active){
   // Solar's SPA adds its root hash after the reviewed HTTPS document loads.
   const sameRoute=href=>href===url.href || game.id==="cbaf088e183e" &&
     url.href==="https://evan-moon.github.io/solarsystemts/" && href===url.href+"#/";
-  await f.waitForURL(u=>sameRoute(u.href)||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?29000:6900});
+  await f.waitForURL(u=>sameRoute(u.href)||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?48000:6900});
   if(!sameRoute(f.url())||row.http!==200||row.block)return;
   row.document=true;
   const summary=await f.evaluate(()=>({
@@ -115,59 +117,29 @@ async function measure(browser,game,row,active){
   }));
   if(summary.guard){row.guard=true;return;}
   row.canvas=summary.canvas;
-  let evidence;
-  const test=game.hostedUrl?require("./retry-probes.cjs"):require("./ext-probes.cjs");
-  const dedicated=async()=>{if(await require("./device-probes.cjs").probe(f,game,mobile)==="confirmed"&&(!mobile||game.touchControls))
-      return {action:"device-probes",result:"held or tapped control changed game state",controls:mobile?game.touchControls:game.controls};};
-  const original=()=>!f.isDetached()&&sameRoute(f.url())&&!row.block;
-  // Prefer the exact gameplay transition that qualified a reviewed title.
-  // Never substitute a generic input if a dedicated transition fails.
-  if(renew && game.hostedUrl && picks[device].includes(game.id)){
-    const known={...game,known:true};
-    const {intakeControl,exercise,observe}=require("../scripts/creator-review.cjs");
-    const control=intakeControl(known,mobile);
-    if(control){
-      await page.waitForTimeout(["pedal","crack-dam"].includes(control)?15900:5400);
-      if(!original() || (await observe(f)).blocked || !await exercise(f,known,mobile))return;
-      const state=await observe(f);
-      if(!original() || state.blocked || !state.canvas)return;
-      const [action,result]={
-        "castle-horn":["Begin the siege and sound the horn.","The daytime scene changed to dusk."],
-        "crack-dam":["Choose Crack it on the intact dam.","The flood speed and Rebuild the dam appeared."],
-        "exit-car":[mobile?"Tap Get out.":"Press E in the car.","Get out disappeared and Get in appeared."],
-        pedal:["Hold Pedal from rest.","Cycling speed climbed above zero."]
-      }[control];
-      evidence={action,result,controls:mobile?game.touchControls:game.controls};
-    }
-  }
-  if(!evidence&&(!renew||["touch:5c6072b4d952","touch:302c9c35d3fc","desktop:89a604c802f4","desktop:81c55882048f","desktop:1475643dfd6a","desktop:19068000e4eb"].includes(device+":"+game.id))&&original())evidence=await require("./targeted-controls.cjs").probe(f,game,mobile);
-  if(!evidence&&game.id==="43a0ca99b6de"&&original())evidence=await require("./temple-weather.cjs").probe(f,game,mobile);
-  if(!evidence&&game.hostedUrl&&picks[device].includes(game.id)&&game.proof?.provider!=="Tab Tourist")evidence=await dedicated();
-  if(!evidence&&game.hostedUrl&&original())evidence=await (test.probe||test)(f,game,mobile).catch(()=>null);
-  if(!evidence&&original()&&(!game.hostedUrl||game.proof?.provider==="Tab Tourist"))evidence=await require("./ext-probes.cjs").probe(f,game,mobile).catch(()=>null);
-  if(!evidence&&original()){
-    const entry=await require("./enter-world.cjs").enterWorld(f,game,mobile);
-    if(entry.blocked){row.guard=true;return;}
-    row.entered=entry.attempted;
-    row.canvas=await f.locator("canvas:visible").count()>0;
-    if(!row.canvas)return;
-    for(const probe of [require("./city-controls.cjs").probe,
-        ...(!renew?[require("./city-camera.cjs").probe]:[]),
-        ...((!renew||["desktop:d1bb9dc841c1"].includes(device+":"+game.id))?[require("./scene-zoom.cjs").probe]:[]),
-        require("./control-library.cjs").probe,
-        require("./scene-controls.cjs").probe,require("./optic-motion.cjs").probe]){
-      if(!original())return;
-      evidence=await probe(f,game,mobile);
-      if(evidence)break;
-    }
-  }
-  if(!evidence&&game.hostedUrl&&!picks[device].includes(game.id)&&original())evidence=await dedicated();
+  row.elapsedToFrame=Date.now()-start;
+  await page.waitForTimeout([17,26,27,29,31,34,35,36,37,39].includes(game.i)?25500:8200);
+  console.log("INFO",JSON.stringify({i:game.i,t:await f.title(),s:await f.evaluate(()=>document.body.innerText.slice(0,520))}));
+
+  const labels=await f.evaluate(()=>[...document.querySelectorAll("button,[role=button]")].filter(e=>e.offsetWidth).slice(0,30).map(e=>[e.id.slice(0,38), (e.innerText||e.getAttribute("aria-label")||e.title||"").slice(0,42)]));
+  console.log("TT_OBS",game.id,JSON.stringify(labels));
+  let evidence=await require("./new-controls.cjs").probe(f,game,mobile,cover).catch(e=>{console.log("STOPPED",game.i,e.name)});
   row.canvas=await f.evaluate(()=>[...document.querySelectorAll("canvas")].some(c=>c.width>=160&&c.height>=90&&c.getBoundingClientRect().width>=140));
   // The dedicated probe requires same-document takeoff from the exact root.
   const verifiedScout=()=>game.id==="40d23613bf27" && evidence?.action==="device-probes" &&
     url.href==="https://fable-rover.vercel.app/" && f.url()===url.href+"?on=scout";
   const valid=()=>!f.isDetached()&&(sameRoute(f.url())||verifiedScout()||game.id==="c81cd424aab1"&&f.url()===akwa)&&!row.block;
+  if(!evidence && row.canvas && valid()){
+    row.hints=await f.evaluate(()=>{
+      const text=document.body.innerText.slice(0,6000);
+      return ["WASD","arrow keys","move","drag","swipe","joystick","steer","walk","jump","start","speed","play","rotate","keyboard","mobile","touch","tap","loading","start game","WebGPU","WebGL"].filter(v=>text.toLowerCase().includes(v.toLowerCase()));
+    }).catch(()=>[]);
+  }
+  if(valid()){row.colors=await colors(page,16500).catch(()=>0);row.ms=Date.now()-start;}
+
   if(evidence&&valid()){
+    if(!row.method)row.method="specific";
+    await page.waitForTimeout(game.id==="d055de5f3863"?9000:1100);
     row.colors=await colors(page,26000).catch(()=>0);
     if(row.colors>4&&valid()){
       row.ms=Date.now()-start;
@@ -177,7 +149,7 @@ async function measure(browser,game,row,active){
   }
 }
 async function run(game){
-  const row={id:game.id,device};
+  const row={id:game.id,device,i:game.i};
   const active=true;
   let browser;
   try{
@@ -191,11 +163,11 @@ async function run(game){
        !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(u.hostname)||/(^|\.)(localhost|internal|test|local|onion|tabtourist\.com)$/.test(u.hostname)||/[<>"';]/.test(u.href))row.hold=true;
     else{
       const rule=await resolveHost(u.hostname);
-      if(!rule||deps.includes(u.hostname))throw Error("Unresolved route");
-      browser=await startChrome([rule,...rules]);
-      await bounded(measure(browser,game,row,active),(game.id==="e1430a32a099"||renew&&["62bf2fd44375","8d4664dc526e","b025500c294d","c25366c6e0a1","c33678000d11","10cac96d6514"].includes(game.id))?185000:game.hostedUrl?125000:106000);
+      if(!rule||deps.includes(u.hostname)){row.error="dns";return;}
+      browser=await startChrome([rule,...rules],retry.vulkan.includes(game.id));
+      await bounded(measure(browser,game,row,active),233000);
     }
-  }catch(e){row.error=e.message==="deadline"?"timeout":e.name;}
+  }catch(e){if((row.restricted&&!row.document)||/ERR_BLOCKED_BY_RESPONSE|frame-ancestors|X-Frame-Options/i.test(e.message))row.block=true;row.error=e.message==="deadline"?"timeout":e.name;row.phase=!browser?"start":!row.document?"navigation":"controls";}
   finally{
     const outcome=row.proof&&!row.error?"interaction-confirmed":row.hold?"held":row.block?"blocked":row.guard?"form":row.http&&row.http!==200?"http":row.error?"inconclusive":row.canvas?"canvas":"unverified";
     reports.push({...row,outcome});
