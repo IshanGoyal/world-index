@@ -71,7 +71,7 @@ async function smoke(browser,mobile) {
       if(mobile)await page.setViewportSize({width,height:780});
       assert(await page.locator("#listView svg").isVisible());
       assert(await page.locator("#livePrev [data-icon=previous]").isVisible());
-      assert(await page.locator("header button:visible").evaluateAll(buttons=>{
+      assert(await page.locator("header :is(button, a[role=button]):visible").evaluateAll(buttons=>{
         const rects=buttons.map(b=>b.getBoundingClientRect());
         return rects.length===5 && rects.every((r,i)=>r.width>=44 && r.height>=44 &&
           r.left>=0 && r.right<=innerWidth && (!i || rects[i-1].right<=r.left));
