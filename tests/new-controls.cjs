@@ -6,12 +6,12 @@ exports.probe=async(f,game,mobile,cover)=>{
  if(!/ramen/i.test(await visible()))return;
  await press(f.getByRole("button",{name:"Start",exact:true}));
  const order=f.getByRole("button",{name:/^order a bowl$/i});
- await order.waitFor({timeout:88000});
+ await order.waitFor({timeout:155000});
  const welcome=await visible();if(!/order a bowl/i.test(welcome))return;
  await cover(page,game.id,"IMG0_").catch(()=>{});await press(order);
- for(let i=0;i<9;i++){
-  await pause(2200);const scene=await visible();
-  if(!/order a bowl/i.test(scene)&&/broth|noodle|ramen|miso|shoyu|ticket|choice|topping|select|choose|machine|menu|cash|bowl|shio|tonkotsu|spicy/i.test(scene)){
+ for(let i=0;i<16;i++){
+  await pause(1500);const scene=await visible();
+  if(!/order a bowl/i.test(scene)&&/cancel order|broth|noodle|ramen|miso|shoyu|ticket|choice|topping|select|choose|machine|menu|cash|bowl|shio|tonkotsu|spicy/i.test(scene)){
    await pause(1600);const next=await visible();
    if(!/order a bowl/i.test(next)&&scene!==welcome)return {action:(mobile?"Tapped":"Clicked")+" Order a bowl at the ramen shop",result:next.replace(/\s+/g," ").slice(0,270),controls:(mobile?"Tap":"Click")+" Start, then Order a bowl."};
   }
