@@ -20,7 +20,10 @@ jobs:
         env:
           DEVICE: ${{ matrix.device }}
         run: |
-          node review/read-submission.cjs
+          if [ "$DEVICE" = desktop ]; then
+            npm install --prefix "$RUNNER_TEMP/thumb" --no-audit --no-fund --ignore-scripts sharp@0.34.5
+          fi
+          NODE_PATH="$RUNNER_TEMP/thumb/node_modules" node review/read-submission.cjs
           if [ -s review/launch.txt ]; then
             npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
             INTAKE_TEXT="$(cat review/launch.txt)" NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/verify-intake.cjs "$DEVICE"
