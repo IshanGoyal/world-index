@@ -301,6 +301,71 @@ test("daily retries retain the last pair, never replace a positive total with a 
   assert.equal(read(JSON.stringify(metrics),now,true)[id].previous,undefined);
 });
 
+test("the last retry realigns off-schedule baselines without losing a genuine window",async()=>{
+  const lastRun=Date.UTC(2026,11,30,1,33);
+  const late={...prior[id],at:Date.UTC(2026,11,29,4,56),day:null};
+  const sample=(row,finalPass=true,covered=new Set())=>collect(batch,{[id]:row},{},{
+    ...options,clock:()=>lastRun,finalPass,covered
+  });
+  assert.equal((await sample(late,false)).due,0);
+  assert.equal((await sample(late,true,new Set([pid]))).due,0);
+  assert.equal((await sample({...late,day:0})).due,0);
+  assert.equal((await sample({...late,at:Date.UTC(2026,11,29,23,43)})).due,0);
+  const retry=await sample(late);
+  assert.equal(retry.updated,1);
+  assert.equal(retry.metrics[id].day,null);
+  assert.equal(retry.metrics[id].previous.at,late.at);
+  const next=await collect(batch,retry.metrics,{},{
+    ...options,clock:()=>lastRun+day,fetchCount:async()=>146
+  });
+  assert.equal(next.metrics[id].day,21);
+});
+
+test("an imported midday reading keeps the scheduled comparison across runs",async()=>{
+  const before={[id]:{...prior[id],day:null}};
+  const extra={[id]:{post:pid,at:now-18*3600000,total:120,day:null}};
+  const push=await collect(batch,before,extra,{...options,clock:()=>now-17*3600000});
+  assert.equal(push.due,0);
+  assert.equal(push.metrics[id].total,120);
+  assert.equal(push.metrics[id].previous.at,now-day);
+  const due=await collect(batch,push.metrics,extra,options);
+  assert.equal(due.updated,1);
+  assert.equal(due.metrics[id].total,125);
+  assert.equal(due.metrics[id].day,14);
+  assert.equal(due.metrics[id].previous.at,now-day);
+  assert.equal((await collect(batch,due.metrics,extra,options)).due,0);
+  const correction=await collect(batch,push.metrics,extra,{...options,fetchCount:async()=>119});
+  assert.equal(correction.metrics[id].day,null);
+  const late=await collect(batch,push.metrics,extra,{...options,clock:()=>now+tolerance+1});
+  assert.equal(late.due,0);
+  const retry=await collect(batch,push.metrics,extra,{...options,fetchCount:async()=>null});
+  assert.equal(retry.metrics[id].previous.at,now-day);
+  assert.equal((await collect(batch,retry.metrics,extra,options)).metrics[id].day,14);
+});
+
+test("newer totals keep a timed comparison until expiry without carrying it across posts",async()=>{
+  let time=now;
+  let row={post:pid,total:111,day:9,at:now-day};
+  const fetch=async()=>Response.json({[id]:row});
+  const view=require("node:vm").runInNewContext(
+    require("node:fs").readFileSync(require.resolve("../src/ranking.js"),"utf8")+";WorldRanking.create()",
+    {window:{fetch},fetch,location:{hostname:"localhost"},Date:class extends Date{static now(){return time;}}});
+  const refresh=()=>view.refresh(()=>{});
+  await refresh();
+  row={...row,total:132,day:null,at:time};
+  await refresh();
+  assert.equal(view.count({id},"day"),9);
+  assert.equal(view.count({id},"total"),132);
+  time+=tolerance;
+  await refresh();
+  assert.equal(view.count({id},"day"),null);
+  row={...row,day:22};
+  await refresh();
+  row={...row,day:null,post:pid+"1"};
+  await refresh();
+  assert.equal(view.count({id},"day"),null);
+});
+
 test("Grok totals without an exact observation time cannot start a 24h comparison",()=>{
   const seed=require("../tracking/baseline.json");
   const targets=require("../scripts/x-targets.cjs")(seed);

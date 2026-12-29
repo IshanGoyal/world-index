@@ -246,11 +246,16 @@
   const thousands=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1});
   const millions=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
   function metric(w,mode){
-    const n=visits.count(w,mode);
-    const description=visits.description(w,mode);
-    const exact=n==null?description:counts.format(n)+" "+description;
+    const measured=visits.count(w,mode);
+    const fallback=mode==="day" && measured==null && visits.count(w,"total")!=null;
+    const n=fallback?visits.count(w,"total"):measured;
+    const description=visits.description(w,fallback?"total":mode);
+    const exact=(fallback?"No 24h X reading. All-time total of ":"")+
+      (n==null?description:counts.format(n)+" "+description);
     const value=n==null?"—":(n>=1e6?millions:thousands).format(n);
-    return `<span class="metric${n==null?" missing":""}" title="${plain(exact)}" aria-label="${plain(exact)}">${value}</span>`;
+    const unit=fallback?"total":mode==="opens" && n!=null?(n===1?"open":"opens"):"";
+    const style=n==null?" missing":fallback?" lifetime":mode==="day" && n>0?" gain":"";
+    return `<span class="metric${style}" title="${plain(exact)}" aria-label="${plain(exact)}">${value}${unit?`<span class="unit"> ${unit}</span>`:""}</span>`;
   }
   function action(local){
     const label=local?"Play here":"Open creator site in a new tab";

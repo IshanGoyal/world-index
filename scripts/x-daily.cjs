@@ -4,6 +4,7 @@
 // data branch contains no executable inputs and is never checked out.
 const {setTimeout:delay}=require("node:timers/promises");
 const {post,day,tolerance,gain,read}=require("./x-data.cjs");
+const {firstDay}=require("../src/ranking.js");
 const repo="IshanGoyal/world-index";
 const branch="x-views";
 const limited=Symbol("rate limited");
@@ -22,11 +23,17 @@ async function lookup(url,request=fetch){
   return tweet.views;
 }
 
-async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=delay,covered=new Set()}={}){
+async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=delay,covered=new Set(),finalPass=false}={}){
   const known=new Map(), targets=new Map();
   for(const r of [...Object.values(seed),...Object.values(prior)]){
     const old=known.get(r.post);
-    if(!old || r.at>=old.at)known.set(r.post,r);
+    if(!old){known.set(r.post,r);continue;}
+    const [latest,earlier]=r.at>=old.at?[r,old]:[old,r];
+    // A newly imported total can be newer than the scheduled observation.
+    // Keep that observation available across retries, including a deploy.
+    if(!latest.previous && earlier.at && earlier.at<latest.at)
+      known.set(r.post,{...latest,previous:{post:r.post,at:earlier.at,total:earlier.total}});
+    else known.set(r.post,latest);
   }
   for(const w of rows){
     const id=post(w.post_url);
@@ -34,13 +41,27 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
   }
   // Collect the pairs nearest to expiry before new or already overdue baselines.
   const started=clock();
+  // The last scheduled retry is followed by a long gap until 23:36 UTC.
+  // A post first measured on a mid-day push would otherwise skip tomorrow.
+  // Use this pass to establish a baseline only if no scheduled run can pair
+  // with it. Never replace an active daily measurement or a first-day count.
+  const nextStart=started-started%day+(23*60+36)*60000;
+  const realign=r=>finalPass && r?.at && nextStart-r.at>day+tolerance &&
+    r.day==null && !firstDay(r);
+  // Compare against the earlier observation when a same-day refresh falls
+  // between it and its next slot. Never revisit a completed pair.
+  function anchor(r,at){
+    const prev=r?.previous;
+    return prev && prev.post===r.post && r.day==null && r.at-prev.at<day-tolerance &&
+      at-r.at<day-tolerance && Math.abs(at-prev.at-day)<=tolerance ? prev : r;
+  }
   const deadline=([id])=>{
-    const last=known.get(id)?.at;
-    return last && started-last<=day+tolerance ? last+day+tolerance : Number.MAX_SAFE_INTEGER;
+    const last=anchor(known.get(id),started)?.at;
+    return last && Math.abs(started-last-day)<=tolerance ? last+day+tolerance : Number.MAX_SAFE_INTEGER;
   };
   const due=Array.from(targets).filter(([id])=>{
-    const last=known.get(id)?.at;
-    return !covered.has(id) && (!last || started-last>=day-tolerance);
+    const last=known.get(id);
+    return !covered.has(id) && (!last?.at || started-anchor(last,started).at>=day-tolerance || realign(last));
   }).sort((a,b)=>deadline(a)-deadline(b));
   let updated=0, failures=0, stopped=false;
   for(const [id,url] of due){
@@ -58,8 +79,9 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
     }
     failures=0;
     const latest={post:id,total,at:clock()};
-    const prior=known.get(id);
-    known.set(id,{...latest,day:gain(latest,prior,latest.at),previous:prior});
+    const last=known.get(id), previous=anchor(last,latest.at);
+    const change=total<last?.total ? null : gain(latest,previous,latest.at);
+    known.set(id,{...latest,day:change,previous});
     updated++;
   }
   const entries={};
@@ -118,7 +140,8 @@ async function run(env,request=fetch){
     const id=post(w.post_url);
     if(id&&!active.has(id))covered.add(id);
   }
-  const {metrics,updated,stopped,due,posts}=await collect(rows,prior,seed,{fetchCount,covered});
+  const finalPass=env.GITHUB_EVENT_NAME==="schedule" && env.X_REFRESH_SCHEDULE==="33 1 * * *";
+  const {metrics,updated,stopped,due,posts}=await collect(rows,prior,seed,{fetchCount,covered,finalPass});
   const items=Object.values(metrics);
   console.log({worlds:rows.length,measured:items.length,posts,due,updated,
     trending:items.filter(m=>m.day!==null).length,missing:rows.length-items.length});

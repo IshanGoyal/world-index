@@ -37,4 +37,5 @@ jobs:
       - name: Collect public measurements and update the rankings branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          X_REFRESH_SCHEDULE: ${{ github.event.schedule }}
         run: node scripts/x-daily.cjs

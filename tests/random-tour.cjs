@@ -1002,6 +1002,7 @@ test("switching between X totals and 24h changes only reorders the same filtered
   $("trending").onclick();
   assert.equal(listed()[0],first);
   assert.match($("results").innerHTML,/>999</);
+  assert.match($("results").innerHTML,/999<span class="unit"> opens/);
   assert.equal($("trending")["aria-pressed"],"true");
   $("viewWindow").value="day";
   $("viewWindow").onchange();
@@ -1009,6 +1010,9 @@ test("switching between X totals and 24h changes only reorders the same filtered
   assert.deepEqual(listed().sort(),total.sort());
   assert.match($("results").innerHTML,/>91</);
   assert.match($("results").innerHTML,/>0</);
+  assert.match($("results").innerHTML,/class="metric gain"[^>]*>91</);
+  assert.match($("results").innerHTML,/class="metric lifetime"[^>]*>5\.6K<span class="unit"> total/);
+  assert.deepEqual(listed().slice(0,3),[second,first,stale]);
   assert.doesNotMatch($("results").innerHTML,/>999<|>200</);
   assert($("trendSummary").hidden);
   $("query").value="Bogotown";
