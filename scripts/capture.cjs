@@ -71,11 +71,11 @@ async function resolveHost(host) {
     return ips.length && ips.every(publicIP) ? "MAP "+host+" "+ips[0] : "";
   } catch { return ""; }
 }
-function startChrome(rules=[]) {
+function startChrome(rules=[],vulkan=false) {
   // System Chrome has a sandbox profile on hosted Ubuntu. Never disable it.
   const env = {PATH:process.env.PATH, HOME:process.env.HOME, LANG:"en_US.UTF-8"};
-  return require("playwright").chromium.launch({channel:"chrome",chromiumSandbox:true, env, timeout:10000,
-    args:["--mute-audio","--no-proxy-server","--use-angle=swiftshader","--disable-quic",
+  return require("playwright").chromium.launch({channel:"chrome",chromiumSandbox:true, env, timeout:45000,
+    args:["--mute-audio","--no-proxy-server",...(vulkan?["--use-angle=vulkan","--enable-features=Vulkan","--use-vulkan=swiftshader","--disable-vulkan-surface"]:["--use-angle=swiftshader"]),"--disable-quic",
       "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
       "--host-resolver-rules="+[...rules.filter(Boolean),"MAP * ~NOTFOUND"].join(", ")]});
 }
