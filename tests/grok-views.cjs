@@ -25,11 +25,13 @@ test("manifest deduplicates posts and rotates groups including outside the shuff
   assert.equal(first.groups.tabFriendly.tracked,1);
   assert.equal(first.groups.shuffle.tracked,3);
   assert.equal(first.groups.nonplayable.tracked,2);
-  assert.notDeepEqual(first.targets,manifest(state,daily,now+slot,list).targets);
+  assert.equal(first.intervalMinutes,1440);
+  assert.deepEqual(first.targets,manifest(state,daily,now+slot,list).targets);
   assert.equal(new Set(first.targets.map(t=>t.post)).size,5);
   ingest(state,[row(now,101,ids[0])],now,list,{});
   assert.equal(manifest(state,daily,now,list).groups.tabFriendly.fresh,1);
-  assert.equal(manifest(state,daily,now+slot,list).fresh,0);
+  assert.equal(manifest(state,daily,now+day-1,list).fresh,1);
+  assert.equal(manifest(state,daily,now+day,list).fresh,0);
 });
 test("batch validation is atomic, never overwrites with placeholder zero or a replay",()=>{
   const s=initial();
@@ -122,17 +124,20 @@ test("one private pairing, authenticated submissions, expiry, safe retries and p
   assert.equal(writes,2);
   const status=await call(null,null,"GET");
   assert.equal(status.paired,true);
+  assert.equal(status.intervalMinutes,1440);
   assert.equal(status.fresh,1);
   assert.equal(status.targets,undefined);
   for(const secret of [state.owner,nonce,key,token,code])assert(!JSON.stringify(status).includes(secret));
 });
 
-test("a small batch reaches every eligible post and repeats its schedule the next day",()=>{
+test("a daily sample repeats for a second observation before rotating to cover the roster",()=>{
   const s=initial(),seen=new Set();
   const order=t=>manifest(s,{},t).targets.slice(0,24).map(r=>r.post);
-  for(let i=0;i<day/slot;i++){
-    const batch=order(now+i*slot);
-    assert.deepEqual(batch,order(now+i*slot+day));
+  const start=now-now%(2*day);
+  for(let i=0;i<40;i++){
+    const date=start+i*2*day;
+    const batch=order(date);
+    assert.deepEqual(batch,order(date+day));
     for(const id of batch)seen.add(id);
   }
   assert.equal(seen.size,targets().size);
@@ -185,4 +190,14 @@ test("discovery uses only active worlds with no eligible X post and cannot chang
     if(!w.shuffle)outside=true;
     if(outside)assert.equal(w.shuffle,false);
   }
+});
+
+test("setup prompts one daily routine and no quarter-hour runs",async()=>{
+  const api=handler({},undefined);
+  const res={setHeader(){},end(s){this.body=s;}};
+  await api({method:"GET",url:"/api/grok-views?setup=1"},res);
+  const message=decodeURIComponent(res.body.match(/prompt\?text=([^"]+)/)[1]);
+  assert.match(message,/daily at 23:21 UTC/);
+  assert.ok(message.length<=1000);
+  assert.doesNotMatch(res.body,/every 15 minutes|quarter hour/i);
 });

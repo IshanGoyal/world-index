@@ -331,16 +331,16 @@ test("daily retries retain the last pair, never replace a positive total with a 
   assert.equal(read(JSON.stringify(metrics),now,true)[id].previous,undefined);
 });
 
-test("the last retry realigns off-schedule baselines without losing a genuine window",async()=>{
-  const lastRun=Date.UTC(2026,11,30,1,33);
+test("the single daily run aligns imported baselines without losing a genuine window",async()=>{
+  const lastRun=Date.UTC(2026,11,29,23,36);
   const late={...prior[id],at:Date.UTC(2026,11,29,4,56),day:null};
-  const sample=(row,finalPass=true,covered=new Set())=>collect(batch,{[id]:row},{},{
-    ...options,clock:()=>lastRun,finalPass,covered
+  const sample=(row,scheduled=true,covered=new Set())=>collect(batch,{[id]:row},{},{
+    ...options,clock:()=>lastRun,scheduled,covered
   });
   assert.equal((await sample(late,false)).due,0);
   assert.equal((await sample(late,true,new Set([pid]))).due,0);
   assert.equal((await sample({...late,day:0})).due,0);
-  assert.equal((await sample({...late,at:Date.UTC(2026,11,29,23,43)})).due,0);
+  assert.equal((await sample({...late,at:Date.UTC(2026,11,29,23,24)})).due,0);
   const retry=await sample(late);
   assert.equal(retry.updated,1);
   assert.equal(retry.metrics[id].day,null);
@@ -410,4 +410,21 @@ test("Grok totals without an exact observation time cannot start a 24h compariso
   assert.equal(counts["47990716abb4"],undefined);
   assert.equal(require("../tracking/reference-posts.json")["52d4ba3b77e4"],
     "https://x.com/biko8/status/2122778315404836981");
+});
+
+test("only one scheduled X collection",{
+  skip:!!process.env.VERCEL && !require("node:fs").existsSync(".github/workflows/x-views.yml")
+},()=>{
+  const workflow=require("node:fs").readFileSync(".github/workflows/x-views.yml","utf8");
+  assert.deepEqual([...workflow.matchAll(/- cron: '([^']+)'/g)].map(m=>m[1]),["36 23 * * *"]);
+});
+
+test("no network lookups on a snapshot import",async()=>{
+  let calls=0;
+  const next=await collect(batch,prior,{[id]:{post:pid,at:now-3600000,total:144,day:null}},
+    {...options,importOnly:true,fetchCount:async()=>{calls++;return 999;}});
+  assert.equal(calls,0);
+  assert.equal(next.due,0);
+  assert.equal(next.metrics[id].total,144);
+  assert.equal(next.metrics[id].previous.at,now-day);
 });

@@ -23,7 +23,7 @@ async function lookup(url,request=fetch){
   return tweet.views;
 }
 
-async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=delay,covered=new Set(),finalPass=false}={}){
+async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=delay,covered=new Set(),scheduled=false,importOnly=false}={}){
   const known=new Map(), targets=new Map();
   for(const r of [...Object.values(seed),...Object.values(prior)]){
     const old=known.get(r.post);
@@ -41,12 +41,9 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
   }
   // Collect the pairs nearest to expiry before new or already overdue baselines.
   const started=clock();
-  // The last scheduled retry is followed by a long gap until 23:36 UTC.
-  // A post first measured on a mid-day push would otherwise skip tomorrow.
-  // Use this pass to establish a baseline only if no scheduled run can pair
-  // with it. Never replace an active daily measurement or a first-day count.
-  const nextStart=started-started%day+(23*60+36)*60000;
-  const realign=r=>finalPass && r?.at && nextStart-r.at>day+tolerance &&
+  // A mid-day import would miss tomorrow's comparison if it kept its
+  // original timestamp. Align it once without inventing a daily gain.
+  const realign=r=>scheduled && r?.at && started-r.at>tolerance &&
     r.day==null && !firstDay(r);
   // Compare against the earlier observation when a same-day refresh falls
   // between it and its next slot. Never revisit a completed pair.
@@ -59,14 +56,14 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
     const last=anchor(known.get(id),started)?.at;
     return last && Math.abs(started-last-day)<=tolerance ? last+day+tolerance : Number.MAX_SAFE_INTEGER;
   };
-  const due=Array.from(targets).filter(([id])=>{
+  const due=importOnly?[]:Array.from(targets).filter(([id])=>{
     const last=known.get(id);
     return !covered.has(id) && (!last?.at || started-anchor(last,started).at>=day-tolerance || realign(last));
   }).sort((a,b)=>deadline(a)-deadline(b));
   let updated=0, failures=0, stopped=false;
   for(const [id,url] of due){
     // Reserve time to validate and publish partial results before the 18 minute
-    // runner timeout. A later pass will skip all successfully measured posts.
+    // runner timeout. A manual retry skips successfully measured posts.
     if(clock()-started>=15*60000){stopped=true;break;}
     await pause(650);
     const total=await fetchCount(url).catch(()=>null);
@@ -132,7 +129,8 @@ async function run(env,request=fetch){
   const rows=require("./x-targets.cjs")(require("../tracking/baseline.json"));
   if(!rows.length)throw Error("Empty world catalog");
   const fetchCount=url=>lookup(url,request);
-  const covered=await coverage(request);
+  const importOnly=env.GITHUB_EVENT_NAME==="push";
+  const covered=importOnly?new Set():await coverage(request);
   // Retain historical readings for retired games without polling their posts.
   const retired=new Set(require("../src/tour-picks.js").arcade);
   const active=new Set(rows.filter(w=>!retired.has(w.world_id)).map(w=>post(w.post_url)));
@@ -140,19 +138,11 @@ async function run(env,request=fetch){
     const id=post(w.post_url);
     if(id&&!active.has(id))covered.add(id);
   }
-  const finalPass=env.GITHUB_EVENT_NAME==="schedule" && env.X_REFRESH_SCHEDULE==="33 1 * * *";
-  const {metrics,updated,stopped,due,posts}=await collect(rows,prior,seed,{fetchCount,covered,finalPass});
+  const scheduled=env.GITHUB_EVENT_NAME==="schedule";
+  const {metrics,updated,stopped,due,posts}=await collect(rows,prior,seed,{fetchCount,covered,scheduled,importOnly});
   const items=Object.values(metrics);
   console.log({worlds:rows.length,measured:items.length,posts,due,updated,
     trending:items.filter(m=>m.day!==null).length,missing:rows.length-items.length});
-  // On installation check that the hosted runner can read the provider
-  // without replacing today's timestamped baseline with a same-day sample.
-  if(!due && env.GITHUB_EVENT_NAME==="push" && ![...covered].some(id=>active.has(id))){
-    const probe=rows.find(w=>post(w.post_url) && metrics[w.world_id]?.at);
-    if(!probe || !Number.isSafeInteger(await fetchCount(probe.post_url)))
-      throw Error("Hosted X lookup failed");
-    console.log("Public X lookup verified");
-  }
   const json=JSON.stringify(metrics);
   if(json!==original){
     const main=await github("git/ref/heads/main");

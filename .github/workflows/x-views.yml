@@ -2,17 +2,12 @@ name: Refresh X views
 
 on:
   schedule:
-    # Keep retries near the daily baseline. Each pass skips fresh measurements.
-    # Cover late arrivals up to 02:00 UTC without polling the full list again.
     - cron: '36 23 * * *'
-    - cron: '12,51 0 * * *'
-    - cron: '33 1 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/x-views.yml'
-      - 'scripts/x-*.cjs'
+      # Only publish reviewed imports on push. No post lookups.
       - 'tracking/verified-posts.json'
       - 'data/x-views.json'
 
@@ -34,8 +29,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-      - name: Collect public measurements and update the rankings branch
+      - name: Publish rankings and collect only on the daily or manual run
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          X_REFRESH_SCHEDULE: ${{ github.event.schedule }}
         run: node scripts/x-daily.cjs

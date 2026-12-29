@@ -2,6 +2,7 @@
 const {post,day,tolerance}=require("./x-data.cjs");
 const ranking=require("../src/ranking.js");
 const seed=require("../data/x-views.json");
+// Storage resolution only. Validation still rejects readings over 30 minutes old.
 const slot=900000;
 const age=2*day+tolerance;
 function buildTargets(rows,picks){
@@ -133,14 +134,13 @@ function manifest(state,daily,now,allowed=targets()){
     rows.push({post:t.post,url:t.url,shuffle,tabFriendly:both,nonplayable:!shuffle,
       trending:growth>0,last:state.history[t.post]?.at(-1)?.[0]||0,latest,growth});
   }
-  // Repeat the same UTC slots tomorrow, so even a small native-search
-  // budget can yield comparable +24h readings. Never let the top posts
-  // displace the first pass through each of the other groups.
-  const quarter=Math.floor((now%day)/slot);
+  // Repeat each small sample on two consecutive UTC dates for a comparable
+  // pair. Move to the next set every other day without changing tour order.
+  const pair=Math.floor(now/(2*day));
   function rotate(pool,stride){
     pool.sort((a,b)=>a.post.localeCompare(b.post));
     if(!pool.length)return pool;
-    const offset=(quarter*stride)%pool.length;
+    const offset=(pair*stride)%pool.length;
     return pool.slice(offset).concat(pool.slice(0,offset));
   }
   const pools=[rows.filter(r=>r.trending).sort((a,b)=>b.growth-a.growth||a.last-b.last),
@@ -158,9 +158,9 @@ function manifest(state,daily,now,allowed=targets()){
   const groups={};
   for(const name of ["trending","shuffle","nonplayable","tabFriendly"]){
     const pool=rows.filter(r=>r[name]);
-    groups[name]={tracked:pool.length,fresh:pool.filter(r=>r.last>now-slot).length};
+    groups[name]={tracked:pool.length,fresh:pool.filter(r=>r.last>now-day).length};
   }
-  return {intervalMinutes:15,paired:!!state.owner,lastBatch:state.last,tracked:ordered.size,
-    fresh:rows.filter(r=>r.last>now-slot).length,groups,targets:[...ordered]};
+  return {intervalMinutes:1440,paired:!!state.owner,lastBatch:state.last,tracked:ordered.size,
+    fresh:rows.filter(r=>r.last>now-day).length,groups,targets:[...ordered]};
 }
 module.exports={buildTargets,targets,initial,ingest,combine,manifest,missing,slot};
