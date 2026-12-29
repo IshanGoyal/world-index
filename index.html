@@ -30,7 +30,11 @@
   <script src="play/play.js" defer fetchpriority="high"></script>
 </head>
 <body>
-  <noscript>Enable JavaScript to play Tab Tourist.</noscript>
+  <article id="intro">
+    <h1>Tab Tourist</h1>
+    <p>Enable JavaScript to play Tab Tourist.</p>
+    <p><a href="/catalog.html">Browse the world catalog</a></p>
+  </article>
   <dialog id="player" aria-label="Tab Tourist player">
     <header>
       <button id="leave" aria-controls="planet" aria-label="Tab Tourist home">
@@ -38,7 +42,7 @@
       </button>
       <nav id="viewsNav" aria-label="Explore">
         <button id="atlas" aria-controls="planet"><span data-icon="world"></span>Globe</button>
-        <button id="listView" aria-controls="directory"><span data-icon="list"></span>List</button>
+        <a id="listView" href="/catalog.html" role="button" aria-controls="directory"><span data-icon="list"></span>List</a>
         <button id="tourView"><span data-icon="play"></span>Tab</button>
       </nav>
       <div class="controls">

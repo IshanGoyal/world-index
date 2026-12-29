@@ -11,6 +11,8 @@ const { runInNewContext, Script } = require("node:vm");
 const { worlds, slugs } = worldLinks(publicCatalog(),retired);
 const { tabTitle } = require("../play/travel.js");
 const asset = file => readFileSync(resolve(__dirname, "..", file));
+const escaped = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
+  .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 test("every first response has one short title, canonical link and static card", () => {
   const entries = pages();
@@ -71,8 +73,8 @@ test("every first response has one short title, canonical link and static card",
       single("author");
       if(image !== "assets/share-tab-tourist-1.jpg")
         assert(!images.has(image), "world reuses another destination's preview");
-      assert(html.includes("<noscript><h1>"));
-      assert(html.includes('href="/catalog.html"'));
+      assert.match(html, /<body>\s*<article id="intro"><h1>/);
+      assert(!html.includes("<noscript>"));
       assert(!html.includes('src="play/'));
       assert(!html.includes('src="assets/'));
       assert(head.includes('href="/assets/tab.svg"'));
@@ -129,6 +131,53 @@ test("discovery files cover each distinct canonical URL once", () => {
   assert.equal(asset(key + ".txt").toString(), key);
 });
 
+test("each world-specific preview is listed once under its own sitemap URL", () => {
+  const entries = pages();
+  const xml = sitemap(entries);
+  assert(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+  const expected = new Map();
+  for (const {url, image, html} of entries) {
+    if (image === "assets/share-midnight-atlas-1.jpg" || image === "assets/share-tab-tourist-1.jpg") continue;
+    assert(html.includes("data-world-id="));
+    const preview = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
+    assert.equal(preview, "https://tabtourist.com/" + image);
+    assert.match(image, /^(?:(?:play\/art|assets(?:\/tour)?)\/[a-f0-9]{12}\.webp|assets\/share-[a-z0-9-]+-1\.jpg)$/);
+    expected.set(url, preview);
+  }
+  assert(expected.size > 0);
+  const matches = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><image:image><image:loc>([^<]+)<\/image:loc><\/image:image><\/url>/g)];
+  assert.equal(xml.match(/<image:image>/g).length, expected.size);
+  assert.equal(matches.length, expected.size);
+  assert.equal(new Set(matches.map(m => m[2])).size, expected.size);
+  assert.deepEqual(new Map(matches.map(m => [m[1], m[2]])), expected);
+});
+
+test("the catalog links every published world once in real, credited HTML", () => {
+  const entries = pages();
+  const home = entries.find(p => p.file === "index.html").html;
+  assert.match(home, /<body>\s*<article id="intro">\s*<h1>Tab Tourist<\/h1>[\s\S]*?<a href="\/catalog\.html">Browse the world catalog<\/a><\/p>\s*<\/article>\s*<dialog id="player"/);
+  const catalog = entries.find(p => p.file === "catalog.html").html;
+  const initial = catalog.replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
+  const table = initial.match(/<div id="results"><table[^>]*>([\s\S]*?)<\/table>/)[1];
+  assert.doesNotMatch(table, /<[^>]*\s(?:aria-)?hidden(?:\s|=|>)|<(?:script|template|img|iframe)\b/i);
+  const rows = [...table.matchAll(/<tr><td>(.*?)<\/tr>/g)];
+  const ordered = require("../src/engine.js").find(worlds, {sort: "visits"}).rows;
+  assert.equal(rows.length, ordered.length);
+  for (const [i, w] of ordered.entries()) {
+    const row = rows[i][1];
+    const links = [...row.matchAll(/<a [^>]*href="([^"]+)">([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(m => m.slice(1)), [["/" + slugs[w.id], escaped(w.name)]]);
+    assert(row.includes(`<small>${escaped(w.maker)}</small>`));
+    assert(row.includes(`<span>${escaped(w.place)}</span>`));
+    if (w.status === "paused") assert(row.includes("Temporarily unavailable"));
+    else if (w.contentAdvisory) assert(row.includes(escaped(w.contentAdvisory)));
+  }
+  for (const entry of entries.filter(p => p.file !== "catalog.html" && p.file !== "play/index.html")) {
+    assert.match(entry.html, /<a id="listView" href="\/catalog\.html" role="button" aria-controls="directory">/);
+    assert(!entry.html.includes('class="worldLink"'), "no directory rows in the player");
+  }
+});
+
 test("every public URL selects exactly its own record, including creator additions",()=>{
   const entries=pages();
   const startup=publicFiles().get("src/tour-picks.js");
@@ -176,7 +225,16 @@ test("every public URL selects exactly its own record, including creator additio
     const canonical="https://tabtourist.com"+path;
     assert.equal(schema.url,canonical);
     assert.equal(travel.link("https://tabtourist.com/",w.id), canonical);
-    if(w.status==="paused")assert(!page.html.includes("Open original</a>"));
+    const article=page.html.match(/<article id="intro">([\s\S]*?)<\/article>\s*<dialog id="player"/)[1];
+    assert(article.includes(`<h1>${escaped(w.name)}</h1><p>${escaped(w.maker)}</p>`));
+    assert(article.includes(`<p>${escaped(schema.description)}</p>`));
+    assert(article.includes('<a href="/catalog.html">World catalog</a>'));
+    const url=new URL(w.url);
+    const eligible=url.protocol==="https:" && !url.username && !url.password &&
+      !w.unconfirmed && !w.interstitial && (!w.status || w.status==="published") &&
+      !require("../src/hosted.js").unavailable(w.url);
+    const links=[...article.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(links,eligible?[escaped(w.url),"/catalog.html"]:["/catalog.html"]);
   }
 });
 

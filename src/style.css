@@ -255,6 +255,15 @@ h1 { font: 700 clamp(1.3rem,2.2vw,1.65rem)/1.15 ui-rounded,system-ui,sans-serif;
 .empty { padding:60px 0; text-align:center; }
 .empty button { margin:8px auto; }
 table { width:100%; border-spacing:0; table-layout:fixed; text-align:left; }
+.directory th { height:44px; }
+.directory .lines small:not(.notice) { color:#a19fac; margin-top:3px; }
+.directory .lines > * { overflow-wrap:anywhere; white-space:normal; }
+.directory a:hover, .directory a:focus-visible { color:var(--accent); text-decoration:underline; }
+@media (scripting:none) {
+  header, #featured, .options, #method { display:none; }
+  #index noscript p { margin-bottom:16px; }
+  .directory a.worldLink { text-decoration:underline; }
+}
 th, td { border-bottom:1px solid #ffffff13; padding:12px 14px; }
 th {
   position:sticky; top:0; z-index:1; background:#17171e; color:#b9b7c2;

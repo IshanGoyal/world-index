@@ -86,17 +86,17 @@ async function checkOpeners(context,touch) {
 async function header(page, touch, browsing) {
   const { width, height } = page.viewportSize();
   const label = [width, height, browsing ? "browse" : "play"].join(" ");
-  const controls = await page.locator("#player header button:visible").evaluateAll(buttons =>
+  const controls = await page.locator("#player header :is(button, a[role=button]):visible").evaluateAll(buttons =>
     buttons.map(b => {
       const { left, top, right, bottom, width, height } = b.getBoundingClientRect();
       return { id: b.id, text: b.innerText, left, top, right, bottom, width, height };
     }));
   const byId = new Map(controls.map(c => [c.id, c]));
-  for (const id of browsing ? ["leave", "atlas", "listView", "tourView"] : ["leave", "share", "livePrev", "liveNext"])
+  for (const id of browsing ? ["leave", "atlas", "listView", "tourView"] : ["leave", "listView", "share", "livePrev", "liveNext"])
     assert(byId.has(id), label + " missing " + id);
   if (!browsing) {
     assert.match(byId.get("liveNext").text, /Next\s+world/i, label + " Next world label");
-    assert.equal(controls.length,4,label+" unexpected header actions");
+    assert.equal(controls.length,5,label+" unexpected header actions");
   }
   for (const [i, c] of controls.entries()) {
     const key = label + " #" + c.id;
@@ -118,8 +118,8 @@ async function directoryTools(page, act) {
   await act("#listView");
   await page.locator("#query").waitFor();
   assert.equal(await page.locator("#player").getAttribute("data-world"),current,"List replaced the running tour");
-  const targets=await page.locator("#viewsNav button").evaluateAll(controls=>
-    controls.every(button=>{
+  const targets=await page.locator("#viewsNav :is(button,a)").evaluateAll(controls=>
+    controls.length===3 && controls.every(button=>{
       const { left,top,width,height,right }=button.getBoundingClientRect();
       return width>=44 && height>=44 && left>=0 && right<=innerWidth &&
         button.contains(document.elementFromPoint(left+width/2,top+height/2));

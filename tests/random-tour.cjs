@@ -154,6 +154,10 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
   const elements=new Map(), $=id=>elements.get(id);
   for(const [,id,rest] of source("index.html").matchAll(/\bid="([\w-]+)"([^>]*)>/g))
     elements.set(id,{...node(),hidden:/\bhidden\b/.test(rest)});
+  $("intro").remove=()=>{
+    assert($("player").open, "keep the readable page until the player is open");
+    elements.delete("intro");
+  };
   const models=[...source("index.html").matchAll(/<button role="menuitemradio"[^>]*value="(\w*)">([^<]+)/g)]
     .map(([,value,textContent])=>({...node(),value,textContent}));
   $("modelMenu").querySelectorAll=()=>models;
@@ -447,6 +451,40 @@ test("the globe and city menus skip extra directory data until List opens",async
     $("listView").onclick();
     assert.deepEqual(details,["low"]);
   }
+});
+
+test("the globe, directory, pinned and hosted worlds replace the readable entry page",()=>{
+  for(const route of ["globe",null,pins[0],creators[0].id]){
+    const {$}=shell(route);
+    assert($("player").open);
+    assert.equal($("intro"),undefined);
+  }
+});
+
+test("List keeps the trip in place on click and Space, preserving native new-tab navigation",()=>{
+  const {$}=shell(pins[0]);
+  const list=$("listView");
+  const active=$("player").dataset.world;
+  assert(active);
+  let prevented=0;
+  const preventDefault=()=>{prevented++;};
+  for(const modifier of ["ctrlKey","metaKey","shiftKey","altKey"]) {
+    list.onclick({[modifier]:true,preventDefault});
+    assert($("directory").hidden);
+  }
+  assert.equal(prevented,0);
+  list.click=()=>list.onclick({preventDefault});
+  list.click();
+  assert.equal(prevented,1);
+  assert.equal(list["aria-pressed"],"true");
+  assert.equal($("player").dataset.world,active);
+  $("atlas").onclick();
+  list.onkeydown({key:" ",preventDefault});
+  assert.equal(prevented,2);
+  assert.equal(list["aria-pressed"],"false");
+  list.onkeyup({key:" "});
+  assert.equal(list["aria-pressed"],"true");
+  assert.equal($("player").dataset.world,active);
 });
 
 test("home parks the tour until a visitor chooses to play",()=>{
