@@ -38,3 +38,26 @@ jobs:
           node scripts/check.cjs >"$RUNNER_TEMP/qc.log" 2>&1 || { tail -50 "$RUNNER_TEMP/qc.log"|cut -c1-260; exit 1; }
           tail -12 "$RUNNER_TEMP/qc.log"
           node scripts/build.cjs
+
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        device: [desktop, touch]
+        part: [0,1,2,3,4]
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Review original creator controls
+        env:
+          DEVICE: ${{ matrix.device }}
+          SHARD: ${{ matrix.part }}
+          SHARDS: 5
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node tests/roam-controls.cjs
+

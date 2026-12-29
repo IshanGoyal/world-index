@@ -69,7 +69,7 @@ assert.deepEqual(p.arcade,prior.arcade);
 for(const a of apps)require("./scripts/hosted.cjs").checkEntry(a);
 const both=p.touch.filter(id=>p.desktop.includes(id)),uniq=new Set(p.touch.concat(p.desktop)).size;
 write("tests/index.cjs",from("tests/index.cjs")
-.replace('repo: 214,','repo: '+(214+n)+',').replace('summary.total, 1004','summary.total, '+(1004+n))
+.replace('latest.length, 473','latest.length, '+(473+n)).replace('repo: 214,','repo: '+(214+n)+',').replace('summary.total, 1004','summary.total, '+(1004+n))
 .replace('geo.places.length, 470','geo.places.length, '+geo.places.length)
 .replace('geo.unmapped.length, 218','geo.unmapped.length, '+geo.unmapped.length)
 .replace('218 unmapped',geo.unmapped.length+' unmapped')
