@@ -1,6 +1,6 @@
 "use strict";
 const fs=require("node:fs"),{urlFor}=require("../scripts/capture.cjs");
-const sources=[["toddgoldberg","2137739515984744853"],["CCvysvwubwi","2137552480514998388"]];
+const sources=[["NekDenis","2137609375770714197"]];
 async function get(author,post) {
  if(!/^\w{1,15}$/.test(author)||!/^\d{16,20}$/.test(post))return;
  const r=await fetch("https://api.fxtwitter.com/"+author+"/status/"+post,{redirect:"error",signal:AbortSignal.timeout(15000),credentials:"omit"});
@@ -19,7 +19,7 @@ async function get(author,post) {
  for(const item of rows.filter(Boolean)){
   console.log("POST_DATA",JSON.stringify({author:item.author.screen_name,name:item.author.name,url:item.url,text:item.text.slice(0,1800),at:new Date().toISOString(),views:item.views,likes:item.likes,website:item.author.website?.url,reply:item.replying_to,replyTo:item.replying_to_status,card:item.external?.url||item.article?.url}));
   if(item.author.screen_name.toLowerCase()!==user.toLowerCase())continue;
-  for(const a of item.text.match(/https:\/\/[^\s<>"']+/g)||[]){
+  for(const a of (item.text+" "+(item.external?.url||"")).match(/https:\/\/[^\s<>"']+/g)||[]){
    try {
     const u=urlFor(a.replace(/[.,，。)）!！]+$/g,""));
     if(/(^|\.)(?:t\.co|x\.com|twitter\.com|youtube\.com|youtu\.be|github\.com|tabtourist\.com)$/.test(u.hostname)||[...u.searchParams.keys()].some(k=>!/^(lang|v|utm_source|utm_medium|utm_campaign|ref|game|id)$/.test(k)))continue;

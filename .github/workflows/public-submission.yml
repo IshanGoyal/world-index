@@ -1,30 +1,30 @@
-name: Check One Bowl desktop ticket machine
+name: Resolve a public creator submission and check its launch
 on:
   push:
     branches: ['intake/dec28-2137552480514998388']
 permissions:
   contents: read
 jobs:
-  play:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 54
+    timeout-minutes: 9
     strategy:
       fail-fast: false
       matrix:
-        shard: [0]
-        device: [desktop]
+        device: [desktop, touch]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
           persist-credentials: false
-      - name: Prepare isolated control checks
-        run: |
-          npm install --prefix "$RUNNER_TEMP/driver" --ignore-scripts --no-audit --no-fund playwright@1.66.1
-      - name: Test unverified devices in the player sandbox
+      - name: Match the creator and test public game links
         env:
           DEVICE: ${{ matrix.device }}
-          SHARD: ${{ matrix.shard }}
-          SHARDS: "1"
         run: |
-          export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
-          node tests/verify-playable.cjs
+          if [ "$DEVICE" = desktop ]; then
+            npm install --prefix "$RUNNER_TEMP/thumb" --no-audit --no-fund --ignore-scripts sharp@0.34.5
+          fi
+          NODE_PATH="$RUNNER_TEMP/thumb/node_modules" node review/read-submission.cjs
+          if [ -s review/launch.txt ]; then
+            npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright@1.66.1
+            INTAKE_TEXT="$(cat review/launch.txt)" NODE_PATH="$RUNNER_TEMP/ui/node_modules" node scripts/verify-intake.cjs "$DEVICE"
+          fi
