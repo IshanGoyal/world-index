@@ -435,6 +435,7 @@ async function play(browser, mobile, results, probe = null) {
         at:Date.now()-60000, total:10000-i, day:i===0?0:i===1?42:null
       }]));
       await page.route("**/data/x-views.json", r=>r.fulfill({json:fixture}), {times:1});
+      await page.route("**/data/trending.json", r=>r.fulfill({json:{at:Date.now()-1000,counts:{[stops[0].id]:17}}}), {times:1});
     }
     let started = performance.now();
     await open(legacy ? "" : "#directory");
@@ -467,7 +468,8 @@ async function play(browser, mobile, results, probe = null) {
         await page.keyboard.press("Enter");
         assert.equal(await page.locator("#modelLabel").textContent(),"Built with");
         await action(page.locator("#trending"));
-        await page.locator("#results .metric").first().waitFor();
+        await page.locator("#results .metric").first().filter({hasText:"17"}).waitFor();
+        await page.locator("#viewWindow").selectOption("day");
         await page.locator("#results .metric").first().filter({hasText:"42"}).waitFor();
         const changes=await page.locator("#results .metric").allTextContents();
         const visible=await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));

@@ -469,6 +469,7 @@ test("home parks the tour until a visitor chooses to play",()=>{
 
 test("city panels show only meaningful comparisons, retaining measured zeroes and accessible launch actions",async()=>{
   const {$}=shell("globe",undefined,{device:"desktop",random:()=>.5,rankings:{
+    "/data/trending.json":{at:now,counts:{"5a7bf1eb690e":9}},
     "/data/x-views.json":{
       "5a7bf1eb690e":{at:now,total:1234567,day:0},
       "fadf3be5590b":{at:now,total:128,day:7}
@@ -499,6 +500,9 @@ test("city panels show only meaningful comparisons, retaining measured zeroes an
   assert.match(rows.innerHTML,/<span class="srOnly">Open creator site in a new tab<\/span>/);
   $("cityTrending").onclick();
   assert.equal($("cityTrending")["aria-pressed"],"true");
+  assert.match(rows.innerHTML,/>9</);
+  $("cityWindow").value="day";
+  $("cityWindow").onchange();
   assert.match(rows.innerHTML,/^<button [^>]*data-world="fadf3be5590b"/);
   assert.match(rows.innerHTML,/>7</);
   assert.match(rows.innerHTML,/aria-label="No 24h X measurement available">—</);
@@ -883,6 +887,11 @@ test("switching between X totals and 24h changes only reorders the same filtered
   assert.equal(total[0],first);
   assert.match($("results").innerHTML,/>2.4M</);
   $("trending").onclick();
+  assert.equal(listed()[0],first);
+  assert.match($("results").innerHTML,/>999</);
+  assert.equal($("trending")["aria-pressed"],"true");
+  $("viewWindow").value="day";
+  $("viewWindow").onchange();
   assert.deepEqual(listed().slice(0,2),[second,first]);
   assert.deepEqual(listed().sort(),total.sort());
   assert.match($("results").innerHTML,/>91</);
@@ -982,7 +991,8 @@ test("views arriving mid-scroll wait for the top, rank ties equally and leave mi
   assert.deepEqual(ranks.slice(0,4),["1","1","3",""]);
   assert.match(html,/class="metric"[^>]*>0</);
   assert.match(html,/aria-label="No X measurement available">—</);
-  $("trending").onclick();
+  $("viewWindow").value="day";
+  $("viewWindow").onchange();
   $("model").onclick();
   const options=$("modelMenu").querySelectorAll("button");
   assert.equal(Number(options[0].dataset.count),ranks.length);

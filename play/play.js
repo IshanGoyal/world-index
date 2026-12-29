@@ -263,20 +263,26 @@
     const subtitle=details.length?`<small>${details.join('<span class="sep">·</span>')}</small>`:"";
     return `<span class="meta"><strong>${plain(w.name)}</strong>${subtitle}</span>`;
   }
+  function updateRange(button,select,mode){
+    const active=mode==="total" || mode==="day";
+    select.value=active?mode:"";
+    button.setAttribute("aria-pressed",String(active));
+    button.textContent=mode==="day"?"X · 24h":"X views";
+  }
   function renderCity(){
     if(!city)return;
     const items=city.worlds.slice();
     const views=items.some(w=>visits.count(w,"total")!=null);
-    const daily=items.some(w=>visits.count(w,"day")!=null);
-    const ranked=items.length>1 && (views || daily);
-    const mode=daily && (!views || cityMode==="day")?"day":"total";
+    const opens=items.some(w=>visits.count(w,"opens")>0);
+    const ranked=items.length>1 && (views || opens);
+    const mode=!views && opens?"opens":cityMode==="opens" && !opens?"total":cityMode;
     $("cityName").textContent=city.name;
     $("citySort").hidden=!ranked;
-    $("cityViews").disabled=!views;
-    $("cityTrending").disabled=!daily;
-    $("cityTrending").title=daily?visits.note("day",items):"No recent X readings for this city";
-    $("cityViews").setAttribute("aria-pressed",String(mode==="total"));
-    $("cityTrending").setAttribute("aria-pressed",String(mode==="day"));
+    $("cityViews").disabled=$("cityWindow").disabled=!views;
+    $("cityTrending").disabled=!opens;
+    $("cityTrending").title=opens?visits.note("opens"):"No recorded opens here in the last 24 hours";
+    updateRange($("cityViews"),$("cityWindow"),mode);
+    $("cityTrending").setAttribute("aria-pressed",String(mode==="opens"));
     if(ranked)visits.sort(items,mode,false);
     const focused=document.activeElement?.closest?.("#cityRows [data-world]")?.dataset.world;
     cityRows.innerHTML=items.map(w=>{
@@ -304,9 +310,10 @@
     const choices=place.worlds.filter(here);
     return choices.length===1 && visit(choices[0].id);
   });
-  for(const [id,mode] of [["cityViews","total"],["cityTrending","day"]]){
-    $(id).onclick=()=>{cityMode=mode;renderCity();cityRows.scrollTop=0;};
-  }
+  function chooseCitySort(mode){cityMode=mode;renderCity();cityRows.scrollTop=0;}
+  $("cityViews").onclick=()=>chooseCitySort("total");
+  $("cityTrending").onclick=()=>chooseCitySort("opens");
+  $("cityWindow").onchange=()=>chooseCitySort($("cityWindow").value);
   cityRows.onclick=e=>{
     const target=e.target.closest("[data-world]");
     if(!target)return;
@@ -337,20 +344,24 @@
   $("atlas").onclick=showGlobe;
   $("listView").onclick=()=>setMenu(true);
   $("tourView").onclick=()=>setMenu(false);
-  const sorts=[[$("views"),"total"],[$("trending"),"day"]];
   let ranking="total", explicitSort=false;
   source.onclick=()=>{
     source.setAttribute("aria-pressed",String(source.getAttribute("aria-pressed")!=="true"));
     render();
   };
-  for(const [button,mode] of sorts)button.onclick=()=>{
+  function chooseSort(mode){
     ranking=mode;
     explicitSort=true;
     render();
-  };
+  }
+  $("views").onclick=()=>chooseSort("total");
+  $("trending").onclick=()=>chooseSort("opens");
+  $("viewWindow").onchange=()=>chooseSort($("viewWindow").value);
   function updateSort(){
     if(!explicitSort)ranking=input.value.trim()?"match":"total";
-    for(const [button,mode] of sorts)button.setAttribute("aria-pressed",String(ranking===mode));
+    updateRange($("views"),$("viewWindow"),ranking);
+    $("trending").setAttribute("aria-pressed",String(ranking==="opens"));
+    $("trending").title=visits.note("opens");
   }
   function tile(w,i,rank) {
     const internal=playable(w);
@@ -421,7 +432,7 @@
     let rank="",previous;
     if(count)results.innerHTML=rows.map((w,i)=>{
       const n=visits.count(w,ranking);
-      if(n!==previous)rank=n==null || ranking==="match"?"":i+1;
+      if(n!==previous)rank=n==null || ranking==="match" || (ranking==="opens" && n===0)?"":i+1;
       previous=n;
       return tile(w,i,rank);
     }).join("");
@@ -429,8 +440,10 @@
     markCurrent();
     const summary=$("trendSummary");
     const waiting=ranking==="day" && count && !rows.some(w=>visits.count(w,"day")!=null);
-    summary.hidden=!waiting;
-    summary.textContent=waiting?(visits.ready()?"Waiting for fresh X readings":"Loading X views…"):"";
+    const quiet=ranking==="opens" && count && !rows.some(w=>visits.count(w,"opens")>0);
+    summary.hidden=!(waiting || quiet);
+    summary.textContent=quiet?(visits.count(rows[0],"opens")==null?"Recent opens unavailable":"No opens in the last 24 hours"):
+      waiting?(visits.ready()?"Waiting for fresh X readings":"Loading X views…"):"";
     $("status").textContent=count+(count===1?" world":" worlds")+", "+(summary.textContent || visits.note(ranking,rows));
     const matches=$("playHereMatches");
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
@@ -1078,10 +1091,13 @@
   }else openInitialRoute();
   function refreshVisits(){
     if(document.hidden || dir.hidden)return;
-    visits.refresh(()=>{
-      renderCity();
+    function update(site){
+      if(city)renderCity();
+      if((ranking==="opens")!==site)return;
       rendered=false;
       applyReadings();
-    });
+    }
+    visits.refresh(()=>update(false));
+    visits.refreshActivity(()=>update(true));
   }
 })();
