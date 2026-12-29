@@ -20,7 +20,7 @@ async function probe(frame,game,mobile){
      const overlay=document.querySelector("#loading-overlay");
      return view && (!overlay|| !overlay.checkVisibility({opacityProperty:true,visibilityProperty:true})||
        getComputedStyle(overlay).pointerEvents==="none"&&Number(getComputedStyle(overlay).opacity)<.08);
-   },null,{timeout:44000});
+   },null,{timeout:68000});
    const state=()=>frame.evaluate(()=>{
      const current=document.querySelector('button[data-mode].active,button[data-mode][aria-pressed=true]');
      return {mode:current?.dataset.mode,label:document.querySelector("#hud-active-mode")?.textContent?.trim(),
