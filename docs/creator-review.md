@@ -24,6 +24,10 @@ Read the `INTAKE` lines or the seven-day JSONL artifacts. The output uses input 
 
 ## December 29 intake
 
+The [Roam Here review](../review/roam-controls-20261229.csv) covers all 465 additions on desktop and emulated touch. We admitted 20 destinations after reviewing the creator source and a visible response to input on at least one device. The review contains 234 measured post totals. Blank fields mean the count or comparison was unavailable at the observation time. A total qualifies as first-day growth only when the post was created within the previous 24 hours.
+
+The [TerraBlocks review](../review/terrablocks-20261229.csv) matched 504 of 701 listings by launch URL or project. We added 10 new launches with creator repositories and a visible document in both profiles. Of these, 2 passed review for the device shuffle. The other 187 unmatched listings remain under review.
+
 The import covers the [Roam Here snapshot](https://github.com/ivo/roamhere/tree/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306) with all 724 destinations accounted for. We retained 254 URL matches and five alternate addresses. We added the other 465 as external listings with a specific source link, place, byline when available and a permanent URL. Seventeen lack a named creator.
 
 The [desktop and emulated touch review](https://github.com/IshanGoyal/world-index/actions/runs/52568750027) covers each destination. The frame ledger records observations separately from controls. No external listing gets shuffle access or a license badge from this import.

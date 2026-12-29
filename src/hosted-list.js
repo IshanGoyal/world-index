@@ -5648,6 +5648,461 @@ const HostedList = [
       "window": "In-page controls"
     },
     "touchControls": "Enter the village. Use your left thumb to walk and drag on the right to look around."
+  },
+  {
+    "id": "fc4b78fb8920",
+    "name": "Forty Acres",
+    "maker": "Palash Pawar",
+    "url": "https://ut-austin-simulator.vercel.app/",
+    "hostedUrl": "https://ut-austin-simulator.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Choose Play and walk with WASD.",
+    "creatorSource": "https://x.com/palashpawar7/status/2128201025538699319",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178228",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Play. Push the left stick to walk and drag on the right to look."
+  },
+  {
+    "id": "c465818e4609",
+    "name": "Rabbitville",
+    "maker": "Jacob York",
+    "url": "https://sdsu-simulator.vercel.app/",
+    "hostedUrl": "https://sdsu-simulator.vercel.app/",
+    "repo": "https://github.com/thejacobyork/sdsu-simulator",
+    "checked": "2026-12-29",
+    "controls": "Choose Explore Campus. Move with WASD.",
+    "creatorSource": "https://github.com/thejacobyork/sdsu-simulator",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52596246697/job/162750218381",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "8871cc0e330a",
+    "name": "Ohio State Simulator",
+    "maker": "Alex",
+    "url": "https://ohiostatesimulator.vercel.app/",
+    "hostedUrl": "https://ohiostatesimulator.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Choose Play, use the left joystick to walk and drag to look.",
+    "creatorSource": "https://x.com/casx718/status/2128278965437534646",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178206",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Choose Play, use the left joystick to walk and drag to look."
+  },
+  {
+    "id": "0d2d952fc1f9",
+    "name": "GMC 3D",
+    "maker": "Queen",
+    "url": "https://gmc3d.up.railway.app/",
+    "hostedUrl": "https://gmc3d.up.railway.app/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Move with WASD and drag to look around.",
+    "creatorSource": "https://x.com/0xqueendom/status/2137893058364748156",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178182",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag on the right to look around Gelephu."
+  },
+  {
+    "id": "cecccaea3079",
+    "name": "Gelsenkirchen-Buer in 3D",
+    "maker": "Kevin Wittek",
+    "url": "https://buer.wittek.dev/",
+    "hostedUrl": "https://buer.wittek.dev/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Drag to orbit the town.",
+    "creatorSource": "https://x.com/Kiview/status/2137599669052355032",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178715",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Explore and drag to turn the view."
+  },
+  {
+    "id": "b23a6d161a3a",
+    "name": "Grand Theft Apelsin: Yaffo",
+    "maker": "Aleksei Stepin",
+    "url": "https://yaffo.pages.dev/",
+    "hostedUrl": "https://yaffo.pages.dev/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Choose simple graphics and drag to look around.",
+    "creatorSource": "https://x.com/AlekseiSDev/status/2136880440627822931",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52596246697/job/162750217797",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "18370ca6e345",
+    "name": "Jadavpur University",
+    "maker": "Uttaran Bera",
+    "url": "https://campus-sim-ju.pages.dev/",
+    "hostedUrl": "https://campus-sim-ju.pages.dev/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Choose Explore Campus. Drag to turn the camera.",
+    "creatorSource": "https://x.com/Ubmanutd7/status/2128595221751665122",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52596246697/job/162750217797",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Explore Campus. Drag on the right to look around."
+  },
+  {
+    "id": "80a14c9eb39b",
+    "name": "Kolkata, an open city",
+    "maker": "Debojyoti",
+    "url": "https://kolkata-open-city.vercel.app/",
+    "hostedUrl": "https://kolkata-open-city.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Choose Play as Rono. Drag to look around.",
+    "creatorSource": "https://x.com/debojyotidm/status/2137846855686103508",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52596246697/job/162750217498",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "bc7c03f3f9d2",
+    "name": "Krasnoyarsk 1:1",
+    "maker": "r1aven15",
+    "url": "https://r1aven15.github.io/krasnoyarsk-3d/",
+    "hostedUrl": "https://r1aven15.github.io/krasnoyarsk-3d/",
+    "repo": "https://github.com/r1aven15/krasnoyarsk-3d",
+    "checked": "2026-12-29",
+    "controls": "Enter the city and use WASD to walk.",
+    "creatorSource": "https://github.com/r1aven15/krasnoyarsk-3d",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52596246697/job/162750217323",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Enter the city and drag on the right to look around."
+  },
+  {
+    "id": "83e3531ef5eb",
+    "name": "Greenwich Simulator",
+    "maker": "Hitanshu Ketan",
+    "url": "https://hitanshu8141.github.io/greenwichsimulator/",
+    "hostedUrl": "https://hitanshu8141.github.io/greenwichsimulator/",
+    "repo": "https://github.com/hitanshu8141/greenwichsimulator",
+    "checked": "2026-12-29",
+    "controls": "Choose Play and use WASD to walk.",
+    "creatorSource": "https://github.com/hitanshu8141/greenwichsimulator",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52596246697/job/162750217597",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "efa550e6dee2",
+    "name": "Imperial College Walk",
+    "maker": "shubh gupta",
+    "url": "https://imperial-sim-shubhxho.vercel.app/",
+    "hostedUrl": "https://imperial-sim-shubhxho.vercel.app/",
+    "repo": "https://github.com/shubhxho/imperial-sim",
+    "checked": "2026-12-29",
+    "controls": "Choose Walk and drag to look around.",
+    "creatorSource": "https://github.com/shubhxho/imperial-sim",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52596246697/job/162750217256",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "5e3136b32bba",
+    "name": "UW–Madison Simulator",
+    "maker": "Caden",
+    "url": "https://uwmadisonsimulator.com/",
+    "hostedUrl": "https://uwmadisonsimulator.com/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Choose Play and move with WASD.",
+    "creatorSource": "https://x.com/caden_mcmann/status/2127500234121183513",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178258",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Play, then drag to look around."
+  },
+  {
+    "id": "47ff09f0442e",
+    "name": "Manchester Simulator",
+    "maker": "Ammar Alnwylaty",
+    "url": "https://ammar-lby.github.io/uom-simulator/",
+    "hostedUrl": "https://ammar-lby.github.io/uom-simulator/",
+    "repo": "https://github.com/ammar-lby/uom-simulator",
+    "checked": "2026-12-29",
+    "controls": "Choose Play and move with WASD.",
+    "creatorSource": "https://github.com/ammar-lby/uom-simulator",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755177680",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Play, then swipe to look around."
+  },
+  {
+    "id": "97dc97e8cff8",
+    "name": "Delhi Drive",
+    "maker": "Kushal Vijay",
+    "url": "https://delhi-drive.kushalvijay-msft.chatgpt.site/",
+    "hostedUrl": "https://delhi-drive.kushalvijay-msft.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Drive with WASD or the arrow keys.",
+    "creatorSource": "https://x.com/KushalVijay_/status/2137146031922131286",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178258",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "46b5cdc8ab6b",
+    "name": "Métro Boulot Dodo",
+    "maker": "TrixxLab",
+    "url": "https://pixelstudio-4io.pages.dev/",
+    "hostedUrl": "https://pixelstudio-4io.pages.dev/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Use WASD to move and drag to turn the camera.",
+    "creatorSource": "https://x.com/Trixxlab/status/2137560268943085681",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52596246697/job/162750217597",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Swipe on the right to turn the view."
+  },
+  {
+    "id": "18ea9b967a8a",
+    "name": "uOttawa Simulator",
+    "maker": "Beni Inganji",
+    "url": "https://uosimulator.beninobel.com/",
+    "hostedUrl": "https://uosimulator.beninobel.com/",
+    "repo": "https://github.com/BeniNobel/uottawa-simulator",
+    "checked": "2026-12-29",
+    "controls": "Choose Play and move with WASD.",
+    "creatorSource": "https://github.com/BeniNobel/uottawa-simulator",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178041",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Use the left stick to walk and swipe to look around."
+  },
+  {
+    "id": "fba2249afa04",
+    "name": "Shehar: Pune",
+    "maker": "Harshal88s",
+    "url": "https://btp-livid-six.vercel.app/",
+    "hostedUrl": "https://btp-livid-six.vercel.app/",
+    "repo": "https://github.com/Harshal88s/shehar-pune-open-world",
+    "checked": "2026-12-29",
+    "controls": "Choose Free Roam and walk with WASD.",
+    "creatorSource": "https://github.com/Harshal88s/shehar-pune-open-world",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178417",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "080edda15132",
+    "name": "Rothenburg at Dusk",
+    "maker": "Bro7388",
+    "url": "https://lab-rothenburg.brettr7388.workers.dev/",
+    "hostedUrl": "https://lab-rothenburg.brettr7388.workers.dev/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Click the street and walk with WASD.",
+    "creatorSource": "https://x.com/Bro7388",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178352",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag on the right to look down the street."
+  },
+  {
+    "id": "c9926e956290",
+    "name": "York University Campus Simulator",
+    "maker": "Naeem Baig",
+    "url": "https://www.yorkusimulator.xyz/",
+    "hostedUrl": "https://www.yorkusimulator.xyz/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Choose Play and walk with WASD.",
+    "creatorSource": "https://x.com/NaeemB404",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178417",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Play. Drag on the right to turn the camera."
+  },
+  {
+    "id": "ec6880e188d6",
+    "name": "Zwolle op het ijs",
+    "maker": "Erik Bouwhuis",
+    "url": "https://zwolleschaatsen.nl/",
+    "hostedUrl": "https://zwolleschaatsen.nl/",
+    "repo": null,
+    "checked": "2026-12-29",
+    "controls": "Choose Onto the ice and use the arrows to skate.",
+    "creatorSource": "https://x.com/erikbouwhuis/status/2136818398730375292",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52597688032/job/162755178041",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Onto the ice. Hold to skate and slide sideways to steer."
+  },
+  {
+    "id": "01147744a9dc",
+    "name": "Tampico 3D",
+    "maker": "manuelrdz16",
+    "url": "https://manuelrdz16.github.io/tampico-3d/",
+    "hostedUrl": "https://manuelrdz16.github.io/tampico-3d/",
+    "repo": "https://github.com/manuelrdz16/tampico-3d",
+    "checked": "2026-12-29",
+    "controls": "Click a place in the city to see its details.",
+    "creatorSource": "https://github.com/manuelrdz16/tampico-3d",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52600044053/job/162763281693",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag across the map to explore Tampico."
+  },
+  {
+    "id": "bb792ee24656",
+    "name": "Hakodate in Four Seasons",
+    "maker": "ctsqadepart-cyber",
+    "url": "https://ctsqadepart-cyber.github.io/hakodate-city-3d/",
+    "hostedUrl": "https://ctsqadepart-cyber.github.io/hakodate-city-3d/",
+    "repo": "https://github.com/ctsqadepart-cyber/hakodate-city-3d",
+    "checked": "2026-12-29",
+    "controls": "Drag to orbit the harbor.",
+    "creatorSource": "https://github.com/ctsqadepart-cyber/hakodate-city-3d",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52600044053/job/162763281455",
+      "date": "2026-12-29",
+      "window": "In-page controls"
+    },
+    "touchControls": "Swipe to move around the harbor."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

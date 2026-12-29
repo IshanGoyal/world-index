@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-26",
-  "hostedListBlob": "5111dec82228a5cee7b670d883766e8a19d11aa6",
+  "hostedListBlob": "2b9176fc6ad497980708c5b76981bb62ad0343d8",
   "scope": "Creator-hosted destinations reviewed for local packaging. The five existing mirrored games are excluded. A packaging decision never grants shuffle eligibility or permission to fetch a new revision.",
   "method": "Matched the reviewed launch URL, creator and linked project. For missing repositories, searched GitHub by domain and title. Checked license files and project notes at the recorded Git revision. Evidence maps paths to Git blob IDs. The exact source URL is https://github.com/{repo}/blob/{ref}/{path}. An unverified grant means no suitable evidence was found in this review. See data/creator-mirrors.json for the standalone release files, notice inputs and approved output hashes.",
   "decisions": {
@@ -134,7 +134,29 @@
     "c80d062dc32f",
     "a392047e1363",
     "76adf7d9758a",
-    "ab6c6cd00659"
+    "ab6c6cd00659",
+    "fc4b78fb8920",
+    "c465818e4609",
+    "8871cc0e330a",
+    "0d2d952fc1f9",
+    "cecccaea3079",
+    "b23a6d161a3a",
+    "18370ca6e345",
+    "80a14c9eb39b",
+    "bc7c03f3f9d2",
+    "83e3531ef5eb",
+    "efa550e6dee2",
+    "5e3136b32bba",
+    "47ff09f0442e",
+    "97dc97e8cff8",
+    "46b5cdc8ab6b",
+    "18ea9b967a8a",
+    "fba2249afa04",
+    "080edda15132",
+    "c9926e956290",
+    "ec6880e188d6",
+    "01147744a9dc",
+    "bb792ee24656"
   ],
   "worlds": [
     {

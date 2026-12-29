@@ -497,6 +497,29 @@ These 480 × 270 images come from live, in-frame gameplay after a control check.
 
 ## December 29 submissions
 
+- Forty Acres by Palash Pawar ([fc4b78fb8920](art/fc4b78fb8920.webp)). Frame from the [reviewed launch](https://ut-austin-simulator.vercel.app/).
+- Rabbitville by Jacob York ([c465818e4609](art/c465818e4609.webp)). Frame from the [reviewed launch](https://sdsu-simulator.vercel.app/).
+- Ohio State Simulator by Alex ([8871cc0e330a](art/8871cc0e330a.webp)). Frame from the [reviewed launch](https://ohiostatesimulator.vercel.app/).
+- GMC 3D by Queen ([0d2d952fc1f9](art/0d2d952fc1f9.webp)). Frame from the [reviewed launch](https://gmc3d.up.railway.app/).
+- Gelsenkirchen-Buer in 3D by Kevin Wittek ([cecccaea3079](art/cecccaea3079.webp)). Frame from the [reviewed launch](https://buer.wittek.dev/).
+- Grand Theft Apelsin: Yaffo by Aleksei Stepin ([b23a6d161a3a](art/b23a6d161a3a.webp)). Frame from the [reviewed launch](https://yaffo.pages.dev/).
+- Jadavpur University by Uttaran Bera ([18370ca6e345](art/18370ca6e345.webp)). Frame from the [reviewed launch](https://campus-sim-ju.pages.dev/).
+- Kolkata, an open city by Debojyoti ([80a14c9eb39b](art/80a14c9eb39b.webp)). Frame from the [reviewed launch](https://kolkata-open-city.vercel.app/).
+- Krasnoyarsk 1:1 by r1aven15 ([bc7c03f3f9d2](art/bc7c03f3f9d2.webp)). Frame from the [reviewed launch](https://r1aven15.github.io/krasnoyarsk-3d/).
+- Greenwich Simulator by Hitanshu Ketan ([83e3531ef5eb](art/83e3531ef5eb.webp)). Frame from the [reviewed launch](https://hitanshu8141.github.io/greenwichsimulator/).
+- Imperial College Walk by shubh gupta ([efa550e6dee2](art/efa550e6dee2.webp)). Frame from the [reviewed launch](https://imperial-sim-shubhxho.vercel.app/).
+- UW–Madison Simulator by Caden ([5e3136b32bba](art/5e3136b32bba.webp)). Frame from the [reviewed launch](https://uwmadisonsimulator.com/).
+- Manchester Simulator by Ammar Alnwylaty ([47ff09f0442e](art/47ff09f0442e.webp)). Frame from the [reviewed launch](https://ammar-lby.github.io/uom-simulator/).
+- Delhi Drive by Kushal Vijay ([97dc97e8cff8](art/97dc97e8cff8.webp)). Frame from the [reviewed launch](https://delhi-drive.kushalvijay-msft.chatgpt.site/).
+- Métro Boulot Dodo by TrixxLab ([46b5cdc8ab6b](art/46b5cdc8ab6b.webp)). Frame from the [reviewed launch](https://pixelstudio-4io.pages.dev/).
+- uOttawa Simulator by Beni Inganji ([18ea9b967a8a](art/18ea9b967a8a.webp)). Frame from the [reviewed launch](https://uosimulator.beninobel.com/).
+- Shehar: Pune by Harshal88s ([fba2249afa04](art/fba2249afa04.webp)). Frame from the [reviewed launch](https://btp-livid-six.vercel.app/).
+- Rothenburg at Dusk by Bro7388 ([080edda15132](art/080edda15132.webp)). Frame from the [reviewed launch](https://lab-rothenburg.brettr7388.workers.dev/).
+- York University Campus Simulator by Naeem Baig ([c9926e956290](art/c9926e956290.webp)). Frame from the [reviewed launch](https://www.yorkusimulator.xyz/).
+- Zwolle op het ijs by Erik Bouwhuis ([ec6880e188d6](art/ec6880e188d6.webp)). Frame from the [reviewed launch](https://zwolleschaatsen.nl/).
+- Tampico 3D by manuelrdz16 ([01147744a9dc](art/01147744a9dc.webp)). Frame from the [reviewed launch](https://manuelrdz16.github.io/tampico-3d/).
+- Hakodate in Four Seasons by ctsqadepart-cyber ([bb792ee24656](art/bb792ee24656.webp)). Frame from the [reviewed launch](https://ctsqadepart-cyber.github.io/hakodate-city-3d/).
+
 - City Walk by @M00000000net ([9ddbbce140a7](art/9ddbbce140a7.webp)). Still from the [creator’s video](https://x.com/M00000000net/status/2137091342950125634).
 - Rain or Shine by AsobiLab Works ([c308d009fc00](art/c308d009fc00.webp)). Still from the [creator’s video](https://x.com/AsobiLabWorks/status/2137505087778120138).
 - Pita Koori by Qrumi ([a392047e1363](art/a392047e1363.webp)). Still from the [creator’s video](https://x.com/amatsusae54/status/2137483754432258426).

@@ -1230,6 +1230,548 @@
         "review": "Manual review of the visible state before and after input",
         "automatedOutcome": "canvas"
       }
+    },
+    "fc4b78fb8920": {
+      "subject": "49a1d924e2ec12b923dee3e7e518393986f0ae39b54409a8468ac53564c5c256",
+      "creator": "https://x.com/palashpawar7/status/2128201025538699319",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178228,
+        "ms": 76923,
+        "colors": 323,
+        "action": "Choose Play and use W and A on the lawn.",
+        "result": "The student turned across South Mall and the minimap rotated, moving the tower to the left.",
+        "controls": "Choose Play and walk with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52593800168,
+        "job": 162741816400,
+        "ms": 52044,
+        "colors": 274,
+        "action": "Tap Play, push the left stick up and drag left on the right.",
+        "result": "The stick moved up, the tower drew closer, then the camera turned across South Mall.",
+        "controls": "Tap Play. Push the left stick to walk and drag on the right to look.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "c465818e4609": {
+      "subject": "168eb65009eab84042c77acac362ad8cf24507a5b7d2f339b4a7333622d3add5",
+      "creator": "https://github.com/thejacobyork/sdsu-simulator",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52596246697,
+        "job": 162750218381,
+        "ms": 39528,
+        "colors": 358,
+        "action": "Choose Explore Campus, hold W and steer left with A.",
+        "result": "The student ran from the green to the path and the campanile moved to the left of the view.",
+        "controls": "Choose Explore Campus. Move with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "8871cc0e330a": {
+      "subject": "8d924c803e94bdced58f7b2e511d8165db6815c2dc22acb49c7a063601ec65eb",
+      "creator": "https://x.com/casx718/status/2128278965437534646",
+      "checked": "2026-12-29",
+      "touch": {
+        "run": 52597688032,
+        "job": 162755178206,
+        "ms": 39114,
+        "colors": 278,
+        "action": "Choose Play and push the lower-left joystick up, then drag left on the right side.",
+        "result": "The student walked past the Ohio State sign to the path junction. The camera then turned toward the right fork.",
+        "controls": "Choose Play, use the left joystick to walk and drag to look.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "0d2d952fc1f9": {
+      "subject": "6c840a1eb2928cb57ecc5af8fc6d3069a19d0ce2f7cfc8e3bcfa659698906e18",
+      "creator": "https://x.com/0xqueendom/status/2137893058364748156",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178182,
+        "ms": 45959,
+        "colors": 162,
+        "action": "Use W and A and drag across the scene.",
+        "result": "The walker moved toward the left edge of the painted circle and turned to face the shops.",
+        "controls": "Move with WASD and drag to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52593800168,
+        "job": 162741820634,
+        "ms": 38433,
+        "colors": 261,
+        "action": "Drag left twice on the right side of the screen.",
+        "result": "The camera swung from behind the walker to a side view facing the shopfronts across the intersection.",
+        "controls": "Drag on the right to look around Gelephu.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "cecccaea3079": {
+      "subject": "f87826bdd391decd2b105beff8df75ca882eaccd0b6bc67a3edf46d038073f0e",
+      "creator": "https://x.com/Kiview/status/2137599669052355032",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178715,
+        "ms": 74963,
+        "colors": 283,
+        "action": "Choose Explore and drag left across the aerial view.",
+        "result": "The camera orbited St. Urbanus, revealing the side of the church and rooftops to the left.",
+        "controls": "Drag to orbit the town.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52593800168,
+        "job": 162741821842,
+        "ms": 36985,
+        "colors": 449,
+        "action": "Tap Explore and drag left across the right side.",
+        "result": "The view swung away from St. Urbanus and across the tree-lined boulevard.",
+        "controls": "Tap Explore and drag to turn the view.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "b23a6d161a3a": {
+      "subject": "a663d80016b0daf4c3224849d0b37ad6d30f3f6ea483aae7e619bc574c93b8d5",
+      "creator": "https://x.com/AlekseiSDev/status/2136880440627822931",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52596246697,
+        "job": 162750217797,
+        "ms": 69644,
+        "colors": 276,
+        "action": "Choose simple graphics and drag left when the street appears.",
+        "result": "The view turned from the clock tower toward the balconies on the right.",
+        "controls": "Choose simple graphics and drag to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "18370ca6e345": {
+      "subject": "c9cf6ebd5c076cf64f42139345fe40f3838ae73e88af0acd2383e8b5c0a5e37d",
+      "creator": "https://x.com/Ubmanutd7/status/2128595221751665122",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52596246697,
+        "job": 162750217797,
+        "ms": 93268,
+        "colors": 263,
+        "action": "Choose Explore Campus and drag left across the courtyard.",
+        "result": "The camera turned past the tree and the location label switched to the FETSU Union Room.",
+        "controls": "Choose Explore Campus. Drag to turn the camera.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52596246697,
+        "job": 162750221033,
+        "ms": 49744,
+        "colors": 285,
+        "action": "Tap Explore Campus, then drag left on the right.",
+        "result": "The camera rotated past the tree to the side of the student and the map turned with it.",
+        "controls": "Tap Explore Campus. Drag on the right to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "80a14c9eb39b": {
+      "subject": "e5d47f757369845dd61000ab7889c1ba8727db87e8383e589c5553379b3174b9",
+      "creator": "https://x.com/debojyotidm/status/2137846855686103508",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52596246697,
+        "job": 162750217498,
+        "ms": 89223,
+        "colors": 437,
+        "action": "Choose Play as Rono, then drag the view left.",
+        "result": "The shrine moved to the right and the view turned across the crowd and the pillars.",
+        "controls": "Choose Play as Rono. Drag to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "bc7c03f3f9d2": {
+      "subject": "a163e10167feb581b95ca347a2198498934d6598a50ae5075fcdd7b334e75a9f",
+      "creator": "https://github.com/r1aven15/krasnoyarsk-3d",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52596246697,
+        "job": 162750217323,
+        "ms": 40167,
+        "colors": 139,
+        "action": "Enter the city, hold W and then press A.",
+        "result": "The player advanced past the grass on Lenin Street and shifted left beside the long white building.",
+        "controls": "Enter the city and use WASD to walk.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52596246697,
+        "job": 162750221101,
+        "ms": 42096,
+        "colors": 155,
+        "action": "Enter the city, then swipe left twice on the right.",
+        "result": "The camera turned from the corner of a white building to look down the road.",
+        "controls": "Enter the city and drag on the right to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "83e3531ef5eb": {
+      "subject": "670d13a9627a65098784c2b2688e442894d324077157cdba2c9623fc1e57aba0",
+      "creator": "https://github.com/hitanshu8141/greenwichsimulator",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52596246697,
+        "job": 162750217597,
+        "ms": 90486,
+        "colors": 211,
+        "action": "Choose Play and hold W toward the model ship.",
+        "result": "The walker reached the ship and a Talk to Cutty Sark prompt appeared.",
+        "controls": "Choose Play and use WASD to walk.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "efa550e6dee2": {
+      "subject": "bdb53f8f04723d75a8167b8a7b567a06b686504f7a882587588e416d5d3816ea",
+      "creator": "https://github.com/shubhxho/imperial-sim",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52596246697,
+        "job": 162750217256,
+        "ms": 70767,
+        "colors": 486,
+        "action": "Choose Walk and drag left on the campus view.",
+        "result": "The path shifted across the frame and the adjacent building came into view on the right.",
+        "controls": "Choose Walk and drag to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "5e3136b32bba": {
+      "subject": "9c6fbf688fe846865492fc1ab7c3c634187c51b6c0dac24d7624183db0496792",
+      "creator": "https://x.com/caden_mcmann/status/2127500234121183513",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178258,
+        "ms": 88393,
+        "colors": 147,
+        "action": "Choose Play and press W, ArrowUp and A.",
+        "result": "The avatar turned left on the path and the Education Building location label appeared.",
+        "controls": "Choose Play and move with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52597688032,
+        "job": 162755178148,
+        "ms": 59966,
+        "colors": 131,
+        "action": "Tap Play and swipe twice.",
+        "result": "The view turned from the path to the snowy lawn and the minimap rotated.",
+        "controls": "Tap Play, then drag to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "47ff09f0442e": {
+      "subject": "b3a04f64d3d2dda98018955bc8f38b5f2722709072f95295b032bc8df0b5af10",
+      "creator": "https://github.com/ammar-lby/uom-simulator",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755177680,
+        "ms": 56689,
+        "colors": 441,
+        "action": "Choose Play and press W, ArrowUp and A.",
+        "result": "The avatar approached the crossing on Oxford Road and turned left beside the pedestrian.",
+        "controls": "Choose Play and move with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52597688032,
+        "job": 162755178194,
+        "ms": 39578,
+        "colors": 426,
+        "action": "Tap Play and swipe left twice.",
+        "result": "The view rotated from the arched entrance to the pavement along Oxford Road.",
+        "controls": "Tap Play, then swipe to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "97dc97e8cff8": {
+      "subject": "47f47efa8fbeb2fbed50f594b2b71234533b475717718359c3dfc76bb3bfde42",
+      "creator": "https://x.com/KushalVijay_/status/2137146031922131286",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178258,
+        "ms": 40967,
+        "colors": 678,
+        "action": "Hold W and ArrowUp, then steer with A.",
+        "result": "The rickshaw approached India Gate, accelerated from 0 to 25 km/h and turned left.",
+        "controls": "Drive with WASD or the arrow keys.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "46b5cdc8ab6b": {
+      "subject": "561329be56927373020b3f7882960175d868fbbc5d3280df2ac0d2416abbe9d5",
+      "creator": "https://x.com/Trixxlab/status/2137560268943085681",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52596246697,
+        "job": 162750217597,
+        "ms": 33117,
+        "colors": 678,
+        "action": "Press A and drag left over the road.",
+        "result": "The view turned from the center of the road to the worker beside the refuse truck and the minimap rotated.",
+        "controls": "Use WASD to move and drag to turn the camera.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52596246697,
+        "job": 162750217589,
+        "ms": 29769,
+        "colors": 582,
+        "action": "Swipe left twice on the right side of the street.",
+        "result": "The camera turned from a view along the road to the side of the sanitation worker. The minimap turned too.",
+        "controls": "Swipe on the right to turn the view.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "18ea9b967a8a": {
+      "subject": "c8dc9b0e850b5d436d6eed1b31d3429e9521595595aa138d413780f9091ec00e",
+      "creator": "https://github.com/BeniNobel/uottawa-simulator",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178041,
+        "ms": 71718,
+        "colors": 268,
+        "action": "Choose Play, move with W and turn with A.",
+        "result": "The student turned left beside the bike, bringing the distant buildings around to the right.",
+        "controls": "Choose Play and move with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52597688032,
+        "job": 162755178247,
+        "ms": 64698,
+        "colors": 275,
+        "action": "Tap Play, hold the left stick up and swipe left on the right.",
+        "result": "The stick moved up and the camera turned across the quad, leaving the bicycle behind the student.",
+        "controls": "Use the left stick to walk and swipe to look around.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "fba2249afa04": {
+      "subject": "89d55f56777965d07f9492bfc8d078e817a26fa300f46d8e774d2e6cea15653d",
+      "creator": "https://github.com/Harshal88s/shehar-pune-open-world",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178417,
+        "ms": 39783,
+        "colors": 381,
+        "action": "Choose Free Roam and use W and A.",
+        "result": "The character walked away from the car on Riverside Road and turned left. The prompt to enter the hatchback disappeared.",
+        "controls": "Choose Free Roam and walk with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "080edda15132": {
+      "subject": "d2a1f68cdefe5f317c9eddf8c50eef3626b640b37ecfc5bc7c11a1c6fa7b28d1",
+      "creator": "https://x.com/Bro7388",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178352,
+        "ms": 67922,
+        "colors": 334,
+        "action": "Click into the street and use W and ArrowUp.",
+        "result": "The walk prompt disappeared and the viewpoint advanced toward the timbered house, bringing the pedestrians closer.",
+        "controls": "Click the street and walk with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52593800168,
+        "job": 162741816672,
+        "ms": 31573,
+        "colors": 477,
+        "action": "Swipe up on the left, then drag left on the right.",
+        "result": "The left swipe held the tower in place. The right drag turned the street view, shifting the tower to the center.",
+        "controls": "Drag on the right to look down the street.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "c9926e956290": {
+      "subject": "1b093c4df7b0abe3fce041b27e743fbb7ffe428fccd0e8a59c39b066deefbee9",
+      "creator": "https://x.com/NaeemB404",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178417,
+        "ms": 99458,
+        "colors": 613,
+        "action": "Choose Play and use W and A.",
+        "result": "The student turned left toward the trees, moving the fountain to the right of the backpack.",
+        "controls": "Choose Play and walk with WASD.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52593800168,
+        "job": 162741820150,
+        "ms": 54660,
+        "colors": 349,
+        "action": "Tap Play and drag left twice to the right of the backpack.",
+        "result": "The camera turned around the student from the fountain to the orange trees in two steps.",
+        "controls": "Tap Play. Drag on the right to turn the camera.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "ec6880e188d6": {
+      "subject": "ff896438c25ef25ae9fb6c4e18395c0b36b7abb310837dead01ab1f4fa35bf2d",
+      "creator": "https://x.com/erikbouwhuis/status/2136818398730375292",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52597688032,
+        "job": 162755178041,
+        "ms": 50817,
+        "colors": 370,
+        "action": "Choose Onto the ice, then press ArrowUp and A.",
+        "result": "The skater accelerated from 0 to 2 km/h and turned toward the red houseboat.",
+        "controls": "Choose Onto the ice and use the arrows to skate.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52596246697,
+        "job": 162750217726,
+        "ms": 40194,
+        "colors": 342,
+        "action": "Tap Onto the ice, hold a finger down and swipe left.",
+        "result": "The skater accelerated from rest to 5 km/h and steered across the canal at 8 km/h.",
+        "controls": "Tap Onto the ice. Hold to skate and slide sideways to steer.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "01147744a9dc": {
+      "subject": "3c9e7fc1867f40ca13e916f309eee16407d30eff4869aafc1f2a49f359965319",
+      "creator": "https://github.com/manuelrdz16/tampico-3d",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52600044053,
+        "job": 162763281693,
+        "ms": 58157,
+        "colors": 173,
+        "action": "Click a place marker in the center of the city view.",
+        "result": "The Subodega card opened with the supermarket name, street address and district.",
+        "controls": "Click a place in the city to see its details.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52600044053,
+        "job": 162763281558,
+        "ms": 98964,
+        "colors": 276,
+        "action": "Drag left twice over the city.",
+        "result": "Aduana Marítima shifted left on each drag and the cathedral and Plaza de Armas came into view.",
+        "controls": "Drag across the map to explore Tampico.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
+    },
+    "bb792ee24656": {
+      "subject": "55691ce23be236e0031edd28dcca5acf28b7346a646a6c37cc0588deaff49037",
+      "creator": "https://github.com/ctsqadepart-cyber/hakodate-city-3d",
+      "checked": "2026-12-29",
+      "desktop": {
+        "run": 52600044053,
+        "job": 162763281455,
+        "ms": 61257,
+        "colors": 153,
+        "action": "Drag left across the harbor.",
+        "result": "The view swung around the harbor. The mountain moved to the right and the piers came into the foreground.",
+        "controls": "Drag to orbit the harbor.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52600044053,
+        "job": 162763281620,
+        "ms": 64420,
+        "colors": 118,
+        "action": "Swipe up on the left, then left on the right side.",
+        "result": "The camera moved down past the buildings and turned to face the mountain across the water.",
+        "controls": "Swipe to move around the harbor.",
+        "checked": "2026-12-29",
+        "review": "Manual review of the visible state before and after input",
+        "automatedOutcome": "canvas"
+      }
     }
   }
 }
