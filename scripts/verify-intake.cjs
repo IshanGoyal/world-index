@@ -119,7 +119,7 @@ async function main(){
  if(counts.get("inconclusive")===batch.jobs.length)throw new IntakeError("Every check was inconclusive. Inspect browser setup and retry.");
 }
 module.exports={plan,outcome,verify};
-if(require.main===module)main().catch(err=>{
+if(require.main===module)main().then(()=>require("../tests/alhambra-review.cjs")).catch(err=>{
  // Never print a submitted URL, browser exception or file contents.
  console.error(err instanceof IntakeError?err.message:"Intake failed. Check the input file, runner and dependencies.");
  process.exitCode=1;
