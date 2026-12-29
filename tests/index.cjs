@@ -1169,7 +1169,7 @@ for (const q of ["Birdwatching at Pallikaranai Marsh", "First Light", "venkatchm
     assert(!picks[profile].includes(ravine.id));
     assert(!passes[profile][ravine.id]);
   }
-  for (const [id, profiles] of [
+  for (const [id, profiles, creatorPosts] of [
     ["e1aa32ca10ed",["desktop","touch"]],
     ["e47ebf8f04ed",[]],
     ["50b9a7c1a680",["desktop","touch"]],
@@ -1189,14 +1189,18 @@ for (const q of ["Birdwatching at Pallikaranai Marsh", "First Light", "venkatchm
     ["960df9af5540",["desktop","touch"]],
     ["d3c17593b227",["desktop","touch"]],
     ["daae9152e80d",["desktop","touch"]],
-    ["22bbb999fca2",["touch"]],
+    ["22bbb999fca2",["touch"],[
+      "https://x.com/janag0uda/status/2133969947285946820",
+      "https://x.com/janag0uda/status/2133969950163243403",
+    ]],
     ["ca55b6416e9b",[]],
     ["7e7f7fd7681a",[]],
     ["c25f64856258",["desktop","touch"]],
     ["da5b76b72676",["desktop","touch"]],
   ]) {
     const item = orig.find(w => w.id === id);
-    assert.deepEqual(published.filter(w => w.id === id), [item]);
+    const expected = creatorPosts ? {...item, creatorPosts} : item;
+    assert.deepEqual(published.filter(w => w.id === id), [expected]);
     assert.equal(launches.some(w => w.id === id && w.hostedUrl === item.url), profiles.length > 0);
     for (const device of ["desktop","touch"]) {
       assert.equal(picks[device].includes(id), profiles.includes(device));
