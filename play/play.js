@@ -1,6 +1,7 @@
 "use strict";
 
 (() => {
+  const isNew=Travel.firstVisit();
   const $ = id => document.getElementById(id);
   const paths = {
     down:"M6 9l6 6 6-6", forward:"M5 12h14m-6-6 6 6-6 6", previous:"M5 5v14M19 5 9 12l10 7Z",
@@ -593,7 +594,7 @@
     dir.classList.remove("mapping");
     $("atlas").setAttribute("aria-pressed","false");
     $("listView").setAttribute("aria-pressed",String(open && !mapping));
-    $("tourView").innerHTML=svg("play")+(active?"Resume tour":"Tab Tour");
+    $("tourView").innerHTML=svg("play")+(active?"Resume tour":"Tab");
     $("player").classList.toggle("browsing",open);
     dir.hidden=!open;
     syncBrowsing();
@@ -968,13 +969,48 @@
   // Rankings are only visible while browsing. Opening search refreshes them immediately.
   setInterval(refreshVisits,60000);
   document.addEventListener("visibilitychange",refreshVisits);
+  function showGlobeTip(){
+    const guide=$("firstStop");
+    const canvas=$("planet").querySelector("canvas");
+    const listeners=new AbortController();
+    const options={signal:listeners.signal};
+    function dismiss(){
+      const refocus=document.activeElement===$("dismissGuide");
+      guide.hidden=true;
+      canvas.removeAttribute("aria-describedby");
+      listeners.abort();
+      if(refocus)canvas.focus({preventScroll:true});
+    }
+    guide.hidden=false;
+    canvas.setAttribute("aria-describedby","globeTip");
+    window.addEventListener("pagehide",dismiss,options);
+    window.addEventListener("hashchange",dismiss,options);
+    $("dismissGuide").addEventListener("click",dismiss,options);
+    $("viewsNav").addEventListener("click",dismiss,options);
+    $("leave").addEventListener("click",dismiss,options);
+    $("cities").addEventListener("focus",dismiss,options);
+    canvas.addEventListener("pointerdown",e=>{if(e.button===0)dismiss();},options);
+    canvas.addEventListener("wheel",dismiss,{...options,passive:true});
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"){
+        event.preventDefault();
+        event.stopPropagation();
+        dismiss();
+      }else if(event.key==="/" || (event.target===canvas &&
+          (event.key.startsWith("Arrow") || ["+","=","-","0","Enter"," ","p","P"].includes(event.key))))dismiss();
+    },{...options,capture:true});
+  }
   let opening;
   const autoPlay=location.hash==="#play";
   function openInitialRoute(){
     if(location.hash==="#play")history.replaceState(null,"",location.pathname+location.search);
     opening=Travel.sharedId([...ids,...hosted.ids()],location.hash,location.pathname);
     if(directoryLink() || originalFromLink())return;
-    if(!opening && !autoPlay && !location.hash){player.park();showGlobe();}
+    if(!opening && !autoPlay && !location.hash){
+      player.park();
+      showGlobe();
+      if(isNew)showGlobeTip();
+    }
     else if(hosted.has(opening))visit(opening);
     else if(opening || (autoPlay && (autoPins().length || creatorPool().length)))player.start(opening);
     else {player.park();setMenu(true);}

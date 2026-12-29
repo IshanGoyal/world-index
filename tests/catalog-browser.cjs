@@ -180,7 +180,7 @@ async function check(browser, mobile) {
     const onward=page.locator("#continueTour");
     assert(await onward.isVisible());
     assert(await page.locator("#close").isHidden());
-    assert.equal((await page.locator("#tourView").innerText()).trim(),"Tab Tour");
+    assert.equal((await page.locator("#tourView").innerText()).trim(),"Tab");
     await layout("Player");
     const [popup]=await Promise.all([page.waitForEvent("popup"),act(original)]);
     await popup.waitForLoadState();

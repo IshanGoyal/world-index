@@ -389,6 +389,37 @@ test("search updates completion without rebuilding an unchanged list",()=>{
   assert(writes>original);
 });
 
+for(const touch of [false,true]){
+  test((touch?"touch":"desktop")+" shows the tip only on first arrival, even before dismissal",()=>{
+    const saved=new Map();
+    const store={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)};
+    const home=()=>shell("globe",store,touch);
+    const {$}=home();
+    assert.equal($("firstStop").hidden,false);
+    assert.equal($("player").dataset.world,undefined);
+    assert.equal(home().$("firstStop").hidden,true);
+    assert.equal(home().$("firstStop").hidden,true);
+    $("dismissGuide").events.click();
+    assert.equal($("firstStop").hidden,true);
+    assert.equal($("planet").hidden,false);
+    assert.equal($("player").dataset.world,undefined);
+  });
+}
+
+test("shared links, returning players and blocked storage skip the tip",()=>{
+  const saved=new Map();
+  const store={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)};
+  assert.equal(shell(pins[0],store).$("firstStop").hidden,true);
+  assert.equal(shell("globe",store).$("firstStop").hidden,true);
+  for(const key of [require("../src/player.js").openerKey,"tab-tourist.shuffle.v1.touch","project-activity-v1"]){
+    saved.clear();
+    saved.set(key,"{}");
+    assert.equal(shell("globe",store).$("firstStop").hidden,true);
+  }
+  saved.clear();
+  assert.equal(shell("globe",{...store,setItem(){throw Error("disabled");}}).$("firstStop").hidden,true);
+});
+
 test("home parks the tour until a visitor chooses to play",()=>{
   const {$}=shell("globe");
   assert.equal($("player").dataset.world,undefined);
@@ -570,6 +601,22 @@ test("drag coasts to rest, waits four seconds, then resumes automatic rotation",
   assert.deepEqual(ctx.labels,stopped);
   for(let i=0;i<60;i++)frame();
   assert.notDeepEqual(ctx.labels,stopped);
+});
+
+test("arrow keys label the selected city even within a shared marker",()=>{
+  const {$}=shell("globe");
+  const canvas=$("planet").querySelector("canvas"),label=$("pinLabel");
+  Object.assign(canvas,{offsetLeft:0,offsetTop:0});
+  $("planet").clientWidth=canvas.clientWidth;
+  Object.assign(label,{offsetWidth:80,style:{}});
+  const t=performance.now();
+  canvas.frame(t);
+  canvas.onkeydown({key:"ArrowRight",preventDefault(){}});
+  canvas.frame(t+50);
+  assert.equal(label.hidden,false);
+  assert.equal(label.textContent,$("cities").children[1].text.split(",")[0]);
+  assert(Math.abs(parseFloat(label.style.left)-320)<44);
+  assert(Math.abs(parseFloat(label.style.top)-303)<44);
 });
 
 test("regional markers zoom first, then reveal the city panel and restore the camera",()=>{
