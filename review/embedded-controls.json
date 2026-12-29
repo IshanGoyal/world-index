@@ -925,6 +925,175 @@
         "controls": "Drag on the right side of the scene to turn the view.",
         "checked": "2026-12-28"
       }
+    },
+    "b4b2fe8d7757": {
+      "subject": "be758c6091d152686e8ffca2090e9cf1e94ffdd9d669e3df1a9132d358175891",
+      "creator": "https://x.com/cemnahit/status/2134012526132179212",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52458026727,
+        "job": 162279900159,
+        "ms": 44888,
+        "colors": 589,
+        "action": "Choose Practice, Next and Play Ball, then click Next spot.",
+        "result": "The shooter moved from the left arc to midrange and the court label changed with the move.",
+        "controls": "Choose Practice, Next and Play Ball. Move with WASD and shoot with F.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52458026727,
+        "job": 162279900090,
+        "ms": 43639,
+        "colors": 370,
+        "action": "Choose Practice, Next and Play Ball, then tap Next spot.",
+        "result": "The shooter moved from the left arc to midrange and the court label changed with the move.",
+        "controls": "Choose Practice, Next and Play Ball. Use the left stick and hold Shoot.",
+        "checked": "2026-12-28"
+      }
+    },
+    "960df9af5540": {
+      "subject": "1505000ef378b655623bd8ead20bcc9bb580a25552bc3bdb3b1e1a022d32ed01",
+      "creator": "https://astra-games.ycombinator.com/g/holmvarv-22q",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52457663076,
+        "job": 162278702089,
+        "ms": 128509,
+        "colors": 453,
+        "action": "Choose Drive in Stockholm. Press F from rest.",
+        "result": "Cruise switched on. The speed display at Strömbron increased from 0 to 2 km/h and the car shifted into first gear.",
+        "controls": "Choose Drive in Stockholm. Press F to cruise or use WASD.",
+        "checked": "2026-12-28",
+        "review": "Manual review of the speedometer readings and post-input frame",
+        "automatedOutcome": "canvas"
+      },
+      "touch": {
+        "run": 52457663076,
+        "job": 162278702293,
+        "ms": 166688,
+        "colors": 405,
+        "action": "Choose Drive in Stockholm. Tap the speedometer from rest.",
+        "result": "Cruise switched on. The speed display at Strömbron increased from 0 to 2 km/h and the car shifted into first gear.",
+        "controls": "Choose Drive in Stockholm. Tap the speedometer to cruise.",
+        "checked": "2026-12-28",
+        "review": "Manual review of the speedometer readings and post-input frame",
+        "automatedOutcome": "inconclusive"
+      }
+    },
+    "d3c17593b227": {
+      "subject": "f691d15f4fb3fc8bb2197959d17a0435d5959bc29c36e0bb979b9eb7125d8ead",
+      "creator": "https://astra-games.ycombinator.com/g/base-reality-26m",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52456570202,
+        "job": 162275135055,
+        "ms": 90033,
+        "colors": 437,
+        "action": "Hold W and Up Arrow twice, releasing between holds.",
+        "result": "The viewpoint moved 1.378 and 1.335 scene units in the same direction, settling after each release.",
+        "controls": "Hold W and Up Arrow to walk forward.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52456570202,
+        "job": 162275135185,
+        "ms": 172722,
+        "colors": 381,
+        "action": "Drag up on the lower left twice, releasing between holds.",
+        "result": "The viewpoint moved 3.347 and 2.696 scene units in the same direction, settling after each release.",
+        "controls": "Drag up on the lower left to move.",
+        "checked": "2026-12-28"
+      }
+    },
+    "daae9152e80d": {
+      "subject": "09308928e7a3e700033d7e4ca37484c58840d40cd82f219537faf7153ee92e2b",
+      "creator": "https://astra-games.ycombinator.com/g/yamata-no-orochi-the-fall-of-matsue-castle-1yw",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52457663076,
+        "job": 162278702209,
+        "ms": 94899,
+        "colors": 227,
+        "action": "Click Fly, switch to Walk, then switch back to Fly.",
+        "result": "The view changed from the aerial camera to ground level and back. The mode button changed with each switch.",
+        "controls": "Click Fly or Walk, then drag to look around.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52457663076,
+        "job": 162278702234,
+        "ms": 118561,
+        "colors": 211,
+        "action": "Tap Fly, switch to Walk, then switch back to Fly.",
+        "result": "The view changed from the aerial camera to ground level and back. The mode button changed with each switch.",
+        "controls": "Tap Fly or Walk, then drag to look around.",
+        "checked": "2026-12-28"
+      }
+    },
+    "22bbb999fca2": {
+      "subject": "93b225b62838ad85d6e5c309db19be42f8a0f7793d3f41e72db3660639f0b14c",
+      "creator": "https://astra-games.ycombinator.com/g/kailasa-explore-ellora-in-3d-1wa",
+      "checked": "2026-12-28",
+      "touch": {
+        "run": 52457154432,
+        "job": 162277027709,
+        "ms": 69422,
+        "colors": 424,
+        "action": "Tap Next viewpoint, then Previous viewpoint.",
+        "result": "The viewpoint changed from Approach to Kailasa to Gateway and back.",
+        "controls": "Tap the arrows to move between temple viewpoints.",
+        "checked": "2026-12-28"
+      }
+    },
+    "c25f64856258": {
+      "subject": "87cd15dafcd96ac92e325f9f7f6e8768308fe58ff93fc8ac570d078d2c50e362",
+      "creator": "https://github.com/venkatchm/birdwatching",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52456570202,
+        "job": 162275135055,
+        "ms": 46706,
+        "colors": 340,
+        "action": "Press M.",
+        "result": "The marsh map opened with Long Pool marked.",
+        "controls": "Drag to look, press B for binoculars and M for the trail map.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52457154432,
+        "job": 162277027641,
+        "ms": 66915,
+        "colors": 267,
+        "action": "Tap Trail notes, then Visit Long Pool.",
+        "result": "The trail map closed and the birdwatching view moved to Long Pool.",
+        "controls": "Tap Trail notes to choose a stop. Drag to look around.",
+        "checked": "2026-12-28"
+      }
+    },
+    "da5b76b72676": {
+      "subject": "d3ba9ed48ddc442a14c4bf1f9e264096b0d9a55c6c2059b16c6de3d818853386",
+      "creator": "https://x.com/rqxjack/status/2137419174465200637",
+      "checked": "2026-12-28",
+      "desktop": {
+        "run": 52458026727,
+        "job": 162279899783,
+        "ms": 155217,
+        "colors": 270,
+        "action": "Click the two gold buttons to start the first delivery.",
+        "result": "The cat ran uphill toward the tea house. The distance remaining fell from 29 to 28 meters.",
+        "controls": "Click the two gold buttons to start the delivery. Use the arrows to switch lanes.",
+        "checked": "2026-12-28"
+      },
+      "touch": {
+        "run": 52458026727,
+        "job": 162279900058,
+        "ms": 120706,
+        "colors": 388,
+        "action": "Tap the two gold buttons to start the first delivery.",
+        "result": "The cat ran uphill toward the tea house. The distance remaining fell from 29 to 28 meters.",
+        "controls": "Tap the two gold buttons, then swipe to switch lanes or jump.",
+        "checked": "2026-12-28"
+      }
     }
   }
 }

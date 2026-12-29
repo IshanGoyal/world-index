@@ -5372,6 +5372,156 @@ const HostedList = [
       "window": "In-page controls"
     },
     "touchControls": "Drag on the right side of the scene to turn the view."
+  },
+  {
+    "id": "b4b2fe8d7757",
+    "name": "1on1 Jam",
+    "maker": "cemnahit",
+    "url": "https://1on1jam.com/",
+    "hostedUrl": "https://1on1jam.com/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Choose Practice, Next and Play Ball. Move with WASD and shoot with F.",
+    "creatorSource": "https://x.com/cemnahit/status/2134012526132179212",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52458026727/job/162279900159",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Choose Practice, Next and Play Ball. Use the left stick and hold Shoot.",
+    "landscape": true
+  },
+  {
+    "id": "960df9af5540",
+    "name": "Holmvarv",
+    "maker": "Shuang Zheng",
+    "url": "https://holmvarv.fikamon.chatgpt.site/",
+    "hostedUrl": "https://holmvarv.fikamon.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Choose Drive in Stockholm. Press F to cruise or use WASD.",
+    "creatorSource": "https://astra-games.ycombinator.com/g/holmvarv-22q",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52457663076/job/162278702089",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Choose Drive in Stockholm. Tap the speedometer to cruise.",
+    "landscape": true
+  },
+  {
+    "id": "d3c17593b227",
+    "name": "Base Reality",
+    "maker": "Artin Entezarjou",
+    "url": "https://playbasereality.com/",
+    "hostedUrl": "https://playbasereality.com/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Hold W and Up Arrow to walk forward.",
+    "creatorSource": "https://astra-games.ycombinator.com/g/base-reality-26m",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52456570202/job/162275135055",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag up on the lower left to move."
+  },
+  {
+    "id": "daae9152e80d",
+    "name": "Yamata no Orochi",
+    "maker": "Haruto Watanabe",
+    "url": "https://matsue-orochi.yasei-no-otoko.chatgpt.site/?lang=en",
+    "hostedUrl": "https://matsue-orochi.yasei-no-otoko.chatgpt.site/?lang=en",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Click Fly or Walk, then drag to look around.",
+    "creatorSource": "https://astra-games.ycombinator.com/g/yamata-no-orochi-the-fall-of-matsue-castle-1yw",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52457663076/job/162278702209",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Fly or Walk, then drag to look around.",
+    "landscape": true
+  },
+  {
+    "id": "22bbb999fca2",
+    "name": "Kailasa",
+    "maker": "Rahul Janagouda",
+    "url": "https://janagouda.com/kailasa/",
+    "hostedUrl": "https://janagouda.com/kailasa/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Tap the arrows to move between temple viewpoints.",
+    "creatorSource": "https://astra-games.ycombinator.com/g/kailasa-explore-ellora-in-3d-1wa",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52457154432/job/162277027709",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap the arrows to move between temple viewpoints."
+  },
+  {
+    "id": "c25f64856258",
+    "name": "First Light",
+    "maker": "Venkatachalam Perumal",
+    "url": "https://venkatchm.github.io/birdwatching/",
+    "hostedUrl": "https://venkatchm.github.io/birdwatching/",
+    "repo": "https://github.com/venkatchm/birdwatching",
+    "checked": "2026-12-28",
+    "controls": "Drag to look, press B for binoculars and M for the trail map.",
+    "creatorSource": "https://github.com/venkatchm/birdwatching",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52456570202/job/162275135055",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Trail notes to choose a stop. Drag to look around."
+  },
+  {
+    "id": "da5b76b72676",
+    "name": "Midnight Meow",
+    "maker": "Hung-Wei Hsu",
+    "url": "https://xjack.tw/jiufen/",
+    "hostedUrl": "https://xjack.tw/jiufen/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Click the two gold buttons to start the delivery. Use the arrows to switch lanes.",
+    "creatorSource": "https://x.com/rqxjack/status/2137419174465200637",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52458026727/job/162279899783",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap the two gold buttons, then swipe to switch lanes or jump."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

@@ -493,6 +493,18 @@ These 480 × 270 images come from live, in-frame gameplay after a control check.
 
 - [Alhambra](https://alhambra.lazaroes.com/en/) by [David Lázaro Esparcia](https://x.com/_dlazaro/status/2137677836668612673). [Desktop gameplay capture](https://github.com/IshanGoyal/world-index/actions/runs/52428811043/job/162182872813) of the cat in the Court of the Lions.
 
+## December 28 submissions
+
+- 1on1 Jam by cemnahit ([b4b2fe8d7757](art/b4b2fe8d7757.webp)) from the [creator’s site](https://1on1jam.com/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52458026727/job/162279900159).
+- Holmvarv by Shuang Zheng ([960df9af5540](art/960df9af5540.webp)) from the [creator’s site](https://holmvarv.fikamon.chatgpt.site/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52457154432/job/162277027684).
+- Base Reality by Artin Entezarjou ([d3c17593b227](art/d3c17593b227.webp)) from the [creator’s site](https://playbasereality.com/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52456570202/job/162275135055).
+- Yamata no Orochi by Haruto Watanabe ([daae9152e80d](art/daae9152e80d.webp)) from the [creator’s site](https://matsue-orochi.yasei-no-otoko.chatgpt.site/?lang=en), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52457154432/job/162277027572).
+- Kailasa by Rahul Janagouda ([22bbb999fca2](art/22bbb999fca2.webp)) from the [creator’s site](https://janagouda.com/kailasa/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52457663076/job/162278702117).
+- Jeju, 1894 by Madan Chaolla Park ([ca55b6416e9b](art/ca55b6416e9b.webp)) from the [creator’s site](https://jeju-1894.chaollapark.workers.dev/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52457154432/job/162277027708).
+- Khunzakh by Suleiman Dibirov ([7e7f7fd7681a](art/7e7f7fd7681a.webp)) from the [creator’s site](https://khunzakh.app/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52457154432/job/162277027556).
+- First Light by Venkatachalam Perumal ([c25f64856258](art/c25f64856258.webp)) from the [creator’s site](https://venkatchm.github.io/birdwatching/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52456570202/job/162275135055).
+- Midnight Meow by Hung-Wei Hsu ([da5b76b72676](art/da5b76b72676.webp)) from the [creator’s site](https://xjack.tw/jiufen/), [capture](https://github.com/IshanGoyal/world-index/actions/runs/52457663076/job/162278702186).
+
 ## December 28 directory artwork
 
 These 480 × 270 link previews use the images the creators published for sharing their worlds. They do not indicate device compatibility.

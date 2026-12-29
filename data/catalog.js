@@ -16909,6 +16909,343 @@ const catalog = {
       },
       "checked": "2026-12-28",
       "added": "2026-12-28"
+    },
+    {
+      "id": "912fedae7c5e",
+      "url": "https://demolition-day.purrgames.dev/",
+      "terms": [
+        "Y Combinator",
+        "Purr Games",
+        "Demolition Day"
+      ],
+      "name": "YC Demolition Day",
+      "maker": "iamnotethann",
+      "place": "YC arena",
+      "summary": "Choose a partner and a launcher, then blast through the arena walls in a first-to-three match.",
+      "modes": [
+        "Shoot",
+        "Combat"
+      ],
+      "post": "https://x.com/iamnotethann/status/2137707171622379788",
+      "sources": [
+        "https://x.com/iamnotethann/status/2137707171622379788"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/iamnotethann/status/2137707171622379788"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "b4b2fe8d7757",
+      "url": "https://1on1jam.com/",
+      "terms": [
+        "1 on 1 Jam",
+        "3D arcade basketball",
+        "streetball",
+        "https://www.1on1jam.com/"
+      ],
+      "name": "1on1 Jam",
+      "maker": "cemnahit",
+      "place": "Street court",
+      "summary": "Play one-on-one streetball. Release on green to sink a shot.",
+      "modes": [
+        "Sport",
+        "Arcade"
+      ],
+      "post": "https://x.com/cemnahit/status/2134012526132179212",
+      "sources": [
+        "https://x.com/cemnahit/status/2134012526132179212"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/cemnahit/status/2134012526132179212"
+      },
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/cemnahit/status/2134012526132179212",
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch",
+      "controls": "Choose Practice, Next and Play Ball. Move with WASD and shoot with F."
+    },
+    {
+      "id": "960df9af5540",
+      "url": "https://holmvarv.fikamon.chatgpt.site/",
+      "terms": [
+        "Stockholm Santa Hunt",
+        "Swedish roads",
+        "free roam"
+      ],
+      "name": "Holmvarv",
+      "maker": "Shuang Zheng",
+      "place": "Stockholm",
+      "country": "Sweden",
+      "center": [
+        59.3251,
+        18.0711
+      ],
+      "summary": "Cruise nearly 120 km of Stockholm roads or pick a scenic drive across the islands.",
+      "modes": [
+        "Drive"
+      ],
+      "sources": [
+        "https://astra-games.ycombinator.com/g/holmvarv-22q"
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/holmvarv-22q"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch",
+      "controls": "Choose Drive in Stockholm. Press F to cruise or use WASD."
+    },
+    {
+      "id": "d3c17593b227",
+      "url": "https://playbasereality.com/",
+      "terms": [
+        "Malmo",
+        "Stockholm",
+        "Malmö Central",
+        "Skeppsbron"
+      ],
+      "name": "Base Reality",
+      "maker": "Artin Entezarjou",
+      "place": "Malmö",
+      "country": "Sweden",
+      "center": [
+        55.6094,
+        13.0008
+      ],
+      "summary": "Walk out of Malmö Central, get behind the wheel or switch to Stockholm.",
+      "modes": [
+        "Walk",
+        "Drive"
+      ],
+      "sources": [
+        "https://astra-games.ycombinator.com/g/base-reality-26m"
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/base-reality-26m"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch",
+      "controls": "Hold W and Up Arrow to walk forward."
+    },
+    {
+      "id": "daae9152e80d",
+      "url": "https://matsue-orochi.yasei-no-otoko.chatgpt.site/?lang=en",
+      "terms": [
+        "The Fall of Matsue Castle",
+        "Shimane",
+        "八岐大蛇",
+        "松江城"
+      ],
+      "name": "Yamata no Orochi",
+      "maker": "Haruto Watanabe",
+      "place": "Matsue",
+      "country": "Japan",
+      "center": [
+        35.475,
+        133.0506
+      ],
+      "summary": "Fly above Matsue Castle as an eight-headed serpent rises from the moat.",
+      "modes": [
+        "Fly",
+        "Walk"
+      ],
+      "sources": [
+        "https://astra-games.ycombinator.com/g/yamata-no-orochi-the-fall-of-matsue-castle-1yw"
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/yamata-no-orochi-the-fall-of-matsue-castle-1yw"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch",
+      "controls": "Click Fly or Walk, then drag to look around."
+    },
+    {
+      "id": "22bbb999fca2",
+      "url": "https://janagouda.com/kailasa/",
+      "terms": [
+        "Kailash",
+        "Kailasa temple",
+        "Cave 16",
+        "Garuda",
+        "Maharashtra"
+      ],
+      "name": "Kailasa",
+      "maker": "Rahul Janagouda",
+      "place": "Ellora",
+      "country": "India",
+      "center": [
+        20.0238,
+        75.1791
+      ],
+      "summary": "Guide Garuda to 53 viewpoints around Ellora’s rock-cut temple or walk the halls by torchlight.",
+      "modes": [
+        "Fly",
+        "Walk"
+      ],
+      "sources": [
+        "https://astra-games.ycombinator.com/g/kailasa-explore-ellora-in-3d-1wa"
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/kailasa-explore-ellora-in-3d-1wa"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch",
+      "controls": "Tap the arrows to move between temple viewpoints."
+    },
+    {
+      "id": "ca55b6416e9b",
+      "url": "https://jeju-1894.chaollapark.workers.dev/",
+      "terms": [
+        "Jeju 1894",
+        "Joseon",
+        "Sanjicheon",
+        "제주"
+      ],
+      "name": "Jeju, 1894",
+      "maker": "Madan Chaolla Park",
+      "place": "Jeju",
+      "country": "South Korea",
+      "center": [
+        33.5132,
+        126.5273
+      ],
+      "summary": "Follow the timber rafts into Jeju’s harbor, then walk past thatched roofs to the market.",
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "sources": [
+        "https://astra-games.ycombinator.com/g/jeju-1894-200"
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/jeju-1894-200"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "7e7f7fd7681a",
+      "url": "https://khunzakh.app/",
+      "terms": [
+        "Dagestan",
+        "Хунзах",
+        "mountain villages"
+      ],
+      "name": "Khunzakh",
+      "maker": "Suleiman Dibirov",
+      "place": "Khunzakh",
+      "country": "Russia",
+      "center": [
+        42.5457,
+        46.7073
+      ],
+      "summary": "Ride between mountain villages in Dagestan or take in the plateau from an eagle’s view.",
+      "modes": [
+        "Walk",
+        "Ride",
+        "Drive",
+        "Fly"
+      ],
+      "sources": [
+        "https://astra-games.ycombinator.com/g/khunzakh-1y8"
+      ],
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://astra-games.ycombinator.com/g/khunzakh-1y8"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "c25f64856258",
+      "url": "https://venkatchm.github.io/birdwatching/",
+      "terms": [
+        "Birdwatching at Pallikaranai Marsh",
+        "venkatchm",
+        "The Rising",
+        "birding",
+        "Tamil Nadu"
+      ],
+      "name": "First Light",
+      "maker": "Venkatachalam Perumal",
+      "place": "Chennai",
+      "country": "India",
+      "center": [
+        12.9494,
+        80.2182
+      ],
+      "summary": "Watch a harrier lift off over Pallikaranai Marsh. Photograph birds for your field journal.",
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "repo": "https://github.com/venkatchm/birdwatching",
+      "post": "https://x.com/venkatchm/status/2136574521075441679",
+      "sources": [
+        "https://github.com/venkatchm/birdwatching",
+        "https://x.com/venkatchm/status/2136574521075441679"
+      ],
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/venkatchm/birdwatching"
+      },
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/venkatchm/status/2136574521075441679",
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch",
+      "controls": "Drag to look, press B for binoculars and M for the trail map."
+    },
+    {
+      "id": "da5b76b72676",
+      "url": "https://xjack.tw/jiufen/",
+      "terms": [
+        "Hung-Wei Hsu",
+        "小橘的深夜快遞",
+        "九份",
+        "cat courier",
+        "New Taipei",
+        "rqxjack"
+      ],
+      "name": "Midnight Meow",
+      "maker": "Hung-Wei Hsu",
+      "place": "Jiufen",
+      "country": "Taiwan",
+      "center": [
+        25.1095,
+        121.8454
+      ],
+      "summary": "Deliver parcels as a cat on Jiufen’s rain-slick steps, collecting postcards along the way.",
+      "modes": [
+        "Run",
+        "Jump"
+      ],
+      "post": "https://x.com/rqxjack/status/2137419174465200637",
+      "sources": [
+        "https://x.com/rqxjack/status/2137419174465200637",
+        "https://astra-games.ycombinator.com/g/midnight-meow-25z"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rqxjack/status/2137419174465200637"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28",
+      "phone": "touch",
+      "controls": "Click the two gold buttons to start the delivery. Use the arrows to switch lanes."
     }
   ],
   "featured": [

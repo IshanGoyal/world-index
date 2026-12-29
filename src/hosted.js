@@ -16,6 +16,7 @@ const HostedPlayer = (() => {
   function creatorURL(value, own, id) {
     // A query is part of a reviewed launch only for its exact ID and URL.
     const reviewedQuery =
+      (id === "daae9152e80d" && value === "https://matsue-orochi.yasei-no-otoko.chatgpt.site/?lang=en") ||
       (id === "145484a1d89a" && value === "https://iron-maw.vercel.app/?track=frost") ||
       (id === "7b0d59aed1b4" && value === "https://sammedshikhar.pages.dev/?v=3");
     if (typeof value !== "string" || (!reviewedQuery && !/^https:\/\/[a-z0-9.-]+(?:\/[a-zA-Z0-9._~@/-]*)?$/.test(value))) return null;
