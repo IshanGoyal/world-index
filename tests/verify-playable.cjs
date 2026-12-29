@@ -118,11 +118,11 @@ async function measure(browser,game,row,active){
   if(summary.guard){row.guard=true;return;}
   row.canvas=summary.canvas;
   row.elapsedToFrame=Date.now()-start;
-  await page.waitForTimeout(18000);
+  await f.locator("#start:visible").waitFor({timeout:75000}).catch(()=>{});
   await cover(page,game.id,"OBS_").catch(()=>{});
   const labels=await f.evaluate(()=>[...document.querySelectorAll("button,[role=button]")].filter(e=>e.offsetWidth).slice(0,30).map(e=>[e.id.slice(0,38), (e.innerText||e.getAttribute("aria-label")||e.title||"").slice(0,42)]));
   console.log("TT_OBS",game.id,JSON.stringify(labels));
-  let evidence=await require("./new-controls.cjs").probe(f,game,mobile).catch(()=>null);
+  let evidence=await require("./new-controls.cjs").probe(f,game,mobile,cover).catch(e=>{console.log("UI_GATE",e.name);return null});
   if(evidence)row.method="specific";
   row.canvas=await f.evaluate(()=>[...document.querySelectorAll("canvas")].some(c=>c.width>=160&&c.height>=90&&c.getBoundingClientRect().width>=140));
   // The dedicated probe requires same-document takeoff from the exact root.
