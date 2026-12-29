@@ -412,9 +412,14 @@ test("Grok totals without an exact observation time cannot start a 24h compariso
     "https://x.com/biko8/status/2122778315404836981");
 });
 
-test("only one scheduled X collection and no network lookups on a snapshot import",async()=>{
+test("only one scheduled X collection",{
+  skip:!!process.env.VERCEL && !require("node:fs").existsSync(".github/workflows/x-views.yml")
+},()=>{
   const workflow=require("node:fs").readFileSync(".github/workflows/x-views.yml","utf8");
   assert.deepEqual([...workflow.matchAll(/- cron: '([^']+)'/g)].map(m=>m[1]),["36 23 * * *"]);
+});
+
+test("no network lookups on a snapshot import",async()=>{
   let calls=0;
   const next=await collect(batch,prior,{[id]:{post:pid,at:now-3600000,total:144,day:null}},
     {...options,importOnly:true,fetchCount:async()=>{calls++;return 999;}});
