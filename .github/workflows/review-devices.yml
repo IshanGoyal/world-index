@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9]
+        shard: [0,1,2,3,4,5]
         device: [desktop,touch]
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
@@ -32,7 +32,7 @@ jobs:
         env:
           DEVICE: ${{ matrix.device }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: "10"
+          SHARDS: "6"
         run: |
           export NODE_PATH="$RUNNER_TEMP/driver/node_modules"
           node tests/verify-playable.cjs

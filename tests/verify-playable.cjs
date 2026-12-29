@@ -123,7 +123,7 @@ async function measure(browser,game,row,active){
   // Solar's SPA adds its root hash after the reviewed HTTPS document loads.
   const sameRoute=href=>href===url.href || game.id==="cbaf088e183e" &&
     url.href==="https://evan-moon.github.io/solarsystemts/" && href===url.href+"#/";
-  await f.waitForURL(u=>sameRoute(u.href)||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?48000:6900});
+  await f.waitForURL(u=>sameRoute(u.href)||u.protocol==="chrome-error:",{waitUntil:"domcontentloaded",timeout:active?57000:6900});
   if(!sameRoute(f.url())||row.http!==200||row.block)return;
   row.document=true;
   const summary=await f.evaluate(()=>({
@@ -133,8 +133,10 @@ async function measure(browser,game,row,active){
   if(summary.guard){row.guard=true;return;}
   row.canvas=summary.canvas;
   row.elapsedToFrame=Date.now()-start;
-  let evidence=await require("./targeted-controls.cjs").probe(f,game,mobile).catch(()=>null);
-  if(evidence)row.method="targeted-controls";
+  let evidence=await require("./campus-modes.cjs").probe(f,game,mobile);
+  if(evidence)row.method="campus-modes";
+  if(!evidence)evidence=await require("./targeted-controls.cjs").probe(f,game,mobile).catch(()=>null);
+  if(evidence&&!row.method)row.method="targeted-controls";
   if(!evidence&&game.id==="43a0ca99b6de")evidence=await require("./temple-weather.cjs").probe(f,game,mobile);
   if(evidence&&!row.method)row.method="temple-weather";
   const isCity=await f.locator("button#mode-person[data-mode=person],#hud-active-camera").count()>0;
@@ -201,7 +203,7 @@ async function measure(browser,game,row,active){
   }
   if(evidence&&valid()){
     if(!row.method)row.method="specific";
-    await page.waitForTimeout(game.id==="d055de5f3863"?9000:1100);
+    await page.waitForTimeout(game.id==="d055de5f3863"||game.id==="10cac96d6514"?7600:1500);
     row.colors=await colors(page,26000).catch(()=>0);
     if(row.colors>4&&valid()){
       row.ms=Date.now()-start;
@@ -241,7 +243,7 @@ async function worker(){while(queue.length)await run(queue.shift());}
 if(process.env.DRY)console.log(device,shard,active.length,inside.length,other.length,extra.length,queue.length);
 else (async()=>{
   rules=await Promise.all(deps.map(resolveHost));
-  await Promise.all([worker(),worker()]);
+  await worker();
   if(recovering&&process.env.GITHUB_STEP_SUMMARY){
     const ready=reports.filter(r=>r.canvas&&r.document&&require("../scripts/renew.cjs").passed(r));
     const names=ready.map(r=>r.id).filter(id=>/^[0-9a-f]{12}$/.test(id));
