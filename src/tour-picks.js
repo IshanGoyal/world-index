@@ -66,7 +66,8 @@ const TourPicks = {
     "e1aa32ca10ed",
     "50b9a7c1a680",
     "bc8d6705e28c",
-    "d9048668401b"
+    "d9048668401b",
+    "4a476d89319a"
   ],
   "touch": [
     "91d6ec148314",

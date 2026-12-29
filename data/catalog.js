@@ -16705,6 +16705,46 @@ const catalog = {
       },
       "checked": "2026-12-28",
       "added": "2026-12-28"
+    },
+    {
+      "id": "4a476d89319a",
+      "url": "https://alhambra.lazaroes.com/en/",
+      "terms": [
+        "_dlazaro",
+        "Alhambra digital twin",
+        "La Alhambra",
+        "Andalusia",
+        "Andalucía",
+        "palaces",
+        "eagle",
+        "cat",
+        "https://alhambra.lazaroes.com/"
+      ],
+      "name": "Alhambra",
+      "maker": "David Lázaro Esparcia",
+      "place": "Granada",
+      "country": "Spain",
+      "center": [
+        37.1775,
+        -3.59
+      ],
+      "summary": "Soar over the Alhambra as an eagle or explore the Court of the Lions as a cat.",
+      "controls": "Move the mouse or drag a finger to steer the eagle. Hold the mouse button to dive.",
+      "modes": [
+        "Fly",
+        "Explore"
+      ],
+      "post": "https://x.com/_dlazaro/status/2137677836668612673",
+      "sources": [
+        "https://x.com/_dlazaro/status/2137677836668612673",
+        "https://alhambra.lazaroes.com/"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/_dlazaro/status/2137677836668612673"
+      },
+      "checked": "2026-12-28",
+      "added": "2026-12-28"
     }
   ],
   "featured": [
