@@ -291,7 +291,10 @@ const HostedPlayer = (() => {
       // games begin taking input. Cover only the initial blank flash.
       // Keep the progress strip, aria-busy and timeout tracking live.
       loader.hidden=!busy;
-      if(busy)revealTimer=setTimeout(()=>{loader.hidden=true;},250);
+      if(busy)revealTimer=setTimeout(()=>{
+        loader.hidden=true;
+        if(frameLoaded)loading(false);
+      },250);
       loader.setAttribute("data-slow","false");
       screen.setAttribute("aria-busy", String(busy));
       recovery.hidden=true;
@@ -337,6 +340,7 @@ const HostedPlayer = (() => {
     function load(original=false) {
       if (!active || !modal.open) return;
       const primed=releaseBlank(active.id);
+      if(reservedId && reservedId!==active.id)prepare(null);
       clear(primed);
       guard();
       if (!has(active.id)) return;
@@ -422,7 +426,14 @@ const HostedPlayer = (() => {
           // This only releases speculative work waiting on the foreground request.
           frameLoaded=true;
           clearTimeout(timer);
-          loading(false);
+          // A fast cross-origin navigation can report load before the
+          // browser routes pointer input into the new frame. Allow a paint
+          // before uncovering it, without extending the 250ms cover or
+          // covering a world that was already revealed.
+          if(loader.hidden || document.hidden || !window.requestAnimationFrame)loading(false);
+          else window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
+            if(wrapper===box && frameLoaded)loading(false);
+          }));
           const elapsed = performance.now() - started;
           try {
             performance.clearMeasures("creator-frame-load");

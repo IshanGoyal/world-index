@@ -37,6 +37,44 @@ test("creator mirrors transfer packed bytes at low priority and verify the origi
   assert.equal(calls[1].opts.priority,"high");
 });
 
+test("progress extends only the active transfer's idle window, never a stalled or speculative read",async()=>{
+  for(const mode of ["progress","stalled","background"]){
+    const {api,ctx,bytes,build}=transport();
+    let now=0, requests=0, expired=false;
+    const timers=new Map();
+    ctx.setTimeout=(fn,ms)=>{timers.set(fn,now+ms);return fn;};
+    ctx.clearTimeout=fn=>timers.delete(fn);
+    const advance=ms=>{
+      now+=ms;
+      for(const [fn,due] of timers)if(due<=now){timers.delete(fn);fn();}
+    };
+    // Use a controlled stream so network progress and the deadline share
+    // the same clock, independent of the machine running the test.
+    ctx.fetch=async (url,{signal})=>{
+      requests++;
+      if(url.endsWith(build.hash+".bin"))return new Response(bytes);
+      const chunks=[bytes.subarray(0,100),bytes.subarray(100,200),bytes.subarray(200)];
+      let part=0;
+      const reader={
+        async read(){
+          if(part===chunks.length)return {done:true};
+          advance(part===2?3000:2000);
+          if(signal.aborted){expired=true;throw Error("idle deadline");}
+          const empty=mode==="stalled" && part!==0;
+          const value=empty?new Uint8Array():chunks[part];
+          part++;
+          return {done:false,value};
+        }
+      };
+      return {status:200,body:{pipeThrough:()=>({getReader:()=>reader})}};
+    };
+    assert.equal(await api.document("game",undefined,mode==="background"),bytes.toString());
+    assert.equal(requests,mode==="progress"?1:2,mode);
+    assert.equal(expired,mode!=="progress",mode);
+    assert.equal(timers.size,0);
+  }
+});
+
 test("corrupt or oversized transport can only fall back to verified originals; cancellation never retries",async()=>{
   const {api,ctx,calls,bytes}=transport();
   for(const bad of [Buffer.from("not gzip"),gzipSync(Buffer.alloc(bytes.length)),gzipSync(Buffer.alloc(bytes.length+1))]){

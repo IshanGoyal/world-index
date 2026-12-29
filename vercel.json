@@ -66,6 +66,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/latency-f780110": false,
       "release/globe-x-d4b242e": false,
       "release/world-links-73312ce": false,
       "release/first-visit-c9cbce1": false,

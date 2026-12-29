@@ -329,6 +329,27 @@ async function checkRelease(browser,mobile){
   } finally {await context.close();}
 }
 
+// Keyboard commands have no locator timeout. A detached iframe can leave
+// Chromium waiting for an input acknowledgement even after navigation.
+// Bound the command itself and never send a second keystroke on failure.
+async function keyboardInput(page, method, key, from) {
+  let timer;
+  try {
+    await Promise.race([
+      // Keep keyup out of the same instant as the outgoing frame's
+      // keydown and removal. Include the key hold in the measured budget.
+      method==="press" ? page.keyboard.press(key,{delay:35}) : page.keyboard[method](key),
+      new Promise((_,reject)=>{
+        timer=setTimeout(()=>reject(Error("Keyboard acknowledgement timed out: "+method+" "+key+" from "+from)),6000);
+      }),
+    ]);
+  } catch(error) {
+    const current=await page.locator("#player").getAttribute("data-world",{timeout:250}).catch(()=>null);
+    console.error("Keyboard input failed",{method,key,from,current});
+    throw error;
+  } finally { clearTimeout(timer); }
+}
+
 async function run(browser, mobile, mirror) {
   const ids=mobile?touchIds:allIds;
   const device = mobile ? "touch" : "desktop";
@@ -347,8 +368,8 @@ async function run(browser, mobile, mirror) {
     const selected = page.locator("#player");
     const creator = page.frameLocator("#hostedScreen iframe").frameLocator("iframe");
     const forward = page.locator("#liveNext"), back = page.locator("#livePrev");
-    const press = (el, key) => mobile ? el.tap() : page.keyboard.press(key);
     let current;
+    const press = (el, key) => mobile ? el.tap() : keyboardInput(page,"press",key,current);
     async function arrive(action, expected) {
       // Time the whole transition from input, not just the portion after the
       // outgoing frame lost focus. Cold page navigation is not a transition.
@@ -368,6 +389,8 @@ async function run(browser, mobile, mirror) {
       const external = creators.has(id);
       if (external) {
         await creator.locator('button[data-fixture="' + id + '"]').waitFor();
+        // A nested button can have a layout box while still covered.
+        await page.locator("#hostedLoader").waitFor({state:"hidden"});
       } else {
         await page.waitForFunction(id => {
           const mark = performance.getEntriesByName("world-ready").at(-1);
@@ -436,12 +459,12 @@ async function run(browser, mobile, mirror) {
       // Let each new frame own focus, just like an actual held key.
       for(let i=0;i<6;i++) {
         const old=await currentId();
-        await page.keyboard.down("Tab");
+        await keyboardInput(page,"down","Tab",old);
         await page.waitForFunction(id=>document.querySelector("#player").dataset.world!==id,old,{timeout:2500});
         visited.push(await currentId());
         await page.waitForTimeout(240);
       }
-      await page.keyboard.up("Tab");
+      await keyboardInput(page,"up","Tab",visited.at(-1));
       await page.waitForTimeout(480);
       assert.equal(await currentId(),visited.at(-1));
       assert(new Set(visited).size>=3);
@@ -521,7 +544,7 @@ async function checkForeground(browser) {
     // A visitor should not have to dismiss the loading animation first.
     await loader.waitFor({state:"hidden",timeout:1500});
     await button.click();
-    await page.keyboard.press("Tab");
+    await keyboardInput(page,"press","Tab",guest.id);
     await button.filter({hasText:"Captured"}).waitFor();
     const current=()=>page.locator("#player").getAttribute("data-world");
     assert.equal(await current(),guest.id);

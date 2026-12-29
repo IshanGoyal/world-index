@@ -158,7 +158,10 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     .map(([,value,textContent])=>({...node(),value,textContent}));
   $("modelMenu").querySelectorAll=()=>models;
   const document={...node(),getElementById:$,body:node(),head:node(),
-    createElement(){return {...node(),contentWindow:{},contentDocument:{body:node(),createElement:node}};},
+    createElement(tag){
+      if(tag==="link")return {...node(),remove(){document.head.children=document.head.children.filter(el=>el!==this);}};
+      return {...node(),contentWindow:{},contentDocument:{body:node(),createElement:node}};
+    },
     querySelectorAll:sel=>sel==="[data-scope]"?[{...node(),dataset:{scope:"live"}}]:[],querySelector:()=>node()};
   if(opener?.path)document.documentElement={dataset:{worldId:opener.id,worldSlug:opener.slug}};
   document.activeElement=document.body;
@@ -212,7 +215,11 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     matchMedia:window.matchMedia,crypto,Blob,AbortController,AbortSignal,TextEncoder,TextDecoder,btoa,unescape,
     Date:class extends Date {static now(){return renewal?.now??now;}},
     ...(profile ? {Math:Object.assign(Object.create(Math),{random:profile.random})} : {}),
-    fetch:async(_url,{signal})=>{
+    fetch:async(_url,{signal,priority})=>{
+      if(profile?.details && _url==="/src/test/details.json"){
+        profile.details.push(priority);
+        return Response.json({});
+      }
       if(profile?.rankings && Object.hasOwn(profile.rankings,_url))return Response.json(profile.rankings[_url]);
       if(renewal&&_url==="/api/renewals")return new Response(JSON.stringify(renewal.data));
       if(_url==="/data/x-views.json" && profile?.readings)return window.fetch();
@@ -228,6 +235,7 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     vm.runInContext(source(file),context,{filename:file});
   }
   vm.runInContext('for(const pin of LiveTour.lineup)pin.files=[["test","a4355fd2b36c97da9b4647bb0046744bb92f2520"],["fixture","a4355fd2b36c97da9b4647bb0046744bb92f2520"]]',context);
+  if(profile?.details)vm.runInContext('catalog.details="/src/test/details.json"',context);
   vm.runInContext(source("play/play.js"),context,{filename:"play/play.js"});
   function key(shiftKey=false,extra={}){
     let prevented=false;
@@ -271,7 +279,7 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     assert.equal(child.sandbox,"allow-scripts allow-same-origin allow-pointer-lock");
     return action=>(action==="previous"?back:next).events.focus();
   }
-  return {$,key,mounted,location,requests,primary,window,fire};
+  return {$,key,mounted,location,requests,primary,window,fire,document};
 }
 
 for(const [mode,first] of [["keyboard",pins[0]],["touch",creators[0].id],["frame",pins[1]]]){
@@ -420,6 +428,25 @@ test("shared links, returning players and blocked storage skip the tip",()=>{
   }
   saved.clear();
   assert.equal(shell("globe",{...store,setItem(){throw Error("disabled");}}).$("firstStop").hidden,true);
+});
+
+test("the globe and city menus skip extra directory data until List opens",async()=>{
+  for(const device of ["desktop","touch"]){
+    const details=[];
+    const {$}=shell("globe",undefined,{device,random:()=>0,details});
+    const picker=$("cities");
+    picker.value=picker.children.find(o=>o.text.startsWith("San Francisco,")).value;
+    picker.onchange();
+    assert.match($("cityRows").innerHTML,/Ride Around SF/);
+    $("dismissCity").onclick();
+    assert.deepEqual(details,[]);
+    $("listView").onclick();
+    await tick(0);
+    assert.deepEqual(details,["low"]);
+    $("atlas").onclick();
+    $("listView").onclick();
+    assert.deepEqual(details,["low"]);
+  }
 });
 
 test("home parks the tour until a visitor chooses to play",()=>{
@@ -1150,6 +1177,40 @@ test("a primary pointer change discards a reserved stop and rechecks each jump",
   }
 });
 
+test("a tour press warms only the selected creator until its frame settles",async()=>{
+  const [a,b]=creators.filter(w=>!w.mirrorOnly);
+  const pool=[a.id,b.id],approved={[a.id]:"creator",[b.id]:"creator"};
+  for(const touch of [false,true]){
+    const visits=new Map();
+    const storage={getItem:k=>visits.get(k),setItem:(k,v)=>visits.set(k,v)};
+    const {$,document,window,mounted,fire}=shell("globe",storage,touch,0,
+      {desktop:approved,touch:approved},{desktop:pool,touch:pool});
+    const origins=()=>document.head.children.filter(el=>el.rel==="preconnect").map(el=>el.href);
+    const button=$("tourView");
+    const before=new Map(visits);
+    const press=()=>button.events.pointerdown({button:0,pointerType:touch?"touch":"mouse"});
+    assert.deepEqual(origins(),[]);
+    window.navigator.webdriver=false;
+    window.navigator.connection={saveData:true};
+    press();
+    assert.deepEqual(origins(),[]);
+    window.navigator.connection.saveData=false;
+    press();
+    assert.deepEqual(origins(),[new URL(a.hostedUrl).origin]);
+    assert.deepEqual(visits,before);
+    assert.equal($("hostedScreen").children.length,0);
+    button.events.pointercancel();
+    assert.deepEqual(origins(),[]);
+    press();
+    button.onclick();
+    assert.equal($("player").dataset.world,a.id);
+    assert.deepEqual(origins(),[new URL(a.hostedUrl).origin]);
+    await mounted();
+    fire(32);
+    assert.deepEqual(origins(),[new URL(b.hostedUrl).origin]);
+  }
+});
+
 test("a late creator stays in the automatic trip after loading or Retry",async()=>{
   const id=creators.find(a=>!a.mirrorOnly).id;
   const desktop={[pins[0]]:"pin",[pins[1]]:"pin",[id]:"creator"};
@@ -1169,6 +1230,26 @@ test("a late creator stays in the automatic trip after loading or Retry",async()
       await mounted();
     }
     assert(stops.includes(id),retry?"retry lost creator":"late load lost creator");
+  }
+});
+
+test("an explicit retry clears a session failure only when the replacement frame loads",async()=>{
+  const id=creators.find(a=>!a.mirrorOnly).id;
+  const desktop={[pins[0]]:"pin",[pins[1]]:"pin",[id]:"creator"};
+  for(const finish of [false,true]){
+    const {$,mounted}=shell(id,undefined,false,0,{desktop,touch:{}});
+    $("hostedScreen").children[0].events.error();
+    $("hostedRetry").onclick();
+    const replacement=$("hostedScreen").children[0];
+    if(finish)await mounted();
+    const stops=[];
+    for(let i=0;i<6;i++){
+      $("liveNext").onclick();
+      if(!finish && i===0)replacement.events.load();
+      stops.push($("player").dataset.world);
+      await mounted();
+    }
+    assert.equal(stops.includes(id),finish);
   }
 });
 

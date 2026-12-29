@@ -74,7 +74,10 @@ const CreatorMirror = (() => {
     const abort = () => controller.abort();
     if (signal?.aborted) throw Error("Travel canceled");
     signal?.addEventListener("abort",abort,{once:true});
-    const timer = setTimeout(abort,4500);
+    // Give an active download time to finish on a slow link. The opening
+    // reservation and hosted player still enforce their absolute limits.
+    // Keep speculative requests on their original, fixed budget.
+    let timer = setTimeout(abort,4500);
     try {
       const res = await fetch("/_worlds/" + (compressed?packed:hash) + ".bin",{priority,
         signal:controller.signal, credentials:"omit", cache:"force-cache",
@@ -90,8 +93,13 @@ const CreatorMirror = (() => {
         if (size + value.length > bytes) throw Error("Oversized local build");
         data.set(value,size);
         size += value.length;
+        if (priority === "high" && value.length && !controller.signal.aborted) {
+          clearTimeout(timer);
+          timer = setTimeout(abort,4500);
+        }
       }
       if (size !== bytes) throw Error("Incomplete local build");
+      clearTimeout(timer);
       const digest = new Uint8Array(await crypto.subtle.digest("SHA-256",data));
       const actual = Array.from(digest,n=>n.toString(16).padStart(2,"0")).join("");
       if (controller.signal.aborted || actual !== sha256) throw Error("Unverified local build");
