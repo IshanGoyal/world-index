@@ -32,13 +32,21 @@ function candidates(slim) {
   return entries;
 }
 
-// The only speculative operation is an anonymous connection for the one
-// predicted destination. No iframe, game request, storage write or redirect.
+// Fetch the homepage's land mask alongside the deferred scripts. On #play,
+// only connect anonymously to the predicted destination.
 // The player consumes only the random sample and rechecks everything at launch.
 function connect(rows) {
   try {
-    if (location.origin!=="https://tabtourist.com" || location.hash!=="#play" ||
-        !["/","/index.html"].includes(location.pathname) || !allowHint())return;
+    if(!["/","/index.html"].includes(location.pathname))return;
+    if(!location.hash && location.protocol!=="file:"){
+      const map=document.createElement("link");
+      map.rel="preload";
+      map.as="image";
+      map.href="/assets/continents.svg";
+      document.head.append(map);
+      return;
+    }
+    if(location.origin!=="https://tabtourist.com" || location.hash!=="#play" || !allowHint())return;
     const device=window.matchMedia("(pointer: coarse)").matches?"touch":"desktop";
     const now=Date.now();
     const eligible=rows.filter(row=>row[device] && (row.checked===undefined || (row.checked<=now && now<row.expires)));

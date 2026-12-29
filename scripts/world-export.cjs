@@ -9,18 +9,28 @@ const retired=new Set(picks.arcade);
 
 // Join by stable ID at export. A secondary post supplies attribution only.
 // It must never change the selected ranking post, launch URL or review.
-function withCreatorPosts(world){
+function creatorPosts(world){
   const urls=[ranked[world.id],references[world.id]];
-  const posts=[...new Set(urls.filter(url=>url && url!==world.post && url!==world.evidence?.url))];
+  return [...new Set(urls.filter(url=>url && url!==world.post && url!==world.evidence?.url))];
+}
+function withCreatorPosts(world){
+  const posts=creatorPosts(world);
   return posts.length ? {...world,creatorPosts:posts} : world;
 }
-// Keep editorial credits outside the signed-off launch and renewal records.
+// A renewal hashes the complete approval, including the original supplement.
+// Ship display-only fields beside the share links in the same roster bundle.
 const hostedModels=require("../tracking/hosted-models.json");
-function supplement(world){
-  const credit=hostedModels[world.id];
-  if(!credit || credit.url!==world.url)return withCreatorPosts(world);
-  return {...withCreatorPosts(world),model:credit.model,modelSource:credit.source,
-    sources:[...new Set([...(world.sources||[]),credit.source])]};
+function hostedCredits(worlds){
+  const credits={};
+  for(const {supplement:w} of worlds){
+    if(!w)continue;
+    const posts=creatorPosts(w), credit=hostedModels[w.id];
+    if(posts.length)credits[w.id]={creatorPosts:posts};
+    if(credit && credit.url===w.url)credits[w.id]={...credits[w.id],
+      model:credit.model,modelSource:credit.source,
+      sources:[...new Set([...(w.sources||[]),credit.source])]};
+  }
+  return credits;
 }
 const keep=row=>!retired.has(row.id??row);
 function publicCatalog(){
@@ -31,9 +41,7 @@ function publicCatalog(){
 }
 function publicFiles(){
   const catalog=publicCatalog();
-  const worlds=require("../src/hosted-list.js").filter(keep).map(game=>
-    game.supplement ? {...game,supplement:supplement(game.supplement)} : game
-  );
+  const worlds=require("../src/hosted-list.js").filter(keep);
   // Only possible share targets belong in the common payload. Other
   // entries carry their own ID and path on their static page.
   const {slugs}=require("./world-links.cjs").worldLinks(catalog,retired);
@@ -47,7 +55,7 @@ function publicFiles(){
   return new Map([
     ["data/catalog.js",js("catalog",catalog)],
     ["src/hosted-list.js",js("HostedList",worlds)],
-    ["src/tour-picks.js",js("TourPicks",{desktop:picks.desktop,touch:picks.touch,links})],
+    ["src/tour-picks.js",js("TourPicks",{desktop:picks.desktop,touch:picks.touch,links,credits:hostedCredits(worlds)})],
     ["src/device-passes.js",js("DevicePasses",policy)]
   ]);
 }

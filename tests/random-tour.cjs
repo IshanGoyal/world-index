@@ -454,20 +454,27 @@ test("shared links, returning players and blocked storage skip the tip",()=>{
 
 test("the globe and city menus skip extra directory data until List opens",async()=>{
   for(const device of ["desktop","touch"]){
-    const details=[];
-    const {$}=shell("globe",undefined,{device,random:()=>0,details});
+    const details=[],activity=[];
+    const rankings={
+      get "/data/trending.json"(){activity.push("opens");return {at:now,counts:{}};},
+      "/data/x-views.json":{"5a7bf1eb690e":{at:now,total:5}}
+    };
+    const {$}=shell("globe",undefined,{device,random:()=>0,details,rankings});
     const picker=$("cities");
     picker.value=picker.children.find(o=>o.text.startsWith("San Francisco,")).value;
     picker.onchange();
     assert.match($("cityRows").innerHTML,/Ride Around SF/);
     $("dismissCity").onclick();
     assert.deepEqual(details,[]);
+    assert.deepEqual(activity,[]);
     $("listView").onclick();
     await tick(0);
     assert.deepEqual(details,["low"]);
+    assert.deepEqual(activity,["opens"]);
     $("atlas").onclick();
     $("listView").onclick();
     assert.deepEqual(details,["low"]);
+    assert.deepEqual(activity,["opens"]);
   }
 });
 
@@ -774,6 +781,46 @@ test("a stationary pointer releases a pin, while keyboard focus and manual pause
   assert.deepEqual(frame(5000),paused);
   press("p");
   assert.notDeepEqual(frame(50),paused);
+});
+
+test("a settled city and a motionless globe sleep until the next input",()=>{
+  for(const device of ["desktop","touch"])for(const reducedMotion of [false,true]){
+    const {$}=shell("globe",undefined,{device,reducedMotion,random:()=>.5});
+    const canvas=$("planet").querySelector("canvas"),ctx=canvas.getContext("2d");
+    let t=performance.now();
+    function advance(ms){
+      const callback=canvas.frame;
+      assert.equal(typeof callback,"function");
+      canvas.frame=null;
+      callback(t+=ms);
+    }
+    advance(20);
+    const initial=ctx.radius;
+    if(reducedMotion){
+      advance(20);
+      assert.equal(canvas.frame,null);
+    }
+    const picker=$("cities");
+    picker.value=picker.children.find(o=>o.text.startsWith("San Francisco,")).value;
+    picker.onchange();
+    advance(810);
+    advance(20);
+    assert.equal(canvas.frame,null);
+    assert(ctx.radius>initial);
+    canvas.resize();
+    advance(40);
+    advance(40);
+    assert.equal(canvas.frame,null);
+    $("dismissCity").onclick();
+    advance(820);
+    advance(20);
+    assert.equal(ctx.radius,initial);
+    if(reducedMotion)assert.equal(canvas.frame,null);
+    else assert.equal(typeof canvas.frame,"function");
+    canvas.events.wheel({clientX:320,clientY:320,deltaY:-120,preventDefault(){}});
+    advance(40);
+    assert(ctx.radius>initial);
+  }
 });
 
 test("reduced motion keeps the zoomed globe still",()=>{

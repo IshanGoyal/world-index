@@ -11,14 +11,24 @@ const WorldGlobe = {
     const pointers=new Map();
     let zoom=1, pixels, pinch;
     const mapWidth=3600, mapHeight=1460;
-    const onLand=(lat,lon)=>pixels[Math.floor((84-lat)*10)*mapWidth+Math.floor(((lon+180)%360+360)%360*10)]>90;
+    function onLand(lat,lon){
+      const pixel=Math.floor((84-lat)*10)*mapWidth+Math.floor(((lon+180)%360+360)%360*10);
+      return pixels[pixel>>3] & (1<<(pixel&7));
+    }
     const limit=24, clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
     const motion=matchMedia("(prefers-reduced-motion: reduce)");
     const spinRate=.0000525, idleDelay=1000; // radians per ms at 1×, ms since input
     let spinning=!motion.matches,dirty=true,hoverPointer;
-    motion.addEventListener?.("change",()=>{spinning=!motion.matches;});
+    motion.addEventListener?.("change",()=>{spinning=!motion.matches;redraw();});
     let flight,previous,scrollGoal,glide,resumeAt=0,pulse,focus=0;
     const pose=()=>({yaw,pitch,zoom,focus});
+    function schedule(){
+      if(frame==null && !panel.hidden)frame=requestAnimationFrame(draw);
+    }
+    function redraw(){
+      dirty=true;
+      schedule();
+    }
     function interrupt(){
       flight=glide=scrollGoal=pulse=null;
       resumeAt=performance.now()+idleDelay;
@@ -28,7 +38,7 @@ const WorldGlobe = {
       const from=pose();
       to.yaw=yaw+Math.atan2(Math.sin(to.yaw-yaw),Math.cos(to.yaw-yaw));
       flight={from,to,start:performance.now()};
-      dirty=true;
+      redraw();
     }
     function advance(t){
       const dt=clamp(t-last,0,50);
@@ -72,19 +82,24 @@ const WorldGlobe = {
     // Sample the local Natural Earth layer into a spherical point cloud.
     const image=new Image();
     image.onload=()=>{
-      dirty=true;
+      redraw();
       const mask=document.createElement("canvas");
       mask.width=mapWidth;mask.height=mapHeight;
       const g=mask.getContext("2d");
       g.drawImage(image,0,0,mapWidth,mapHeight);
       const data=g.getImageData(0,0,mapWidth,mapHeight).data;
-      // Retain only the coastline mask, not the full RGBA image.
-      pixels=new Uint8Array(mapWidth*mapHeight);
-      for(let i=0;i<pixels.length;i++)pixels[i]=data[i*4+3];
+      mask.width=0;
+      // Apply the coastline alpha cutoff once and pack eight samples per byte.
+      // The 3,600 × 1,460 mask keeps the same detail in 657,000 bytes.
+      pixels=new Uint8Array(mapWidth*mapHeight/8);
+      for(let i=0,d=3;i<pixels.length;i++,d+=32){
+        pixels[i]=(data[d]>90) | ((data[d+4]>90)<<1) | ((data[d+8]>90)<<2) | ((data[d+12]>90)<<3) |
+          ((data[d+16]>90)<<4) | ((data[d+20]>90)<<5) | ((data[d+24]>90)<<6) | ((data[d+28]>90)<<7);
+      }
       for(let lat=-61;lat<84;lat+=1.22){
         for(let lon=-180;lon<180;lon+=1.22/Math.cos(lat*rad)){
           if(onLand(lat,lon))
-            land.push(vector(lat,lon));
+            land.push(...vector(lat,lon));
         }
       }
     };
@@ -99,7 +114,7 @@ const WorldGlobe = {
       // Keep the panel position and the camera axis in sync on rotation.
       compact=w<560 || (w<=1024 && window.innerHeight>=w);
       menu.dataset.layout=compact?"bottom":"side";
-      dirty=true;
+      redraw();
       scale=Math.min(w,h)/640;
       left=(w/scale-640)/2;
       top=(h/scale-640)/2;
@@ -118,7 +133,7 @@ const WorldGlobe = {
       if(!selected)return;
       if(flight)flight.to.focus=menuOffset();
       else focus=menuOffset();
-      dirty=true;
+      redraw();
     }
     new ResizeObserver(()=>{resize();fitMenu();}).observe(canvas);
     new ResizeObserver(fitMenu).observe(menu);
@@ -129,14 +144,18 @@ const WorldGlobe = {
     const centerX=()=>320-(compact?0:focus/scale);
     const centerY=()=>320-(compact?focus/scale:0);
     function draw(t){
+      frame=null;
       if(panel.hidden)return;
       advance(t);
       // Keyboard navigation holds the chosen city. Pointer hover only pauses
       // briefly so a stationary cursor cannot leave the globe stuck.
-      const rotating=spinning && t>=resumeAt && !flight && !glide && !scrollGoal &&
+      const canRotate=spinning && !flight && !glide && !scrollGoal &&
         !selected && !drag && (!hover || hoverPointer);
+      const rotating=canRotate && t>=resumeAt;
       if(!dirty && (!rotating || t-last<15)){
-        frame=requestAnimationFrame(draw);
+        // A settled city, a keyboard selection or a paused globe can sleep
+        // until the next gesture, resize, map load or motion preference change.
+        if(canRotate)schedule();
         return;
       }
       dirty=false;
@@ -199,9 +218,10 @@ const WorldGlobe = {
         paint(detail);
       }
       if(detail<1){
-        for(const point of land){
-          const [x,y,z]=project(point);
-          if(z>0)dot(x,y,z);
+        // Project only the visible half without allocating an array per dot.
+        for(let i=0;i<land.length;i+=3){
+          const depth=land[i+2]*c-land[i]*s,z=depth*v+land[i+1]*u;
+          if(z>0)dot(cx+radius*(land[i]*c+land[i+2]*s),cy-radius*(land[i+1]*v-depth*u),z);
         }
         paint(1-detail);
       }
@@ -273,7 +293,7 @@ const WorldGlobe = {
         const gap=pin.r*scale+7;
         label.style.top=(y<gap+28?y+gap+26:y-gap)+"px";
       }
-      frame=requestAnimationFrame(draw);
+      schedule();
     }
     function open(){
       if(!panel.hidden)return;
@@ -283,11 +303,12 @@ const WorldGlobe = {
       panel.hidden=false;
       resize();
       last=performance.now();
-      frame=requestAnimationFrame(draw);
+      redraw();
     }
     function close(){
       if(panel.hidden)return;
       cancelAnimationFrame(frame);
+      frame=null;
       panel.hidden=true;
       drag=pinch=null;
       pointers.clear();
@@ -296,7 +317,7 @@ const WorldGlobe = {
     function highlight(place,pointer){
       hoverPointer=place && pointer;
       if(hoverPointer)resumeAt=performance.now()+idleDelay;
-      dirty=true;
+      redraw();
       if(!place && !hover && label.hidden && points.length)return;
       hover=place;
       label.hidden=!place && points.length>0;
@@ -412,6 +433,7 @@ const WorldGlobe = {
       const at=anchor(e.clientX,e.clientY);
       explore();
       scrollGoal={value:clamp(base*factor,1,ceiling),at,x:e.clientX,y:e.clientY};
+      schedule();
     },{passive:false});
     canvas.onkeydown=e=>{
       canvas.classList.add("keyboard");
@@ -451,7 +473,7 @@ const WorldGlobe = {
     canvas.onpointerdown=e=>{
       if(e.button!==0 || pointers.size>=2)return;
       canvas.classList.remove("keyboard");
-      if(!selected){interrupt();dirty=true;}
+      if(!selected){interrupt();redraw();}
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
       if(pointers.size===2){

@@ -1,6 +1,15 @@
 "use strict";
 const ranking=require("../src/ranking.js");
-const {snapshot}=require("../scripts/grok-store.cjs");
+const store=require("../scripts/grok-store.cjs");
+
+// A burst of identical cache misses needs one private store read and one
+// serialization per instance. Share only the pending public response.
+let pending;
+function readings(){
+  return pending??=store.snapshot()
+    .then(rows=>JSON.stringify(ranking.prepare(rows)))
+    .finally(()=>{pending=undefined;});
+}
 
 module.exports=async function handler(req,res){
   res.setHeader("Content-Type","application/json; charset=utf-8");
@@ -11,7 +20,7 @@ module.exports=async function handler(req,res){
     return res.end();
   }
   try {
-    const body=JSON.stringify(ranking.prepare(await snapshot()));
+    const body=await readings();
     res.setHeader("Vercel-CDN-Cache-Control","public, s-maxage=90, stale-while-revalidate=30");
     res.statusCode=200;
     res.end(req.method==="HEAD"?undefined:body);

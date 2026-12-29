@@ -634,12 +634,14 @@
     syncBrowsing();
     if(open){
       offerRandom();
-      refreshVisits();
+      refreshVisits(!mapping);
       // City coordinates, covers and launch decisions are already in the
       // initial catalog. Fetch the extra search fields only on List.
       if(!mapping)loadDetails();
     }
     document.querySelector("main").inert=open;
+    // A cached copy of the independently served player may predate suspension.
+    player.setBrowsing?.(open,resume);
     if(!open){
       clearDirectoryLink(!resume);
       if(returnToDirectory){
@@ -669,6 +671,39 @@
     $("notice").hidden=false;
     timer=setTimeout(()=>$("notice").hidden=true,1800);
   }
+  const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+  let sweep, scenery;
+  function signalTravel(w,backward,primed){
+    // This script can arrive before a cached page has the new artwork.
+    const journey=$("journey");
+    if(journey){
+      journey.dataset.place=w.place || "";
+      journey.dataset.title=w.name;
+      journey.classList.toggle("backward",backward);
+      // The landscape fades in after 220 ms. Use the first two frames to
+      // check for a busy renderer before allocating its full-screen layers.
+      // Keep the traveller and title if either game startup or drawing stalls.
+      if(scenery!=null)cancelAnimationFrame(scenery);
+      journey.classList.add("simple");
+      if(!primed){
+        const start=performance.now();
+        scenery=requestAnimationFrame(()=>{
+          scenery=requestAnimationFrame(()=>{
+            scenery=null;
+            if(performance.now()-start<80)journey.classList.remove("simple");
+          });
+        });
+      }
+    }
+    const glint=$("glint");
+    sweep?.cancel();
+    if(reducedMotion.matches || !glint?.animate)return;
+    sweep=glint.animate([
+      {transform:"translateX(-100%)",opacity:0},
+      {opacity:1,offset:.35},
+      {transform:"translateX(200%)",opacity:0}
+    ],{duration:460,easing:"cubic-bezier(.3,.1,.3,1)",direction:backward?"reverse":"normal"});
+  }
   function changed(w,action,primed,inputAt){
       retryingCreator=undefined;
       const source=action==="next"?"shuffle":action==="previous"?"back":action==="retry"?"retry":
@@ -692,7 +727,7 @@
       $("original").hidden=false;
       active=w;
       $("loading").classList.toggle("quick",primed);
-      $("loading").classList.toggle("backward",action==="previous");
+      signalTravel(w,action==="previous",primed);
       // A random trip keeps one recognizable tab. A shared trip names its destination.
       document.title=Travel.sharedId(shared,location.hash,location.pathname) ? Travel.tabTitle(w) : "Tab Tourist";
       $("loadOriginal").href=w.url;
@@ -1029,7 +1064,7 @@
   results.addEventListener("focusout",()=>queueMicrotask(applyReadings));
   // Rankings are only visible while browsing. Opening search refreshes them immediately.
   setInterval(refreshVisits,60000);
-  document.addEventListener("visibilitychange",refreshVisits);
+  document.addEventListener("visibilitychange",()=>refreshVisits());
   function showGlobeTip(){
     const guide=$("firstStop");
     const canvas=$("planet").querySelector("canvas");
@@ -1100,7 +1135,7 @@
     openInitialRoute();
     finishOpening();
   }
-  function refreshVisits(){
+  function refreshVisits(list=$("planet").hidden){
     if(document.hidden || dir.hidden)return;
     function update(site){
       if(!site && city)renderCity();
@@ -1109,6 +1144,7 @@
       applyReadings();
     }
     visits.refresh(()=>update(false));
-    visits.refreshActivity(()=>update(true));
+    // Only List offers sorting by opens. Cities use the view readings above.
+    if(list)visits.refreshActivity(()=>update(true));
   }
 })();

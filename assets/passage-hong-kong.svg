@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 240" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#975e95"/><stop offset="1" stop-color="#252951"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".65" y2="1">
+      <stop stop-color="#544780"/><stop offset="1" stop-color="#1b2045"/>
+    </linearGradient>
+    <pattern id="light" width="23" height="19" patternUnits="userSpaceOnUse">
+      <path fill="#ffc191" d="M2 2h2v3H2zm9 0h6v3h-6zm4 12h4v2h-4Z"/>
+      <path fill="#a4ceff" d="M3 14h2v2H3zm5-6h5v2H8Z"/>
+    </pattern>
+    <path id="city" d="M0 54h70v44h63V52h58v81h10V85h21v51h13V69h25v52h12V99h25v30h15v-15h27v20h29v-15h13V79h18v40h14v-7h21v32h16v-43h18v13h9v37h11v-19h15v-9h25v28h20v-9h22v22h55v-10h27v-6h26v-10h21v19h13v-34h19v15h11v-18h19v-10h16v39h15V92h23v24h13V84h17v47h9V91h26v41h8V81h12V68h21v61h16V70h14v19h25V53h33v49h19V77h46v50h22V58h26V42h37v51h48v116H0Z"/>
+    <g id="junk">
+      <path fill="#241e44" d="M-21 0l43-1-6 5h-29zm19 0v-32h1V0zm13 0v-24h1V0Z"/>
+      <path fill="#ee655e" d="M-1-31q-13 6-16 21l16 4zm12 8Q3-18 1-7l10 2Z"/>
+      <path stroke="#742844" d="M-7-26l5 1m-10 4 10 2m-13 2 13 4"/>
+    </g>
+  </defs>
+  <path fill="#724875" opacity=".6" d="M0 81l138 29 39-8 74 28 34-5 69 14 110-27 75 16 30-10 30-1 74-34 30 8 24-7 22-19 44 12 19-9 58 8 59-33 75 16 61-48 135 55v126H0Z"/>
+  <path fill="#58417b" d="M0 70l86 17 82-45 22 7 26-4 151 60 81 12 96 25 99-17 25 4 36-15 76-10 149-47 85 28 37-13 149-37v154H0Z"/>
+  <use xlink:href="#city" fill="url(#glass)"/>
+  <use xlink:href="#city" fill="url(#light)" opacity=".67"/>
+  <!-- Bank of China Tower and the harbour front -->
+  <path fill="#1e2045" d="M348 174V70l20-13V28l34 30v116Z"/>
+  <path stroke="#ffd7c8" stroke-width="1.6" fill="none" d="M368 3v172m9-166v27m-28 36 53 52-52 50m18-146 34 30-53 53 53 53"/>
+  <path stroke="#ff80ae" stroke-width="3" d="M349 71v101M402 57v110"/>
+  <path fill="#23234c" d="M272 175V39l5-10v-8h28v8l6 10v136Zm168 0V86h6v-9h20v9h5v89Z"/>
+  <path stroke="#71cde3" stroke-width="2" d="M276 47h30m-30 7h30m-30 7h30m-30 7h30m-30 7h30m-30 7h30m139 8v66m7-66v66m7-66v66"/>
+  <path fill="#25214c" d="M792 166V55q3-15 7-25l3 11h15l3-11q5 10 8 25v111Z"/>
+  <path stroke="#d4b8ff" stroke-width="2" d="M797 53v97m7-104v104m10-104v104m8-97v97"/>
+  <path fill="#1d1c42" d="M0 97h159v55h113v-36h29v32h51v-15h28v18h96v-10h28v12h37v9h161v-6h56v-22h24v17h62V98h29v51h41v-33h49v18h51V85h47v-3h139v108H0Z"/>
+  <g fill="none" stroke-width="2">
+    <path stroke="#ff79ab" d="M271 132h30m-30-6h30m-30-6h30m545-15h26m-26 6h26m-26 6h26m-26 6h26m-26 6h26M420 150h51"/>
+    <path stroke="#fed696" d="M91 161h436m215 3h395M139 147h125m493-9h24m109 6h125"/>
+  </g>
+  <path fill="url(#sea)" d="M0 169h1200v71H0Z"/>
+  <path fill="#f192ba" d="M219 173h236l-73 2H203zm117 5h75l-39 2zm20 5h44l-80 3zm384-10h166l-93 3zm38 9h101l-55 2z"/>
+  <path fill="#ffc698" d="M412 171h132l-61 1zm301 1h80l-62 2zm5 6h83l-46 2z"/>
+  <use xlink:href="#junk" x="700" y="179"/>
+</svg>

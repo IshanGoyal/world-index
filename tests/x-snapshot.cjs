@@ -124,6 +124,29 @@ test("endpoint rejects writes, drops extra fields and coalesces concurrent reads
   assert.equal(JSON.parse(a.body)[id].extra,undefined);
   assert.equal(requests,1);
 });
+test("concurrent misses share the full ranking read and recover after a failed batch",async t=>{
+  const handler=require("../api/x-views.js");
+  let reads=0;
+  t.mock.method(require("../scripts/grok-store.cjs"),"snapshot",async()=>{
+    if(++reads===1)throw Error("offline");
+    return {[id]:{post:pid,total:reads,at:Date.now()}};
+  });
+  async function get(method){
+    const res={setHeader(){},end(body){this.body=body;}};
+    await handler({method},res);
+    return res;
+  }
+  const batch=()=>Promise.all(Array.from({length:12},(_,i)=>get(i===0?"HEAD":"GET")));
+  const failed=await batch();
+  assert.equal(reads,1);
+  assert(failed.every(r=>r.statusCode===503));
+  const fresh=await batch();
+  assert.equal(reads,2);
+  assert(fresh.every(r=>r.statusCode===200));
+  assert.equal(fresh[0].body,undefined);
+  assert(fresh.slice(1).every(r=>JSON.parse(r.body)[id].total===2));
+  assert.equal(JSON.parse((await get("GET")).body)[id].total,3);
+});
 test("writer refuses branch and pull request contexts",async()=>{
   for(const env of [{GITHUB_REF:"refs/heads/demo",GITHUB_EVENT_NAME:"schedule"},
     {GITHUB_REF:"refs/heads/main",GITHUB_EVENT_NAME:"pull_request"}])
@@ -144,7 +167,11 @@ test("ranking prefers daily data, keeps it on outages and expires stale growth",
   const update=()=>{};
   await ranking.refresh(update);
   assert.equal(ranking.count({id},"total"),111);
+  clock+=14999;
+  await ranking.refresh(update);
+  assert.deepEqual(paths,["/api/x-views","/data/x-views.json"]);
   online=true;
+  clock++;
   await ranking.refresh(update);
   assert.equal(ranking.count({id},"day"),18);
   online=false;
@@ -256,8 +283,11 @@ test("reviewed posts are searchable without changing attribution, ranking or eli
   const parse=s=>JSON.parse(s.slice(s.indexOf(" = ")+3).trim().slice(0,-1));
   const full=parse(files.get("data/catalog.js")).worlds;
   const slim=parse(require("../scripts/player-catalog.cjs").playerCatalog(files.get("data/catalog.js"))).worlds;
-  const extra=parse(files.get("src/hosted-list.js")).flatMap(g=>g.supplement?[g.supplement]:[]);
-  const rows=[...slim,...extra], scope=new Set(rows);
+  const player=require("node:vm").runInNewContext([files.get("src/tour-picks.js"),files.get("src/hosted-list.js"),
+    require("node:fs").readFileSync(require.resolve("../src/hosted.js"),"utf8"),"HostedPlayer"].join("\n"),{URL});
+  const rows=[...slim];
+  player.extend(rows,Math.max(...player.approvals.map(a=>player.validity(a).checked)),true);
+  const scope=new Set(rows);
   const index=require("../src/search.js").build(rows);
   const byId=new Map(rows.map(w=>[w.id,w]));
   const ranked=require("../tracking/verified-posts.json");
