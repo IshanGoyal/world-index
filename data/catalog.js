@@ -5953,7 +5953,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/abyss"
       },
-      "summary": "Follow a jellyfish past coral and swaying kelp."
+      "summary": "Swim through a kelp forest and look for marine life along the edge of a coral reef."
     },
     {
       "id": "121476d82423",
@@ -5983,7 +5983,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/metro-paris"
       },
-      "summary": "Drive a train on any of the 16 Paris Métro lines."
+      "summary": "Ride the Paris Métro as a passenger or take the controls and drive the train yourself."
     },
     {
       "id": "a11f99943077",
@@ -6028,7 +6028,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/afterlight"
       },
-      "summary": "Listen for running water in the abandoned Piscine des Ormes."
+      "summary": "Walk around the abandoned Piscine des Ormes, then get into the pool and explore it from the water."
     },
     {
       "id": "a68536ab70a0",
@@ -6070,7 +6070,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/slopwater"
       },
-      "summary": "Pilot a tiny submarine through the depths of an alien ocean."
+      "summary": "Pilot a tiny submarine through an alien ocean. Use the map to get your bearings and press Space to rise."
     },
     {
       "id": "babd9dab3fa6",
@@ -6105,7 +6105,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/parkbound"
       },
-      "summary": "Race karts through Yosemite or leave the track to hike."
+      "summary": "Explore Yosemite, Joshua Tree and Olympic National Parks on foot or by car. Follow a guided tour or roam freely."
     },
     {
       "id": "c8f94ac78694",
@@ -6132,7 +6132,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/void-explorer"
       },
-      "summary": "Fly between solar systems and choose a planet to land on."
+      "summary": "Fly between solar systems, choose a planet and land to explore its surface."
     },
     {
       "id": "8d40365c8f71",
@@ -6159,7 +6159,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/sunwake"
       },
-      "summary": "Sail through rough seas toward the next lighthouse."
+      "summary": "Take a sailboat out to sea and look for lighthouses along the way."
     },
     {
       "id": "6b69b13fbcfb",
@@ -6187,7 +6187,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/little-ritual"
       },
-      "summary": "Deliver coffee to neighbors on a planet small enough to walk around."
+      "summary": "Take a coffee break in a café town small enough to wrap around its own planet."
     },
     {
       "id": "5fec879de0ab",
@@ -6218,7 +6218,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/notre-damn"
       },
-      "summary": "Step inside Notre-Dame and walk the length of the nave."
+      "summary": "Explore Notre-Dame Cathedral in Paris on foot using the arrow keys or touch controls."
     },
     {
       "id": "633ec0170c5e",
@@ -6245,7 +6245,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/forest-walks"
       },
-      "summary": "Walk the same forest in three different worlds."
+      "summary": "Take a walk through three forest scenes, including Firefly Wood and Interference Grove."
     },
     {
       "id": "d063eac90608",
@@ -6272,7 +6272,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/light-and-matter"
       },
-      "summary": "Move a lamp through the gallery and watch the shadows shift."
+      "summary": "Move a lamp around a museum gallery and watch how the light changes the exhibits."
     },
     {
       "id": "bc8b6ba83d84",
@@ -6301,7 +6301,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/physics-museum"
       },
-      "summary": "Set a grove of linked pendulums swinging at the Museum of Motion."
+      "summary": "Explore the Museum of Motion, a virtual physics exhibition you can navigate by keyboard or touch."
     },
     {
       "id": "928d77a07ef9",
@@ -6329,7 +6329,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/tidegarden"
       },
-      "summary": "Trace the shoreline of a tropical island and its living reef."
+      "summary": "Explore a tropical island and its living reef in Chrome on desktop."
     },
     {
       "id": "4dd13387503d",
@@ -6357,7 +6357,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/backroom-center-corrupted"
       },
-      "summary": "Navigate a maze of server rooms as your camcorder picture deteriorates."
+      "summary": "Find your way through a maze of server rooms in a data center that feels like the Backrooms."
     },
     {
       "id": "26b628a0a623",
@@ -6391,7 +6391,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/paris-atlas"
       },
-      "summary": "Walk Paris from the Palais Garnier to the Arc de Triomphe."
+      "summary": "Walk or drive through Paris and look for the Eiffel Tower and Place de l’Opéra."
     },
     {
       "id": "7d22b5252f1c",
@@ -6429,7 +6429,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/heyboma/status/2112581867962802217"
       },
-      "summary": "Orbit Great Zimbabwe’s stone walls and Lalibela’s rock-hewn church."
+      "summary": "Choose an African landmark such as Great Zimbabwe or Bete Giyorgis and rotate the 3D model to examine it from every side."
     },
     {
       "id": "418103d2353c",
@@ -6462,7 +6462,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/JasonMichalas/agent-demos"
       },
-      "summary": "Fly over the High Gardens on Earth in the year 3200."
+      "summary": "Fly through a city on Earth in the year 3200. Jump straight to the High Gardens or the Waterfall Gate."
     },
     {
       "id": "40d23613bf27",
@@ -6494,7 +6494,7 @@ const catalog = {
         "url": "https://x.com/DilumSanjaya/status/2120561077385867663"
       },
       "phone": "touch",
-      "summary": "Take the wheel of a Mars rover or let autopilot drive."
+      "summary": "Unfold the Mars rover, check its instruments and steer across rocky terrain by hand or on autopilot."
     },
     {
       "id": "e3a013f0e138",
@@ -6528,7 +6528,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/the-general-from-france-1v"
       },
-      "summary": "Walk past market stalls and a town crier in 1777 Philadelphia."
+      "summary": "Walk Philadelphia’s High Street in 1777. Weave through the market stalls and look for the town crier."
     },
     {
       "id": "0492c39504b9",
@@ -6575,7 +6575,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/san-francisco-world-s-fair-1915-y"
       },
-      "summary": "Visit the Palace of Fine Arts as it stood in 1915."
+      "summary": "Walk or fly over San Francisco’s 1915 World’s Fair, then switch eras to compare the Marina across time."
     },
     {
       "id": "ec06ea8e9719",
@@ -6616,7 +6616,7 @@ const catalog = {
         "url": "https://astra-games.ycombinator.com/g/skywing-iy"
       },
       "phone": "touch",
-      "summary": "Catch a thermal over Manhattan as a peregrine falcon."
+      "summary": "Glide past the Golden Gate Bridge as a brown pelican, or soar over the Grand Canyon as a bald eagle."
     },
     {
       "id": "307a83b841c8",
@@ -6653,7 +6653,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/vibe-skate-lj"
       },
-      "summary": "Time a flip and stick the landing at the skatepark."
+      "summary": "Skate in Riverside, New Jersey. Hold Flip, release it and time your landing to hit the blue or gold zone."
     },
     {
       "id": "ca235d36747b",
@@ -6691,7 +6691,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/katadelos/oxford.js"
       },
-      "summary": "See turn-of-the-century Oxford on foot, by train or from above."
+      "summary": "Explore Oxford between 1897 and 1914 on foot, by train or from the air."
     },
     {
       "id": "58785fe162cc",
@@ -6720,7 +6720,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/camwalk-w4"
       },
-      "summary": "Meet friends on the map and walk through Cambridge together.",
+      "summary": "Walk through Cambridge as a guest or join a team to explore together.",
       "model": "GPT-6.3 Astra",
       "modelSource": "https://x.com/jeezig/status/2134988247361286225"
     },
@@ -6768,7 +6768,7 @@ const catalog = {
         "url": "https://github.com/katherinebernstein/san-francisco-parking-simulator"
       },
       "phone": "touch",
-      "summary": "Read the curb and squeeze into a spot in North Beach."
+      "summary": "Park on a San Francisco street using your mirrors and curb cameras. Step out to see how much room you left at each bumper."
     },
     {
       "id": "c0f3f5c50be5",
@@ -6800,7 +6800,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/kowloon-walled-city-1"
       },
-      "summary": "Navigate the neon alleys of Kowloon Walled City."
+      "summary": "Navigate Hong Kong’s Kowloon Walled City on foot. Use the minimap to keep your bearings as you run and jump."
     },
     {
       "id": "fc9df8efceec",
@@ -6830,7 +6830,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt"
       },
-      "summary": "Drift through Shinkai after dark or enter the street league."
+      "summary": "Drive through Shinkai’s neon streets, join the Street League or race with other players."
     },
     {
       "id": "ab0a8f5ae7a6",
@@ -6864,7 +6864,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/deepavali-in-mylapore-ln"
       },
-      "summary": "Follow the sparklers through Mylapore to watch Deepavali fireworks."
+      "summary": "Follow a trail of sparklers through Mylapore in Chennai during Diwali. You can pause the flashing lights."
     },
     {
       "id": "5c0c18eb5431",
@@ -6964,7 +6964,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/snowmaker/grip-school"
       },
-      "summary": "Time your brakes to stop a Powell–Hyde cable car on the stripe."
+      "summary": "Grip the cable on San Francisco’s Powell Street, then release it and brake to bring the car to a stop."
     },
     {
       "id": "fadf3be5590b",
@@ -7070,7 +7070,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/snowmaker/bay-pilot"
       },
-      "summary": "Steer a quarter-mile cargo ship under the Golden Gate Bridge."
+      "summary": "Steer a cargo ship under the Golden Gate Bridge. Adjust your engine speed as you cross San Francisco Bay."
     },
     {
       "id": "6779c1695a4e",
@@ -7108,7 +7108,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/human-hours-manhattan-2036-qg"
       },
-      "summary": "See what Manhattan might look like from the sidewalk in 2036."
+      "summary": "Take a walk through a vision of Manhattan in 2036. Choose Quick Start to head straight into the city."
     },
     {
       "id": "33166ac2e97e",
@@ -7137,7 +7137,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/microduck-the-last-pollinator-rk"
       },
-      "summary": "Fly above flooded gardens or dive into caverns as a robot duck."
+      "summary": "Fly, dive and skate through flooded gardens and caverns as a tiny robot duck."
     },
     {
       "id": "a5f326a79f07",
@@ -7165,7 +7165,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/mbz-horizon-1fe"
       },
-      "summary": "Drift through Aurelia’s neon streets on a motorcycle."
+      "summary": "Race a motorcycle through the neon streets of Aurelia. Drift with the space bar and boost with Shift."
     },
     {
       "id": "fb86c4e484f8",
@@ -7201,7 +7201,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/gethu-theru-auto-iii-zz"
       },
-      "summary": "Take an auto rickshaw through Chennai to Marina Beach."
+      "summary": "Explore Chennai on foot or by car. Open the map to find Anna Nagar Tower and Marina Beach."
     },
     {
       "id": "4507d1da591a",
@@ -7234,7 +7234,7 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/multiworlds-yw"
       },
-      "summary": "Find the hidden dock by submarine to unlock an SR-71 flight."
+      "summary": "Explore the islands of Arkade City by car, aircraft or submarine. Roam on your own or take a crew drive. Requires WebGL 2."
     },
     {
       "id": "030e8a7e2812",
@@ -7277,7 +7277,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/majilesh/last-human-driver"
       },
-      "summary": "Deliver sourdough before San Francisco’s last human driving permit expires."
+      "summary": "Take the wheel in San Francisco, drift around corners and use a burst of speed on the straights."
     },
     {
       "id": "07066da3db99",
@@ -7310,7 +7310,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/vladasanadev/xmasglitch"
       },
-      "summary": "Slip between worlds on Christmas Eve by Shenzhen Bay.",
+      "summary": "Run, slide and jump through Shenzhen Bay. Press Shift to switch worlds mid-stride.",
       "model": "GPT-6.3 Astra",
       "modelSource": "https://x.com/vladasanadev/status/2135707728354185355"
     },
@@ -7363,7 +7363,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/snowmaker/road-zipper"
       },
-      "summary": "Shift the Golden Gate Bridge’s median one concrete block at a time."
+      "summary": "Drive the Road Zipper that moves the lane divider on San Francisco’s Golden Gate Bridge."
     },
     {
       "id": "ef7a8f89730a",
@@ -7399,7 +7399,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/greggman/gen-city-auto"
       },
-      "summary": "Generate a city, drive its streets and switch to a helicopter."
+      "summary": "Drive through a city generated for you, switch to a helicopter to scout the streets, or generate a new city. Requires WebGPU."
     },
     {
       "id": "db9931de1994",
@@ -7449,7 +7449,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/nim442/cdmx-eagle"
       },
-      "summary": "Skim the canals of Tenochtitlan as an eagle in 1519.",
+      "summary": "See Tenochtitlan in 1519 from an eagle’s point of view. Bank over the city, dive and climb back up.",
       "model": "GPT-6.3 Astra",
       "modelSource": "https://x.com/eminimnim/status/2132952592451829777"
     },
@@ -7532,7 +7532,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/earthtojake/swingverse"
       },
-      "summary": "Swing through Times Square and dive toward the street."
+      "summary": "Swing above Manhattan and Brooklyn. Release on the upswing for height or press Q to dive."
     },
     {
       "id": "29773e3b3cd1",
@@ -7586,7 +7586,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/diffusionstudio/fuji-drift"
       },
-      "summary": "Slide a Skyline GT-R through rice terraces beneath Mount Fuji."
+      "summary": "Drive along the north shore near Mount Fuji and use the handbrake to drift through turns."
     },
     {
       "id": "d3286bef41ff",
@@ -7647,7 +7647,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/norio/tokyo-platform"
       },
-      "summary": "Walk the same Tokyo train platform in 2026 and 2126."
+      "summary": "Walk around Kōenji Station in Tokyo and press T to see the same place in a different year."
     },
     {
       "id": "305b67d51725",
@@ -7693,7 +7693,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/lauramionel/cayley-flight-simulator"
       },
-      "summary": "Choose from nine aircraft and fly in live weather."
+      "summary": "Pick an airport anywhere in the world and take the controls. Use the arrow keys to steer and W and S to adjust the throttle."
     },
     {
       "id": "06f8662d93e0",
@@ -7769,7 +7769,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/mindblown_ai/status/2113013434203910266"
       },
-      "summary": "Race through San Francisco or take to the air above the bay."
+      "summary": "Drive a roadster through San Francisco. Pull the handbrake to turn, then hit the nitro boost."
     },
     {
       "id": "c8bff650dcd7",
@@ -7811,7 +7811,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/shalenchanka/TheVilnius"
       },
-      "summary": "Watch streetlights come on as trolleybuses cross the Green Bridge in Vilnius."
+      "summary": "Explore a map of Vilnius, Lithuania’s capital. Pan across the city and rotate the view with Q and E."
     },
     {
       "id": "f8408d2cb612",
@@ -7862,7 +7862,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/johnsontamiwt/pelican-hk"
       },
-      "summary": "Pedal through Central, Yau Tsim Mong and Sha Tin.",
+      "summary": "Cycle through Hong Kong, from Central to Sha Tin. Drag to swing the camera around your bike.",
       "model": "Claude Opus + GPT-6.3 Astra",
       "modelSource": "https://x.com/TamJohn20765624/status/2131986449931338227"
     },
@@ -7919,7 +7919,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/SimonSaysGiveMeSmile/gtasf.lol"
       },
-      "summary": "Launch a startup in a Tenderloin hotel room and chase an IPO."
+      "summary": "Play a startup founder in San Francisco. Walk the Tenderloin and press F to interact with your surroundings."
     },
     {
       "id": "f0af66485caf",
@@ -7955,7 +7955,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/anythingeverything556-blip/browser-flight-sim"
       },
-      "summary": "Choose an airport and take off in one of seven aircraft."
+      "summary": "Choose a departure airport and take flight over the world with your keyboard and mouse."
     },
     {
       "id": "bf9dc4e91984",
@@ -7985,7 +7985,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/simandebvu/harare"
       },
-      "summary": "Drive a kombi through central Harare and pick up fares."
+      "summary": "Drive through central Harare. Find Fourth Street and click a destination to set your GPS."
     },
     {
       "id": "dfbb6f601bf6",
@@ -8015,7 +8015,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Akay-mighty/Kaduna-need-for-speed-"
       },
-      "summary": "Race a Cybertruck around Kaduna’s city circuit."
+      "summary": "Race a Cybertruck through Kaduna, Nigeria."
     },
     {
       "id": "ae258cae30af",
@@ -8046,7 +8046,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/briankariuki/slop-nairobi"
       },
-      "summary": "Pilot a helicopter past the towers of downtown Nairobi."
+      "summary": "Explore Nairobi on foot, by bike or by car. Switch to flight for an overhead view."
     },
     {
       "id": "6e6b107d727c",
@@ -8079,7 +8079,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/dearfaint/slop-guangzhou"
       },
-      "summary": "Find Canton Tower across the Pearl River from Huacheng Square."
+      "summary": "Explore Zhujiang New Town in Guangzhou. Look for Canton Tower across the Pearl River from Huacheng Square."
     },
     {
       "id": "573e980c10b0",
@@ -8146,7 +8146,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/dash122/ski_map"
       },
-      "summary": "Ride the lift up Mount Niseko Annupuri and snowboard back down."
+      "summary": "Ride a ski lift up Mount Niseko Annupuri in Hokkaido, then snowboard down."
     },
     {
       "id": "372c27acf127",
@@ -8176,7 +8176,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Aymn74/riyadh-360"
       },
-      "summary": "Drive past the towers of Olaya at dusk."
+      "summary": "Drive a white Land Cruiser through Riyadh or take a guided tour of the city."
     },
     {
       "id": "3b6f3c26cabe",
@@ -8206,7 +8206,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/YakirLove/ShangHai"
       },
-      "summary": "Look across the Huangpu from the Bund to Lujiazui."
+      "summary": "Explore Shanghai along the Huangpu River, from the Bund to the towers of Lujiazui."
     },
     {
       "id": "2c712eb426d9",
@@ -8238,7 +8238,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/skyh24/slop-shenzhen"
       },
-      "summary": "Follow Shennan Avenue through Shenzhen’s Futian and Nanshan districts."
+      "summary": "Explore Shenzhen’s Nanshan and Futian districts in a browser with WebGPU."
     },
     {
       "id": "c7f704f99b03",
@@ -8275,7 +8275,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/zz85/slop-singapore"
       },
-      "summary": "Cycle around Marina Bay, then see the waterfront from above."
+      "summary": "Walk or cycle around Marina Bay in Singapore, then fly over the waterfront."
     },
     {
       "id": "585205411d2a",
@@ -8308,7 +8308,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/shwang1979/slop-taipei"
       },
-      "summary": "Take a scooter through Ximending or fly past Taipei 101."
+      "summary": "See Taipei by taxi, scooter or helicopter. Explore Ximending and look for Taipei 101 in Xinyi."
     },
     {
       "id": "ce56c2c4d721",
@@ -8341,7 +8341,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/hebe13579/slop-taipei"
       },
-      "summary": "Cross the Taipei Basin by bike or lift off above the city."
+      "summary": "Explore the Taipei Basin on foot or by bike, then fly above the city to see its shape."
     },
     {
       "id": "ba5c3ff1aec0",
@@ -8373,7 +8373,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/sc0Vu/slop-taipei"
       },
-      "summary": "Jump between Taipei neighborhoods and zoom down to street level."
+      "summary": "Click anywhere on the Taipei map to jump there, then zoom in with the scroll wheel."
     },
     {
       "id": "364010c23a14",
@@ -8404,7 +8404,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/AmirRangerYr/slop-tehran"
       },
-      "summary": "Drive from Azadi Square toward Mehrabad Airport."
+      "summary": "Explore Tehran around Azadi Square, Ekbatan and Mehrabad Airport. Switch from street level to flight."
     },
     {
       "id": "e7d7c2c2d1cb",
@@ -8437,7 +8437,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/sara_kumodeck/status/2113548620448645578"
       },
-      "summary": "Zoom in on the streets of Tokyo’s Shibuya district.",
+      "summary": "Look around Tokyo’s Shibuya district in 3D. Drag to turn and pinch to zoom.",
       "model": "Claude Opus 5.5"
     },
     {
@@ -8469,7 +8469,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/LightYearZh/slop-wuhan"
       },
-      "summary": "Stroll down Jianghan Road or take a taxi across Wuhan."
+      "summary": "Explore Wuhan on foot or take a taxi to Jianghan Road."
     },
     {
       "id": "1b0c9ed4a7ee",
@@ -8498,7 +8498,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Liuzr-523/slop-xining"
       },
-      "summary": "Cycle from Haihu Square toward Qilin Bay."
+      "summary": "Explore the Haihu district and Qilin Bay in Xining, China."
     },
     {
       "id": "bc737f2c4b3f",
@@ -8529,7 +8529,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/askonring/aalborg-twin"
       },
-      "summary": "Find Budolfi Cathedral near the banks of the Limfjord."
+      "summary": "Explore Aalborg on the Limfjord. Look for Budolfi Church, then pick up speed to see more of the city."
     },
     {
       "id": "52d4ba3b77e4",
@@ -8562,7 +8562,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/biko8/slop-barcelona"
       },
-      "summary": "Plot a route through the Eixample grid toward Gràcia."
+      "summary": "Find Eixample, Gràcia and Sants on a map of Barcelona. Pick a destination to set your GPS."
     },
     {
       "id": "0bb31bfc7cbe",
@@ -8592,7 +8592,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/Aaron_1337/status/2113969912158847343"
       },
-      "summary": "Drive to the Brandenburg Gate and continue on foot."
+      "summary": "Drive through Berlin to the Brandenburg Gate, then switch to a bicycle or fly above the city."
     },
     {
       "id": "5691341cf20c",
@@ -8623,7 +8623,7 @@ const catalog = {
         "url": "https://github.com/oskarrough/nkgta"
       },
       "phone": "touch",
-      "summary": "Pedal uphill through Neukölln or walk to Tempelhof."
+      "summary": "Explore Neukölln, Berlin, on foot or by bike in oskarrough’s browser game."
     },
     {
       "id": "e5c8395cc25f",
@@ -8655,7 +8655,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/martincollignon/copenhagen-twin"
       },
-      "summary": "Bike across Queen Louise’s Bridge into Copenhagen’s Nørrebro district."
+      "summary": "Explore Copenhagen by bicycle, then switch to flight to see how the city fits together."
     },
     {
       "id": "4ddb0d2cacfe",
@@ -8689,7 +8689,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/ginocingolani/slop-donostia"
       },
-      "summary": "Survey San Sebastián from Mount Igeldo to Sagüés."
+      "summary": "Explore San Sebastián, also known as Donostia, in the Basque Country. Requires a browser with WebGPU."
     },
     {
       "id": "f500a5a51cf0",
@@ -8720,7 +8720,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/rolandsmeenk/ede-in-3d"
       },
-      "summary": "Zoom in on Ede’s Oude Kerk and the streets of Kernhem."
+      "summary": "Look for the Oude Kerk and zoom in on Kernhem in a 3D model of Ede in the Netherlands."
     },
     {
       "id": "8b5f346be712",
@@ -8751,7 +8751,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/emmanpi/slop-geneva"
       },
-      "summary": "Follow the Rhône to the point where it meets the Arve."
+      "summary": "Explore Geneva, Switzerland, in 3D. Drag to look around and pinch to bring a street closer."
     },
     {
       "id": "7f91fc2258a0",
@@ -8782,7 +8782,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/kinotus/slop-helsinki"
       },
-      "summary": "Trace a route from Helsinki’s Senate Square to Market Square."
+      "summary": "Look for Helsinki’s Senate Square and Market Square, then zoom in to compare their surroundings."
     },
     {
       "id": "6608cbfc438c",
@@ -8814,7 +8814,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/mhmmd5225/SLOPMARAS"
       },
-      "summary": "Find Ulu Camii in the heart of Kahramanmaraş."
+      "summary": "Find the Ulu Camii in Kahramanmaraş, Türkiye. Approach it on foot, by bike, by car or from the air."
     },
     {
       "id": "f5ad56ae5f23",
@@ -8845,7 +8845,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/meoyawn/slop-kazan"
       },
-      "summary": "Follow the Kazanka River by helicopter toward the Volga."
+      "summary": "Walk the streets of Kazan, Tatarstan, or switch to a bird’s-eye view and fly over the city."
     },
     {
       "id": "d1bb9dc841c1",
@@ -8876,7 +8876,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/basteau/leuven.social"
       },
-      "summary": "Walk across the Grote Markt in a miniature Leuven."
+      "summary": "Walk through Leuven’s Grote Markt in Belgium. Tap where you want to go or use the keyboard."
     },
     {
       "id": "60221ea5beb4",
@@ -8914,7 +8914,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Nelsonchris1/london-loop"
       },
-      "summary": "Take a double-decker bus around central London."
+      "summary": "Drive a double-decker bus around central London’s Zone 1."
     },
     {
       "id": "0136931156ce",
@@ -8941,7 +8941,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/bchapuis/status/2120571275743784990"
       },
-      "summary": "Drift through Montreux beside Lake Geneva."
+      "summary": "Drive through Montreux on the Swiss shore of Lake Geneva."
     },
     {
       "id": "c25366c6e0a1",
@@ -8972,7 +8972,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/selakavon/slop-pardubice"
       },
-      "summary": "Find the Green Gate on a walk through Pardubice."
+      "summary": "Look for the Green Gate in Pardubice. Switch between walking, cycling, driving and flying."
     },
     {
       "id": "f81c836efbfd",
@@ -9003,7 +9003,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/rnachoc/sevilla-sim"
       },
-      "summary": "Use the map to find Triana across the river in Seville."
+      "summary": "Explore Triana in Seville. Drag to look around and press M to get your bearings on the map."
     },
     {
       "id": "91b861114c45",
@@ -9037,7 +9037,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/bertt/slop-utrecht"
       },
-      "summary": "Pedal a cargo bike along the Oudegracht toward the Dom Tower."
+      "summary": "Ride a cargo bike through Utrecht. Follow the Oudegracht canal and look for the Dom Tower."
     },
     {
       "id": "d4370735a085",
@@ -9070,7 +9070,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/yurtarmehmet/slop-valencia"
       },
-      "summary": "Plot a route from València’s old town to Russafa."
+      "summary": "Set your GPS for Russafa or Ciutat Vella and trace the Túria through València on the map."
     },
     {
       "id": "34ff8537d734",
@@ -9098,7 +9098,7 @@ const catalog = {
         "url": "https://x.com/OrestesGaolin/status/2114423799382679687"
       },
       "phone": "touch",
-      "summary": "Switch to the cockpit for a pilot’s view of Warsaw."
+      "summary": "Take a small plane above Marszałkowska and see Warsaw’s skyline at night."
     },
     {
       "id": "89fd306719c3",
@@ -9130,7 +9130,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/colorfield/slop-zurich"
       },
-      "summary": "Ride a cargo bike along Zürich’s Limmat River."
+      "summary": "Explore Zürich in 3D, dragging to look around and pinching to zoom into the city."
     },
     {
       "id": "40ebf1eecdfa",
@@ -9164,7 +9164,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/mrubens/go-to-ann-arbor"
       },
-      "summary": "Plot a route across Ann Arbor or jump straight to your destination."
+      "summary": "Pick a spot in Ann Arbor, Michigan. Click to jump there or right-click to see a route."
     },
     {
       "id": "5b78854f7917",
@@ -9195,7 +9195,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/markleary/drive-boston"
       },
-      "summary": "Drive across Boston from Charlestown to Mattapan.",
+      "summary": "Drive through Boston from Charlestown to Mattapan using a keyboard, touchscreen or gamepad.",
       "model": "GPT-6 Astra + Claude"
     },
     {
@@ -9230,7 +9230,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/edwinzhng/slop-calgary"
       },
-      "summary": "Pick a destination in East Village or Kensington on the Calgary map."
+      "summary": "Search the map for Kensington or East Village, then tap a destination to explore Calgary."
     },
     {
       "id": "ae373729025a",
@@ -9264,7 +9264,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/strapcat/slop-glens-falls"
       },
-      "summary": "Cross the Hudson between Glens Falls and South Glens Falls."
+      "summary": "Explore Glens Falls and South Glens Falls in upstate New York. Switch travel modes with the number keys."
     },
     {
       "id": "3568b4caba24",
@@ -9296,7 +9296,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/amaryland87/mpls-drive"
       },
-      "summary": "Pick up driving jobs on the streets of Minneapolis."
+      "summary": "Take a drive through Minneapolis, Minnesota, from your browser."
     },
     {
       "id": "3a7c4228219f",
@@ -9326,7 +9326,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/moeealii/little-mississauga"
       },
-      "summary": "Watch headlights trace the roads through miniature Mississauga after dark."
+      "summary": "Pan across a miniature Mississauga, Ontario, and zoom in to see individual streets."
     },
     {
       "id": "bf17b66f68ad",
@@ -9372,7 +9372,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/unable12/slop-sanfrancisco"
       },
-      "summary": "Drive a Waymo through San Francisco or switch to a helicopter."
+      "summary": "Pick a way to cross San Francisco. Walk, cycle or drive through the streets, then fly over the same route."
     },
     {
       "id": "63c4c1227933",
@@ -9461,7 +9461,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/VibezZzCoder/euc-sanfrancisco"
       },
-      "summary": "Ride an electric unicycle through San Francisco and practice your jumps."
+      "summary": "Ride an electric unicycle through San Francisco. Steer with a finger and tap to jump."
     },
     {
       "id": "8d519dad6689",
@@ -9496,7 +9496,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/treycausey/slop-seattle"
       },
-      "summary": "Rise above Pioneer Square for a look south toward SoDo."
+      "summary": "Explore Seattle from Pioneer Square to SoDo. Change altitude to see the neighborhoods from above."
     },
     {
       "id": "51095b80dc09",
@@ -9534,7 +9534,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/johnfewell/slop-toronto"
       },
-      "summary": "Cycle along Toronto’s waterfront and fly over downtown."
+      "summary": "Follow Toronto’s waterfront by bike, then fly overhead to trace the shoreline."
     },
     {
       "id": "73fe51799e42",
@@ -9569,7 +9569,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/aalghooneh/slop-toronto"
       },
-      "summary": "Head north from Toronto’s harbour to Bloor Street."
+      "summary": "Tour Toronto on foot, by car or by bike. Press 4 to see the city from the air."
     },
     {
       "id": "ce6e641bef85",
@@ -9608,7 +9608,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Youseph-Elkhouly/gta-the-6"
       },
-      "summary": "Watch a subway train cross Toronto’s Bloor Viaduct."
+      "summary": "Look around downtown Toronto in 3D. Drag to turn your view and pinch to zoom into the streets."
     },
     {
       "id": "30eaf851e9aa",
@@ -9638,7 +9638,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/riantorres1975/slop-uruapan"
       },
-      "summary": "Run through central Uruapan, then hop into a car."
+      "summary": "Walk through Uruapan in Michoacán, Mexico. Hold Shift to break into a run."
     },
     {
       "id": "4c761d524cfd",
@@ -9667,7 +9667,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/backmeupplz/vancouver"
       },
-      "summary": "Zoom from Vancouver out toward Port Coquitlam."
+      "summary": "Zoom in on Vancouver and Port Coquitlam, British Columbia. Drag to explore the details."
     },
     {
       "id": "2529d7fcc076",
@@ -9698,7 +9698,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/mesantelli/status/2114805565813936618"
       },
-      "summary": "Travel along Avenida Rivadavia by bike or by car."
+      "summary": "Follow Avenida Rivadavia through Buenos Aires on foot, by bike or from the air."
     },
     {
       "id": "9da46753e5fd",
@@ -9726,7 +9726,7 @@ const catalog = {
         "url": "https://x.com/xthomasms/status/2113641952931377428"
       },
       "phone": "touch",
-      "summary": "Trade the map for a biplane and fly over Goiânia."
+      "summary": "Fly a biplane over the plazas and treetops of miniature Goiânia on a course with 50 cards."
     },
     {
       "id": "dac267b2f526",
@@ -9768,7 +9768,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Denzy7/slop-newyork"
       },
-      "summary": "Cycle through Manhattan on a map built for lower-end graphics cards."
+      "summary": "Walk, cycle, drive or fly through Manhattan in a lighter version of New York designed for less powerful graphics cards."
     },
     {
       "id": "4c25ec0d37bc",
@@ -9810,7 +9810,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/mkturkcan/valdrada"
       },
-      "summary": "Watch traffic and pedestrians move through New York’s five boroughs."
+      "summary": "Explore Manhattan on a map of New York City."
     },
     {
       "id": "116eb36e7c70",
@@ -9864,7 +9864,7 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/billpwchan/neon-zenith"
       },
-      "summary": "Drive down Temple Street or fly over Kowloon in 2077."
+      "summary": "Drive through Hong Kong, then switch to flight to see the city from above."
     },
     {
       "id": "bd1daaff2fad",
@@ -9926,7 +9926,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/mindblown_ai/status/2133343565849772387"
       },
-      "summary": "Race other drivers along the Las Vegas Strip in a Formula One car."
+      "summary": "Race through Las Vegas in a Formula car. Change the camera angle as you brake into the turns."
     },
     {
       "id": "367cdf9f272d",
@@ -9995,7 +9995,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/konstiwohlwend/status/2132621999147294892"
       },
-      "summary": "Glide over San Francisco, Sydney or Tokyo with other players."
+      "summary": "Walk, drive or fly across a virtual Earth. Press the space bar twice to glide."
     },
     {
       "id": "565487b53578",
@@ -10026,7 +10026,7 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/anmoltukrel/status/2128972522066481247"
       },
-      "summary": "Hunt for hidden sleighs around Santa’s workshop."
+      "summary": "Search the North Pole for hidden sleighs and surprises in Santa’s workshop."
     },
     {
       "id": "04f520d4e7ad",

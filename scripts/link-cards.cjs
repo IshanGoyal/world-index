@@ -7,6 +7,7 @@ const travel = require("../play/travel.js");
 const {publicCatalog, retired} = require("./world-export.cjs");
 const {worldLinks} = require("./world-links.cjs");
 const {unavailable} = require("../src/hosted.js");
+const index = require("../src/engine.js");
 const art = require("../play/art.js");
 const origin = "https://tabtourist.com";
 const read = path => readFileSync(resolve(__dirname, "..", path), "utf8");
@@ -36,16 +37,16 @@ function describe(world) {
   return world.name + credit + (where ? " · " + where : "") + " on Tab Tourist.";
 }
 
-// Include the same title, maker and original destination for readers without
-// scripts. Only the catalog supplies the URL, never the path or fragment.
+// Make the destination readable even when scripts fail or a content policy
+// blocks them. Only the catalog supplies the URL, never the path or fragment.
 function fallback(world, description) {
   const url = new URL(world.url);
   const source = url.protocol === "https:" && !url.username && !url.password &&
     !world.unconfirmed && !world.interstitial && (!world.status || world.status === "published") &&
     !unavailable(world.url) ? `<a href="${escape(world.url)}" rel="noopener noreferrer">Open original</a> · ` : "";
-  return `<noscript><h1>${escape(world.name)}</h1><p>${escape(world.maker)}</p>` +
+  return `<article id="intro"><h1>${escape(world.name)}</h1><p>${escape(world.maker)}</p>` +
     `<p>${escape(description)}</p><p>Enable JavaScript to explore Tab Tourist.</p>` +
-    `<p>${source}<a href="/catalog.html">World catalog</a></p></noscript>`;
+    `<p>${source}<a href="/catalog.html">World catalog</a></p></article>`;
 }
 
 // Generate the initial response for each link. The player can change worlds
@@ -109,21 +110,49 @@ function page(template, file, pathname, world, featured, disambiguate = false) {
     // IDs are catalog keys. Neither an asset URL nor a launch permission
     // comes from these attributes.
     html = html.replace('<html lang="en">', `<html lang="en" data-world-id="${world.id}" data-world-slug="${slug}">`)
-      .replace(/<noscript>.*?<\/noscript>/, () => fallback(world, description));
+      .replace(/<article id="intro">[\s\S]*?<\/article>/, () => fallback(world, description));
   }
-  return { file, image, html, url };
+  // The sitemap reuses the approved local preview. Never list shared branding
+  // or the creator's source URL as a world image.
+  return { file, image, html, url, worldImage: card || cover ? imageURL : null };
+}
+
+// Serve a usable first table even if catalog scripts never load. Match the
+// interactive directory's default sort and credits. The links use the same
+// published aliases as the player, including supplemental creator listings.
+function directory(worlds, slugs) {
+  const template = read("catalog.html");
+  const target = '<div id="results"></div>';
+  assert(template.includes(target), "Missing catalog results container");
+  const {rows} = index.find(worlds, {sort: "visits"});
+  const columns = ["name", "place", "model", "visits"].map(key =>
+    `<th class="${key}" scope="col">${index.sortTypes[key][1]}</th>`
+  ).join("");
+  const body = rows.map(w => {
+    const warning = w.status === "paused" ? "Temporarily unavailable" : w.contentAdvisory;
+    const visits = index.value(w, "visits");
+    return `<tr><td><div class="lines"><a class="worldLink" href="/${slugs[w.id]}">${escape(w.name)}</a>` +
+      (warning ? `<small class="notice">${escape(warning)}</small>` : "") +
+      `<small>${escape(w.maker)}</small></div></td>` +
+      `<td class="place"><span>${escape(w.place)}</span><small>${escape(w.modes.join(", "))}</small></td>` +
+      `<td class="model">${escape(index.value(w, "model") || "")}</td>` +
+      `<td class="number">${visits?.toLocaleString("en-US") ?? ""}</td></tr>`;
+  }).join("\n");
+  return template.replace(target, () => `<div id="results"><table class="directory">` +
+    `<caption class="sr">Worlds by reported visits</caption><thead><tr>${columns}</tr></thead>` +
+    `<tbody>${body}</tbody></table></div>`);
 }
 
 function pages() {
   const template = read("index.html");
+  const catalog = publicCatalog();
+  const {worlds, slugs} = worldLinks(catalog, retired);
   const player = template.replace(/\b(src|href)="(?=(?:play|src|data|assets)\/|catalog\.html)/g, '$1="/');
   const result = [
     page(template, "index.html", "/"),
-    page(read("catalog.html"), "catalog.html", "/catalog.html"),
+    page(directory(worlds, slugs), "catalog.html", "/catalog.html"),
     page(read("play/index.html"), "play/index.html", "/"),
   ];
-  const catalog = publicCatalog();
-  const {worlds, slugs} = worldLinks(catalog, retired);
   const titles = new Map();
   for (const world of worlds) {
     const title = travel.tabTitle(world);
@@ -138,10 +167,14 @@ function pages() {
 }
 
 function sitemap(entries) {
-  const urls = new Set(entries.map(page=>page.url));
+  const urls = new Map(entries.map(page => [page.url, page.worldImage]));
   return '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    Array.from(urls).sort().map(url=>`  <url><loc>${escape(url)}</loc></url>\n`).join("") +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+    Array.from(urls.keys()).sort().map(url => {
+      const image = urls.get(url);
+      const preview = image ? `<image:image><image:loc>${escape(image)}</image:loc></image:image>` : "";
+      return `  <url><loc>${escape(url)}</loc>${preview}</url>\n`;
+    }).join("") +
     '</urlset>\n';
 }
 

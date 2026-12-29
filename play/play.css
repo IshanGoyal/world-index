@@ -29,7 +29,7 @@ button, a {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-button {
+button, a[role=button] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -37,7 +37,19 @@ button {
   border-radius: 10px;
 }
 button:disabled { opacity: .38; cursor: default; }
-button:not(:disabled):active { transform: scale(.97); }
+button:not(:disabled):active, a[role=button]:active { transform: scale(.97); }
+#intro {
+  display:grid; gap:1rem; max-width:38rem; margin:auto;
+  padding:calc(2rem + var(--top)) calc(1.5rem + var(--right)) calc(2rem + var(--bottom)) calc(1.5rem + var(--left));
+  max-height:100vh; max-height:100dvh; overflow:auto; overflow-wrap:anywhere;
+}
+#intro a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+/* Allow the player to open without a flash. A blocked or failed script
+   cannot prevent reading the page, even when the browser allows scripts. */
+@media (scripting:enabled) {
+  #intro { animation:waitForPlayer 0s 900ms backwards; }
+  @keyframes waitForPlayer { from { visibility:hidden; } }
+}
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 img, [data-icon], svg { display: block; }
 svg { width: 20px; height: 20px; flex: none; }
@@ -376,7 +388,9 @@ footer {justify-content:flex-end}
   #loadText {margin-top:10px}
 }
 @media (prefers-reduced-motion:reduce) {
-  *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+  *, *::before, *::after { transition:none !important; scroll-behavior:auto !important; }
+  /* The entry page only waits for startup. It never moves or fades. */
+  :where(:not(#intro)), *::before, *::after { animation:none !important; }
 }
 
 /* The world fills the player. Loading and error states never resize it. */
@@ -595,12 +609,12 @@ footer {flex-wrap:wrap}
 #player:not(.browsing) #listView {color:var(--ice);padding-inline:10px}
 .browsing header {position:relative;padding-inline:calc(var(--left) + 20px) calc(var(--right) + 20px)}
 .browsing #viewsNav {display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
-#viewsNav button {
+#viewsNav :is(button,a) {
   display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;
   font-size:14px;font-weight:550;padding:0 16px;border-radius:24px;color:var(--muted);white-space:nowrap;
 }
-#viewsNav button:hover {color:white;background:#ffffff0c}
-#viewsNav button[aria-pressed=true] {background:#ffcd8620;color:var(--accent)}
+#viewsNav :is(button,a):hover {color:white;background:#ffffff0c}
+#viewsNav :is(button,a)[aria-pressed=true] {background:#ffcd8620;color:var(--accent)}
 #viewsNav svg {width:17px;height:17px}
 #directory.mapping > :not(#planet) {display:none}
 #player:has(.mapping) :is(#randomOriginal,#continueTour),.browsing #close {display:none}
@@ -628,17 +642,17 @@ footer {flex-wrap:wrap}
 @media(max-width:720px){
   .browsing header {padding-inline:calc(10px + var(--left)) calc(10px + var(--right))}
   .browsing #viewsNav {position:static;transform:none;margin-left:auto}
-  #viewsNav button {padding-inline:10px}
+  #viewsNav :is(button,a) {padding-inline:10px}
 }
 @media(max-width:550px){
   #player.browsing #leave .brandArt {display:block;width:30px;overflow:hidden}
 }
 @media(max-width:410px){
-  #viewsNav button {padding-inline:7px;gap:5px}
+  #viewsNav :is(button,a) {padding-inline:7px;gap:5px}
   .browsing #viewsNav {gap:1px}
 }
 @media(max-width:370px){
-  #viewsNav button {padding-inline:5px;gap:4px}
+  #viewsNav :is(button,a) {padding-inline:5px;gap:4px}
   /* Allow room for both Resume tour and the random button on small phones. */
   #player.browsing:has(#close:not([hidden])):has(#directory:not(.mapping)) #viewsNav :is([data-icon],svg) {display:none}
 }

@@ -118,8 +118,8 @@ async function directoryTools(page, act) {
   await act("#listView");
   await page.locator("#query").waitFor();
   assert.equal(await page.locator("#player").getAttribute("data-world"),current,"List replaced the running tour");
-  const targets=await page.locator("#viewsNav button").evaluateAll(controls=>
-    controls.every(button=>{
+  const targets=await page.locator("#viewsNav :is(button,a)").evaluateAll(controls=>
+    controls.length===3 && controls.every(button=>{
       const { left,top,width,height,right }=button.getBoundingClientRect();
       return width>=44 && height>=44 && left>=0 && right<=innerWidth &&
         button.contains(document.elementFromPoint(left+width/2,top+height/2));

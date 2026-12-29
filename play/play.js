@@ -342,7 +342,17 @@
       (catalogById.has(w.id) || hosted.has(w.id))));
   }
   $("atlas").onclick=showGlobe;
-  $("listView").onclick=()=>setMenu(true);
+  // Keep the active trip in place. Opening List in another tab goes to the
+  // standalone catalog, where no running player is needed.
+  const listView=$("listView");
+  listView.onclick=event=>{
+    if(event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey))return;
+    event?.preventDefault();
+    setMenu(true);
+  };
+  // The anchor handles Enter natively. Preserve the toggle's Space shortcut.
+  listView.onkeydown=event=>{if(event.key===" ")event.preventDefault();};
+  listView.onkeyup=event=>{if(event.key===" ")listView.click();};
   $("tourView").onclick=()=>setMenu(false);
   let ranking="total", explicitSort=false;
   source.onclick=()=>{
@@ -1073,6 +1083,10 @@
     else if(opening || (autoPlay && (autoPins().length || creatorPool().length)))player.start(opening);
     else {player.park();setMenu(true);}
   }
+  // Keep the readable entry page until a usable player or directory opens.
+  function finishOpening(){
+    if($("player").open)$("intro")?.remove();
+  }
   // Only a first draw or an expired creator link needs the renewal response.
   // A pinned world or a listing should never wait on an unrelated review.
   const pendingId=initialReview && Travel.sharedId([...byId.keys()],location.hash,location.pathname);
@@ -1087,8 +1101,12 @@
       for(const name of events)window.removeEventListener(name,interrupt,true);
       if(!touched&&!active&&location.href===here)openInitialRoute();
       else if(!active&&dir.hidden&&location.href===here)setMenu(true);
+      finishOpening();
     });
-  }else openInitialRoute();
+  }else{
+    openInitialRoute();
+    finishOpening();
+  }
   function refreshVisits(){
     if(document.hidden || dir.hidden)return;
     function update(site){
