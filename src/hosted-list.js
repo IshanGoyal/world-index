@@ -4193,14 +4193,14 @@ const HostedList = [
     "hostedUrl": "https://aapla-latur.web.app",
     "repo": "https://github.com/abhishinde24/gta-latur",
     "checked": "2026-12-27",
-    "controls": "Hold GO to accelerate the rickshaw.",
+    "controls": "Hold W to accelerate.",
     "creatorSource": "https://github.com/abhishinde24/gta-latur",
     "proof": {
       "kind": "interaction",
-      "value": 1,
+      "value": 2,
       "unit": "device profiles",
       "provider": "Tab Tourist",
-      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52168108193/job/161316531378",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52450166148/job/162254065416",
       "date": "2026-12-27",
       "window": "In-page controls"
     },
@@ -4279,14 +4279,14 @@ const HostedList = [
     "hostedUrl": "https://providencia.pedro-bahamondes.com/",
     "repo": "https://github.com/pibahamondesw/paseo-providencia",
     "checked": "2026-12-27",
-    "controls": "Hold the forward control to accelerate.",
+    "controls": "Press C to switch between chase, cockpit and overhead views.",
     "creatorSource": "https://github.com/pibahamondesw/paseo-providencia",
     "proof": {
       "kind": "interaction",
-      "value": 1,
+      "value": 2,
       "unit": "device profiles",
       "provider": "Tab Tourist",
-      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52171704371/job/161328085391",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52450166148/job/162254064925",
       "date": "2026-12-27",
       "window": "In-page controls"
     },
@@ -4485,13 +4485,15 @@ const HostedList = [
     "creatorSource": "https://github.com/nickjturner/ChicagoStreets",
     "proof": {
       "kind": "interaction",
-      "value": 1,
+      "value": 2,
       "unit": "device profiles",
       "provider": "Tab Tourist",
       "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532531",
       "date": "2026-12-27",
       "window": "In-page controls"
-    }
+    },
+    "touchControls": "Turn your phone sideways and drag up on the left to accelerate.",
+    "landscape": true
   },
   {
     "id": "643c05d9d08b",
@@ -4549,14 +4551,14 @@ const HostedList = [
     "hostedUrl": "https://anoushahwasif.github.io/islamabad-open-world/",
     "repo": "https://github.com/AnoushahWasif/islamabad-open-world",
     "checked": "2026-12-27",
-    "controls": "Hold the forward control to accelerate.",
+    "controls": "Hold W to accelerate.",
     "creatorSource": "https://github.com/AnoushahWasif/islamabad-open-world",
     "proof": {
       "kind": "interaction",
-      "value": 1,
+      "value": 2,
       "unit": "device profiles",
       "provider": "Tab Tourist",
-      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532513",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52450166148/job/162254064925",
       "date": "2026-12-27",
       "window": "In-page controls"
     },
@@ -4590,14 +4592,14 @@ const HostedList = [
     "hostedUrl": "https://marcelpetrick.github.io/trudering-open-world/",
     "repo": "https://github.com/marcelpetrick/trudering-open-world",
     "checked": "2026-12-27",
-    "controls": "Select the plane to switch to the aircraft.",
+    "controls": "Drag across the scene with the mouse to turn the view.",
     "creatorSource": "https://github.com/marcelpetrick/trudering-open-world",
     "proof": {
       "kind": "interaction",
-      "value": 1,
+      "value": 2,
       "unit": "device profiles",
       "provider": "Tab Tourist",
-      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532705",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52448179422/job/162247468710",
       "date": "2026-12-27",
       "window": "In-page controls"
     },
@@ -4656,14 +4658,14 @@ const HostedList = [
     "hostedUrl": "https://queretaro-en-3d.vercel.app/",
     "repo": null,
     "checked": "2026-12-27",
-    "controls": "Hold the forward control to accelerate.",
+    "controls": "Hold W and Up Arrow to accelerate.",
     "creatorSource": "https://github.com/ivo/roamhere/blob/4f7f1585296a62402e6fa43b34ccfb615f92501d/worlds.json",
     "proof": {
       "kind": "interaction",
-      "value": 1,
+      "value": 2,
       "unit": "device profiles",
       "provider": "Tab Tourist",
-      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532776",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52448179422/job/162247468744",
       "date": "2026-12-27",
       "window": "In-page controls"
     },
@@ -4705,7 +4707,7 @@ const HostedList = [
     "creatorSource": "https://github.com/ivo/roamhere/blob/4f7f1585296a62402e6fa43b34ccfb615f92501d/worlds.json",
     "proof": {
       "kind": "interaction",
-      "value": 1,
+      "value": 2,
       "unit": "device profiles",
       "provider": "Tab Tourist",
       "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532237",
@@ -4731,13 +4733,14 @@ const HostedList = [
         42.4085,
         -71.1183
       ],
-      "phone": "desktop",
+      "phone": "touch",
       "summary": "The Medford and Somerville campus on foot or by bike, with other players",
       "controls": "Hold W and Up Arrow to accelerate.",
       "checked": "2026-12-27",
       "added": "2026-12-27",
       "signals": {}
-    }
+    },
+    "touchControls": "Push the stick up to move, then drag down to reverse."
   },
   {
     "id": "db558d04d909",
@@ -4747,14 +4750,14 @@ const HostedList = [
     "hostedUrl": "https://merrimack-college-campuswalk.netlify.app/",
     "repo": null,
     "checked": "2026-12-27",
-    "controls": "Push the stick up to move, then drag down to reverse.",
+    "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
     "creatorSource": "https://github.com/ivo/roamhere/blob/4f7f1585296a62402e6fa43b34ccfb615f92501d/worlds.json",
     "proof": {
       "kind": "interaction",
-      "value": 1,
+      "value": 2,
       "unit": "device profiles",
       "provider": "Tab Tourist",
-      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52173078718/job/161332532601",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52450166148/job/162254065241",
       "date": "2026-12-27",
       "window": "In-page controls"
     },
@@ -5101,6 +5104,274 @@ const HostedList = [
       "date": "2026-12-28",
       "window": "In-page controls"
     }
+  },
+  {
+    "id": "81c55882048f",
+    "name": "Boss KO!",
+    "maker": "李志博",
+    "url": "https://boss-ko.pages.dev/",
+    "hostedUrl": "https://boss-ko.pages.dev/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Press Space to punch the opponent.",
+    "creatorSource": "https://x.com/youtubedubbing/status/2134294223012929589",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52448179422/job/162247468891",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "f85957b38ad8",
+    "name": "Alpenrush",
+    "maker": "Andreas Goeldi",
+    "url": "https://agoeldi.com/alpenrush/",
+    "hostedUrl": "https://agoeldi.com/alpenrush/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Hold W and Up Arrow to move.",
+    "creatorSource": "https://x.com/agoeldi/status/2131809366533865654",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52446254815/job/162241087938",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Push the stick up to move."
+  },
+  {
+    "id": "dac267b2f526",
+    "name": "Slop New York Lite",
+    "maker": "Denzy7",
+    "url": "https://denzy7.github.io/slop-newyork/",
+    "hostedUrl": "https://denzy7.github.io/slop-newyork/",
+    "repo": "https://github.com/Denzy7/slop-newyork",
+    "checked": "2026-12-28",
+    "controls": "Hold W and Up Arrow to accelerate.",
+    "creatorSource": "https://github.com/Denzy7/slop-newyork",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52446254815/job/162241087938",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap the person or car icon to switch between walking and driving."
+  },
+  {
+    "id": "d1bb9dc841c1",
+    "name": "Leuven Social",
+    "maker": "basteau",
+    "url": "https://leuven.exe.xyz/",
+    "hostedUrl": "https://leuven.exe.xyz/",
+    "repo": "https://github.com/basteau/leuven.social",
+    "checked": "2026-12-28",
+    "controls": "Use the mouse wheel over the scene to zoom.",
+    "creatorSource": "https://github.com/basteau/leuven.social",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52450166148/job/162254065451",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag horizontally on the right side of the scene to change the view."
+  },
+  {
+    "id": "b9ae22a093dd",
+    "name": "Yavatmal: Postal Ground",
+    "maker": "ajzz1234",
+    "url": "https://ajzz1234.github.io/yavatmal-postal-ground/",
+    "hostedUrl": "https://ajzz1234.github.io/yavatmal-postal-ground/",
+    "repo": "https://github.com/ajzz1234/yavatmal-postal-ground",
+    "checked": "2026-12-28",
+    "controls": "Hold W and Up Arrow to accelerate.",
+    "creatorSource": "https://github.com/ajzz1234/yavatmal-postal-ground",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52446254815/job/162241087970",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "fc9df8efceec",
+    "name": "REDLINE: Shinkai Nights",
+    "maker": "Arya Nair",
+    "url": "https://redline.aryaajitnair.chatgpt.site/",
+    "hostedUrl": "https://redline.aryaajitnair.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Hold W and Up Arrow to move, then hold S and Down Arrow to reverse.",
+    "creatorSource": "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52446254815/job/162241088021",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "c33678000d11",
+    "name": "Harvard Simulator",
+    "maker": "Devin",
+    "url": "https://dev1niscool.github.io/harvard-simulator/",
+    "hostedUrl": "https://dev1niscool.github.io/harvard-simulator/",
+    "repo": "https://github.com/dev1niscool/harvard-simulator",
+    "checked": "2026-12-28",
+    "controls": "Drag across the scene with the mouse to turn the view.",
+    "creatorSource": "https://github.com/dev1niscool/harvard-simulator",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52450166148/job/162254065416",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag up on the lower left to move."
+  },
+  {
+    "id": "36f09e08a4dd",
+    "name": "Caltech Explorer",
+    "maker": "Robertboy18",
+    "url": "https://robertboy18.github.io/caltech-explorer/",
+    "hostedUrl": "https://robertboy18.github.io/caltech-explorer/",
+    "repo": "https://github.com/Robertboy18/caltech-explorer",
+    "checked": "2026-12-28",
+    "controls": "Push the stick up to move.",
+    "creatorSource": "https://github.com/Robertboy18/caltech-explorer",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52446254815/job/162241088239",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Push the stick up to move."
+  },
+  {
+    "id": "e3cc09811c2c",
+    "name": "Sunfall: The One World",
+    "maker": "Unseenseven",
+    "url": "https://game-live.unseenseven.com/",
+    "hostedUrl": "https://game-live.unseenseven.com/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Drag across the scene with the mouse to turn the view.",
+    "creatorSource": "https://x.com/Unseensevenx/status/2134297613021401106",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52446254815/job/162241088285",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "43a0ca99b6de",
+    "name": "Jungle Cenote Temple",
+    "maker": "Alexey Fateev",
+    "url": "https://bench-portal.pages.dev/games/pixel-art-sunken-temple-diorama/",
+    "hostedUrl": "https://bench-portal.pages.dev/games/pixel-art-sunken-temple-diorama/",
+    "repo": null,
+    "checked": "2026-12-28",
+    "controls": "Click Torchlight Midnight Rain or Golden Jungle to change the weather.",
+    "creatorSource": "https://x.com/superalesha/status/2135196210420171024",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52448179422/job/162247468710",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Torchlight Midnight Rain or Golden Jungle to change the weather."
+  },
+  {
+    "id": "c25366c6e0a1",
+    "name": "Slop Pardubice",
+    "maker": "selakavon",
+    "url": "https://selakavon.github.io/slop-pardubice/",
+    "hostedUrl": "https://selakavon.github.io/slop-pardubice/",
+    "repo": "https://github.com/selakavon/slop-pardubice",
+    "checked": "2026-12-28",
+    "controls": "Hold W and Up Arrow to accelerate.",
+    "creatorSource": "https://github.com/selakavon/slop-pardubice",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52448179422/job/162247468744",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "302c9c35d3fc",
+    "name": "Dawg Daze",
+    "maker": "Avi Agola",
+    "url": "https://phytonking.github.io/dawg-daze/",
+    "hostedUrl": "https://phytonking.github.io/dawg-daze/",
+    "repo": "https://github.com/Phytonking/dawg-daze",
+    "checked": "2026-12-28",
+    "controls": "Tap Play, then the music note to whistle for Dubs.",
+    "creatorSource": "https://github.com/Phytonking/dawg-daze",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52448179422/job/162247468752",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Tap Play, then the music note to whistle for Dubs."
+  },
+  {
+    "id": "10cac96d6514",
+    "name": "Higashiyama at Blue Hour",
+    "maker": "Alive Einstein",
+    "url": "https://alive-einstein.github.io/higashiyama-blue-hour/",
+    "hostedUrl": "https://alive-einstein.github.io/higashiyama-blue-hour/",
+    "repo": "https://github.com/alive-einstein/higashiyama-blue-hour",
+    "checked": "2026-12-28",
+    "controls": "Drag on the right side of the scene to turn the view.",
+    "creatorSource": "https://github.com/alive-einstein/higashiyama-blue-hour",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/actions/runs/52450166148/job/162254065443",
+      "date": "2026-12-28",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag on the right side of the scene to turn the view."
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

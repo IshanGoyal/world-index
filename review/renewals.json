@@ -150,10 +150,6 @@
       "desktop": 1798405680000,
       "touch": 1798405680000
     },
-    "1475643dfd6a": {
-      "hash": "cf53b6ed917ec4bae6de7e2b373bf4987b5422e42565f5986dfc3bccebce8790",
-      "touch": 1798405680000
-    },
     "2610da100fe0": {
       "hash": "25e6d27889bb7c9028347538498834387aaea1df65e2b15a123ecd651d6ae4f7",
       "touch": 1798405680000
@@ -174,42 +170,18 @@
       "hash": "e9c58e32b3197c60a8a185193abb51c6c075f60818fa4b4dd30d4f5686c953ff",
       "desktop": 1798406366000
     },
-    "5c6072b4d952": {
-      "hash": "5e330cd55e583c4a38e629d956865afb6b247443080d8876bf59b8ba99672e8a",
-      "desktop": 1798406366000
-    },
     "643c05d9d08b": {
       "hash": "f69676623bf5ff48afe62f58a5887e6cf96767bc6afa89408dfbd7fd85b371cb",
       "desktop": 1798406366000,
       "touch": 1798405680000
     },
-    "89a604c802f4": {
-      "hash": "025d7036567776f2f5add78a8ddbccb6c782c08e35d822356d3fa9b06a2a4d0c",
-      "touch": 1798406366000
-    },
     "9decb6a08423": {
       "hash": "cda93f2eb8d17b2cdf313f9c2840cb0d03e161324aeeb84b745618beb7517606",
       "desktop": 1798406366000
     },
-    "b025500c294d": {
-      "hash": "c32e85ef3af3c8c7be4dfc5c7e15e369475c05e3befde1bede22d40a5e39d7f5",
-      "touch": 1798406366000
-    },
     "c1d7f7be719a": {
       "hash": "b9c5725d818ed956e11598801d509fdbe5ca7cc555a6a4b16c53ba401cf424f0",
       "desktop": 1798406366000,
-      "touch": 1798406366000
-    },
-    "cbfb93c86be8": {
-      "hash": "3baaf209c7eb0adfbc7b18f60ce89d507306efca8c94176e13d0968e68be9c20",
-      "touch": 1798406366000
-    },
-    "d055de5f3863": {
-      "hash": "eba510e3086815b7e95493c7abbd7e4518f097f9a31e7c7ddcd3fd0fd1c94ce6",
-      "desktop": 1798406366000
-    },
-    "db558d04d909": {
-      "hash": "54e78e43fbb8fdec50acce6b6c38e36b90db2c36971991082c7c7ca4cd0381c3",
       "touch": 1798406366000
     },
     "e40ac4772d77": {

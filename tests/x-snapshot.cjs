@@ -300,3 +300,19 @@ test("daily retries retain the last pair, never replace a positive total with a 
   metrics[id].previous.post+="1";
   assert.equal(read(JSON.stringify(metrics),now,true)[id].previous,undefined);
 });
+
+test("Grok totals without an exact observation time cannot start a 24h comparison",()=>{
+  const seed=require("../tracking/baseline.json");
+  const targets=require("../scripts/x-targets.cjs")(seed);
+  const counts=summarize(targets,seed,[]);
+  for(const [world,post,total] of [
+    ["776ec4ebb554","2136974569982308699",6],
+    ["bce6ef71780f","2136786496879292868",7],
+    ["52d4ba3b77e4","2114815921403695196",17]
+  ]){
+    assert.deepEqual(counts[world],{post,total,day:null,at:null});
+  }
+  assert.equal(counts["47990716abb4"],undefined);
+  assert.equal(require("../tracking/reference-posts.json")["52d4ba3b77e4"],
+    "https://x.com/biko8/status/2122778315404836981");
+});

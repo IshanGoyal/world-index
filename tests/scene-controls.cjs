@@ -162,7 +162,7 @@ function subject(game){
     const root=path.basename(__dirname)==="tests"?path.join(__dirname,".."):path.join(__dirname,"max");
     const record=(name,fallback)=>fs.existsSync(path.join(root,name))?require(path.join(root,name)):fallback;
     const q=record("review/queue-dec27.json",{targets:[]});
-    const ids=new Set(q.targets),arcade=new Set(record("src/tour-picks.js",{}).arcade);
+    const ids=new Set(require(path.join(root,"scripts/review-gaps.cjs")).targets(q)),arcade=new Set(record("src/tour-picks.js",{}).arcade);
     allowed=new Map();
     const catalog=new Map(require(path.join(root,"scripts/live-worlds.cjs")).inputs().worlds.map(w=>[w.id,w]));
     for(const id of ids)if(catalog.has(id))allowed.set(id,catalog.get(id));

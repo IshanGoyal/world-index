@@ -21,4 +21,10 @@ function gaps(batch,picks,device,now=Date.now()) {
   const selected=rotate(missing,6);
   return selected.concat(rotate(more,12-selected.length));
 }
-module.exports={gaps};
+// Keep historical replay inputs stable. Scheduled recovery reads the same
+// public list as the site. Names and launch URLs still come from the catalog.
+function targets(queue,live=process.env.RECOVER_ONLY==="1"){
+  if(!live)return queue.targets;
+  return require("./world-export.cjs").publicCatalog().worlds.map(w=>w.id);
+}
+module.exports={gaps,targets};

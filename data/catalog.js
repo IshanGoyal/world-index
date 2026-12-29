@@ -780,7 +780,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/dev1niscool/harvard-simulator"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "86f7bc25fd5c",
@@ -953,7 +954,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/nickjturner/ChicagoStreets"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "3c42880e6873",
@@ -2259,7 +2261,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/alive-einstein/higashiyama-blue-hour"
-      }
+      },
+      "phone": "touch"
     },
     {
       "id": "b27eaba52730",

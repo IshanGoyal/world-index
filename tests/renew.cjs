@@ -236,3 +236,14 @@ test("one weekly trigger isolates the writer from the browser jobs",{skip:!!proc
   assert.doesNotMatch(writer,/npm|playwright|verify-playable/);
   assert.equal((yaml.match(/persist-credentials: false/g)||[]).length,2);
 });
+
+test("scheduled recovery can reach every current public listing and leaves archived replays alone",()=>{
+  const {targets}=require("../scripts/review-gaps.cjs");
+  const replay={targets:["historical"]};
+  const arcade=new Set(require("../src/tour-picks.js").arcade);
+  const catalog=require("../scripts/live-worlds.cjs").inputs().worlds;
+  const ids=targets(replay,true);
+  assert.deepEqual(ids,catalog.filter(w=>!arcade.has(w.id)).map(w=>w.id));
+  assert.equal(ids.length,new Set(ids).size);
+  assert.deepEqual(targets(replay,false),["historical"]);
+});

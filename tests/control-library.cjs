@@ -34,7 +34,7 @@ a611d2e180de c72e8a1ca5ab 69d974ad7edd bce6ef71780f 8724d18e9b56 9645f6f202f6 e6
 757edc90a387 a823bd2c501a cbaf088e183e e1430a32a099 e3a013f0e138
 `.trim().split(/\s+/));
 const queueFile=path.join(root,"review/queue-dec27.json");
-if(require("node:fs").existsSync(queueFile))for(const id of require(queueFile).targets)reviewed.add(id);
+if(require("node:fs").existsSync(queueFile))for(const id of require(path.join(root,"scripts/review-gaps.cjs")).targets(require(queueFile)))reviewed.add(id);
 for(const g of hosted)if(!g.mirrorOnly)reviewed.add(g.id);
 const subjects=new Map(catalog.filter(w=>reviewed.has(w.id)).map(w=>[w.id,w]));
 for(const g of hosted)if(reviewed.has(g.id)){

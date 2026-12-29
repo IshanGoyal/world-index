@@ -37,4 +37,8 @@ node scripts/x-snapshot.cjs
 node --test tests/x-snapshot.cjs
 ```
 
-Local Grok or FxTwitter exports in tracking/inbox/*.jsonl can supply world_id, post_url, observed_at (ISO 8601 with a time zone), and views (nonnegative integer). The December 26 export in baseline.json has no observation timestamps and never contributes to a 24-hour difference. The local export files are excluded from version control. Only public post IDs, timestamps, totals and changes are needed in production.
+Local Grok or FxTwitter exports in tracking/inbox/*.jsonl can supply world_id, post_url, observed_at (ISO 8601 with a time zone), and views (nonnegative integer). The December 26 export and the Grok readings from approximately 02:00 UTC on December 29 have no exact observation timestamps. Their totals in baseline.json never contribute to a 24-hour difference. The latter readings cover CosmoMap (6), Porto Ride (7) and Slop Barcelona (17). Barcelona’s second post (137) is a searchable reference only. City Tour has a verified link but no public count. The local export files are excluded from version control. Only public post IDs, timestamps, totals and changes are needed in production.
+
+## Repository interest
+
+The [December 28 snapshot](github-stars-20261228.json) records GitHub stars for 88 directly linked, non-fork repositories among the 112 listings still missing a confirmed creator post. 24 had at least one star. A missing record means no usable measurement. Stars are a separate research signal and never enter X totals, Trending or tour eligibility.
