@@ -21,7 +21,14 @@ const destinations = {
   "night-patrol": ["Patrol Hong Kong after dark.", "A rainy night patrol on the streets of Hong Kong"],
 };
 
-const brandAlt = "The pink Tab Tourist mascot running across the hills by the Golden Gate Bridge";
+const homeArt = {
+  image: "assets/share-midnight-atlas-1.jpg",
+  alt: "The pink Tab Tourist mascot runs across a globe at sunset between the Golden Gate Bridge and the Hong Kong skyline",
+};
+const fallbackArt = {
+  image: "assets/share-tab-tourist-1.jpg",
+  alt: "The pink Tab Tourist mascot running across the hills by the Golden Gate Bridge",
+};
 function describe(world) {
   if (world.summary?.trim()) return world.summary.trim();
   const where = [...new Set([world.place, world.country].filter(Boolean))].join(", ");
@@ -55,8 +62,9 @@ function page(template, file, pathname, world, featured, disambiguate = false) {
   const description = world ? (card ? card[0] : describe(world)) :
     pathname === "/" ? "Explore playable worlds on a globe. Drive through Madrid, run the cranes in Oakland or press Tab to jump to another city." : source[1];
   const cover = world && !card && art.path(world, featured);
-  const image = cover || "assets/share-" + (card ? slug : "tab-tourist") + "-1.jpg";
-  const alt = card ? card[1] : cover ? world.name + " by " + world.maker : brandAlt;
+  const brand = pathname === "/" ? homeArt : fallbackArt;
+  const image = cover || (card ? "assets/share-" + slug + "-1.jpg" : brand.image);
+  const alt = card ? card[1] : cover ? world.name + " by " + world.maker : brand.alt;
   const imageURL = origin + "/" + image;
   const tags = [
     `<title>${escape(file === "index.html" ? "Tab Tourist | Explore Playable Worlds" :

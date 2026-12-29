@@ -51,6 +51,8 @@ test("every first response has one short title, canonical link and static card",
     single("og:title", title);
     single("og:description", single("description"));
     single("og:image", "https://tabtourist.com/" + image);
+    assert.equal(image === "assets/share-midnight-atlas-1.jpg", path === "/", file);
+    if (path === "/") assert.match(single("og:image:alt"), /globe at sunset/);
     if(image.endsWith(".webp")){
       single("og:image:type", "image/webp");
       assert.equal(asset(image).toString("ascii",8,12),"WEBP");
@@ -116,6 +118,7 @@ test("discovery files cover each distinct canonical URL once", () => {
     canonical.add(url);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
     assert.equal(schema.url, url);
+    assert.equal(schema.image, html.match(/<meta property="og:image" content="([^"]+)">/)[1]);
     assert.equal(schema.isPartOf.url, "https://tabtourist.com/");
   }
   const links = Array.from(sitemap(pages()).matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
