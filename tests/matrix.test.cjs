@@ -185,11 +185,27 @@ test("the timed pedal gesture waits for a speed change, not a preset hold durati
 
 test("main audit partitions cover every source exactly once, including retired IDs",()=>{
   const {partition}=require("./matrix-browser.cjs");
-  const a=partition(undefined,"1"),b=partition(undefined,"2");
-  assert.equal(a.size+b.size,all.size);
-  assert.deepEqual(new Set([...a,...b]),new Set(all.keys()));
-  assert(Math.abs(a.size-b.size)<=1);
+  const parts=["1","2","3"].map(p=>partition(undefined,p));
+  const ids=parts.flatMap(p=>[...p]);
+  assert.equal(ids.length,all.size);
+  assert.deepEqual(new Set(ids),new Set(all.keys()));
+  const sizes=parts.map(p=>p.size);
+  assert(Math.max(...sizes)-Math.min(...sizes)<=1);
   assert.deepEqual(partition(),new Set(all.keys()));
   assert.throws(()=>partition(undefined,"0"));
-  assert.throws(()=>partition([...a],"1"));
+  assert.throws(()=>partition([...parts[0]],"1"));
+});
+
+test("slow initial launches cannot spend the last destination's share",()=>{
+  const {externalBudget}=require("./matrix-browser.cjs");
+  for(const count of [57,86]){
+    let remaining=555000;
+    for(let left=count;left>0;left--){
+      const budget=externalBudget(remaining,left);
+      assert(budget>=5000 && budget<=14500);
+      remaining-=budget+1200;
+    }
+    assert(remaining>=0);
+  }
+  assert.equal(externalBudget(60000,1),14500);
 });

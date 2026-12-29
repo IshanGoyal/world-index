@@ -236,12 +236,18 @@ function auditRoster(batch,read=path=>readFileSync(join(__dirname,"../dist",path
   return {roster,retiredRows};
 }
 
-// Partition the stable source order before filtering expiry. Both runners
+// Partition the stable source order before filtering expiry. All runners
 // must agree on membership even if a creator expires during the audit.
 function partition(batch,part) {
   if (part === undefined) return new Set(batch || all.keys());
-  assert(!batch && (part === "1" || part === "2"),"Invalid release audit partition");
-  return new Set([...all.keys()].filter((_,i)=>i%2===Number(part)-1));
+  assert(!batch && ["1","2","3"].includes(part),"Invalid release audit partition");
+  return new Set([...all.keys()].filter((_,i)=>i%3===Number(part)-1));
+}
+
+// Leave time for launching and closing each isolated browser. A stall
+// early in the queue must not borrow from the final destinations.
+function externalBudget(remaining,count){
+  return Math.max(1,Math.min(14500,Math.floor(remaining/count)-1200));
 }
 
 async function main(device) {
@@ -316,7 +322,7 @@ async function main(device) {
         roster.delete(a.id);
       }
     }
-    if(!batch && part!=="2")await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
+    if(!batch && (!part || part==="1"))await isolated(ctx=>rapid(ctx,mobile,roster),48000).catch(e=>{
       console.log("RAPID_FAILED",device,e.name,e.message.slice(0,80));
       process.exitCode=1;
     });
@@ -334,7 +340,7 @@ async function main(device) {
       const remaining=deadline-Date.now();
       if(remaining<=0){record({id,type:row.type,outcome:"time-budget"});continue;}
       try {
-        const budget=local(id)?48000:batch?70000:Math.min(14500,Math.max(3000,remaining/(order.length-index)*1.25-500));
+        const budget=local(id)?48000:batch?70000:externalBudget(remaining,order.length-index);
         const result=await isolated(async context=>{
           const page=await context.newPage();
           if(mobile && game.landscape)await page.setViewportSize({width:844,height:390});
@@ -372,7 +378,7 @@ async function main(device) {
     }
   }
 }
-module.exports={partition,all,stats,permitted,colors,inspect,hudControls,auditRoster,failedAttempt};
+module.exports={externalBudget,partition,all,stats,permitted,colors,inspect,hudControls,auditRoster,failedAttempt};
 if(require.main===module){
   if(!["desktop","touch"].includes(process.argv[2]))throw Error("Expected desktop or touch");
   main(process.argv[2]).catch(error=>{console.error("MATRIX_ERROR",error.name);process.exitCode=1;});

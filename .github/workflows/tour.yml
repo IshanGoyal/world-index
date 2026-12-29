@@ -16,13 +16,13 @@ concurrency:
 
 jobs:
   browser:
-    name: ${{ matrix.part == 1 && format('browser ({0})', matrix.device) || format('Additional destinations ({0})', matrix.device) }}
+    name: ${{ matrix.part == 1 && format('browser ({0})', matrix.device) || format('Additional destinations ({0}, part {1})', matrix.device, matrix.part) }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         device: [desktop, touch]
-        part: ${{ fromJSON(github.ref == 'refs/heads/main' && '[1,2]' || '[1]') }}
+        part: ${{ fromJSON(github.ref == 'refs/heads/main' && '[1,2,3]' || '[1]') }}
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
