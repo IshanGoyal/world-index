@@ -7,7 +7,7 @@ const {resolveHost,cdns:deps,startChrome}=require("../scripts/capture.cjs");
 const device=process.env.DEVICE,shard=Number(process.env.SHARD||0),shards=Number(process.env.SHARDS||1);
 if(!["desktop","touch"].includes(device)||!Number.isInteger(shard)||!Number.isInteger(shards)||shard<0||shard>=shards)throw Error("Invalid profile");
 const mobile=device==="touch",renew=process.env.RENEW_ONLY==="1";
-const queue=[{"i":1,"id":"9ddbbce140a7","url":"https://citywalk-shinjuku.pipedmyrrh32.chatgpt.site/","direct":false,"landscape":false},{"i":2,"id":"c308d009fc00","url":"https://ykobashi.github.io/asobilab-mocks/rain-or-shine/","direct":false,"landscape":true},{"i":3,"id":"a392047e1363","url":"https://pita-koori.pages.dev/","direct":false,"landscape":false},{"i":4,"id":"c11e85af7e8a","url":"https://okayama-sim.pages.dev/","direct":false,"landscape":false},{"i":5,"id":"76adf7d9758a","url":"https://kowloon-shift.friendlydisco2048.chatgpt.site/","direct":false,"landscape":true},{"i":6,"id":"ab6c6cd00659","url":"https://givros-studio.fr/le-hameau-du-lac-d-orsa/","direct":false,"landscape":false},{"i":7,"id":"146708fa4cd1","url":"https://race.opencitystreets.com/","direct":true,"landscape":true},{"i":9,"id":"4894aea67046","url":"https://tourbarcelona.live/","direct":false,"landscape":false}].filter(g=>process.env.GROUP.split(',').map(Number).includes(g.i));
+const queue=[{"i":1,"id":"9ddbbce140a7","url":"https://citywalk-shinjuku.pipedmyrrh32.chatgpt.site/","direct":true,"landscape":false},{"i":2,"id":"c308d009fc00","url":"https://ykobashi.github.io/asobilab-mocks/rain-or-shine/","direct":false,"landscape":true},{"i":3,"id":"a392047e1363","url":"https://pita-koori.pages.dev/","direct":false,"landscape":false},{"i":4,"id":"c11e85af7e8a","url":"https://okayama-sim.pages.dev/","direct":false,"landscape":false},{"i":5,"id":"76adf7d9758a","url":"https://kowloon-shift.friendlydisco2048.chatgpt.site/","direct":false,"landscape":true},{"i":6,"id":"ab6c6cd00659","url":"https://givros-studio.fr/le-hameau-du-lac-d-orsa/","direct":false,"landscape":false},{"i":7,"id":"146708fa4cd1","url":"https://race.opencitystreets.com/","direct":true,"landscape":true},{"i":9,"id":"4894aea67046","url":"https://tourbarcelona.live/","direct":false,"landscape":false}].filter(g=>process.env.GROUP.split(',').map(Number).includes(g.i));
 const cdns=new Set(deps.map(h=>"https://"+h)),reports=[];
 let rules=[];
 const parent="http://127.0.0.1:8023/audit";
@@ -51,7 +51,7 @@ async function cover(page,id,tag){
 async function measure(browser,game,row,active){
   const url=new URL(game.hostedUrl||game.url);
   const land=mobile&&(game.landscape||game.id==="e1430a32a099"||game.id==="5c6072b4d952");
-  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):{width:960,height:620},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+  const ctx=await browser.newContext({viewport:mobile?(land?{width:844,height:390}:{width:390,height:844}):game.i===2?{width:722,height:424}:{width:900,height:576},...(mobile?{userAgent:require("playwright").devices["Pixel 5"]?.userAgent||require("playwright").devices["Pixel 7"]?.userAgent}:{}),deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,permissions:[],serviceWorkers:"block",acceptDownloads:false});
   const page=await ctx.newPage();let errors=0;page.on("pageerror",e=>{if(++errors<4)console.log("ERR",game.i,String(e.message).slice(0,110))});
   let first=true;
   page.setDefaultTimeout(active?11000:4500);
@@ -108,8 +108,8 @@ async function measure(browser,game,row,active){
    if(!await valid())throw Error("guard");
    const x=await f.evaluate(()=>{
    const cv=[...document.querySelectorAll("canvas")].map(c=>[c.width,c.height,c.id]).slice(0,6);
-   const b=[...document.querySelectorAll("button,[role=button],.btn,[data-action]")].filter(e=>e.getClientRects().length&&e.checkVisibility({opacityProperty:true,visibilityProperty:true})).map(e=>[e.id,e.innerText?.replace(/\s+/g," ").slice(0,31)||e.title||e.getAttribute("aria-label")]).slice(0,24);
-   return {title:document.title.slice(0,65),body:document.body.innerText.replace(/\s+/g," ").slice(0,700),cv,b}});
+   const b=[...document.querySelectorAll("button,[role=button],.btn,[data-action]")].filter(e=>e.getClientRects().length&&e.checkVisibility({opacityProperty:true,visibilityProperty:true})).map(e=>[e.id,e.innerText?.replace(/\s+/g," ").slice(0,31)||e.title||e.getAttribute("aria-label")]).slice(0,33);
+   return {title:document.title.slice(0,65),body:document.body.innerText.replace(/\s+/g," ").slice(0,420),cv,b}});
    console.log("STAGE",i,tag,JSON.stringify(x));row.canvas=x.cv.length>0;
    if(screen)await cover(page,game.id,tag).catch(()=>{});
    return x;
@@ -120,7 +120,7 @@ async function measure(browser,game,row,active){
    const el=f.locator('button,[role=button],.btn,[data-action]').filter({hasText:re});
    let e;for(let k of await el.all())if(await k.isVisible()){e=k;break}
    if(!e)return false;
-   const ok=await e.evaluate(b=>!b.disabled&&!b.closest('a,form,input,select,textarea')&&b.contains(document.elementFromPoint(b.getBoundingClientRect().x+b.offsetWidth/2,b.getBoundingClientRect().y+b.offsetHeight/2)));
+   const ok=await e.evaluate(b=>!b.disabled&&!b.closest('a,form,input,select,textarea')&&b.contains(document.elementFromPoint(b.getBoundingClientRect().x+b.getBoundingClientRect().width/2,b.getBoundingClientRect().y+b.getBoundingClientRect().height/2)));
    if(!ok)return false;
    if(hold){let b=await e.boundingBox();if(!b)return false;await point(b.x+b.width/2,b.y+b.height/2,hold,0,0,false)}
    else if(mobile)await e.tap({timeout:8000});else await e.click({timeout:8000});
@@ -137,33 +137,63 @@ async function measure(browser,game,row,active){
  }
  const key=async(k,ms=90)=>{if(!await valid()||mobile)return;await page.keyboard.down(k);await pause(ms);await page.keyboard.up(k);emit(k)};
 
- await pause(i===2?17500:i===9?10000:8200);
- const before=await obs(0);
+ const tap=async(sel,ms=2600)=>{
+   if(!await valid())return false;
+   let e=f.locator(sel).first();
+   if(!await e.isVisible()||!await e.evaluate(b=>b.matches('button,[role=button]')&&!b.closest('form,a')&&!b.disabled))return false;
+   try{if(mobile)await e.tap({timeout:6500});else await e.click({timeout:6500});emit(sel);await pause(ms);return true}catch{return false}
+ };
+ const wait=async(selector,t=40000)=>{try{await f.locator(selector).first().waitFor({state:"visible",timeout:t});return true}catch{return false}};
+ let {width:w,height:h}=page.viewportSize();
+ const shot=async t=>{const state=await obs(t);row.ms=Date.now()-start;row.act=act;row.colors=await colors(page,26000).catch(()=>row.colors||0);return state};
+ await pause(5100);
  if(i===1){
-  await button(/^Free Walk/i,4000);await button(/^Continue to game/i,5400);await obs(1);
-  if(mobile)await point(228,444,90);else await key("Space");
- }else if(i===2){let {width,height}=page.viewportSize();await point(width*.5,height*.76,100);}
- else if(i===3){
-  await button(/^(Play|Start|あそぶ|はじめる|スタート|ゲームスタート|プレイ)$/i,2800);
-  let {width,height}=page.viewportSize();await point(width*.5,height*.71,100,0,Math.round(-height*.29));
+  await obs(0,false);await wait("button:has-text('Free Walk')",35000);
+  await button(/^Free Walk/i,4200);await button(/^Continue to game/i,6000);await obs(1);
+  if(mobile)await point(w*.54,h*.53,80,0,0,false);else await key("Space");
+  await pause(5500);await shot(2);
+ }else if(i===2){
+   await pause(24000);await obs(0);
+   await point(w*.5,h*.65,75);await pause(13000);await obs(1);
+   await point(w*.50,h*.79,65);await pause(11600);await obs(2);
+   if(!mobile)await key("Space");else await point(w*.73,h*.67,240);
+   await pause(6400);await shot(3);
+ }else if(i===3){
+  await button(/あそぶ/,3900);await obs(1);
+  await point(Math.round(w*.5),Math.round(h*.76),30,0,-Math.round(h*.38));await pause(850);await obs(2);
+  await pause(1500);await point(Math.round(w*.5),Math.round(h*.76),20,Math.round(h*.12),-Math.round(h*.32));await pause(600);await shot(3);
  }else if(i===4){
-   await button(/^English$/,900);await button(/^(Start|Start driving|Drive|運転開始|スタート|出発|運転する|開始)$/i,7500);await obs(1);
-   if(!mobile)await key("d");else await button(/^(Doors?|ドア|開閉)$/i);
+  await button(/^\s*徒歩\s*$/,1300);
+  await tap("#start",10000);
+  let pre=await obs(1);
+  if(!mobile){await key("ArrowUp",4000);await key("w",4200);await key('d')}
+  else{if(!await button(/^(ドア|開閉|前進|開扉|乗降|ドア開閉)$/i,1200,1050)) await point(251,354,260,-120,6,false)}
+  await pause(1800);await shot(2);
  }else if(i===5){
-   await button(/^Drive(?:\s*➜)?$/i,9200);await obs(1);
-   if(!mobile)await key("w",7300);else await button(/^Gas$/i,600,7500);
+   if(await wait("#launch",65000)&&await tap("#launch",14300)){
+    await obs(1);
+    if(mobile){if(!await button(/^\s*Gas\s*$/i,1200,9300))await point(w*.92,h*.8,9500,0,0,false)}
+    else await key("w",10000);
+    await pause(520);await shot(2);
+   }else await shot(0);
  }else if(i===6){
-   await button(/^(Enter|Explore|Visit|Commencer|Entrer|Start|Play|Découvrir|Visiter|Explorer|Démarrer|Jouer)(?: |$)/i,14000);await obs(1);
-   if(!mobile)await key("w",4600);else await point(253,480,480,-105,0);
+   await obs(0,false);await button(/^(Enter|Explore|Visit|Commencer|Entrer|Start|Play|Découvrir|Visiter|Explorer|Démarrer|Jouer)(?: |$)/i,8000);
+   let x=await obs(4,false);
+   for(let t=0;t<15&&/Loading|Preparing|Lighting the lake|\d of 5/i.test(x.body);t++){await pause(4900);x=await obs(11+t,false)}
+   await obs(1);if(mobile)await point(w*.74,h*.61,300,-129,13,false);else await key("w",5800);
+   await pause(3300);await shot(2);
  }else if(i===7){
-   if(!mobile)await key("Enter");else await button(/^(Race|Start|Drive|Race now|Start Race|Play)/i,1000);
-   await pause(9500);await obs(1);if(!mobile)await key("ArrowUp",5400);else await button(/^(Gas|Throttle|Accelerate)$/i,500,5400);
+   await obs(0);if(!mobile)await key("Enter");else await button(/^(Race|Start|Drive|Race now|Start Race|Play)/i,1300);
+   await pause(13600);if(!mobile)await key("ArrowUp",5800);else await button(/^(Gas|Throttle|Accelerate)$/i,600,5800);
+   await shot(2);
  }else if(i===9&&!mobile){
-   if(await button(/^Start game$/i,12000)){await obs(1);await key("Tab");await pause(1200);await key("w",2600)}
+   await button(/^Play anyway$/i,3200);await obs(0,false);
+   await wait("button.start:enabled",83000);
+   await tap("button.start",16000);let t=await obs(1);
+   if(/Loading|\d%|Walk|Start game/.test(t.body))await pause(16000);
+   await key("Tab");await pause(1100);await key("w",3600);
+   await pause(1300);await shot(2);
  }
- await pause(3700);let x=await obs(2);row.ms=Date.now()-start;
- row.colors=await colors(page,22000).catch(()=>0);row.act=act;
-
 }
 async function run(game){
   const row={id:game.id,device,i:game.i};
@@ -181,8 +211,8 @@ async function run(game){
     else{
       const rule=await resolveHost(u.hostname);
       if(!rule||deps.includes(u.hostname))throw Error("Unresolved route");
-      browser=await startChrome([rule,...rules]);
-      await bounded(measure(browser,game,row,active),197000);
+      let launch=[6,7].includes(game.i)?flightBrowser:startChrome;browser=await launch([rule,...rules]).catch(()=>launch([rule,...rules]));
+      await bounded(measure(browser,game,row,active),199500);
     }
   }catch(e){console.log("STOP",game.i,e.name,e.message.slice(0,120));row.error=e.message==="deadline"?"timeout":e.name;}
   finally{
@@ -193,3 +223,8 @@ async function run(game){
   }
 }
 (async()=>{rules=await Promise.all(deps.map(resolveHost));for(const item of queue)await run(item)})();
+
+async function flightBrowser(rules){
+ return require("playwright").chromium.launch({channel:"chrome",chromiumSandbox:true,env:{PATH:process.env.PATH,HOME:process.env.HOME,LANG:"en_US.UTF-8"},timeout:23000,
+ args:["--mute-audio","--no-proxy-server","--disable-quic","--use-angle=swiftshader","--use-vulkan=swiftshader","--enable-features=Vulkan,WebGPUService","--force-webrtc-ip-handling-policy=disable_non_proxied_udp","--host-resolver-rules="+[...rules.filter(Boolean),"MAP * ~NOTFOUND"].join(", ")]});
+}
