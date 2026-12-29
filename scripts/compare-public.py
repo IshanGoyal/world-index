@@ -45,25 +45,25 @@ def fetch(link):
     url=urllib.parse.urljoin(base,link)
     assert url.startswith('https://terrablocks.de/worldsims/') and rp.can_fetch('*',url)
     return opener.open(url,timeout=18).read(12000000).decode()
-app=fetch('/worldsims/app.js')
-print('APP',len(app), re.findall(r'.{0,36}(?:fetch\(|\.json\b|\.csv\b).{0,86}',app)[:12])
-def extract(data,i):
-    q=Listing();q.feed(data)
-    ext=[(valid(h),' '.join(t)[:25]) for h,t in q.href if valid(h).startswith("https://") and "terrablocks.de" not in h]
-    print('LINKS',json.dumps([i,ext[:9]],ensure_ascii=True))
-for i in [0,1,45]:
-    page=fetch(p.rows[i][1][0]);extract(page,i);time.sleep(1)
-for path in set(re.findall(r"""['"\x60]((?:\.\/|/worldsims/)?[\w./-]+\.json)(?:[?'"_\x60])""",app)):
-    if '..' in path:continue
-    try:
-        d=json.loads(fetch(path));l=d
-        if isinstance(l,dict):
-            print('KEYS',path,list(l)[:9])
-            l=next((a for a in l.values() if isinstance(a,list) and len(a)>=600),list(l.values()))
-        print('SOURCE',path,len(l),list(l[0])[:30] if isinstance(l[0],dict) else type(l[0]))
-        if len(l)>=600:
-            for i,o in enumerate(l):
-                if isinstance(o,dict):
-                    rec={k:v for k,v in o.items() if isinstance(v,str) and (valid(v) or k in ['slug','name','title','creator','author','id','category','city','country','platform','status','twitter']) and len(v)<350}
-                    print('ROW',json.dumps([i,rec],ensure_ascii=True))
-    except Exception as e:print('SKIP',path,type(e))
+
+import concurrent.futures,threading
+cancel=threading.Event()
+gate=threading.Lock()
+def parse(z):
+    i,(label,links)=z
+    path=links[0]
+    if not re.fullmatch('/worldsims/sim/[a-zA-Z0-9._-]+',path):return
+    for attempt in range(2):
+        if cancel.is_set():return
+        try:
+            with gate:time.sleep(max(.50,rp.crawl_delay('*') or 0))
+            q=Listing();q.feed(fetch(path))
+            ext=[(valid(h),' '.join(t)[:25]) for h,t in q.href if valid(h).startswith("https://") and "terrablocks.de" not in h and "geonames.org" not in h]
+            print('GAME',json.dumps([i,path,' '.join(label)[:132],ext[:8]],ensure_ascii=True),flush=True)
+            return
+        except urllib.error.HTTPError as e:
+            if e.code in (403,429):cancel.set();return
+        except Exception:pass
+        time.sleep(3)
+    print('MISS',i)
+with concurrent.futures.ThreadPoolExecutor(2) as pool:list(pool.map(parse,enumerate(p.rows)))
