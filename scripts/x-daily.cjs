@@ -91,18 +91,16 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
   return {metrics,updated,stopped,due:due.length,posts:targets.size};
 }
 
-// Use only the timestamps of reviewed posts. No data from the public
-// manifest can tell the runner where to send a request or what count to save.
+// Check the published measurements, never the private bot queue. Only
+// reviewed post IDs from this checkout can become lookup destinations.
 async function coverage(request,now=Date.now()){
   try{
-    const res=await request("https://tabtourist.com/api/grok-views",{
+    const res=await request("https://tabtourist.com/api/x-views",{
       redirect:"error",credentials:"omit",signal:AbortSignal.timeout(6000)
     });
     if(!res.ok)return new Set();
-    const data=await res.json();
-    if(!data.enabled || !data.paired || !Array.isArray(data.targets))return new Set();
-    return new Set(data.targets.filter(t=>t && typeof t.post==="string" &&
-      Number.isSafeInteger(t.last) && t.last<=now && now-t.last<tolerance).map(t=>t.post));
+    const rows=read(await res.text(),now);
+    return new Set(Object.values(rows).filter(r=>r.at && now-r.at<tolerance).map(r=>r.post));
   }catch{return new Set();}
 }
 
