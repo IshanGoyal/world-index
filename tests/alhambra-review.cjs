@@ -5,38 +5,18 @@ const [device]=process.argv.slice(2),touch=device==="touch",sleep=n=>new Promise
 const input=[["https://alhambra.lazaroes.com/en/","_dlazaro","2137677836668612673"]];
 const emit=(k,data)=>console.log(k+" "+JSON.stringify(data).replaceAll("::","--"));
 
-async function credits(){
- for(const [i,[url,u,id]] of input.entries()){
-   try{
-    const root=await fetch("https://alhambra.lazaroes.com/",{redirect:"manual",signal:AbortSignal.timeout(7000)});emit("CANONICAL",{http:root.status,location:root.headers.get('location')});let r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(7500)});let html=(await r.text()).slice(0,550000);
-    let meta=[...html.matchAll(/<meta\s[^>]{1,850}>/ig)].map(m=>m[0]).filter(t=>/description|author|twitter:creator/i.test(t)).map(t=>t.slice(0,280));
-    emit("ORIGIN",{i,status:r.status,title:html.match(/<title[^>]*>([^<]{1,180})/i)?.[1],policy:r.headers.get("x-frame-options"),frame:r.headers.get("content-security-policy")?.match(/frame-ancestors[^;]*/i)?.[0],author:html.toLowerCase().includes(u.toLowerCase()),meta:meta.slice(0,3),links:[...new Set(html.match(/https:\/\/(?:x\.com|github\.com|twitter\.com|snktcodes\.com)\/[a-z0-9_.\/-]*/gi)||[])].slice(0,8)});
-   }catch{}
-   if(!id)continue;
-   for(const api of ["api.fxtwitter.com"]){
-    try{const resp=await fetch("https://"+api+"/"+u+"/status/"+id,{redirect:"error",signal:AbortSignal.timeout(6600)});if(!resp.ok)continue;
-    const json=await resp.json(),post=json.tweet||json,author=post.author?.screen_name||post.user_screen_name;
-    if(String(post.id||post.tweetID)!==id||author?.toLowerCase()!==u.toLowerCase())continue;
-    emit("CREDIT",{i,author,api,likes:post.likes,views:post.views,at:Date.now(),link:JSON.stringify(post).includes(new URL(url).host),text:post.text?.slice(0,330)});break}catch{}
-   }
- }
-}
 const shell="https://tabtourist.com/";
-async function flightBrowser(rules){
- return require("playwright").chromium.launch({channel:"chrome",chromiumSandbox:true,env:{PATH:process.env.PATH,HOME:process.env.HOME,LANG:"en_US.UTF-8"},timeout:13000,
- args:["--mute-audio","--no-proxy-server","--disable-quic","--use-angle=swiftshader","--use-vulkan=swiftshader","--enable-features=Vulkan,WebGPUService","--force-webrtc-ip-handling-policy=disable_non_proxied_udp","--host-resolver-rules="+[...rules.filter(Boolean),"MAP * ~NOTFOUND"].join(", ")]});
-}
 async function review(i,rules){
  const site=urlFor(input[i][0]),row={i,device};
  const host=await resolveHost(site.hostname);if(!host)return emit("REPORT",{...row,dns:true});
- let browser;for(let pass=0;pass<2&&!browser;pass++)browser=await (i===0?flightBrowser:startChrome)([host,...rules]).catch(()=>null);if(!browser)return emit("REPORT",{...row,error:"browser"});
- const limit=setTimeout(()=>{row.expired=true;browser.close().catch(()=>{})},236000);
+ let browser;for(let pass=0;pass<2&&!browser;pass++)browser=await startChrome([host,...rules]).catch(()=>null);if(!browser)return emit("REPORT",{...row,error:"browser"});
+ const limit=setTimeout(()=>{row.expired=true;browser.close().catch(()=>{})},420000);
  try{
- const ctx=await browser.newContext({viewport:touch?{width:390,height:844}:{width:704,height:396},isMobile:touch,hasTouch:touch,permissions:[],serviceWorkers:"block",acceptDownloads:false});
+ const ctx=await browser.newContext({viewport:touch?{width:375,height:690}:{width:640,height:360},isMobile:touch,hasTouch:touch,permissions:[],serviceWorkers:"block",acceptDownloads:false});
  await ctx.routeWebSocket("**/*",s=>s.close());
  let count=0,bytes=0;
  const p=await ctx.newPage();
- p.setDefaultTimeout(22500);p.on("popup",q=>q.close().catch(()=>{}));
+ p.setDefaultTimeout(55000);p.on("popup",q=>q.close().catch(()=>{}));
  p.on("response",r=>{bytes+=Number(r.headers()["content-length"])||0;if(r.url()===site.href)row.http=r.status()});
  await ctx.route("**/*",route=>{
   const req=route.request();
@@ -71,36 +51,43 @@ async function review(i,rules){
    if(!solo)throw Error("blocked");
  }
  return state};
- const action=async loc=>{await guard();await loc.waitFor({state:"visible",timeout:17000});if(!await loc.evaluate(e=>!e.closest("a,form")&&!e.form&&!e.hasAttribute("form")))throw Error("form");await (touch?loc.tap({timeout:22000}):loc.click({timeout:22000}));};
+ const action=async loc=>{await guard();await loc.waitFor({state:"visible",timeout:17000});if(!await loc.evaluate(e=>!e.closest("a,form")&&!e.form&&!e.hasAttribute("form")))throw Error("form");await (touch?loc.tap({timeout:46000}):loc.click({timeout:46000}));};
  const btn=name=>f.getByRole("button",{name,exact:true}).first();
  const snap=async label=>{
   const s=await f.evaluate(inspect);const t=await text();const clock=Date.now()-start;
-  const n=await colors(p,20000).catch(()=>0);
-  emit("VIEW",{i,label,clock,n,canvas:s.canvas,loading:s.loading,menu:s.menu,t});
-  
-  const shot=await p.screenshot({type:"jpeg",quality:84,timeout:23500});
+  emit("STATE",{label,clock,canvas:s.canvas,t});
+  const shot=await p.screenshot({type:"jpeg",quality:82,timeout:59000}).catch(()=>null);
+  if(!shot)return emit("DELAY",{label});
+    const n=await p.evaluate(async encoded=>{
+    const image=await createImageBitmap(new Blob([Uint8Array.from(atob(encoded),ch=>ch.charCodeAt())]));
+    const c=document.createElement("canvas"),ctx=c.getContext("2d");
+    c.width=48;c.height=32;ctx.drawImage(image,0,0,48,32);image.close();
+    const p=ctx.getImageData(0,0,48,32).data, values=new Set();
+    for(let i=0;i<p.length;i+=4)values.add((p[i]>>3)*1024+(p[i+1]>>3)*32+(p[i+2]>>3));
+    return values.size;
+  },shot.toString("base64"));
+  emit("VIEW",{i,label,clock:Date.now()-start,n,canvas:s.canvas,loading:s.loading,menu:s.menu,t});
   const image=await p.evaluate(thumbnail,shot.toString("base64")) || await p.evaluate(async b=>{const a=new Image();a.src="data:image/jpeg;base64,"+b;await a.decode();const t=document.createElement("canvas");t.width=touchWidth(a);function touchWidth(img){return img.width>img.height?480:230}t.height=Math.round(t.width*a.height/a.width);t.getContext("2d").drawImage(a,0,0,t.width,t.height);return t.toDataURL("image/webp",.78).split(",")[1]},shot.toString("base64"));
   if(image&&image.length<=87000)for(let k=0;k<image.length;k+=5900)console.log("TILE "+i+" "+label+" "+k+" "+image.slice(k,k+5900));
  };
- const tap=async pattern=>{const loc=f.getByText(pattern).filter({visible:true}).first();if(!await loc.isVisible())return false;await action(loc);return true};
- const buttons=async()=>f.locator("button:visible,[role=button]:visible").evaluateAll(bs=>bs.map(b=>[b.innerText?.slice(0,65),b.getAttribute('aria-label')?.slice(0,60)]).slice(0,25));
- const drag=async(x,y,X,Y)=>{await guard();const c=await p.context().newCDPSession(p);for(let n=0;n<=15;n++){await c.send("Input.dispatchTouchEvent",{type:n?"touchMove":"touchStart",touchPoints:[{x:x+(X-x)*n/15,y:y+(Y-y)*n/15}]});await sleep(75)}await sleep(600);await c.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]})};
- const key=async(k,delay=150)=>{await guard();if(await f.locator("input:focus,textarea:focus,[contenteditable]:focus").count())throw Error("input focused");await p.keyboard.press(k,{delay})};
-
- await sleep(14500);
- row.open=await text();row.buttons=await buttons();await snap("entry");await guard();
- const pan=async(back=false)=>{
-  let [x,y,X,Y]=touch?[260,385,107,433]:[468,189,213,219];if(back)[x,y,X,Y]=[X,Y,x,y];
-  const ok=await f.evaluate(([x,y])=>{const e=document.elementFromPoint(x,y);return !!e&&!e.closest('a,button,input,form,[role=button]')},[x,y]);if(!ok)return;
-  if(touch)await drag(x,y,X,Y);else{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(X,Y,{steps:18});await p.mouse.up()}
+ await sleep(9500);
+ row.open=await text();
+ await guard();
+ const change=async name=>{
+   const target=f.getByRole("button",{name}).first();
+   if(!await target.isVisible())return false;
+   await action(target);await sleep(6800);return true;
  };
- const enter=/^(?:explore|start|enter|start exploring|explore (?:the )?alhambra|enter (?:the )?alhambra|begin|start tour|start experience|enter experience|explore in 3d|enter 3d|start visit|visitar|entrar|explorar|tap to start|click to start)[ .!→]*$/i;
- await tap(enter);await sleep(6600);await snap("before");
- await pan();await sleep(3000);await snap("drag");
- await pan(true);await sleep(3200);await snap("return");
- if(!touch){await key("w",1800);await sleep(1950);await snap("forward")}
- row.end=await buttons();
+ await snap("flight");
+ if(await change(/^Be the cat$/i)){
+   await snap("cat");
+   const back=f.getByRole("button",{name:/^(?:be the eagle|fly|back to the eagle|fly again)$/i}).first();
+   if(await back.isVisible()){await action(back);await sleep(5400);await snap("eagle")}
+ }else if(await change(/change the hour|^afternoon$/i)){
+   await snap("light");
+ }
+ row.end=await text();
  }catch(err){row.error=String(err.message).split("\n")[0].slice(0,110)}
  finally{clearTimeout(limit);await browser.close().catch(()=>{});emit("REPORT",row)}
 }
-(async()=>{const rules=await Promise.all(cdns.map(resolveHost));const credit=!touch?credits():Promise.resolve();await review(0,rules);await credit})().catch(()=>{process.exitCode=1});
+(async()=>{const rules=await Promise.all(cdns.map(resolveHost));await review(0,rules);})().catch(()=>{process.exitCode=1});
