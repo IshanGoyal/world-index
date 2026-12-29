@@ -5,7 +5,7 @@ const origin = "https://tabtourist.com";
 const html = /^text\/html(?:\s*;|$)/i;
 const script = /^(?:application|text)\/(?:java|ecma)script(?:\s*;|$)/i;
 const targets = [
-  ["/", html, ["<title>Tab Tourist</title>", 'src="src/player.js"', 'src="play/play.js"', 'id="directory"', 'id="liveNext"']],
+  ["/", html, [/<title>Tab Tourist(?: \| Explore Playable Worlds)?<\/title>/, 'src="src/player.js"', 'src="play/play.js"', 'id="directory"', 'id="liveNext"']],
   ["/src/player.js", script, ["const LiveTour =", "function create(", "lineup"]],
   ["/catalog.html", html, ['id="q"', 'id="worldMap"', 'src="data/catalog.js"', 'src="src/app.js"']],
   ["/play/play.js", script, ["LiveTour.create(", "Travel.sharedId(", "player.start("]],
@@ -32,7 +32,7 @@ async function checkAvailability(request = fetch, sleep = delay) {
           const body = await response.text();
           if (/<title[^>]*>\s*(?:Vercel Security Checkpoint|Just a moment)/i.test(body))
             throw new Blocked(`Blocked probe at ${path}. A firewall checkpoint replaced the content.`);
-          if (mime.test(headers.get("content-type")) && markers.every((text) => body.includes(text)))
+          if (mime.test(headers.get("content-type")) && markers.every(marker => typeof marker==="string" ? body.includes(marker) : marker.test(body)))
             break;
           reason = "unexpected content type or missing site markers";
         }

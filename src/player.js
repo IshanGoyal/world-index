@@ -1505,7 +1505,7 @@ const LiveTour = (() => {
     if (!available.length) return;
     if (!id && location.hash!=="#play") {
       if(typeof HostedList!=="undefined" && typeof CreatorMirror!=="undefined"){
-        const shared=travel.sharedId(HostedList.map(g=>g.id),location.hash);
+        const shared=travel.sharedId(HostedList.map(g=>g.id),location.hash,location.pathname);
         if(shared)CreatorMirror.prime?.(shared);
       }
       return;

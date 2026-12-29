@@ -1,4 +1,5 @@
 "use strict";
+if (document.title === "World Catalog | Tab Tourist") document.title = "Worlds";
 const $ = (id) => document.getElementById(id);
 const { sortTypes, neon, vibe, value, prepare, find } = IndexEngine;
 const { worlds, featured, date } = catalog;

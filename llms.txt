@@ -1,0 +1,15 @@
+# tabtourist.com
+
+> Explore playable worlds on a globe. Browse by city or creator and press Tab to switch worlds. The player requires JavaScript.
+
+## Pages
+
+- [Tab Tourist](https://tabtourist.com/)
+- [World catalog](https://tabtourist.com/catalog.html)
+- [All world links](https://tabtourist.com/sitemap.xml)
+- [Strada](https://tabtourist.com/strada)
+- [Madrid](https://tabtourist.com/roadster-thrust)
+- [Oakland](https://tabtourist.com/cargo-crane)
+- [Harbin](https://tabtourist.com/nefu-campus)
+- [San Francisco](https://tabtourist.com/under-the-street)
+- [Hong Kong](https://tabtourist.com/night-patrol)

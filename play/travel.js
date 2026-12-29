@@ -17,7 +17,12 @@ const Travel = (() => {
 
   // Keep these public routes stable across title or creator changes. Only
   // IDs in the current player lineup may be used to start a world.
+  // Deployed bundles include creator aliases. A listing outside the player
+  // carries just its own route, without loading the full directory of slugs.
+  const entry = globalThis.document?.documentElement?.dataset;
   const slugs = Object.freeze({
+    ...(entry?.worldId && entry.worldSlug ? { [entry.worldId]: entry.worldSlug } : {}),
+    ...(typeof TourPicks !== "undefined" ? TourPicks.links : {}),
     "578a079f09ec": "roadster-thrust",
     "5c0c18eb5431": "cargo-crane",
     "d732d04c8f02": "nefu-campus",

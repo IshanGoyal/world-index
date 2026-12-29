@@ -10,7 +10,7 @@
       }
     },
     {
-      "src": "/(?:index\\.html|catalog\\.html|play(?:/.*)?|_worlds/.*|data/.*|src/.*|assets/.*|world\\.svg|(?:roadster-thrust|cargo-crane|nefu-campus|under-the-street|night-patrol)(?:/.*)?)?",
+      "src": "/(?:index\\.html|catalog\\.html|play(?:/.*)?|_worlds/.*|data/.*|src/.*|assets/.*|world\\.svg|(?!api(?:/|$))[a-z0-9]+(?:-[a-z0-9]+)*(?:/.*)?)?",
       "methods": [
         "POST",
         "PUT",
@@ -32,7 +32,7 @@
       "continue": true
     },
     {
-      "src": "/(roadster-thrust|cargo-crane|nefu-campus|under-the-street|night-patrol)/?",
+      "src": "/((?!(?:api|assets|data|play|src|wp-admin|phpmyadmin)/?$)[a-z0-9]+(?:-[a-z0-9]+)*)/?",
       "methods": ["GET", "HEAD"],
       "dest": "/$1/index.html"
     },
@@ -67,6 +67,7 @@
   "git": {
     "deploymentEnabled": {
       "release/globe-x-d4b242e": false,
+      "release/world-links-73312ce": false,
       "release/first-visit-c9cbce1": false,
       "release/tour-polish-4961057": false,
       "release/monthly-activity-6a6e4bc": false,
