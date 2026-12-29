@@ -97,8 +97,17 @@
             <button id="dismissCity" aria-label="Close city" data-icon="x"></button>
           </div>
           <div id="citySort" role="group" aria-label="Rank worlds by">
-            <button id="cityViews" title="All-time X post views">X views</button>
-            <button id="cityTrending" title="New X post views in the last 24 hours">Trending 24h</button>
+            <span class="viewControl">
+          <button id="cityViews" aria-pressed="true" title="All-time X post views">X views</button>
+          <label class="range">
+            <select id="cityWindow" aria-label="X post views time range">
+              <option hidden disabled value="">X views</option>
+              <option value="total" selected>All-time X views</option>
+              <option value="day">X views in 24h</option>
+            </select>
+          </label>
+        </span>
+            <button id="cityTrending" title="Opens on Tab Tourist in the last 24 hours">Trending 24h</button>
           </div>
           <div id="cityRows"></div>
         </section>
@@ -127,8 +136,17 @@
           </div>
         </div>
         <button id="source" aria-pressed="false">Open source</button>
-        <button id="views" class="sort" aria-pressed="true" title="All-time X post views"><span>X views</span></button>
-        <button id="trending" class="sort" aria-pressed="false" title="New X post views in the last 24 hours"><span>Trending</span> <em>24h</em></button>
+        <span class="viewControl">
+          <button id="views" class="sort" aria-pressed="true" title="All-time X post views">X views</button>
+          <label class="range">
+            <select id="viewWindow" aria-label="X post views time range">
+              <option hidden disabled value="">X views</option>
+              <option value="total" selected>All-time X views</option>
+              <option value="day">X views in 24h</option>
+            </select>
+          </label>
+        </span>
+        <button id="trending" class="sort" aria-pressed="false" title="Opens on Tab Tourist in the last 24 hours"><span>Trending</span> <em>24h</em></button>
         <button id="tune" hidden aria-expanded="false"></button>
       </div>
       <div id="filters" hidden>

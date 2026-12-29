@@ -28,7 +28,9 @@ const WorldRanking = {
   create(){
     let data={}, last="", nextRead=0, pending=false, loaded=false;
     let activity,reading=false,retryAt=0;
+    const validActivity=()=>activity && Date.now()-activity.at<3*3600000;
     async function refreshActivity(update){
+      if(activity && !validActivity()){activity=undefined;update();}
       if(typeof window.fetch!=="function" || reading || Date.now()<retryAt)return;
       reading=true;
       const live=location.hostname==="tabtourist.com" || location.hostname.endsWith(".vercel.app");
@@ -44,7 +46,7 @@ const WorldRanking = {
             snapshot=await response.json();
           }catch{continue;}
           const {at,counts}=snapshot||{};
-          if(!Number.isSafeInteger(at) || at<=0 || at>Date.now()+60000 || !counts ||
+          if(!Number.isSafeInteger(at) || at<=0 || at>Date.now()+60000 || Date.now()-at>=3*3600000 || !counts ||
             typeof counts!=="object" || Array.isArray(counts) ||
             Object.entries(counts).some(([id,n])=>!/^[a-f0-9]{12}$/.test(id) || !Number.isSafeInteger(n) || n<0))continue;
           if(activity && activity.at>=at)return;
@@ -55,7 +57,7 @@ const WorldRanking = {
       }finally{reading=false;}
     }
     function count(w,mode){
-      if(mode==="opens")return activity ? activity.counts[w.id]??0 : null;
+      if(mode==="opens")return validActivity() ? activity.counts[w.id]??0 : null;
       const row=data[w.id];
       if(mode!=="day")return row?.total??null;
       return row?.day!=null && WorldRanking.fresh(row,Date.now()) ? row.day : null;
@@ -117,9 +119,9 @@ const WorldRanking = {
     }
     function note(mode,rows=[]){
       if(mode==="opens"){
-        if(!activity)return "Open counts unavailable";
+        if(!validActivity())return "Tab Tourist opens unavailable";
         const end=new Date(activity.at);
-        return "Opens · 24h to "+end.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})+
+        return "Opens on Tab Tourist · 24h to "+end.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})+
           ", "+end.toISOString().slice(11,16)+" UTC";
       }
 
