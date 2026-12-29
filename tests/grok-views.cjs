@@ -153,3 +153,36 @@ test("daily fallback skips only recent bot posts and resumes after missed runs",
     assert.equal(result.metrics.abc123abc123.day,5);
   }
 });
+
+test("a daily baseline survives rollover for a later, closer Grok reading",()=>{
+  const s=initial();
+  measure(s,now,163);
+  const yesterday={post,at:now-day,total:100};
+  const d={w:{post,at:now-10*60000,total:150,day:50,previous:yesterday}};
+  const value=read(s,now,d);
+  assert.equal(value.w.day,63);
+  assert.equal(value.w.previous,undefined);
+  assert.equal(d.w.previous.total,100);
+  d.w.previous={...yesterday,post:post+"1"};
+  assert.equal(read(s,now,d).w.day,50);
+});
+
+test("discovery uses only active worlds with no eligible X post and cannot change the ranking list",async()=>{
+  const api=handler({},undefined);
+  const res={setHeader(){},end(text){this.body=JSON.parse(text);}};
+  await api({method:"GET",url:"/api/grok-views?missing=1"},res);
+  assert.equal(res.statusCode,200);
+  const {total,worlds}=res.body,picks=require("../src/tour-picks.js");
+  const tracked=new Set([...targets().values()].flatMap(t=>t.worlds.map(w=>w.id)));
+  const active=require("../scripts/x-targets.cjs")().filter(w=>!picks.arcade.includes(w.world_id));
+  assert.equal(total,new Set(worlds.map(w=>w.id)).size);
+  assert.equal(total+tracked.size,active.length);
+  let outside=false;
+  for(const w of worlds){
+    assert(!tracked.has(w.id) && !picks.arcade.includes(w.id));
+    assert.equal(w.url,active.find(v=>v.world_id===w.id).launch_url);
+    assert.equal(w.shuffle,picks.desktop.includes(w.id)||picks.touch.includes(w.id));
+    if(!w.shuffle)outside=true;
+    if(outside)assert.equal(w.shuffle,false);
+  }
+});

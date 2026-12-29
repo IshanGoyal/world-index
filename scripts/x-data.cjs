@@ -12,7 +12,7 @@ function gain(latest,prior,now) {
 
 // Validate the whole public file before replacing a known good snapshot.
 // Discard unrecognized fields and expire deltas even if the collector missed a day.
-function read(text,now=Date.now()){
+function read(text,now=Date.now(),keepPair=false){
   if(text.length>512*1024)throw Error("Oversized X snapshot");
   const rows=JSON.parse(text), out={};
   if(!rows || typeof rows!=="object" || Array.isArray(rows) || !Object.keys(rows).length)
@@ -22,6 +22,11 @@ function read(text,now=Date.now()){
        !integer(r.total) || (r.at!==null && (!integer(r.at) || !r.at || r.at>now)) ||
        (r.day!==null && (!r.at || !integer(r.day) || r.day>r.total)))throw Error("Invalid X snapshot");
     out[id]={post:r.post,total:r.total,day:now-r.at<day+tolerance?r.day:null,at:r.at};
+    // Only the collector and the private merge step need yesterday's observation.
+    const base=r.previous;
+    if(keepPair && base?.post===r.post && integer(base.at) && base.at>0 && base.at<r.at &&
+       integer(base.total) && r.at-base.at<=2*day+tolerance)
+      out[id].previous={post:r.post,total:base.total,at:base.at};
   }
   return out;
 }

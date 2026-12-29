@@ -19,13 +19,13 @@ const WorldModels = (() => {
       const name = part.replace(/^Codex\s*\((GPT-[^)]+)\)$/, "$1").trim();
       const claude = name.match(/^(?:Claude )?((?:Opus|Sonnet|Fable) \d+(?:\.\d+)?)$/);
       const astra = name.match(/^Astra (\d+(?:\.\d+)?)$/);
-      if (claude || name === "Claude") {
-        labels.add(claude ? "Claude " + claude[1] : "Claude");
+      if (claude || name === "Claude" || name === "Claude Opus") {
+        labels.add(claude ? "Claude " + claude[1] : name);
         groups.add("claude");
-      } else if (astra || /^GPT-\d+(?:\.\d+)?(?: Astra| Sol)?$/.test(name)) {
+      } else if (astra || name === "GPT Astra" || name === "GPT Sol" || /^GPT-\d+(?:\.\d+)?(?: Astra| Sol)?$/.test(name)) {
         labels.add(astra ? "GPT-" + astra[1] + " Astra" : name);
         groups.add("gpt");
-      } else if (name === "Gemini") {
+      } else if (name === "Gemini" || name === "Gemini Neon") {
         labels.add(name);
         groups.add("gemini");
       }
@@ -44,9 +44,9 @@ const WorldModels = (() => {
     if (key === "unknown") return !label(w);
     return keys(w).includes(key);
   }
-  // The catalog's primary project credit, checked by scripts/credits.cjs.
+  // Prefer the creator's explicit build credit when the launch source differs.
   function source(w) {
-    const url = w?.evidence?.url;
+    const url = w?.modelSource ?? w?.evidence?.url;
     return label(w) && typeof url === "string" && url.startsWith("https://") &&
       Array.isArray(w.sources) && w.sources.includes(url) ? url : "";
   }

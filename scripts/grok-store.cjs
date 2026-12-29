@@ -35,7 +35,7 @@ async function daily(){
     });
     if(!response.ok || Number(response.headers.get("content-length"))>524288)
       throw Error("Unavailable X snapshot");
-    const rows=read(await response.text());
+    const rows=read(await response.text(),Date.now(),true);
     cache={rows,until:Date.now()+300000};
     return rows;
   })().finally(()=>{pending=null;});
@@ -46,7 +46,7 @@ async function snapshot(){
     configured()?load().catch(()=>null):null]);
   if(!privateData?.state.last){
     if(!rows)throw Error("Unavailable X snapshot");
-    return structuredClone(rows);
+    return Object.fromEntries(Object.entries(rows).map(([id,{previous,...row}])=>[id,row]));
   }
   return combine(rows||seed,privateData.state,Date.now());
 }

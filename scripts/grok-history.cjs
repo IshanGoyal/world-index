@@ -15,6 +15,16 @@ function buildTargets(rows,picks){
   }
   return targets;
 }
+// Discovery never writes to the ranking allowlist. Return published identities
+// only, in a stable order so the daily search can resume where it stopped.
+function missing(){
+  const picks=require("../src/tour-picks.js");
+  const retired=new Set(picks.arcade),shuffle=new Set([...picks.desktop,...picks.touch]);
+  const rows=require("./x-targets.cjs")(require("../tracking/baseline.json"));
+  return rows.filter(w=>!retired.has(w.world_id) && !post(w.post_url))
+    .map(({world_id:id,title,maker,launch_url:url})=>({id,title,maker,url,shuffle:shuffle.has(id)}))
+    .sort((a,b)=>Number(b.shuffle)-Number(a.shuffle)||a.id.localeCompare(b.id));
+}
 let current;
 function targets(){
   if(!current)current=buildTargets(require("./x-targets.cjs")(require("../tracking/baseline.json")),
@@ -67,7 +77,7 @@ function ingest(state,items,now,allowed=targets(),baseline=seed){
 // Match the closest real observation of the same post one day earlier.
 // Preserve the daily collector's valid measurement when no newer pair exists.
 function combine(daily,state,now,allowed=targets(),baseline=seed){
-  const out=structuredClone(daily);
+  const out=Object.fromEntries(Object.entries(daily).map(([id,{previous,...row}])=>[id,row]));
   for(const [id,points] of Object.entries(state.history)){
     const target=allowed.get(id);
     if(!target||!points.length)continue;
@@ -75,7 +85,7 @@ function combine(daily,state,now,allowed=targets(),baseline=seed){
       const fallback=daily[world];
       if(fallback&&fallback.post!==id)continue;
       const series=points.slice();
-      for(const v of [baseline[world],fallback]){
+      for(const v of [baseline[world],fallback?.previous,fallback]){
         if(v?.post===id && v.at && v.at<=now && !series.some(p=>p[0]===v.at))
           series.push([v.at,v.total]);
       }
@@ -153,4 +163,4 @@ function manifest(state,daily,now,allowed=targets()){
   return {intervalMinutes:15,paired:!!state.owner,lastBatch:state.last,tracked:ordered.size,
     fresh:rows.filter(r=>r.last>now-slot).length,groups,targets:[...ordered]};
 }
-module.exports={buildTargets,targets,initial,ingest,combine,manifest,slot};
+module.exports={buildTargets,targets,initial,ingest,combine,manifest,missing,slot};

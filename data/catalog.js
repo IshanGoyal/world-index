@@ -1504,7 +1504,9 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/mwth666/nefu-campus-explorer"
-      }
+      },
+      "controls": "Use WASD to walk, drag to look around and press E to interact. On touchscreens, use the on-screen buttons.",
+      "phone": "touch"
     },
     {
       "id": "b1c0830cd862",
@@ -2803,7 +2805,9 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/josemingorance/roadster-thrust"
-      }
+      },
+      "controls": "Drive with WASD, hold Space to hover and press Shift to boost. On phones, use the on-screen pedals and buttons.",
+      "phone": "touch"
     },
     {
       "id": "72339da2d2cf",
@@ -4486,7 +4490,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/linranff/GTA_SZ"
-      }
+      },
+      "model": "GPT-6 Astra + Claude Fable 5.1"
     },
     {
       "id": "9054c99c0fcb",
@@ -5947,7 +5952,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/abyss"
-      }
+      },
+      "summary": "Follow a jellyfish past coral and swaying kelp."
     },
     {
       "id": "121476d82423",
@@ -5976,7 +5982,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/metro-paris"
-      }
+      },
+      "summary": "Drive a train on any of the 16 Paris Métro lines."
     },
     {
       "id": "a11f99943077",
@@ -6020,7 +6027,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/afterlight"
-      }
+      },
+      "summary": "Listen for running water in the abandoned Piscine des Ormes."
     },
     {
       "id": "a68536ab70a0",
@@ -6061,7 +6069,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/slopwater"
-      }
+      },
+      "summary": "Pilot a tiny submarine through the depths of an alien ocean."
     },
     {
       "id": "babd9dab3fa6",
@@ -6095,7 +6104,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/parkbound"
-      }
+      },
+      "summary": "Race karts through Yosemite or leave the track to hike."
     },
     {
       "id": "c8f94ac78694",
@@ -6121,7 +6131,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/void-explorer"
-      }
+      },
+      "summary": "Fly between solar systems and choose a planet to land on."
     },
     {
       "id": "8d40365c8f71",
@@ -6147,7 +6158,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/sunwake"
-      }
+      },
+      "summary": "Sail through rough seas toward the next lighthouse."
     },
     {
       "id": "6b69b13fbcfb",
@@ -6174,7 +6186,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/little-ritual"
-      }
+      },
+      "summary": "Deliver coffee to neighbors on a planet small enough to walk around."
     },
     {
       "id": "5fec879de0ab",
@@ -6204,7 +6217,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/notre-damn"
-      }
+      },
+      "summary": "Step inside Notre-Dame and walk the length of the nave."
     },
     {
       "id": "633ec0170c5e",
@@ -6230,7 +6244,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/forest-walks"
-      }
+      },
+      "summary": "Walk the same forest in three different worlds."
     },
     {
       "id": "d063eac90608",
@@ -6256,7 +6271,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/light-and-matter"
-      }
+      },
+      "summary": "Move a lamp through the gallery and watch the shadows shift."
     },
     {
       "id": "bc8b6ba83d84",
@@ -6284,7 +6300,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/physics-museum"
-      }
+      },
+      "summary": "Set a grove of linked pendulums swinging at the Museum of Motion."
     },
     {
       "id": "928d77a07ef9",
@@ -6311,7 +6328,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/tidegarden"
-      }
+      },
+      "summary": "Trace the shoreline of a tropical island and its living reef."
     },
     {
       "id": "4dd13387503d",
@@ -6338,7 +6356,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/backroom-center-corrupted"
-      }
+      },
+      "summary": "Navigate a maze of server rooms as your camcorder picture deteriorates."
     },
     {
       "id": "26b628a0a623",
@@ -6371,7 +6390,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://developers.openai.com/showcase/paris-atlas"
-      }
+      },
+      "summary": "Walk Paris from the Palais Garnier to the Arc de Triomphe."
     },
     {
       "id": "7d22b5252f1c",
@@ -6408,7 +6428,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/heyboma/status/2112581867962802217"
-      }
+      },
+      "summary": "Orbit Great Zimbabwe’s stone walls and Lalibela’s rock-hewn church."
     },
     {
       "id": "418103d2353c",
@@ -6440,7 +6461,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/JasonMichalas/agent-demos"
-      }
+      },
+      "summary": "Fly over the High Gardens on Earth in the year 3200."
     },
     {
       "id": "40d23613bf27",
@@ -6471,7 +6493,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/DilumSanjaya/status/2120561077385867663"
       },
-      "phone": "touch"
+      "phone": "touch",
+      "summary": "Take the wheel of a Mars rover or let autopilot drive."
     },
     {
       "id": "e3a013f0e138",
@@ -6504,7 +6527,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/the-general-from-france-1v"
-      }
+      },
+      "summary": "Walk past market stalls and a town crier in 1777 Philadelphia."
     },
     {
       "id": "0492c39504b9",
@@ -6550,7 +6574,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/san-francisco-world-s-fair-1915-y"
-      }
+      },
+      "summary": "Visit the Palace of Fine Arts as it stood in 1915."
     },
     {
       "id": "ec06ea8e9719",
@@ -6590,7 +6615,8 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/skywing-iy"
       },
-      "phone": "touch"
+      "phone": "touch",
+      "summary": "Catch a thermal over Manhattan as a peregrine falcon."
     },
     {
       "id": "307a83b841c8",
@@ -6626,7 +6652,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/vibe-skate-lj"
-      }
+      },
+      "summary": "Time a flip and stick the landing at the skatepark."
     },
     {
       "id": "ca235d36747b",
@@ -6663,7 +6690,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/katadelos/oxford.js"
-      }
+      },
+      "summary": "See turn-of-the-century Oxford on foot, by train or from above."
     },
     {
       "id": "58785fe162cc",
@@ -6684,13 +6712,17 @@ const catalog = {
         "Walk"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/camwalk-w4"
+        "https://astra-games.ycombinator.com/g/camwalk-w4",
+        "https://x.com/jeezig/status/2134988247361286225"
       ],
       "multi": true,
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/camwalk-w4"
-      }
+      },
+      "summary": "Meet friends on the map and walk through Cambridge together.",
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/jeezig/status/2134988247361286225"
     },
     {
       "id": "dcd5e1c8caad",
@@ -6735,7 +6767,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/katherinebernstein/san-francisco-parking-simulator"
       },
-      "phone": "touch"
+      "phone": "touch",
+      "summary": "Read the curb and squeeze into a spot in North Beach."
     },
     {
       "id": "c0f3f5c50be5",
@@ -6766,7 +6799,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/kowloon-walled-city-1"
-      }
+      },
+      "summary": "Navigate the neon alleys of Kowloon Walled City."
     },
     {
       "id": "fc9df8efceec",
@@ -6795,7 +6829,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt"
-      }
+      },
+      "summary": "Drift through Shinkai after dark or enter the street league."
     },
     {
       "id": "ab0a8f5ae7a6",
@@ -6828,7 +6863,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/deepavali-in-mylapore-ln"
-      }
+      },
+      "summary": "Follow the sparklers through Mylapore to watch Deepavali fireworks."
     },
     {
       "id": "5c0c18eb5431",
@@ -6872,7 +6908,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/snowmaker/cargo-crane-operator"
-      }
+      },
+      "summary": "Line up the crane and lift containers at the Port of Oakland."
     },
     {
       "id": "14886de2390d",
@@ -6926,7 +6963,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/snowmaker/grip-school"
-      }
+      },
+      "summary": "Time your brakes to stop a Powell–Hyde cable car on the stripe."
     },
     {
       "id": "fadf3be5590b",
@@ -6979,7 +7017,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/snowmaker/under-the-street"
-      }
+      },
+      "summary": "Use X-ray vision to spot utility lines beneath San Francisco’s streets."
     },
     {
       "id": "965f971ca369",
@@ -7030,7 +7069,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/snowmaker/bay-pilot"
-      }
+      },
+      "summary": "Steer a quarter-mile cargo ship under the Golden Gate Bridge."
     },
     {
       "id": "6779c1695a4e",
@@ -7067,7 +7107,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/human-hours-manhattan-2036-qg"
-      }
+      },
+      "summary": "See what Manhattan might look like from the sidewalk in 2036."
     },
     {
       "id": "33166ac2e97e",
@@ -7095,7 +7136,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/microduck-the-last-pollinator-rk"
-      }
+      },
+      "summary": "Fly above flooded gardens or dive into caverns as a robot duck."
     },
     {
       "id": "a5f326a79f07",
@@ -7122,7 +7164,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/mbz-horizon-1fe"
-      }
+      },
+      "summary": "Drift through Aurelia’s neon streets on a motorcycle."
     },
     {
       "id": "fb86c4e484f8",
@@ -7157,7 +7200,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/gethu-theru-auto-iii-zz"
-      }
+      },
+      "summary": "Take an auto rickshaw through Chennai to Marina Beach."
     },
     {
       "id": "4507d1da591a",
@@ -7189,7 +7233,8 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/multiworlds-yw"
-      }
+      },
+      "summary": "Find the hidden dock by submarine to unlock an SR-71 flight."
     },
     {
       "id": "030e8a7e2812",
@@ -7231,7 +7276,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/majilesh/last-human-driver"
-      }
+      },
+      "summary": "Deliver sourdough before San Francisco’s last human driving permit expires."
     },
     {
       "id": "07066da3db99",
@@ -7256,13 +7302,17 @@ const catalog = {
         "Walk"
       ],
       "sources": [
-        "https://github.com/vladasanadev/xmasglitch"
+        "https://github.com/vladasanadev/xmasglitch",
+        "https://x.com/vladasanadev/status/2135707728354185355"
       ],
       "repo": "https://github.com/vladasanadev/xmasglitch",
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/vladasanadev/xmasglitch"
-      }
+      },
+      "summary": "Slip between worlds on Christmas Eve by Shenzhen Bay.",
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/vladasanadev/status/2135707728354185355"
     },
     {
       "id": "ff759acc25cf",
@@ -7312,7 +7362,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/snowmaker/road-zipper"
-      }
+      },
+      "summary": "Shift the Golden Gate Bridge’s median one concrete block at a time."
     },
     {
       "id": "ef7a8f89730a",
@@ -7347,7 +7398,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/greggman/gen-city-auto"
-      }
+      },
+      "summary": "Generate a city, drive its streets and switch to a helicopter."
     },
     {
       "id": "db9931de1994",
@@ -7384,7 +7436,8 @@ const catalog = {
       },
       "sources": [
         "https://github.com/nim442/cdmx-eagle",
-        "https://neongamewall.com/game/cdmx-eagle"
+        "https://neongamewall.com/game/cdmx-eagle",
+        "https://x.com/eminimnim/status/2132952592451829777"
       ],
       "imageSource": "https://neongamewall.com/thumbs/cdmx-eagle-1200.webp",
       "repo": "https://github.com/nim442/cdmx-eagle",
@@ -7395,7 +7448,10 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/nim442/cdmx-eagle"
-      }
+      },
+      "summary": "Skim the canals of Tenochtitlan as an eagle in 1519.",
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/eminimnim/status/2132952592451829777"
     },
     {
       "id": "11c39c6a966c",
@@ -7475,7 +7531,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/earthtojake/swingverse"
-      }
+      },
+      "summary": "Swing through Times Square and dive toward the street."
     },
     {
       "id": "29773e3b3cd1",
@@ -7528,7 +7585,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/diffusionstudio/fuji-drift"
-      }
+      },
+      "summary": "Slide a Skyline GT-R through rice terraces beneath Mount Fuji."
     },
     {
       "id": "d3286bef41ff",
@@ -7588,7 +7646,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/norio/tokyo-platform"
-      }
+      },
+      "summary": "Walk the same Tokyo train platform in 2026 and 2126."
     },
     {
       "id": "305b67d51725",
@@ -7633,7 +7692,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/lauramionel/cayley-flight-simulator"
-      }
+      },
+      "summary": "Choose from nine aircraft and fly in live weather."
     },
     {
       "id": "06f8662d93e0",
@@ -7708,7 +7768,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/mindblown_ai/status/2113013434203910266"
-      }
+      },
+      "summary": "Race through San Francisco or take to the air above the bay."
     },
     {
       "id": "c8bff650dcd7",
@@ -7749,7 +7810,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/shalenchanka/TheVilnius"
-      }
+      },
+      "summary": "Watch streetlights come on as trolleybuses cross the Green Bridge in Vilnius."
     },
     {
       "id": "f8408d2cb612",
@@ -7787,7 +7849,8 @@ const catalog = {
       },
       "sources": [
         "https://github.com/johnsontamiwt/pelican-hk",
-        "https://vibegamebox.com/games/pelican-hk/"
+        "https://vibegamebox.com/games/pelican-hk/",
+        "https://x.com/TamJohn20765624/status/2131986449931338227"
       ],
       "imageSource": "https://vibegamebox.com/images/games/pelican-hk.jpg",
       "repo": "https://github.com/johnsontamiwt/pelican-hk",
@@ -7798,7 +7861,10 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/johnsontamiwt/pelican-hk"
-      }
+      },
+      "summary": "Pedal through Central, Yau Tsim Mong and Sha Tin.",
+      "model": "Claude Opus + GPT-6.3 Astra",
+      "modelSource": "https://x.com/TamJohn20765624/status/2131986449931338227"
     },
     {
       "id": "1972c896e01a",
@@ -7852,7 +7918,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/SimonSaysGiveMeSmile/gtasf.lol"
-      }
+      },
+      "summary": "Launch a startup in a Tenderloin hotel room and chase an IPO."
     },
     {
       "id": "f0af66485caf",
@@ -7887,7 +7954,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/anythingeverything556-blip/browser-flight-sim"
-      }
+      },
+      "summary": "Choose an airport and take off in one of seven aircraft."
     },
     {
       "id": "bf9dc4e91984",
@@ -7916,7 +7984,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/simandebvu/harare"
-      }
+      },
+      "summary": "Drive a kombi through central Harare and pick up fares."
     },
     {
       "id": "dfbb6f601bf6",
@@ -7945,7 +8014,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Akay-mighty/Kaduna-need-for-speed-"
-      }
+      },
+      "summary": "Race a Cybertruck around Kaduna’s city circuit."
     },
     {
       "id": "ae258cae30af",
@@ -7975,7 +8045,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/briankariuki/slop-nairobi"
-      }
+      },
+      "summary": "Pilot a helicopter past the towers of downtown Nairobi."
     },
     {
       "id": "6e6b107d727c",
@@ -8007,7 +8078,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/dearfaint/slop-guangzhou"
-      }
+      },
+      "summary": "Find Canton Tower across the Pearl River from Huacheng Square."
     },
     {
       "id": "573e980c10b0",
@@ -8041,7 +8113,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/linxichen/sdu-night-patrol"
-      }
+      },
+      "summary": "Switch on night vision and patrol Hong Kong’s Nathan Road."
     },
     {
       "id": "8d35c51cfe3f",
@@ -8072,7 +8145,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/dash122/ski_map"
-      }
+      },
+      "summary": "Ride the lift up Mount Niseko Annupuri and snowboard back down."
     },
     {
       "id": "372c27acf127",
@@ -8101,7 +8175,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Aymn74/riyadh-360"
-      }
+      },
+      "summary": "Drive past the towers of Olaya at dusk."
     },
     {
       "id": "3b6f3c26cabe",
@@ -8130,7 +8205,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/YakirLove/ShangHai"
-      }
+      },
+      "summary": "Look across the Huangpu from the Bund to Lujiazui."
     },
     {
       "id": "2c712eb426d9",
@@ -8161,7 +8237,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/skyh24/slop-shenzhen"
-      }
+      },
+      "summary": "Follow Shennan Avenue through Shenzhen’s Futian and Nanshan districts."
     },
     {
       "id": "c7f704f99b03",
@@ -8197,7 +8274,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/zz85/slop-singapore"
-      }
+      },
+      "summary": "Cycle around Marina Bay, then see the waterfront from above."
     },
     {
       "id": "585205411d2a",
@@ -8229,7 +8307,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/shwang1979/slop-taipei"
-      }
+      },
+      "summary": "Take a scooter through Ximending or fly past Taipei 101."
     },
     {
       "id": "ce56c2c4d721",
@@ -8261,7 +8340,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/hebe13579/slop-taipei"
-      }
+      },
+      "summary": "Cross the Taipei Basin by bike or lift off above the city."
     },
     {
       "id": "ba5c3ff1aec0",
@@ -8292,7 +8372,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/sc0Vu/slop-taipei"
-      }
+      },
+      "summary": "Jump between Taipei neighborhoods and zoom down to street level."
     },
     {
       "id": "364010c23a14",
@@ -8322,7 +8403,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/AmirRangerYr/slop-tehran"
-      }
+      },
+      "summary": "Drive from Azadi Square toward Mehrabad Airport."
     },
     {
       "id": "e7d7c2c2d1cb",
@@ -8354,7 +8436,9 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/sara_kumodeck/status/2113548620448645578"
-      }
+      },
+      "summary": "Zoom in on the streets of Tokyo’s Shibuya district.",
+      "model": "Claude Opus 5.5"
     },
     {
       "id": "63804435f1d7",
@@ -8384,7 +8468,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/LightYearZh/slop-wuhan"
-      }
+      },
+      "summary": "Stroll down Jianghan Road or take a taxi across Wuhan."
     },
     {
       "id": "1b0c9ed4a7ee",
@@ -8412,7 +8497,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Liuzr-523/slop-xining"
-      }
+      },
+      "summary": "Cycle from Haihu Square toward Qilin Bay."
     },
     {
       "id": "bc737f2c4b3f",
@@ -8442,7 +8528,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/askonring/aalborg-twin"
-      }
+      },
+      "summary": "Find Budolfi Cathedral near the banks of the Limfjord."
     },
     {
       "id": "52d4ba3b77e4",
@@ -8474,7 +8561,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/biko8/slop-barcelona"
-      }
+      },
+      "summary": "Plot a route through the Eixample grid toward Gràcia."
     },
     {
       "id": "0bb31bfc7cbe",
@@ -8503,7 +8591,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/Aaron_1337/status/2113969912158847343"
-      }
+      },
+      "summary": "Drive to the Brandenburg Gate and continue on foot."
     },
     {
       "id": "5691341cf20c",
@@ -8533,7 +8622,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/oskarrough/nkgta"
       },
-      "phone": "touch"
+      "phone": "touch",
+      "summary": "Pedal uphill through Neukölln or walk to Tempelhof."
     },
     {
       "id": "e5c8395cc25f",
@@ -8564,7 +8654,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/martincollignon/copenhagen-twin"
-      }
+      },
+      "summary": "Bike across Queen Louise’s Bridge into Copenhagen’s Nørrebro district."
     },
     {
       "id": "4ddb0d2cacfe",
@@ -8597,7 +8688,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/ginocingolani/slop-donostia"
-      }
+      },
+      "summary": "Survey San Sebastián from Mount Igeldo to Sagüés."
     },
     {
       "id": "f500a5a51cf0",
@@ -8627,7 +8719,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/rolandsmeenk/ede-in-3d"
-      }
+      },
+      "summary": "Zoom in on Ede’s Oude Kerk and the streets of Kernhem."
     },
     {
       "id": "8b5f346be712",
@@ -8657,7 +8750,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/emmanpi/slop-geneva"
-      }
+      },
+      "summary": "Follow the Rhône to the point where it meets the Arve."
     },
     {
       "id": "7f91fc2258a0",
@@ -8687,7 +8781,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/kinotus/slop-helsinki"
-      }
+      },
+      "summary": "Trace a route from Helsinki’s Senate Square to Market Square."
     },
     {
       "id": "6608cbfc438c",
@@ -8718,7 +8813,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/mhmmd5225/SLOPMARAS"
-      }
+      },
+      "summary": "Find Ulu Camii in the heart of Kahramanmaraş."
     },
     {
       "id": "f5ad56ae5f23",
@@ -8748,7 +8844,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/meoyawn/slop-kazan"
-      }
+      },
+      "summary": "Follow the Kazanka River by helicopter toward the Volga."
     },
     {
       "id": "d1bb9dc841c1",
@@ -8778,7 +8875,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/basteau/leuven.social"
-      }
+      },
+      "summary": "Walk across the Grote Markt in a miniature Leuven."
     },
     {
       "id": "60221ea5beb4",
@@ -8815,7 +8913,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Nelsonchris1/london-loop"
-      }
+      },
+      "summary": "Take a double-decker bus around central London."
     },
     {
       "id": "0136931156ce",
@@ -8841,7 +8940,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/bchapuis/status/2120571275743784990"
-      }
+      },
+      "summary": "Drift through Montreux beside Lake Geneva."
     },
     {
       "id": "c25366c6e0a1",
@@ -8871,7 +8971,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/selakavon/slop-pardubice"
-      }
+      },
+      "summary": "Find the Green Gate on a walk through Pardubice."
     },
     {
       "id": "f81c836efbfd",
@@ -8901,7 +9002,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/rnachoc/sevilla-sim"
-      }
+      },
+      "summary": "Use the map to find Triana across the river in Seville."
     },
     {
       "id": "91b861114c45",
@@ -8934,7 +9036,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/bertt/slop-utrecht"
-      }
+      },
+      "summary": "Pedal a cargo bike along the Oudegracht toward the Dom Tower."
     },
     {
       "id": "d4370735a085",
@@ -8966,7 +9069,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/yurtarmehmet/slop-valencia"
-      }
+      },
+      "summary": "Plot a route from València’s old town to Russafa."
     },
     {
       "id": "34ff8537d734",
@@ -8993,7 +9097,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/OrestesGaolin/status/2114423799382679687"
       },
-      "phone": "touch"
+      "phone": "touch",
+      "summary": "Switch to the cockpit for a pilot’s view of Warsaw."
     },
     {
       "id": "89fd306719c3",
@@ -9024,7 +9129,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/colorfield/slop-zurich"
-      }
+      },
+      "summary": "Ride a cargo bike along Zürich’s Limmat River."
     },
     {
       "id": "40ebf1eecdfa",
@@ -9057,7 +9163,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/mrubens/go-to-ann-arbor"
-      }
+      },
+      "summary": "Plot a route across Ann Arbor or jump straight to your destination."
     },
     {
       "id": "5b78854f7917",
@@ -9087,7 +9194,9 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/markleary/drive-boston"
-      }
+      },
+      "summary": "Drive across Boston from Charlestown to Mattapan.",
+      "model": "GPT-6 Astra + Claude"
     },
     {
       "id": "ce0a450f5984",
@@ -9120,7 +9229,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/edwinzhng/slop-calgary"
-      }
+      },
+      "summary": "Pick a destination in East Village or Kensington on the Calgary map."
     },
     {
       "id": "ae373729025a",
@@ -9153,7 +9263,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/strapcat/slop-glens-falls"
-      }
+      },
+      "summary": "Cross the Hudson between Glens Falls and South Glens Falls."
     },
     {
       "id": "3568b4caba24",
@@ -9184,7 +9295,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/amaryland87/mpls-drive"
-      }
+      },
+      "summary": "Pick up driving jobs on the streets of Minneapolis."
     },
     {
       "id": "3a7c4228219f",
@@ -9213,7 +9325,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/moeealii/little-mississauga"
-      }
+      },
+      "summary": "Watch headlights trace the roads through miniature Mississauga after dark."
     },
     {
       "id": "bf17b66f68ad",
@@ -9258,7 +9371,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/unable12/slop-sanfrancisco"
-      }
+      },
+      "summary": "Drive a Waymo through San Francisco or switch to a helicopter."
     },
     {
       "id": "63c4c1227933",
@@ -9346,7 +9460,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/VibezZzCoder/euc-sanfrancisco"
-      }
+      },
+      "summary": "Ride an electric unicycle through San Francisco and practice your jumps."
     },
     {
       "id": "8d519dad6689",
@@ -9380,7 +9495,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/treycausey/slop-seattle"
-      }
+      },
+      "summary": "Rise above Pioneer Square for a look south toward SoDo."
     },
     {
       "id": "51095b80dc09",
@@ -9417,7 +9533,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/johnfewell/slop-toronto"
-      }
+      },
+      "summary": "Cycle along Toronto’s waterfront and fly over downtown."
     },
     {
       "id": "73fe51799e42",
@@ -9451,7 +9568,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/aalghooneh/slop-toronto"
-      }
+      },
+      "summary": "Head north from Toronto’s harbour to Bloor Street."
     },
     {
       "id": "ce6e641bef85",
@@ -9489,7 +9607,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Youseph-Elkhouly/gta-the-6"
-      }
+      },
+      "summary": "Watch a subway train cross Toronto’s Bloor Viaduct."
     },
     {
       "id": "30eaf851e9aa",
@@ -9518,7 +9637,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/riantorres1975/slop-uruapan"
-      }
+      },
+      "summary": "Run through central Uruapan, then hop into a car."
     },
     {
       "id": "4c761d524cfd",
@@ -9546,7 +9666,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/backmeupplz/vancouver"
-      }
+      },
+      "summary": "Zoom from Vancouver out toward Port Coquitlam."
     },
     {
       "id": "2529d7fcc076",
@@ -9576,7 +9697,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/mesantelli/status/2114805565813936618"
-      }
+      },
+      "summary": "Travel along Avenida Rivadavia by bike or by car."
     },
     {
       "id": "9da46753e5fd",
@@ -9603,7 +9725,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/xthomasms/status/2113641952931377428"
       },
-      "phone": "touch"
+      "phone": "touch",
+      "summary": "Trade the map for a biplane and fly over Goiânia."
     },
     {
       "id": "dac267b2f526",
@@ -9644,7 +9767,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/Denzy7/slop-newyork"
-      }
+      },
+      "summary": "Cycle through Manhattan on a map built for lower-end graphics cards."
     },
     {
       "id": "4c25ec0d37bc",
@@ -9685,7 +9809,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/mkturkcan/valdrada"
-      }
+      },
+      "summary": "Watch traffic and pedestrians move through New York’s five boroughs."
     },
     {
       "id": "116eb36e7c70",
@@ -9738,7 +9863,8 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/billpwchan/neon-zenith"
-      }
+      },
+      "summary": "Drive down Temple Street or fly over Kowloon in 2077."
     },
     {
       "id": "bd1daaff2fad",
@@ -9799,7 +9925,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/mindblown_ai/status/2133343565849772387"
-      }
+      },
+      "summary": "Race other drivers along the Las Vegas Strip in a Formula One car."
     },
     {
       "id": "367cdf9f272d",
@@ -9832,7 +9959,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/VaibhavSisinty/status/2135473056260960512"
       },
-      "status": "paused"
+      "status": "paused",
+      "summary": "Ride through Mumbai standing on the pedals or practice bunny hops."
     },
     {
       "id": "085ac81554ab",
@@ -9866,7 +9994,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/konstiwohlwend/status/2132621999147294892"
-      }
+      },
+      "summary": "Glide over San Francisco, Sydney or Tokyo with other players."
     },
     {
       "id": "565487b53578",
@@ -9896,7 +10025,8 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/anmoltukrel/status/2128972522066481247"
-      }
+      },
+      "summary": "Hunt for hidden sleighs around Santa’s workshop."
     },
     {
       "id": "04f520d4e7ad",
@@ -10250,7 +10380,8 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Ride the last KRL commuter train toward Rangkasbitung as the passenger count climbs",
       "sources": [
-        "https://astra-games.ycombinator.com/g/kereta-malam-1xx"
+        "https://astra-games.ycombinator.com/g/kereta-malam-1xx",
+        "https://x.com/AlleyBo55/status/2136683494806065374"
       ],
       "modes": [
         "Train",
@@ -10261,7 +10392,9 @@ const catalog = {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/kereta-malam-1xx"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "GPT-6.3 Astra + Claude Opus 5.6",
+      "modelSource": "https://x.com/AlleyBo55/status/2136683494806065374"
     },
     {
       "id": "402d6eaba417",
@@ -10311,7 +10444,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/Ainthropos/status/2127159028333854824"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.5"
     },
     {
       "id": "3d4df0e54509",
@@ -10339,7 +10473,8 @@ const catalog = {
         "url": "https://x.com/kitsutoma1345/status/2122481162107146473"
       },
       "added": "2026-12-27",
-      "contentAdvisory": "Graphic violence"
+      "contentAdvisory": "Graphic violence",
+      "model": "GPT-6.2 Astra + Claude Fable 5.2"
     },
     {
       "id": "af644eb7765a",
@@ -10417,7 +10552,8 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Swim through a procedurally generated ocean in this WebGPU underwater world",
       "sources": [
-        "https://github.com/Noniv/abyssal-garden"
+        "https://github.com/Noniv/abyssal-garden",
+        "https://www.reddit.com/r/ClaudeAI/comments/1xw376f/i_built_a_swimmable_underwater_world_in_one_97_kb/"
       ],
       "modes": [
         "Swim",
@@ -10434,7 +10570,9 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Noniv/abyssal-garden"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Fable 5.2",
+      "modelSource": "https://www.reddit.com/r/ClaudeAI/comments/1xw376f/i_built_a_swimmable_underwater_world_in_one_97_kb/"
     },
     {
       "id": "f59447f383d8",
@@ -10796,7 +10934,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/Fanfulladev/status/2136773619871088845"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.6"
     },
     {
       "id": "0d5b215b8628",
@@ -11202,7 +11341,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/0xAMargheriti/status/2135387976574394632"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "GPT-6.3 Astra"
     },
     {
       "id": "6c67e2ca5074",
@@ -11421,7 +11561,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/samuel_spitz/status/2135468736899686404"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.6"
     },
     {
       "id": "e5c6d3916c58",
@@ -11502,7 +11643,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/ChronoRushFR/status/2133864858013876639"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "GPT-6.3 Astra"
     },
     {
       "id": "c69bdd1522f1",
@@ -12496,7 +12638,8 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Find worn patches and mend a quilt in a quiet bedroom",
       "sources": [
-        "https://github.com/VaidikV/hush-bear"
+        "https://github.com/VaidikV/hush-bear",
+        "https://x.com/vaidikkv/status/2136270346340978702"
       ],
       "modes": [
         "Solve"
@@ -12507,7 +12650,9 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/VaidikV/hush-bear"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.6",
+      "modelSource": "https://x.com/vaidikkv/status/2136270346340978702"
     },
     {
       "id": "ced8d4f874b4",
@@ -12597,7 +12742,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/timborovkov/potkukelkka"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "phone": "touch"
     },
     {
       "id": "6b7de9de8f01",
@@ -13523,7 +13669,9 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/kim0/ppong"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Gemini Neon + GPT Astra + GPT Sol",
+      "modelSource": "https://x.com/ak_kim0/status/2127394010389954874"
     },
     {
       "id": "5004a94ad5c2",
@@ -13837,7 +13985,8 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Dodge a dragon and launch off a ramp into an upside-down world",
       "sources": [
-        "https://github.com/kerem-turhan/fall-up"
+        "https://github.com/kerem-turhan/fall-up",
+        "https://x.com/mkeremturhan/status/2135870933550207080"
       ],
       "modes": [
         "Drive"
@@ -13847,7 +13996,9 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/kerem-turhan/fall-up"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.6",
+      "modelSource": "https://x.com/mkeremturhan/status/2135870933550207080"
     },
     {
       "id": "776ec4ebb554",
@@ -13992,7 +14143,8 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Survive waves of enemies in a crater and reach the beacon uplink",
       "sources": [
-        "https://x.com/iamchuck504/status/2128704731690512676"
+        "https://x.com/iamchuck504/status/2128704731690512676",
+        "https://x.com/iamchuck504/status/2128353925380080013"
       ],
       "modes": [
         "Survive",
@@ -14003,7 +14155,9 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/iamchuck504/status/2128704731690512676"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Fable 5.2 + Claude Opus 5.5 + GPT-6.2 Astra",
+      "modelSource": "https://x.com/iamchuck504/status/2128353925380080013"
     },
     {
       "id": "d51941bdc597",
@@ -14562,7 +14716,8 @@ const catalog = {
       "summary": "Steer a snowboard across terrain lined with trees, rails and lifts",
       "sources": [
         "https://x.com/super__regional/status/2136934285009723707",
-        "https://www.promptshipped.com/app/sidecut-snowboarding-browser-game-built-with-claude"
+        "https://www.promptshipped.com/app/sidecut-snowboarding-browser-game-built-with-claude",
+        "https://x.com/super__regional/status/2136914241374589133"
       ],
       "modes": [
         "Snowboard"
@@ -14573,7 +14728,9 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/super__regional/status/2136934285009723707"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.6",
+      "modelSource": "https://x.com/super__regional/status/2136914241374589133"
     },
     {
       "id": "69d974ad7edd",
@@ -15797,7 +15954,8 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/DhruvvSaroha/status/2137169254067965989"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.6 + GPT-6.3 Astra"
     },
     {
       "id": "d18b01a5519a",
@@ -15986,7 +16144,8 @@ const catalog = {
       "summary": "Follow a pilgrimage route on Parasnath Hill and visit the tonks along the way.",
       "controls": "Choose Begin the yatra, then scroll to walk or use Stops to jump to a shrine.",
       "sources": [
-        "https://x.com/batman_tweets/status/2137053211634921813"
+        "https://x.com/batman_tweets/status/2137053211634921813",
+        "https://x.com/batman_tweets/status/2137513964644995092"
       ],
       "modes": [
         "Explore",
@@ -15998,7 +16157,9 @@ const catalog = {
         "url": "https://x.com/batman_tweets/status/2137053211634921813"
       },
       "added": "2026-12-27",
-      "phone": "touch"
+      "phone": "touch",
+      "model": "Claude Opus",
+      "modelSource": "https://x.com/batman_tweets/status/2137513964644995092"
     },
     {
       "id": "581f74d3f631",
