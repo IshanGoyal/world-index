@@ -131,6 +131,21 @@ test("discovery files cover each distinct canonical URL once", () => {
   assert.equal(asset(key + ".txt").toString(), key);
 });
 
+test("the agent guide links to public worlds by their catalog titles and locations", () => {
+  const guide = asset("llms.txt").toString();
+  const urls = new Map(worlds.map(w => ["https://tabtourist.com/" + slugs[w.id], w]));
+  const links = [...guide.matchAll(/^- \[([^\]]+)\]\(([^)]+)\)/gm)].map(m => [m[2], m[1]]);
+  const examples = new Map(links);
+  for (const path of ["/", "/catalog.html", "/sitemap.xml"])
+    assert(examples.delete("https://tabtourist.com" + path), "missing " + path);
+  assert(examples.size > 0);
+  for (const [url, label] of examples) {
+    const w = urls.get(url);
+    assert(w, "missing public world " + url);
+    assert.equal(label, w.name + " in " + w.place);
+  }
+});
+
 test("each world-specific preview is listed once under its own sitemap URL", () => {
   const entries = pages();
   const xml = sitemap(entries);
@@ -222,6 +237,10 @@ test("every public URL selects exactly its own record, including creator additio
     const schema=JSON.parse(page.html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
     assert.equal(schema.about.name,w.name);
     assert.equal(schema.about.creator,w.maker);
+    assert.equal(schema.description.startsWith("Temporarily unavailable. "), w.status === "paused", path);
+    assert.equal(schema.about.description, schema.description);
+    for (const key of ['name="description"', 'name="twitter:description"', 'property="og:description"'])
+      assert(page.html.includes(`<meta ${key} content="${escaped(schema.description)}">`), path);
     const canonical="https://tabtourist.com"+path;
     assert.equal(schema.url,canonical);
     assert.equal(travel.link("https://tabtourist.com/",w.id), canonical);

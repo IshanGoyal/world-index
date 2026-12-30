@@ -35,6 +35,24 @@
       "continue": true
     },
     {
+      "src": "^/$",
+      "methods": ["GET", "HEAD"],
+      "headers": {
+        "Link": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\"",
+        "Vary": "Accept"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/$",
+      "methods": ["GET", "HEAD"],
+      "has": [
+        { "type": "header", "key": "accept", "value": "^\\s*text/markdown\\s*(?:;\\s*q=1(?:\\.0{1,3})?\\s*)?(?:,.*)?$" }
+      ],
+      "dest": "/llms.txt",
+      "headers": { "Content-Type": "text/markdown; charset=utf-8" }
+    },
+    {
       "src": "/((?!(?:api|assets|data|play|src|wp-admin|phpmyadmin)/?$)[a-z0-9]+(?:-[a-z0-9]+)*)/?",
       "methods": ["GET", "HEAD"],
       "dest": "/$1/index.html"
@@ -69,6 +87,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/agent-discovery-44f1592": false,
       "release/rolling-dau-521cd10": false,
       "release/globe-header-a82291c": false,
       "release/graphics-4d1e48e": false,
