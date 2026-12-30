@@ -382,7 +382,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 298,
+  phone: 300,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -1362,6 +1362,13 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     assert(!passes[profile][ravine.id]);
   }
   for (const [id, profiles, creatorPosts, verified=profiles] of [
+    ["d3286bef41ff",[],["https://x.com/norio/status/2131707015533871262"],["desktop","touch"]],
+    ["a244b037aa6e",[],undefined,["desktop","touch"]],
+    ["5a7bf1eb690e",[],undefined,["desktop","touch"]],
+    ["c8bff650dcd7",[],["https://x.com/DigitaliON/status/2133643819069608301"],["desktop","touch"]],
+    ["5f775c78fd1d",[],undefined,["desktop"]],
+    ["ee02e6858322",[],undefined,["desktop","touch"]],
+    ["df5756ce934a",[],undefined,["desktop","touch"]],
     ["e1aa32ca10ed",["desktop","touch"]],
     ["e47ebf8f04ed",[]],
     ["50b9a7c1a680",["desktop","touch"]],
@@ -1511,7 +1518,7 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     const item = orig.find(w => w.id === id);
     const expected = creatorPosts ? {...item, creatorPosts} : item;
     assert.deepEqual(published.filter(w => w.id === id), [expected]);
-    assert.equal(launches.some(w => w.id === id && w.hostedUrl === item.url), profiles.length > 0);
+    assert.equal(launches.some(w => w.id === id && w.hostedUrl === item.url), verified.length > 0);
     for (const device of ["desktop","touch"]) {
       assert.equal(picks[device].includes(id), profiles.includes(device));
       assert.equal(passes[device][id] === "creator", verified.includes(device));

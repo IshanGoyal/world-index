@@ -1,0 +1,40 @@
+{
+  "id": "df5756ce934a",
+  "url": "https://umeda.zizly.co/",
+  "baseline": "5ca7428bb071c69234d86015305fd96e6adb5079",
+  "subject": "c11520b775df2f234fd1279648c6b9aeba5dd7b2cdb1c19e267003672fcfc000",
+  "creator": "https://x.com/sumihiro/status/2137028968499024311",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1852,
+    "inputMs": 6606,
+    "ms": 7637,
+    "before": "1c8c98e9156b8249dda9bdcc0140fd30de7f7e83a00f64f7f8c658348b00241c",
+    "after": "cbc354d55172a67d17e49f6d70a4b13e3040b6021d37db6ce714d71f44eef848",
+    "action": "Drag left across the Izumi Plaza fountain.",
+    "result": "The fountain moved toward the right edge and the support column came into view on the left.",
+    "controls": "Use WASD to walk and drag to look around. Press M for the map.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1830,
+    "inputMs": 9218,
+    "ms": 10536,
+    "before": "266a94879d3f1f392dc01b6423e3406490705b14d4654741ad7f7d5c9d7207aa",
+    "after": "12ccfbdcdb0f38fc1cb6db79f153278c32dc5474b8ab2a3fa1d6e8651fe7d551",
+    "action": "Swipe left across the Izumi Plaza fountain.",
+    "result": "The camera turned toward the yellow floor markings beside the fountain.",
+    "controls": "Move with the lower-left stick and swipe to look around. Tap Map to check the route.",
+    "directOnly": true
+  }
+}

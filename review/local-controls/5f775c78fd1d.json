@@ -1,0 +1,24 @@
+{
+  "id": "5f775c78fd1d",
+  "url": "https://city-limit.vercel.app/",
+  "baseline": "5ca7428bb071c69234d86015305fd96e6adb5079",
+  "subject": "9fd9cb7faf30e3de2f3b126641f81c8fe68e203504a0a952fbdf980e6d7bf480",
+  "creator": "https://x.com/diegoprozzi/status/2136599923516944802",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1584,
+    "inputMs": 32341,
+    "ms": 34947,
+    "before": "2dbbc513ee804eda5784ca618cc6f7fd470536fd2da6c22c6d412a604aaaee93",
+    "after": "beda9d223f0c34f9592c175a0fd075adc253008129bbd61e65cde68427ed2da2",
+    "action": "Choose Downtown Austin, click Drive it, then hold W.",
+    "result": "The takeover prompt disappeared and the pickup accelerated from 14 to 44 mph on South Congress Avenue.",
+    "controls": "Choose Drive it and wait for the truck. Click the street and hold W to take the wheel. Steer with A and D.",
+    "directOnly": true
+  }
+}

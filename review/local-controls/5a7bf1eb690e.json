@@ -1,0 +1,40 @@
+{
+  "id": "5a7bf1eb690e",
+  "url": "https://ridearoundsf.com/",
+  "baseline": "5ca7428bb071c69234d86015305fd96e6adb5079",
+  "subject": "b59c4300e3c5647b6ecbabee7dd2c2aee416d072d439a3bf8bdcb01d4a10f863",
+  "creator": "https://github.com/asadbekdev/ride-around-sf",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1651,
+    "inputMs": 30915,
+    "ms": 33491,
+    "before": "175b3de63e6c4c796390d3d565f0dc295ce5b06181ab8cd02ccac63c65bf9ceb",
+    "after": "733606f79528d26ba03eb94522c4ee4a7ff1fb71220362310be2022350ba83f5",
+    "action": "Choose Drop me in SF, focus the street and hold W.",
+    "result": "The scooter accelerated from 0 to 19 mph on California Street.",
+    "controls": "Wait for the fog to lift and choose Drop me in SF. Click the street, hold W and steer with A and D.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1709,
+    "inputMs": 14978,
+    "ms": 17671,
+    "before": "fe00122a0bba2c849ca8115a42518a11a162b92bda872e2587060a3aa08853b2",
+    "after": "f486c01d0d6444d5e79981e8ee8405c537cd4ecf8a03b1cb7dcb8c1ff5372164",
+    "action": "Choose Drop me in SF and hold Go.",
+    "result": "The scooter moved down California Street and the meter rose from 0 to 19 mph.",
+    "controls": "Choose Drop me in SF after loading. Hold Go to ride and use the left slider to steer.",
+    "directOnly": true
+  }
+}

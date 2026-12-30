@@ -1,0 +1,40 @@
+{
+  "id": "ee02e6858322",
+  "url": "https://sf-model-y-drive.marinatrajk.chatgpt.site/",
+  "baseline": "5ca7428bb071c69234d86015305fd96e6adb5079",
+  "subject": "a4cbb661a92a0164f9a8b58367e0cfa35055443ed8a875f5dcd0b0d6ed745d9c",
+  "creator": "https://x.com/marinatrajk/status/2135860293972701200",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1623,
+    "inputMs": 9426,
+    "ms": 11323,
+    "before": "7f3448441ecdb506fe3cd0bddb7cd3ceafb1c73288fad4c500a72e0ac3ec9662",
+    "after": "517fccc5ab78d011b926c13b9e51490ab714822bd87903e7e0e3265ef7f7b4f1",
+    "action": "Click the road and hold W.",
+    "result": "The Model Y advanced along Marina Boulevard and the speedometer reached 26 mph.",
+    "controls": "Click the road to focus. Hold W to drive, A or D to steer and Space to brake.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1604,
+    "inputMs": 4717,
+    "ms": 6835,
+    "before": "8cabd09833b80531dc1fe7f05f0c92f05f98549f7aaae557f7297d2f5090d111",
+    "after": "b28a942e84353d6a17491225c341d237ff96e6300a4237898129a22064179765",
+    "action": "Hold the rightmost pedal beside the brake.",
+    "result": "The car moved past a parked yellow car and the speedometer rose from zero to 29 mph.",
+    "controls": "Hold the rightmost pedal to drive, and steer with the arrows at lower left.",
+    "directOnly": true
+  }
+}

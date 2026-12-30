@@ -1,0 +1,40 @@
+{
+  "id": "a244b037aa6e",
+  "url": "https://miamiohsimulator.com/",
+  "baseline": "5ca7428bb071c69234d86015305fd96e6adb5079",
+  "subject": "4060a89ef65aace38493e7a2c889adaadd8f1e371fc0061548b15ff413b39671",
+  "creator": "https://x.com/AidanZarski/status/2132937836735115528",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1969,
+    "inputMs": 9753,
+    "ms": 12067,
+    "before": "8231be0005898f67ff26ab0eb41905a15f4867fa28b0567f1d6cdbe0955a1647",
+    "after": "139e23aab08cca2bb8faca318a6b57436d30bf83180fcd41ac4c306bad9cb423",
+    "action": "Choose Play as guest and walk with W.",
+    "result": "The avatar crossed the seal, went from The Hub to The Academic Quad and approached Imani.",
+    "controls": "Choose Play as guest. Walk with WASD, jump with Space and hold Shift to run.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1830,
+    "inputMs": 7744,
+    "ms": 9366,
+    "before": "5686fe23c8f4dd1dea1984b48b4e8f6e6ce5bba366b5659d7800d5a53a87a291",
+    "after": "5b939ffd5b6cf3c9c76ba71ad4ba579714bd262a898cd05c15c256d20a39d6ae",
+    "action": "Choose Play as guest and swipe left beside the avatar.",
+    "result": "The camera rotated around the student and the seal moved from the left to the right of the avatar.",
+    "controls": "Choose Play as guest. Use the left stick to move and swipe on the right to look around.",
+    "directOnly": true
+  }
+}
