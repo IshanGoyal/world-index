@@ -100,6 +100,8 @@
     : {count:0,has:()=>false,ids:()=>[],prepare(){},close(){},start:()=>false};
   const unavailable=w=>w.status==="paused" || (hasHosted && HostedPlayer.unavailable(w.url));
   const playable = w => live(w) || hosted.has(w.id);
+  // List and Globe share the device check. Only Random and Tab require a shuffle pick.
+  const here=w=>!failedHere.has(w.id) && !unavailable(w) && Travel.qualified(w.id,coarse.matches) && playable(w);
   function refreshCount() {
     const count=worlds.filter(inTour).length;
     $("tourView").setAttribute("aria-description",count+" playable worlds");
@@ -120,7 +122,7 @@
       for(const [id,fields] of Object.entries(details)){
         const row=catalogById.get(id);
         if(!row || !fields || ids.includes(id) || hosted.has(id))continue;
-        for(const key of ["terms","place","country","multi","model","summary","controls","modes","center","added","license","imageSource","post","creatorPosts","evidence"])
+        for(const key of ["terms","summary","controls","post","creatorPosts","evidence"])
           if(Object.hasOwn(fields,key))row[key]=fields[key];
       }
       delete catalog.details;
@@ -128,7 +130,7 @@
       if(!$("planet").hidden){
         rendered=false;
         updatePlaces();
-      }else if(originalRoute){
+      }else if(originalRoute || input.value.trim()){
         rendered=false;
         if(!dir.hidden){
           const top=scroll.scrollTop;
@@ -157,7 +159,7 @@
   const filters = [...document.querySelectorAll("[data-scope]")];
   const playFilter = filters.find(b=>b.dataset.scope==="live");
   const scopes = {
-    live:playable, touch:w=>Travel.qualified(w.id,true),
+    live:here, touch:w=>Travel.qualified(w.id,true),
     multi: w => !!w.multi,
     new: w => !!catalog.latest && w.added === catalog.latest && (catalogById.has(w.id) || hosted.has(w.id)),
   };
@@ -171,15 +173,32 @@
   let active, timer, suggestion="", selected=-1, rows=[], rendered=false, savedTop=0;
   const model=$("model"), source=$("source");
   const picker=$("modelPicker"), menu=$("modelMenu");
-  const options=[...menu.querySelectorAll("button")];
-  let modelCount;
+  const [anyModel]=menu.querySelectorAll("button");
+  const options=[anyModel,...WorldModels.filters.filter(({key})=>key!=="known" && key!=="unknown")
+    .map(({key,label})=>{
+      const option=document.createElement("button");
+      option.type="button";
+      option.setAttribute("role","menuitemradio");
+      option.tabIndex=-1;
+      option.value=key;
+      option.textContent=label;
+      return option;
+    })];
+  let visibleOptions=[anyModel], modelCount;
   function updateModelCounts(){
     for(const option of options){
       const n=modelCount(option.value);
       option.dataset.count=String(n);
       option.setAttribute("aria-label",option.textContent+", "+n+(n===1?" world":" worlds"));
-      option.setAttribute("aria-disabled",String(!!option.value && !n));
     }
+    const named=options.slice(1).filter(option=>Number(option.dataset.count)>0)
+      .sort((a,b)=>Number(b.dataset.count)-Number(a.dataset.count) || a.textContent.localeCompare(b.textContent));
+    const next=[anyModel,...named.slice(0,3)];
+    if(next.length===visibleOptions.length && next.every((option,i)=>option===visibleOptions[i]))return;
+    const focused=document.activeElement;
+    menu.replaceChildren(...next);
+    if(visibleOptions.includes(focused)) (next.includes(focused)?focused:anyModel).focus();
+    visibleOptions=next;
   }
   function syncModel(){
     for(const option of options){
@@ -196,18 +215,20 @@
     menu.hidden=true;
     model.setAttribute("aria-expanded","false");
   }
-  function openPicker(option){
+  function openPicker(choose){
     if(menu.hidden)updateModelCounts();
+    const option=choose(visibleOptions);
+    if(!option)return false;
     menu.hidden=false;
     model.setAttribute("aria-expanded","true");
     option.focus();
+    return true;
   }
   model.onclick=()=>{
-    if(menu.hidden)openPicker(options.find(o=>o.value===model.value) || options[0]);
+    if(menu.hidden)openPicker(choices=>choices.find(o=>o.value===model.value) || anyModel);
     else closePicker();
   };
   for(const option of options)option.onclick=()=>{
-    if(option.getAttribute("aria-disabled")==="true")return;
     model.value=option.value;
     closePicker();
     render();
@@ -215,19 +236,20 @@
   };
   picker.onkeydown=e=>{
     if(e.ctrlKey || e.metaKey || e.altKey || e.isComposing)return;
-    const i=options.indexOf(document.activeElement);
-    if((e.key==="Escape" || (e.key==="Tab" && e.shiftKey && i>=0)) && !menu.hidden){
+    if((e.key==="Escape" || (e.key==="Tab" && e.shiftKey && visibleOptions.includes(document.activeElement))) && !menu.hidden){
       closePicker();
       model.focus({preventScroll:true});
-    }else if(e.key==="ArrowDown" || e.key==="Home"){
-      openPicker(options[e.key==="Home"?0:(i+1)%options.length]);
-    }else if(e.key==="ArrowUp" || e.key==="End"){
-      openPicker(options[i<=0 || e.key==="End"?options.length-1:i-1]);
-    }else if(/^[a-z]$/i.test(e.key)){
-      const next=options.slice(i+1).concat(options.slice(0,i+1))
-        .find(o=>o.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
-      if(!next)return;
-      openPicker(next);
+    }else if(["ArrowDown","ArrowUp","Home","End"].includes(e.key) || /^[a-z]$/i.test(e.key)){
+      const opened=openPicker(choices=>{
+        const i=choices.indexOf(document.activeElement);
+        if(e.key==="Home")return choices[0];
+        if(e.key==="End")return choices.at(-1);
+        if(e.key==="ArrowDown")return choices[(i+1)%choices.length];
+        if(e.key==="ArrowUp")return choices[i<=0?choices.length-1:i-1];
+        return choices.slice(i+1).concat(choices.slice(0,i+1))
+          .find(o=>o.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+      });
+      if(!opened)return;
     }else return;
     e.preventDefault();
     e.stopPropagation();
@@ -244,7 +266,6 @@
   cityRows.addEventListener("error",event=>{
     if(event.target.matches?.("img.cityThumb"))event.target.remove();
   },true);
-  const here=w=>playable(w) && !failedHere.has(w.id) && Travel.qualified(w.id,coarse.matches);
   const counts=new Intl.NumberFormat("en-US");
   const thousands=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1});
   const millions=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2});
@@ -266,8 +287,11 @@
   }
   function worldName(w,showCity=false){
     const details=[];
+    if(showCity && unavailable(w))details.push("Temporarily unavailable");
     if(showCity && w.country && w.place && w.place!==w.name)details.push(`<span class="where">${plain(w.place)}</span>`);
     if(w.maker && w.maker!==w.name)details.push(plain(w.maker));
+    const modelName=showCity && WorldModels.label(w);
+    if(modelName)details.push(plain(modelName));
     const subtitle=details.length?`<small>${details.join('<span class="sep">·</span>')}</small>`:"";
     return `<span class="meta"><strong>${plain(w.name)}</strong>${subtitle}</span>`;
   }
@@ -370,7 +394,7 @@
     $("trending").title=visits.note("opens");
   }
   function tile(w,i,rank) {
-    const internal=playable(w);
+    const internal=here(w);
     const tag=internal?"button":"a";
     const attrs=internal?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
     const hint=unavailable(w)?"Temporarily unavailable":w.contentAdvisory ||
@@ -455,7 +479,7 @@
     matches.hidden=playFilter.getAttribute("aria-pressed")!=="true";
     $("playHereCount").hidden=!matches.hidden;
     matches.textContent=matches.hidden?"":"("+count+")";
-    $("playHereCount").textContent=rows.filter(playable).length;
+    $("playHereCount").textContent=rows.filter(here).length;
     chooseMatch();
     rendered=true;
   }
@@ -474,7 +498,7 @@
     activity.classList.toggle("filtered",!!selectedActivity);
     const linked=originalRoute?.href===location.href && originalRoute.world;
     const explicit=linked && input.value===linked.name && !enabled.length;
-    const filtered=worlds.filter(w=>(explicit ? w===linked : inTour(w)) &&
+    const filtered=worlds.filter(w=>(!explicit || w===linked) &&
       (source.getAttribute("aria-pressed")!=="true" || !!w.license?.spdx) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
     // Spelling recovery depends on the model scope. Only calculate the other
@@ -503,7 +527,7 @@
         const prefix=title || [w.place,w.maker].some(s=>WorldSearch.norm(s).startsWith(term));
         // Keep activity, alias and mid-title matches behind direct prefixes.
         // A new place such as Road to Mars must not displace a matching game title.
-        ranks.set(w,name===term ? -1 : (prefix ? 0 : 4)+(playable(w) ? 0 : 2)+(prefix && !title ? 1 : 0));
+        ranks.set(w,name===term ? -1 : (prefix ? 0 : 4)+(here(w) ? 0 : 2)+(prefix && !title ? 1 : 0));
       }
       rows.sort((a,b)=>ranks.get(a)-ranks.get(b));
     }

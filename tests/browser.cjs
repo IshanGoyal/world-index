@@ -144,9 +144,13 @@ async function play(browser, mobile, results, probe = null) {
   async function checkDirectory(){
     const ids = await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
     if(!persistent) return assert(ids.length>0);
-    assert.deepEqual(ids.sort(),results.active.slice().sort(),"the pin directory differs from the active device roster");
-    assert.equal(Number(await page.locator("#randomCount").textContent()),ids.length);
-    assert.equal(await page.locator('#results a[data-world],[data-scope="external"]').count(),0);
+    const local = await page.locator("#results button[data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
+    assert.deepEqual(local.sort(),results.active.slice().sort());
+    assert.equal(Number(await page.locator("#randomCount").textContent()),local.length);
+    if(!production || promoting){
+      assert.equal(ids.length,Number((await page.locator("#worldTotal").textContent()).replaceAll(",","")));
+      assert.equal(await page.locator("#results a[data-world]").count(),ids.length-local.length);
+    }
   }
   const controlsByGame = [
     {
@@ -469,8 +473,9 @@ async function play(browser, mobile, results, probe = null) {
       if (!production && !comparison) {
         stage = "checking directory controls";
         const picker=page.locator("#model"), menu=page.locator("#modelMenu");
+        const total=await page.locator("#results [data-world]").count();
         await action(picker);
-        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(stops.length));
+        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(total));
         const gpt=menu.locator('[value="gpt"]');
         const matches=Number(await gpt.getAttribute("data-count"));
         assert(matches>0);
@@ -480,7 +485,7 @@ async function play(browser, mobile, results, probe = null) {
         assert(await menu.isHidden());
         await action(picker);
         assert.equal(await menu.locator('[aria-checked="true"]').innerText(),"GPT");
-        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(stops.length));
+        assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(total));
         await page.keyboard.press("Escape");
         assert(await menu.isHidden() && await page.locator("#directory").isVisible());
         await picker.press("ArrowDown");
@@ -493,9 +498,11 @@ async function play(browser, mobile, results, probe = null) {
         await page.locator("#results .metric").first().filter({hasText:"42"}).waitFor();
         const changes=await page.locator("#results .metric").allTextContents();
         const visible=await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
-        assert.deepEqual(visible.sort(),stops.map(w=>w.id).sort());
+        assert.equal(visible.length,total);
+        assert.deepEqual(visible.slice(0,stops.length).sort(),stops.map(w=>w.id).sort());
         assert.deepEqual(changes.slice(0,2),["42","0"]);
-        assert(changes.slice(2).every(text=>/^[\d.]+K total$/.test(text)));
+        assert(changes.slice(2,stops.length).every(text=>/^[\d.]+K total$/.test(text)));
+        assert(changes.slice(stops.length).every(text=>text==="—"));
         assert.equal(await page.locator("#results .metric.lifetime").count(),stops.length-2);
         await action(picker);
         assert.equal(await menu.locator('[value=""]').getAttribute("data-count"),String(changes.length));

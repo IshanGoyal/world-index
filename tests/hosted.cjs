@@ -49,7 +49,7 @@ test("creator approvals are separate from the pinned player and match the catalo
   }
   assert.match(read("index.html"),/src="src\/hosted\.js"[\s\S]+src="play\/play\.js"/);
   assert.match(read("play/play.js"),/hosted\.start\(id\)/);
-  assert.match(read("play/play.js"),/live:playable, touch:/);
+  assert.match(read("play/play.js"),/live:here, touch:/);
   assert(!/postMessage|allow-popups|allow-top-navigation|allow-forms/.test(read("src/hosted.js")));
 });
 

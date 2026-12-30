@@ -176,13 +176,17 @@ test("the catalog links every published world once in real, credited HTML", () =
   const table = initial.match(/<div id="results"><table[^>]*>([\s\S]*?)<\/table>/)[1];
   assert.doesNotMatch(table, /<[^>]*\s(?:aria-)?hidden(?:\s|=|>)|<(?:script|template|img|iframe)\b/i);
   const rows = [...table.matchAll(/<tr><td>(.*?)<\/tr>/g)];
-  const ordered = require("../src/engine.js").find(worlds, {sort: "visits"}).rows;
+  const published = runInNewContext(publicFiles().get("data/catalog.js")+";catalog.worlds");
+  const models = require("../src/models.js");
+  const ordered = require("../src/engine.js").find(published, {sort: "visits"}).rows;
+  assert.equal(ordered.length,worlds.length);
   assert.equal(rows.length, ordered.length);
   for (const [i, w] of ordered.entries()) {
     const row = rows[i][1];
     const links = [...row.matchAll(/<a [^>]*href="([^"]+)">([^<]+)<\/a>/g)];
     assert.deepEqual(links.map(m => m.slice(1)), [["/" + slugs[w.id], escaped(w.name)]]);
     assert(row.includes(`<small>${escaped(w.maker)}</small>`));
+    assert(row.includes(`<td class="model">${escaped(models.label(w))}</td>`),w.name);
     assert(row.includes(`<span>${escaped(w.place)}</span>`));
     if (w.status === "paused") assert(row.includes("Temporarily unavailable"));
     else if (w.contentAdvisory) assert(row.includes(escaped(w.contentAdvisory)));

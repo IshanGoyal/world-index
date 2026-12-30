@@ -68,7 +68,7 @@ test("List search works before optional catalog details arrive",()=>{
   const {files}=assets(read);
   const code=[...files].find(([path])=>path.endsWith("/directory.js"))[1];
   const {worlds}=JSON.parse(code.slice("const catalog = ".length,code.indexOf(";\n")));
-  assert(worlds.some(w=>!w.modes));
+  assert(worlds.every(w=>w.modes?.length));
   const search=require("../play/travel.js").search(worlds,require("../src/search.js"));
   for(const name of ["Under the Street","Downhill SF"]){
     const results=search(name);
@@ -91,7 +91,7 @@ test("the initial catalog keeps every playable world intact and defers only opti
   assert(Object.keys(extra).length>100);
   for(const row of initial.worlds){
     if(ids.has(row.id))assert.equal(extra[row.id],undefined);
-    for(const key of ["place","country","center","imageSource"])assert(!Object.hasOwn(extra[row.id]||{},key));
+    for(const key of ["place","country","center","imageSource","multi","model","modes","added","license"])assert(!Object.hasOwn(extra[row.id]||{},key));
     for(const key of Object.keys(extra[row.id]||{})){
       assert(!["id","name","url","maker","repo","phone","status","interstitial","unconfirmed","contentAdvisory"].includes(key));
     }

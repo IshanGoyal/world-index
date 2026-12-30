@@ -4,8 +4,7 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const travel = require("../play/travel.js");
-const {publicCatalog, retired} = require("./world-export.cjs");
-const {worldLinks} = require("./world-links.cjs");
+const {publicDirectory} = require("./world-export.cjs");
 const {unavailable} = require("../src/hosted.js");
 const index = require("../src/engine.js");
 const art = require("../play/art.js");
@@ -147,8 +146,8 @@ function directory(worlds, slugs) {
 
 function pages() {
   const template = read("index.html");
-  const catalog = publicCatalog();
-  const {worlds, slugs} = worldLinks(catalog, retired);
+  const {catalog, slugs} = publicDirectory();
+  const {worlds} = catalog;
   const player = template.replace(/\b(src|href)="(?=(?:play|src|data|assets)\/|catalog\.html)/g, '$1="/');
   const result = [
     page(template, "index.html", "/"),

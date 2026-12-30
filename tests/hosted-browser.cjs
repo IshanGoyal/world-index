@@ -85,7 +85,8 @@ async function smoke(browser,mobile) {
     await page.clock.setFixedTime(new Date(now));
     const query=page.locator("#query");
     const rows=()=>page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort());
-    // Only an explicit old share may surface this unembeddable original.
+    const buttons=()=>page.locator("#results button[data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world).sort());
+    // An explicit share isolates the original. The full list also links to it.
     const archived=worlds.find(w=>w.name==="Swingverse" && !worldIds.includes(w.id))
       || worlds.find(w=>!worldIds.includes(w.id) && !w.status && !w.interstitial);
     assert(archived);
@@ -98,15 +99,16 @@ async function smoke(browser,mobile) {
     assert(await page.locator("#continueTour").isVisible());
     assert.equal(await page.locator("#screen iframe,#hostedScreen iframe").count(),0);
     await query.fill("");
-    assert.deepEqual(await rows(),pool);
+    assert.deepEqual(await buttons(),pool);
     await query.fill(archived.name);
-    assert.equal(await original.count(),0);
+    assert.equal(await original.count(),1);
     await page.goto("about:blank");
     await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
     assert.equal(await page.locator("#playHereCount").textContent(),String(pool.length));
     const playable=page.locator("#results button[data-world]");
-    assert.deepEqual(await rows(),pool);
-    assert.equal(await page.locator('#results a[data-world],[data-scope="external"]').count(),0);
+    assert.deepEqual(await buttons(),pool);
+    assert.equal((await rows()).length,Number((await page.locator("#worldTotal").textContent()).replaceAll(",","")));
+    assert.equal(await original.count(),1);
     assert.equal(await page.locator("#results [data-world] img").count(),0);
     assert(await page.locator("#model").isVisible());
     assert(await page.locator("#source").isVisible());
@@ -249,7 +251,7 @@ async function smoke(browser,mobile) {
     const end=Math.max(now,...active.map(a=>validity(a).expires));
     await page.clock.setFixedTime(new Date(end));
     await query.fill("");
-    assert.deepEqual(await rows(),pins.map(g=>g.id).sort(),"expired creators leaked into the directory");
+    assert.deepEqual(await buttons(),pins.map(g=>g.id).sort(),"expired creators retained play buttons");
 
     assert.deepEqual(errors,[]);
     console.log(mobile?"Touch":"Desktop","passed",active.length,"mocked creator launches");

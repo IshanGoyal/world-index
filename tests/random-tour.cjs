@@ -158,9 +158,10 @@ function shell(opener,storage,coarse=false,sample,evidence,picks={desktop:ids,to
     assert($("player").open, "keep the readable page until the player is open");
     elements.delete("intro");
   };
-  const models=[...source("index.html").matchAll(/<button role="menuitemradio"[^>]*value="(\w*)">([^<]+)/g)]
+  const models=[...source("index.html").matchAll(/<button [^>]*role="menuitemradio"[^>]*value="(\w*)">([^<]+)/g)]
     .map(([,value,textContent])=>({...node(),value,textContent}));
-  $("modelMenu").querySelectorAll=()=>models;
+  $("modelMenu").children=models;
+  $("modelMenu").querySelectorAll=()=>$("modelMenu").children;
   const document={...node(),getElementById:$,body:node(),head:node(),
     createElement(tag){
       if(tag==="link")return {...node(),remove(){document.head.children=document.head.children.filter(el=>el!==this);}};
@@ -1103,13 +1104,38 @@ test("city choices respect device checks and preserve the globe for creator link
   }
 });
 
-test("the default directory matches every world reachable by shuffle on its device",()=>{
-  const picks=require("../src/tour-picks.js"), passes=require("../src/device-passes.js");
+test("List and Built with use the full published index on both devices",()=>{
+  const files=require("../scripts/world-export.cjs").publicFiles();
+  const {worlds}=vm.runInNewContext(files.get("data/catalog.js")+";catalog");
+  const {credits}=vm.runInNewContext(files.get("src/tour-picks.js")+";TourPicks");
+  const picks={...require("../src/tour-picks.js"),credits}, passes=require("../src/device-passes.js");
+  const models=require("../src/models.js");
+  const expected=models.filters.filter(f=>!["known","unknown"].includes(f.key))
+    .map(f=>[f.key,worlds.filter(w=>models.matches(w,f.key)).length])
+    .filter(([,n])=>n).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,3);
   for(const device of ["desktop","touch"]){
     const {$}=shell(null,undefined,device==="touch",undefined,passes,picks);
-    const listed=[...$("results").innerHTML.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]);
-    assert.equal(listed.length,picks[device].length);
-    assert.deepEqual(new Set(listed),new Set(picks[device]));
+    const ids=()=>[...$("results").innerHTML.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]).sort();
+    const all=Array.from(worlds,w=>w.id).sort();
+    assert.deepEqual(ids(),all);
+    const local=[...$("results").innerHTML.matchAll(/<button [^>]*data-world="([^"]+)"/g)].map(m=>m[1]);
+    assert(picks[device].every(id=>local.includes(id)));
+    assert(local.every(id=>passes[device][id]));
+    assert.equal(+$("playHereCount").textContent,local.length);
+    assert.equal(+$("randomCount").textContent,picks[device].length);
+    $("model").onclick();
+    const [any,...named]=$("modelMenu").querySelectorAll("button");
+    assert.equal(any.value,"");
+    assert.equal(+any.dataset.count,worlds.length);
+    assert.deepEqual(named.map(o=>[o.value,+o.dataset.count]),expected);
+    for(const option of named){
+      option.onclick();
+      assert.deepEqual(ids(),Array.from(worlds.filter(w=>models.matches(w,option.value)),w=>w.id).sort());
+      $("model").onclick();
+      assert.equal(+any.dataset.count,worlds.length);
+    }
+    any.onclick();
+    assert.deepEqual(ids(),all);
   }
 });
 
@@ -1118,23 +1144,20 @@ test("directory shows one list and combines search with model and license filter
   assert.equal($("directory").hidden,false);
   assert.equal($("player").dataset.world,undefined);
   assert.match($("results").innerHTML,/Bogotown/);
-  assert.doesNotMatch($("results").innerHTML,/Swingverse/);
+  assert.match($("results").innerHTML,/Swingverse/);
   $("query").value="bogotwn";
   $("query").oninput();
   assert.match($("results").innerHTML,/Bogotown/);
   $("source").onclick();
   assert.match($("results").innerHTML,/Bogotown/);
-  assert.doesNotMatch($("results").innerHTML,/Claude|Open source/);
+  assert.match($("results").innerHTML,/Claude Opus 5.6/);
   assert.match($("results").innerHTML,/<span class="where">Bogotá<\/span><span class="sep">·<\/span>Julián Núñez/);
   $("model").onclick();
   assert.equal($("modelMenu").hidden,false);
   const choices=$("modelMenu").querySelectorAll("button");
-  const gemini=choices.find(item=>item.value==="gemini");
+  assert.equal(choices[0].value,"");
   assert.equal(choices[0].dataset.count,"1");
-  assert.equal(gemini.dataset.count,"0");
-  assert.equal(gemini.getAttribute("aria-disabled"),"true");
-  gemini.onclick();
-  assert.equal($("modelMenu").hidden,false);
+  assert(!choices.some(item=>item.value==="gemini"));
   assert.match($("results").innerHTML,/Bogotown/);
   choices[0].onclick();
   assert.equal($("modelLabel").textContent,"Built with");
