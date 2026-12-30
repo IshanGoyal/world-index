@@ -1139,6 +1139,22 @@ test("List and Built with use the full published index on both devices",()=>{
   }
 });
 
+test("duplicate titles keep both creators and prefer the device-approved match",()=>{
+  const passes=require("../src/device-passes.js"),picks=require("../src/tour-picks.js");
+  const {$}=shell(null,undefined,false,undefined,passes,picks);
+  for(const [title,local,external] of [
+    ["Georgetown Simulator","757edc90a387","ee87b199ccab"],
+    ["Afterglow","af7e8862df80","9d817781284b"],
+    ["Sunwake","14e9bb029f48","8d40365c8f71"]
+  ]){
+    $("query").value=title;
+    $("query").oninput();
+    const items=[...$("results").innerHTML.matchAll(/<(button|a) [^>]*data-world="([^"]+)"/g)];
+    assert.deepEqual(items[0].slice(1),["button",local]);
+    assert(items.some(m=>m[1]==="a" && m[2]===external));
+  }
+});
+
 test("directory shows one list and combines search with model and license filters",()=>{
   const {$}=shell(null);
   assert.equal($("directory").hidden,false);

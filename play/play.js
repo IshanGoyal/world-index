@@ -452,7 +452,14 @@
   function chooseMatch(){
     if(!rows.length || !input.value.trim())return choose(-1);
     const term=WorldSearch.norm(input.value);
-    const exact=rows.findIndex(w=>WorldSearch.norm(w.name)===term);
+    // Separate creators can publish identical titles. Preserve the displayed
+    // sort, but give Enter the first device-approved exact match.
+    let exact=-1;
+    for(const [index,w] of rows.entries()){
+      if(WorldSearch.norm(w.name)!==term)continue;
+      if(here(w))return choose(index);
+      if(exact<0)exact=index;
+    }
     choose(Math.max(0,exact));
   }
   let showingSearch=false;
@@ -527,7 +534,8 @@
         const prefix=title || [w.place,w.maker].some(s=>WorldSearch.norm(s).startsWith(term));
         // Keep activity, alias and mid-title matches behind direct prefixes.
         // A new place such as Road to Mars must not displace a matching game title.
-        ranks.set(w,name===term ? -1 : (prefix ? 0 : 4)+(here(w) ? 0 : 2)+(prefix && !title ? 1 : 0));
+        const local=here(w);
+        ranks.set(w,name===term ? (local ? -2 : -1) : (prefix ? 0 : 4)+(local ? 0 : 2)+(prefix && !title ? 1 : 0));
       }
       rows.sort((a,b)=>ranks.get(a)-ranks.get(b));
     }
