@@ -15099,7 +15099,8 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Interact with a world made from a child’s pencil drawings",
       "sources": [
-        "https://x.com/BossXuStudio/status/2136295139693998344"
+        "https://x.com/BossXuStudio/status/2136295139693998344",
+        "https://x.com/BossXuStudio/status/2135172128966357089"
       ],
       "modes": [
         "Draw"
@@ -15109,7 +15110,9 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/BossXuStudio/status/2136295139693998344"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "GPT-6.3 Astra",
+      "modelSource": "https://x.com/BossXuStudio/status/2135172128966357089"
     },
     {
       "id": "1405f2ede8c3",
@@ -19479,7 +19482,7 @@ const catalog = {
     {"id":"77af3dc1e8ed","url":"https://mumbai-dreams.github.io/mumbai-dreams/","name":"Mumbai Dreams","maker":"Arunachalam Kalimuthu","place":"Mumbai","country":"India","center":[18.943,72.8238],"summary":"Drive a black-and-yellow taxi through South Mumbai, ride the trains, and play a story. For a desktop computer","modes":["Drive","Walk","Transit","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mumbai-dreams.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mumbai-dreams.json","https://x.com/Arunabimanyu7/status/2137827848752910825","https://github.com/mumbai-dreams/mumbai-dreams","https://github.com/mumbai-dreams/mumbai-dreams/blob/c0efbdc46b936abaab647b1573f315e2104e8af7/README.md#L118"],"post":"https://x.com/Arunabimanyu7/status/2137827848752910825","terms":["Arunabimanyu7"],"repo":"https://github.com/mumbai-dreams/mumbai-dreams","model":"Claude","modelSource":"https://github.com/mumbai-dreams/mumbai-dreams/blob/c0efbdc46b936abaab647b1573f315e2104e8af7/README.md#L118"},
     {"id":"b8e136feb6ff","url":"https://mumbai.theamshows.in/","name":"Mumbai: One Bag, No Plan","maker":"Ayushman Mishra","place":"Mumbai","country":"India","center":[18.9398,72.8355],"summary":"Arrive at CSMT with one bag, then find work and get around on foot, by car or by train","modes":["Walk","Drive","Transit"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mumbai-one-bag.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mumbai-one-bag.json","https://www.theamshows.in/"]},
     {"id":"63d8042557bb","url":"https://pocketmumbai.online/","name":"Pocket Mumbai","maker":"Third Man","place":"Mumbai","country":"India","center":[19.055,72.8692],"summary":"Miniature city with local trains and buses","modes":["Walk","Drive","Transit"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pocket-mumbai.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pocket-mumbai.json","https://x.com/thirdmanx/status/2132116724791279623","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/bf5611b17b6e380af9d8baa4369f6f1494493fb6/games.yaml#L2586-L2599"],"post":"https://x.com/thirdmanx/status/2132116724791279623","terms":["thirdmanx"],"model":"GPT-6.3 Astra","modelSource":"https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/bf5611b17b6e380af9d8baa4369f6f1494493fb6/games.yaml#L2586-L2599"},
-    {"id":"8b86211bc2f8","url":"https://claude.ai/artifact/7TpzG6sjQ96hK4vDnHem9k","name":"Sheru: Mumbai Street Dog","maker":"Vishal","place":"Mumbai","country":"India","center":[18.922,72.8347],"summary":"Explore 29 streets as a stray dog, starting at the Gateway of India in Mumbai","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-23","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/sheru-mumbai-street-dog.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/sheru-mumbai-street-dog.json","https://x.com/vishalbuildsit/status/2135645156028375163"],"post":"https://x.com/vishalbuildsit/status/2135645156028375163","terms":["vishalbuildsit"]},
+    {"id":"8b86211bc2f8","url":"https://claude.ai/artifact/7TpzG6sjQ96hK4vDnHem9k","name":"Sheru: Mumbai Street Dog","maker":"Vishal","place":"Mumbai","country":"India","center":[18.922,72.8347],"summary":"Explore 29 streets as a stray dog, starting at the Gateway of India in Mumbai","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-23","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/sheru-mumbai-street-dog.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/sheru-mumbai-street-dog.json","https://x.com/vishalbuildsit/status/2135645156028375163"],"post":"https://x.com/vishalbuildsit/status/2135645156028375163","terms":["vishalbuildsit"],"model":"Claude Opus 5.6","modelSource":"https://x.com/vishalbuildsit/status/2135645156028375163"},
     {"id":"544364461ff1","url":"https://servusmunich.com/","name":"Servus Munich","maker":"sdabbo","place":"Munich","country":"Germany","center":[48.1372,11.5748],"summary":"Walk around Marienplatz and watch the surfers at the Eisbach wave, or fly over the roofs","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/servus-munich.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/servus-munich.json","https://github.com/sdabbo"],"model":"Claude Opus 5.6"},
     {"id":"938991aa725d","url":"https://servustherese.de/","name":"Servus, Therese","maker":"Jo","place":"Munich","country":"Germany","center":[48.1314,11.5497],"summary":"Walk across the Oktoberfest on the Theresienwiese, by day or at night","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-23","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/servus-therese.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/servus-therese.json","https://x.com/suesswiesauer/status/2135383953112490028"],"post":"https://x.com/suesswiesauer/status/2135383953112490028","terms":["suesswiesauer"],"model":"Claude Opus 5.6"},
     {"id":"85083eb35ad5","url":"https://murinogame.ru/","name":"Murino: Zero Night","maker":"Ilya","place":"Murino","country":"Russia","center":[60.05,30.44],"summary":"The suburb of St. Petersburg in the snow, by car or on foot, with the police behind you. In Russian","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/murino-zero-night.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/murino-zero-night.json","https://x.com/TarasovIl29860","https://x.com/TarasovIl29860/status/2134935667880698296"],"model":"GPT Astra","modelSource":"https://x.com/TarasovIl29860/status/2134935667880698296"},
@@ -20442,7 +20445,8 @@ const catalog = {
         "https://x.com/korodesign/status/2138112187659088327"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "model": "Claude Opus 5.6"
     },
     {
       "id": "0b64fd140b3d",
