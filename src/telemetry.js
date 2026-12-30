@@ -240,12 +240,18 @@
       navigator.doNotTrack === '1' || window.doNotTrack === '1') return
 
   const key = 'project-activity-v1'
+  const hourMs = 3600000
   let retryAfter = 0
   async function record() {
-    const day = Math.floor(Date.now() / 86400000)
+    const hour = Math.floor(Date.now() / hourMs)
+    const day = Math.floor(hour / 24)
     let state
     try { state = JSON.parse(localStorage.getItem(key) || 'null') } catch { return }
-    if (state?.day === day) return
+    // Retain the existing ID when upgrading a daily-only record.
+    if (state?.hour === hour) {
+      retryAfter = (hour + 1) * hourMs
+      return
+    }
     if (!state?.id || (state.day != null && day - state.day >= 30)) {
       state = { id: crypto.randomUUID(), day: null }
       localStorage.setItem(key, JSON.stringify(state))
@@ -255,8 +261,8 @@
       keepalive: true, signal: AbortSignal.timeout(8000)
     })
     if (result.status === 204) {
-      localStorage.setItem(key, JSON.stringify({ id: state.id, day }))
-      retryAfter = (day + 1) * 86400000
+      localStorage.setItem(key, JSON.stringify({ id: state.id, day, hour }))
+      retryAfter = (hour + 1) * hourMs
     }
   }
   function interact(event) {
