@@ -20052,6 +20052,330 @@ const catalog = {
       ],
       "added": "2026-12-30",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "0b64fd140b3d",
+      "url": "https://jongno-walk.kimtammi.chatgpt.site/",
+      "name": "Jongno Through Time",
+      "maker": "@tammixxxxx",
+      "place": "Seoul",
+      "country": "South Korea",
+      "center": [
+        37.5833,
+        126.9834
+      ],
+      "summary": "Follow the storefronts of Jongno toward Tapgol Park and switch between eras.",
+      "modes": [
+        "Walk",
+        "Fly"
+      ],
+      "post": "https://x.com/tammixxxxx/status/2132064577164853659",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tammixxxxx/status/2132064577164853659"
+      },
+      "sources": [
+        "https://x.com/tammixxxxx/status/2132064577164853659"
+      ],
+      "added": "2026-12-29",
+      "checked": "2026-12-29",
+      "controls": "Drag across the street to turn the view.",
+      "phone": "touch"
+    },
+    {
+      "id": "4bb229b39be3",
+      "url": "https://vancouver.webly.site",
+      "name": "Vancouver From Above",
+      "maker": "@tokifyi",
+      "place": "Vancouver",
+      "country": "Canada",
+      "center": [
+        49.2609,
+        -123.114
+      ],
+      "summary": "Look across Vancouver’s waterfront toward the snow-covered North Shore Mountains.",
+      "modes": [
+        "Fly"
+      ],
+      "post": "https://x.com/tokifyi/status/2120020272153764172",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tokifyi/status/2120020272153764172"
+      },
+      "sources": [
+        "https://x.com/tokifyi/status/2120020272153764172"
+      ],
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "f9b758f53965",
+      "url": "https://taj-agra-walk.vercel.app",
+      "name": "Taj Mahal, Agra",
+      "maker": "@smit_golakiya",
+      "place": "Agra",
+      "country": "India",
+      "center": [
+        27.175,
+        78.042
+      ],
+      "summary": "Walk through the arched gateway and explore the gardens and chamber of the Taj Mahal.",
+      "modes": [
+        "Walk"
+      ],
+      "post": "https://x.com/smit_golakiya/status/2134970665623322876",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/smit_golakiya/status/2134970665623322876"
+      },
+      "sources": [
+        "https://x.com/smit_golakiya/status/2134970665623322876"
+      ],
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "a4672603bf1b",
+      "url": "https://karachi-zabardast.hi-740.workers.dev/",
+      "name": "Karachi Zabardast",
+      "maker": "@mustafahoda",
+      "place": "Karachi",
+      "country": "Pakistan",
+      "center": [
+        24.8607,
+        67.0011
+      ],
+      "summary": "Pick a neighborhood and drive a rickshaw through Karachi.",
+      "modes": [
+        "Drive"
+      ],
+      "post": "https://x.com/mustafahoda/status/2137428977937510876",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mustafahoda/status/2137428977937510876"
+      },
+      "sources": [
+        "https://x.com/mustafahoda/status/2137428977937510876"
+      ],
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "b355451d5341",
+      "url": "https://davidhurtadoai.github.io/tu-barrio-street-racing/",
+      "name": "Tu Barrio Street Racing",
+      "maker": "@dhtoran",
+      "place": "Madrid",
+      "country": "Spain",
+      "center": [
+        40.4168,
+        -3.7035
+      ],
+      "summary": "Race a street circuit through the Salamanca district of Madrid.",
+      "modes": [
+        "Drive"
+      ],
+      "post": "https://x.com/dhtoran/status/2132729711939768725",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/dhtoran/status/2132729711939768725"
+      },
+      "sources": [
+        "https://x.com/dhtoran/status/2132729711939768725"
+      ],
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "f0d49be23ca3",
+      "url": "https://poznajwolsztyn.pages.dev/?jezyk=en",
+      "name": "Discover Wolsztyn",
+      "maker": "@patrikso493",
+      "place": "Wolsztyn",
+      "country": "Poland",
+      "center": [
+        52.115,
+        16.117
+      ],
+      "summary": "Explore Wolsztyn in winter, at midday or in the light of golden hour.",
+      "modes": [
+        "Walk"
+      ],
+      "post": "https://x.com/patrikso493/status/2135712607604543958",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/patrikso493/status/2135712607604543958"
+      },
+      "sources": [
+        "https://x.com/patrikso493/status/2135712607604543958"
+      ],
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "ce5024797aeb",
+      "url": "https://margalla-descent-pink.vercel.app",
+      "name": "Margalla Descent",
+      "maker": "@MUmairMustafa",
+      "place": "Islamabad",
+      "country": "Pakistan",
+      "center": [
+        33.6938,
+        73.0652
+      ],
+      "summary": "Follow the switchbacks of the Margalla Hills from Monal toward Daman-e-Koh.",
+      "modes": [
+        "Drive"
+      ],
+      "post": "https://x.com/MUmairMustafa/status/2135615534880452824",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/MUmairMustafa/status/2135615534880452824"
+      },
+      "sources": [
+        "https://x.com/MUmairMustafa/status/2135615534880452824"
+      ],
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "b9fd45fd18db",
+      "url": "https://venezia1495.david-aldama.workers.dev/",
+      "name": "Venice 1495",
+      "maker": "@DavidAldamaNa",
+      "place": "Venice",
+      "country": "Italy",
+      "center": [
+        45.44,
+        12.33
+      ],
+      "summary": "Walk from Piazza San Marco toward Rialto or take a boat ride through Renaissance Venice.",
+      "modes": [
+        "Walk",
+        "Sail"
+      ],
+      "post": "https://x.com/DavidAldamaNa/status/2134855550806687877",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/DavidAldamaNa/status/2134855550806687877"
+      },
+      "sources": [
+        "https://x.com/DavidAldamaNa/status/2134855550806687877"
+      ],
+      "added": "2026-12-29",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "c3d1798965c1",
+      "url": "https://opencities.dev/fengyuan",
+      "name": "Fengyuan",
+      "maker": "3-mmc",
+      "place": "Fengyuan",
+      "country": "Taiwan",
+      "center": [
+        24.2525,
+        120.7232
+      ],
+      "terms": [
+        "豐原",
+        "Fengyuan District",
+        "Taichung",
+        "OpenCities",
+        "Miaodong Night Market",
+        "Ciji Temple"
+      ],
+      "summary": "Walk from Ciji Temple to Miaodong Night Market in the hometown of 3-mmc’s family, recreated on OpenCities.",
+      "modes": [
+        "Walk",
+        "Fly"
+      ],
+      "phone": "touch",
+      "controls": "Choose Roam around Fengyuan. Use WASD or the touch joystick to walk. Press H or tap Hover to fly.",
+      "evidence": {
+        "kind": "showcase",
+        "url": "https://opencities.dev/contributors/3-mmc/85"
+      },
+      "sources": [
+        "https://opencities.dev/contributors/3-mmc/85",
+        "https://github.com/william-wei-zhu/opencities/pull/85"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "4268e35e14bc",
+      "name": "GTA: The 6ix",
+      "maker": "@rami__maalouf",
+      "url": "https://playthe6ix.com/",
+      "post": "https://x.com/rami__maalouf/status/2137945323712516116",
+      "repo": "https://github.com/rami-maalouf/open-city-streets",
+      "place": "Toronto",
+      "country": "Canada",
+      "center": [
+        43.6535,
+        -79.3839
+      ],
+      "terms": [
+        "Rami Maalouf",
+        "Open City Streets",
+        "Bremner Boulevard",
+        "CN Tower",
+        "time travel"
+      ],
+      "summary": "Drive along Bremner Boulevard and watch Toronto’s skyline change as your speed turns back the clock.",
+      "controls": "Choose Play now and Play solo. Hold W or swipe up on Drive. Choose Travel through time in the menu.",
+      "phone": "touch",
+      "modes": [
+        "Drive",
+        "Fly"
+      ],
+      "sources": [
+        "https://x.com/rami__maalouf/status/2137945323712516116",
+        "https://github.com/rami-maalouf/open-city-streets"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rami__maalouf/status/2137945323712516116"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "a5d08545b3fb",
+      "name": "Chongqing in 3D",
+      "maker": "@juanstoppa",
+      "url": "https://jstoppa.com/chongqing/",
+      "post": "https://x.com/juanstoppa/status/2137927119439011902",
+      "place": "Chongqing",
+      "country": "China",
+      "center": [
+        29.5637,
+        106.5735
+      ],
+      "terms": [
+        "Juan Stoppa",
+        "重庆",
+        "Yuzhong Peninsula",
+        "Jiefangbei",
+        "Hongyadong",
+        "Liziba"
+      ],
+      "summary": "Fly over the Yuzhong Peninsula and trace Chongqing’s changing skyline with Juan Stoppa’s travel photos and videos.",
+      "controls": "Start the tour. Pause at a landmark to look around, or switch between Today and History.",
+      "phone": "touch",
+      "modes": [
+        "Explore",
+        "Fly"
+      ],
+      "sources": [
+        "https://x.com/juanstoppa/status/2137927119439011902"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/juanstoppa/status/2137927119439011902"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
     }
   ],
   "featured": [

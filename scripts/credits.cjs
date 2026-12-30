@@ -11,6 +11,7 @@ const acceptedLicenses = new Set(["MIT", "Apache-2.0", "GPL-3.0", "AGPL-3.0"]);
 // A creator site or Reddit thread belongs to one reviewed project. A
 // different game, author, URL or path on those hosts needs its own review.
 const reviewed = new Map([
+  ["c3d1798965c1", ["showcase", "Fengyuan", "3-mmc", "https://opencities.dev/fengyuan", "https://opencities.dev/contributors/3-mmc/85"]],
   ["6935ed82df9d", ["showcase", "Pelagos", "WASD.fly (alexz006)", "https://pelagos.wasd.fly/?demo", "https://wasd.fly/pelagos/"]],
   ["a2c2ecb70bbe", ["post", "Voltane", "u/MacXou34", "https://playvoltane.com/", "https://www.reddit.com/r/threejs/comments/1ya6nc2/voltane_an_rc_racing_game_built_on_threejs_webgpu/"]],
   ["3b0cecf47eb1", ["showcase", "Paʻa the Eel: The Pacific Chronicles", "James Eldridge", "https://paa.authorjameseldridge.com/", "https://www.authorjameseldridge.com/"]],

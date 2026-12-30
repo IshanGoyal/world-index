@@ -1,5 +1,25 @@
 # Creator review
 
+## December 30 follow-up on real places
+
+These eleven listings open on the creator’s site. The earlier review identified nine projects with documented locations, including [Fengyuan](https://opencities.dev/contributors/3-mmc/85). The two additional launches were reviewed with Chrome on an Apple M5 and touch emulation. In-page approvals and Shuffle are unchanged.
+
+- [Jongno Through Time](https://jongno-walk.kimtammi.chatgpt.site/) by [@tammixxxxx](https://x.com/tammixxxxx/status/2132064577164853659), Seoul, South Korea.
+- [Vancouver From Above](https://vancouver.webly.site) by [@tokifyi](https://x.com/tokifyi/status/2120020272153764172), Vancouver, Canada.
+- [Taj Mahal, Agra](https://taj-agra-walk.vercel.app) by [@smit_golakiya](https://x.com/smit_golakiya/status/2134970665623322876), Agra, India.
+- [Karachi Zabardast](https://karachi-zabardast.hi-740.workers.dev/) by [@mustafahoda](https://x.com/mustafahoda/status/2137428977937510876), Karachi, Pakistan.
+- [Tu Barrio Street Racing](https://davidhurtadoai.github.io/tu-barrio-street-racing/) by [@dhtoran](https://x.com/dhtoran/status/2132729711939768725), Madrid, Spain.
+- [Discover Wolsztyn](https://poznajwolsztyn.pages.dev/?jezyk=en) by [@patrikso493](https://x.com/patrikso493/status/2135712607604543958), Wolsztyn, Poland.
+- [Margalla Descent](https://margalla-descent-pink.vercel.app) by [@MUmairMustafa](https://x.com/MUmairMustafa/status/2135615534880452824), Islamabad, Pakistan.
+- [Venice 1495](https://venezia1495.david-aldama.workers.dev/) by [@DavidAldamaNa](https://x.com/DavidAldamaNa/status/2134855550806687877), Venice, Italy.
+- [Fengyuan](https://opencities.dev/fengyuan) by [3-mmc](https://opencities.dev/contributors/3-mmc/85), Fengyuan, Taiwan.
+- [GTA: The 6ix](https://playthe6ix.com/) by [@rami__maalouf](https://x.com/rami__maalouf/status/2137945323712516116), Toronto, Canada.
+- [Chongqing in 3D](https://jstoppa.com/chongqing/) by [@juanstoppa](https://x.com/juanstoppa/status/2137927119439011902), Chongqing, China.
+
+The 6ix blocks frames on the landing page and guest route. On Bremner Boulevard, driving in Travel through time changed the year from 2026 to 1955. Swiping up on Drive raised the speedometer from zero to 80 km/h in touch emulation. The [source](https://github.com/rami-maalouf/open-city-streets) distinguishes original code from third-party assets.
+
+Juan Stoppa’s Chongqing tour redirected to the trailing-slash address. After starting the tour in a test frame, Pause changed to Resume and Night changed the skyline on both devices. The initial checks saw loading only. Cold-start latency and player admission are still pending.
+
 ## December 30 real places
 
 Desktop and emulated touch intake covered 20 distinct launches, including one existing listing. The GPU review used Chrome on Apple M5 hardware. A separate tab preserves the tour return controls for each listing. No new device passes or automatic travel permissions were granted. Real Tenjin Walk kept its existing link and view count. TOME shares its setting and has a separate launch with a flashing-lights notice. The 10 new impression totals come from the supplied creator-post review. No observation times or daily gains were supplied.
