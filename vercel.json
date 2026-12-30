@@ -69,6 +69,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/rolling-dau-521cd10": false,
       "release/globe-header-a82291c": false,
       "release/graphics-4d1e48e": false,
       "release/kailasa-d1ab594": false,
