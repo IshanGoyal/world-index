@@ -10,6 +10,7 @@ const {unavailable} = require("../src/hosted.js");
 const index = require("../src/engine.js");
 const art = require("../play/art.js");
 const origin = "https://tabtourist.com";
+const pausedNotice = "Temporarily unavailable";
 const read = path => readFileSync(resolve(__dirname, "..", path), "utf8");
 const escape = str => str.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
   .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -60,8 +61,9 @@ function page(template, file, pathname, world, featured, disambiguate = false) {
     ? travel.tabTitle(world) + (disambiguate ? " by " + world.maker : "")
     : source[2];
   const card = world && Object.hasOwn(destinations, slug) && destinations[slug];
-  const description = world ? (card ? card[0] : describe(world)) :
+  const summary = world ? (card ? card[0] : describe(world)) :
     pathname === "/" ? "Explore playable worlds on a globe. Drive through Madrid, run the cranes in Oakland or press Tab to jump to another city." : source[1];
+  const description = world?.status === "paused" ? pausedNotice + ". " + summary : summary;
   const cover = world && !card && art.path(world, featured);
   const brand = pathname === "/" ? homeArt : fallbackArt;
   const image = cover || (card ? "assets/share-" + slug + "-1.jpg" : brand.image);
@@ -129,7 +131,7 @@ function directory(worlds, slugs) {
     `<th class="${key}" scope="col">${index.sortTypes[key][1]}</th>`
   ).join("");
   const body = rows.map(w => {
-    const warning = w.status === "paused" ? "Temporarily unavailable" : w.contentAdvisory;
+    const warning = w.status === "paused" ? pausedNotice : w.contentAdvisory;
     const visits = index.value(w, "visits");
     return `<tr><td><div class="lines"><a class="worldLink" href="/${slugs[w.id]}">${escape(w.name)}</a>` +
       (warning ? `<small class="notice">${escape(warning)}</small>` : "") +

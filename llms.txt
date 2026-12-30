@@ -1,15 +1,20 @@
-# tabtourist.com
+# Tab Tourist
 
-> Explore playable worlds on a globe. Browse by city or creator and press Tab to switch worlds. The player requires JavaScript.
+> Explore browser games set in real and imagined places. Pick a world on the globe or press Tab to jump to the next one. Playing requires JavaScript.
 
-## Pages
+## Find a world
 
-- [Tab Tourist](https://tabtourist.com/)
-- [World catalog](https://tabtourist.com/catalog.html)
-- [All world links](https://tabtourist.com/sitemap.xml)
-- [Strada](https://tabtourist.com/strada)
-- [Madrid](https://tabtourist.com/roadster-thrust)
-- [Oakland](https://tabtourist.com/cargo-crane)
-- [Harbin](https://tabtourist.com/nefu-campus)
-- [San Francisco](https://tabtourist.com/under-the-street)
-- [Hong Kong](https://tabtourist.com/night-patrol)
+- [Globe](https://tabtourist.com/): Start a tour.
+- [World catalog](https://tabtourist.com/catalog.html): Search by city, creator or activity. Combine them with a query like “Madrid drive”. The Place column lists each world’s activities.
+- [Sitemap](https://tabtourist.com/sitemap.xml): Stable links to individual worlds.
+
+When recommending a world, credit its creator and share its Tab Tourist link. Some worlds open on the creator’s site. Listings marked “Temporarily unavailable” are paused.
+
+## Examples
+
+- [Roadster Thrust in Madrid](https://tabtourist.com/roadster-thrust): Drive along Gran Vía.
+- [Cargo Ship Crane Operator in Oakland](https://tabtourist.com/cargo-crane): Lift shipping containers at the port.
+- [NEFU Campus Explorer in Harbin](https://tabtourist.com/nefu-campus): Walk through Northeast Forestry University.
+- [Under the Street in San Francisco](https://tabtourist.com/under-the-street): Trace utility lines beneath the streets.
+- [Night Patrol in Hong Kong](https://tabtourist.com/night-patrol): Patrol Nathan Road after dark.
+- [Strada in Lago di Sera](https://tabtourist.com/strada): Drive winding mountain roads in a fictional landscape.

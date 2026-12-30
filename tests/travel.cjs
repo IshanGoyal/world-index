@@ -45,12 +45,35 @@ test("deep links preserve map views, rankings and catalog queries separately fro
     assert.equal(Travel.sharedId(ids,hash),undefined);
 });
 
+function matches(path, method, accept = "text/html") {
+  return require("../vercel.json").routes.filter(r =>
+    (!r.methods || r.methods.includes(method)) && new RegExp("^" + r.src + "$").test(path) &&
+    (!r.has || r.has.every(h => h.type === "header" && h.key === "accept" && new RegExp(h.value).test(accept))));
+}
+
+test("only explicit Markdown requests to the globe use the short guide", () => {
+  for (const method of ["GET", "HEAD"]) {
+    const cases = [
+      ["text/markdown", true], ["text/markdown, text/html;q=0.5", true],
+      ["text/html", false], ["*/*", false], ["text/markdown;q=0", false],
+      ["text/html, text/markdown;q=0.8", false],
+    ];
+    for (const [accept, markdown] of cases) {
+      const routes = matches("/", method, accept);
+      const headers = Object.assign({}, ...routes.map(r => r.headers));
+      assert.match(headers.Link, /<\/llms\.txt>; rel="describedby"/);
+      assert.equal(headers.Vary, "Accept");
+      assert.deepEqual(routes.filter(r => r.dest).map(r => r.dest), markdown ? ["/llms.txt"] : []);
+      assert.equal(headers["Content-Type"], markdown ? "text/markdown; charset=utf-8" : undefined);
+    }
+  }
+  for (const path of ["/strada", "/catalog.html", "/play/", "/api/world-health"])
+    assert(!matches(path, "GET", "text/markdown").some(r => r.dest === "/llms.txt"));
+});
+
 test("every reviewed world has a distinct, stable address and an exact GET and HEAD route", () => {
   const lineup = require("../src/player.js").lineup;
   const liveIds = lineup.filter(g=>!g.disabled).map(g=>g.id);
-  const {routes} = require("../vercel.json");
-  const matches = (path, method) => routes.filter(r =>
-    (!r.methods || r.methods.includes(method)) && new RegExp("^" + r.src + "$").test(path));
   assert.equal(Object.keys(Travel.slugs).length, new Set(Object.values(Travel.slugs)).size);
   for(const id of liveIds){
     const slug = Travel.slugs[id];
