@@ -533,8 +533,7 @@ footer {justify-content:flex-end}
   display:grid;grid-template-columns:12px 1fr auto;gap:9px;width:100%;padding:0 10px;text-align:left;
   min-height:38px;border-radius:7px;font:500 14px system-ui;outline-offset:-2px;
 }
-#modelMenu button:is(:hover,:focus-visible):not([aria-disabled=true]) {background:#203149}
-#modelMenu button[aria-disabled=true] {color:#8595ab;cursor:default}
+#modelMenu button:is(:hover,:focus-visible) {background:#203149}
 #modelMenu button[aria-checked=true] {color:var(--accent);background:#f8d7a412}
 #modelMenu button::before {content:""}
 #modelMenu button[aria-checked=true]::before {
@@ -542,7 +541,7 @@ footer {justify-content:flex-end}
   transform:translateY(-1px) rotate(45deg);
 }
 #modelMenu button::after {content:attr(data-count);font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
-#modelMenu button:is([aria-checked=true],[aria-disabled=true])::after {color:inherit}
+#modelMenu button[aria-checked=true]::after {color:inherit}
 @media(pointer:coarse) {#modelMenu button {min-height:44px}}
 #tools .field {cursor:text;color:var(--muted);background:#121e2f}
 #tools .field:focus-within {border-color:#aa916c;box-shadow:none}

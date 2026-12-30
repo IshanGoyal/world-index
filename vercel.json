@@ -87,6 +87,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/catalog-models-effbbec": false,
       "release/playable-effbbec": false,
       "release/places-x-90ac4b0": false,
       "release/catalog-night-f5fe564": false,

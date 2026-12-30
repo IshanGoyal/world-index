@@ -982,6 +982,8 @@ for (const w of worlds) {
   assert.equal(page.includes("Creator unconfirmed"), !w.maker);
   assert(page.includes(w.url.replaceAll("&", "&amp;")), w.name);
   assert(page.includes(w.evidence.url), w.name);
+  assert.equal(/model credit/i.test(page), !!models.label(w), w.name);
+  if (models.label(w)) assert(page.includes(models.source(w).replaceAll("&", "&amp;")), w.name);
   assert.equal(page.includes(`data-live="${w.id}"`), enabled.some((game) => game.id === w.id));
   if (w.license) assert(page.includes(w.license.url) && page.includes(w.license.spdx + " license"));
   assert.equal(page.includes("<h3>Open source</h3>"), !!w.license);

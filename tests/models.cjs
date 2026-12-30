@@ -33,6 +33,7 @@ test("model aliases and multiple credits keep the versions and match all named f
     "Claude Opus 5.6 + Sonnet 5.6 + Fable 5.2");
   assert.equal(M.label({model:"Opus 5.6 + Claude Opus 5.6"}), "Claude Opus 5.6");
   assert.deepEqual(M.keys({model:"Claude and Gemini"}),["claude","gemini"]);
+  assert.deepEqual(M.keys({model:"Claude Haiku 5.5, Gemini 4 Neon, Qwen-Image 2.1"}),["claude","gemini","qwen"]);
 });
 
 test("browser and Node agree on every credited world and retain its project source", () => {
@@ -48,11 +49,15 @@ test("browser and Node agree on every credited world and retain its project sour
     if (M.label(w)) {
       assert(M.keys(w).every(k => keys.has(k)) && M.keys(w).length > 0);
       assert.equal(M.source(w),w.modelSource ?? w.evidence.url);
+      assert.deepEqual(M.sources(w),[M.source(w),...(w.modelSources || [])], w.name);
     }
   }
   assert.equal(M.source({model:"Claude",evidence:{url:"javascript:alert()"},sources:["javascript:alert()"]}),"");
   assert.equal(M.source({model:"Claude",evidence:{url:"https://unlisted.test"},sources:[]}),"");
   assert.equal(M.label(worlds.find(w => w.name === "Sete Colinas")), "Claude + Gemini");
+  const imported=worlds.find(w=>w.name==="Cracow Ride");
+  assert.deepEqual(M.keys(imported),["claude","gpt","gemini"]);
+  assert.match(M.source(imported),/\/ivo\/roamhere\/blob\/[a-f0-9]{40}\/worlds\/cracow-ride\.json$/);
 });
 
 test("creator additions receive reviewed credits only at export",()=>{
@@ -61,8 +66,18 @@ test("creator additions receive reviewed credits only at export",()=>{
   const files=require("../scripts/world-export.cjs").publicFiles();
   const player=runInNewContext([files.get("src/tour-picks.js"),files.get("src/hosted-list.js"),
     readFileSync(require.resolve("../src/hosted.js"),"utf8"),"HostedPlayer"].join("\n"),{URL});
+  const catalog=runInNewContext(files.get("data/catalog.js")+";catalog");
+  const published=new Map(catalog.worlds.map(w=>[w.id,w]));
+  assert.equal(published.size,catalog.worlds.length);
   const shipped=[];
   player.extend(shipped,Math.max(...player.approvals.map(a=>player.validity(a).checked)),true);
+  for(const w of shipped){
+    const row=published.get(w.id);
+    assert.equal(row.url,w.url);
+    assert(row.sources.includes(row.evidence.url));
+    assert.equal(M.label(row),M.label(w));
+    assert.equal(M.source(row),M.source(w));
+  }
   for(const [id,credit] of Object.entries(credits)){
     const w=shipped.find(row=>row.id===id);
     assert(w && M.label(w),id);

@@ -14,7 +14,7 @@ const directory=["data/catalog.js","src/search.js","src/telemetry.js","src/model
 const order=[roster[0],runtime[0],...roster.slice(1),runtime[1],"src/player.js",...directory,"play/play.js"];
 
 // Keep the entire launch roster and every external link in the first response.
-// Only descriptive fields for non-player listings can arrive after startup.
+// All filter counts must work before the optional search details arrive.
 // The separate document contains no routing, eligibility or identity fields.
 function splitCatalog(source,files) {
   const prefix="const catalog = ";
@@ -26,7 +26,7 @@ function splitCatalog(source,files) {
   for(const w of catalog.worlds){
     if(keep.has(w.id))continue;
     const fields={};
-    for(const key of ["terms","multi","model","summary","controls","modes","added","license","post","creatorPosts","evidence"]){
+    for(const key of ["terms","summary","controls","post","creatorPosts","evidence"]){
       if(Object.hasOwn(w,key)){fields[key]=w[key];delete w[key];}
     }
     if(Object.keys(fields).length)extra[w.id]=fields;

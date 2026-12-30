@@ -8,6 +8,7 @@ const WorldModels = (() => {
     { key: "claude", label: "Claude" },
     { key: "gpt", label: "GPT" },
     { key: "gemini", label: "Gemini" },
+    { key: "qwen", label: "Qwen" },
     { key: "unknown", label: "Not listed" },
   ];
   const credits = new Map();
@@ -17,7 +18,7 @@ const WorldModels = (() => {
     const labels = new Set(), groups = new Set();
     for (const part of raw.split(/\s*(?:[+,;/]|\band\b)\s*/i)) {
       const name = part.replace(/^Codex\s*\((GPT-[^)]+)\)$/, "$1").trim();
-      const claude = name.match(/^(?:Claude )?((?:Opus|Sonnet|Fable) \d+(?:\.\d+)?)$/);
+      const claude = name.match(/^(?:Claude )?((?:Opus|Sonnet|Fable|Haiku) \d+(?:\.\d+)?)$/);
       const astra = name.match(/^Astra (\d+(?:\.\d+)?)$/);
       if (claude || name === "Claude" || name === "Claude Opus") {
         labels.add(claude ? "Claude " + claude[1] : name);
@@ -25,9 +26,12 @@ const WorldModels = (() => {
       } else if (astra || name === "GPT Astra" || name === "GPT Sol" || /^GPT-\d+(?:\.\d+)?(?: Astra| Sol)?$/.test(name)) {
         labels.add(astra ? "GPT-" + astra[1] + " Astra" : name);
         groups.add("gpt");
-      } else if (name === "Gemini" || name === "Gemini Neon") {
+      } else if (name === "Gemini" || name === "Gemini Neon" || name === "Gemini 4 Neon") {
         labels.add(name);
         groups.add("gemini");
+      } else if (name === "Qwen-Image 2.1") {
+        labels.add(name);
+        groups.add("qwen");
       }
     }
     const display = [...labels].map((name, i, all) =>
@@ -50,6 +54,13 @@ const WorldModels = (() => {
     return label(w) && typeof url === "string" && url.startsWith("https://") &&
       Array.isArray(w.sources) && w.sources.includes(url) ? url : "";
   }
-  return { filters, label, keys, matches, source };
+  function sources(w) {
+    const primary = source(w);
+    if (!primary) return [];
+    const extra = Array.isArray(w.modelSources) ? w.modelSources : [];
+    return [...new Set([primary, ...extra.filter(url =>
+      typeof url === "string" && url.startsWith("https://") && w.sources.includes(url))])];
+  }
+  return { filters, label, keys, matches, source, sources };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = WorldModels;

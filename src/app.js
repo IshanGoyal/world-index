@@ -325,7 +325,7 @@ function gallery(rows) {
       <div class="tileText">${worldLink(w)}${maker(w)}<p>${esc(w.place)}</p></div>
     </article>`).join("")}</div>`;
 }
-$("model").innerHTML = option("", "All models") +
+$("model").innerHTML = option("", "Any model") +
   WorldModels.filters.map(({key, label}) => option(key, label)).join("");
 let displayed;
 function render() {
@@ -458,6 +458,14 @@ function detail(w) {
     const handle = /^https:\/\/x\.com\/(\w+)\/status\/\d{14,21}$/.exec(url)?.[1];
     if (handle && !proof.some(([link]) => link === url)) proof.push([url, "@" + handle + " on X"]);
   }
+  for (const modelSource of WorldModels.sources(w)) {
+    const existing = proof.find(([url]) => url === modelSource);
+    if (existing) existing[1] += " (model credit)";
+    else {
+      const commit = modelSource.match(/\/commit\/([0-9a-f]{40})$/);
+      proof.push([modelSource, commit ? "Model credit (" + commit[1].slice(0, 7) + ")" : "Model credit"]);
+    }
+  }
   if (w.license) proof.push([w.license.url, w.license.spdx + " license"]);
   for (const [url] of proof) used.add(url);
   const proofLinks = proof.map(([url, label]) => external(url, esc(label))).join("");
@@ -488,7 +496,7 @@ function detail(w) {
         w.phone
       ] || "Unreported",
     ],
-    ["Built with", w.model],
+    [WorldModels.label(w) ? "Built with" : "Development notes", w.model],
   ];
   const hasCover = !!TourArt.path(w,featured);
   openPanel(`${hasCover ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${hasCover ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>

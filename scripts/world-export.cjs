@@ -39,13 +39,29 @@ function publicCatalog(){
   catalog.featured=catalog.featured.filter(keep);
   return catalog;
 }
-function publicFiles(){
+function publicDirectory(){
   const catalog=publicCatalog();
-  const worlds=require("../src/hosted-list.js").filter(keep);
+  const approvals=require("../src/hosted-list.js").filter(keep);
+  const {worlds:listings,slugs}=require("./world-links.cjs").worldLinks(catalog,retired);
+  // Publish the same validated additions on the detailed index and in List.
+  // Keep display credits separate from the signed playback approvals.
+  const credits=hostedCredits(approvals);
+  const sources=new Map(approvals.map(a=>[a.id,a.creatorSource]));
+  for(const w of listings.slice(catalog.worlds.length)){
+    const url=sources.get(w.id);
+    const kind=url===w.repo?"repo":url.startsWith("https://x.com/")?"post":
+      url.startsWith("https://github.com/ivo/roamhere/")?"directory":"showcase";
+    const credit=credits[w.id];
+    catalog.worlds.push({...w,...credit,evidence:{kind,url},
+      sources:[...new Set([url,w.repo,w.post,...(credit?.sources||[])].filter(Boolean))]});
+  }
+  return {catalog,slugs,approvals,credits};
+}
+function publicFiles(){
+  const {catalog,slugs,approvals,credits}=publicDirectory();
   // Only possible share targets belong in the common payload. Other
   // entries carry their own ID and path on their static page.
-  const {slugs}=require("./world-links.cjs").worldLinks(catalog,retired);
-  const links=Object.fromEntries(worlds.filter(w=>slugs[w.id]).map(w=>[w.id,slugs[w.id]]));
+  const links=Object.fromEntries(approvals.filter(w=>slugs[w.id]).map(w=>[w.id,slugs[w.id]]));
   const policy={};
   for(const device of ["desktop","touch"]){
     if(!picks[device].every(keep))throw Error("Retired listing in shuffle");
@@ -54,9 +70,9 @@ function publicFiles(){
   const js=(name,value)=>'"use strict";\nconst '+name+' = '+JSON.stringify(value)+';\n';
   return new Map([
     ["data/catalog.js",js("catalog",catalog)],
-    ["src/hosted-list.js",js("HostedList",worlds)],
-    ["src/tour-picks.js",js("TourPicks",{desktop:picks.desktop,touch:picks.touch,links,credits:hostedCredits(worlds)})],
+    ["src/hosted-list.js",js("HostedList",approvals)],
+    ["src/tour-picks.js",js("TourPicks",{desktop:picks.desktop,touch:picks.touch,links,credits})],
     ["src/device-passes.js",js("DevicePasses",policy)]
   ]);
 }
-module.exports={publicCatalog,publicFiles,retired};
+module.exports={publicCatalog,publicDirectory,publicFiles,retired};

@@ -4,8 +4,7 @@
 // games. This check needs only the catalog and the player's header.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const { retired } = require("../scripts/world-export.cjs");
-const worlds = require("../scripts/live-worlds.cjs").inputs().worlds.filter(w => !retired.has(w.id));
+const { catalog: { worlds, latest: day } } = require("../scripts/world-export.cjs").publicDirectory();
 const models = require("../src/models.js");
 const root = "http://127.0.0.1:8023";
 
@@ -37,7 +36,7 @@ async function check(browser, mobile) {
   try {
     await page.goto(root + "/catalog.html", { waitUntil:"domcontentloaded" });
     await rows.first().waitFor();
-    assert.equal(worlds.length,473);
+    assert.equal(new Set(worlds.map(w => w.id)).size, worlds.length);
     await inventory();
     await layout("List");
     assert.equal(await rows.locator(".worldLink[href]").count(),worlds.length);
@@ -64,7 +63,7 @@ async function check(browser, mobile) {
     }
     const select = page.locator("select#model");
     const open = page.locator("#openSource");
-    for (const key of ["claude","gpt","gemini","unknown","known"]) {
+    for (const {key} of models.filters) {
       await select.selectOption(key);
       await inventory(key);
     }
@@ -131,18 +130,12 @@ async function check(browser, mobile) {
       assert.equal(await current.textContent(), full, "shortened in-game title for " + slug);
       assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), "https://tabtourist.com/" + slug);
     }
-    const { latest: day } = require("../scripts/capture.cjs").parseCatalog(
-      require("node:fs").readFileSync(require.resolve("../data/catalog.js"),"utf8"));
     const hosted = require("../src/hosted-list.js");
     const { validity } = require("../src/hosted.js");
     const clock = Math.max(...hosted.map(a => validity(a).checked));
-    const approved = new Set(hosted.filter(a => validity(a).expires > clock).map(a => a.id));
-    // New includes the in-player supplements as well as the detailed catalog.
-    const directory=worlds.slice();
-    require("../src/hosted.js").extend(directory,clock);
-    const picks = require("../src/tour-picks.js");
-    const tour = new Set(mobile ? picks.touch : picks.desktop);
-    const latest=directory.filter(w=>w.added===day && tour.has(w.id));
+    const passes = require("../src/device-passes.js")[mobile?"touch":"desktop"];
+    const approved = new Set(hosted.filter(a => validity(a).expires > clock && passes[a.id]).map(a => a.id));
+    const latest=worlds.filter(w=>w.added===day);
     await page.clock.setFixedTime(new Date(clock));
     await page.goto(root + "/#new", { waitUntil:"domcontentloaded" });
     await page.locator('#directory [data-scope="new"][aria-pressed="true"]').waitFor();

@@ -204,8 +204,11 @@ async function check(browser, budget) {
       await page.locator("#planet canvas").waitFor();
       await page.locator("#listView").click();
       await page.locator("#directory").waitFor({state:"visible",timeout:10000});
-      const available = await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
-      assert.deepEqual(available.sort(),Object.keys(policy).sort(),"the directory must match the pin benchmark");
+      const entries = await page.locator("#results [data-world]").count();
+      const indexed = Number((await page.locator("#worldTotal").textContent()).replaceAll(",",""));
+      assert.equal(entries,indexed,"the full directory must remain visible in the pin benchmark");
+      const available = await page.locator("#results button[data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
+      assert.deepEqual(available.sort(),Object.keys(policy).sort(),"only the benchmark pins may launch in-page");
       const current = page.locator('#results [aria-current="true"]');
       await current.waitFor();
       assert.equal(await current.getAttribute("data-world"), last.id);

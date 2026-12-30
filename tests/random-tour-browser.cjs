@@ -225,7 +225,11 @@ async function checkRelease(browser,mobile){
     assert(destinations.length>1);
     await act(page.locator("#listView"));
     await page.locator("#query").waitFor();
-    assert.deepEqual(await list(),directory,"list must include exactly the approved games for this device");
+    const listings=await list();
+    assert.equal(new Set(listings).size,Number(indexed.replaceAll(",","")));
+    assert(expected.every(id=>listings.includes(id)));
+    const local=await page.locator("#results button[data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
+    assert.deepEqual(local.sort(),directory,"only approved games launch in the directory on this device");
     const logo=page.locator("#leave");
     assert.equal(await logo.locator("svg").count(),0);
     assert.equal(await logo.getAttribute("title"),null);
@@ -233,12 +237,12 @@ async function checkRelease(browser,mobile){
     await page.locator("#planet canvas").waitFor();
     await page.goto("about:blank");
     await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
-    assert.deepEqual(await list(),directory,"direct list must include exactly the approved games for this device");
-    assert.equal(await page.locator('[data-scope="external"],#results a[data-world]').count(),0);
+    assert.deepEqual(await list(),listings);
+    assert.equal(await page.locator("#results a[data-world]").count(),listings.length-local.length);
     assert.equal(await page.locator('[data-scope="arcade"]').count(),0);
     await page.goto("about:blank");
     await page.goto(origin+"/#arcade",{waitUntil:"domcontentloaded"});
-    assert.deepEqual(await list(),directory,"retired links go to the world directory");
+    assert.deepEqual(await list(),listings,"retired links go to the world directory");
     assert.equal(new URL(page.url()).hash,"#directory");
     const filter=page.locator("#query");
     await filter.fill("no-match-xx-zz-784567");
@@ -267,7 +271,7 @@ async function checkRelease(browser,mobile){
     assert.equal(await page.locator("#worldTotal").textContent(),indexed);
     await filter.fill("");
     await page.locator("#results [data-world]").first().waitFor();
-    assert.deepEqual(await list(),directory);
+    assert.deepEqual(await list(),listings);
     assert.equal(await lap(),null,"browsing consumed a draw");
     const random=page.locator("button#randomOriginal");
     assert.equal(Number(await page.locator("#randomCount").textContent()),expected.length);
