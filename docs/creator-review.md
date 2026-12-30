@@ -1,5 +1,19 @@
 # Creator review
 
+## December 30 follow-up on existing listings
+
+Seven creator links now support direct selection in Globe and List. They use the original games in the player frame. Shuffle membership is unchanged. The local Chrome checks used an Apple M5 and landscape touch emulation. See [the review records](../review/tour-quality.md) for controls, timing and device coverage.
+
+- [Kōenji Station](https://norio.github.io/tokyo-platform/) by [Norio Shimizu](https://x.com/norio/status/2131707015533871262). The year advanced from 2026 past 2115 as plants covered the platforms. On emulated touch, the view turned toward the train tracks, revealing a tree beyond the platform barrier.
+- [Miami OH Simulator](https://miamiohsimulator.com/) by [Aidan Zarski](https://x.com/AidanZarski/status/2132937836735115528). The avatar crossed the seal, went from The Hub to The Academic Quad and approached Imani. On emulated touch, the camera rotated around the student and the seal moved from the left to the right of the avatar.
+- [Ride Around SF](https://ridearoundsf.com/) by [Asadbek Noyibjonov](https://x.com/asadbek/status/2135543819357819005). The scooter accelerated from 0 to 19 mph on California Street. On emulated touch, the scooter moved down California Street and the meter rose from 0 to 19 mph.
+- [Vilnius Tycoon](https://thevilnius.com/) by [Viktoryia Shalenchanka](https://x.com/DigitaliON/status/2133643819069608301). The illuminated square moved to the left and the river bend moved to the center. On emulated touch, the square moved to the right and the gesture hint switched to pinch to zoom.
+- [City Limit](https://city-limit.vercel.app/) by [Diego Prozzi](https://x.com/diegoprozzi/status/2136599923516944802). The takeover prompt disappeared and the pickup accelerated from 14 to 44 mph on South Congress Avenue. The mobile page requires a computer.
+- [Tesla Drive, San Francisco](https://sf-model-y-drive.marinatrajk.chatgpt.site/) by [Marina](https://x.com/marinatrajk/status/2135860293972701200). The Model Y advanced along Marina Boulevard and the speedometer reached 26 mph. On emulated touch, the car moved past a parked yellow car and the speedometer rose from zero to 29 mph.
+- [Umeda Underground Dungeon Navi](https://umeda.zizly.co/) by [Sumihiro](https://x.com/sumihiro/status/2137028968499024311). The fountain moved toward the right edge and the support column came into view on the left. On emulated touch, the camera turned toward the yellow floor markings beside the fountain.
+
+The Singapore MRT host showed a paused deployment on desktop and touch. It remains an external listing pending a working official launch.
+
 ## December 30 creator and control checks
 
 We matched each new launch to its creator’s post, checked for duplicate URLs and post IDs, then tested desktop and emulated touch. The [device review](../review/tour-quality.md) separates direct launches from Shuffle. The post totals in the X snapshot use the observed impression count and time.

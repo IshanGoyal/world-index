@@ -1,0 +1,40 @@
+{
+  "id": "c8bff650dcd7",
+  "url": "https://thevilnius.com/",
+  "baseline": "5ca7428bb071c69234d86015305fd96e6adb5079",
+  "subject": "de51c326549ed2630f821ecc87517db1d3a0f67827fa74ddf8f7c5ab0f77cdc5",
+  "creator": "https://github.com/shalenchanka/TheVilnius",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1762,
+    "inputMs": 15265,
+    "ms": 16569,
+    "before": "2aabc0bf3788686f9398c72bd8ed13eda85dbeba3309a438bbe4a6861daf7768",
+    "after": "892be6753bbabe06579db27a9b113fd6383b7f997b91cac169b758c95276d735",
+    "action": "Drag left across the aerial view.",
+    "result": "The illuminated square moved to the left and the river bend moved to the center.",
+    "controls": "Wait for the Vilnius skyline. Drag to pan and scroll to zoom.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1887,
+    "inputMs": 11041,
+    "ms": 14706,
+    "before": "d3ec48c81a7518d36bd90710ac5c4efed06042086017ad767a9c32288afcae6a",
+    "after": "d61f61d0558ad1d7fcdb0073c02a6ae45e6872ddb82dd8e8aa1f3bd9be150275",
+    "action": "Drag right across the city map.",
+    "result": "The square moved to the right and the gesture hint switched to pinch to zoom.",
+    "controls": "Drag to pan around Vilnius and pinch to zoom.",
+    "directOnly": true
+  }
+}

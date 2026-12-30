@@ -582,7 +582,7 @@ test("city panels show only meaningful comparisons, retaining measured zeroes an
   choose("San Francisco, United States");
   assert.equal($("cityCountry"),undefined);
   assert.equal($("cityMetric").hidden,false);
-  assert.match(rows.innerHTML,/^<a [^>]*data-world="5a7bf1eb690e"/);
+  assert.match(rows.innerHTML,/^<button [^>]*data-world="5a7bf1eb690e"/);
   assert.match(rows.innerHTML,/>1.23M</);
   assert.match(rows.innerHTML,/aria-label="1,234,567 X post views/);
   assert.match(rows.innerHTML,/aria-label="No X measurement available">—</);
@@ -1087,18 +1087,19 @@ test("city choices respect device checks and preserve the globe for creator link
     const passes={...evidence,touch:{...evidence.touch}};
     delete passes.touch.dcd5e1c8caad;
     const {$}=shell("globe",undefined,{device:touch?"touch":"desktop",random:()=>.5,rankings:{
-      "/data/x-views.json":Object.fromEntries(["5a7bf1eb690e","fadf3be5590b","dcd5e1c8caad"].map(id=>[id,{at:now,total:100}]))
+      "/data/x-views.json":Object.fromEntries(["0492c39504b9","5a7bf1eb690e","fadf3be5590b","dcd5e1c8caad"].map(id=>[id,{at:now,total:100}]))
     }},undefined,passes);
     await tick(0);
     $("cities").value=$("cities").children.find(o=>o.text.startsWith("San Francisco,")).value;
     $("cities").onchange();
     const menu=$("cityRows");
-    assert.match(menu.innerHTML,/<a href="https:[^>]*target="_blank" rel="noopener noreferrer" data-world="5a7bf1eb690e"/);
+    assert.match(menu.innerHTML,/<a href="https:[^>]*target="_blank" rel="noopener noreferrer" data-world="0492c39504b9"/);
     assert.match(menu.innerHTML,/<button type="button" data-world="fadf3be5590b"/);
+    assert.match(menu.innerHTML,/<button type="button" data-world="5a7bf1eb690e"/);
     if(touch)assert.match(menu.innerHTML,/<a [^>]*data-world="dcd5e1c8caad"/);
     else assert.match(menu.innerHTML,/<button [^>]*data-world="dcd5e1c8caad"/);
     const click=(tagName,world)=>menu.onclick({type:"click",target:{closest:()=>({tagName,dataset:{world}})}});
-    click("A","5a7bf1eb690e");
+    click("A","0492c39504b9");
     assert.equal($("planet").hidden,false);
     assert.equal($("continueTour").hidden,false);
     click("BUTTON","fadf3be5590b");

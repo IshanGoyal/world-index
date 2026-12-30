@@ -770,3 +770,9 @@ SOFTWARE.
 - [Istanbul: Two Sides](https://emnakyz.github.io/istanbul-two-sides/) by emnakyz. Local gameplay capture, 2026-12-30.
 - [Karachi Crimes](https://karachicrimes.com/) by @abdur_rehman26. Local gameplay capture, 2026-12-30.
 - [Leuven 1494](https://leuven1494.zenjoy.be/en) by @dedene. Local gameplay capture, 2026-12-30.
+
+## December 30 direct play additions
+
+- [City Limit](https://city-limit.vercel.app/) by Diego Prozzi. Captured during the local control check.
+- [Tesla Drive, San Francisco](https://sf-model-y-drive.marinatrajk.chatgpt.site/) by Marina. Captured during the local control check.
+- [Umeda Underground Dungeon Navi](https://umeda.zizly.co/) by Sumihiro. Captured during the local control check.

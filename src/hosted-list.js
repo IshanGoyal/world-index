@@ -7785,6 +7785,158 @@ const HostedList = [
     },
     "touchControls": "Choose To the square. Swipe to look around and use the left knob to move.",
     "landscape": true
+  },
+  {
+    "id": "d3286bef41ff",
+    "name": "Kōenji Station",
+    "maker": "Norio Shimizu",
+    "url": "https://norio.github.io/tokyo-platform/",
+    "hostedUrl": "https://norio.github.io/tokyo-platform/",
+    "repo": "https://github.com/norio/tokyo-platform",
+    "checked": "2026-12-30",
+    "controls": "Click the station to start. Move with WASD, look with the mouse and press T to change years.",
+    "creatorSource": "https://github.com/norio/tokyo-platform",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/blob/main/review/local-controls/d3286bef41ff.json",
+      "date": "2026-12-30",
+      "window": "In-page controls"
+    },
+    "touchControls": "In landscape, drag on the right to look around and use the left stick to move.",
+    "landscape": true
+  },
+  {
+    "id": "a244b037aa6e",
+    "name": "Miami OH Simulator",
+    "maker": "Aidan Zarski",
+    "url": "https://miamiohsimulator.com/",
+    "hostedUrl": "https://miamiohsimulator.com/",
+    "repo": null,
+    "checked": "2026-12-30",
+    "controls": "Choose Play as guest. Walk with WASD, jump with Space and hold Shift to run.",
+    "creatorSource": "https://x.com/AidanZarski/status/2132937836735115528",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/blob/main/review/local-controls/a244b037aa6e.json",
+      "date": "2026-12-30",
+      "window": "In-page controls"
+    },
+    "touchControls": "Choose Play as guest. Use the left stick to move and swipe on the right to look around.",
+    "landscape": true
+  },
+  {
+    "id": "5a7bf1eb690e",
+    "name": "Ride Around SF",
+    "maker": "Asadbek Noyibjonov",
+    "url": "https://ridearoundsf.com/",
+    "hostedUrl": "https://ridearoundsf.com/",
+    "repo": "https://github.com/asadbekdev/ride-around-sf",
+    "checked": "2026-12-30",
+    "controls": "Wait for the fog to lift and choose Drop me in SF. Click the street, hold W and steer with A and D.",
+    "creatorSource": "https://github.com/asadbekdev/ride-around-sf",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/blob/main/review/local-controls/5a7bf1eb690e.json",
+      "date": "2026-12-30",
+      "window": "In-page controls"
+    },
+    "touchControls": "Choose Drop me in SF after loading. Hold Go to ride and use the left slider to steer.",
+    "landscape": true
+  },
+  {
+    "id": "c8bff650dcd7",
+    "name": "Vilnius Tycoon",
+    "maker": "Viktoryia Shalenchanka",
+    "url": "https://thevilnius.com/",
+    "hostedUrl": "https://thevilnius.com/",
+    "repo": "https://github.com/shalenchanka/TheVilnius",
+    "checked": "2026-12-30",
+    "controls": "Wait for the Vilnius skyline. Drag to pan and scroll to zoom.",
+    "creatorSource": "https://github.com/shalenchanka/TheVilnius",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/blob/main/review/local-controls/c8bff650dcd7.json",
+      "date": "2026-12-30",
+      "window": "In-page controls"
+    },
+    "touchControls": "Drag to pan around Vilnius and pinch to zoom.",
+    "landscape": true
+  },
+  {
+    "id": "5f775c78fd1d",
+    "name": "City Limit",
+    "maker": "Diego Prozzi",
+    "url": "https://city-limit.vercel.app/",
+    "hostedUrl": "https://city-limit.vercel.app/",
+    "repo": null,
+    "checked": "2026-12-30",
+    "controls": "Choose Drive it and wait for the truck. Click the street and hold W to take the wheel. Steer with A and D.",
+    "creatorSource": "https://x.com/diegoprozzi/status/2136599923516944802",
+    "proof": {
+      "kind": "interaction",
+      "value": 1,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/blob/main/review/local-controls/5f775c78fd1d.json",
+      "date": "2026-12-30",
+      "window": "In-page controls"
+    }
+  },
+  {
+    "id": "ee02e6858322",
+    "name": "Tesla Drive, San Francisco",
+    "maker": "Marina",
+    "url": "https://sf-model-y-drive.marinatrajk.chatgpt.site/",
+    "hostedUrl": "https://sf-model-y-drive.marinatrajk.chatgpt.site/",
+    "repo": null,
+    "checked": "2026-12-30",
+    "controls": "Click the road to focus. Hold W to drive, A or D to steer and Space to brake.",
+    "creatorSource": "https://x.com/marinatrajk/status/2135860293972701200",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/blob/main/review/local-controls/ee02e6858322.json",
+      "date": "2026-12-30",
+      "window": "In-page controls"
+    },
+    "touchControls": "Hold the rightmost pedal to drive, and steer with the arrows at lower left.",
+    "landscape": true
+  },
+  {
+    "id": "df5756ce934a",
+    "name": "Umeda Underground Dungeon Navi",
+    "maker": "Sumihiro",
+    "url": "https://umeda.zizly.co/",
+    "hostedUrl": "https://umeda.zizly.co/",
+    "repo": null,
+    "checked": "2026-12-30",
+    "controls": "Use WASD to walk and drag to look around. Press M for the map.",
+    "creatorSource": "https://x.com/sumihiro/status/2137028968499024311",
+    "proof": {
+      "kind": "interaction",
+      "value": 2,
+      "unit": "device profiles",
+      "provider": "Tab Tourist",
+      "source": "https://github.com/IshanGoyal/world-index/blob/main/review/local-controls/df5756ce934a.json",
+      "date": "2026-12-30",
+      "window": "In-page controls"
+    },
+    "touchControls": "Move with the lower-left stick and swipe to look around. Tap Map to check the route.",
+    "landscape": true
   }
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = HostedList;

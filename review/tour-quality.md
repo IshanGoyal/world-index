@@ -2,14 +2,21 @@
 
 ## December 30 in-page review
 
-The index contains 1,135 worlds. 205 support in-page play on at least one device, 928 open on the creator’s site and two are temporarily unavailable.
+The index contains 1,135 worlds. 212 support in-page play on at least one device, 921 open on the creator’s site and two are temporarily unavailable.
 
-The December 30 review cleared 191 desktop games and 164 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
+The December 30 review cleared 198 desktop games and 170 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
 
 Each local receipt identifies the creator and exact launch, the reviewed device, the action, the visible result and the hashes of the two captures. The player checks the review date, identity, launch and device before admission. Timings include deliberate waits and capture overhead. A direct-only control pass leaves the game out of automatic rotation on that device. Previous CI evidence remains attached to the device it tested.
 
 | World | In-page | Shuffle |
 | --- | --- | --- |
+| [Kōenji Station](local-controls/d3286bef41ff.json) | Both | — |
+| [Miami OH Simulator](local-controls/a244b037aa6e.json) | Both | — |
+| [Ride Around SF](local-controls/5a7bf1eb690e.json) | Both | — |
+| [Vilnius Tycoon](local-controls/c8bff650dcd7.json) | Both | — |
+| [City Limit](local-controls/5f775c78fd1d.json) | Desktop | — |
+| [Tesla Drive, San Francisco](local-controls/ee02e6858322.json) | Both | — |
+| [Umeda Underground Dungeon Navi](local-controls/df5756ce934a.json) | Both | — |
 | Iompar 3D | Creator site | — |
 | [Everyone's Railway Plan](local-controls/aece2fef3ef0.json) | Desktop | Desktop |
 | Lisboa, Fly over Lisbon | Creator site | — |

@@ -1,0 +1,40 @@
+{
+  "id": "d3286bef41ff",
+  "url": "https://norio.github.io/tokyo-platform/",
+  "baseline": "5ca7428bb071c69234d86015305fd96e6adb5079",
+  "subject": "14123c5545849ad148604bb0fa1d74b0f5fd1ad8f1c29570c6bdd236c97dfa86",
+  "creator": "https://github.com/norio/tokyo-platform",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2109,
+    "inputMs": 10976,
+    "ms": 13950,
+    "before": "0f03e3d7962cf036a4a1cefcae81b96f8d619d21279d31ff8f3ad58acd939137",
+    "after": "78de0b068d2f96a2f0e44eff484cbadf7808a86844459d5106dd6fcc142316fb",
+    "action": "Click the platform and press T.",
+    "result": "The year advanced from 2026 past 2115 as plants covered the platforms.",
+    "controls": "Click the station to start. Move with WASD, look with the mouse and press T to change years.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2011,
+    "inputMs": 28072,
+    "ms": 30691,
+    "before": "e6eed3025d326716efe7880a1815955e2b47c88ad0622b93e2cb6105abc79b26",
+    "after": "2558c759f43e809c5e81846ae0fc714428f1bbab440b0c8b907f81009dd59b18",
+    "action": "Swipe to the right from the middle of the platform.",
+    "result": "The view turned toward the train tracks, revealing a tree beyond the platform barrier.",
+    "controls": "In landscape, drag on the right to look around and use the left stick to move.",
+    "directOnly": true
+  }
+}
