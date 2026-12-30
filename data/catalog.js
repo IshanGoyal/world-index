@@ -1,7 +1,7 @@
 // First-party reviews and separately sourced directory listings. Neither grants playback.
 const catalog = {
   "date": "2026-12-25",
-  "latest": "2026-12-29",
+  "latest": "2026-12-30",
   "worlds": [
     {
       "id": "5f46f029cd8a",
@@ -19389,7 +19389,670 @@ const catalog = {
     {"id":"90d9cd26b7cc","url":"https://web-flight-game.sturdyflair16.chatgpt.site/","name":"Web Flight","maker":"pranavcmadhukar","place":"Web Flight","summary":"Swing between high-rises toward the yellow waypoint","modes":["Swing"],"post":"https://x.com/pranavcmadhukar/status/2131936819617145228","evidence":{"kind":"post","url":"https://x.com/pranavcmadhukar/status/2131936819617145228"},"sources":["https://x.com/pranavcmadhukar/status/2131936819617145228","https://game.rpcx.io/data/games-trace.json"],"added":"2026-12-29","checked":"2026-12-29"},
     {"id":"a8901ee52631","url":"https://guizang-isle.op7418.chatgpt.site/","name":"Guizang Isle","maker":"op7418","place":"Guizang Isle","summary":"View a torchlit pavilion on a tiny island after dark","modes":["Explore"],"post":"https://x.com/op7418/status/2131590027503436112","evidence":{"kind":"post","url":"https://x.com/op7418/status/2131590027503436112"},"sources":["https://x.com/op7418/status/2131590027503436112","https://game.rpcx.io/data/games-trace.json"],"added":"2026-12-29","checked":"2026-12-29"},
     {"id":"5f58be93c141","url":"https://gz-river-atlas.magicallatch16.chatgpt.site/","name":"Guangzhou River Atlas","maker":"YeungByman","place":"Guangzhou","country":"China","center":[23.12,113.32],"summary":"Turn the skyline to follow the Pearl River past Canton Tower","modes":["Map"],"post":"https://x.com/YeungByman/status/2132285694609342799","evidence":{"kind":"post","url":"https://x.com/YeungByman/status/2132285694609342799"},"sources":["https://x.com/YeungByman/status/2132285694609342799","https://game.rpcx.io/data/games-trace.json"],"added":"2026-12-29","checked":"2026-12-29","controls":"Drag to turn the view and use plus and minus to zoom.","phone":"touch"},
-    {"id":"113fcd08e927","url":"https://tescar.hushedessay8.chatgpt.site/","name":"Tescar Miami Free Roam","maker":"Abid Guliyev","place":"Miami","country":"United States","center":[25.7742,-80.1936],"summary":"Take a roadster along Biscayne Bay at sunset","modes":["Drive"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/tescar-miami-free-roam-q3"},"sources":["https://astra-games.ycombinator.com/g/tescar-miami-free-roam-q3"],"added":"2026-12-29","checked":"2026-12-29","controls":"Choose Start free roam and use the arrow keys to drive."}
+    {"id":"113fcd08e927","url":"https://tescar.hushedessay8.chatgpt.site/","name":"Tescar Miami Free Roam","maker":"Abid Guliyev","place":"Miami","country":"United States","center":[25.7742,-80.1936],"summary":"Take a roadster along Biscayne Bay at sunset","modes":["Drive"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/tescar-miami-free-roam-q3"},"sources":["https://astra-games.ycombinator.com/g/tescar-miami-free-roam-q3"],"added":"2026-12-29","checked":"2026-12-29","controls":"Choose Start free roam and use the arrow keys to drive."},
+    {
+      "id": "fe11e65fe0a4",
+      "url": "https://nuevaromareda3d.ebarea87.workers.dev/",
+      "name": "La Romareda en 3D",
+      "maker": "@ebarea_zgz",
+      "place": "Zaragoza",
+      "country": "Spain",
+      "center": [
+        41.6565,
+        -0.8786
+      ],
+      "terms": [
+        "Real Zaragoza",
+        "Eduardo Barea",
+        "Nueva Romareda",
+        "football stadium"
+      ],
+      "summary": "See La Romareda on match night, pick a seat in the stands or explore the stadium on foot.",
+      "modes": [
+        "Explore",
+        "Sport"
+      ],
+      "controls": "Select Paseo libre to choose a starting viewpoint.",
+      "post": "https://x.com/ebarea_zgz/status/2137943561371038070",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ebarea_zgz/status/2137943561371038070"
+      },
+      "sources": [
+        "https://x.com/ebarea_zgz/status/2137943561371038070"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "e425284fa80f",
+      "url": "https://bartsimulator.com/",
+      "name": "BART Simulator",
+      "maker": "eddyzow",
+      "place": "San Francisco Bay Area",
+      "country": "United States",
+      "center": [
+        37.778,
+        -122.416
+      ],
+      "terms": [
+        "Bay Area Rapid Transit",
+        "Berkeley",
+        "Oakland",
+        "San Francisco",
+        "California"
+      ],
+      "summary": "Pick a station on the BART map and drive a train across the Bay Area in this unofficial simulator.",
+      "modes": [
+        "Train",
+        "Transit"
+      ],
+      "controls": "Choose Play and select a station on the Red Line.",
+      "repo": "https://github.com/eddyzow/bartsim",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/eddyzow/bartsim"
+      },
+      "sources": [
+        "https://github.com/eddyzow/bartsim"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "12eae5f42d95",
+      "url": "https://scheuvels.grunn.cc/",
+      "name": "Grunn op scheuvels",
+      "maker": "@Duro_NL",
+      "place": "Groningen",
+      "country": "Netherlands",
+      "center": [
+        53.2191,
+        6.568
+      ],
+      "terms": [
+        "Hoge der A",
+        "ice skating",
+        "Grunn",
+        "Luuk Ros"
+      ],
+      "summary": "Skate the frozen canals from Hoge der A and walk snowy streets between the waterways of central Groningen.",
+      "modes": [
+        "Skate",
+        "Walk"
+      ],
+      "controls": "Choose Het ijs op to start on the ice at Hoge der A.",
+      "post": "https://x.com/Duro_NL/status/2136596299743199549",
+      "repo": "https://github.com/Luuk-Ros/grunn-op-scheuvels",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Duro_NL/status/2136596299743199549"
+      },
+      "sources": [
+        "https://x.com/Duro_NL/status/2136596299743199549",
+        "https://github.com/Luuk-Ros/grunn-op-scheuvels"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "ec957178ccbc",
+      "url": "https://ktwvai.sakura.ne.jp/ekisanpo/takatsuki/",
+      "name": "Eki-sanpo Takatsuki (駅さんぽ 高槻)",
+      "maker": "@AppdevBeginner",
+      "place": "Takatsuki",
+      "country": "Japan",
+      "center": [
+        34.84611,
+        135.6175
+      ],
+      "terms": [
+        "高槻市",
+        "JR高槻駅",
+        "阪急高槻市駅",
+        "Osaka",
+        "Eki Sanpo"
+      ],
+      "summary": "Walk the decks and shopping streets between JR Takatsuki and Hankyu Takatsuki-shi stations.",
+      "modes": [
+        "Walk"
+      ],
+      "controls": "Use WASD to walk and drag with the right mouse button to look around.",
+      "post": "https://x.com/AppdevBeginner/status/2135736839789277482",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/AppdevBeginner/status/2135736839789277482"
+      },
+      "sources": [
+        "https://x.com/AppdevBeginner/status/2135736839789277482"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "60fb23e81ce1",
+      "url": "https://1337-campus.benkhattab.com/",
+      "name": "1337 Khouribga Campus",
+      "maker": "@mobenkhattab",
+      "place": "Khouribga",
+      "country": "Morocco",
+      "center": [
+        32.88108,
+        -6.9063
+      ],
+      "terms": [
+        "1337Impact",
+        "1337 School",
+        "1337 Campus"
+      ],
+      "summary": "Start beside the illuminated fountain and explore the paths and buildings of the 1337 coding school in Khouribga.",
+      "modes": [
+        "Walk",
+        "Drive"
+      ],
+      "controls": "Choose Start walking to enter the campus.",
+      "post": "https://x.com/mobenkhattab/status/2138028028219555927",
+      "repo": "https://github.com/1337Impact/1337-khouribga-3d",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mobenkhattab/status/2138028028219555927"
+      },
+      "sources": [
+        "https://x.com/mobenkhattab/status/2138028028219555927",
+        "https://github.com/1337Impact/1337-khouribga-3d"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "60be8578b235",
+      "url": "https://istanbul.ofd.works/",
+      "name": "Istanbul Public Transport",
+      "maker": "@omerfrkdemiral",
+      "place": "Istanbul",
+      "country": "Türkiye",
+      "center": [
+        41.0335,
+        29.0095
+      ],
+      "terms": [
+        "İstanbul",
+        "Bosphorus",
+        "Ömer Faruk Demiral",
+        "tram",
+        "ferry"
+      ],
+      "summary": "Follow buses, ferries and rail services on a 3D Istanbul map. Search by stop or line to see a route and its schedule.",
+      "modes": [
+        "Map",
+        "Transit"
+      ],
+      "controls": "Choose Explore the map and drag across the city to move the map.",
+      "post": "https://x.com/omerfrkdemiral/status/2136811900998431149",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/omerfrkdemiral/status/2136811900998431149"
+      },
+      "sources": [
+        "https://x.com/omerfrkdemiral/status/2136811900998431149"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "ad30666a92d0",
+      "url": "https://bighouse.gridironhqsystems.com/",
+      "name": "The Big House: 3D Walkthrough",
+      "maker": "@TheGridironHQ",
+      "place": "Ann Arbor",
+      "country": "United States",
+      "center": [
+        42.278,
+        -83.7382
+      ],
+      "terms": [
+        "University of Michigan",
+        "Michigan Stadium",
+        "Wolverines",
+        "Gate 2"
+      ],
+      "summary": "Walk from Main Street into Michigan Stadium and follow the concourse to a seat inside the Big House.",
+      "modes": [
+        "Walk"
+      ],
+      "controls": "Choose Start walking and use WASD to follow Main Street.",
+      "post": "https://x.com/TheGridironHQ/status/2136301401567351294",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/TheGridironHQ/status/2136301401567351294"
+      },
+      "sources": [
+        "https://x.com/TheGridironHQ/status/2136301401567351294"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "5a1a40cd9805",
+      "url": "https://abac.auxiaoyou.com/",
+      "name": "ABAC Campus",
+      "maker": "@hellotravisss",
+      "place": "Bang Sao Thong",
+      "country": "Thailand",
+      "center": [
+        13.6137,
+        100.83613
+      ],
+      "terms": [
+        "Assumption University",
+        "Suvarnabhumi",
+        "Samut Prakan",
+        "Travis Zhang"
+      ],
+      "summary": "Walk across the east plaza or ride a bike around Assumption University’s Suvarnabhumi campus.",
+      "modes": [
+        "Walk",
+        "Cycle"
+      ],
+      "controls": "Choose Start and walk with WASD.",
+      "post": "https://x.com/hellotravisss/status/2137275075271516626",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/hellotravisss/status/2137275075271516626"
+      },
+      "sources": [
+        "https://x.com/hellotravisss/status/2137275075271516626"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "b14b4034670b",
+      "url": "https://spokaneintime.com/",
+      "name": "Spokane in Time",
+      "maker": "@PaulTakisaki",
+      "place": "Spokane",
+      "country": "United States",
+      "center": [
+        47.658889,
+        -117.425
+      ],
+      "terms": [
+        "Spokane Falls",
+        "Washington",
+        "Expo ’74",
+        "Paul Takisaki"
+      ],
+      "summary": "Follow the Spokane River through six eras, from the falls in 1870 to the city after Expo ’74 and the present day.",
+      "modes": [
+        "Explore",
+        "Map"
+      ],
+      "controls": "Choose Open the 3D map. Select a year and drag the map to see different landmarks.",
+      "post": "https://x.com/PaulTakisaki/status/2138109731084578843",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/PaulTakisaki/status/2138109731084578843"
+      },
+      "sources": [
+        "https://x.com/PaulTakisaki/status/2138109731084578843"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "db2878fcdcfc",
+      "url": "https://iubsimulator.com/",
+      "name": "Indiana University Bloomington Simulator",
+      "maker": "@rishabhkio",
+      "place": "Bloomington",
+      "country": "United States",
+      "center": [
+        39.1682,
+        -86.523
+      ],
+      "terms": [
+        "IU Simulator",
+        "Indiana University Bloomington",
+        "Sample Gates",
+        "Jetpack",
+        "Rishabh Karnawat",
+        "Assembly Hall"
+      ],
+      "summary": "Walk through Sample Gates, cycle around Indiana University or take a jetpack over the Bloomington campus.",
+      "modes": [
+        "Walk",
+        "Cycle",
+        "Fly"
+      ],
+      "controls": "Choose Start and use WASD to walk toward Sample Gates.",
+      "post": "https://x.com/rishabhkio/status/2138075246913892571",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rishabhkio/status/2138075246913892571"
+      },
+      "sources": [
+        "https://x.com/rishabhkio/status/2138075246913892571"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "67419d3d8fa2",
+      "url": "https://ulowellsimulator.vercel.app/",
+      "name": "UMass Lowell Campus Simulator",
+      "maker": "HarryJ12",
+      "place": "Lowell",
+      "country": "United States",
+      "center": [
+        42.63944,
+        -71.31472
+      ],
+      "terms": [
+        "University of Massachusetts Lowell",
+        "UML",
+        "Lydon Library",
+        "Massachusetts"
+      ],
+      "summary": "Explore the University of Massachusetts Lowell campuses on foot or by bike, from East Campus to Lydon Library.",
+      "modes": [
+        "Walk",
+        "Cycle"
+      ],
+      "controls": "Choose Play and use WASD to walk.",
+      "repo": "https://github.com/HarryJ12/UMass-Lowell-Campus-Simulator",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/HarryJ12/UMass-Lowell-Campus-Simulator"
+      },
+      "sources": [
+        "https://github.com/HarryJ12/UMass-Lowell-Campus-Simulator"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "606d9f719d46",
+      "url": "https://kth-simulator.vercel.app/",
+      "name": "KTH Walk",
+      "maker": "Mihir-Bhargav",
+      "place": "Stockholm",
+      "country": "Sweden",
+      "center": [
+        59.3251,
+        18.0711
+      ],
+      "terms": [
+        "Royal Institute of Technology",
+        "Tekniska högskolan",
+        "Stockholm campus"
+      ],
+      "summary": "Walk from Tekniska högskolan station into the KTH campus and switch between snow and summer.",
+      "modes": [
+        "Walk",
+        "Cycle"
+      ],
+      "controls": "Choose Play and use WASD to walk. Drag to look around.",
+      "repo": "https://github.com/Mihir-Bhargav/KTH-simulator",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Mihir-Bhargav/KTH-simulator"
+      },
+      "sources": [
+        "https://github.com/Mihir-Bhargav/KTH-simulator"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "785aa1f6ee9e",
+      "url": "https://lite-lo.devsoc.club/",
+      "name": "BITS Goa Simulator",
+      "maker": "Devsoc-BPGC",
+      "place": "Zuarinagar",
+      "country": "India",
+      "center": [
+        15.3878,
+        73.8732
+      ],
+      "terms": [
+        "BITS Pilani",
+        "K K Birla Goa Campus",
+        "B-Dome",
+        "Goa",
+        "DevSoc"
+      ],
+      "summary": "Start at the B-Dome, cross the central lawns and cycle along the palm-lined roads of the BITS Pilani Goa campus.",
+      "modes": [
+        "Walk",
+        "Cycle"
+      ],
+      "controls": "Choose Explore campus, then use WASD to walk or the on-screen stick to move.",
+      "repo": "https://github.com/Devsoc-BPGC/bits-goa-simulator",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/Devsoc-BPGC/bits-goa-simulator"
+      },
+      "sources": [
+        "https://github.com/Devsoc-BPGC/bits-goa-simulator"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "2a8a80ce762d",
+      "url": "https://bareilly.prahladsingh.in/",
+      "name": "Bareilly 3D",
+      "maker": "PrahladWebDev",
+      "place": "Bareilly",
+      "country": "India",
+      "center": [
+        28.36667,
+        79.43056
+      ],
+      "terms": [
+        "बरेली",
+        "Uttar Pradesh",
+        "Kutubkhana",
+        "Bareilly College"
+      ],
+      "summary": "Look down over the streets of Bareilly, find Kutubkhana and Bareilly College, or follow the railway toward Kathgodam.",
+      "modes": [
+        "Map",
+        "Explore",
+        "Train"
+      ],
+      "controls": "Select Side to tilt the map.",
+      "repo": "https://github.com/PrahladWebDev/my-hometown-bareilly",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/PrahladWebDev/my-hometown-bareilly"
+      },
+      "sources": [
+        "https://github.com/PrahladWebDev/my-hometown-bareilly"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "17544f23f456",
+      "url": "https://ilopezluna.github.io/premia-de-mar/",
+      "name": "Premià de Mar 3D Atlas",
+      "maker": "ilopezluna",
+      "place": "Premià de Mar",
+      "country": "Spain",
+      "center": [
+        41.49408,
+        2.35878
+      ],
+      "terms": [
+        "Catalonia",
+        "Maresme",
+        "Marina Port Premià",
+        "Sant Cristòfol",
+        "Premia de Mar"
+      ],
+      "summary": "Explore the Catalan coast from the church of Sant Cristòfol to the marina and beaches of Premià de Mar.",
+      "modes": [
+        "Map",
+        "Explore"
+      ],
+      "controls": "Choose a landmark to move the view.",
+      "repo": "https://github.com/ilopezluna/premia-de-mar",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/ilopezluna/premia-de-mar"
+      },
+      "sources": [
+        "https://github.com/ilopezluna/premia-de-mar"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "70d39f307ac1",
+      "url": "https://emnakyz.github.io/istanbul-two-sides/",
+      "name": "Istanbul: Two Sides",
+      "maker": "emnakyz",
+      "place": "Istanbul",
+      "country": "Türkiye",
+      "center": [
+        41.0335,
+        29.0095
+      ],
+      "terms": [
+        "İstanbul",
+        "Bosphorus",
+        "Turkish",
+        "ferry",
+        "Pendik"
+      ],
+      "summary": "Start on the Pendik waterfront and explore a fictionalized Istanbul on foot, by car or by ferry in this Turkish-language game.",
+      "modes": [
+        "Drive",
+        "Walk",
+        "Sail"
+      ],
+      "controls": "Choose Yeni Oyun to start. Walk with WASD.",
+      "repo": "https://github.com/emnakyz/istanbul-two-sides",
+      "evidence": {
+        "kind": "repo",
+        "url": "https://github.com/emnakyz/istanbul-two-sides"
+      },
+      "sources": [
+        "https://github.com/emnakyz/istanbul-two-sides"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "ac82e8411cce",
+      "url": "https://karachicrimes.com/",
+      "name": "Karachi Crimes",
+      "maker": "@abdur_rehman26",
+      "place": "Karachi",
+      "country": "Pakistan",
+      "center": [
+        24.8607,
+        67.0011
+      ],
+      "terms": [
+        "Malir",
+        "Sindh",
+        "free roam"
+      ],
+      "summary": "Drive around Malir in Karachi, choose an area to explore and follow missions in a fictional crime story.",
+      "modes": [
+        "Drive",
+        "Explore"
+      ],
+      "controls": "Choose Free roam and Malir Halt. Hold W to accelerate.",
+      "post": "https://x.com/abdur_rehman26/status/2137973971253702811",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/abdur_rehman26/status/2137973971253702811"
+      },
+      "sources": [
+        "https://x.com/abdur_rehman26/status/2137973971253702811"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "19c397af12d4",
+      "url": "https://leuven1494.zenjoy.be/en",
+      "name": "Leuven 1494",
+      "maker": "@dedene",
+      "place": "Leuven",
+      "country": "Belgium",
+      "center": [
+        50.883,
+        4.7
+      ],
+      "terms": [
+        "Peter Dedene",
+        "Zenjoy",
+        "Louvain",
+        "Brabant",
+        "Flanders",
+        "Grote Markt",
+        "Vismarkt",
+        "Beguinage"
+      ],
+      "summary": "Walk through Leuven on a September market day in 1494, from the Grote Markt to the Vismarkt and the Beguinage.",
+      "modes": [
+        "Walk"
+      ],
+      "controls": "Choose To the square and use the arrow keys to walk. Drag to look around.",
+      "post": "https://x.com/dedene/status/2138008366635217299",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/dedene/status/2138008366635217299"
+      },
+      "sources": [
+        "https://x.com/dedene/status/2138008366635217299"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "6ab7a407635d",
+      "url": "https://tome-gamma-nine.vercel.app/",
+      "name": "TOME: Tenjin Grandma Defense",
+      "maker": "@korodesign",
+      "place": "Tenjin, Fukuoka",
+      "country": "Japan",
+      "center": [
+        33.5911,
+        130.3989
+      ],
+      "terms": [
+        "TOME",
+        "Tenjin grandma defense",
+        "KORO",
+        "天神",
+        "福岡",
+        "Kego Park",
+        "警固公園"
+      ],
+      "summary": "Defend the rain-soaked streets of Tenjin as a grandmother armed with a rice paddle, a needle and thread.",
+      "modes": [
+        "Fight",
+        "Explore"
+      ],
+      "contentAdvisory": "Flashing lights",
+      "controls": "Choose Start, then Play. The creator recommends Reduced flashes for players sensitive to light.",
+      "post": "https://x.com/korodesign/status/2138112187659088327",
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/korodesign/status/2138112187659088327"
+      },
+      "sources": [
+        "https://x.com/korodesign/status/2138112187659088327"
+      ],
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    }
   ],
   "featured": [
     "5a7bf1eb690e",

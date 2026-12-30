@@ -51,9 +51,52 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 247, post: 318, showcase: 46, directory: 465 });
-assert.equal(summary.total, 1076);
+assert.deepEqual(summary.byEvidence, { repo: 254, post: 330, showcase: 46, directory: 465 });
+assert.equal(summary.total, 1095);
 assert.equal(summary.openSource, 127);
+// A directory submission never grants a device pass. Check the original
+// public launch and primary creator record together, independently of views.
+{
+  const additions = [
+    ["fe11e65fe0a4", "https://nuevaromareda3d.ebarea87.workers.dev/", "https://x.com/ebarea_zgz/status/2137943561371038070"],
+    ["e425284fa80f", "https://bartsimulator.com/", null],
+    ["12eae5f42d95", "https://scheuvels.grunn.cc/", "https://x.com/Duro_NL/status/2136596299743199549"],
+    ["ec957178ccbc", "https://ktwvai.sakura.ne.jp/ekisanpo/takatsuki/", "https://x.com/AppdevBeginner/status/2135736839789277482"],
+    ["60fb23e81ce1", "https://1337-campus.benkhattab.com/", "https://x.com/mobenkhattab/status/2138028028219555927"],
+    ["60be8578b235", "https://istanbul.ofd.works/", "https://x.com/omerfrkdemiral/status/2136811900998431149"],
+    ["ad30666a92d0", "https://bighouse.gridironhqsystems.com/", "https://x.com/TheGridironHQ/status/2136301401567351294"],
+    ["5a1a40cd9805", "https://abac.auxiaoyou.com/", "https://x.com/hellotravisss/status/2137275075271516626"],
+    ["b14b4034670b", "https://spokaneintime.com/", "https://x.com/PaulTakisaki/status/2138109731084578843"],
+    ["db2878fcdcfc", "https://iubsimulator.com/", "https://x.com/rishabhkio/status/2138075246913892571"],
+    ["67419d3d8fa2", "https://ulowellsimulator.vercel.app/", null],
+    ["606d9f719d46", "https://kth-simulator.vercel.app/", null],
+    ["785aa1f6ee9e", "https://lite-lo.devsoc.club/", null],
+    ["2a8a80ce762d", "https://bareilly.prahladsingh.in/", null],
+    ["17544f23f456", "https://ilopezluna.github.io/premia-de-mar/", null],
+    ["70d39f307ac1", "https://emnakyz.github.io/istanbul-two-sides/", null],
+    ["ac82e8411cce", "https://karachicrimes.com/", "https://x.com/abdur_rehman26/status/2137973971253702811"],
+    ["19c397af12d4", "https://leuven1494.zenjoy.be/en", "https://x.com/dedene/status/2138008366635217299"],
+    ["6ab7a407635d", "https://tome-gamma-nine.vercel.app/", "https://x.com/korodesign/status/2138112187659088327"]
+  ];
+  const viewTargets = new Map(require("../scripts/x-targets.cjs")().map(w => [w.world_id, w.post_url]));
+  const knownModes = new Set(orig.filter(w => w.added < "2026-12-30").flatMap(w => w.modes));
+  for (const [id, launch, creatorPost] of additions) {
+    const matches = orig.filter(w => w.id === id);
+    assert.equal(matches.length, 1);
+    const [game] = matches;
+    assert.equal(game.url, launch);
+    assert(game.modes.every(mode => knownModes.has(mode)), game.name);
+    assert(game.country && game.place && game.center?.length === 2);
+    assert.equal(evidence(game), creatorPost ? "post" : "repo");
+    assert.equal(game.post || null, creatorPost);
+    if (creatorPost) assert.equal(viewTargets.get(id), creatorPost);
+    for (const profile of ["desktop", "touch"]) {
+      assert(!require("../src/tour-picks.js")[profile].includes(id));
+      assert(!require("../src/device-passes.js")[profile][id]);
+    }
+  }
+}
+
 const licensed = orig.find((w) => w.license);
 for (const override of [
   { maker: "" },
@@ -948,7 +991,7 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 486);
+assert.equal(geo.places.length, 496);
 assert.equal(geo.unmapped.length, 256);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
@@ -978,7 +1021,7 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "820 of 1076 worlds mapped across 486 places");
+assert.equal(elements.mapTotals.textContent, "839 of 1095 worlds mapped across 496 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
 assert.equal(elements.unplaced.textContent, "256 unmapped");
 const choosePlace = (place) =>
@@ -1096,7 +1139,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 545);
+assert.equal(latest.length, 19);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));

@@ -87,6 +87,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/catalog-night-f5fe564": false,
       "release/agent-discovery-44f1592": false,
       "release/rolling-dau-521cd10": false,
       "release/globe-header-a82291c": false,

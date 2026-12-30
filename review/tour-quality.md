@@ -1,5 +1,9 @@
 # Tab Tourist quality review
 
+## December 30 directory additions
+
+The public index now contains 1,114 worlds. The 19 additions open on the creators’ sites. In-page eligibility remains at 171 worlds, with 941 creator links and two paused destinations. Both device lists for Shuffle are unchanged.
+
 ## December 29 device review
 
 The catalog and creator list contain 1,095 destinations. Random travel includes 154 on desktop and 136 on emulated touch. Of 170 distinct shuffle destinations, 120 are available on both profiles.
