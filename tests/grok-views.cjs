@@ -141,9 +141,15 @@ test("a daily sample repeats for a second observation before rotating to cover t
   const s=initial(),seen=new Set();
   const order=t=>manifest(s,{},t).targets.slice(0,24).map(r=>r.post);
   const start=now-now%(2*day);
-  for(let i=0;i<40;i++){
+  // A 24-post sample reserves 16 for non-Shuffle, four for both devices,
+  // two for one device, and two for trending. Size the test to a full rotation.
+  const {nonplayable,shuffle,tabFriendly}=manifest(s,{},start).groups;
+  const pairs=Math.max(Math.ceil(nonplayable.tracked/16),Math.ceil(tabFriendly.tracked/4),
+    Math.ceil((shuffle.tracked-tabFriendly.tracked)/2));
+  for(let i=0;i<pairs;i++){
     const date=start+i*2*day;
     const batch=order(date);
+    assert.equal(new Set(batch).size,24);
     assert.deepEqual(batch,order(date+day));
     for(const id of batch)seen.add(id);
   }
