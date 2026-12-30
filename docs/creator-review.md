@@ -1,5 +1,29 @@
 # Creator review
 
+## December 30 real places
+
+Desktop and emulated touch intake covered 20 distinct launches, including one existing listing. The GPU review used Chrome on Apple M5 hardware. A separate tab preserves the tour return controls for each listing. No new device passes or automatic travel permissions were granted. Real Tenjin Walk kept its existing link and view count. TOME shares its setting and has a separate launch with a flashing-lights notice. The 10 new impression totals come from the supplied creator-post review. No observation times or daily gains were supplied.
+
+- [La Romareda en 3D](https://nuevaromareda3d.ebarea87.workers.dev/) by [@ebarea_zgz](https://x.com/ebarea_zgz/status/2137943561371038070), Zaragoza, Spain.
+- [BART Simulator](https://bartsimulator.com/) by [eddyzow](https://github.com/eddyzow/bartsim), San Francisco Bay Area, United States.
+- [Grunn op scheuvels](https://scheuvels.grunn.cc/) by [@Duro_NL](https://x.com/Duro_NL/status/2136596299743199549), Groningen, Netherlands.
+- [Eki-sanpo Takatsuki (駅さんぽ 高槻)](https://ktwvai.sakura.ne.jp/ekisanpo/takatsuki/) by [@AppdevBeginner](https://x.com/AppdevBeginner/status/2135736839789277482), Takatsuki, Japan.
+- [1337 Khouribga Campus](https://1337-campus.benkhattab.com/) by [@mobenkhattab](https://x.com/mobenkhattab/status/2138028028219555927), Khouribga, Morocco.
+- [Istanbul Public Transport](https://istanbul.ofd.works/) by [@omerfrkdemiral](https://x.com/omerfrkdemiral/status/2136811900998431149), Istanbul, Türkiye.
+- [The Big House: 3D Walkthrough](https://bighouse.gridironhqsystems.com/) by [@TheGridironHQ](https://x.com/TheGridironHQ/status/2136301401567351294), Ann Arbor, United States.
+- [ABAC Campus](https://abac.auxiaoyou.com/) by [@hellotravisss](https://x.com/hellotravisss/status/2137275075271516626), Bang Sao Thong, Thailand.
+- [Spokane in Time](https://spokaneintime.com/) by [@PaulTakisaki](https://x.com/PaulTakisaki/status/2138109731084578843), Spokane, United States.
+- [Indiana University Bloomington Simulator](https://iubsimulator.com/) by [@rishabhkio](https://x.com/rishabhkio/status/2138075246913892571), Bloomington, United States.
+- [UMass Lowell Campus Simulator](https://ulowellsimulator.vercel.app/) by [HarryJ12](https://github.com/HarryJ12/UMass-Lowell-Campus-Simulator), Lowell, United States.
+- [KTH Walk](https://kth-simulator.vercel.app/) by [Mihir-Bhargav](https://github.com/Mihir-Bhargav/KTH-simulator), Stockholm, Sweden.
+- [BITS Goa Simulator](https://lite-lo.devsoc.club/) by [Devsoc-BPGC](https://github.com/Devsoc-BPGC/bits-goa-simulator), Zuarinagar, India.
+- [Bareilly 3D](https://bareilly.prahladsingh.in/) by [PrahladWebDev](https://github.com/PrahladWebDev/my-hometown-bareilly), Bareilly, India.
+- [Premià de Mar 3D Atlas](https://ilopezluna.github.io/premia-de-mar/) by [ilopezluna](https://github.com/ilopezluna/premia-de-mar), Premià de Mar, Spain.
+- [Istanbul: Two Sides](https://emnakyz.github.io/istanbul-two-sides/) by [emnakyz](https://github.com/emnakyz/istanbul-two-sides), Istanbul, Türkiye.
+- [Karachi Crimes](https://karachicrimes.com/) by [@abdur_rehman26](https://x.com/abdur_rehman26/status/2137973971253702811), Karachi, Pakistan.
+- [Leuven 1494](https://leuven1494.zenjoy.be/en) by [@dedene](https://x.com/dedene/status/2138008366635217299), Leuven, Belgium.
+- [TOME: Tenjin Grandma Defense](https://tome-gamma-nine.vercel.app/) by [@korodesign](https://x.com/korodesign/status/2138112187659088327), Tenjin, Fukuoka, Japan.
+
 ## Check an incoming batch
 
 Start [Verify incoming worlds](../.github/workflows/verify-intake.yml) with the `batch` input or push `review/intake.txt` to a dedicated `intake/**` branch. A push starts checks when that file changes. Use a fresh branch or dispatch the same text again to recheck a batch. Keep submitted files out of release PRs. Only submit public links. Branch files are visible in Git history.
