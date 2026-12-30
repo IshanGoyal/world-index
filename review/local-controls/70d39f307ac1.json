@@ -1,0 +1,40 @@
+{
+  "id": "70d39f307ac1",
+  "url": "https://emnakyz.github.io/istanbul-two-sides/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "09f8ffa8d38aedcda202d220b2a442b93d9cd7aaf668ec7f33e409d44b142104",
+  "creator": "https://github.com/emnakyz/istanbul-two-sides",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1661,
+    "inputMs": 17347,
+    "ms": 19245,
+    "before": "56474f4d8b242c8228f4e685f634ceb2de3353e888b6f6a7de4eff10c499ff68",
+    "after": "737bebde57bc54479b73f1685290cd7ec99600d4e51bd05c5d6aa4b4b7ccc412",
+    "action": "Choose Yeni Oyun and hold W on the promenade.",
+    "result": "The player moved toward the palm tree and pedestrians on the Pendik waterfront.",
+    "controls": "Choose Yeni Oyun and use WASD to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1594,
+    "inputMs": 53464,
+    "ms": 57611,
+    "before": "65494792ba5f3c50c4a5ffc745581e4c16d3356c835c086027bdc486e1ebf145",
+    "after": "2a54f8d4554f362b35c977ac8d5b4e0a45b84aa12143a6b7a330184367064c8c",
+    "action": "Swipe across the scene.",
+    "result": "The camera turned away from the waterfront toward pastel buildings on the far side of the road.",
+    "controls": "Choose Yeni Oyun and swipe across the promenade to look around.",
+    "directOnly": true
+  }
+}

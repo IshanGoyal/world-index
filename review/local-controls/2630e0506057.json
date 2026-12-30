@@ -1,0 +1,38 @@
+{
+  "id": "2630e0506057",
+  "url": "https://koelner-dom-3d-tour.zhaojuovo.chatgpt.site/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "85f366812d4a5d3bbf73c426a9eaf94b95980ac0febee6495b616e588aaac8d0",
+  "creator": "https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1622,
+    "inputMs": 4436,
+    "ms": 5327,
+    "before": "e5dac67bbd31fb53061c14e345499dbba33e719eb4c7369d45368d3e8d1ffb64",
+    "after": "36419d22880e377fab27d6bf7198f3791daad895776f9a941c84c54df9bbf400",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The view shifted from the cathedral front to a side elevation, separating its towers and exposing the nave.",
+    "controls": "Drag across the scene to orbit Cologne Cathedral."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1486,
+    "inputMs": 5824,
+    "ms": 7156,
+    "before": "e1fba2d16bfb22c72aba514cd4018164fa096ec8665b42c803717b66738f633c",
+    "after": "2b4cdfd4e4df920c243e72be6ed1257b1779c81b3ffacbc403aa58ef530a1736",
+    "action": "Swipe across the scene.",
+    "result": "The view shifted from the cathedral front to a side elevation, separating its towers and exposing the nave.",
+    "controls": "Drag across the scene to orbit Cologne Cathedral."
+  }
+}

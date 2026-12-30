@@ -1,0 +1,40 @@
+{
+  "id": "cd8eef31130d",
+  "url": "https://ridehanoi.pages.dev/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "d0ff3ccb400fc4bbfb000175ddaedf995fb8c8e2fbf9b3e26f7f609709f6ddb5",
+  "creator": "https://x.com/tomnguyen_v/status/2138206455216193769",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1930,
+    "inputMs": 20402,
+    "ms": 23417,
+    "before": "0415b363947bcd25fe899a4f86c9fa9800d7f4a2c046bc94a956f870517b0bc6",
+    "after": "7ccccd9826cb9e9ba9b8b6ed2becd9034ffa37739e6df4386830ee1b6c0222fb",
+    "action": "Choose Just ride around and hold W.",
+    "result": "The bike pulled away from rest, reaching 34 km/h on Đường Thanh Niên.",
+    "controls": "Choose Just ride around. Hold W to accelerate.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1845,
+    "inputMs": 33450,
+    "ms": 35757,
+    "before": "192a2c5bc389a23885f8a57fe63079455234ca87ea461c69158669bd985783aa",
+    "after": "c93771c78c967d254504f6f2ebf8460bfc6cc321b0bd144510715688a708a3c6",
+    "action": "Choose Just ride around and hold Go.",
+    "result": "Speed rose from 0 to 28 km/h and the distance to the monument fell.",
+    "controls": "Choose Just ride around. Hold Go and steer with the left thumbstick.",
+    "directOnly": true
+  }
+}

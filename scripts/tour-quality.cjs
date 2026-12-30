@@ -1,6 +1,6 @@
 "use strict";
-// Scores guide review. A non-Arcade world enters the random tour on
-// every device with a control pass on its current approved delivery.
+// Scores guide review. A verified profile can stay direct-only while its
+// launch latency is reviewed. Neither flag transfers between devices.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const {lineup}=require("../src/player.js");
@@ -22,7 +22,7 @@ const rate=(row,device,routes)=>{
   const speed=!confirmed ? 0 : check.ms<=5000 ? 5 : check.ms<=10000 ? 3 : 1;
   // A reviewed control response does not supply an editorial opinion.
   const score=row.place===null ? null : editorial*4 + (confirmed ? 15 : 0) + speed;
-  const featured=!row.arcade && confirmed &&
+  const featured=!row.arcade && confirmed && !check.directOnly &&
     Object.hasOwn(routes[device],row.id) && routes[device][row.id]===check.route;
   return {score,featured};
 };
@@ -47,7 +47,19 @@ function select(rows) {
     for(const device of ["desktop","touch"]){
       const check=row[device];
       assert(outcomes.has(check.outcome));
-      if(check.production){
+      if(check.directOnly)assert(check.local && check.directOnly===true);
+      if(check.local){
+        const local=require("./local-controls.cjs");
+        assert(game && !game.mirrorOnly && !row.arcade && !check.production && check.run===undefined);
+        assert.equal(game.hostedUrl,row.source);
+        assert.equal(check.route,"creator");
+        assert.equal(check.outcome,"interaction-confirmed");
+        assert(local.reviewed(row.id,device,row.source,check.local));
+        const review=local.receipt(row.id);
+        assert.equal(review.checked,game.checked);
+        assert.equal(check.ms,review[device].ms);
+        assert.equal(check.directOnly,review[device].directOnly);
+      }else if(check.production){
         // A rehearsal via the public player records its own evidence. Preserve
         // the previous CI observation without representing it as the new pass.
         const proof=check.production;

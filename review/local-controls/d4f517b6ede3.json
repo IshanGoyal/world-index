@@ -1,0 +1,38 @@
+{
+  "id": "d4f517b6ede3",
+  "url": "https://tusharv01.github.io/nit-srinagar-3d/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "3e81869f2fdb5241d3c5255b22ee2a576888bf3003b6a7ae562d11da25326a52",
+  "creator": "https://x.com/tusharverma_/status/2138273242238644607",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1621,
+    "inputMs": 4242,
+    "ms": 5311,
+    "before": "331a8ac9ea6c82fed780e58ab14e061de7ddf97de7df8ccfcf44b5c1741e3f74",
+    "after": "20198b14899d3e0679c2bec2da0f88481e4fbca04914611b8af904a93d17231d",
+    "action": "Toggle the Hostels filter and drag across the map.",
+    "result": "The hostel labels disappeared and the campus rotated under the fixed controls.",
+    "controls": "Use the category filters and drag to orbit the campus."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1778,
+    "inputMs": 9135,
+    "ms": 10641,
+    "before": "cf576b796d33461556e0c297d16e07ae8e43b66de1a541a1cd25b15f056090f7",
+    "after": "3adc134f6eaa0f20acbfcddb7c0f6d9d225cea0209a77192342bca1887957841",
+    "action": "Toggle the Hostels filter and drag across the map.",
+    "result": "The hostel labels disappeared and the campus rotated under the fixed controls.",
+    "controls": "Use the category filters and drag to orbit the campus."
+  }
+}

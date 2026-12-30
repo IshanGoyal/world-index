@@ -155,7 +155,21 @@ const TourPicks = {
     "85d29b2ee48b",
     "14e9bb029f48",
     "5f58be93c141",
-    "113fcd08e927"
+    "113fcd08e927",
+    "aece2fef3ef0",
+    "d4f517b6ede3",
+    "0b64fd140b3d",
+    "4bb229b39be3",
+    "a4672603bf1b",
+    "ce5024797aeb",
+    "b9fd45fd18db",
+    "c9b5fd1392b8",
+    "2630e0506057",
+    "e557de159b6f",
+    "f6c5f1a781e5",
+    "60fb23e81ce1",
+    "60be8578b235",
+    "785aa1f6ee9e"
   ],
   "touch": [
     "91d6ec148314",
@@ -293,7 +307,16 @@ const TourPicks = {
     "85d29b2ee48b",
     "c6b3b8e1337e",
     "14e9bb029f48",
-    "5f58be93c141"
+    "5f58be93c141",
+    "d4f517b6ede3",
+    "0b64fd140b3d",
+    "c9b5fd1392b8",
+    "2630e0506057",
+    "e557de159b6f",
+    "f6c5f1a781e5",
+    "60be8578b235",
+    "db2878fcdcfc",
+    "785aa1f6ee9e"
   ],
   "arcade": [
     "78c8183ba14d",

@@ -80,7 +80,8 @@ function sfProof(a) {
 // an approval. The release still requires an explicit hosted-list entry.
 function embeddedReview(a,world) {
   const review=a.mirrorOnly?require("../review/potku-controls.json"):require("../review/embedded-controls.json");
-  const entry=a.mirrorOnly?review:review.worlds[a.id];
+  const local=require("./local-controls.cjs");
+  const entry=a.mirrorOnly?review:(local.receipt(a.id) || review.worlds[a.id]);
   const checked=entry?.checked ?? review.checked;
   if(a.mirrorOnly){
     const mirror=require("../data/creator-mirrors.json").find(m=>m.id===a.id);
@@ -95,7 +96,8 @@ function embeddedReview(a,world) {
   const first=entry[profiles[0]];
   if(!first || kind!=="interaction" || unit!=="device profiles" || value!==profiles.length ||
     date!==checked || window!=="In-page controls" ||
-    source!=="https://github.com/IshanGoyal/world-index/actions/runs/"+(first.run||review.run)+"/job/"+first.job ||
+    source!==(first.local ? local.source(a.id) :
+      "https://github.com/IshanGoyal/world-index/actions/runs/"+(first.run||review.run)+"/job/"+first.job) ||
     a.controls!==first.controls || a.touchControls!==entry.touch?.controls)return false;
   return profiles.every(device=>{
     const r=entry[device];
@@ -103,6 +105,11 @@ function embeddedReview(a,world) {
       const {before,after}=r;
       if(before?.mode!=="play" || after?.mode!=="play" || !(Math.abs(before.steer)<0.1) ||
           after.kick!==1 || !(after.steer>0.3) || !(Math.hypot(after.x-before.x,after.z-before.z)>0.4))return false;
+    }
+    if(r.local){
+      const card=require("../review/tour-quality.json").find(row=>row.id===a.id)?.[device];
+      return !a.mirrorOnly && card?.ms===r.ms && card.directOnly===r.directOnly &&
+        local.reviewed(a.id,device,a.hostedUrl,card.local);
     }
     return Number.isSafeInteger(r.job) && r.job>0 && r.colors>4 && r.ms>0 &&
       text(r.action,5) && text(r.result,8) && text(r.controls,8);

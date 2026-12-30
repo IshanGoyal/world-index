@@ -5,11 +5,11 @@ Start with the creator’s name or handle and the launch URL. Look for a public 
 | Primary evidence | Worlds | What we checked |
 | --- | ---: | --- |
 | Project repository | 254 | Match the deployment to the project through GitHub Pages, a homepage, a README or the project title and publisher. |
-| Creator post | 337 | Match the author and the project described or linked in the post. For some X links we used public copies indexed under the same status ID. |
+| Creator post | 347 | Match the author and the project described or linked in the post. For some X links we used public copies indexed under the same status ID. |
 | Creator showcase | 47 | Match the title, credited maker and launch site on an individual YC Astra Games, OpenAI Showcase or creator page. |
 | Roam Here listing | 465 | Match a checked launch against a specific revision of its public record. Show the listed byline or mark it unlisted. |
 
-We count each of the 1,103 public catalog listings once. Of the 637 listings with a primary post link, 88 also have repositories. These are credits for public projects. A handle can belong to a team, and we haven't authenticated every contributor's identity.
+We count each of the 1,113 public catalog listings once. Of the 647 listings with a primary post link, 88 also have repositories. These are credits for public projects. A handle can belong to a team, and we haven't authenticated every contributor's identity.
 
 On December 25, 2026 we reviewed 577 previously listed entries. We kept 257 and removed 320 from the current catalog. We left out unconfirmed launches, intermediate pages, missing credits, mismatched projects and entries where only a directory, repost or unconfirmed lead was available. An omission does not imply that a game is private.
 

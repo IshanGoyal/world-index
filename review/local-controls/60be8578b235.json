@@ -1,0 +1,38 @@
+{
+  "id": "60be8578b235",
+  "url": "https://istanbul.ofd.works/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "42720fcdb058449d6c222a63a7435c3856aada272df2f34a45a596d95a05924f",
+  "creator": "https://x.com/omerfrkdemiral/status/2136811900998431149",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1352,
+    "inputMs": 7371,
+    "ms": 8424,
+    "before": "d71852c4a6056be0805b72f368f99fa88b538b468a28eb80f6d707bf227470af",
+    "after": "8bfd6468683138f070d1e6d166fa9f635507f5fafbb4e81c70ea2eac3584c051",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The shoreline moved right, bringing the crossing and the opposite shore under the center of the map.",
+    "controls": "Choose Explore the map and drag across Istanbul to follow transit routes."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1232,
+    "inputMs": 6834,
+    "ms": 8452,
+    "before": "38fcba3a39470a800d70b39be4c38ee933fc8dc96369d6a3c95625412f7d4a75",
+    "after": "36a2a39121cd1cb38423832e0b0e36b835686c2cb94ba1b6b22dcc687d871cad",
+    "action": "Swipe across the scene.",
+    "result": "The shoreline moved right, bringing the crossing and the opposite shore under the center of the map.",
+    "controls": "Choose Explore the map and drag across Istanbul to follow transit routes."
+  }
+}

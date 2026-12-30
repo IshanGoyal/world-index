@@ -523,7 +523,9 @@ test("home parks the tour until a visitor chooses to play",()=>{
   assert.equal($("cityName").textContent,"San Francisco");
   assert.match($("cityRows").innerHTML,/Ride Around SF/);
   assert($("cityMetric").hidden,"no measurements loaded");
-  assert.equal($("cityRows").innerHTML.match(/data-world=/g).length,5);
+  const displayed=$("cityRows").innerHTML.split(/(?=<(?:button|a) [^>]*data-world=)/).filter(row=>row.includes("data-world="));
+  assert(displayed.length>5);
+  assert(displayed.slice(5).every(row=>row.startsWith("<button ")));
   $("dismissCity").onclick();
   assert($("cityMenu").hidden);
   $("tourView").onclick();
@@ -610,7 +612,8 @@ test("every city uses its own reviewed images and keeps unillustrated worlds as 
     picker.value=city.value;
     picker.onchange();
     const items=[...rows.innerHTML.matchAll(/<(a|button) [^>]*data-world="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];
-    assert(items.length>0 && items.length<=5,city.text);
+    assert(items.length>0,city.text);
+    assert(items.slice(5).every(([,tag])=>tag==="button"),city.text+" extra rows must play here");
     for(const [,tag,id,html] of items){
       const w=byId.get(id);
       assert(w && !seen.has(id),id);
@@ -1103,13 +1106,15 @@ test("city choices respect device checks and preserve the globe for creator link
   }
 });
 
-test("the default directory matches every world reachable by shuffle on its device",()=>{
+test("the directory includes every shuffle game and every approved direct launch for this device",()=>{
   const picks=require("../src/tour-picks.js"), passes=require("../src/device-passes.js");
   for(const device of ["desktop","touch"]){
     const {$}=shell(null,undefined,device==="touch",undefined,passes,picks);
     const listed=[...$("results").innerHTML.matchAll(/data-world="([^"]+)"/g)].map(m=>m[1]);
-    assert.equal(listed.length,picks[device].length);
-    assert.deepEqual(new Set(listed),new Set(picks[device]));
+    const expected=Object.keys(passes[device]).filter(id=>!picks.arcade.includes(id));
+    assert.equal(listed.length,expected.length);
+    assert.deepEqual(new Set(listed),new Set(expected));
+    assert(picks[device].every(id=>listed.includes(id)));
   }
 });
 

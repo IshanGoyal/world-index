@@ -1,0 +1,39 @@
+{
+  "id": "b9fd45fd18db",
+  "url": "https://venezia1495.david-aldama.workers.dev/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "013c3cfaa6d26cefe5429285063e71e6ea3b8ac6d402cbb7e53cabab4cb38ce2",
+  "creator": "https://x.com/DavidAldamaNa/status/2134855550806687877",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1928,
+    "inputMs": 11238,
+    "ms": 12807,
+    "before": "cf5189f4a75f3f21eb68187a907c1f24865bd7ef976d9398e9f9589ed6e1bdd9",
+    "after": "0355e989ae9bf2fd5395b8c09bedcd6546878c069f6fce65a29713c28e6dae4d",
+    "action": "Choose Explore freely and hold W.",
+    "result": "The viewpoint moved closer to the campanile in Piazza San Marco past two pedestrians.",
+    "controls": "Choose Explore freely and use WASD to walk."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1931,
+    "inputMs": 16528,
+    "ms": 18031,
+    "before": "428e4c53b10a7d04137c543b350fea58313343e68225073f048f607afd23d340",
+    "after": "6584474a011c21edb15628a17d1dd4d5de2c647847a7ad53d34fa2cda432f2d6",
+    "action": "Choose Explore freely and swipe across the square.",
+    "result": "The view turned across the square, bringing the arcade to the center.",
+    "controls": "Choose Explore freely and swipe across Piazza San Marco to look around.",
+    "directOnly": true
+  }
+}

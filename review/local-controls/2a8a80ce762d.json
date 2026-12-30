@@ -1,0 +1,40 @@
+{
+  "id": "2a8a80ce762d",
+  "url": "https://bareilly.prahladsingh.in/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "a1f963bc5e5de688c57beb6497596f14faa4216b7c703398dfae6a3f36a7882c",
+  "creator": "https://github.com/PrahladWebDev/my-hometown-bareilly",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1889,
+    "inputMs": 13131,
+    "ms": 14154,
+    "before": "27c746e12ff32306035b1a4f50765eecc48ab4db11ab393a55ff90573a8c9f07",
+    "after": "4e38d07f6064bc582de2fb52dc6b2c67421daff1e6948a39a6aea2fe53b3d081",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The locality labels shifted across the map and returned on the opposite drag.",
+    "controls": "Drag across the city to pan the map.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1819,
+    "inputMs": 16360,
+    "ms": 18469,
+    "before": "fd5567ef651444d24285b4b47ad8bd86a39397d58dfaa0726bffb0670f1998ca",
+    "after": "acee8da733ff81c42645499ca709cab49dc484d5a68f559b804e078f6f82d9ea",
+    "action": "Swipe across the scene.",
+    "result": "The labels shifted toward the top left and a new set of neighborhoods appeared below.",
+    "controls": "Swipe on the map to pan across Bareilly.",
+    "directOnly": true
+  }
+}

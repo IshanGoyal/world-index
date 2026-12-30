@@ -1,0 +1,24 @@
+{
+  "id": "b355451d5341",
+  "url": "https://davidhurtadoai.github.io/tu-barrio-street-racing/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "8e9d4d7b3cb07d53f38064433a2c682c957d0dc5bc269abdb880783e84992d2a",
+  "creator": "https://x.com/dhtoran/status/2132729711939768725",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1124,
+    "inputMs": 21903,
+    "ms": 23477,
+    "before": "1e131ded0bd8402e1e864e08c6130b5d791453b7f4594bf2b1840bec5f713afe",
+    "after": "2d1aaeefb4b97ac84fae990c4284f760fc816c0cf17791e44c981ae71f7e1c36",
+    "action": "Choose Correr and hold W.",
+    "result": "Speed rose from 0 to 47 km/h. The distance to the right turn fell from 63 to 53 metres.",
+    "controls": "Choose Correr. Accelerate with W and turn with A and D.",
+    "directOnly": true
+  }
+}

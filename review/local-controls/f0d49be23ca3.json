@@ -1,0 +1,40 @@
+{
+  "id": "f0d49be23ca3",
+  "url": "https://poznajwolsztyn.pages.dev/?jezyk=en",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "2d4844fbb4a054f3b676978411f67c3eba5b80e593fb3d0500f227857b43a7c1",
+  "creator": "https://x.com/patrikso493/status/2135712607604543958",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1755,
+    "inputMs": 56244,
+    "ms": 57234,
+    "before": "e6bc54602ee142bdf0c9860537fef834bfedd3e070702891b48e68e196ef8974",
+    "after": "dceedba934974f1c51ad6807d00382372708f9f70d8d0aa76c300e259c00d2ed",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The town hall came into the center of the frame. The reverse movement revealed the benches to the right.",
+    "controls": "Choose Midday. Move the mouse to look around the square.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1714,
+    "inputMs": 34345,
+    "ms": 37088,
+    "before": "f4df27dc62b746c2e83d5b2a93411526dfe84e988e0d8cf2a5469f7611d37f4c",
+    "after": "ccc60fd0e458e4ecbd8805b460ee3310feceee5f51c163cabbb376b80342fb17",
+    "action": "Swipe across the scene.",
+    "result": "The square turned to reveal parked cars along the curb. The reverse swipe returned to the tree and benches.",
+    "controls": "Choose Midday and wait for the square. Swipe on the right to look around.",
+    "directOnly": true
+  }
+}

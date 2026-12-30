@@ -49,10 +49,49 @@ const pics = Object.fromEntries(
     .map((f) => [f.slice(0, -5), fs.readFileSync("assets/" + f)]),
 );
 const { worlds: orig } = data;
+// Exact device and rotation permissions for the December 30 launches.
+const deviceReviews = {
+  "aece2fef3ef0": [["desktop"],["desktop"]],
+  "382ddf124054": [["desktop","touch"],[]],
+  "d4f517b6ede3": [["desktop","touch"],["desktop","touch"]],
+  "cd8eef31130d": [["desktop","touch"],[]],
+  "34fa81b7157e": [["desktop","touch"],[]],
+  "0b64fd140b3d": [["desktop","touch"],["desktop","touch"]],
+  "4bb229b39be3": [["desktop"],["desktop"]],
+  "a4672603bf1b": [["desktop","touch"],["desktop"]],
+  "b355451d5341": [["desktop"],[]],
+  "f0d49be23ca3": [["desktop","touch"],[]],
+  "ce5024797aeb": [["desktop"],["desktop"]],
+  "b9fd45fd18db": [["desktop","touch"],["desktop"]],
+  "a5d08545b3fb": [["desktop","touch"],[]],
+  "c9b5fd1392b8": [["desktop","touch"],["desktop","touch"]],
+  "2630e0506057": [["desktop","touch"],["desktop","touch"]],
+  "e557de159b6f": [["desktop","touch"],["desktop","touch"]],
+  "f6c5f1a781e5": [["desktop","touch"],["desktop","touch"]],
+  "c33562c1a9c8": [["desktop","touch"],["touch"]],
+  "da8ae17f9379": [["desktop","touch"],[]],
+  "fd23aec03027": [["desktop","touch"],[]],
+  "fe11e65fe0a4": [["desktop","touch"],[]],
+  "12eae5f42d95": [["desktop","touch"],[]],
+  "ec957178ccbc": [["desktop","touch"],[]],
+  "60fb23e81ce1": [["desktop","touch"],["desktop"]],
+  "60be8578b235": [["desktop","touch"],["desktop","touch"]],
+  "5a1a40cd9805": [["desktop","touch"],[]],
+  "db2878fcdcfc": [["desktop","touch"],["touch"]],
+  "67419d3d8fa2": [["desktop","touch"],[]],
+  "606d9f719d46": [["desktop","touch"],[]],
+  "785aa1f6ee9e": [["desktop","touch"],["desktop","touch"]],
+  "2a8a80ce762d": [["desktop","touch"],[]],
+  "17544f23f456": [["desktop"],[]],
+  "70d39f307ac1": [["desktop","touch"],[]],
+  "ac82e8411cce": [["desktop"],[]],
+  "19c397af12d4": [["desktop","touch"],[]]
+};
+
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 254, post: 340, showcase: 47, directory: 465 });
-assert.equal(summary.total, 1106);
+assert.deepEqual(summary.byEvidence, { repo: 254, post: 350, showcase: 47, directory: 465 });
+assert.equal(summary.total, 1116);
 assert.equal(summary.openSource, 127);
 // A directory submission never grants a device pass. Check the original
 // public launch and primary creator record together, independently of views.
@@ -91,13 +130,13 @@ assert.equal(summary.openSource, 127);
     assert.equal(game.post || null, creatorPost);
     if (creatorPost) assert.equal(viewTargets.get(id), creatorPost);
     for (const profile of ["desktop", "touch"]) {
-      assert(!require("../src/tour-picks.js")[profile].includes(id));
-      assert(!require("../src/device-passes.js")[profile][id]);
+      const [approved,automatic]=deviceReviews[id] || [[],[]];
+      assert.equal(require("../src/tour-picks.js")[profile].includes(id),automatic.includes(profile));
+      assert.equal(require("../src/device-passes.js")[profile][id],approved.includes(profile) ? "creator" : undefined);
     }
   }
 }
 
-// These directory additions have no player or device permissions.
 for (const [id, launch, post] of [
   ["0b64fd140b3d","https://jongno-walk.kimtammi.chatgpt.site/","https://x.com/tammixxxxx/status/2132064577164853659"],
   ["4bb229b39be3","https://vancouver.webly.site","https://x.com/tokifyi/status/2120020272153764172"],
@@ -109,7 +148,17 @@ for (const [id, launch, post] of [
   ["b9fd45fd18db","https://venezia1495.david-aldama.workers.dev/","https://x.com/DavidAldamaNa/status/2134855550806687877"],
   ["c3d1798965c1","https://opencities.dev/fengyuan",null],
   ["4268e35e14bc","https://playthe6ix.com/","https://x.com/rami__maalouf/status/2137945323712516116"],
-  ["a5d08545b3fb","https://jstoppa.com/chongqing/","https://x.com/juanstoppa/status/2137927119439011902"]
+  ["a5d08545b3fb","https://jstoppa.com/chongqing/","https://x.com/juanstoppa/status/2137927119439011902"],
+  ["08c52881ed72","https://iompar.fyi/3d/pearse","https://x.com/ciaran_lee/status/2138310814041768210"],
+  ["2f3db4bfdd01","https://voo-lisboa.pages.dev/","https://x.com/jmiehau/status/2138187801703411808"],
+  ["f08db9b1ab8b","https://meshy.land/games/pvg24","https://x.com/andrewsun74/status/2138170721381847351"],
+  ["aece2fef3ef0","https://minna-rail-solo.cocoa-fern-2679.chatgpt.site/","https://x.com/doparity/status/2138215052163633330"],
+  ["382ddf124054","https://aryamangodara.github.io/porta-nigra-driving-simulator/","https://x.com/GodaraAryaman/status/2138302826254377119"],
+  ["d4f517b6ede3","https://tusharv01.github.io/nit-srinagar-3d/","https://x.com/tusharverma_/status/2138273242238644607"],
+  ["cd8eef31130d","https://ridehanoi.pages.dev/","https://x.com/tomnguyen_v/status/2138206455216193769"],
+  ["34fa81b7157e","https://aroundvizag.click/","https://x.com/imnitishk/status/2138195186161439115"],
+  ["da8ae17f9379","https://iuchampion.iucat.net/my-hometown/stroll","https://x.com/shihchiehlee/status/2138227206304448866"],
+  ["fd23aec03027","https://thebeat.dev/arcade/madride/play.html","https://x.com/agrande/status/2138311657692733625"]
 ]) {
   const w = orig.find(w => w.id === id);
   assert.equal(w.url, launch);
@@ -117,8 +166,9 @@ for (const [id, launch, post] of [
   assert.equal(w.post || null, post);
   assert.equal(evidence(w), post ? "post" : "showcase");
   for (const device of ["desktop","touch"]) {
-    assert(!require("../src/tour-picks.js")[device].includes(id));
-    assert(!require("../src/device-passes.js")[device][id]);
+    const [approved,automatic]=deviceReviews[id] || [[],[]];
+    assert.equal(require("../src/tour-picks.js")[device].includes(id),automatic.includes(device));
+    assert.equal(require("../src/device-passes.js")[device][id],approved.includes(device) ? "creator" : undefined);
   }
 }
 
@@ -332,7 +382,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 270,
+  phone: 298,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -1016,7 +1066,7 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 499);
+assert.equal(geo.places.length, 503);
 assert.equal(geo.unmapped.length, 256);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
@@ -1046,7 +1096,7 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "850 of 1106 worlds mapped across 499 places");
+assert.equal(elements.mapTotals.textContent, "860 of 1116 worlds mapped across 503 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
 assert.equal(elements.unplaced.textContent, "256 unmapped");
 const choosePlace = (place) =>
@@ -1164,7 +1214,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 22);
+assert.equal(latest.length, 32);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1309,7 +1359,7 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     assert(!picks[profile].includes(ravine.id));
     assert(!passes[profile][ravine.id]);
   }
-  for (const [id, profiles, creatorPosts] of [
+  for (const [id, profiles, creatorPosts, verified=profiles] of [
     ["e1aa32ca10ed",["desktop","touch"]],
     ["e47ebf8f04ed",[]],
     ["50b9a7c1a680",["desktop","touch"]],
@@ -1381,7 +1431,7 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     ["1273fdf59bda",["desktop"]],
     ["10cdd70d9550",["desktop"]],
     ["d06d4ce433ac",["desktop"]],
-    ["c33562c1a9c8",["touch"]],
+    ["c33562c1a9c8",["touch"],undefined,["desktop","touch"]],
     ["3290afd0958f",["desktop","touch"]],
     ["1d1260b9b2aa",["desktop","touch"]],
     ["06224794d90c",["desktop","touch"]],
@@ -1462,7 +1512,7 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     assert.equal(launches.some(w => w.id === id && w.hostedUrl === item.url), profiles.length > 0);
     for (const device of ["desktop","touch"]) {
       assert.equal(picks[device].includes(id), profiles.includes(device));
-      assert.equal(passes[device][id] === "creator", profiles.includes(device));
+      assert.equal(passes[device][id] === "creator", verified.includes(device));
     }
   }
 }
