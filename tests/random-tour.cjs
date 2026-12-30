@@ -524,7 +524,9 @@ test("home parks the tour until a visitor chooses to play",()=>{
   assert.equal($("cityName").textContent,"San Francisco");
   assert.match($("cityRows").innerHTML,/Ride Around SF/);
   assert($("cityMetric").hidden,"no measurements loaded");
-  assert.equal($("cityRows").innerHTML.match(/data-world=/g).length,5);
+  const displayed=$("cityRows").innerHTML.split(/(?=<(?:button|a) [^>]*data-world=)/).filter(row=>row.includes("data-world="));
+  assert(displayed.length>5);
+  assert(displayed.slice(5).every(row=>row.startsWith("<button ")));
   $("dismissCity").onclick();
   assert($("cityMenu").hidden);
   $("tourView").onclick();
@@ -611,7 +613,8 @@ test("every city uses its own reviewed images and keeps unillustrated worlds as 
     picker.value=city.value;
     picker.onchange();
     const items=[...rows.innerHTML.matchAll(/<(a|button) [^>]*data-world="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];
-    assert(items.length>0 && items.length<=5,city.text);
+    assert(items.length>0,city.text);
+    assert(items.slice(5).every(([,tag])=>tag==="button"),city.text+" extra rows must play here");
     for(const [,tag,id,html] of items){
       const w=byId.get(id);
       assert(w && !seen.has(id),id);
@@ -1120,7 +1123,7 @@ test("List and Built with use the full published index on both devices",()=>{
     assert.deepEqual(ids(),all);
     const local=[...$("results").innerHTML.matchAll(/<button [^>]*data-world="([^"]+)"/g)].map(m=>m[1]);
     assert(picks[device].every(id=>local.includes(id)));
-    assert(local.every(id=>passes[device][id]));
+    assert.deepEqual(local.sort(),Object.keys(passes[device]).filter(id=>!picks.arcade.includes(id)).sort());
     assert.equal(+$("playHereCount").textContent,local.length);
     assert.equal(+$("randomCount").textContent,picks[device].length);
     $("model").onclick();

@@ -1,0 +1,39 @@
+{
+  "id": "60fb23e81ce1",
+  "url": "https://1337-campus.benkhattab.com/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "7ebc8c602796a4d20690bae3ccb4d9a79816507281345a4b04eb4c59e257d534",
+  "creator": "https://x.com/mobenkhattab/status/2138028028219555927",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1643,
+    "inputMs": 10869,
+    "ms": 12808,
+    "before": "2416dc822ba229b34b3beb76e9a907a861e18f5dec8f0720285eeb4f0ff6b91b",
+    "after": "817f3acdca1c5b0152de4ca52a5c3b669a697b521abc95987bb093485ee90471",
+    "action": "Choose Start walking and hold W.",
+    "result": "The fountain moved into the foreground as the player advanced toward the campus building.",
+    "controls": "Choose Start walking and use WASD to walk."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1725,
+    "inputMs": 17906,
+    "ms": 19533,
+    "before": "19ec004de0cfa870253bfb969ee0d194629b134bf44b9d2a833ed7905b441b8d",
+    "after": "71e9e987e53a14d54d6624ab15dd3c17d2f59865d2061379fe45bed0db9ca729",
+    "action": "Swipe across the scene.",
+    "result": "The camera turned right from the central fountain toward the other pool and the row of trees.",
+    "controls": "Choose Start walking. Swipe to look around and move with the left stick.",
+    "directOnly": true
+  }
+}

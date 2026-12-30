@@ -1,0 +1,40 @@
+{
+  "id": "5a1a40cd9805",
+  "url": "https://abac.auxiaoyou.com/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "f5ed39fcf73ebae28219ffc6978716395fb18c6a68db693d32a251f6f9534779",
+  "creator": "https://x.com/hellotravisss/status/2137275075271516626",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1992,
+    "inputMs": 20434,
+    "ms": 22867,
+    "before": "1c485aebc461b109fa4c22b5ed9e638b4c21028a14ddfcde486979c07a6163e4",
+    "after": "db53ec80bb04d2c6af458bbbe6c13fbc42528566821adefb5540274e97ae55d4",
+    "action": "Choose Start and hold W.",
+    "result": "The avatar walked from the paved path across the grass toward the main building.",
+    "controls": "Choose Start and use WASD to walk across the campus.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1918,
+    "inputMs": 20103,
+    "ms": 22000,
+    "before": "482515dc99ceaa3b01429d939857df3552c7ba579bdcc7322133d6b2e945e60f",
+    "after": "8cd4f9be8769518acfdf2114b9816627ac59b057bc275ec4c763fed79d49944e",
+    "action": "Swipe across the scene.",
+    "result": "The camera pivoted from the front of the building toward the palms and colonnade.",
+    "controls": "Choose Start, then swipe across the courtyard to look around.",
+    "directOnly": true
+  }
+}

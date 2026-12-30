@@ -733,3 +733,40 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## December 30 control review
+
+- [Everyone's Railway Plan](https://minna-rail-solo.cocoa-fern-2679.chatgpt.site/) by @doparity. Local gameplay capture, 2026-12-30.
+- [Porta Nigra Drive](https://aryamangodara.github.io/porta-nigra-driving-simulator/) by @GodaraAryaman. Local gameplay capture, 2026-12-30.
+- [NIT Srinagar 3D](https://tusharv01.github.io/nit-srinagar-3d/) by @tusharverma_. Local gameplay capture, 2026-12-30.
+- [Ride Hanoi](https://ridehanoi.pages.dev/) by @tomnguyen_v. Local gameplay capture, 2026-12-30.
+- [Vizag Ride](https://aroundvizag.click/) by @imnitishk. Local gameplay capture, 2026-12-30.
+- [Jongno Through Time](https://jongno-walk.kimtammi.chatgpt.site/) by @tammixxxxx. Local gameplay capture, 2026-12-30.
+- [Vancouver From Above](https://vancouver.webly.site) by @tokifyi. Local gameplay capture, 2026-12-30.
+- [Karachi Zabardast](https://karachi-zabardast.hi-740.workers.dev/) by @mustafahoda. Local gameplay capture, 2026-12-30.
+- [Tu Barrio Street Racing](https://davidhurtadoai.github.io/tu-barrio-street-racing/) by @dhtoran. Local gameplay capture, 2026-12-30.
+- [Discover Wolsztyn](https://poznajwolsztyn.pages.dev/?jezyk=en) by @patrikso493. Local gameplay capture, 2026-12-30.
+- [Margalla Descent](https://margalla-descent-pink.vercel.app) by @MUmairMustafa. Local gameplay capture, 2026-12-30.
+- [Venice 1495](https://venezia1495.david-aldama.workers.dev/) by @DavidAldamaNa. Local gameplay capture, 2026-12-30.
+- [Chongqing in 3D](https://jstoppa.com/chongqing/) by @juanstoppa. Local gameplay capture, 2026-12-30.
+- [Bay Rum: The Narrows](https://bay-rum.diamond.vybloop.app/) by Diamond Bishop. Local gameplay capture, 2026-12-29.
+- [Cologne Cathedral 3D Tour](https://koelner-dom-3d-tour.zhaojuovo.chatgpt.site/) by Ju Zhao. Local gameplay capture, 2026-12-30.
+- [Christmas in New York](https://christmas-walk-manhattan.vercel.app/) by Lokesh Raju. Local gameplay capture, 2026-12-30.
+- [Old London Bridge 1600](https://old-london-bridge-1600.denis-shiryaev.chatgpt.site/) by literallydenis. Local gameplay capture, 2026-12-29.
+- [Old Kaohsiung](https://iuchampion.iucat.net/my-hometown/stroll) by @shihchiehlee. Local gameplay capture, 2026-12-30.
+- [MadRide](https://thebeat.dev/arcade/madride/play.html) by @agrande. Local gameplay capture, 2026-12-30.
+- [La Romareda en 3D](https://nuevaromareda3d.ebarea87.workers.dev/) by @ebarea_zgz. Local gameplay capture, 2026-12-30.
+- [Grunn op scheuvels](https://scheuvels.grunn.cc/) by @Duro_NL. Local gameplay capture, 2026-12-30.
+- [Eki-sanpo Takatsuki (駅さんぽ 高槻)](https://ktwvai.sakura.ne.jp/ekisanpo/takatsuki/) by @AppdevBeginner. Local gameplay capture, 2026-12-30.
+- [1337 Khouribga Campus](https://1337-campus.benkhattab.com/) by @mobenkhattab. Local gameplay capture, 2026-12-30.
+- [Istanbul Public Transport](https://istanbul.ofd.works/) by @omerfrkdemiral. Local gameplay capture, 2026-12-30.
+- [ABAC Campus](https://abac.auxiaoyou.com/) by @hellotravisss. Local gameplay capture, 2026-12-30.
+- [Indiana University Bloomington Simulator](https://iubsimulator.com/) by @rishabhkio. Local gameplay capture, 2026-12-30.
+- [UMass Lowell Campus Simulator](https://ulowellsimulator.vercel.app/) by HarryJ12. Local gameplay capture, 2026-12-30.
+- [KTH Walk](https://kth-simulator.vercel.app/) by Mihir-Bhargav. Local gameplay capture, 2026-12-30.
+- [BITS Goa Simulator](https://lite-lo.devsoc.club/) by Devsoc-BPGC. Local gameplay capture, 2026-12-30.
+- [Bareilly 3D](https://bareilly.prahladsingh.in/) by PrahladWebDev. Local gameplay capture, 2026-12-30.
+- [Premià de Mar 3D Atlas](https://ilopezluna.github.io/premia-de-mar/) by ilopezluna. Local gameplay capture, 2026-12-30.
+- [Istanbul: Two Sides](https://emnakyz.github.io/istanbul-two-sides/) by emnakyz. Local gameplay capture, 2026-12-30.
+- [Karachi Crimes](https://karachicrimes.com/) by @abdur_rehman26. Local gameplay capture, 2026-12-30.
+- [Leuven 1494](https://leuven1494.zenjoy.be/en) by @dedene. Local gameplay capture, 2026-12-30.

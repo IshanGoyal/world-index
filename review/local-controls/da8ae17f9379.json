@@ -1,0 +1,40 @@
+{
+  "id": "da8ae17f9379",
+  "url": "https://iuchampion.iucat.net/my-hometown/stroll",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "36d78fb8174c2d0ccbd6a3b6eaf4fc5543d4a86239c11087219933bedc20abfc",
+  "creator": "https://x.com/shihchiehlee/status/2138227206304448866",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2083,
+    "inputMs": 63686,
+    "ms": 67176,
+    "before": "f91e5b97d165e06931b6fb7dcc83bd73950519feeaf664f70dfd80353240ddce",
+    "after": "07c3c23bffee445e800c92d1e06c9dd8ed156410a688e35e4fc0f69bfdc81a99",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The view swept from the front of the red building to the courtyard and back.",
+    "controls": "Drag across the street to look around.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2041,
+    "inputMs": 52403,
+    "ms": 53727,
+    "before": "c8bee680b370feae171a6c3100d5b811bc30b675216f70bd6f0202b8d076ec63",
+    "after": "75beafa61747c6b1819b7cd3946513b48450c8dcf6cf4e5db47ce6db1b92f719",
+    "action": "Swipe across the scene.",
+    "result": "The camera moved across the courtyard to the side of the red buildings.",
+    "controls": "Start the walk. Swipe on the right to look around and move with the left stick.",
+    "directOnly": true
+  }
+}

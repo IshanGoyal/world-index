@@ -1,0 +1,40 @@
+{
+  "id": "a5d08545b3fb",
+  "url": "https://jstoppa.com/chongqing/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "e1dc45e9b8567c38190797364a05471904f77ab0076b160783936ced61ded067",
+  "creator": "https://x.com/juanstoppa/status/2137927119439011902",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1587,
+    "inputMs": 30368,
+    "ms": 42049,
+    "before": "a976eb2dc447f1dc47fd0885157956ac31f5bbda5b640f94ba43aba46c3aa846",
+    "after": "3085966f02653217f65b8f2e2ad0975488462ad8f928a23868b5c58e9de28cb9",
+    "action": "Start the tour, pause and select Night. Drag the view.",
+    "result": "The paused skyline changed from daylight to illuminated towers and the waterfront shifted across the screen.",
+    "controls": "Start the tour. Pause, choose Night and drag the skyline.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1455,
+    "inputMs": 47590,
+    "ms": 51661,
+    "before": "42e8026cb8be9ce1834b0ece08ac49899e5a2935c792a081c66e0192747d3c9e",
+    "after": "d6823895c6d9de780db091d6fc836cd1f9ce9d14773d8d5a831893646dcb923e",
+    "action": "Start the tour, pause and select Night. Drag the view.",
+    "result": "The paused skyline changed from daylight to illuminated towers and the waterfront shifted across the screen.",
+    "controls": "Start the tour and pause. Open Menu, select Night, close Menu and swipe the skyline.",
+    "directOnly": true
+  }
+}

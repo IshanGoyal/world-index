@@ -756,12 +756,53 @@ test("only the selected local transfer is reused, with no speculative frame",asy
 });
 
 
+test("a later device review cannot advance renewal for an earlier device",()=>{
+  const {reviewDate}=require("../scripts/local-controls.cjs");
+  const earlier={checked:"2026-12-29"}, later={checked:"2026-12-30"};
+  assert.equal(reviewDate({desktop:later,touch:earlier}),earlier.checked);
+  assert.equal(reviewDate({desktop:earlier,touch:later}),earlier.checked);
+  assert.equal(reviewDate({touch:later}),later.checked);
+  assert.equal(reviewDate({desktop:earlier,touch:{checked:"2026-11-31"}}),undefined);
+});
+
+test("local controls match creator identity, device, launch and the reviewed instructions",()=>{
+  const local=require("../scripts/local-controls.cjs");
+  const checks=require("../data/interaction-checks.json");
+  const passes=require("../src/device-passes.js");
+  const picks=require("../src/tour-picks.js");
+  for(const file of fs.readdirSync(require("node:path").join(__dirname,"../review/local-controls"))){
+    assert.match(file,/^[a-f0-9]{12}\.json$/);
+    const id=file.slice(0,12), record=local.receipt(id);
+    const game=approvals.find(a=>a.id===id);
+    assert(game && !game.mirrorOnly);
+    assert.equal(record.url,game.hostedUrl);
+    assert.equal(record.creator,game.creatorSource);
+    assert.equal(record.subject,subject(game));
+    assert.equal(record.checked,game.checked);
+    assert.equal(game.controls,(record.desktop||record.touch).controls);
+    assert.equal(game.touchControls,record.touch?.controls);
+    const profiles=["desktop","touch"].filter(d=>record[d]);
+    assert.deepEqual(checks.find(r=>r.id===id).devices,profiles);
+    for(const d of profiles){
+      const r=record[d];
+      assert.equal(passes[d][id],"creator");
+      if(!r.local){
+        assert.deepEqual(r,require("../review/embedded-controls.json").worlds[id][d]);
+        continue;
+      }
+      assert(local.reviewed(id,d,game.hostedUrl,local.digest(JSON.stringify(r))));
+      if(r.directOnly || game.proof.provider==="X")assert(!picks[d].includes(id));
+    }
+  }
+});
+
 test("in-page receipts are tied to a reviewed identity, device, source and controls",()=>{
   const reviews=require("../review/embedded-controls.json");
   const matches=approvals.filter(a=>a.proof.provider==="Tab Tourist");
   assert(matches.length);
   for(const game of matches){
-    const receipt=game.mirrorOnly?require("../review/potku-controls.json"):reviews.worlds[game.id];
+    const local=require("../scripts/local-controls.cjs");
+    const receipt=game.mirrorOnly?require("../review/potku-controls.json"):(local.receipt(game.id)||reviews.worlds[game.id]);
     assert(receipt);
     assert.equal(game.checked,receipt.checked ?? reviews.checked);
     assert.equal(game.proof.date,game.checked);
@@ -775,7 +816,14 @@ test("in-page receipts are tied to a reviewed identity, device, source and contr
     }else assert.deepEqual(checks.devices,devices);
     for(const device of devices){
       const card=require("../review/tour-quality.json").find(w=>w.id===game.id)[device];
-      assert.equal(card.run,game.mirrorOnly?receipt.run:receipt[device].run||reviews.run);
+      if(receipt[device].local){
+        assert.equal(card.run,undefined);
+        assert(local.reviewed(game.id,device,game.hostedUrl,card.local));
+        assert(!local.reviewed(game.id,device,game.hostedUrl+"?different",card.local));
+        assert(!local.reviewed(game.id,device,game.hostedUrl,"0".repeat(64)));
+        assert(!local.reviewed(game.id,device==="touch"?"desktop":"touch",game.hostedUrl,card.local));
+        assert.throws(()=>checkEntry({...game,proof:{...game.proof,source:local.source("aaaaaaaaaaaa")}}));
+      } else assert.equal(card.run,game.mirrorOnly?receipt.run:receipt[device].run||reviews.run);
       assert.equal(card.route,game.mirrorOnly?"mirror":"creator");
       if(game.mirrorOnly){
         const report=require("../data/device-checks.json")[device].find(r=>r.id===game.id);

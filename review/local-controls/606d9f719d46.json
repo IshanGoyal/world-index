@@ -1,0 +1,40 @@
+{
+  "id": "606d9f719d46",
+  "url": "https://kth-simulator.vercel.app/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "8320f10ef069656dc3882957376e81e882dad565d8f7f5185468e9a6dfc9bece",
+  "creator": "https://github.com/Mihir-Bhargav/KTH-simulator",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1777,
+    "inputMs": 33022,
+    "ms": 35045,
+    "before": "9a9b26eb4b169f179bd641da2f449928da6e5c531839fb88fa49864ed90d6b15",
+    "after": "316d247bf703ec49f3b600ba090d980f1d91dcbd256444d91cf32a88fee89e19",
+    "action": "Choose Play and hold W.",
+    "result": "The walker went through the doors of the green glass station entrance.",
+    "controls": "Choose Play and move with WASD.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1802,
+    "inputMs": 50776,
+    "ms": 52151,
+    "before": "b0f928a5c7c0e2536b04eb374305b6cd9967886b089dcb6c04adcbb1c7382e47",
+    "after": "8be0b1274f7179f597adf111809a6916a860ed6fb960d26cae1472b04b879e43",
+    "action": "Swipe across the scene.",
+    "result": "The station slid left to reveal the side street and returned to the center on the return swipe.",
+    "controls": "Choose Play and swipe to turn the view.",
+    "directOnly": true
+  }
+}

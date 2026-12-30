@@ -1,0 +1,38 @@
+{
+  "id": "785aa1f6ee9e",
+  "url": "https://lite-lo.devsoc.club/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "91820e1951579a58ecf75e6826cddaea2014b9defa63a7a946addbbef64ed70e",
+  "creator": "https://github.com/Devsoc-BPGC/bits-goa-simulator",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1721,
+    "inputMs": 8148,
+    "ms": 10029,
+    "before": "712647c68b0c4041a3ef3fd19515ef4bde5d62c396f68be33f4f2d0fb50baa29",
+    "after": "b96c9d51fb3728ec87a15ba19c1db85ce41507ff3d9c3d4ab4a3dc0c31a1d339",
+    "action": "Select Explore campus and hold W.",
+    "result": "The avatar advanced across the paving toward the central entrance to B-Dome.",
+    "controls": "Choose Explore campus and use WASD to walk."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1738,
+    "inputMs": 6383,
+    "ms": 7777,
+    "before": "ebb05d735fdc2594f24aa1090f89f7457a40c6501019ab8d927e15ac27301d65",
+    "after": "cee09f0474ad5b06bf2ed67178461d7e13ef426d6e5db330bc186ce7225abc0c",
+    "action": "Swipe across the scene.",
+    "result": "The view turned toward a palm tree and pedestrians on the right and returned to the central entrance on the reverse swipe.",
+    "controls": "Choose Explore campus and swipe to look around."
+  }
+}

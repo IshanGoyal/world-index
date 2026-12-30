@@ -1,0 +1,38 @@
+{
+  "id": "0b64fd140b3d",
+  "url": "https://jongno-walk.kimtammi.chatgpt.site/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "2bfa67e0cde15db5a8a227279f6ba416c163d3e44ae9f4098a382a970705e65c",
+  "creator": "https://x.com/tammixxxxx/status/2132064577164853659",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1977,
+    "inputMs": 8313,
+    "ms": 10249,
+    "before": "b61d4229b82b56d299ef4086314c7b631d59b3f335570ee00fd5b813d98a11ca",
+    "after": "67f2e6aea767d571b5d7840b9de7a5135370f482872123800d8c5da8770d272e",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The shopfront turned out of view, bringing the trees and opposite buildings into the center.",
+    "controls": "Drag across the street to turn the view."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1993,
+    "inputMs": 8023,
+    "ms": 9699,
+    "before": "d1e14fe682c6a0b56ad28250bb677deb285903bd370eb7dcda6a1121f14130e1",
+    "after": "83af29b4f37b87efbc89c27466be559f26a761b2d44d9ebda79ec365792fedbd",
+    "action": "Swipe across the scene.",
+    "result": "The shopfront turned out of view, bringing the trees and opposite buildings into the center.",
+    "controls": "Drag across the street to turn the view."
+  }
+}

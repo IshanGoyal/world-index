@@ -1,0 +1,39 @@
+{
+  "id": "db2878fcdcfc",
+  "url": "https://iubsimulator.com/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "73b96f4ab01bf1b1bda2dd7dd14936d1e4a9485687f9391092200934b9fe15d6",
+  "creator": "https://x.com/rishabhkio/status/2138075246913892571",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1620,
+    "inputMs": 13715,
+    "ms": 17891,
+    "before": "21106cace1af324cad3fedfca11659dc47b449678c778794addc466afda4a3f8",
+    "after": "04f59b4bfe2e56bb3455148ecabba24c2784a18fadd6b86c3b6f82e5c389b7ee",
+    "action": "Choose Start and hold W.",
+    "result": "The walker crossed the curb toward Sample Gates and the gate towers grew larger.",
+    "controls": "Choose Start and hold W to walk toward Sample Gates.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1425,
+    "inputMs": 8841,
+    "ms": 10266,
+    "before": "e119feba0e8bf036c84874b759366c28218055e7488099731e0d6b00b20bb902",
+    "after": "864e1679a4ca199e441a4ed10d66c498c15b895fca78e47051599cd774bf0014",
+    "action": "Swipe across the street by Sample Gates and reverse the gesture.",
+    "result": "The walker moved from North Indiana Avenue to South Indiana Avenue, then turned back toward the gates.",
+    "controls": "Drag a thumb to walk and use a second finger to look around."
+  }
+}

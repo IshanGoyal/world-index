@@ -1,5 +1,56 @@
 # Tab Tourist quality review
 
+## December 30 in-page review
+
+The index contains 1,135 worlds. 205 support in-page play on at least one device, 928 open on the creator’s site and two are temporarily unavailable.
+
+The December 30 review cleared 191 desktop games and 164 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
+
+Each local receipt identifies the creator and exact launch, the reviewed device, the action, the visible result and the hashes of the two captures. The player checks the review date, identity, launch and device before admission. Timings include deliberate waits and capture overhead. A direct-only control pass leaves the game out of automatic rotation on that device. Previous CI evidence remains attached to the device it tested.
+
+| World | In-page | Shuffle |
+| --- | --- | --- |
+| Iompar 3D | Creator site | — |
+| [Everyone's Railway Plan](local-controls/aece2fef3ef0.json) | Desktop | Desktop |
+| Lisboa, Fly over Lisbon | Creator site | — |
+| From Here to Everywhere | Creator site | — |
+| [Porta Nigra Drive](local-controls/382ddf124054.json) | Both | — |
+| [NIT Srinagar 3D](local-controls/d4f517b6ede3.json) | Both | Both |
+| [Ride Hanoi](local-controls/cd8eef31130d.json) | Both | — |
+| [Vizag Ride](local-controls/34fa81b7157e.json) | Both | — |
+| [Jongno Through Time](local-controls/0b64fd140b3d.json) | Both | Both |
+| [Vancouver From Above](local-controls/4bb229b39be3.json) | Desktop | Desktop |
+| [Karachi Zabardast](local-controls/a4672603bf1b.json) | Both | Desktop |
+| [Tu Barrio Street Racing](local-controls/b355451d5341.json) | Desktop | — |
+| [Discover Wolsztyn](local-controls/f0d49be23ca3.json) | Both | — |
+| [Margalla Descent](local-controls/ce5024797aeb.json) | Desktop | Desktop |
+| [Venice 1495](local-controls/b9fd45fd18db.json) | Both | Desktop |
+| [Chongqing in 3D](local-controls/a5d08545b3fb.json) | Both | — |
+| [Bay Rum: The Narrows](local-controls/c9b5fd1392b8.json) | Both | Both |
+| [Cologne Cathedral 3D Tour](local-controls/2630e0506057.json) | Both | Both |
+| [Christmas in New York](local-controls/e557de159b6f.json) | Both | Both |
+| [Old London Bridge 1600](local-controls/f6c5f1a781e5.json) | Both | Both |
+| [Roadster](local-controls/c33562c1a9c8.json) | Both | Touch |
+| [Old Kaohsiung](local-controls/da8ae17f9379.json) | Both | — |
+| [MadRide](local-controls/fd23aec03027.json) | Both | — |
+| [La Romareda en 3D](local-controls/fe11e65fe0a4.json) | Both | — |
+| [Grunn op scheuvels](local-controls/12eae5f42d95.json) | Both | — |
+| [Eki-sanpo Takatsuki (駅さんぽ 高槻)](local-controls/ec957178ccbc.json) | Both | — |
+| [1337 Khouribga Campus](local-controls/60fb23e81ce1.json) | Both | Desktop |
+| [Istanbul Public Transport](local-controls/60be8578b235.json) | Both | Both |
+| [ABAC Campus](local-controls/5a1a40cd9805.json) | Both | — |
+| [Indiana University Bloomington Simulator](local-controls/db2878fcdcfc.json) | Both | Touch |
+| [UMass Lowell Campus Simulator](local-controls/67419d3d8fa2.json) | Both | — |
+| [KTH Walk](local-controls/606d9f719d46.json) | Both | — |
+| [BITS Goa Simulator](local-controls/785aa1f6ee9e.json) | Both | Both |
+| [Bareilly 3D](local-controls/2a8a80ce762d.json) | Both | — |
+| [Premià de Mar 3D Atlas](local-controls/17544f23f456.json) | Desktop | — |
+| [Istanbul: Two Sides](local-controls/70d39f307ac1.json) | Both | — |
+| [Karachi Crimes](local-controls/ac82e8411cce.json) | Desktop | — |
+| [Leuven 1494](local-controls/19c397af12d4.json) | Both | — |
+
+The desktop checks used Chrome on an Apple M5. Touch checks used a landscape viewport and emulated touch events. They do not establish performance on a physical phone.
+
 ## December 30 directory additions
 
 The public index now contains 1,114 worlds. The 19 additions open on the creators’ sites. In-page eligibility remains at 171 worlds, with 941 creator links and two paused destinations. Both device lists for Shuffle are unchanged.

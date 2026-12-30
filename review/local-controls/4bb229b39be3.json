@@ -1,0 +1,23 @@
+{
+  "id": "4bb229b39be3",
+  "url": "https://vancouver.webly.site",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "98239ce6ef9c5e126668dc6f76e4bfc8f396f79857908d67b88df49d1d831736",
+  "creator": "https://x.com/tokifyi/status/2120020272153764172",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1783,
+    "inputMs": 9370,
+    "ms": 10115,
+    "before": "beeab5fe8a1d3009c6e83619b5e815ed38578aeab1bc6ae7810652011940534a",
+    "after": "1b5f9864867e24a3b1d160713d7e8903b5234cc1d31eb62bac3698f8e168d9a7",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The camera turned over the inlet and mountains. Reversing the drag returned downtown Vancouver to the center.",
+    "controls": "Choose Fly and drag to turn the aerial view."
+  }
+}

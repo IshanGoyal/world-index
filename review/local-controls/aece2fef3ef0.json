@@ -1,0 +1,23 @@
+{
+  "id": "aece2fef3ef0",
+  "url": "https://minna-rail-solo.cocoa-fern-2679.chatgpt.site/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "1d49c165ba2ec1e394ff1e3b8643ec0025ae2e7a7137fcc5a5f1bebf2cb34bf0",
+  "creator": "https://x.com/doparity/status/2138215052163633330",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1706,
+    "inputMs": 6741,
+    "ms": 7673,
+    "before": "ef38294d44f1069ec594503f38731e63b4e309c0dee19fb613b62ebfc8d16a3b",
+    "after": "2a51be190cf0d96ec97923faa5b23358a38c4314e74c7774f64fe29f60d5feba",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The Shinkansen lines and labels shifted left, bringing Tokyo Bay into view.",
+    "controls": "Choose solo, skip practice and start with the current Shinkansen lines. Drag the map to pan."
+  }
+}

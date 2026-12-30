@@ -1,0 +1,40 @@
+{
+  "id": "19c397af12d4",
+  "url": "https://leuven1494.zenjoy.be/en",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "eee023e6f2b60dcc3cc6dd72d5fd0987d56b6726351180638f9718513f7700d4",
+  "creator": "https://x.com/dedene/status/2138008366635217299",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2024,
+    "inputMs": 29806,
+    "ms": 31830,
+    "before": "8699a1f19844db45b121beb735586bb994500b6c277804867d070e08be89dce6",
+    "after": "26fa14c7bb834a5f7ae1dcc2cc21bcbe6d79481ce542220f05ca1d0ed1a09cb5",
+    "action": "Choose To the square and hold Arrow Up.",
+    "result": "The player moved closer to the two figures on the steps of the town hall.",
+    "controls": "Choose To the square, then use the arrow keys to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1950,
+    "inputMs": 13825,
+    "ms": 15429,
+    "before": "90a521bcf5246789d05470c16f1e2a07ef5dbdadccadd97638dbdb817cfdd207",
+    "after": "95723d0615f9874f41341fa988985aa6f006465decafe31e2f75dea73affbe66",
+    "action": "Swipe across the scene.",
+    "result": "The view turned from the stone church facade toward the square and its market stalls.",
+    "controls": "Choose To the square. Swipe to look around and use the left knob to move.",
+    "directOnly": true
+  }
+}

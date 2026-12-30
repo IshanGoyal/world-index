@@ -131,6 +131,8 @@ async function checkRelease(browser,mobile){
   // mirrors, so an approval for a mirror never authorizes the remote URL.
   const approved=id=>allIds.includes(id) && passes[id]===(creators.has(id)?"creator":"pin");
   const expected=picks[device].filter(approved);
+  const directory=allIds.filter(id=>approved(id) && !picks.arcade.includes(id)).sort();
+  assert(expected.every(id=>directory.includes(id)));
   const arcade=picks.arcade.filter(approved);
   assert(expected.length>=5 && arcade.length>0);
   assert(expected.every(id=>!picks.arcade.includes(id)));
@@ -227,8 +229,7 @@ async function checkRelease(browser,mobile){
     assert.equal(new Set(listings).size,Number(indexed.replaceAll(",","")));
     assert(expected.every(id=>listings.includes(id)));
     const local=await page.locator("#results button[data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
-    assert(local.every(approved));
-    assert(expected.every(id=>local.includes(id)));
+    assert.deepEqual(local.sort(),directory,"only approved games launch in the directory on this device");
     const logo=page.locator("#leave");
     assert.equal(await logo.locator("svg").count(),0);
     assert.equal(await logo.getAttribute("title"),null);

@@ -1,5 +1,26 @@
 # Creator review
 
+## December 30 creator and control checks
+
+We matched each new launch to its creator’s post, checked for duplicate URLs and post IDs, then tested desktop and emulated touch. The [device review](../review/tour-quality.md) separates direct launches from Shuffle. The post totals in the X snapshot use the observed impression count and time.
+
+| World | Creator post | Place |
+| --- | --- | --- |
+| [Iompar 3D](https://iompar.fyi/3d/pearse) | [@ciaran_lee](https://x.com/ciaran_lee/status/2138310814041768210) | Dublin, Ireland |
+| [Lisboa, Fly over Lisbon](https://voo-lisboa.pages.dev/) | [@jmiehau](https://x.com/jmiehau/status/2138187801703411808) | Lisbon, Portugal |
+| [From Here to Everywhere](https://meshy.land/games/pvg24) | [@andrewsun74](https://x.com/andrewsun74/status/2138170721381847351) | Shanghai, China |
+| [Everyone's Railway Plan](https://minna-rail-solo.cocoa-fern-2679.chatgpt.site/) | [@doparity](https://x.com/doparity/status/2138215052163633330) | Japan |
+| [Porta Nigra Drive](https://aryamangodara.github.io/porta-nigra-driving-simulator/) | [@GodaraAryaman](https://x.com/GodaraAryaman/status/2138302826254377119) | Trier, Germany |
+| [NIT Srinagar 3D](https://tusharv01.github.io/nit-srinagar-3d/) | [@tusharverma_](https://x.com/tusharverma_/status/2138273242238644607) | Srinagar, India |
+| [Ride Hanoi](https://ridehanoi.pages.dev/) | [@tomnguyen_v](https://x.com/tomnguyen_v/status/2138206455216193769) | Hanoi, Vietnam |
+| [Vizag Ride](https://aroundvizag.click/) | [@imnitishk](https://x.com/imnitishk/status/2138195186161439115) | Visakhapatnam, India |
+| [Old Kaohsiung](https://iuchampion.iucat.net/my-hometown/stroll) | [@shihchiehlee](https://x.com/shihchiehlee/status/2138227206304448866) | Kaohsiung, Taiwan |
+| [MadRide](https://thebeat.dev/arcade/madride/play.html) | [@agrande](https://x.com/agrande/status/2138311657692733625) | Madrid, Spain |
+
+The original Railway Plan post ID resolves to @doparity and points to the submitted solo game. MadRide uses the player embedded by [The Beat](https://thebeat.dev/games/madride). The Kaohsiung listing launches the street walk linked from the [project page](https://iuchampion.iucat.net/my-hometown).
+
+Dublin and Lisbon block framing. The Shanghai game runs on its publisher’s page, but the official game frame refused the independent embed. Keep those creator links available with the return controls. Shibuya Graffiti failed its entry check on both devices. Villageverse stopped during startup with a script error. Neither has an approval.
+
 ## December 30 follow-up on real places
 
 These eleven listings open on the creator’s site. The earlier review identified nine projects with documented locations, including [Fengyuan](https://opencities.dev/contributors/3-mmc/85). The two additional launches were reviewed with Chrome on an Apple M5 and touch emulation. In-page approvals and Shuffle are unchanged.

@@ -71,6 +71,7 @@ const WorldPlaces = (() => {
     "Chicago, United States": [41.8756,-87.6244],
     "Chongqing, China": [29.55,106.57],
     "Dhaka, Bangladesh": [23.7644,90.389],
+    "Douala, Cameroon": [4.04827,9.70428], // GeoNames https://www.geonames.org/2232593/douala.html
     "Dubai, United Arab Emirates": [25.1955,55.2757],
     "Edinburgh, United Kingdom": [55.9495,-3.1908],
     "Frankfurt am Main, Germany": [50.1106,8.6821],
