@@ -20,7 +20,7 @@ test("the public tour matches the scores, technical checks and delivery routes",
   assert.equal(reviewed.size,rows.length);
   for(const device of ["desktop","touch"]){
     assert.deepEqual(picks[device],rows.filter(row=>approved.has(row.id) && !row.arcade &&
-      row[device].outcome==="interaction-confirmed" && row[device].route===routes[device][row.id]).map(row=>row.id));
+      !row[device].directOnly && row[device].outcome==="interaction-confirmed" && row[device].route===routes[device][row.id]).map(row=>row.id));
     for(const id of picks[device]){
       const row=rows.find(r=>r.id===id);
       assert(!picks.arcade.includes(id));
@@ -48,5 +48,18 @@ test("public player receipts retain the previous run and require scene and contr
       const changed={...row,[device]:{...check,production:{...proof,...delta}}};
       assert.throws(()=>select([changed]));
     }
+  }
+});
+
+test("direct approvals cannot enter shuffle without a new device review",()=>{
+  for(const row of rows)for(const device of ["desktop","touch"]){
+    const check=row[device];
+    if(!check.directOnly)continue;
+    assert.equal(check.outcome,"interaction-confirmed");
+    assert.equal(routes[device][row.id],"creator");
+    assert(!picks[device].includes(row.id));
+    const unlocked={...check};
+    delete unlocked.directOnly;
+    assert.throws(()=>select([{...row,[device]:unlocked}]));
   }
 });

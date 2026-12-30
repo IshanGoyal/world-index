@@ -1,0 +1,40 @@
+{
+  "id": "ec957178ccbc",
+  "url": "https://ktwvai.sakura.ne.jp/ekisanpo/takatsuki/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "7676352574758b3b45da1bae54c58382567e6f085aac92c660a44b3f78a730b6",
+  "creator": "https://x.com/AppdevBeginner/status/2135736839789277482",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1836,
+    "inputMs": 14987,
+    "ms": 16864,
+    "before": "fffa53e4cfac6a8c37f6330b9e139a08ac38676f5fbfc8dff8a87e92de423f09",
+    "after": "4a43c428b9ce1c833c6262a094a7cb610a786fa2d062459b1a5a9b761f28922f",
+    "action": "Hold W on the station plaza.",
+    "result": "The camera moved forward across the tiled plaza toward the station forecourt.",
+    "controls": "Use WASD to walk around the station.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1717,
+    "inputMs": 11603,
+    "ms": 12992,
+    "before": "8516e759cc9e74c5fe8284d5e946cb09f884ae31810e003eb8bdb702a362181c",
+    "after": "043f4d608a732c70d67804207b722ebf8c5e8ab291c6a05a6bd14d4d62596cbb",
+    "action": "Swipe across the scene.",
+    "result": "The station entrance and central tower shifted toward the left edge of the plaza.",
+    "controls": "Swipe to look around the station and use the left stick to walk.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "fd23aec03027",
+  "url": "https://thebeat.dev/arcade/madride/play.html",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "3090711b27f6e56ad8fbbbc9a2b386679145615835fee2c1d5ae65b9b71cbfe9",
+  "creator": "https://x.com/agrande/status/2138311657692733625",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2002,
+    "inputMs": 61694,
+    "ms": 65261,
+    "before": "42d013ccf83e952d175499c86fa41bf127cae6915ec9baa7ab7583d970d2cc22",
+    "after": "df8aa98685910a374a3e66d9c842c4485ff51df3cff8bd720b7fc8dbd5577424",
+    "action": "Pick Gran Vía East, choose Drop in and hold D.",
+    "result": "The skater carved toward the right curb as the timer advanced from zero to over three seconds.",
+    "controls": "Select a route and Ride. Choose Drop in, then carve with A and D.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2021,
+    "inputMs": 76636,
+    "ms": 80025,
+    "before": "553a82de9215266c31684e0717e4306bfbe75727724bbbdfb5e23ebe4619ad32",
+    "after": "de53db21bef0a201d1018734ef91779708a4a6f2bf42e60df6f6e55f7827e8b5",
+    "action": "Choose Ride and Drop in, then hold the right-hand control.",
+    "result": "The rider left the start, the timer reached 3.3 seconds and the touch controls appeared over the moving street.",
+    "controls": "Choose Ride, then Drop in. Slide your left thumb to carve and hold Push on the right.",
+    "directOnly": true
+  }
+}

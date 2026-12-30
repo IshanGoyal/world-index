@@ -1,0 +1,40 @@
+{
+  "id": "34fa81b7157e",
+  "url": "https://aroundvizag.click/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "114b004abbfcb2777f60160d9f8b9ca4d644de3d42234d9d8da78af41ccf4ea4",
+  "creator": "https://x.com/imnitishk/status/2138195186161439115",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1937,
+    "inputMs": 22988,
+    "ms": 25005,
+    "before": "dafd5edd5006666986bf54169f754af6e7a1200953bc5582fae26c65cb5d5146",
+    "after": "44915ae596f5121aaad5496dc8d0c1266b0fe56421f549f137ccce0cec65d02c",
+    "action": "Choose Arrive in Vizag and hold W.",
+    "result": "The walker moved along the promenade past people at Kali Temple.",
+    "controls": "Choose Arrive in Vizag and use WASD to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1859,
+    "inputMs": 18556,
+    "ms": 20921,
+    "before": "2cb0ee8a16ebb371361a98a3d2c8af2657b187608bb74fca59ab4e77588e1207",
+    "after": "02709051e57e4a39b11a9543d18daff3b30b55b40b2b052d372c8f84b1c42215",
+    "action": "Hold the upper direction button on the promenade.",
+    "result": "The walker passed the pedestrian and the distance to the Novotel end changed from 310 to 320 m.",
+    "controls": "Choose Arrive in Vizag and hold a direction on the left pad.",
+    "directOnly": true
+  }
+}

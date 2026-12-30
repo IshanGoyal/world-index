@@ -1,0 +1,24 @@
+{
+  "id": "17544f23f456",
+  "url": "https://ilopezluna.github.io/premia-de-mar/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "22a22cc1eb19605fa4a2ad71a66c62040b86e67946290973679af58f927fec39",
+  "creator": "https://github.com/ilopezluna/premia-de-mar",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1784,
+    "inputMs": 11279,
+    "ms": 12156,
+    "before": "d358f7ff0b2f1594144a228c187bbb1d1bb19c9f429f49e82dc08e8b0f56cd3e",
+    "after": "ffa8d4b7c552ffd61d1c320fae1fe1f8c24ffa44e3794437be098ff4f1243d05",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The view rotated around the church, revealing the roofline facing the hills.",
+    "controls": "Drag across the town to orbit the buildings.",
+    "directOnly": true
+  }
+}

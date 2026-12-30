@@ -1,0 +1,40 @@
+{
+  "id": "382ddf124054",
+  "url": "https://aryamangodara.github.io/porta-nigra-driving-simulator/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "8d9067108130613436cca12b1fe9fc94f3ba4568e9b4f7df8a4d4a9b4daf3d61",
+  "creator": "https://x.com/GodaraAryaman/status/2138302826254377119",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1924,
+    "inputMs": 23128,
+    "ms": 25846,
+    "before": "32bd9d7085d147b429c497cec77281e685302082fc5623c4ef2029bfba587d5b",
+    "after": "838451960f2f53d77f8dba80984be8405943898fc2256642deec57ea69ba01e8",
+    "action": "Start at the Porta Nigra and hold W.",
+    "result": "The car drove into the Roman gateway and shifted from neutral at rest to third gear at 38 km/h.",
+    "controls": "Choose Start at the Porta Nigra. Use WASD or arrow keys to drive.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1862,
+    "inputMs": 15548,
+    "ms": 17800,
+    "before": "cb3377fe1103b8889260221128de3325639ed4ff18b967937e0092a8ebb98d9b",
+    "after": "97ff5831bd5a647f044796664a1c608ae08e1f76940aa254dfb716843e580c57",
+    "action": "Start at the Porta Nigra. Hold Brake while stopped.",
+    "result": "The car shifted from neutral to reverse, backed away from the gate and reached 5 km/h.",
+    "controls": "Choose Start at the Porta Nigra. Steer on the left and use Fast and Brake on the right.",
+    "directOnly": true
+  }
+}

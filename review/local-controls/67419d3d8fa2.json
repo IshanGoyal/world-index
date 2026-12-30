@@ -1,0 +1,40 @@
+{
+  "id": "67419d3d8fa2",
+  "url": "https://ulowellsimulator.vercel.app/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "799495805e89c62ea1a453ffb73fe415926c8f3c5e882d561b60327e3b16f4fa",
+  "creator": "https://github.com/HarryJ12/UMass-Lowell-Campus-Simulator",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1373,
+    "inputMs": 10839,
+    "ms": 12725,
+    "before": "8a3e61f8d8e10e7a09cbf2348eb53f72eca63c360325aa05d1c54e089c278904",
+    "after": "e717bb6621ab57cc3ecba9940cbb5e8b21b12094c327322e06c25dcbbcd5a47b",
+    "action": "Choose Play and hold W.",
+    "result": "The avatar advanced toward the library entrance, bringing the doors and sign closer.",
+    "controls": "Choose Play and use WASD to walk toward Lydon Library.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1294,
+    "inputMs": 11961,
+    "ms": 13434,
+    "before": "1549cb282afec6596731977c41b380aba1593caa88af23158ef7f08c450ec69c",
+    "after": "757f3ca9f7a3b179b65b0b90f959338094e84a246ea61a154d923708f76d4f03",
+    "action": "Swipe across the scene.",
+    "result": "The camera moved from the library entrance to a side view of the walker and a second building.",
+    "controls": "Choose Play. Swipe to turn and use the joystick to walk.",
+    "directOnly": true
+  }
+}

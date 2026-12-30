@@ -1,0 +1,40 @@
+{
+  "id": "12eae5f42d95",
+  "url": "https://scheuvels.grunn.cc/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "547d63e3abb0ea37c7f84492b019e01a2091ed0d216abcc02093445ded80096b",
+  "creator": "https://x.com/Duro_NL/status/2136596299743199549",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2037,
+    "inputMs": 42816,
+    "ms": 54038,
+    "before": "ea992aefc485677fff495520b67208b3b0c82d517b2184ebd516bd2b6e38dae4",
+    "after": "2da0b357a1732073edf521d25584f4fbf6d3262c0b494cd9f628a09108f4addf",
+    "action": "Choose Het ijs op and hold W.",
+    "result": "The skater left the starting point on the canal. Speed rose from 0 to 15 km/h.",
+    "controls": "Choose Het ijs op. Hold W to skate forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1963,
+    "inputMs": 56498,
+    "ms": 57932,
+    "before": "4386b4c75532ce980acb717ab84848ba2d44c69ce65fe6456ffaa4dcb359324f",
+    "after": "d86c5ad7e68fe9a0c1a62f9fb00684b868bab0ef670c798f917d035917ed4751",
+    "action": "Swipe across the scene.",
+    "result": "The camera swung from a view along the canal to a side view of the skater and the houses opposite.",
+    "controls": "Choose Het ijs op and drag beside the skater to look around.",
+    "directOnly": true
+  }
+}

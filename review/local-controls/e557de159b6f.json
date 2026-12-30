@@ -1,0 +1,38 @@
+{
+  "id": "e557de159b6f",
+  "url": "https://christmas-walk-manhattan.vercel.app/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "12875787de8654bccf3e609962a59d95005a52b73d2f10c34dcdd86acf180cdf",
+  "creator": "https://x.com/Lok3shRaju/status/2135749528901001230",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1896,
+    "inputMs": 8391,
+    "ms": 9951,
+    "before": "f7ab082dacbfe942b346f9e7a0cc7c2fdd52b1a8d1214e8b77f6afa6772d9ec0",
+    "after": "e7587a003c58896ea0905c3b272eb550d45402da93a665f971bdc6252bc5b297",
+    "action": "Choose Play and Start exploring. Hold W.",
+    "result": "The distance to the first Times Square stop decreased from 27 to 26 metres.",
+    "controls": "Choose Play and Start exploring. Walk with WASD."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2019,
+    "inputMs": 5426,
+    "ms": 6619,
+    "before": "b8ff7fb7aa32ee38d145dae9c8ed6feb272218eaa2f186efadd32a45d14f28bf",
+    "after": "f68056628f63dd1e962495ebbd5e7bcc08fc6e8d4029ac13552bcc9755ecb365",
+    "action": "Swipe across the scene.",
+    "result": "The camera turned left toward the Broadway signs and the theater.",
+    "controls": "Choose Play and Start exploring. Swipe the street to look around."
+  }
+}

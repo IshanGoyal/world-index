@@ -1,0 +1,40 @@
+{
+  "id": "fe11e65fe0a4",
+  "url": "https://nuevaromareda3d.ebarea87.workers.dev/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "4b20a850ff50fb2dc076626a831e465960c754a740860ec59a1197372ae80a5a",
+  "creator": "https://x.com/ebarea_zgz/status/2137943561371038070",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1702,
+    "inputMs": 29315,
+    "ms": 32047,
+    "before": "79bfe8550819e54275391dacf7e89fb0a0dcd72113e1ad7a853558192f3ef427",
+    "after": "cb53f7a5284b08369362ee691bcd234d7c0bbb47626c8d8bf6411ea807e6b393",
+    "action": "Drag across the scene with the mouse.",
+    "result": "The view turned from the middle of the stand to the stadium corner and scoreboard.",
+    "controls": "Choose Paseo libre, then Desde el césped. Drag to look around the pitch.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1737,
+    "inputMs": 22158,
+    "ms": 23473,
+    "before": "7e4cf4a565179a268ce8d01ac0e3e7da1a3fea49f3030fbabbfe4a648d57ab13",
+    "after": "f1e021d6e95628efe7438c0ea66581f656f323c3e7f66944f679c262e3ded84d",
+    "action": "Swipe across the scene.",
+    "result": "The stands pivoted away to reveal the corner of the pitch. Reversing the swipe brought back the central stand.",
+    "controls": "Choose Paseo libre and Desde el césped. Swipe to look around the pitch.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "f6c5f1a781e5",
+  "url": "https://old-london-bridge-1600.denis-shiryaev.chatgpt.site/",
+  "baseline": "d1375b4758f6c0dd4475fd799644763168aad945",
+  "subject": "9aac4e7a7c92e27f2c87ff975a747865c347a3736fc2694f4b61e213fc5e5695",
+  "creator": "https://x.com/literallydenis/status/2134368074816012560",
+  "checked": "2026-12-29",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-29",
+    "http": 200,
+    "canvas": true,
+    "colors": 485,
+    "inputMs": 4985,
+    "ms": 6720,
+    "before": "7aea1f3c490138abdad6f7444e04e60a21babb2525ffbc51fb69e18205361ff0",
+    "after": "578e70e7f8565e1341ee88beeed8549a48e42c80a5960e1a05af47a8b2eff57b",
+    "action": "Drag right and then left with the mouse.",
+    "result": "The archway moved right as the left half of the bridge came into view. Reversing the drag centered the arch again.",
+    "controls": "After the opening flight, drag across the bridge to look around."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1580,
+    "inputMs": 8834,
+    "ms": 10026,
+    "before": "c604c139e00e101a717b3e1dfa21e3630e1c3c046873b5ce311d5c0753a54e89",
+    "after": "8d336006613908e028bfbbdb4571b387e2e5cee3767841118ae1a5a83c5681cc",
+    "action": "Swipe across the scene.",
+    "result": "The arch slid to the left, revealing the boats, then moved back to the center on the return swipe.",
+    "controls": "Skip the introduction and swipe across the bridge to look around."
+  }
+}

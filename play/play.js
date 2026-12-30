@@ -285,7 +285,9 @@
     $("cityName").textContent=city.name;
     $("cityMetric").hidden=!views;
     const focused=document.activeElement?.closest?.("#cityRows [data-world]")?.dataset.world;
-    cityRows.innerHTML=items.slice(0,5).map(w=>{
+    // Keep the five highest-ranked results, then include every other
+    // game playable on this device in the same scrollable panel.
+    cityRows.innerHTML=items.filter((w,i)=>i<5 || here(w)).map(w=>{
       const local=here(w);
       const tag=local?"button":"a";
       const attrs=local?'type="button"':`href="${plain(w.url)}" target="_blank" rel="noopener noreferrer"`;
@@ -474,7 +476,7 @@
     activity.classList.toggle("filtered",!!selectedActivity);
     const linked=originalRoute?.href===location.href && originalRoute.world;
     const explicit=linked && input.value===linked.name && !enabled.length;
-    const filtered=worlds.filter(w=>(explicit ? w===linked : inTour(w)) &&
+    const filtered=worlds.filter(w=>(explicit ? w===linked : here(w)) &&
       (source.getAttribute("aria-pressed")!=="true" || !!w.license?.spdx) &&
       enabled.every(b=>scopes[b.dataset.scope](w)));
     // Spelling recovery depends on the model scope. Only calculate the other

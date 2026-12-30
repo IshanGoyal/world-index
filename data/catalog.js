@@ -19344,10 +19344,10 @@ const catalog = {
     {"id":"d06d4ce433ac","url":"https://20vision.github.io/myclawn-city/","name":"MyClawn City","maker":"20vision","place":"MyClawn City","summary":"Start on foot beside a red car and find your first worker","modes":["Walk","Drive"],"repo":"https://github.com/20vision/myclawn-city","evidence":{"kind":"repo","url":"https://github.com/20vision/myclawn-city"},"sources":["https://github.com/20vision/myclawn-city","https://vibecruiser.com/v/20vision--myclawn-city"],"added":"2026-12-29","checked":"2026-12-29","controls":"Click to start and walk with WASD."},
     {"id":"a8dbafeb5723","url":"https://novaimario.github.io/port-calloway/","name":"Port Calloway","maker":"NovaIMario","place":"Port Calloway","summary":"Find the teal car waiting by the ferry piers","modes":["Walk","Drive"],"repo":"https://github.com/NovaIMario/port-calloway","evidence":{"kind":"repo","url":"https://github.com/NovaIMario/port-calloway"},"sources":["https://github.com/NovaIMario/port-calloway","https://vibecruiser.com/v/novaimario--port-calloway"],"added":"2026-12-29","checked":"2026-12-29"},
     {"id":"22788b9169f3","url":"https://aredwan-xyz.github.io/red-dust/","name":"Red Dust","maker":"aredwan-xyz","place":"Dome City, Mars","summary":"Start work in Dome City as a robot with an 8,000-credit debt","modes":["Explore"],"repo":"https://github.com/aredwan-xyz/red-dust","evidence":{"kind":"repo","url":"https://github.com/aredwan-xyz/red-dust"},"sources":["https://github.com/aredwan-xyz/red-dust","https://vibecruiser.com/v/aredwan-xyz--red-dust"],"added":"2026-12-29","checked":"2026-12-29"},
-    {"id":"c33562c1a9c8","url":"https://nadiraliofficial.github.io/roadster/","name":"Roadster","maker":"NadirAliOfficial","place":"Palm City","summary":"Take a roadster through the high-rises of Palm City","modes":["Drive"],"repo":"https://github.com/NadirAliOfficial/roadster","evidence":{"kind":"repo","url":"https://github.com/NadirAliOfficial/roadster"},"sources":["https://github.com/NadirAliOfficial/roadster","https://vibecruiser.com/v/nadiraliofficial--roadster"],"added":"2026-12-29","checked":"2026-12-29","phone":"touch","controls":"Tap Start Driving and hold the bottom-right arrow to accelerate."},
+    {"id":"c33562c1a9c8","url":"https://nadiraliofficial.github.io/roadster/","name":"Roadster","maker":"NadirAliOfficial","place":"Palm City","summary":"Take a roadster through the high-rises of Palm City","modes":["Drive"],"repo":"https://github.com/NadirAliOfficial/roadster","evidence":{"kind":"repo","url":"https://github.com/NadirAliOfficial/roadster"},"sources":["https://github.com/NadirAliOfficial/roadster","https://vibecruiser.com/v/nadiraliofficial--roadster"],"added":"2026-12-29","checked":"2026-12-29","phone":"touch","controls":"Choose Start Driving and hold W to accelerate."},
     {"id":"ba78237d3f04","url":"https://fable-jerusalem.vercel.app/","name":"Jerusalem at Passover","maker":"kplikethebird","place":"Jerusalem","center":[31.7767,35.2276],"summary":"See Jerusalem’s city walls and Temple Mount around 30 CE","modes":["Explore"],"post":"https://x.com/kplikethebird/status/2119900775727902732","evidence":{"kind":"post","url":"https://x.com/kplikethebird/status/2119900775727902732"},"sources":["https://x.com/kplikethebird/status/2119900775727902732","https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/all/3d-worlds.md"],"added":"2026-12-29","checked":"2026-12-29"},
-    {"id":"c9b5fd1392b8","url":"https://bay-rum.diamond.vybloop.app/","name":"Bay Rum: The Narrows","maker":"Diamond Bishop","place":"Road Town","country":"British Virgin Islands","center":[18.42,-64.62],"summary":"Pick up a cargo order on the docks of Road Town","modes":["Sail"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6"},"sources":["https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6"],"added":"2026-12-29","checked":"2026-12-29"},
-    {"id":"2630e0506057","url":"https://koelner-dom-3d-tour.zhaojuovo.chatgpt.site/","name":"Cologne Cathedral 3D Tour","maker":"Ju Zhao","place":"Cologne","country":"Germany","center":[50.9413,6.9583],"summary":"See Cologne Cathedral’s twin spires above the old town","modes":["Explore"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im"},"sources":["https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im"],"added":"2026-12-29","checked":"2026-12-29"},
+    {"id":"c9b5fd1392b8","url":"https://bay-rum.diamond.vybloop.app/","name":"Bay Rum: The Narrows","maker":"Diamond Bishop","place":"Road Town","country":"British Virgin Islands","center":[18.42,-64.62],"summary":"Pick up a cargo order on the docks of Road Town","modes":["Sail"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6"},"sources":["https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6"],"added":"2026-12-29","checked":"2026-12-29","controls":"Drag across the harbor to look around the boat.","phone":"touch"},
+    {"id":"2630e0506057","url":"https://koelner-dom-3d-tour.zhaojuovo.chatgpt.site/","name":"Cologne Cathedral 3D Tour","maker":"Ju Zhao","place":"Cologne","country":"Germany","center":[50.9413,6.9583],"summary":"See Cologne Cathedral’s twin spires above the old town","modes":["Explore"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im"},"sources":["https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im"],"added":"2026-12-29","checked":"2026-12-29","controls":"Drag across the scene to orbit Cologne Cathedral.","phone":"touch"},
     {"id":"3290afd0958f","url":"https://formosa-flight.harryworld.workers.dev/","name":"Formosa Flight","maker":"Harry Ng","place":"Taipei","country":"Taiwan","center":[25.0375,121.5637],"summary":"Fly over Taipei and follow the river out of town","modes":["Fly"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/formosa-flight-1qu"},"sources":["https://astra-games.ycombinator.com/g/formosa-flight-1qu"],"added":"2026-12-29","checked":"2026-12-29","controls":"Use W for throttle and drag to look around.","phone":"touch"},
     {"id":"1d1260b9b2aa","url":"https://pocketbound-game.vercel.app/","name":"Pocketbound: The Firefly Line","maker":"Sairam Koppula","place":"The Bedroom","summary":"Explore a bedroom at toy scale, from alphabet blocks to the bunk bed","modes":["Walk"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw"},"sources":["https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw"],"added":"2026-12-29","checked":"2026-12-29","controls":"Select Free Roam and use WASD to move and Space to jump.","phone":"touch"},
     {"id":"f55d411caae7","url":"https://slipstream-bay-orbit.grassyluck2048.chatgpt.site/","name":"Slipstream Bay","maker":"Ujjawal Sharma","place":"Solara Coast","summary":"Pick a car and head out on the palm-lined Solara Coast","modes":["Drive"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/slipstream-bay-20w"},"sources":["https://astra-games.ycombinator.com/g/slipstream-bay-20w"],"added":"2026-12-29","checked":"2026-12-29"},
@@ -19360,7 +19360,7 @@ const catalog = {
     {"id":"bc2867ed3a0e","url":"https://nailai-ai-dll.github.io/kowloon/","name":"Kowloon 1989","maker":"Nailai7981","place":"Kowloon","country":"Hong Kong","center":[22.332,114.19],"summary":"Walk a narrow corridor between shopfronts and metal gates in 1989 Kowloon","modes":["Walk"],"repo":"https://github.com/Nailai-AI-DLL/kowloon","post":"https://x.com/VIBEQUIRKLABS/status/2132347918061609036","evidence":{"kind":"repo","url":"https://github.com/Nailai-AI-DLL/kowloon"},"sources":["https://github.com/Nailai-AI-DLL/kowloon","https://x.com/VIBEQUIRKLABS/status/2132347918061609036","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","controls":"Click Enter Kowloon and walk with WASD. Press E to interact.","phone":"touch"},
     {"id":"7c9a27a28126","url":"https://long-way-home-hooghly.trueoatmeal256.chatgpt.site/","name":"Long Way Home","maker":"ankan_coder","place":"Kolkata","country":"India","center":[22.5726,88.3639],"summary":"Cross Howrah Bridge in a yellow taxi on a rainy night","modes":["Drive"],"post":"https://x.com/ankan_coder/status/2134518261878530411","evidence":{"kind":"post","url":"https://x.com/ankan_coder/status/2134518261878530411"},"sources":["https://x.com/ankan_coder/status/2134518261878530411","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","controls":"Use WASD to drive."},
     {"id":"1dd77736a2e2","url":"https://nightline-coast-drive.basicdough1.chatgpt.site/","name":"Nightline: Coast Drive","maker":"Morax","place":"Coast Garage","summary":"Take a night drive along a wet boulevard lined with palms","modes":["Drive"],"post":"https://x.com/Morax_Hub/status/2133184325386441114","evidence":{"kind":"post","url":"https://x.com/Morax_Hub/status/2133184325386441114"},"sources":["https://x.com/Morax_Hub/status/2133184325386441114","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29"},
-    {"id":"f6c5f1a781e5","url":"https://old-london-bridge-1600.denis-shiryaev.chatgpt.site/","name":"Old London Bridge 1600","maker":"literallydenis","place":"London","country":"United Kingdom","summary":"See the houses and shops that once lined London Bridge","modes":["Explore"],"post":"https://x.com/literallydenis/status/2134368074816012560","evidence":{"kind":"post","url":"https://x.com/literallydenis/status/2134368074816012560"},"sources":["https://x.com/literallydenis/status/2134368074816012560","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","center":[51.5009,-0.1206]},
+    {"id":"f6c5f1a781e5","url":"https://old-london-bridge-1600.denis-shiryaev.chatgpt.site/","name":"Old London Bridge 1600","maker":"literallydenis","place":"London","country":"United Kingdom","summary":"See the houses and shops that once lined London Bridge","modes":["Explore"],"post":"https://x.com/literallydenis/status/2134368074816012560","evidence":{"kind":"post","url":"https://x.com/literallydenis/status/2134368074816012560"},"sources":["https://x.com/literallydenis/status/2134368074816012560","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","center":[51.5009,-0.1206],"controls":"After the opening flight, drag across the bridge to look around.","phone":"touch"},
     {"id":"b066723d8338","url":"https://pinevale-alpine-railway.richard-mart-0470.chatgpt.site/","name":"Pinevale Alpine Railway","maker":"饮冰室书童","place":"Pinevale","summary":"Follow a miniature railway around a mountain village","modes":["Explore"],"post":"https://x.com/alanzwxie/status/2132674059494367310","evidence":{"kind":"post","url":"https://x.com/alanzwxie/status/2132674059494367310"},"sources":["https://x.com/alanzwxie/status/2132674059494367310","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","controls":"Drag to rotate the village.","phone":"touch"},
     {"id":"b7ebb75b9f8f","url":"https://eliz-ice-kingdom-northstar.sparklingnashi64.chatgpt.site/","name":"Snow Castle","maker":"Crypto Kit","place":"Snow Castle","summary":"Freeze a lake at the foot of an ice castle","modes":["Explore"],"post":"https://x.com/KittaKitka/status/2133246837834281128","evidence":{"kind":"post","url":"https://x.com/KittaKitka/status/2133246837834281128"},"sources":["https://x.com/KittaKitka/status/2133246837834281128","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","controls":"Click the lake to cast a spell and drag to look around.","phone":"touch"},
     {"id":"631f8e479260","url":"https://tidebound-sunshard-isles.tweedychaff128.chatgpt.site/","name":"Tidebound: Sunshard Isles","maker":"Ark","place":"Sunbell Cay","summary":"Head for the red-striped lighthouse on Sunbell Cay","modes":["Walk"],"post":"https://x.com/quimedesu/status/2132548653008953793","evidence":{"kind":"post","url":"https://x.com/quimedesu/status/2132548653008953793"},"sources":["https://x.com/quimedesu/status/2132548653008953793","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","controls":"Move with WASD and press E to interact.","phone":"touch"},
@@ -19371,7 +19371,7 @@ const catalog = {
     {"id":"04e00bda8966","url":"https://demo.csadvan.com/ai_game3/v3.html","name":"Last Train: Shinjuku","maker":"佐田圭一朗","place":"Tokyo","country":"Japan","summary":"Weave through the crowds outside Shinjuku Station to catch the last train","modes":["Walk"],"post":"https://x.com/stimulus48/status/2132902498562437278","evidence":{"kind":"post","url":"https://x.com/stimulus48/status/2132902498562437278"},"sources":["https://x.com/stimulus48/status/2132902498562437278","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","controls":"Hold to move and drag to turn.","phone":"touch","center":[35.6769,139.7639]},
     {"id":"7fd3ccdb4a92","url":"https://yuanghai-ocean-voyage.curvedfolio19.chatgpt.site/","name":"Yuanhai","maker":"joey","place":"Lofoten","country":"Norway","center":[68.2,13.6],"summary":"Pilot a fishing boat between the peaks of Lofoten","modes":["Sail"],"post":"https://x.com/tiantangmunaiyi/status/2132664955388240208","evidence":{"kind":"post","url":"https://x.com/tiantangmunaiyi/status/2132664955388240208"},"sources":["https://x.com/tiantangmunaiyi/status/2132664955388240208","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml"],"added":"2026-12-29","checked":"2026-12-29","controls":"Use W for throttle and A and D for steering.","phone":"touch"},
     {"id":"2cc2fc64ea71","url":"https://a-christmas-in-london.vercel.app","name":"A Christmas in London","maker":"Saksham","place":"London","country":"United Kingdom","summary":"Walk under the Christmas lights of London’s shopping streets","modes":["Walk"],"post":"https://x.com/Saksham111436/status/2137848668686573965","evidence":{"kind":"post","url":"https://x.com/Saksham111436/status/2137848668686573965"},"sources":["https://x.com/Saksham111436/status/2137848668686573965","https://github.com/ivo/roamhere/blob/main/worlds/a-christmas-in-london.json"],"added":"2026-12-29","checked":"2026-12-29","center":[51.5009,-0.1206]},
-    {"id":"e557de159b6f","url":"https://christmas-walk-manhattan.vercel.app/","name":"Christmas in New York","maker":"Lokesh Raju","place":"New York City","country":"United States","summary":"Choose a traveler for a winter walk through Manhattan","modes":["Walk"],"post":"https://x.com/Lok3shRaju/status/2135749528901001230","evidence":{"kind":"post","url":"https://x.com/Lok3shRaju/status/2135749528901001230"},"sources":["https://x.com/Lok3shRaju/status/2135749528901001230","https://github.com/ivo/roamhere/blob/main/worlds/christmas-in-new-york.json"],"added":"2026-12-29","checked":"2026-12-29","center":[40.713,-74.006]},
+    {"id":"e557de159b6f","url":"https://christmas-walk-manhattan.vercel.app/","name":"Christmas in New York","maker":"Lokesh Raju","place":"New York City","country":"United States","summary":"Choose a traveler for a winter walk through Manhattan","modes":["Walk"],"post":"https://x.com/Lok3shRaju/status/2135749528901001230","evidence":{"kind":"post","url":"https://x.com/Lok3shRaju/status/2135749528901001230"},"sources":["https://x.com/Lok3shRaju/status/2135749528901001230","https://github.com/ivo/roamhere/blob/main/worlds/christmas-in-new-york.json"],"added":"2026-12-29","checked":"2026-12-29","center":[40.713,-74.006],"controls":"Choose Play and Start exploring. Walk with WASD.","phone":"touch"},
     {"id":"3776987bd2b9","url":"https://kandydrive.hamdhan.com/","name":"Kandy Drive","maker":"Hamdhan Hasmy","place":"Kandy","country":"Sri Lanka","center":[7.2931,80.635],"summary":"Steer past the clock tower on Sri Dalada Veediya","modes":["Drive"],"post":"https://x.com/hamdhanhasmy/status/2135046758686454061","evidence":{"kind":"post","url":"https://x.com/hamdhanhasmy/status/2135046758686454061"},"sources":["https://x.com/hamdhanhasmy/status/2135046758686454061","https://github.com/ivo/roamhere/blob/main/worlds/kandy-drive.json"],"added":"2026-12-29","checked":"2026-12-29","controls":"Use W to accelerate and A and D to steer."},
     {"id":"90b15327a560","url":"https://kaart.katwijkuitslag.nl/","name":"Katwijk in 3D","maker":"Gert","place":"Katwijk","country":"Netherlands","center":[52.2,4.4],"summary":"Trace the North Sea coast from Katwijk aan Zee to the inland dunes","modes":["Map"],"post":"https://x.com/gertraaf/status/2137973056903520349","evidence":{"kind":"post","url":"https://x.com/gertraaf/status/2137973056903520349"},"sources":["https://x.com/gertraaf/status/2137973056903520349","https://github.com/ivo/roamhere/blob/main/worlds/katwijk-3d.json"],"added":"2026-12-29","checked":"2026-12-29","controls":"Drag to move the map.","phone":"touch"},
     {"id":"9b7ff359d8b0","url":"https://greatfireoflondon.co.uk","name":"London 1666","maker":"Oren Levin","place":"London","country":"United Kingdom","summary":"Start on Pudding Lane on the morning of the Great Fire","modes":["Walk"],"post":"https://x.com/OrenLevin_me/status/2134737151560700330","evidence":{"kind":"post","url":"https://x.com/OrenLevin_me/status/2134737151560700330"},"sources":["https://x.com/OrenLevin_me/status/2134737151560700330","https://github.com/ivo/roamhere/blob/main/worlds/london-1666.json"],"added":"2026-12-29","checked":"2026-12-29","center":[51.5009,-0.1206]},
@@ -19412,7 +19412,7 @@ const catalog = {
         "Explore",
         "Sport"
       ],
-      "controls": "Select Paseo libre to choose a starting viewpoint.",
+      "controls": "Choose Paseo libre, then Desde el césped. Drag to look around the pitch.",
       "post": "https://x.com/ebarea_zgz/status/2137943561371038070",
       "evidence": {
         "kind": "post",
@@ -19422,7 +19422,8 @@ const catalog = {
         "https://x.com/ebarea_zgz/status/2137943561371038070"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "e425284fa80f",
@@ -19481,7 +19482,7 @@ const catalog = {
         "Skate",
         "Walk"
       ],
-      "controls": "Choose Het ijs op to start on the ice at Hoge der A.",
+      "controls": "Choose Het ijs op. Hold W to skate forward.",
       "post": "https://x.com/Duro_NL/status/2136596299743199549",
       "repo": "https://github.com/Luuk-Ros/grunn-op-scheuvels",
       "evidence": {
@@ -19493,7 +19494,8 @@ const catalog = {
         "https://github.com/Luuk-Ros/grunn-op-scheuvels"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "ec957178ccbc",
@@ -19517,7 +19519,7 @@ const catalog = {
       "modes": [
         "Walk"
       ],
-      "controls": "Use WASD to walk and drag with the right mouse button to look around.",
+      "controls": "Use WASD to walk around the station.",
       "post": "https://x.com/AppdevBeginner/status/2135736839789277482",
       "evidence": {
         "kind": "post",
@@ -19527,7 +19529,8 @@ const catalog = {
         "https://x.com/AppdevBeginner/status/2135736839789277482"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "60fb23e81ce1",
@@ -19550,7 +19553,7 @@ const catalog = {
         "Walk",
         "Drive"
       ],
-      "controls": "Choose Start walking to enter the campus.",
+      "controls": "Choose Start walking and use WASD to walk.",
       "post": "https://x.com/mobenkhattab/status/2138028028219555927",
       "repo": "https://github.com/1337Impact/1337-khouribga-3d",
       "evidence": {
@@ -19562,7 +19565,8 @@ const catalog = {
         "https://github.com/1337Impact/1337-khouribga-3d"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "60be8578b235",
@@ -19587,7 +19591,7 @@ const catalog = {
         "Map",
         "Transit"
       ],
-      "controls": "Choose Explore the map and drag across the city to move the map.",
+      "controls": "Choose Explore the map and drag across Istanbul to follow transit routes.",
       "post": "https://x.com/omerfrkdemiral/status/2136811900998431149",
       "evidence": {
         "kind": "post",
@@ -19597,7 +19601,8 @@ const catalog = {
         "https://x.com/omerfrkdemiral/status/2136811900998431149"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "ad30666a92d0",
@@ -19654,7 +19659,7 @@ const catalog = {
         "Walk",
         "Cycle"
       ],
-      "controls": "Choose Start and walk with WASD.",
+      "controls": "Choose Start and use WASD to walk across the campus.",
       "post": "https://x.com/hellotravisss/status/2137275075271516626",
       "evidence": {
         "kind": "post",
@@ -19664,7 +19669,8 @@ const catalog = {
         "https://x.com/hellotravisss/status/2137275075271516626"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "b14b4034670b",
@@ -19725,7 +19731,7 @@ const catalog = {
         "Cycle",
         "Fly"
       ],
-      "controls": "Choose Start and use WASD to walk toward Sample Gates.",
+      "controls": "Choose Start and hold W to walk toward Sample Gates.",
       "post": "https://x.com/rishabhkio/status/2138075246913892571",
       "evidence": {
         "kind": "post",
@@ -19735,7 +19741,8 @@ const catalog = {
         "https://x.com/rishabhkio/status/2138075246913892571"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "67419d3d8fa2",
@@ -19759,7 +19766,7 @@ const catalog = {
         "Walk",
         "Cycle"
       ],
-      "controls": "Choose Play and use WASD to walk.",
+      "controls": "Choose Play and use WASD to walk toward Lydon Library.",
       "repo": "https://github.com/HarryJ12/UMass-Lowell-Campus-Simulator",
       "evidence": {
         "kind": "repo",
@@ -19769,7 +19776,8 @@ const catalog = {
         "https://github.com/HarryJ12/UMass-Lowell-Campus-Simulator"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "606d9f719d46",
@@ -19792,7 +19800,7 @@ const catalog = {
         "Walk",
         "Cycle"
       ],
-      "controls": "Choose Play and use WASD to walk. Drag to look around.",
+      "controls": "Choose Play and move with WASD.",
       "repo": "https://github.com/Mihir-Bhargav/KTH-simulator",
       "evidence": {
         "kind": "repo",
@@ -19802,7 +19810,8 @@ const catalog = {
         "https://github.com/Mihir-Bhargav/KTH-simulator"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "785aa1f6ee9e",
@@ -19827,7 +19836,7 @@ const catalog = {
         "Walk",
         "Cycle"
       ],
-      "controls": "Choose Explore campus, then use WASD to walk or the on-screen stick to move.",
+      "controls": "Choose Explore campus and use WASD to walk.",
       "repo": "https://github.com/Devsoc-BPGC/bits-goa-simulator",
       "evidence": {
         "kind": "repo",
@@ -19837,7 +19846,8 @@ const catalog = {
         "https://github.com/Devsoc-BPGC/bits-goa-simulator"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "2a8a80ce762d",
@@ -19862,7 +19872,7 @@ const catalog = {
         "Explore",
         "Train"
       ],
-      "controls": "Select Side to tilt the map.",
+      "controls": "Drag across the city to pan the map.",
       "repo": "https://github.com/PrahladWebDev/my-hometown-bareilly",
       "evidence": {
         "kind": "repo",
@@ -19872,7 +19882,8 @@ const catalog = {
         "https://github.com/PrahladWebDev/my-hometown-bareilly"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "17544f23f456",
@@ -19897,7 +19908,7 @@ const catalog = {
         "Map",
         "Explore"
       ],
-      "controls": "Choose a landmark to move the view.",
+      "controls": "Drag across the town to orbit the buildings.",
       "repo": "https://github.com/ilopezluna/premia-de-mar",
       "evidence": {
         "kind": "repo",
@@ -19933,7 +19944,7 @@ const catalog = {
         "Walk",
         "Sail"
       ],
-      "controls": "Choose Yeni Oyun to start. Walk with WASD.",
+      "controls": "Choose Yeni Oyun and use WASD to walk.",
       "repo": "https://github.com/emnakyz/istanbul-two-sides",
       "evidence": {
         "kind": "repo",
@@ -19943,7 +19954,8 @@ const catalog = {
         "https://github.com/emnakyz/istanbul-two-sides"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "ac82e8411cce",
@@ -20003,7 +20015,7 @@ const catalog = {
       "modes": [
         "Walk"
       ],
-      "controls": "Choose To the square and use the arrow keys to walk. Drag to look around.",
+      "controls": "Choose To the square, then use the arrow keys to walk.",
       "post": "https://x.com/dedene/status/2138008366635217299",
       "evidence": {
         "kind": "post",
@@ -20013,7 +20025,8 @@ const catalog = {
         "https://x.com/dedene/status/2138008366635217299"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "phone": "touch"
     },
     {
       "id": "6ab7a407635d",
@@ -20106,7 +20119,8 @@ const catalog = {
         "https://x.com/tokifyi/status/2120020272153764172"
       ],
       "added": "2026-12-29",
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "controls": "Choose Fly and drag to turn the aerial view."
     },
     {
       "id": "f9b758f53965",
@@ -20158,7 +20172,9 @@ const catalog = {
         "https://x.com/mustafahoda/status/2137428977937510876"
       ],
       "added": "2026-12-29",
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "controls": "Choose Start at Teen Talwar and hold the up arrow to accelerate.",
+      "phone": "touch"
     },
     {
       "id": "b355451d5341",
@@ -20184,7 +20200,8 @@ const catalog = {
         "https://x.com/dhtoran/status/2132729711939768725"
       ],
       "added": "2026-12-29",
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "controls": "Choose Correr. Accelerate with W and turn with A and D."
     },
     {
       "id": "f0d49be23ca3",
@@ -20210,7 +20227,9 @@ const catalog = {
         "https://x.com/patrikso493/status/2135712607604543958"
       ],
       "added": "2026-12-29",
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "controls": "Choose Midday. Move the mouse to look around the square.",
+      "phone": "touch"
     },
     {
       "id": "ce5024797aeb",
@@ -20236,7 +20255,8 @@ const catalog = {
         "https://x.com/MUmairMustafa/status/2135615534880452824"
       ],
       "added": "2026-12-29",
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "controls": "Choose a route. Steer with the arrow keys and hold down to brake."
     },
     {
       "id": "b9fd45fd18db",
@@ -20263,7 +20283,9 @@ const catalog = {
         "https://x.com/DavidAldamaNa/status/2134855550806687877"
       ],
       "added": "2026-12-29",
-      "checked": "2026-12-29"
+      "checked": "2026-12-29",
+      "controls": "Choose Explore freely and use WASD to walk.",
+      "phone": "touch"
     },
     {
       "id": "c3d1798965c1",
@@ -20361,7 +20383,7 @@ const catalog = {
         "Liziba"
       ],
       "summary": "Fly over the Yuzhong Peninsula and trace Chongqing’s changing skyline with Juan Stoppa’s travel photos and videos.",
-      "controls": "Start the tour. Pause at a landmark to look around, or switch between Today and History.",
+      "controls": "Start the tour. Pause, choose Night and drag the skyline.",
       "phone": "touch",
       "modes": [
         "Explore",
@@ -20376,6 +20398,331 @@ const catalog = {
       },
       "added": "2026-12-30",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "08c52881ed72",
+      "name": "Iompar 3D",
+      "maker": "@ciaran_lee",
+      "url": "https://iompar.fyi/3d/pearse",
+      "post": "https://x.com/ciaran_lee/status/2138310814041768210",
+      "place": "Dublin",
+      "country": "Ireland",
+      "center": [
+        53.3438,
+        -6.2546
+      ],
+      "terms": [
+        "Pearse Station",
+        "DART"
+      ],
+      "summary": "Follow live DART trains past Pearse Station and look across the rooftops of Dublin.",
+      "controls": "Drag to move around the station. Use the plus and minus controls to zoom.",
+      "modes": [
+        "Explore"
+      ],
+      "sources": [
+        "https://x.com/ciaran_lee/status/2138310814041768210"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/ciaran_lee/status/2138310814041768210"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30",
+      "phone": "touch"
+    },
+    {
+      "id": "2f3db4bfdd01",
+      "name": "Lisboa, Fly over Lisbon",
+      "maker": "@jmiehau",
+      "url": "https://voo-lisboa.pages.dev/",
+      "post": "https://x.com/jmiehau/status/2138187801703411808",
+      "place": "Lisbon",
+      "country": "Portugal",
+      "center": [
+        38.7076,
+        -9.1366
+      ],
+      "terms": [
+        "Lisboa",
+        "Tagus"
+      ],
+      "summary": "Fly over Lisbon as a seagull and follow the Tagus past the 25 de Abril Bridge.",
+      "controls": "Choose Fly. Steer with the arrow keys or use the flight controls on screen.",
+      "modes": [
+        "Fly"
+      ],
+      "sources": [
+        "https://x.com/jmiehau/status/2138187801703411808"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/jmiehau/status/2138187801703411808"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "f08db9b1ab8b",
+      "name": "From Here to Everywhere",
+      "maker": "@andrewsun74",
+      "url": "https://meshy.land/games/pvg24",
+      "post": "https://x.com/andrewsun74/status/2138170721381847351",
+      "place": "Shanghai",
+      "country": "China",
+      "center": [
+        31.2313,
+        121.47
+      ],
+      "terms": [
+        "PVG",
+        "Pudong International Airport"
+      ],
+      "summary": "Explore a vision of Shanghai Pudong International Airport in 2030.",
+      "controls": "Choose Start game, then Free roam. Drag to orbit the runways.",
+      "modes": [
+        "Explore"
+      ],
+      "sources": [
+        "https://x.com/andrewsun74/status/2138170721381847351"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/andrewsun74/status/2138170721381847351"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30",
+      "phone": "touch"
+    },
+    {
+      "id": "aece2fef3ef0",
+      "name": "Everyone's Railway Plan",
+      "maker": "@doparity",
+      "url": "https://minna-rail-solo.cocoa-fern-2679.chatgpt.site/",
+      "post": "https://x.com/doparity/status/2138215052163633330",
+      "place": "Japan",
+      "country": "Japan",
+      "center": [
+        36.2048,
+        138.2529
+      ],
+      "terms": [
+        "みんなの鉄道計画",
+        "Shinkansen",
+        "Tokyo"
+      ],
+      "summary": "Draw new rail links on a map of Japan or start with the existing Shinkansen network.",
+      "controls": "Choose solo, skip practice and start with the current Shinkansen lines. Drag the map to pan.",
+      "modes": [
+        "Map"
+      ],
+      "sources": [
+        "https://x.com/doparity/status/2138215052163633330"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/doparity/status/2138215052163633330"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "382ddf124054",
+      "name": "Porta Nigra Drive",
+      "maker": "@GodaraAryaman",
+      "url": "https://aryamangodara.github.io/porta-nigra-driving-simulator/",
+      "post": "https://x.com/GodaraAryaman/status/2138302826254377119",
+      "place": "Trier",
+      "country": "Germany",
+      "center": [
+        49.7596,
+        6.6445
+      ],
+      "terms": [
+        "Hauptmarkt",
+        "Roman bridge"
+      ],
+      "summary": "Drive through Trier’s Roman gate and look for a hidden parking spot among the landmarks.",
+      "controls": "Choose Start at the Porta Nigra. Use WASD or arrow keys to drive.",
+      "modes": [
+        "Drive"
+      ],
+      "sources": [
+        "https://x.com/GodaraAryaman/status/2138302826254377119"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/GodaraAryaman/status/2138302826254377119"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30",
+      "phone": "touch"
+    },
+    {
+      "id": "d4f517b6ede3",
+      "name": "NIT Srinagar 3D",
+      "maker": "@tusharverma_",
+      "url": "https://tusharv01.github.io/nit-srinagar-3d/",
+      "post": "https://x.com/tusharverma_/status/2138273242238644607",
+      "place": "Srinagar",
+      "country": "India",
+      "center": [
+        34.0745,
+        74.811
+      ],
+      "terms": [
+        "Hazratbal",
+        "Dal Lake",
+        "National Institute of Technology"
+      ],
+      "summary": "Find the lecture halls, hostels and sports grounds of NIT Srinagar on the banks of Dal Lake.",
+      "controls": "Use the category filters and drag to orbit the campus.",
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "sources": [
+        "https://x.com/tusharverma_/status/2138273242238644607"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tusharverma_/status/2138273242238644607"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30",
+      "phone": "touch"
+    },
+    {
+      "id": "cd8eef31130d",
+      "name": "Ride Hanoi",
+      "maker": "@tomnguyen_v",
+      "url": "https://ridehanoi.pages.dev/",
+      "post": "https://x.com/tomnguyen_v/status/2138206455216193769",
+      "place": "Hanoi",
+      "country": "Vietnam",
+      "center": [
+        21.047,
+        105.838
+      ],
+      "terms": [
+        "Hà Nội",
+        "Đường Thanh Niên"
+      ],
+      "summary": "Weave through motorbike traffic on Đường Thanh Niên in Hanoi.",
+      "controls": "Choose Just ride around. Hold W to accelerate.",
+      "modes": [
+        "Drive"
+      ],
+      "sources": [
+        "https://x.com/tomnguyen_v/status/2138206455216193769"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tomnguyen_v/status/2138206455216193769"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30",
+      "phone": "touch"
+    },
+    {
+      "id": "34fa81b7157e",
+      "name": "Vizag Ride",
+      "maker": "@imnitishk",
+      "url": "https://aroundvizag.click/",
+      "post": "https://x.com/imnitishk/status/2138195186161439115",
+      "place": "Visakhapatnam",
+      "country": "India",
+      "center": [
+        17.714,
+        83.323
+      ],
+      "terms": [
+        "Vizag",
+        "RK Beach",
+        "Kali Temple"
+      ],
+      "summary": "Walk the promenade at RK Beach in Visakhapatnam and explore the city on foot or by vehicle.",
+      "controls": "Choose Arrive in Vizag and use WASD to walk.",
+      "modes": [
+        "Walk",
+        "Drive"
+      ],
+      "sources": [
+        "https://x.com/imnitishk/status/2138195186161439115"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/imnitishk/status/2138195186161439115"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30",
+      "phone": "touch"
+    },
+    {
+      "id": "da8ae17f9379",
+      "name": "Old Kaohsiung",
+      "maker": "@shihchiehlee",
+      "url": "https://iuchampion.iucat.net/my-hometown/stroll",
+      "post": "https://x.com/shihchiehlee/status/2138227206304448866",
+      "place": "Kaohsiung",
+      "country": "Taiwan",
+      "center": [
+        22.6273,
+        120.3014
+      ],
+      "terms": [
+        "高雄",
+        "Chaishan"
+      ],
+      "summary": "Explore the streets and shopfronts of old Kaohsiung.",
+      "controls": "Drag across the street to look around.",
+      "modes": [
+        "Walk"
+      ],
+      "sources": [
+        "https://x.com/shihchiehlee/status/2138227206304448866",
+        "https://iuchampion.iucat.net/my-hometown"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/shihchiehlee/status/2138227206304448866"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30",
+      "phone": "touch"
+    },
+    {
+      "id": "fd23aec03027",
+      "name": "MadRide",
+      "maker": "@agrande",
+      "url": "https://thebeat.dev/arcade/madride/play.html",
+      "post": "https://x.com/agrande/status/2138311657692733625",
+      "place": "Madrid",
+      "country": "Spain",
+      "center": [
+        40.4168,
+        -3.7035
+      ],
+      "terms": [
+        "Gran Vía",
+        "longboard"
+      ],
+      "summary": "Take a longboard down seven Madrid streets, from Gran Vía to the bends of Cuesta de la Vega.",
+      "controls": "Select a route and Ride. Choose Drop in, then carve with A and D.",
+      "modes": [
+        "Race"
+      ],
+      "sources": [
+        "https://x.com/agrande/status/2138311657692733625",
+        "https://thebeat.dev/games/madride"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/agrande/status/2138311657692733625"
+      },
+      "added": "2026-12-30",
+      "checked": "2026-12-30",
+      "phone": "touch"
     }
   ],
   "featured": [

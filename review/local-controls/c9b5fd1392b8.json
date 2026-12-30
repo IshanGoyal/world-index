@@ -1,0 +1,38 @@
+{
+  "id": "c9b5fd1392b8",
+  "url": "https://bay-rum.diamond.vybloop.app/",
+  "baseline": "d1375b4758f6c0dd4475fd799644763168aad945",
+  "subject": "d0440a13c31cdc9ebb9dc9a6bb00e1b894a3977dda2bc2cd5a39460ef844e59e",
+  "creator": "https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6",
+  "checked": "2026-12-29",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-29",
+    "http": 200,
+    "canvas": true,
+    "colors": 595,
+    "inputMs": 4097,
+    "ms": 5650,
+    "before": "6b1408463eb11573ab0898b3d6d69712fc720a5f2d8d0fe6f32a91dd1d941317",
+    "after": "bc3f86298a1b64d3ace86590d67e5199832a5a784c2e612271c81d279942e70f",
+    "action": "Drag right and then left with the mouse.",
+    "result": "The view pivoted around the moored sloop to reveal the pier. Reversing the drag brought the mast and crane back into alignment.",
+    "controls": "Drag across the harbor to look around the boat."
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-29",
+    "http": 200,
+    "canvas": true,
+    "colors": 695,
+    "inputMs": 3871,
+    "ms": 5970,
+    "before": "163e44355eba13c463ed671e71cd31a2b0e396d08f8503e6b181d63a1ea9e65d",
+    "after": "2e0a32727fca426e304ba2c7beb89244b048802d447459ab7e5592b4b7ecbd9d",
+    "action": "Drag right and then left with one finger.",
+    "result": "The view pivoted around the moored sloop to reveal the pier. Reversing the drag brought the mast and crane back into alignment.",
+    "controls": "Drag across the harbor to look around the boat."
+  }
+}

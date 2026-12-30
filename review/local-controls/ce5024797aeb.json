@@ -1,0 +1,23 @@
+{
+  "id": "ce5024797aeb",
+  "url": "https://margalla-descent-pink.vercel.app",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "b0c0a79c1ee16e5fb0e1973be51c806325bd7552b36bbf6490f59a1c713cc61a",
+  "creator": "https://x.com/MUmairMustafa/status/2135615534880452824",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1814,
+    "inputMs": 7190,
+    "ms": 8997,
+    "before": "567d7599032d778243a3158921cde3371a3907fb260a478ce5bf18dbfb323658",
+    "after": "b8a382607ddb0e607f1020ae3cd384b236c47de97832074c4d6dae369f1e6615",
+    "action": "Select the full route and hold Arrow Down.",
+    "result": "The bicycle braked from 13 km/h to a stop on the descent.",
+    "controls": "Choose a route. Steer with the arrow keys and hold down to brake."
+  }
+}

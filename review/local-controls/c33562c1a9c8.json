@@ -1,0 +1,36 @@
+{
+  "id": "c33562c1a9c8",
+  "url": "https://nadiraliofficial.github.io/roadster/",
+  "baseline": "effbbec4958c88d1fea80c597d9462f0a208dc26",
+  "subject": "92b4bac501add25ade21eb2ab82aa343c978db79447fc233f0d29b35eebb54a0",
+  "creator": "https://github.com/NadirAliOfficial/roadster",
+  "checked": "2026-12-29",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1611,
+    "inputMs": 11340,
+    "ms": 13609,
+    "before": "86b33a8caeb3dc030a96a4c9176665f0e0f0a67be7e6f1d4c41c8dce6e3c1c42",
+    "after": "fd443bbdcb0db24b2b386858dcdd7041254bfca64f24cd07a722cf8c5eee2a2c",
+    "action": "Choose Start Driving and hold W.",
+    "result": "The pickup accelerated from rest to 75 km/h and shifted into second gear.",
+    "controls": "Choose Start Driving and hold W to accelerate.",
+    "directOnly": true
+  },
+  "touch": {
+    "run": 52629376931,
+    "job": 162863562621,
+    "ms": 78309,
+    "colors": 305,
+    "action": "Tap Start Driving and hold the up arrow.",
+    "result": "The arrow lights up, the car shifts from neutral into first gear and speed rises from 0 to 3 km/h.",
+    "controls": "Tap Start Driving and hold the bottom-right arrow to accelerate.",
+    "checked": "2026-12-29",
+    "review": "Manual review of the visible state before and after input",
+    "automatedOutcome": "canvas"
+  }
+}
