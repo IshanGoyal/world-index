@@ -257,17 +257,97 @@ test("a late retry supplies a baseline for the same slot tomorrow without invent
   assert.equal(next.metrics[id].day,19);
 });
 
+function distinctPosts(count){
+  return Array.from({length:count},(_,i)=>({
+    world_id:i.toString(16).padStart(12,"0"),
+    post_url:"https://x.com/creator/status/"+(BigInt(pid)+BigInt(i))
+  }));
+}
+
+test("806 slow lookups finish inside the budget with globally spaced starts",async()=>{
+  const rows=distinctPosts(806);
+  let time=now,active=0,peak=0;
+  const events=[],starts=[];
+  const wait=ms=>new Promise(resolve=>events.push({at:time+ms,resolve}));
+  const result=collect(rows,{},{},{
+    scheduled:true,clock:()=>time,pause:wait,
+    fetchCount:async()=>{
+      starts.push(time);
+      peak=Math.max(peak,++active);
+      await wait(5000);
+      active--;
+      return 125;
+    }
+  });
+  // Advance the simulated clock one timer at a time, including slow responses.
+  while(events.length){
+    events.sort((a,b)=>a.at-b.at);
+    const next=events.shift();
+    time=next.at;
+    next.resolve();
+    await new Promise(setImmediate);
+  }
+  const run=await result;
+  assert.equal(run.attempted,rows.length);
+  assert.equal(run.updated,rows.length);
+  assert.equal(run.stopped,false);
+  assert.equal(peak,4);
+  assert.equal(active,0);
+  assert(time-now>15*60000 && time-now<25*60000);
+  for(const [i,row] of rows.entries()){
+    if(i)assert(starts[i]-starts[i-1]>=650);
+    assert.equal(run.metrics[row.world_id].at,starts[i]+5000);
+  }
+});
+
+test("rate limits stop new requests and outstanding successes keep their own timestamps",async()=>{
+  const rows=distinctPosts(10),pending=[];
+  let time=now;
+  const result=collect(rows,{},{},{
+    ...options,clock:()=>time,fetchCount:()=>new Promise(resolve=>pending.push(resolve))
+  });
+  await new Promise(setImmediate);
+  assert.equal(pending.length,4);
+  pending[2](limited);
+  await new Promise(setImmediate);
+  pending[3](33);
+  await new Promise(setImmediate);
+  time+=700;
+  pending[1](22);
+  pending[0](11);
+  const run=await result;
+  assert.equal(run.stopReason,"rate limit");
+  assert.equal(run.attempted,4);
+  assert.equal(run.updated,3);
+  assert.equal(run.metrics[rows[3].world_id].at,now);
+  assert.equal(run.metrics[rows[0].world_id].at,time);
+  assert.equal(run.metrics[rows[0].world_id].total,11);
+  assert.equal(run.metrics[rows[2].world_id],undefined);
+});
+
+test("repeated lookup errors stop the queue and preserve the last known total",async()=>{
+  const rows=distinctPosts(20);
+  const old={[rows[0].world_id]:prior[id]};
+  const run=await collect(rows,old,{},{...options,fetchCount:async()=>{throw Error("unavailable");}});
+  assert.equal(run.stopReason,"consecutive failures");
+  assert.equal(run.attempted,8);
+  assert.equal(run.updated,0);
+  assert.equal(run.metrics[rows[0].world_id].total,111);
+});
+
 test("urgent X pairs are saved before timeout and the next pass collects only outstanding posts",async()=>{
   let time=now;
   const rows=[{world_id:same,post_url:post_url+"1"},batch[0]];
   const requests=[];
   const timed={...options,clock:()=>time,fetchCount:async url=>{
     requests.push(url);
-    time+=15*60000;
+    time+=25*60000;
     return 125;
   }};
   const partial=await collect(rows,prior,{},timed);
   assert.equal(partial.stopped,true);
+  assert.equal(partial.stopReason,"time limit");
+  assert.equal(partial.attempted,1);
   assert.equal(partial.metrics[id].day,14);
   assert.deepEqual(requests,[post_url]);
   const resumed=await collect(rows,partial.metrics,{},timed);
@@ -412,10 +492,11 @@ test("Grok totals without an exact observation time cannot start a 24h compariso
     "https://x.com/biko8/status/2122778315404836981");
 });
 
-test("only one scheduled X collection",{
+test("one scheduled X collection with five minutes reserved for publishing",{
   skip:!!process.env.VERCEL && !require("node:fs").existsSync(".github/workflows/x-views.yml")
 },()=>{
   const workflow=require("node:fs").readFileSync(".github/workflows/x-views.yml","utf8");
+  assert.match(workflow,/^    timeout-minutes: 30$/m);
   assert.deepEqual([...workflow.matchAll(/- cron: '([^']+)'/g)].map(m=>m[1]),["36 23 * * *"]);
 });
 

@@ -8,6 +8,8 @@ const {firstDay}=require("../src/ranking.js");
 const repo="IshanGoyal/world-index";
 const branch="x-views";
 const limited=Symbol("rate limited");
+const collectionLimit=25*60_000;
+const maxInFlight=4;
 
 async function lookup(url,request=fetch){
   const id=post(url);
@@ -60,19 +62,16 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
     const last=known.get(id);
     return !covered.has(id) && (!last?.at || started-anchor(last,started).at>=day-tolerance || realign(last));
   }).sort((a,b)=>deadline(a)-deadline(b));
-  let updated=0, failures=0, stopped=false;
-  for(const [id,url] of due){
-    // Reserve time to validate and publish partial results before the 18 minute
-    // runner timeout. A manual retry skips successfully measured posts.
-    if(clock()-started>=15*60000){stopped=true;break;}
-    await pause(650);
-    const total=await fetchCount(url).catch(()=>null);
-    if(total===limited){stopped=true;break;}
+  let attempted=0, updated=0, failures=0, stopReason=null;
+  async function measure(id,url){
+    let total;
+    try {total=await fetchCount(url);} catch {total=null;}
+    if(total===limited){stopReason="rate limit";return;}
     // A missing counter occasionally comes through as zero. Keep the dated
     // reading so the next pass can retry without losing the comparison.
     if(total===null || (total===0 && known.get(id)?.total>0)){
-      if(++failures>=8){stopped=true;break;}
-      continue;
+      if(++failures>=8)stopReason??="consecutive failures";
+      return;
     }
     failures=0;
     const latest={post:id,total,at:clock()};
@@ -81,6 +80,21 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
     known.set(id,{...latest,day:change,previous});
     updated++;
   }
+  // Space starts across the whole queue. A slow response can overlap later
+  // requests, but each post is sampled only once and keeps its completion time.
+  const pending=new Set();
+  for(const [id,url] of due){
+    if(pending.size>=maxInFlight)await Promise.race(pending);
+    if(stopReason)break;
+    await pause(650);
+    if(stopReason)break;
+    if(clock()-started>=collectionLimit){stopReason="time limit";break;}
+    attempted++;
+    const task=measure(id,url).finally(()=>pending.delete(task));
+    pending.add(task);
+  }
+  // Even after a stop, save successful requests that were already in flight.
+  await Promise.all(pending);
   const entries={};
   for(const w of rows){
     const record=known.get(post(w.post_url));
@@ -88,7 +102,7 @@ async function collect(rows,prior,seed,{clock=Date.now,fetchCount=lookup,pause=d
   }
   // Preserve readings on partial outages and drop stale deltas on retry.
   const metrics=read(JSON.stringify(entries),clock(),true);
-  return {metrics,updated,stopped,due:due.length,posts:targets.size};
+  return {metrics,attempted,updated,stopped:!!stopReason,stopReason,due:due.length,posts:targets.size};
 }
 
 // Check the published measurements, never the private bot queue. Only
@@ -137,9 +151,10 @@ async function run(env,request=fetch){
     if(id&&!active.has(id))covered.add(id);
   }
   const scheduled=env.GITHUB_EVENT_NAME==="schedule";
-  const {metrics,updated,stopped,due,posts}=await collect(rows,prior,seed,{fetchCount,covered,scheduled,importOnly});
+  const {metrics,attempted,updated,stopReason,due,posts}=await collect(rows,prior,seed,{fetchCount,covered,scheduled,importOnly});
   const items=Object.values(metrics);
-  console.log({worlds:rows.length,measured:items.length,posts,due,updated,
+  console.log({worlds:rows.length,measured:items.length,posts,due,attempted,updated,
+    unavailable:attempted-updated,unattempted:due-attempted,stopReason,
     trending:items.filter(m=>m.day!==null).length,missing:rows.length-items.length});
   const json=JSON.stringify(metrics);
   if(json!==original){
@@ -151,7 +166,8 @@ async function run(env,request=fetch){
     console.log("Published X views");
   }
   if(updated<due)console.warn("::warning::"+(due-updated)+" post readings unavailable. Last totals retained.");
-  if(stopped || (due>=10 && updated<due*0.8))throw Error("Incomplete public X refresh");
+  if(stopReason || (due>=10 && updated<due*0.8))
+    throw Error("Incomplete public X refresh ("+(stopReason||"below 80% coverage")+")");
 }
 module.exports={collect,lookup,run,limited,coverage};
 if(require.main===module)run(process.env).catch(error=>{

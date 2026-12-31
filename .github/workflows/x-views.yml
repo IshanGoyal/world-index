@@ -22,7 +22,8 @@ jobs:
   refresh:
     if: github.repository == 'IshanGoyal/world-index' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    # Leave five minutes beyond the collector's deadline to publish the snapshot.
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
