@@ -5,8 +5,8 @@ const { readFileSync } = require("node:fs");
 const { runInNewContext } = require("node:vm");
 const M = require("../src/models.js");
 
-test("a model credit never comes from a tool alone, a URL or a generic AI claim", () => {
-  for (const model of [null, undefined, 42, "", "Codex", "Claude Code", "SPIRITT",
+test("unreviewed mentions, URLs and generic AI claims cannot supply build credits", () => {
+  for (const model of [null, undefined, 42, "", "Codex review", "Claude Code compatible", "SPIRITT",
     "AI agents", "AI assistance, model not stated", "Built without GPT-6.3 Astra"]) {
     const w = { model, maker:"Claude", technologies:["Gemini"], url:"https://astra-games.ycombinator.com/" };
     assert.equal(M.label(w), "");
@@ -15,9 +15,25 @@ test("a model credit never comes from a tool alone, a URL or a generic AI claim"
     assert(!M.matches(w, "known"));
     assert(!M.matches(w, "gpt"));
   }
-  assert.equal(M.label({ model: "Codex (GPT-6.3 Astra), Claude Code" }), "GPT-6.3 Astra");
+});
+
+test("tools count in family filters and named models supersede the corresponding tool", () => {
+  for (const [model,key] of [["Codex","gpt"],["Claude Code","claude"]]) {
+    const w = {model};
+    assert.equal(M.label(w),model);
+    assert.deepEqual(M.inferred(w),[key]);
+    assert.deepEqual(M.keys(w),[key]);
+    assert(M.matches(w,key) && M.matches(w,"known") && !M.matches(w,"unknown"));
+  }
+  const mixed = { model: "Codex (GPT-6.3 Astra), Claude Code" };
+  assert.equal(M.label(mixed), "GPT-6.3 Astra + Claude Code");
+  assert.deepEqual(M.inferred(mixed),["claude"]);
+  assert.deepEqual(M.keys(mixed),["gpt","claude"]);
+  assert.deepEqual(M.inferred({model:"Codex, GPT-6.3 Astra, Claude Code, Opus 5.5"}),[]);
+  assert.deepEqual(M.keys({model:"Codex, Codex, Claude Code"}),["gpt","claude"]);
+  assert.deepEqual(M.keys({model:"DeepSeek V4.1 Flash, GLM 5.3"}),["deepseek","glm"]);
   assert.equal(M.label({ model: "Claude Code, Opus 5.5" }), "Claude Opus 5.5");
-  assert.equal(M.label({ model: "Claude and Codex" }), "Claude");
+  assert.equal(M.label({ model: "Claude and Codex" }), "Claude + Codex");
 });
 
 test("model aliases and multiple credits keep the versions and match all named families", () => {
