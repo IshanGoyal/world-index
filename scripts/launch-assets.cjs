@@ -36,8 +36,17 @@ function splitCatalog(source,files) {
   const path="src/"+key+"/details.json";
   files.set(path,json);
   catalog.details="/"+path;
+  // Encode the six fields shared by every world once. Rebuild the same objects
+  // synchronously before search, filtering or a direct launch can read them.
+  // Optional fields stay on each row, so absent properties remain absent.
+  const {worlds,...metadata}=catalog;
+  const rows=worlds.map(({id,name,url,maker,place,modes,...rest})=>{
+    assert([id,name,url,maker,place,modes].every(value=>value!==undefined));
+    return [id,name,url,maker,place,modes,rest];
+  });
+  const unpack="([id,name,url,maker,place,modes,rest])=>({id,name,url,maker,place,modes,...rest})";
   // Preserve any build-generated transfer tables appended after the catalog.
-  return prefix+JSON.stringify(catalog)+source.slice(end);
+  return prefix+"{..."+JSON.stringify(metadata)+",worlds:"+JSON.stringify(rows)+".map("+unpack+")}"+source.slice(end);
 }
 
 function assets(read){

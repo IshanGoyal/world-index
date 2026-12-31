@@ -1,0 +1,40 @@
+{
+  "id": "03bc21bafb21",
+  "url": "https://streetahari.lowkeybuilds.dev/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "7715cc8ef37b01459461db70a0ffae9fc385b104df2a936d5c8c6e9ce63363a8",
+  "creator": "https://github.com/Aayush0966/Streetahari",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1992,
+    "inputMs": 21857,
+    "ms": 25320,
+    "before": "4586b54ea75d438c7d33334d3e6e5b17a30e6aabaf2ef26e76027f557854d469",
+    "after": "6ea51d5daf4fc9c6f6ab0d847692a37eb1bb3ffb7b42365bdeeed94a3fea17cd",
+    "action": "Drag left across the aerial view.",
+    "result": "The view rotated around the illuminated junction, moving the winding road to the left of center.",
+    "controls": "Drag to orbit the city and explore the road network from above.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1778,
+    "inputMs": 21547,
+    "ms": 32101,
+    "before": "685760da9566357e2b83145caf84cbd0f26911ddbf89df222618053b00ed92cc",
+    "after": "7c291badf8fa53cece5b3c4c629e9cead172ff986fecd9b3d6908170ab45dea1",
+    "action": "Swipe left over the illuminated crossroads.",
+    "result": "The road swung across the skyline and the one-finger rotation hint cleared.",
+    "controls": "Swipe to turn. Use two fingers to move and zoom, or double-tap a street to land.",
+    "directOnly": true
+  }
+}

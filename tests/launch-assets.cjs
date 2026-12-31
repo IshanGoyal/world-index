@@ -64,10 +64,15 @@ test("retired games have no live route, directory entry, pass or shared launch",
   for(const id of [...picks.desktop,...picks.touch])assert(deployed.includes(id));
 });
 
+// Run the shipped initializer, then copy the result out of the test realm.
+function initialCatalog(source){
+  return JSON.parse(new Script(source+";JSON.stringify(catalog)").runInNewContext());
+}
+
 test("List search works before optional catalog details arrive",()=>{
   const {files}=assets(read);
   const code=[...files].find(([path])=>path.endsWith("/directory.js"))[1];
-  const {worlds}=JSON.parse(code.slice("const catalog = ".length,code.indexOf(";\n")));
+  const {worlds}=initialCatalog(code.slice(0,code.indexOf(";\n")));
   assert(worlds.every(w=>w.modes?.length));
   const search=require("../play/travel.js").search(worlds,require("../src/search.js"));
   for(const name of ["Under the Street","Downhill SF"]){
@@ -83,7 +88,9 @@ test("the initial catalog keeps every playable world intact and defers only opti
   const js=[...files].find(([path])=>path.endsWith("/directory.js"))[1];
   const before=JSON.parse(slim.slice("const catalog = ".length,-2));
   const first=js.slice(0,js.indexOf(";\n"));
-  const initial=JSON.parse(first.slice("const catalog = ".length));
+  // Include the unpacking code in the byte budget and check the actual objects
+  // the bundled player receives, including each optional property's presence.
+  const initial=initialCatalog(first);
   assert(Buffer.byteLength(first)<Buffer.byteLength(slim)*0.6);
   assert.match(initial.details,/^\/src\/[0-9a-f]{32}\/details\.json$/);
   const extra=JSON.parse(files.get(initial.details.slice(1)));

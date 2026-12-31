@@ -87,6 +87,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/play-250-bd24e89": false,
       "release/model-evidence-bd24e89": false,
       "release/play-seven-22d86b3": false,
       "release/catalog-models-effbbec": false,

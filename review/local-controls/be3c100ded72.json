@@ -1,0 +1,40 @@
+{
+  "id": "be3c100ded72",
+  "url": "https://joburg-street-walk.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "680a7c5a54520f44b7f05e353e6b305bb080637f586304d3c9e249ffdcbe1e07",
+  "creator": "https://x.com/FredandRods/status/2136943449467494577",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1856,
+    "inputMs": 19808,
+    "ms": 21980,
+    "before": "9c9dcf1c54136fd76ff7249e9c64f1ca8dea3090a6f9218bd5bc14f59fa287e7",
+    "after": "d49f1dab591c57b01515428fecd01021c9032ef12364619989773da423adcbbe",
+    "action": "Hold W on the skateboard after the street opens.",
+    "result": "The skater crossed the junction toward the delivery van and the creator panel appeared.",
+    "controls": "Use WASD or the arrow keys to ride, hold Shift to boost and drag to look around.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1737,
+    "inputMs": 20886,
+    "ms": 21963,
+    "before": "5425c7527f14208ddec1f69a603ae52f533e91d4484f10c50664515832a4ecb7",
+    "after": "2e592ea07382260b61bfa68651b5386f52f0a6c1193460cbcd4708290c20d553",
+    "action": "Tap to enter and swipe left across the street.",
+    "result": "The view turned from the middle of the intersection to the side street and building corner.",
+    "controls": "Enter the ride and move the left circle to steer. Drag elsewhere to look around and hold Boost to surge.",
+    "directOnly": true
+  }
+}

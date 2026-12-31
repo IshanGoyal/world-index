@@ -1,0 +1,40 @@
+{
+  "id": "4983bb542bfc",
+  "url": "https://meinwagenschwend.de/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "c1007a3a156cb05d834e2cf942e00fb3e49a35ce2c228fef446391aac31cefcc",
+  "creator": "https://x.com/annabellschfr/status/2136452259458240832",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1790,
+    "inputMs": 16448,
+    "ms": 18626,
+    "before": "73003dcd30c86168f93c13273bb16c55e00f1a01ecd6ee29346856d07f50de8a",
+    "after": "8e48a899d36ff78c1f931509c5800e2e9900d19bf99ded6a836860faace7f5b9",
+    "action": "Choose Frei fahren and hold W on Hauptstraße.",
+    "result": "The scooter accelerated from 0 to 30 km/h toward the white car.",
+    "controls": "Choose Frei fahren to ride freely. Drive with WASD and press F to dismount.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1853,
+    "inputMs": 15309,
+    "ms": 16427,
+    "before": "b9337fe00cc8b34c9aece5f4021a4164d9935fcf586cf9ea85c4efce006e26c6",
+    "after": "9b51bad3344d13c65b8963c6fdd470a8b8f54bd44385350cda0656b22a6796c1",
+    "action": "Tap Frei fahren and push the joystick upward.",
+    "result": "The rider moved along Hauptstraße and the speed rose from 0 to 14 km/h.",
+    "controls": "Tap Frei fahren. Slide the stick up to ride, move it sideways to steer and tap Absteigen to get off.",
+    "directOnly": true
+  }
+}

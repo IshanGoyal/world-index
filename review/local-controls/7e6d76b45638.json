@@ -1,0 +1,40 @@
+{
+  "id": "7e6d76b45638",
+  "url": "https://kandy.keshangamage.com/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "fafb94da75a7dacf0943a240caa0450d19ec63f9b6e3e509c0a5204a5ee656b9",
+  "creator": "https://x.com/keshan_07/status/2133927588682961199",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1882,
+    "inputMs": 42289,
+    "ms": 45150,
+    "before": "3239404e5b8f5ef128f91bedbcf244755f7032c755b5cc66beca5b51d41ef9e3",
+    "after": "b174a4cfdb47f47fd1612a2dc8a5f0188231945f58c7f0a4fea1aff934f95f60",
+    "action": "Click Temple of the Tooth in the bottom landmark row.",
+    "result": "The view moved from the Clock Tower to the moat and octagonal tower. The selected landmark changed.",
+    "controls": "Choose a landmark at the bottom to visit it. Select Orbit, Walk or Fly to explore from there.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1872,
+    "inputMs": 29489,
+    "ms": 32504,
+    "before": "3400437ae39eedc67e0e2b8f5ec0d2e577435f5ef0151a5eab1eae4ff0d5a922",
+    "after": "893b7180a2418f0ab56d15b932e5517e30ad02203460c147ed8550c8eae6edf5",
+    "action": "Tap Temple of the Tooth in the bottom landmark row.",
+    "result": "The clock tower gave way to the temple walls and the Temple of the Tooth control lit up.",
+    "controls": "Tap a landmark to travel to it. Use Orbit to look around, or switch to Walk or Fly.",
+    "directOnly": true
+  }
+}

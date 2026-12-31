@@ -1,0 +1,40 @@
+{
+  "id": "1a84ef8e9fa7",
+  "url": "https://simbarna.com/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "4849cf5cc258bbf66f9ecded9be566dd1612f72f74d6733b45d1e464a8510480",
+  "creator": "https://x.com/TheLetterEffe/status/2137905847875285303",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 996,
+    "inputMs": 37017,
+    "ms": 39034,
+    "before": "8a453c6dcbab4c3b39a164b61effd1aa1c6d730f93fce255020d0cded8af66c0",
+    "after": "da59d8ac9898b4af636c1fd3222a1a90a30b0405dfc0c48ebc20a373c168f9fb",
+    "action": "Select Start exploring, then hold W as the bike arrives in the square.",
+    "result": "The speed indicator rose from 0 to 7 km/h as the bicycle started across the square.",
+    "controls": "Choose Start exploring. Hold W to accelerate, steer with A and D, and brake with S.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1082,
+    "inputMs": 25473,
+    "ms": 29809,
+    "before": "2af2e0d8b76896d48214294827a0ac21bbd31353ebba3c740284cc7cad982e91",
+    "after": "0796dee1bd1f165a7b7227a9e5ebf895ebf5fb7c3a29ffba402ef5dc66e81b88",
+    "action": "Tap Start exploring and slide a thumb upward across the plaza.",
+    "result": "The bicycle went from rest to 27 km/h as pigeons scattered, and the tutorial advanced to hopping.",
+    "controls": "Tap Start exploring. Hold and slide a thumb to ride and steer. Flick upward with a second thumb to hop.",
+    "directOnly": true
+  }
+}

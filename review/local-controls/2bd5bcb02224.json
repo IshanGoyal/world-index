@@ -1,0 +1,40 @@
+{
+  "id": "2bd5bcb02224",
+  "url": "https://almeria3d.es/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "4907a649659356634835d125a5255848e7269a91417194ad969bb6aed0bd09e2",
+  "creator": "https://github.com/manusoler/almeria3d",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1652,
+    "inputMs": 21111,
+    "ms": 23200,
+    "before": "9d32252ac69440a9adb6cfdae69d0e96e4f573fa2aa7add1268709d5440158a8",
+    "after": "93fc5b05a3b5fe7a0546501be3bc0cb2d8adc2c44b72e70b2080f029ff0a784c",
+    "action": "Choose Saltar tutorial and drag left in the Carrefour parking lot.",
+    "result": "The camera swung away from the sign and red car toward the palm tree and parking shelters.",
+    "controls": "Choose Saltar tutorial to skip the introduction. Walk with WASD, drag to look around and press V to change the camera.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1663,
+    "inputMs": 10295,
+    "ms": 11564,
+    "before": "066a9acf0db48fb4f40125731c53bc5e752b3c16a4a83f2ecf0bc1a0d5c57162",
+    "after": "d3a17bc748ddf247155c99dd6e733f1adbf4c9aebd005984716807b69c10758d",
+    "action": "Tap Saltar tutorial and swipe left across the parking lot.",
+    "result": "The camera turned from the entrance to a palm tree across the lot. The compass rotated with it.",
+    "controls": "Tap Saltar tutorial. Use the left stick to walk and drag on the right to look around.",
+    "directOnly": true
+  }
+}

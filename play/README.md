@@ -776,3 +776,34 @@ SOFTWARE.
 - [City Limit](https://city-limit.vercel.app/) by Diego Prozzi. Captured during the local control check.
 - [Tesla Drive, San Francisco](https://sf-model-y-drive.marinatrajk.chatgpt.site/) by Marina. Captured during the local control check.
 - [Umeda Underground Dungeon Navi](https://umeda.zizly.co/) by Sumihiro. Captured during the local control check.
+
+## December 30 additional control checks
+
+- [Late for Class](https://lateforclassgame.com/) by suraj. Captured during the local control check.
+- [Grand Theft Aromat](https://janisch.me/grand-theft-aromat/) by Maximilian Janisch. Captured during the local control check.
+- [Almería 3D](https://almeria3d.es/) by Manuel Soler. Captured during the local control check.
+- [MIT Simulator](https://rivka.me/mitsimulator/) by Rivka Lipkovitz. Captured during the local control check.
+- [Vuela Santander](https://vuelasantander.es/) by Diego E.. Captured during the local control check.
+- [Kandy, City in 3D](https://kandy.keshangamage.com/) by Keshan Gamage. Captured during the local control check.
+- [Yellow Shift](https://yellow-shift-nyc.vercel.app/) by Ekta. Captured during the local control check.
+- [JMU Scoot](https://jmuscoot.com/) by Will Cassell. Captured during the local control check.
+- [Exit Lah!](https://exit-lah.vercel.app/) by Natalie Ho. Captured during the local control check.
+- [Ride Manchester](https://ride-manchester.vercel.app/) by Sensei Kun Aguero. Captured during the local control check.
+- [Indiranagar on a Yulu](https://rishabhjaiz.github.io/indiranagar-on-a-yulu/) by Rishabh Jain. Captured during the local control check.
+- [Jungfrau Wingsuit](https://wingsuit-simulator.vercel.app/) by Robin Ebers. Captured during the local control check.
+- [Đi bộ Sài Gòn](https://walkaroundhcm.vercel.app/) by Tin. Captured during the local control check.
+- [Mumbai Auto](https://mumbai-auto.vercel.app/) by nirmalp07. Captured during the local control check.
+- [Tayelet](https://tayelet.vercel.app/) by Gadi. Captured during the local control check.
+- [Murcia Open World](https://mazarzycki.github.io/murcia3d/) by NubeCode. Captured during the local control check.
+- [Chennai Madness](https://cm.gln.me/) by Lakshmi Narayanan G. Captured during the local control check.
+- [Chennai Drive](https://chennai-drive.vercel.app/) by Dinesh H. Captured during the local control check.
+- [Park Slope 1897](https://parkslope.stewartavery.com/) by Stewart Avery. Captured during the local control check.
+- [Rund um Wagenschwend](https://meinwagenschwend.de/) by Annabell. Captured during the local control check.
+- [SimBarna](https://simbarna.com/) by theletterf. Captured during the local control check.
+- [Ride Around Ahmedabad](https://ridearoundahmedabad.vercel.app/) by Gaurav Makwana. Captured during the local control check.
+- [Purdue After Rain](https://purdueafterrain.com/) by Joonyeoup Kim. Captured during the local control check.
+- [Ride Chennai](https://ride-chennai.vercel.app/) by Chrisondesk. Captured during the local control check.
+- [Drive the Five Towns](https://explore5towns.vercel.app/) by Ploni Builds. Captured during the local control check.
+- [Northwestern Simulator](https://northwesternsimulator.com/) by Ferdy Salmons. Captured during the local control check.
+- [Kanegafuchi](https://kanegafuchi.netlify.app/) by kanegafuchi_rep. Captured during the local control check.
+- [2 A.M. in Halifax](https://hanpengwang.vercel.app/halifax) by Hands-On Han. Captured during the local control check.

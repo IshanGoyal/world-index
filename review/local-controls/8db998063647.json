@@ -1,0 +1,40 @@
+{
+  "id": "8db998063647",
+  "url": "https://walkaroundhcm.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "fd0c9fcd865f8f0931dd2c372585dc08836f9c28e019d6522907297aade935e2",
+  "creator": "https://x.com/chungquantin/status/2135980464217399757",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1792,
+    "inputMs": 28580,
+    "ms": 29999,
+    "before": "a2c55de0a30239890bd47203d72a42adeebd73308cded659d1bfc49fc4f59b1b",
+    "after": "5a3fd97c93914e5e1ad4a0df687b9ce5b209b01e071e7be4c057d87794c5b695",
+    "action": "Choose Tự do and Bắt đầu, then drag left on Đồng Khởi.",
+    "result": "The view turned from the building across the street toward the trees and lights on the corner.",
+    "controls": "Select Tự do and Bắt đầu to explore freely. Drag to look around and use WASD to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1934,
+    "inputMs": 25375,
+    "ms": 27768,
+    "before": "4c6c97645c2218740d126c8bbb21e008bd034444173c7c642e198886fc42474c",
+    "after": "dfce9b05da8b5743d5b6eba7eb3255a6c0d1913a858cd2cb975451f53bd84f01",
+    "action": "Choose Tự do, tap Bắt đầu, then swipe left on the right side.",
+    "result": "The view turned from the green gate to the street and mopeds beside it.",
+    "controls": "Choose Tự do and tap Bắt đầu. Use the left stick to walk, swipe to look around and tap Nhảy to jump.",
+    "directOnly": true
+  }
+}

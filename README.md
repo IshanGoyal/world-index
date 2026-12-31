@@ -2,13 +2,13 @@
 
 [Start a random trip](https://tabtourist.com/#play) · [Browse all worlds](https://tabtourist.com/#directory) · [Device checks](review/tour-quality.md)
 
-The December 30 review cleared 198 desktop games and 170 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List, search and filters cover the full public catalog on every device. Random, Next and Tab use the smaller Shuffle pool. Switching between X views and Trending 24h keeps the same worlds and filters. A review may expire or a host may go offline.
+The December 30 review cleared 236 desktop games and 208 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List, search and filters cover the full public catalog on every device. Random, Next and Tab use the smaller Shuffle pool. Switching between X views and Trending 24h keeps the same worlds and filters. A review may expire or a host may go offline.
 
 The homepage opens on a rotating globe. Tap a city pin to start its only playable world or choose among multiple games. The first five results keep their ranking. Scroll to find every other game playable here on this device. A play icon opens a world here. An arrow opens the creator’s site in a new tab. Choose **List** to search or **Tab** to start a trip. On desktop, Globe and List show the total number of indexed worlds beside **Random**. On smaller screens, use the shuffle icon for **Random**. **Random**, **Next world** and **Tab** draw from unseen worlds eligible on this device.
 
 A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. During play, press **Escape** to return to your search or choose the Tab Tourist logo to open the globe. **Resume tour** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. The directory keeps the original link available.
 
-The [public index](https://tabtourist.com/catalog.html) lists **1,135 worlds**, including 22 additional creator submissions. Of those, 212 support in-page play on at least one device, 921 open on the creator’s site and two are temporarily unavailable. See the [December 27 inventory](review/coverage-20261227.csv) for the earlier breakdown.
+The [public index](https://tabtourist.com/catalog.html) lists **1,135 worlds**, including 22 additional creator submissions. Of those, 250 support in-page play on at least one device, 883 open on the creator’s site and two are temporarily unavailable. See the [December 27 inventory](review/coverage-20261227.csv) for the earlier breakdown.
 
 ## Find a world from the part you remember
 

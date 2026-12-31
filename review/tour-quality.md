@@ -2,14 +2,52 @@
 
 ## December 30 in-page review
 
-The index contains 1,135 worlds. 212 support in-page play on at least one device, 921 open on the creator’s site and two are temporarily unavailable.
+The index contains 1,135 worlds. 250 support in-page play on at least one device, 883 open on the creator’s site and two are temporarily unavailable.
 
-The December 30 review cleared 198 desktop games and 170 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
+The December 30 review cleared 236 desktop games and 208 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
 
 Each local receipt identifies the creator and exact launch, the reviewed device, the action, the visible result and the hashes of the two captures. The player checks the review date, identity, launch and device before admission. Timings include deliberate waits and capture overhead. A direct-only control pass leaves the game out of automatic rotation on that device. Previous CI evidence remains attached to the device it tested.
 
 | World | In-page | Shuffle |
 | --- | --- | --- |
+| [Pelican Round Hong Kong](local-controls/f8408d2cb612.json) | Both | — |
+| [Founder Simulator SF](local-controls/1972c896e01a.json) | Both | — |
+| [Salt Spring World](local-controls/7d7d0ddbc003.json) | Both | — |
+| [Late for Class](local-controls/d47d13fbdba6.json) | Both | — |
+| [Grand Theft Aromat](local-controls/0130fef727a6.json) | Both | — |
+| [Almería 3D](local-controls/2bd5bcb02224.json) | Both | — |
+| [MIT Simulator](local-controls/86f7bc25fd5c.json) | Both | — |
+| [Vuela Santander](local-controls/75236713bbc8.json) | Both | — |
+| [Beit Romano / Teder](local-controls/e85349608f5d.json) | Both | — |
+| [Kandy, City in 3D](local-controls/7e6d76b45638.json) | Both | — |
+| [Yellow Shift](local-controls/b6c9dd5f47de.json) | Both | — |
+| [JMU Scoot](local-controls/c62beee7e0c1.json) | Both | — |
+| [Exit Lah!](local-controls/f53b6b2ec5f7.json) | Both | — |
+| [Ride Manchester](local-controls/89b299de032a.json) | Both | — |
+| [Indiranagar on a Yulu](local-controls/e387c2eff69a.json) | Both | — |
+| [Jungfrau Wingsuit](local-controls/44cae64964d4.json) | Both | — |
+| [Đi bộ Sài Gòn](local-controls/8db998063647.json) | Both | — |
+| [Mumbai Auto](local-controls/8a5f8c85ce3c.json) | Both | — |
+| [Bike Lisbon](local-controls/fbd49154a2b5.json) | Both | — |
+| [Sugarbowl](local-controls/0c1a0c087bab.json) | Both | — |
+| [Marine Drive](local-controls/87649746febe.json) | Both | — |
+| [Tayelet](local-controls/3cc9ef5da8bd.json) | Both | — |
+| [Murcia Open World](local-controls/b6366e7abcc4.json) | Both | — |
+| [Chennai Madness](local-controls/fdf28d0917da.json) | Both | — |
+| [Chennai Drive](local-controls/68f4cde5d304.json) | Both | — |
+| [Park Slope 1897](local-controls/5fc8525e1780.json) | Both | — |
+| [Rund um Wagenschwend](local-controls/4983bb542bfc.json) | Both | — |
+| [SimBarna](local-controls/1a84ef8e9fa7.json) | Both | — |
+| [Streetahari](local-controls/03bc21bafb21.json) | Both | — |
+| [Penn Simulator](local-controls/a89d3d475979.json) | Both | — |
+| [Ride Around Ahmedabad](local-controls/83bfcde5018c.json) | Both | — |
+| [Purdue After Rain](local-controls/2bbf1ff0e0e6.json) | Both | — |
+| [Joburg Street Walk](local-controls/be3c100ded72.json) | Both | — |
+| [Ride Chennai](local-controls/a5094e0be882.json) | Both | — |
+| [Drive the Five Towns](local-controls/3bb16d096a54.json) | Both | — |
+| [Northwestern Simulator](local-controls/75e358710e45.json) | Both | — |
+| [Kanegafuchi](local-controls/027229df71a6.json) | Both | — |
+| [2 A.M. in Halifax](local-controls/3cf22bb1f6b0.json) | Both | — |
 | [Kōenji Station](local-controls/d3286bef41ff.json) | Both | — |
 | [Miami OH Simulator](local-controls/a244b037aa6e.json) | Both | — |
 | [Ride Around SF](local-controls/5a7bf1eb690e.json) | Both | — |

@@ -1,0 +1,40 @@
+{
+  "id": "3cc9ef5da8bd",
+  "url": "https://tayelet.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "82d6779363edb76f456d477a6725dccff0633e0ee743f22739968550e712cd2c",
+  "creator": "https://x.com/thereisnogadi/status/2136954215222395125",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1815,
+    "inputMs": 5285,
+    "ms": 5889,
+    "before": "6a0f11439df982ca43cf87d9b27dc6cf2d8dc4c534c654bb4293d253de9e1b0a",
+    "after": "811022de3a612c2222c4051f05d4f0313ed28ab6bc4bfa282f0f74c280f5bcad",
+    "action": "Choose Ride and drag left over the seafront.",
+    "result": "The view turned from behind the cyclist to the beach shelter and surfboards.",
+    "controls": "Choose a starting point and select Ride. The bike moves automatically. Drag to look around.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1553,
+    "inputMs": 8845,
+    "ms": 12442,
+    "before": "b5cfb45dda3d42d0e576e4122ee346670315b2d311de50b5bf5bc5e71759582b",
+    "after": "b58fe9ab844f6e335a1fe69e2aa310bc785ec331bc5bdaa1a00a9fa1015e8e2a",
+    "action": "Tap Ride and swipe left across the bike path.",
+    "result": "The camera turned from the rider to face the seafront pavilion and beach.",
+    "controls": "Choose a starting point and tap Ride. Swipe to look around while the bike moves, or hold Fast.",
+    "directOnly": true
+  }
+}

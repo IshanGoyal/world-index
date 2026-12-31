@@ -1607,9 +1607,20 @@ test("a clean creator URL opens the same world as the old hash and keeps Back an
   }
 });
 
+test("the reviewed MIT simulator launches on both devices without entering Shuffle",()=>{
+  const id="86f7bc25fd5c", slug="mit-simulator-rivka-lipkovitz";
+  const picks=require("../src/tour-picks.js"), evidence=require("../src/device-passes.js");
+  for(const touch of [false,true]){
+    const {$,location}=shell({id,slug,path:slug+"/"},undefined,touch,0,evidence,picks);
+    assert.equal(location.pathname,"/"+slug);
+    assert.equal($("player").dataset.world,id);
+    assert(!picks[touch?"touch":"desktop"].includes(id));
+  }
+});
+
 test("original-only URLs show a single listing without launching a different world",()=>{
   const picks=require("../src/tour-picks.js"), evidence=require("../src/device-passes.js");
-  for(const [id,slug] of [["a3e543f8f832","manhattan"],["86f7bc25fd5c","mit-simulator-rivka-lipkovitz"]]){
+  for(const [id,slug] of [["a3e543f8f832","manhattan"],["d5c6380281f6","mit-simulator-ayden-soderblom"]]){
     const {$,location}=shell({id,slug,path:slug+"/"},undefined,false,0,evidence,picks);
     assert.equal(location.pathname,"/"+slug);
     assert.equal($("player").dataset.world,undefined);

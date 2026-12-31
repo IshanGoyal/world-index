@@ -1,0 +1,40 @@
+{
+  "id": "44cae64964d4",
+  "url": "https://wingsuit-simulator.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "f4b5449c4a9e2f3b09eb235df04b5f3db00dab91c5902bfc38ec496e69f4f7e8",
+  "creator": "https://x.com/robinebers/status/2135442264885272906",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1732,
+    "inputMs": 21611,
+    "ms": 25876,
+    "before": "08598765ea67098062bce40085b366b8954f8d33b914a9b8d3a7409895b616d8",
+    "after": "8a88d63a3d53313cf5699f20848e02c48999ce4d21eb4f26683c63777aef6d17",
+    "action": "Press Space at the 4,040 m launch point.",
+    "result": "The wingsuit opened over the clouds as the speed display reached 11 mph.",
+    "controls": "Press Space to jump, steer with WASD and use F to open the parachute.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1703,
+    "inputMs": 28315,
+    "ms": 32127,
+    "before": "c50835b3c1b8cb7a2ce3d51d83427987185a9b959bcba448d3a9071dfc30f4f2",
+    "after": "39f78aad31441b5ea3666d45d86750927d2ded446f3cbfd1abf01042ca92b4bf",
+    "action": "Tap the center of the slope at Jungfrau.",
+    "result": "The mountain selector disappeared and the launch countdown opened with the wingsuit over the valley.",
+    "controls": "Tap to jump. Drag to steer, pull down to climb or push up to dive.",
+    "directOnly": true
+  }
+}

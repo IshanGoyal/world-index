@@ -1,0 +1,40 @@
+{
+  "id": "75e358710e45",
+  "url": "https://northwesternsimulator.com/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "9a342874999e7f0b1097eb341beea1dd9f0222b0fed39eea68dcf0e8ce4a2ca2",
+  "creator": "https://x.com/FerdySalmons/status/2127821363356557372",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1548,
+    "inputMs": 23488,
+    "ms": 25498,
+    "before": "d74a8cbbc1924029d8adb921ff85d4dc215b4d427859301bb8b8dd65ae14f855",
+    "after": "1d205ec501e8ea6ccbe40e18635cff6f9ef93d59b64af3b6c8f67b2ec038d847",
+    "action": "Click Play and drag left across South Campus.",
+    "result": "The lamp post shifted toward the middle of the screen and the upper stories of the building came into view.",
+    "controls": "Choose Play. Walk with WASD and drag to look around. Press E for the bike or F for the jetpack.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1494,
+    "inputMs": 12376,
+    "ms": 13643,
+    "before": "c05a54680984788712c1ad7992ae68395a8f9c4e394d8089126086fa264216bf",
+    "after": "39641d7989a93f1abafabd2e64fa1bbc6c7ee8479b9890fcb3073480b46e616b",
+    "action": "Tap Play and swipe left beside the South Campus avatar.",
+    "result": "The camera turned toward the path behind the lamp and another student came into view on the left.",
+    "controls": "Tap Play and swipe to turn the camera. Use the left stick to move and tap Jump, Bike or Jet.",
+    "directOnly": true
+  }
+}

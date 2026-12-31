@@ -1,0 +1,40 @@
+{
+  "id": "a5094e0be882",
+  "url": "https://ride-chennai.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "33cdd015ded0fad35817a2447ccdddccb3b62391d20581b3d81689afde0e1332",
+  "creator": "https://x.com/Chrisondesk/status/2136061008049569982",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1298,
+    "inputMs": 16092,
+    "ms": 18258,
+    "before": "d92ed63ed029b488cb5eaabae9b43ad2bc45e1809a83e1ca84f680cb6571cba1",
+    "after": "fac117355617a4a360d62af4127f4b7cba2aed00d62b8c6d21d97b8d79ece696",
+    "action": "Hold W after the Chennai street opens.",
+    "result": "The bike moved toward the yellow road marker and accelerated from 0 to 14 km/h.",
+    "controls": "Hold W or the up arrow to go. Steer with A and D, brake with S and switch views with V.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1410,
+    "inputMs": 16808,
+    "ms": 18937,
+    "before": "5293d656a934c93c3a79991ad5ec7c8b14202792ca65573a22129d7ce090e94b",
+    "after": "c91227c0fb2254a5af6b91c0e27fa65adb501d7d9d307823659988b019098120",
+    "action": "Hold the yellow Go button.",
+    "result": "The speedometer rose from zero to 16 km/h as the bike neared the turn.",
+    "controls": "Hold Go to move. Use Left and Right to steer, Brake to stop and View to change the camera.",
+    "directOnly": true
+  }
+}

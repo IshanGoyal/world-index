@@ -1,0 +1,40 @@
+{
+  "id": "f8408d2cb612",
+  "url": "https://johnsontamiwt.github.io/pelican-hk/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "39b16e1ba28ea90b8243274b85aae321dab79c7c01f0dd6378b57b1c9f71d2c3",
+  "creator": "https://github.com/johnsontamiwt/pelican-hk",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1914,
+    "inputMs": 10374,
+    "ms": 10962,
+    "before": "7f7e18c468967bfa2bf7d0a96b36006aa3224c801cb844dff36ea13ad9dc0181",
+    "after": "d16803f790283e1800d2bfa86f797f45da97a223d1dd8c1f9d19e1b4e7af5709",
+    "action": "Drag left over the bicycle.",
+    "result": "The view rotated from a side profile to a front three-quarter view of the pelican.",
+    "controls": "Drag to turn the camera as the pelican pedals. Use the bottom bar to change speed or pause.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1930,
+    "inputMs": 9067,
+    "ms": 10100,
+    "before": "4c783cd4d64b45516eeb2d05d0eac4dbefddeeef276f5a7842762691e2fd113a",
+    "after": "fb6345693592557c6901e3aa14e4ca2154de44d1498d2abd3bc75218df7d53c1",
+    "action": "Swipe left over the bicycle.",
+    "result": "The camera turned toward the front wheel and revealed the street behind the rider.",
+    "controls": "Swipe to look around while the pelican cycles. Tap the bottom controls to change the view or pause.",
+    "directOnly": true
+  }
+}

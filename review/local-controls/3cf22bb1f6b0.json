@@ -1,0 +1,40 @@
+{
+  "id": "3cf22bb1f6b0",
+  "url": "https://hanpengwang.vercel.app/halifax",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "95c7aa165f70b3ba1f0278d55088728f76497521dca4b7a13b7f752678626d58",
+  "creator": "https://x.com/hands_on_han/status/2137679452230558015",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1756,
+    "inputMs": 18862,
+    "ms": 19479,
+    "before": "ef31c597865b87f8e6d6cc73115f31c93c312a893ac34d0dd9a6dafa6df59c60",
+    "after": "1a4e6e87204a931fd263b242a7bf2b40944639953d9204b26d8611eb76e0ea75",
+    "action": "Choose Take off and drag left across the street.",
+    "result": "The gull banked from the street toward the lit doorway on the corner of the Old Bank of Commerce.",
+    "controls": "Choose Take off. Drag left or right to turn, up or down to climb or dive. Press E to land.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1756,
+    "inputMs": 14040,
+    "ms": 15027,
+    "before": "0adc5f3d9b41e49ee9cdedf0573c5c2421f4e2f09401ae1cd69645566cfb9cf7",
+    "after": "bdc867979348abae979798f755f37ab36490924ab8b0e0b30d811802b8464b34",
+    "action": "Tap Take off, then tap View over George Street.",
+    "result": "The camera switched from behind the gull to a first-person view down George Street.",
+    "controls": "Tap Take off. Drag to turn, climb or dive. Tap View to switch the camera.",
+    "directOnly": true
+  }
+}

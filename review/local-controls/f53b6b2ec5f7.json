@@ -1,0 +1,40 @@
+{
+  "id": "f53b6b2ec5f7",
+  "url": "https://exit-lah.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "3acf0bfea9e48b001b8fbd36755aa7b84c4ea6de9b1b1accc821dbe1bc335384",
+  "creator": "https://x.com/nathoyina/status/2137542469890031677",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1503,
+    "inputMs": 12442,
+    "ms": 14525,
+    "before": "a173ef73c4df20ddf68ea09e88ec39bdfa28e8223b3d0a0c97c339d530c8bf8e",
+    "after": "a63ab4951ec08561f619381f08d015b8383983c8ab2289582a230b72b8f0e1b4",
+    "action": "Hold W at Orchard station.",
+    "result": "The view moved forward along the blue line toward the ticket gates and overhead signs.",
+    "controls": "Use WASD to move along the marked path. Choose the exit or tap Next to follow the route.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1410,
+    "inputMs": 11694,
+    "ms": 13655,
+    "before": "aa4b8df0bb2330604a2621c4670780f2108bf6203c8d3778d514d346072791d8",
+    "after": "ece0941bc25cfdc3098dcdee99c53be986fe8718be7ac28925dee434006959fd",
+    "action": "Swipe left from the center of the station concourse.",
+    "result": "The view turned past Passenger Service toward the wall and platform pillar.",
+    "controls": "Use the stick to move and swipe to look around. Tap Next to advance along the route.",
+    "directOnly": true
+  }
+}

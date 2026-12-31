@@ -1,0 +1,40 @@
+{
+  "id": "b6366e7abcc4",
+  "url": "https://mazarzycki.github.io/murcia3d/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "2ecf863363424fdaa907dc376dcc04e702fcb87f574eb494fe89eaac0bd094eb",
+  "creator": "https://github.com/mazarzycki/murcia3d",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1657,
+    "inputMs": 15854,
+    "ms": 19829,
+    "before": "45f754e50acbb89d72d3b50d75f31e87171f826ddc22b4865f23b86fcb3cfaff",
+    "after": "f1e82962ec505e46d6354141bd7ff9f26f638f3d490b8662c96755a01cda0f0d",
+    "action": "Choose Play, start with the default character and hold W.",
+    "result": "The character walked toward the cathedral. The tutorial advanced from walking to camera controls.",
+    "controls": "Choose Play and Start. Walk with WASD or the arrow keys, then drag to look around.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1642,
+    "inputMs": 19240,
+    "ms": 20301,
+    "before": "43c19196cb9e9ed222c1c9582cd607d3b1ffb5c8ad049f3fd87a210230dcccc8",
+    "after": "bd0ea2d256ee145609762d310b796f29b023eb0bf281e1ba58e1b93b254ac297",
+    "action": "Choose Play, start with the default character and swipe left beside the cathedral.",
+    "result": "The view turned away from the cathedral entrance toward the café umbrellas.",
+    "controls": "Tap Play and Start. Move with the white circle on the left and swipe on the right to look around.",
+    "directOnly": true
+  }
+}

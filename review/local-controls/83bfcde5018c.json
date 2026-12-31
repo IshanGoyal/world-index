@@ -1,0 +1,40 @@
+{
+  "id": "83bfcde5018c",
+  "url": "https://ridearoundahmedabad.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "9a0468547ab4c3c68fb7f8461b7c9ef88f33c1babb01140ab2287407453630d4",
+  "creator": "https://x.com/CAG_aurav/status/2136524797706469476",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1755,
+    "inputMs": 16495,
+    "ms": 18480,
+    "before": "591e1e58b9014aa79db35b08f332c4a0a28fe78ced9774e941f26ef1c68fa05a",
+    "after": "1f86447dcacc407fd9c373d4894fc7c2dac569a3789a3a4bf9e126a8447e5ee3",
+    "action": "Start at Atal Bridge on foot and hold W.",
+    "result": "The character advanced along the bridge and reached the couple beside the pedestrian lane.",
+    "controls": "Choose a starting point and tap Start. Walk with WASD and look around with the mouse.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1752,
+    "inputMs": 14057,
+    "ms": 15123,
+    "before": "4be6b39cf92c08a60c64bf4031715ada9a80716fda4e9e55736c46e9c88e38da",
+    "after": "f20f37f60a891e8f297cbee4675249dc66a360e73e7f2bb8d65adf926aeb74b4",
+    "action": "Start at Atal Bridge on foot and swipe left on the right side.",
+    "result": "The view rotated from the bridge walkway to the river through the railing.",
+    "controls": "Choose a starting point and tap Start. Move with the left stick and swipe on the right to look around.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "a89d3d475979",
+  "url": "https://upennsim.com/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "f1fe9ec4fed9812f9479692bfc6310b54d8d7b373056648ff8648b5973930e5f",
+  "creator": "https://x.com/vedhramesh/status/2127902238064464120",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1846,
+    "inputMs": 13186,
+    "ms": 15387,
+    "before": "a9a325a9a2326dd1eca6e0764ea64c54a26acefcdc7221ec8e9990dafc05f3aa",
+    "after": "adf48db71d8adf9caada98319894073b8e3ef9a0b78e3a025b7658997b8fc840",
+    "action": "Choose Solo and hold W in front of Steinberg-Dietrich Hall.",
+    "result": "The student walked off the compass rose and onto the brick path.",
+    "controls": "Choose Solo. Use WASD to walk, Shift to run, Space to jump and T to take a scooter.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1692,
+    "inputMs": 12183,
+    "ms": 15070,
+    "before": "00b97284aa579f63979bd0547e0acc67b2960843269ed1a6b5549a82910dcff7",
+    "after": "23c691769e6e372385bd19b57e64208ab3c6915516a271d1c823cf3e861db4e0",
+    "action": "Tap Solo and swipe left across the right side of the path.",
+    "result": "The camera turned across the compass rose to reveal the brick wall on the left.",
+    "controls": "Tap Solo. Move with the left stick, swipe to look around and tap Ride to take a scooter.",
+    "directOnly": true
+  }
+}

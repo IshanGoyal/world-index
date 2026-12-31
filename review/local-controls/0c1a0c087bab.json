@@ -1,0 +1,40 @@
+{
+  "id": "0c1a0c087bab",
+  "url": "https://sugarbowl-resort.replit.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "94727420083f548bf8865b6f941b9899e845ff01fd85360ba54027ce5fdf064a",
+  "creator": "https://x.com/samuel_spitz/status/2135468736899686404",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1861,
+    "inputMs": 22656,
+    "ms": 23380,
+    "before": "96aaf13227e29e9453262032d82e381906cc01f6a2715deb21be9a358b580ddc",
+    "after": "42496245568718b898594a1fff13a17b92b45edc41071eed59a1a5fdf5a903f1",
+    "action": "Select Aerial View and drag left over the runs.",
+    "result": "The highlighted run changed from Pioneer Trail to Roller Pass, a black run on the summit.",
+    "controls": "Open Aerial View. Drag to look around the mountain, scroll to zoom, choose a run and click Ride Up.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1801,
+    "inputMs": 11038,
+    "ms": 13271,
+    "before": "1ac9abc0795c66278a5e83b51a72f45df35b377a4bb5e50f91bfff0e8530660a",
+    "after": "f24be6cd424cd9c330e7ef53ac61038478be6c86d74518fea744f6ca183273a2",
+    "action": "Choose Aerial View and select Mt. Lincoln.",
+    "result": "The map zoomed to the summit and centered the Mt. Lincoln label.",
+    "controls": "Tap Aerial View. Select a summit to zoom, choose a run and tap Ride Up.",
+    "directOnly": true
+  }
+}
