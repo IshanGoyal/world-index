@@ -87,7 +87,7 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "release/x-refresh-dd7b48d": false,
+      "release/five-confirmed-credits-dd7b48d": false,
       "release/model-credits-0a33587": false,
       "release/play-250-bd24e89": false,
       "release/model-evidence-bd24e89": false,
@@ -119,6 +119,7 @@
       "release/x-views-13-c9cbce1": false,
       "release/latency-f780110": false,
       "release/share-midnight-atlas-1b5e1c8": false,
+      "release/x-refresh-dd7b48d": false,
       "tour-health": false,
       "world-opens": false,
       "x-views": false
