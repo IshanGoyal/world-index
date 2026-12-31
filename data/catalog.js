@@ -1,7 +1,7 @@
 // First-party reviews and separately sourced directory listings. Neither grants playback.
 const catalog = {
   "date": "2026-12-25",
-  "latest": "2026-12-30",
+  "latest": "2026-12-31",
   "worlds": [
     {
       "id": "5f46f029cd8a",
@@ -12589,7 +12589,9 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/magicgh/shibati"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "controls": "Use WASD to walk and drag to look. Click the map at lower left to see the neighborhood.",
+      "phone": "touch"
     },
     {
       "id": "04c4658efce0",
@@ -19536,7 +19538,7 @@ const catalog = {
     {"id":"504311548d1d","url":"https://chiangmai.win/","name":"Chiang Mai, Old Town ride","maker":"Creator unlisted","place":"Chiang Mai","country":"Thailand","center":[18.7883,98.9871],"summary":"Cycle through the Old Town, from Tha Phae Gate to Wat Phra Singh. Keys 1 to 6 jump to gates and temples","modes":["Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chiang-mai-old-town.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chiang-mai-old-town.json"]},
     {"id":"2c97f431262d","url":"https://whitecity.hoytlindley.com/","name":"The White City, 1893","maker":"Hoyt Lindley","place":"Chicago","country":"United States","center":[41.7815,-87.5795],"summary":"Walk or fly around the Court of Honor at the 1893 World’s Fair and compare it with old photographs","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/white-city-1893.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/white-city-1893.json","https://x.com/HoytLindley/status/2137313186000904449"],"post":"https://x.com/HoytLindley/status/2137313186000904449","terms":["HoytLindley"],"model":"Claude Opus 5.6, GPT-6.3 Astra","modelSource":"https://x.com/HoytLindley/status/2137313186000904449"},
     {"id":"0b3466648f4b","url":"https://uchicagosimulator.com/","name":"UChicago Simulator","maker":"tech dude","place":"Chicago","country":"United States","center":[41.7886,-87.5987],"summary":"The University of Chicago and Hyde Park, on foot or by bike, with 142 places to find","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uchicago-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uchicago-simulator.json","https://x.com/techdude42/status/2127960734705582235"],"post":"https://x.com/techdude42/status/2127960734705582235","terms":["techdude42"]},
-    {"id":"b8b98973193b","url":"https://chongqing.smartdeng.com/","name":"Chongqing 3D","maker":"footman","place":"Chongqing","country":"China","center":[29.5637,106.5735],"summary":"Walk or fly through the mountain city, from Hongyadong over the river to Chaotianmen","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chongqing-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chongqing-3d.json","https://github.com/mawwalker/3d_city","https://github.com/mawwalker"],"repo":"https://github.com/mawwalker/3d_city"},
+    {"id":"b8b98973193b","url":"https://chongqing.smartdeng.com/","name":"Chongqing 3D","maker":"footman","place":"Chongqing","country":"China","center":[29.5637,106.5735],"summary":"Walk or fly through the mountain city, from Hongyadong over the river to Chaotianmen","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chongqing-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chongqing-3d.json","https://github.com/mawwalker/3d_city","https://github.com/mawwalker"],"repo":"https://github.com/mawwalker/3d_city","controls":"Choose a landmark at lower left. Click the scene and use WASD to move. Switch between 步行 (walk) and 飞行 (fly).","phone":"touch"},
     {"id":"532f40876365","url":"https://play.carpal.kg/","name":"Rabdex Food: Bishkek","maker":"ArturInspector","place":"Chuy Avenue, Bishkek","country":"Kyrgyzstan","center":[42.8762,74.6046],"summary":"Deliver food around Chuy Avenue and Erkindik Boulevard on foot, by bike or in a Camry, or just drive","modes":["Walk","Cycle","Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bishkek-chuy.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bishkek-chuy.json","https://github.com/ArturInspector"]},
     {"id":"5c3e28a64485","url":"https://dead-downtown.vercel.app/","name":"Dead Downtown","maker":"Alex Aguiar","place":"Cidade Baixa, Porto Alegre","country":"Brazil","center":[-30.0388,-51.2218],"summary":"Get along Rua Lima e Silva at night while zombies and a mutant street dog come at you. Bloody","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/dead-downtown.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/dead-downtown.json","https://x.com/oaleques/status/2136621509439266871"],"post":"https://x.com/oaleques/status/2136621509439266871","terms":["oaleques"],"contentAdvisory":"Violence"},
     {"id":"d1977ce4f832","url":"https://umdsimulator.pages.dev/","name":"UMD Simulator","maker":"Kerry Luo","place":"College Park","country":"United States","center":[38.986,-76.9447],"summary":"The University of Maryland at full scale. Finish your quests and graduate on time","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/umd-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/umd-simulator.json","https://github.com/Inika-T/UMDSimulator","https://x.com/kerrydluo","https://github.com/Inika-T/UMDSimulator/pull/1"],"repo":"https://github.com/Inika-T/UMDSimulator","model":"Claude Code","modelSource":"https://github.com/Inika-T/UMDSimulator/pull/1"},
@@ -21359,6 +21361,436 @@ const catalog = {
       "checked": "2026-12-30",
       "phone": "touch",
       "model": "Claude Opus 5.6, GPT-6.3 Astra"
+    },
+    {
+      "id": "2589f502a79d",
+      "name": "Nagoya Sky View",
+      "maker": "@tatsu_studio",
+      "url": "https://nagoya-sky-view.pages.dev/",
+      "post": "https://x.com/tatsu_studio/status/2138506345787871439",
+      "place": "Nagoya",
+      "country": "Japan",
+      "center": [
+        35.1858,
+        136.8993
+      ],
+      "terms": [
+        "名古屋スカイビュー",
+        "Sannomaru",
+        "Nagoya Castle",
+        "Hisaya Odori",
+        "PLATEAU"
+      ],
+      "summary": "Pilot a drone over Nagoya Castle, then switch to evening light above the towers of Sakae.",
+      "controls": "Choose drone mode (ドローンを操縦) and fly with the arrow keys. Select a landmark to visit it.",
+      "modes": [
+        "Fly"
+      ],
+      "sources": [
+        "https://x.com/tatsu_studio/status/2138506345787871439"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/tatsu_studio/status/2138506345787871439"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch",
+      "model": "Claude Code"
+    },
+    {
+      "id": "2d40b9666a4a",
+      "name": "Nederlive",
+      "maker": "@guidsen",
+      "url": "https://nederlive.nl/",
+      "post": "https://x.com/guidsen/status/2137587285465989378",
+      "place": "Netherlands",
+      "country": "Netherlands",
+      "center": [
+        52.09,
+        5.12
+      ],
+      "terms": [
+        "Nederland",
+        "Amsterdam",
+        "Rotterdam",
+        "Utrecht",
+        "Dutch traffic"
+      ],
+      "summary": "Follow ships, trains and aircraft on a map of the Netherlands. Switch layers to see traffic and weather.",
+      "controls": "Choose Look around. Drag to pan, use the plus and minus buttons to zoom and select a layer.",
+      "modes": [
+        "Map",
+        "Transit"
+      ],
+      "sources": [
+        "https://x.com/guidsen/status/2137587285465989378"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/guidsen/status/2137587285465989378"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch",
+      "model": "Claude Opus 5.6"
+    },
+    {
+      "id": "cb05ecd8b423",
+      "name": "Curva Ciega",
+      "maker": "@heyanabelle",
+      "url": "https://curvaciega.heyanabelle.com/",
+      "post": "https://x.com/heyanabelle/status/2138486379655115063",
+      "place": "Bogotá",
+      "country": "Colombia",
+      "center": [
+        4.596,
+        -74.06
+      ],
+      "terms": [
+        "Choachí",
+        "Cerros Orientales",
+        "Renault 4"
+      ],
+      "summary": "Drive the mountain road from Bogotá toward Choachí in a Renault 4, alone or against rivals.",
+      "controls": "Choose Free and select Race. Use the arrow keys to drive and C to change the camera.",
+      "modes": [
+        "Drive",
+        "Race"
+      ],
+      "sources": [
+        "https://x.com/heyanabelle/status/2138486379655115063"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/heyanabelle/status/2138486379655115063"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch"
+    },
+    {
+      "id": "0266c9a69d23",
+      "name": "Amahoro Stadium 3D",
+      "maker": "@rutage_eric",
+      "url": "https://stade.rutagengwa.work/",
+      "post": "https://x.com/rutage_eric/status/2138310726397907067",
+      "place": "Kigali",
+      "country": "Rwanda",
+      "center": [
+        -1.9542,
+        30.1156
+      ],
+      "terms": [
+        "Stade Amahoro",
+        "BK Arena",
+        "Remera"
+      ],
+      "summary": "Look inside Amahoro Stadium at night and switch to the neighboring BK Arena. The match and ticket information is a demo.",
+      "controls": "Drag to orbit and scroll to zoom. Select BK Arena to visit the next venue and Stadium to return.",
+      "modes": [
+        "Explore",
+        "Orbit"
+      ],
+      "sources": [
+        "https://x.com/rutage_eric/status/2138310726397907067"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rutage_eric/status/2138310726397907067"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch"
+    },
+    {
+      "id": "450cf757e48e",
+      "name": "Ride Around Surat",
+      "maker": "@aniketaslaliya3",
+      "url": "https://ridearoundsurat.vercel.app/",
+      "post": "https://x.com/aniketaslaliya3/status/2137238824845779433",
+      "place": "Surat",
+      "country": "India",
+      "center": [
+        21.2049,
+        72.8403
+      ],
+      "terms": [
+        "સુરત",
+        "Surat Castle",
+        "Surat Railway Station",
+        "Gujarat"
+      ],
+      "summary": "Set off from Surat Railway Station by scooter and collect stamps at food stalls and landmarks across the city.",
+      "controls": "Choose Enter the city, then Skip, just ride. Use WASD to ride and E to inspect a nearby stop.",
+      "modes": [
+        "Ride",
+        "Drive"
+      ],
+      "sources": [
+        "https://x.com/aniketaslaliya3/status/2137238824845779433"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/aniketaslaliya3/status/2137238824845779433"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch"
+    },
+    {
+      "id": "609b0d9a670f",
+      "name": "Bhopal Auto Wala",
+      "maker": "@harsh0675",
+      "url": "https://bhopal-auto-wala.vercel.app/",
+      "post": "https://x.com/harsh0675/status/2137414904101691640",
+      "place": "Bhopal",
+      "country": "India",
+      "center": [
+        23.2607,
+        77.3908
+      ],
+      "terms": [
+        "MP04",
+        "Bhojtal",
+        "VIP Road",
+        "Raja Bhoj Statue"
+      ],
+      "summary": "Drive an auto along the lakeshore in Bhopal. Find landmarks in Free Roam or pick up passengers on a shift.",
+      "controls": "Choose Free Roam or Shift. Drive with WASD, use Space to brake and C to change the view.",
+      "modes": [
+        "Drive"
+      ],
+      "sources": [
+        "https://x.com/harsh0675/status/2137414904101691640",
+        "https://github.com/Harsh0675/bhopal-auto-wala"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/harsh0675/status/2137414904101691640"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch"
+    },
+    {
+      "id": "bdf76f46d3be",
+      "name": "Dilli Bawaal",
+      "maker": "@Orendrasingh",
+      "url": "https://gta-delhi-one.vercel.app/",
+      "post": "https://x.com/Orendrasingh/status/2137566327367999568",
+      "place": "Delhi",
+      "country": "India",
+      "center": [
+        28.6303,
+        77.2146
+      ],
+      "terms": [
+        "Bawal Delhi",
+        "GTA Delhi",
+        "दिल्ली बवाल",
+        "Hanuman Lane",
+        "Connaught Place"
+      ],
+      "summary": "Start in Hanuman Lane near Connaught Place, walk the back streets or hop into a green CNG auto.",
+      "controls": "Choose Step out. Use WASD to walk, F to enter or leave a vehicle and E to interact.",
+      "modes": [
+        "Walk",
+        "Drive",
+        "Transit"
+      ],
+      "sources": [
+        "https://x.com/Orendrasingh/status/2137566327367999568"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Orendrasingh/status/2137566327367999568"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch"
+    },
+    {
+      "id": "7f85a9972cbb",
+      "name": "Meter Haaki",
+      "maker": "@0x0btoo",
+      "url": "https://meter-haki.pradeept.dev/",
+      "post": "https://x.com/0x0btoo/status/2137467719037731205",
+      "place": "Bengaluru",
+      "country": "India",
+      "center": [
+        12.985,
+        77.605
+      ],
+      "terms": [
+        "Meter Haki",
+        "Bangalore",
+        "Shivajinagar",
+        "HSR Layout",
+        "Indiranagar",
+        "Basavanagudi"
+      ],
+      "summary": "Race auto-rickshaws through brightly painted Bengaluru neighborhoods, from Shivajinagar market to Indiranagar.",
+      "controls": "Choose Quick Race, pick an area and start the race. Hold W to drive, steer with A and D and switch items with Q or E.",
+      "modes": [
+        "Race",
+        "Drive"
+      ],
+      "sources": [
+        "https://x.com/0x0btoo/status/2137467719037731205"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/0x0btoo/status/2137467719037731205"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch",
+      "model": "GPT-6.3 Astra"
+    },
+    {
+      "id": "365d995ebbde",
+      "name": "MachiLens Nakano",
+      "maker": "@mikankun_",
+      "url": "https://machilens-nakano.pages.dev/",
+      "post": "https://x.com/mikankun_/status/2138631854299414798",
+      "place": "Nakano, Tokyo",
+      "country": "Japan",
+      "center": [
+        35.7056,
+        139.6658
+      ],
+      "terms": [
+        "中野区",
+        "街レンズ",
+        "Oedo Line",
+        "Toei Bus"
+      ],
+      "summary": "Track buses and subway trains through Nakano, Tokyo. Change the time of day to see the timetable play out.",
+      "controls": "Drag to move the map. Use the time slider to follow scheduled trains or select a layer.",
+      "modes": [
+        "Map",
+        "Transit"
+      ],
+      "sources": [
+        "https://x.com/mikankun_/status/2138631854299414798"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/mikankun_/status/2138631854299414798"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch"
+    },
+    {
+      "id": "cb25ccf05756",
+      "name": "LPU Simulator by Arjun",
+      "maker": "@Arjun8401043496",
+      "url": "https://lpu-simulator.embarko.app/",
+      "post": "https://x.com/Arjun8401043496/status/2138701527053488168",
+      "place": "Phagwara",
+      "country": "India",
+      "center": [
+        31.2554,
+        75.7058
+      ],
+      "terms": [
+        "Lovely Professional University",
+        "Punjab",
+        "EmbarKo",
+        "Robo Park",
+        "Law Gate"
+      ],
+      "summary": "Choose a student, explore Lovely Professional University from Robo Park and call the MK-1 suit to your side.",
+      "controls": "Start Game, choose a student and select them. Move with WASD and press T to call Robo.",
+      "modes": [
+        "Walk",
+        "Explore"
+      ],
+      "sources": [
+        "https://x.com/Arjun8401043496/status/2138701527053488168"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Arjun8401043496/status/2138701527053488168"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch"
+    },
+    {
+      "id": "6f43ded91e09",
+      "name": "Indore Gully Diaries II",
+      "maker": "@Ganeshp40964304",
+      "url": "https://indore-gully-diaries-ii.beigelapis1024.chatgpt.site/",
+      "post": "https://x.com/Ganeshp40964304/status/2138345204914827504",
+      "place": "Indore",
+      "country": "India",
+      "center": [
+        22.7185,
+        75.8552
+      ],
+      "terms": [
+        "Rajwada Square",
+        "Chappan Dukan",
+        "gully cricket",
+        "Madhya Pradesh"
+      ],
+      "summary": "Explore Rajwada Square on foot, take a motorcycle into the streets of Indore or stop for gully cricket.",
+      "controls": "Walk with WASD and drag to look around. Press X to take a vehicle and M for the map.",
+      "modes": [
+        "Walk",
+        "Drive",
+        "Sport"
+      ],
+      "sources": [
+        "https://x.com/Ganeshp40964304/status/2138345204914827504"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/Ganeshp40964304/status/2138345204914827504"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "touch",
+      "model": "GPT-6.3 Astra"
+    },
+    {
+      "id": "1e28af8cd505",
+      "name": "Dilli Open World",
+      "maker": "@rghvsh",
+      "url": "https://raghav4.github.io/dilli-open-world/",
+      "post": "https://x.com/rghvsh/status/2137810110999326863",
+      "place": "Delhi",
+      "country": "India",
+      "center": [
+        28.6328,
+        77.2197
+      ],
+      "terms": [
+        "Connaught Place",
+        "Inner Circle",
+        "दिल्ली",
+        "New Delhi"
+      ],
+      "summary": "Walk the Inner Circle of Connaught Place, drive through central Delhi or board a Metro train.",
+      "controls": "Select Play. Use WASD to move and the mouse to look around. Press F to enter a vehicle or M for the map.",
+      "modes": [
+        "Walk",
+        "Drive",
+        "Transit"
+      ],
+      "sources": [
+        "https://x.com/rghvsh/status/2137810110999326863"
+      ],
+      "evidence": {
+        "kind": "post",
+        "url": "https://x.com/rghvsh/status/2137810110999326863"
+      },
+      "added": "2026-12-31",
+      "checked": "2026-12-31",
+      "phone": "desktop"
     }
   ],
   "featured": [

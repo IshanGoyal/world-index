@@ -2,13 +2,13 @@
 
 [Start a random trip](https://tabtourist.com/#play) · [Browse all worlds](https://tabtourist.com/#directory) · [Device checks](review/tour-quality.md)
 
-The December 30 review cleared 236 desktop games and 208 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List, search and filters cover the full public catalog on every device. Random, Next and Tab use the smaller Shuffle pool. Switching between X views and Trending 24h keeps the same worlds and filters. A review may expire or a host may go offline.
+The December 31 review cleared 250 desktop games and 221 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List, search and filters cover the full public catalog on every device. Random, Next and Tab use the smaller Shuffle pool. Switching between X views and Trending 24h keeps the same worlds and filters. A review may expire or a host may go offline.
 
 The homepage opens on a rotating globe. Tap a city pin to start its only playable world or choose among multiple games. The first five results keep their ranking. Scroll to find every other game playable here on this device. A play icon opens a world here. An arrow opens the creator’s site in a new tab. Choose **List** to search or **Tab** to start a trip. On desktop, Globe and List show the total number of indexed worlds beside **Random**. On smaller screens, use the shuffle icon for **Random**. **Random**, **Next world** and **Tab** draw from unseen worlds eligible on this device.
 
 A browser with local storage remembers each device’s progress across reloads. **Shift+Tab** retraces the trip. During play, press **Escape** to return to your search or choose the Tab Tourist logo to open the globe. **Resume tour** returns to the running game. If a creator handles Tab internally, use **Next world**. Creator games run in isolated frames. The directory keeps the original link available.
 
-The [public index](https://tabtourist.com/catalog.html) lists **1,135 worlds**, including 22 additional creator submissions. Of those, 250 support in-page play on at least one device, 883 open on the creator’s site and two are temporarily unavailable. See the [December 27 inventory](review/coverage-20261227.csv) for the earlier breakdown.
+The [public index](https://tabtourist.com/catalog.html) lists **1,147 worlds**, including 22 additional creator submissions. Of those, 264 support in-page play on at least one device, 881 open on the creator’s site and two are temporarily unavailable. See the [December 27 inventory](review/coverage-20261227.csv) for the earlier breakdown.
 
 ## Find a world from the part you remember
 
@@ -16,7 +16,7 @@ Try [Golden Gate Bridge](https://tabtourist.com/catalog.html#q=Golden+Gate+Bridg
 
 ## What gets listed
 
-Each entry links to a particular project. The base catalog has 648 listings supported by first-party sources and 465 additional listings from [Roam Here](https://github.com/ivo/roamhere). Of those 465, 17 have no named creator. The directory source appears in their credits. Only separate in-page control reviews qualify a world for shuffle. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
+Each entry links to a particular project. The base catalog has 660 listings supported by first-party sources and 465 additional listings from [Roam Here](https://github.com/ivo/roamhere). Of those 465, 17 have no named creator. The directory source appears in their credits. Only separate in-page control reviews qualify a world for shuffle. We dropped 320 entries from the first version after tightening the evidence and launch requirements.
 
 In the detailed index, click a title to open the world in another tab. Select a creator’s name to inspect the source, controls and measurements. The **Open source** filter shows 127 worlds with a documented code license. The license may cover only the code.
 

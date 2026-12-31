@@ -49,8 +49,20 @@ const pics = Object.fromEntries(
     .map((f) => [f.slice(0, -5), fs.readFileSync("assets/" + f)]),
 );
 const { worlds: orig } = data;
-// Exact device and rotation permissions for the December 30 launches.
+// Exact device and rotation permissions for the December 30 and 31 launches.
 const deviceReviews = {
+  "2589f502a79d": [["desktop","touch"],[]],
+  "2d40b9666a4a": [["desktop","touch"],[]],
+  "cb05ecd8b423": [["desktop","touch"],[]],
+  "0266c9a69d23": [["desktop","touch"],[]],
+  "450cf757e48e": [["desktop","touch"],[]],
+  "609b0d9a670f": [["desktop","touch"],[]],
+  "bdf76f46d3be": [["desktop","touch"],[]],
+  "7f85a9972cbb": [["desktop","touch"],[]],
+  "365d995ebbde": [["desktop","touch"],[]],
+  "cb25ccf05756": [["desktop","touch"],[]],
+  "6f43ded91e09": [["desktop","touch"],[]],
+  "1e28af8cd505": [["desktop"],[]],
   "aece2fef3ef0": [["desktop"],["desktop"]],
   "382ddf124054": [["desktop","touch"],[]],
   "d4f517b6ede3": [["desktop","touch"],["desktop","touch"]],
@@ -90,8 +102,8 @@ const deviceReviews = {
 
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 254, post: 350, showcase: 47, directory: 465 });
-assert.equal(summary.total, 1116);
+assert.deepEqual(summary.byEvidence, { repo: 254, post: 362, showcase: 47, directory: 465 });
+assert.equal(summary.total, 1128);
 assert.equal(summary.openSource, 127);
 // A directory submission never grants a device pass. Check the original
 // public launch and primary creator record together, independently of views.
@@ -138,6 +150,18 @@ assert.equal(summary.openSource, 127);
 }
 
 for (const [id, launch, post] of [
+  ["2589f502a79d","https://nagoya-sky-view.pages.dev/","https://x.com/tatsu_studio/status/2138506345787871439"],
+  ["2d40b9666a4a","https://nederlive.nl/","https://x.com/guidsen/status/2137587285465989378"],
+  ["cb05ecd8b423","https://curvaciega.heyanabelle.com/","https://x.com/heyanabelle/status/2138486379655115063"],
+  ["0266c9a69d23","https://stade.rutagengwa.work/","https://x.com/rutage_eric/status/2138310726397907067"],
+  ["450cf757e48e","https://ridearoundsurat.vercel.app/","https://x.com/aniketaslaliya3/status/2137238824845779433"],
+  ["609b0d9a670f","https://bhopal-auto-wala.vercel.app/","https://x.com/harsh0675/status/2137414904101691640"],
+  ["bdf76f46d3be","https://gta-delhi-one.vercel.app/","https://x.com/Orendrasingh/status/2137566327367999568"],
+  ["7f85a9972cbb","https://meter-haki.pradeept.dev/","https://x.com/0x0btoo/status/2137467719037731205"],
+  ["365d995ebbde","https://machilens-nakano.pages.dev/","https://x.com/mikankun_/status/2138631854299414798"],
+  ["cb25ccf05756","https://lpu-simulator.embarko.app/","https://x.com/Arjun8401043496/status/2138701527053488168"],
+  ["6f43ded91e09","https://indore-gully-diaries-ii.beigelapis1024.chatgpt.site/","https://x.com/Ganeshp40964304/status/2138345204914827504"],
+  ["1e28af8cd505","https://raghav4.github.io/dilli-open-world/","https://x.com/rghvsh/status/2137810110999326863"],
   ["0b64fd140b3d","https://jongno-walk.kimtammi.chatgpt.site/","https://x.com/tammixxxxx/status/2132064577164853659"],
   ["4bb229b39be3","https://vancouver.webly.site","https://x.com/tokifyi/status/2120020272153764172"],
   ["f9b758f53965","https://taj-agra-walk.vercel.app","https://x.com/smit_golakiya/status/2134970665623322876"],
@@ -382,7 +406,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 335,
+  phone: 349,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -1081,7 +1105,7 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 503);
+assert.equal(geo.places.length, 509);
 assert.equal(geo.unmapped.length, 256);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
@@ -1111,7 +1135,7 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "860 of 1116 worlds mapped across 503 places");
+assert.equal(elements.mapTotals.textContent, "872 of 1128 worlds mapped across 509 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
 assert.equal(elements.unplaced.textContent, "256 unmapped");
 const choosePlace = (place) =>
@@ -1229,7 +1253,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 32);
+assert.equal(latest.length, 12);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1375,6 +1399,8 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     assert(!passes[profile][ravine.id]);
   }
   for (const [id, profiles, creatorPosts, verified=profiles] of [
+    ["b8b98973193b",[],["https://x.com/marcus_s_deng/status/2125124884946919550"],["desktop","touch"]],
+    ["8ad533607cde",[],undefined,["desktop","touch"]],
     ["f8408d2cb612",[],["https://x.com/TamJohn20765624/status/2131986449931338227"],["desktop","touch"]],
     ["1972c896e01a",[],["https://x.com/realsimontian/status/2052897007707308144"],["desktop","touch"]],
     ["7d7d0ddbc003",[],["https://x.com/meeunier/status/2136637715630415911"],["desktop","touch"]],

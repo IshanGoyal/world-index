@@ -1,0 +1,24 @@
+{
+  "id": "1e28af8cd505",
+  "url": "https://raghav4.github.io/dilli-open-world/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "516d297741c208ad3a40cde7640d63d3a476b494394d3fc8bd468f1b3223dd82",
+  "creator": "https://x.com/rghvsh/status/2137810110999326863",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1851,
+    "inputMs": 62342,
+    "ms": 64627,
+    "before": "11dff39b88959b50d182d8b74b1fed2b0c04f6f2b173f014c6e33084b9903810",
+    "after": "33a41d143b3cb20d3c2effa489207878bf7343db0206143bba6550d8d2c9be19",
+    "action": "Choose Play and hold W in Connaught Place.",
+    "result": "The player walked along the Inner Circle pavement alongside a black SUV.",
+    "controls": "Select Play. Use WASD to move and the mouse to look around. Press F to enter a vehicle or M for the map.",
+    "directOnly": true
+  }
+}

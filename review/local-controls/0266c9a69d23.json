@@ -1,0 +1,40 @@
+{
+  "id": "0266c9a69d23",
+  "url": "https://stade.rutagengwa.work/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "86372aff67610465e2c969f87c68e348b0fc727d0e2a30686e9ed490ef5fa17b",
+  "creator": "https://x.com/rutage_eric/status/2138310726397907067",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1683,
+    "inputMs": 24629,
+    "ms": 34523,
+    "before": "65101721b5a77e72135a7802677593af85ba1591a3884237b40775135a95e01c",
+    "after": "2817e541d3cb0aafaea12638c5c428102e5a60d8b9ca04e5e2e351f1b96640f5",
+    "action": "Choose BK Arena.",
+    "result": "The view moved from the stadium bowl to the copper facade of the adjacent BK Arena.",
+    "controls": "Drag to orbit and scroll to zoom. Select BK Arena to visit the next venue and Stadium to return.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1692,
+    "inputMs": 20626,
+    "ms": 34507,
+    "before": "0e02c913f7f4ea05fb358f3d1b6ff27b57f133501106e200f0b0cb1d13bc7f13",
+    "after": "2a20b502109731e1c0a2381eb1e6a0bdc96688116b5c11f6fba2cd855af1e79b",
+    "action": "Tap BK Arena.",
+    "result": "The stadium gave way to the arena entrance and a Stadium return button appeared.",
+    "controls": "Tap Explore to tour the stadium. Tap BK Arena to see the arena and Stadium to return.",
+    "directOnly": true
+  }
+}

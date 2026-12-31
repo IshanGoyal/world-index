@@ -1,0 +1,40 @@
+{
+  "id": "cb25ccf05756",
+  "url": "https://lpu-simulator.embarko.app/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "3defa9353fafe477e996ef9bbd65450999b6e1749d68447639d3cbbcdf9d72e5",
+  "creator": "https://x.com/Arjun8401043496/status/2138701527053488168",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1967,
+    "inputMs": 29723,
+    "ms": 31706,
+    "before": "77af63fe986d5e7862ece6cce2b1388dd5a5f2ed06008bf1b6f120ee661d099f",
+    "after": "f3078bf1035e46ec39fce6ec0dabcbf5fd4e9bea633b2bae9a9b6d5b899327f7",
+    "action": "Start the game, select Gurpreet and hold W.",
+    "result": "The student walked across the Robo Park paving toward the statue and the tutorial cleared.",
+    "controls": "Start Game, choose a student and select them. Move with WASD and press T to call Robo.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1939,
+    "inputMs": 28919,
+    "ms": 29949,
+    "before": "5216dc891e8143382c8c3acb5cb689f6950ebd3355836b6e5f418be9e7f315fe",
+    "after": "9bced917adc95410c56ec5d4b7be2b79a05b08555805bf4e22db050fb870a142",
+    "action": "Choose Play without it, start the game, select Gurpreet and swipe left.",
+    "result": "The view swung away from the statue toward the long road and trees.",
+    "controls": "If fullscreen is unavailable, tap Play without it. Start Game and select a student. Walk with the left stick and swipe on the right to turn.",
+    "directOnly": true
+  }
+}

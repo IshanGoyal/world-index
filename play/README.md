@@ -807,3 +807,23 @@ SOFTWARE.
 - [Northwestern Simulator](https://northwesternsimulator.com/) by Ferdy Salmons. Captured during the local control check.
 - [Kanegafuchi](https://kanegafuchi.netlify.app/) by kanegafuchi_rep. Captured during the local control check.
 - [2 A.M. in Halifax](https://hanpengwang.vercel.app/halifax) by Hands-On Han. Captured during the local control check.
+
+## December 31 Chongqing control checks
+
+- [Chongqing 3D](https://chongqing.smartdeng.com/) by footman. [3D City © 2026 mawwalker](https://github.com/mawwalker/3d_city) with [upstream data credits](https://github.com/mawwalker/3d_city/blob/main/NOTICE). Frame from the original site, resized and cropped.
+- [Shibati](https://magicgh.github.io/shibati/) by magicgh. Captured during the local control check.
+
+## December 31 new submissions
+
+- [Nagoya Sky View](https://nagoya-sky-view.pages.dev/) by @tatsu_studio. Captured during the desktop control check.
+- [Nederlive](https://nederlive.nl/) by @guidsen. Captured during the desktop control check.
+- [Curva Ciega](https://curvaciega.heyanabelle.com/) by @heyanabelle. Captured during the desktop control check.
+- [Amahoro Stadium 3D](https://stade.rutagengwa.work/) by @rutage_eric. Captured during the desktop control check.
+- [Ride Around Surat](https://ridearoundsurat.vercel.app/) by @aniketaslaliya3. Captured during the desktop control check.
+- [Bhopal Auto Wala](https://bhopal-auto-wala.vercel.app/) by @harsh0675. Captured during the desktop control check.
+- [Dilli Bawaal](https://gta-delhi-one.vercel.app/) by @Orendrasingh. Captured during the desktop control check.
+- [Meter Haaki](https://meter-haki.pradeept.dev/) by @0x0btoo. Captured during the desktop control check.
+- [MachiLens Nakano](https://machilens-nakano.pages.dev/) by @mikankun_. Captured during the desktop control check.
+- [LPU Simulator by Arjun](https://lpu-simulator.embarko.app/) by @Arjun8401043496. Captured during the desktop control check.
+- [Indore Gully Diaries II](https://indore-gully-diaries-ii.beigelapis1024.chatgpt.site/) by @Ganeshp40964304. Captured during the desktop control check.
+- [Dilli Open World](https://raghav4.github.io/dilli-open-world/) by @rghvsh. Captured during the desktop control check.

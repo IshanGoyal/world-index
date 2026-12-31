@@ -1,15 +1,29 @@
 # Tab Tourist quality review
 
-## December 30 in-page review
+## December 31 in-page review
 
-The index contains 1,135 worlds. 250 support in-page play on at least one device, 883 open on the creator’s site and two are temporarily unavailable.
+The index contains 1,147 worlds. 264 support in-page play on at least one device, 881 open on the creator’s site and two are temporarily unavailable.
 
-The December 30 review cleared 236 desktop games and 208 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
+The December 31 review cleared 250 desktop games and 221 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
 
 Each local receipt identifies the creator and exact launch, the reviewed device, the action, the visible result and the hashes of the two captures. The player checks the review date, identity, launch and device before admission. Timings include deliberate waits and capture overhead. A direct-only control pass leaves the game out of automatic rotation on that device. Previous CI evidence remains attached to the device it tested.
 
 | World | In-page | Shuffle |
 | --- | --- | --- |
+| [Nagoya Sky View](local-controls/2589f502a79d.json) | Both | — |
+| [Nederlive](local-controls/2d40b9666a4a.json) | Both | — |
+| [Curva Ciega](local-controls/cb05ecd8b423.json) | Both | — |
+| [Amahoro Stadium 3D](local-controls/0266c9a69d23.json) | Both | — |
+| [Ride Around Surat](local-controls/450cf757e48e.json) | Both | — |
+| [Bhopal Auto Wala](local-controls/609b0d9a670f.json) | Both | — |
+| [Dilli Bawaal](local-controls/bdf76f46d3be.json) | Both | — |
+| [Meter Haaki](local-controls/7f85a9972cbb.json) | Both | — |
+| [MachiLens Nakano](local-controls/365d995ebbde.json) | Both | — |
+| [LPU Simulator by Arjun](local-controls/cb25ccf05756.json) | Both | — |
+| [Indore Gully Diaries II](local-controls/6f43ded91e09.json) | Both | — |
+| [Dilli Open World](local-controls/1e28af8cd505.json) | Desktop | — |
+| [Chongqing 3D](local-controls/b8b98973193b.json) | Both | — |
+| [Shibati](local-controls/8ad533607cde.json) | Both | — |
 | [Pelican Round Hong Kong](local-controls/f8408d2cb612.json) | Both | — |
 | [Founder Simulator SF](local-controls/1972c896e01a.json) | Both | — |
 | [Salt Spring World](local-controls/7d7d0ddbc003.json) | Both | — |

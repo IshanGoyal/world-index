@@ -1,0 +1,40 @@
+{
+  "id": "450cf757e48e",
+  "url": "https://ridearoundsurat.vercel.app/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "e00b83d0e0a10f1a5e7ce163c3b1c32dc4594d4f13ea40e53c59ab6d32b5dfe4",
+  "creator": "https://x.com/aniketaslaliya3/status/2137238824845779433",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1699,
+    "inputMs": 22294,
+    "ms": 24279,
+    "before": "3ef650dcb81162bb42743d41400425bf0c57970aac96b775ea1ed3a1810b07e5",
+    "after": "1df389fa68c1a012cea1ed7e669bfa01fdc530e299c49f87d4be403c0ab26322",
+    "action": "Enter the city, skip the introduction and hold W.",
+    "result": "The scooter closed on Surat Railway Station and speed rose from 0 to 33 km/h.",
+    "controls": "Choose Enter the city, then Skip, just ride. Use WASD to ride and E to inspect a nearby stop.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1810,
+    "inputMs": 22316,
+    "ms": 24773,
+    "before": "e8fdb8b96e0913e04e842bd2786cc25e701c74972b1280bc2b5c3e72f8c4b9f0",
+    "after": "d01a9c070f58c8ae4ec9fffef3c5f1c08c169ceece91f5c598062ced9dec22f5",
+    "action": "Enter the city, skip the introduction and push the joystick up.",
+    "result": "The scooter hit the station facade, the crash counter rose to one and the score rose to 12.",
+    "controls": "Tap Enter the city, then Skip, just ride. Drag the left stick to move and tap the vehicle icons to switch rides.",
+    "directOnly": true
+  }
+}

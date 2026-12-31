@@ -1,0 +1,40 @@
+{
+  "id": "8ad533607cde",
+  "url": "https://magicgh.github.io/shibati/",
+  "baseline": "1d4ec421da2c1776dd52d1efda95a98dcdc88c1e",
+  "subject": "608b5ee79527dd5a58b81f803af138f275b857bbbc18fa9efcb6c687058e2e2a",
+  "creator": "https://github.com/magicgh/shibati",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 2040,
+    "inputMs": 58841,
+    "ms": 62018,
+    "before": "f72abf66dc62fe2cf94f1f0566d1f85c920f2963a33c40688ec6b7a31e5f76e8",
+    "after": "16002d031ad51b81b486966ae52dd60c87fde7ac73a97025a27697d8c31438f8",
+    "action": "Face the shops beside the steps and hold W.",
+    "result": "The viewpoint moved from the steps into the noodle shop. The steaming pot and tables filled the foreground.",
+    "controls": "Use WASD to walk and drag to look. Click the map at lower left to see the neighborhood.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1989,
+    "inputMs": 22657,
+    "ms": 26441,
+    "before": "574ab93f00f3751dfe31078199e81b7ce18122e5d2a6bb7aae66f1c251fe56bf",
+    "after": "2d2e0d1455b9330c87da0ef30d43e595529798bfa3dd8b274a31ded8ab92ccbe",
+    "action": "Swipe left across the street and push the lower-right stick upward.",
+    "result": "The camera turned from the steps toward a shop. Pushing the stick brought its brick counter into the foreground.",
+    "controls": "Turn your phone sideways. Drag the lower-right stick to walk and swipe the street to look around.",
+    "directOnly": true
+  }
+}
