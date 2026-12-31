@@ -1,0 +1,40 @@
+{
+  "id": "2589f502a79d",
+  "url": "https://nagoya-sky-view.pages.dev/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "33df9f271860fe3d4476da1e703892615e17ecec97586398296474b9e1455b86",
+  "creator": "https://x.com/tatsu_studio/status/2138506345787871439",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1997,
+    "inputMs": 27343,
+    "ms": 30544,
+    "before": "f5308af74d8a07b1d7fff362be5156c3cd7acf074f3200e344aa2ba71d85b31f",
+    "after": "d2a1086d8249de70c9a37902293f60817fa12013bfb9bca1a0bf3c4a9136641c",
+    "action": "Choose drone mode and hold Up.",
+    "result": "The drone advanced from Sannomaru toward Nagoya Castle and the location label changed.",
+    "controls": "Choose drone mode (ドローンを操縦) and fly with the arrow keys. Select a landmark to visit it.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1900,
+    "inputMs": 11039,
+    "ms": 13902,
+    "before": "1c12e4555696c031bc4426311ff94b6b0c085a166a15155bfc2d599dd24701e7",
+    "after": "af7188c6e394d3f7c0d15b62fc0f89be30cd6e44e13e3dc0a65c8dab68d590da",
+    "action": "Enter drone mode and swipe left over the skyline.",
+    "result": "The castle shifted left and the camera faced the river and the buildings to the right.",
+    "controls": "Select drone mode (ドローンを操縦). Use the left stick to fly and swipe across the skyline to look around.",
+    "directOnly": true
+  }
+}

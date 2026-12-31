@@ -1,0 +1,40 @@
+{
+  "id": "365d995ebbde",
+  "url": "https://machilens-nakano.pages.dev/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "f7ee29a0ca1e4f52048cd2cf1f1c35fdf92a0a93234ac2ed22908e96e44dd0f6",
+  "creator": "https://x.com/mikankun_/status/2138631854299414798",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1356,
+    "inputMs": 16433,
+    "ms": 17035,
+    "before": "06ea173204055cbc114a81c8544f26bebb52bc621199f76cc6e978b1fecaace8",
+    "after": "853e5bf573f851945ede6078024807ff7255423a95a8bf8ee789d5805d851b2d",
+    "action": "Drag the transit map left and up.",
+    "result": "The labelled streets and transit lines shifted across the map and a new section of Nakano came into view.",
+    "controls": "Drag to move the map. Use the time slider to follow scheduled trains or select a layer.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1085,
+    "inputMs": 16511,
+    "ms": 17796,
+    "before": "8aeca593ae9360944f8b06b40008e206c26afad67922481a890db768c50369ea",
+    "after": "b277a3f155bef4f7469c8e252008163a2ee63d27627338a7835f073077b71ddb",
+    "action": "Swipe the map left and up.",
+    "result": "The roads and transit stops moved left and a different cluster of stops came into view.",
+    "controls": "Swipe to pan. Tap Layers and presets to change the map or select a transit marker.",
+    "directOnly": true
+  }
+}

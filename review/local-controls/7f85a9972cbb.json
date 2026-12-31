@@ -1,0 +1,40 @@
+{
+  "id": "7f85a9972cbb",
+  "url": "https://meter-haki.pradeept.dev/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "125f36bcf9b33ec105cd193813c03bd0aa86cd91fd0ca84c3de29fb3344cfe49",
+  "creator": "https://x.com/0x0btoo/status/2137467719037731205",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1552,
+    "inputMs": 14940,
+    "ms": 16918,
+    "before": "b8534bc1d8a25c023ffc253604adf5b69c7565f0505924bec6336f15903d80cd",
+    "after": "15f8d1789efa6f84f1dc746ddae1c662fdf4bd847badc278e075e5b2064bb313",
+    "action": "Start a Quick Race in Shivajinagar and hold W.",
+    "result": "The auto drove through the market and accelerated from 0 to 51 km/h.",
+    "controls": "Choose Quick Race, pick an area and start the race. Hold W to drive, steer with A and D and switch items with Q or E.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1772,
+    "inputMs": 14332,
+    "ms": 15057,
+    "before": "1cb3d37724dbcb1c06d0d3575412a1ca63486d539f436bf4d6d4f6a93356b7e2",
+    "after": "1f004544a5769a76d7d8c69af632f656d941806423b109c0347cd5c463f53fc5",
+    "action": "Start a Quick Race and tap the Cricket Bat control.",
+    "result": "The active item switched from Cricket Bat to Steel Tiffin during the race.",
+    "controls": "Choose Quick Race and start the race. Use Left and Right to steer and tap the item to switch it.",
+    "directOnly": true
+  }
+}

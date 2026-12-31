@@ -1,0 +1,40 @@
+{
+  "id": "6f43ded91e09",
+  "url": "https://indore-gully-diaries-ii.beigelapis1024.chatgpt.site/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "a9fabd88bf9bfa7dac01011e97fb5dd2379b767ce255821d290facac0bbacaf9",
+  "creator": "https://x.com/Ganeshp40964304/status/2138345204914827504",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1942,
+    "inputMs": 14034,
+    "ms": 16266,
+    "before": "067e755c8aa282bbc1c5b04e767279680a93deda0f5f99a761af2619a1ef5dc0",
+    "after": "f103e8f2279f1a42e566ac47c0e7e178797c686afc426a925bc0102e2bbe6804",
+    "action": "Hold W in Rajwada Square.",
+    "result": "The player walked toward the entrance of Rajwada and passed the parked motorcycle.",
+    "controls": "Walk with WASD and drag to look around. Press X to take a vehicle and M for the map.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1810,
+    "inputMs": 23487,
+    "ms": 24981,
+    "before": "12d74d6631b38b0088437f082edcb2d8b68044ccb3277042847eff2feb26edfa",
+    "after": "6c0d32e1b9f226133fbdb254e662952680c6547a7e367d2a50530473ac16eae3",
+    "action": "Swipe left in Rajwada Square.",
+    "result": "The view turned away from the palace entrance toward the street and the tower.",
+    "controls": "Move with the left stick and swipe on the right to look around. Tap Ride beside a motorcycle.",
+    "directOnly": true
+  }
+}

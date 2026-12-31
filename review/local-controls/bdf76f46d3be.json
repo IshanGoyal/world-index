@@ -1,0 +1,40 @@
+{
+  "id": "bdf76f46d3be",
+  "url": "https://gta-delhi-one.vercel.app/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "900635efc4551fa980881b1ab709baf0b02ea75cd7e26576483a6adbd8ce6248",
+  "creator": "https://x.com/Orendrasingh/status/2137566327367999568",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1405,
+    "inputMs": 15204,
+    "ms": 17223,
+    "before": "4f4987ef4009f02d38b801cba13941b3a9a2d54493fbf8157f45d5fc5e191a71",
+    "after": "849830fbfdeede58371a35102f0dde9d387f0c653872d738bbf7b1b144d63b79",
+    "action": "Choose Step out and hold W.",
+    "result": "The player advanced past the parked auto along Hanuman Lane.",
+    "controls": "Choose Step out. Use WASD to walk, F to enter or leave a vehicle and E to interact.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1730,
+    "inputMs": 18780,
+    "ms": 19833,
+    "before": "743fb0f2dfcb699d4ce21497cb74d35c9bef1f5254bd1f590828b7542c6a3b8a",
+    "after": "48e3a0670adc3a87d238dfee4b044729ab2a5ee2c6bf41e981cb476124222086",
+    "action": "Choose Step out and swipe left across the right half of the scene.",
+    "result": "The camera turned from the corner building to the side of the green auto and the shopfronts.",
+    "controls": "Tap Step out. Use the left stick to walk, swipe right of center to turn and tap Get in beside an auto.",
+    "directOnly": true
+  }
+}

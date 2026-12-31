@@ -1,5 +1,35 @@
 # Creator review
 
+## December 31 additions
+
+Twelve new listings support direct play in desktop Chrome. Eleven also responded in landscape touch emulation. Each [control record](../review/tour-quality.md) covers the original creator host on an Apple M5. None joins Shuffle. Post readings use the creator status IDs and times observed on December 31 UTC. Nederlive links back to @guidsen. The [Bhopal Auto Wala repository](https://github.com/Harsh0675/bhopal-auto-wala) matches the project name and controls. Arjun’s LPU Simulator is separate from Arhaan Khan’s build.
+
+| World | Creator post | Desktop | Emulated touch |
+| --- | --- | --- | --- |
+| [Nagoya Sky View](https://nagoya-sky-view.pages.dev/) | [@tatsu_studio](https://x.com/tatsu_studio/status/2138506345787871439) | The drone advanced from Sannomaru toward Nagoya Castle and the location label changed. | The castle shifted left and the camera faced the river and the buildings to the right. |
+| [Nederlive](https://nederlive.nl/) | [@guidsen](https://x.com/guidsen/status/2137587285465989378) | The map zoomed toward the central Netherlands. The altitude fell from 259 km to 65 km. | The country view zoomed to cities including Amsterdam and Rotterdam. |
+| [Curva Ciega](https://curvaciega.heyanabelle.com/) | [@heyanabelle](https://x.com/heyanabelle/status/2138486379655115063) | The Renault moved down the Bogotá road and accelerated from 0 to 26 km/h. | The Renault passed the bend sign and accelerated from 0 to 21 km/h. |
+| [Amahoro Stadium 3D](https://stade.rutagengwa.work/) | [@rutage_eric](https://x.com/rutage_eric/status/2138310726397907067) | The view moved from the stadium bowl to the copper facade of the adjacent BK Arena. | The stadium gave way to the arena entrance and a Stadium return button appeared. |
+| [Ride Around Surat](https://ridearoundsurat.vercel.app/) | [@aniketaslaliya3](https://x.com/aniketaslaliya3/status/2137238824845779433) | The scooter closed on Surat Railway Station and speed rose from 0 to 33 km/h. | The scooter hit the station facade, the crash counter rose to one and the score rose to 12. |
+| [Bhopal Auto Wala](https://bhopal-auto-wala.vercel.app/) | [@harsh0675](https://x.com/harsh0675/status/2137414904101691640) | The auto reached 23 km/h and unlocked the Raja Bhoj Statue. | The exterior view changed to the driver seat and the camera label confirmed the switch. |
+| [Dilli Bawaal](https://gta-delhi-one.vercel.app/) | [@Orendrasingh](https://x.com/Orendrasingh/status/2137566327367999568) | The player advanced past the parked auto along Hanuman Lane. | The camera turned from the corner building to the side of the green auto and the shopfronts. |
+| [Meter Haaki](https://meter-haki.pradeept.dev/) | [@0x0btoo](https://x.com/0x0btoo/status/2137467719037731205) | The auto drove through the market and accelerated from 0 to 51 km/h. | The active item switched from Cricket Bat to Steel Tiffin during the race. |
+| [MachiLens Nakano](https://machilens-nakano.pages.dev/) | [@mikankun_](https://x.com/mikankun_/status/2138631854299414798) | The labelled streets and transit lines shifted across the map and a new section of Nakano came into view. | The roads and transit stops moved left and a different cluster of stops came into view. |
+| [LPU Simulator by Arjun](https://lpu-simulator.embarko.app/) | [@Arjun8401043496](https://x.com/Arjun8401043496/status/2138701527053488168) | The student walked across the Robo Park paving toward the statue and the tutorial cleared. | The view swung away from the statue toward the long road and trees. |
+| [Indore Gully Diaries II](https://indore-gully-diaries-ii.beigelapis1024.chatgpt.site/) | [@Ganeshp40964304](https://x.com/Ganeshp40964304/status/2138345204914827504) | The player walked toward the entrance of Rajwada and passed the parked motorcycle. | The view turned away from the palace entrance toward the street and the tower. |
+| [Dilli Open World](https://raghav4.github.io/dilli-open-world/) | [@rghvsh](https://x.com/rghvsh/status/2137810110999326863) | The player walked along the Inner Circle pavement alongside a black SUV. | The game asks for a desktop computer. |
+
+## December 31 Chongqing review
+
+Both games use their original URLs for direct play on desktop and landscape touch emulation. A slow load may leave a loading screen in the frame. Neither enters Shuffle. The [control records](../review/tour-quality.md) include intentional waits, gameplay and capture time. No physical phone was tested.
+
+| World | Creator post | Desktop response | Touch response |
+| --- | --- | --- | --- |
+| [Chongqing 3D](https://chongqing.smartdeng.com/) | [@marcus_s_deng](https://x.com/marcus_s_deng/status/2125124884946919550) | The camera jumped to Liziba, the lights came on and the altitude changed from 177 m to 171 m while walking. | The view turned toward the Grand Theatre. Moving forward brought the bridge closer and altitude fell from 333 m to 322 m. |
+| [Shibati](https://magicgh.github.io/shibati/) | [@xzhang_billy](https://x.com/xzhang_billy/status/2131818725859078380) | The viewpoint moved from the steps into the noodle shop. The steaming pot and tables filled the foreground. | The camera turned from the steps toward a shop. Pushing the stick brought its brick counter into the foreground. |
+
+The Roam Here credit for footman links to [3D City © 2026 mawwalker](https://github.com/mawwalker/3d_city), whose [notices](https://github.com/mawwalker/3d_city/blob/main/NOTICE) describe the map data. [Shibati](https://github.com/magicgh/shibati) reconstructs the historic neighborhood. Both projects link to these exact launch URLs. Neither game is mirrored here.
+
 ## December 30 extended review of existing listings
 
 The following 38 listings support direct in-page play. Desktop and landscape touch emulation were tested separately with the original creator URLs in a sandboxed frame on an Apple M5. A touch result is evidence for this browser profile only. [Control records](../review/tour-quality.md) include actions, capture hashes and elapsed times. Elapsed times include loading, intentional waits, interaction and capture. None of these worlds joins Shuffle.

@@ -1,0 +1,40 @@
+{
+  "id": "2d40b9666a4a",
+  "url": "https://nederlive.nl/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "64898539b55819bba0746e45131df9bcf6debdf1c05a236c98ad030158c45432",
+  "creator": "https://x.com/guidsen/status/2137587285465989378",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1138,
+    "inputMs": 15409,
+    "ms": 18067,
+    "before": "7e0a2057efdd1aa26a8d045aa5bfedcca96bf69d268a7dd664887acb72aa1363",
+    "after": "08c7e1f7d828a0dd28f21f6c1d91329f1993ec53b51a91ee85ec02832a6e0851",
+    "action": "Choose Look around and click the plus control twice.",
+    "result": "The map zoomed toward the central Netherlands. The altitude fell from 259 km to 65 km.",
+    "controls": "Choose Look around. Drag to pan, use the plus and minus buttons to zoom and select a layer.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1067,
+    "inputMs": 15185,
+    "ms": 17861,
+    "before": "b4fcc88fbb08787cded711373f0866699f551f53c9106818e99854b5864416a5",
+    "after": "d6619248b45a0fbf13c5f7bfc9d81beb197a64208d21f18a70310df62556e406",
+    "action": "Choose Look around, dismiss the countdown and tap plus twice.",
+    "result": "The country view zoomed to cities including Amsterdam and Rotterdam.",
+    "controls": "Tap Look around. Drag to pan, tap plus or minus to zoom and choose a layer.",
+    "directOnly": true
+  }
+}

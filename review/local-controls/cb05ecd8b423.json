@@ -1,0 +1,40 @@
+{
+  "id": "cb05ecd8b423",
+  "url": "https://curvaciega.heyanabelle.com/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "d3dd10d8af397aa0abdbbbe0ad81326be1134397f29cc193825f328ca25535fb",
+  "creator": "https://x.com/heyanabelle/status/2138486379655115063",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1976,
+    "inputMs": 22804,
+    "ms": 26232,
+    "before": "dda772caeead06203c05066e93aacdbc9e37b867c2fa0607e878fa839b3daba7",
+    "after": "5a873eb219a4c6d153e166fc0f6915315a7d3cb33eb6c5dc750416bf60913823",
+    "action": "Select Free, choose Race and hold Up.",
+    "result": "The Renault moved down the Bogotá road and accelerated from 0 to 26 km/h.",
+    "controls": "Choose Free and select Race. Use the arrow keys to drive and C to change the camera.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1906,
+    "inputMs": 18843,
+    "ms": 21723,
+    "before": "0603ab546e74d7320ba0ee1a71022388336743f2bf004142f5af0efdb7d88559",
+    "after": "f398659671b84c666da2414bdb0052431c9dd33f4018ffc7c3625fe4ec78c507",
+    "action": "Select Free, start the drive and hold the right pedal.",
+    "result": "The Renault passed the bend sign and accelerated from 0 to 21 km/h.",
+    "controls": "Choose Free and tap Race. Hold the right pedal to accelerate and steer with the left controls.",
+    "directOnly": true
+  }
+}

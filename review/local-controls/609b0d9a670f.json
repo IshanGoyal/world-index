@@ -1,0 +1,40 @@
+{
+  "id": "609b0d9a670f",
+  "url": "https://bhopal-auto-wala.vercel.app/",
+  "baseline": "dd7b48d8df78681b911f6d0085167b6f15969b88",
+  "subject": "1f8cdadc103d872f57bc4b6690d919dea2118cc0cbf9989a0146047a34a42b91",
+  "creator": "https://x.com/harsh0675/status/2137414904101691640",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1432,
+    "inputMs": 17492,
+    "ms": 19469,
+    "before": "0e5c78857174876f38f561eec4eb2154d58580ec6476e47fb121317e5fc5a093",
+    "after": "1f9845064dc5b4d6a58ed9511eae60eddaeaa85cd82082e598ddcb49f0edb78e",
+    "action": "Choose Free Roam and hold W.",
+    "result": "The auto reached 23 km/h and unlocked the Raja Bhoj Statue.",
+    "controls": "Choose Free Roam or Shift. Drive with WASD, use Space to brake and C to change the view.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1530,
+    "inputMs": 12095,
+    "ms": 13042,
+    "before": "2ea3110d731470643357bf8d38bff358abcec050e964f7010e5ce8cfcf5959bc",
+    "after": "0eed83c125a8d6eae41bc9bab299ca861217b30e61041f799848b3b4f41c7089",
+    "action": "Choose Free Roam and tap View.",
+    "result": "The exterior view changed to the driver seat and the camera label confirmed the switch.",
+    "controls": "Tap Free Roam or Shift. Use the arrows to drive and tap View to switch to the driver seat.",
+    "directOnly": true
+  }
+}

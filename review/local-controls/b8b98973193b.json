@@ -1,0 +1,40 @@
+{
+  "id": "b8b98973193b",
+  "url": "https://chongqing.smartdeng.com/",
+  "baseline": "1d4ec421da2c1776dd52d1efda95a98dcdc88c1e",
+  "subject": "e1f1a82dea72ce71a9ed37ef63cb9df05e7bdf0c6ad29dc80a4da774ee49b9e3",
+  "creator": "https://github.com/mawwalker/3d_city",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1012,
+    "inputMs": 17800,
+    "ms": 26184,
+    "before": "c6aae1530a2f5dae6d88b918f18b77e00a05f4aec85a883a833ceac414247837",
+    "after": "586cadf25186d3cee0f425acca9a497e2f9af3ba7a1a9b1b3345b46a2d0f16c1",
+    "action": "Select Liziba, choose night, switch from flight to walking, click the scene and hold W.",
+    "result": "The camera jumped to Liziba, the lights came on and the altitude changed from 177 m to 171 m while walking.",
+    "controls": "Choose a landmark at lower left. Click the scene and use WASD to move. Switch between 步行 (walk) and 飞行 (fly).",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1793,
+    "inputMs": 39657,
+    "ms": 43666,
+    "before": "9faca5b0a8d4c1609ae1bc5aab9547c76aaa02d89b25d813dff9e7ecab7f0c99",
+    "after": "14d27873fae6629e450d82c7b2074cfdd5728c0dbeb82c3a03b356c2dd2466b4",
+    "action": "Swipe left on the right half, then drag upward on the left.",
+    "result": "The view turned toward the Grand Theatre. Moving forward brought the bridge closer and altitude fell from 333 m to 322 m.",
+    "controls": "Turn your phone sideways. Drag the left half to move and swipe on the right to look around.",
+    "directOnly": true
+  }
+}
