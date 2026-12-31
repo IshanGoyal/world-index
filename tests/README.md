@@ -17,7 +17,7 @@ Use a clean browser profile on a laptop and a phone. For responsive checks, star
 | Search for `Golden Gate Bridge` | Road Zipper and Bay Pilot both appear. Reload the search link to repeat it. |
 | Choose a creator | The credits dialog opens with the source and controls. No bookmark or info buttons appear in the list. |
 | Search for `Koenji` and `東京` | Both queries find Kōenji Station. An impossible search offers a way back. |
-| Combine the model and open-source filters | Model listed shows 174 worlds. Turning on Open source narrows the results to 34. Both filters survive reload. |
+| Combine the model and open-source filters | Model or tool shows worlds with build credits. Turning on Open source narrows those results to credited projects with a code license. Both filters survive reload. |
 | Switch between list and gallery | Keep the same query, order, filters and loaded rows. Random draws from current results. |
 | Press Tab on arrival in the detailed index | A random game starts at 1 of the enabled worlds. Play it. Press Tab while the game has focus. The same browser tab switches to the next stop. |
 | Verify the [direct play link](https://tabtourist.com/#play) | Use Next through the enabled worlds. Confirm one active game in the viewport. A capable desktop can also stage an inert next scene. Check wraparound. Exit and start a new tour. If another game is available, the tour should skip the world you just left. |

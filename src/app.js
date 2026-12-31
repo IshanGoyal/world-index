@@ -458,12 +458,14 @@ function detail(w) {
     const handle = /^https:\/\/x\.com\/(\w+)\/status\/\d{14,21}$/.exec(url)?.[1];
     if (handle && !proof.some(([link]) => link === url)) proof.push([url, "@" + handle + " on X"]);
   }
+  const toolCount = WorldModels.inferred(w).length;
+  const creditLabel = !toolCount ? "Model credit" : toolCount === WorldModels.keys(w).length ? "Tool credit" : "Build credit";
   for (const modelSource of WorldModels.sources(w)) {
     const existing = proof.find(([url]) => url === modelSource);
-    if (existing) existing[1] += " (model credit)";
+    if (existing) existing[1] += " (" + creditLabel.toLowerCase() + ")";
     else {
       const commit = modelSource.match(/\/commit\/([0-9a-f]{40})$/);
-      proof.push([modelSource, commit ? "Model credit (" + commit[1].slice(0, 7) + ")" : "Model credit"]);
+      proof.push([modelSource, commit ? creditLabel + " (" + commit[1].slice(0, 7) + ")" : creditLabel]);
     }
   }
   if (w.license) proof.push([w.license.url, w.license.spdx + " license"]);
@@ -497,6 +499,9 @@ function detail(w) {
       ] || "Unreported",
     ],
     [WorldModels.label(w) ? "Built with" : "Development notes", w.model],
+    ...WorldModels.inferred(w).map(key => ["Model filter", key === "gpt"
+      ? "Codex is grouped under GPT. The model was not specified."
+      : "Claude Code is grouped under Claude. The model was not specified."]),
   ];
   const hasCover = !!TourArt.path(w,featured);
   openPanel(`${hasCover ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${hasCover ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>
@@ -514,7 +519,7 @@ function detail(w) {
 function methodology() {
   const coverage = (k) => worlds.filter((w) => value(w, k) != null).length;
   openPanel(`<div class="body noPic about"><h2 id="panelTitle">About the rankings</h2><p class="by">${worlds.length} worlds as of ${shown(date)}</p>
- <section><h3>Credits</h3><p>Choose a creator’s name for project links, controls and sources. Model names come from the project credits in our index. A project can credit more than one model.</p></section>
+ <section><h3>Credits</h3><p>Choose a creator’s name for project links, controls and sources. The model filter groups Codex under GPT and Claude Code under Claude. When only a tool is documented, the listing shows its name. A project can credit more than one model.</p></section>
  <section><h3>Visits <span>${coverage("visits")} worlds</span></h3><p>${external("https://neongamewall.com/", "Neon Gamewall")} reports clicks on its arcade. Daily counts cover the snapshot date. Blank cells indicate unreported figures or models. Missing values stay at the bottom in either sort direction.</p></section>
  <section><h3>Open source <span>${worlds.filter((w) => w.license).length} worlds</span></h3><p>This filter requires an explicit open-source license for the code. Each qualifying world links to its repository and license. Art, maps and other assets can have different terms.</p></section>
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>

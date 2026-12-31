@@ -830,6 +830,9 @@ assert(elements.previous.disabled && elements.forward.disabled);
 assert.equal(key("Tab", { target: ctx.document.body }), hasLive);
 if (hasLive) assert(key("Escape"));
 elements.openSource.onclick();
+assert.deepEqual(rowIds(), run({}).rows.filter(w => w.license && models.matches(w, "gemini")).map(w => w.id));
+assert(rowIds().includes("7d7d0ddbc003")); // Salt Spring World's merged development credits
+selectModel("deepseek");
 assert(stage.hidden && elements.random.disabled);
 assert.equal(itemCount(), 0);
 assert(!key("Tab", { target: ctx.document.body }));
@@ -982,7 +985,8 @@ for (const w of worlds) {
   assert.equal(page.includes("Creator unconfirmed"), !w.maker);
   assert(page.includes(w.url.replaceAll("&", "&amp;")), w.name);
   assert(page.includes(w.evidence.url), w.name);
-  assert.equal(/model credit/i.test(page), !!models.label(w), w.name);
+  assert.equal(/(?:model|tool|build) credit/i.test(page), !!models.label(w), w.name);
+  assert.equal(/The model was not specified/.test(page), !!models.inferred(w).length, w.name);
   if (models.label(w)) assert(page.includes(models.source(w).replaceAll("&", "&amp;")), w.name);
   assert.equal(page.includes(`data-live="${w.id}"`), enabled.some((game) => game.id === w.id));
   if (w.license) assert(page.includes(w.license.url) && page.includes(w.license.spdx + " license"));
