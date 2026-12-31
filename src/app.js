@@ -498,7 +498,9 @@ function detail(w) {
         w.phone
       ] || "Unreported",
     ],
-    [WorldModels.label(w) ? "Built with" : "Development notes", w.model],
+    [w.modelCredit === "content" ? "Content only" : w.modelCredit === "reported" ? "Reported by a third party" :
+      WorldModels.label(w) ? "Built with" : "Development notes", w.model],
+    ...(w.modelNote ? [["Contribution", w.modelNote]] : []),
     ...WorldModels.inferred(w).map(key => ["Model filter", key === "gpt"
       ? "Codex is grouped under GPT. The model was not specified."
       : "Claude Code is grouped under Claude. The model was not specified."]),
@@ -519,7 +521,7 @@ function detail(w) {
 function methodology() {
   const coverage = (k) => worlds.filter((w) => value(w, k) != null).length;
   openPanel(`<div class="body noPic about"><h2 id="panelTitle">About the rankings</h2><p class="by">${worlds.length} worlds as of ${shown(date)}</p>
- <section><h3>Credits</h3><p>Choose a creator’s name for project links, controls and sources. The model filter groups Codex under GPT and Claude Code under Claude. When only a tool is documented, the listing shows its name. A project can credit more than one model.</p></section>
+ <section><h3>Credits</h3><p>Choose a creator’s name for project links, controls and sources. The model filter groups Codex under GPT and Claude Code under Claude. When only a tool is documented, the listing shows its name. A project can credit more than one model. “Content only” marks work on assets or world data. “Reported” marks a credit from a third party.</p></section>
  <section><h3>Visits <span>${coverage("visits")} worlds</span></h3><p>${external("https://neongamewall.com/", "Neon Gamewall")} reports clicks on its arcade. Daily counts cover the snapshot date. Blank cells indicate unreported figures or models. Missing values stay at the bottom in either sort direction.</p></section>
  <section><h3>Open source <span>${worlds.filter((w) => w.license).length} worlds</span></h3><p>This filter requires an explicit open-source license for the code. Each qualifying world links to its repository and license. Art, maps and other assets can have different terms.</p></section>
  <section><h3>Creator credits</h3><p>A credit can name a person, handle or team. We check the public link for the project. We haven’t independently verified every contributor or played every world. Built with shows the reported development tool.</p></section>

@@ -95,7 +95,7 @@ const HostedPlayer = (() => {
       // and identity fields must remain exactly as the verifier saw them.
       const row={...w};
       const credit=typeof TourPicks!=="undefined" && TourPicks.credits?.[w.id];
-      if(credit)for(const key of ["creatorPosts","model","modelSource","sources"]){
+      if(credit)for(const key of ["creatorPosts","model","modelCredit","modelSource","modelSources","sources"]){
         if(Object.hasOwn(credit,key))row[key]=credit[key];
       }
       worlds.push(row);

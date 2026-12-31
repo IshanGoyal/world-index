@@ -11,6 +11,7 @@ const WorldModels = (() => {
     { key: "qwen", label: "Qwen" },
     { key: "deepseek", label: "DeepSeek" },
     { key: "glm", label: "GLM" },
+    { key: "grok", label: "Grok" },
     { key: "unknown", label: "Not listed" },
   ];
   const credits = new Map();
@@ -24,15 +25,18 @@ const WorldModels = (() => {
       const astra = name.match(/^Astra (\d+(?:\.\d+)?)$/);
       if (name === "Claude Code" || name === "Codex") {
         tools.set(name === "Codex" ? "gpt" : "claude", name);
-      } else if (claude || name === "Claude" || name === "Claude Opus") {
+      } else if (claude || name === "Claude" || name === "Claude Opus" || name === "Claude Haiku") {
         labels.add(claude ? "Claude " + claude[1] : name);
         groups.add("claude");
-      } else if (astra || name === "GPT Astra" || name === "GPT Sol" || /^GPT-\d+(?:\.\d+)?(?: Astra| Sol)?$/.test(name)) {
+      } else if (astra || name === "GPT" || name === "GPT Astra" || name === "GPT Sol" || /^GPT-\d+(?:\.\d+)?(?: Astra| Sol)?$/.test(name)) {
         labels.add(astra ? "GPT-" + astra[1] + " Astra" : name);
         groups.add("gpt");
-      } else if (name === "Gemini" || name === "Gemini Neon" || name === "Gemini 4 Neon") {
+      } else if (["Gemini", "Gemini Neon", "Gemini 4 Neon", "Gemini Helium", "Nano Banana"].includes(name)) {
         labels.add(name);
         groups.add("gemini");
+      } else if (name === "Grok" || name === "Grok Imagine") {
+        labels.add(name);
+        groups.add("grok");
       } else if (name === "Qwen-Image 2.1") {
         labels.add(name);
         groups.add("qwen");
@@ -55,7 +59,13 @@ const WorldModels = (() => {
     credits.set(raw, result);
     return result;
   }
-  const label = w => parse(w).label;
+  function label(w) {
+    const name = parse(w).label;
+    if (!name) return "";
+    if (w.modelCredit === "content") return name + " (content only)";
+    if (w.modelCredit === "reported") return name + " (reported)";
+    return name;
+  }
   const keys = w => parse(w).keys;
   const inferred = w => parse(w).inferred;
   function matches(w, key) {

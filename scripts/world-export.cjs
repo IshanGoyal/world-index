@@ -26,9 +26,11 @@ function hostedCredits(worlds){
     if(!w)continue;
     const posts=creatorPosts(w), credit=hostedModels[w.id];
     if(posts.length)credits[w.id]={creatorPosts:posts};
-    if(credit && credit.url===w.url)credits[w.id]={...credits[w.id],
-      model:credit.model,modelSource:credit.source,
-      sources:[...new Set([...(w.sources||[]),credit.source])]};
+    if(credit && credit.url===w.url){
+      const {model, source:modelSource, modelCredit, modelSources}=credit;
+      credits[w.id]={...credits[w.id],model,modelSource,modelCredit,modelSources,
+        sources:[...new Set([...(w.sources||[]),modelSource,...(modelSources||[])])]};
+    }
   }
   return credits;
 }
