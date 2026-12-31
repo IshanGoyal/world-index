@@ -822,11 +822,18 @@ function ranking(sort, dir, hash) {
 selectModel("gemini");
 assert.equal(itemCount(), run({}).rows.filter(w => models.matches(w, "gemini")).length);
 assert(rowIds().includes("e64ce7920d83"));
-assert.equal(elements.step.textContent, "01 / 01");
-assert(elements.scene.innerHTML.includes("Sete Colinas"));
-assert.equal(elements.preload.innerHTML, "");
+const geminiStops = stops.filter(w => models.matches(w, "gemini"));
+assert(geminiStops.some(w => w.name === "Sete Colinas"));
+assert(geminiStops.some(w => w.name === "Buenos Aires Berreta"));
+assert.equal(elements.step.textContent, "01 / " + String(geminiStops.length).padStart(2, "0"));
+assert.equal(elements.enter.href, geminiStops[0].url);
+assert(elements.preload.innerHTML.includes(deck.photo(geminiStops[1])));
 assert.equal(!elements.next.disabled, hasLive);
-assert(elements.previous.disabled && elements.forward.disabled);
+assert(!elements.previous.disabled && !elements.forward.disabled);
+elements.forward.onclick();
+assert.equal(elements.enter.href, geminiStops[1].url);
+elements.previous.onclick();
+assert.equal(elements.enter.href, geminiStops[0].url);
 assert.equal(key("Tab", { target: ctx.document.body }), hasLive);
 if (hasLive) assert(key("Escape"));
 elements.openSource.onclick();
@@ -988,6 +995,8 @@ for (const w of worlds) {
   assert.equal(/(?:model|tool|build) credit/i.test(page), !!models.label(w), w.name);
   assert.equal(/The model was not specified/.test(page), !!models.inferred(w).length, w.name);
   if (models.label(w)) assert(page.includes(models.source(w).replaceAll("&", "&amp;")), w.name);
+  if (w.modelCredit==="content") assert(page.includes("Content only") && page.includes(w.modelNote),w.name);
+  if (w.modelCredit==="reported") assert(page.includes("Reported by a third party"),w.name);
   assert.equal(page.includes(`data-live="${w.id}"`), enabled.some((game) => game.id === w.id));
   if (w.license) assert(page.includes(w.license.url) && page.includes(w.license.spdx + " license"));
   assert.equal(page.includes("<h3>Open source</h3>"), !!w.license);
@@ -1480,7 +1489,7 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     ["50ca39ab9498",["desktop","touch"]],
     ["c0846fea469f",["desktop"]],
     ["1273fdf59bda",["desktop"]],
-    ["10cdd70d9550",["desktop"]],
+    ["10cdd70d9550",["desktop"],["https://x.com/mikenevermiss/status/2121900977959612500"]],
     ["d06d4ce433ac",["desktop"]],
     ["c33562c1a9c8",["touch"],undefined,["desktop","touch"]],
     ["3290afd0958f",["desktop","touch"]],

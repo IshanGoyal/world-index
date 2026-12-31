@@ -52,6 +52,41 @@ test("model aliases and multiple credits keep the versions and match all named f
   assert.deepEqual(M.keys({model:"Claude Haiku 5.5, Gemini 4 Neon, Qwen-Image 2.1"}),["claude","gemini","qwen"]);
 });
 
+test("credits preserve source context and count each family only once", () => {
+  for (const [model,keys] of [
+    ["Claude Haiku",["claude"]],["GPT",["gpt"]],
+    ["Gemini Helium, Nano Banana, Grok Imagine",["gemini","grok"]],
+    ["Claude, Gemini, Codex",["claude","gemini","gpt"]],
+    ["Codex, Claude, Grok",["claude","grok","gpt"]],
+  ]) assert.deepEqual(M.keys({model}),keys);
+  assert.equal(M.label({model:"Gemini",modelCredit:"content"}),"Gemini (content only)");
+  assert.equal(M.label({model:"Gemini",modelCredit:"reported"}),"Gemini (reported)");
+  assert.equal(M.label({model:"Gemini"}),"Gemini");
+  assert.equal(M.label({modelCredit:"reported"}),"");
+  assert(!M.matches({modelCredit:"content"},"known"));
+});
+
+test("compact directory and detailed index expose identical filter results", () => {
+  const source=require("../scripts/world-export.cjs").publicFiles().get("data/catalog.js");
+  const {playerCatalog}=require("../scripts/player-catalog.cjs");
+  const full=runInNewContext(source+";catalog.worlds");
+  const compact=runInNewContext(playerCatalog(source)+";catalog.worlds");
+  assert.equal(full.length,compact.length);
+  for(const [i,w] of full.entries()){
+    assert.equal(w.id,compact[i].id);
+    assert.equal(M.label(compact[i]),M.label(w),w.name);
+    if(w.modelCredit){
+      assert(["content","reported"].includes(w.modelCredit));
+      if(w.modelCredit==="content")assert(w.modelNote,w.name);
+      assert(M.source(w),w.name);
+    }
+  }
+  for(const {key} of M.filters){
+    const ids=rows=>Array.from(rows).filter(w=>M.matches(w,key)).map(w=>w.id);
+    assert.deepEqual(ids(compact),ids(full),key);
+  }
+});
+
 test("browser and Node agree on every credited world and retain its project source", () => {
   const source = readFileSync(require.resolve("../src/models.js"), "utf8");
   const browser = runInNewContext(source + "\nWorldModels");
@@ -93,6 +128,8 @@ test("creator additions receive reviewed credits only at export",()=>{
     assert(row.sources.includes(row.evidence.url));
     assert.equal(M.label(row),M.label(w));
     assert.equal(M.source(row),M.source(w));
+    assert.deepEqual(M.sources(row),M.sources(w));
+    assert.equal(row.modelCredit,w.modelCredit);
   }
   for(const [id,credit] of Object.entries(credits)){
     const w=shipped.find(row=>row.id===id);

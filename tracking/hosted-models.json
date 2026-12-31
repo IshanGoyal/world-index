@@ -23,5 +23,39 @@
     "url": "https://winchxyz.github.io/moon-rover/",
     "model": "Claude Opus 5",
     "source": "https://x.com/oxmannick/status/2085130316893593878"
+  },
+  "643c05d9d08b": {
+    "url": "https://dohabybike.app/",
+    "model": "Claude Opus 5.6",
+    "source": "https://x.com/stacksatsvj/status/2135851153313161317",
+    "modelSources": [
+      "https://x.com/stacksatsvj/status/2136888965810790735"
+    ]
+  },
+  "ea525ea1ee97": {
+    "url": "https://katherinebernstein.github.io/until-the-sun-sets-twice/",
+    "model": "GPT-6.3 Astra",
+    "source": "https://astra-games.ycombinator.com/g/until-the-sun-sets-twice-4m",
+    "modelSources": [
+      "https://browsergaming.com/games/until-the-sun-sets-twice/"
+    ]
+  },
+  "27700db72d06": {
+    "url": "https://katherinebernstein.github.io/final-boss/",
+    "model": "GPT-6.3 Astra",
+    "source": "https://vibedropdb.com/games/final-boss/",
+    "modelCredit": "reported",
+    "modelSources": [
+      "https://astra-games.ycombinator.com/g/final-boss-6b"
+    ]
+  },
+  "78bda92a7b2b": {
+    "url": "https://katherinebernstein.github.io/office-printer/",
+    "model": "GPT-6.3 Astra",
+    "source": "https://aigamelib.com/games/office-printer",
+    "modelCredit": "reported",
+    "modelSources": [
+      "https://vibedropdb.com/games/office-printer/"
+    ]
   }
 }
