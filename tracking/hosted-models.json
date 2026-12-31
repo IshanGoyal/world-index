@@ -42,7 +42,7 @@
   },
   "27700db72d06": {
     "url": "https://katherinebernstein.github.io/final-boss/",
-    "model": "GPT-6.3 Astra",
+    "model": "GPT Astra",
     "source": "https://vibedropdb.com/games/final-boss/",
     "modelCredit": "reported",
     "modelSources": [
@@ -51,11 +51,34 @@
   },
   "78bda92a7b2b": {
     "url": "https://katherinebernstein.github.io/office-printer/",
-    "model": "GPT-6.3 Astra",
+    "model": "GPT Astra",
     "source": "https://aigamelib.com/games/office-printer",
     "modelCredit": "reported",
     "modelSources": [
       "https://vibedropdb.com/games/office-printer/"
     ]
+  },
+  "3cea76e8b96a": {
+    "url": "https://price-sticker-after-hours.vercel.app/",
+    "model": "GPT Astra",
+    "source": "https://astra-games.ycombinator.com/u/seanpennino",
+    "modelCredit": "reported",
+    "modelNote": "Astra Games lists this project among the creator’s Astra games. The version is unverified."
+  },
+  "c1d7f7be719a": {
+    "url": "https://carleton-campus-simulator.vercel.app/",
+    "model": "Grok Build",
+    "source": "https://github.com/riyanah/carleton-campus-simulator/commit/d60d951fe00c625cda55414dbaaaf64ffa401349",
+    "modelNote": "Grok Build is credited on terrain and building work for Carleton.",
+    "modelSources": [
+      "https://github.com/riyanah/carleton-campus-simulator/commit/b9ae27cd230fe6b0c8d7f19c4ee6d761d24f3f35"
+    ]
+  },
+  "cbfb93c86be8": {
+    "url": "https://queretaro-en-3d.vercel.app/",
+    "model": "ChatGPT",
+    "source": "https://github.com/isaaccapitanachi/queretaro-en-3d/commit/03206ad85f376e731740298d20f981451762df46",
+    "modelCredit": "content",
+    "modelNote": "The creator credits ChatGPT for the skyline artwork on the loading screen."
   }
 }
