@@ -6,7 +6,7 @@ const { runInNewContext } = require("node:vm");
 const M = require("../src/models.js");
 
 test("unreviewed mentions, URLs and generic AI claims cannot supply build credits", () => {
-  for (const model of [null, undefined, 42, "", "Codex review", "Claude Code compatible", "SPIRITT",
+  for (const model of [null, undefined, 42, "", "Codex review", "Claude Code compatible", "#ChatGPT", "ChatGPT site", "Qwen3", "SPIRITT",
     "AI agents", "AI assistance, model not stated", "Built without GPT-6.3 Astra"]) {
     const w = { model, maker:"Claude", technologies:["Gemini"], url:"https://astra-games.ycombinator.com/" };
     assert.equal(M.label(w), "");
@@ -18,10 +18,11 @@ test("unreviewed mentions, URLs and generic AI claims cannot supply build credit
 });
 
 test("tools count in family filters and named models supersede the corresponding tool", () => {
-  for (const [model,key] of [["Codex","gpt"],["Claude Code","claude"]]) {
+  for (const [model,key] of [["Codex","gpt"],["ChatGPT","gpt"],["Claude Code","claude"],["Grok Build","grok"]]) {
     const w = {model};
     assert.equal(M.label(w),model);
     assert.deepEqual(M.inferred(w),[key]);
+    assert.equal(M.tool(w,key),model);
     assert.deepEqual(M.keys(w),[key]);
     assert(M.matches(w,key) && M.matches(w,"known") && !M.matches(w,"unknown"));
   }
@@ -43,6 +44,8 @@ test("model aliases and multiple credits keep the versions and match all named f
   for (const key of ["","known","claude","gpt"]) assert(M.matches(w,key));
   for (const key of ["unknown","gemini","unrecognized"]) assert(!M.matches(w,key));
   assert.equal(M.label({model:"Claude Opus"}),"Claude Opus");
+  assert.equal(M.label({model:"Claude Opus, Claude Sonnet, Claude Code"}),"Claude Opus + Sonnet");
+  assert.deepEqual(M.keys({model:"Gemini TTS, Grok Build"}),["gemini","grok"]);
   assert.equal(M.label({model:"Gemini Neon + GPT Astra + GPT Sol"}),"Gemini Neon + GPT Astra + GPT Sol");
   assert.equal(M.label({model:"Astra 6.3"}), "GPT-6.3 Astra");
   assert.equal(M.label({model:"Claude Opus 5.6 + Sonnet 5.6 + Fable 5.2"}),
@@ -66,6 +69,17 @@ test("credits preserve source context and count each family only once", () => {
   assert(!M.matches({modelCredit:"content"},"known"));
 });
 
+test("per-model scopes stay separate and never leak between worlds with the same model string", () => {
+  const model = "Qwen3-TTS, Claude Opus 5.6";
+  const w = {model, modelCredit: {"Qwen3-TTS":"content", "Claude Opus 5.6":"reported"}};
+  assert.equal(M.label(w), "Qwen3-TTS (content only) + Claude Opus 5.6 (reported)");
+  assert.equal(M.label({model}), "Qwen3-TTS + Claude Opus 5.6");
+  assert.deepEqual(M.keys(w), ["qwen","claude"]);
+  assert.deepEqual(M.keys({model:"Gemini 3.8, DeepSeek V4.1 Flash, Claude Opus 5.5"}), ["gemini","deepseek","claude"]);
+  assert.deepEqual(M.keys({model:"Qwen, Qwen3-TTS"}), ["qwen"]);
+  assert.equal(M.label({model:"Claude Mythos 5.5"}), "Claude Mythos 5.5");
+});
+
 test("compact directory and detailed index expose identical filter results", () => {
   const source=require("../scripts/world-export.cjs").publicFiles().get("data/catalog.js");
   const {playerCatalog}=require("../scripts/player-catalog.cjs");
@@ -76,8 +90,14 @@ test("compact directory and detailed index expose identical filter results", () 
     assert.equal(w.id,compact[i].id);
     assert.equal(M.label(compact[i]),M.label(w),w.name);
     if(w.modelCredit){
-      assert(["content","reported"].includes(w.modelCredit));
-      if(w.modelCredit==="content")assert(w.modelNote,w.name);
+      const mixed=typeof w.modelCredit==="object";
+      const scopes=mixed ? Object.values(w.modelCredit) : [w.modelCredit];
+      if(mixed){
+        assert.deepEqual(Object.keys(w.modelCredit).sort(),w.model.split(", ").sort(),w.name);
+        assert(M.sources(w).length>=scopes.length,w.name);
+      }
+      assert(scopes.every(scope=>["content","reported",...(mixed?["development"]:[])].includes(scope)));
+      if(scopes.includes("content"))assert(w.modelNote,w.name);
       assert(M.source(w),w.name);
     }
   }
@@ -130,6 +150,7 @@ test("creator additions receive reviewed credits only at export",()=>{
     assert.equal(M.source(row),M.source(w));
     assert.deepEqual(M.sources(row),M.sources(w));
     assert.equal(row.modelCredit,w.modelCredit);
+    assert.equal(row.modelNote,w.modelNote);
   }
   for(const [id,credit] of Object.entries(credits)){
     const w=shipped.find(row=>row.id===id);

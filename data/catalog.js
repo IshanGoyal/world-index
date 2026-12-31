@@ -139,7 +139,8 @@ const catalog = {
       ],
       "sources": [
         "https://x.com/shreyanshmisra6/status/2128260645573521883",
-        "https://roamhere.org/"
+        "https://roamhere.org/",
+        "https://github.com/ShreyanshMisra/umass-simulator/commit/b207921335e2d0d362a72bb730957103757f2c4d"
       ],
       "multi": true,
       "modes": [
@@ -151,7 +152,10 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/shreyanshmisra6/status/2128260645573521883"
       },
-      "phone": "touch"
+      "phone": "touch",
+      "model": "Claude Opus 5.5",
+      "modelSource": "https://github.com/ShreyanshMisra/umass-simulator/commit/b207921335e2d0d362a72bb730957103757f2c4d",
+      "modelNote": "Claude Opus 5.5 coauthored a change that lets the browser respond between stages of terrain generation."
     },
     {
       "id": "4abc585884e2",
@@ -429,7 +433,8 @@ const catalog = {
       ],
       "sources": [
         "https://x.com/franzescuzar/status/2128346414451441822",
-        "https://roamhere.org/"
+        "https://roamhere.org/",
+        "https://github.com/learnmicrobes/lsusimulator.com/commit/db02aef64835b912b1c48304404e1cffb4a3cf6d"
       ],
       "modes": [
         "Walk",
@@ -439,7 +444,10 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/franzescuzar/status/2128346414451441822"
-      }
+      },
+      "model": "Claude Opus 5.5",
+      "modelSource": "https://github.com/learnmicrobes/lsusimulator.com/commit/db02aef64835b912b1c48304404e1cffb4a3cf6d",
+      "modelNote": "Claude Opus 5.5 is credited on the reconstruction of the LSU Main Library."
     },
     {
       "id": "d2b37c56b3f0",
@@ -512,7 +520,8 @@ const catalog = {
       ],
       "sources": [
         "https://x.com/rikh1l/status/2127312116453687791",
-        "https://roamhere.org/"
+        "https://roamhere.org/",
+        "https://x.com/rikh1l/status/2127561451896483942"
       ],
       "modes": [
         "Walk"
@@ -522,7 +531,9 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/rikh1l/status/2127312116453687791"
       },
-      "model": "Claude"
+      "model": "Claude",
+      "modelSource": "https://x.com/rikh1l/status/2127561451896483942",
+      "modelNote": "The creator describes using reference photos with Claude to recreate places and buildings."
     },
     {
       "id": "7e90bf79e382",
@@ -2777,7 +2788,8 @@ const catalog = {
       ],
       "sources": [
         "https://x.com/tylerxdev/status/2128176617893802439",
-        "https://roamhere.org/"
+        "https://roamhere.org/",
+        "https://github.com/lordboba/ucla-campus-world/commit/ed9f2d748dc475f84a47f1303df99239d35b8699"
       ],
       "multi": true,
       "modes": [
@@ -2788,7 +2800,10 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/tylerxdev/status/2128176617893802439"
       },
-      "phone": "touch"
+      "phone": "touch",
+      "model": "Claude Opus 5.5",
+      "modelSource": "https://github.com/lordboba/ucla-campus-world/commit/ed9f2d748dc475f84a47f1303df99239d35b8699",
+      "modelNote": "Claude Opus 5.5 coauthored the encounter that lets players feed or fight squirrels."
     },
     {
       "id": "eab63025112e",
@@ -2997,7 +3012,9 @@ const catalog = {
         "https://x.com/bryceadams/status/2134554577047618034",
         "https://roamhere.org/",
         "https://second.melbourne/credits.html",
-        "https://tympanus.net/codrops/discover/second-melbourne/"
+        "https://tympanus.net/codrops/discover/second-melbourne/",
+        "https://www.theguardian.com/games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia",
+        "https://x.com/bryceadams/status/2134601177623044150"
       ],
       "modes": [
         "Walk",
@@ -3013,7 +3030,13 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/bryceadams/status/2134554577047618034"
-      }
+      },
+      "model": "Claude Opus 5.5, GPT Astra, GPT Sol, ChatGPT",
+      "modelSource": "https://x.com/bryceadams/status/2134601177623044150",
+      "modelNote": "Bryce Adams describes using Opus 5.5, then more Astra and Sol. He says an earlier attempt with GPT-6 Astra did not work. The interview also credits ChatGPT.",
+      "modelSources": [
+        "https://www.theguardian.com/games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia"
+      ]
     },
     {
       "id": "a97cbe8759e2",
@@ -4116,7 +4139,9 @@ const catalog = {
       ],
       "sources": [
         "https://github.com/ErgiIsmahili/revere-street-drive",
-        "https://roamhere.org/"
+        "https://roamhere.org/",
+        "https://github.com/ErgiIsmahili/revere-street-drive/commit/94c04f57b9af6de717dd3444323c4aad57c06412",
+        "https://github.com/ErgiIsmahili/revere-street-drive/pull/1"
       ],
       "modes": [
         "Walk",
@@ -4126,7 +4151,13 @@ const catalog = {
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/ErgiIsmahili/revere-street-drive"
-      }
+      },
+      "model": "Claude Opus 5.6, Claude Code",
+      "modelSource": "https://github.com/ErgiIsmahili/revere-street-drive/commit/94c04f57b9af6de717dd3444323c4aad57c06412",
+      "modelSources": [
+        "https://github.com/ErgiIsmahili/revere-street-drive/pull/1"
+      ],
+      "modelNote": "A tutorial commit credits Claude Opus 5.6. The merged account implementation also credits Claude Code."
     },
     {
       "id": "488369d3010c",
@@ -5047,7 +5078,9 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/matthewyuart/status/2127181770022150152"
-      }
+      },
+      "modelSource": "https://neongamewall.com/game/stanford-simulator",
+      "modelNote": "Neon Gamewall quotes Matthew Yu on using Opus 5.5 for the simulator."
     },
     {
       "id": "8d4664dc526e",
@@ -5513,7 +5546,9 @@ const catalog = {
       ],
       "sources": [
         "https://x.com/div8k/status/2135768645590569266",
-        "https://roamhere.org/"
+        "https://roamhere.org/",
+        "https://x.com/div8k/status/2136133494786982051",
+        "https://x.com/div8k/status/2135876050848530511"
       ],
       "added": "2026-12-23",
       "controls": "WASD walk, E interact, M places, C view. Lite mode available.",
@@ -5528,7 +5563,13 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/div8k/status/2135768645590569266"
-      }
+      },
+      "model": "Claude Opus 5.6, Claude Code, Codex, Gemini",
+      "modelSource": "https://x.com/div8k/status/2136133494786982051",
+      "modelSources": [
+        "https://x.com/div8k/status/2135876050848530511"
+      ],
+      "modelNote": "The creator used Opus 5.6 for upgrades, Claude Code and Codex for development, and Gemini for planning."
     },
     {
       "id": "91fe186c4ef9",
@@ -5681,8 +5722,9 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/ArryPandher/rain-city-vancouver"
       },
-      "model": "Claude",
-      "modelSource": "https://x.com/ArryPandher/status/2123216152772149321"
+      "model": "Claude, Codex",
+      "modelSource": "https://x.com/ArryPandher/status/2123216152772149321",
+      "modelNote": "The creator named both Claude and Codex in the Vancouver launch post."
     },
     {
       "id": "5fd1560a133c",
@@ -5931,7 +5973,9 @@ const catalog = {
       ],
       "sources": [
         "https://x.com/hanznathanpo/status/2132258512730226955",
-        "https://roamhere.org/"
+        "https://roamhere.org/",
+        "https://github.com/hanzpo/waterloo/pull/8",
+        "https://news.ycombinator.com/item?id=50900658"
       ],
       "multi": true,
       "modes": [
@@ -5941,7 +5985,17 @@ const catalog = {
       "evidence": {
         "kind": "post",
         "url": "https://x.com/hanznathanpo/status/2132258512730226955"
-      }
+      },
+      "model": "Claude Code, GPT-6.3 Astra",
+      "modelSource": "https://github.com/hanzpo/waterloo/pull/8",
+      "modelCredit": {
+        "Claude Code": "development",
+        "GPT-6.3 Astra": "reported"
+      },
+      "modelSources": [
+        "https://news.ycombinator.com/item?id=50900658"
+      ],
+      "modelNote": "A merged campus lounge change credits Claude Code. A separate Hacker News comment attributes the campus recreation to GPT-6.3 Astra."
     },
     {
       "id": "227755cd2406",
@@ -6672,7 +6726,7 @@ const catalog = {
       "maker": "@JasonMichalas",
       "checked": "2026-12-25",
       "added": "2026-12-12",
-      "model": "Codex",
+      "model": "GPT-6.3 Astra, Codex",
       "controls": "Free flight or landmark jump",
       "modes": [
         "Fly"
@@ -6680,7 +6734,8 @@ const catalog = {
       "sources": [
         "https://github.com/JasonMichalas/agent-demos",
         "https://x.com/JasonMichalas/status/2131787384094163097",
-        "https://www.promptshipped.com/app/elysia-iii-futuristic-city-3d-built-with-codex"
+        "https://www.promptshipped.com/app/elysia-iii-futuristic-city-3d-built-with-codex",
+        "https://x.com/JasonMichalas/status/2132082895925690600"
       ],
       "post": "https://x.com/JasonMichalas/status/2131787384094163097",
       "repo": "https://github.com/JasonMichalas/agent-demos",
@@ -6689,7 +6744,11 @@ const catalog = {
         "url": "https://github.com/JasonMichalas/agent-demos"
       },
       "summary": "Fly through a city on Earth in the year 3200. Jump straight to the High Gardens or the Waterfall Gate.",
-      "modelSource": "https://x.com/JasonMichalas/status/2131787384094163097"
+      "modelSource": "https://x.com/JasonMichalas/status/2132082895925690600",
+      "modelSources": [
+        "https://x.com/JasonMichalas/status/2131787384094163097"
+      ],
+      "modelNote": "The creator names Astra 6.3 in a reply about the workflow and Codex in the launch post."
     },
     {
       "id": "40d23613bf27",
@@ -7040,13 +7099,21 @@ const catalog = {
         "Walk"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/kowloon-walled-city-1"
+        "https://astra-games.ycombinator.com/g/kowloon-walled-city-1",
+        "https://astra-games.ycombinator.com/m/3utu"
       ],
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/kowloon-walled-city-1"
       },
-      "summary": "Navigate Hong Kong’s Kowloon Walled City on foot. Use the minimap to keep your bearings as you run and jump."
+      "summary": "Navigate Hong Kong’s Kowloon Walled City on foot. Use the minimap to keep your bearings as you run and jump.",
+      "model": "GPT Astra",
+      "modelSource": "https://astra-games.ycombinator.com/m/3utu",
+      "modelNote": "The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/g/kowloon-walled-city-1"
+      ]
     },
     {
       "id": "fc9df8efceec",
@@ -7070,7 +7137,9 @@ const catalog = {
       ],
       "sources": [
         "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt",
-        "https://x.com/AryaNair__/status/2134652459817824552"
+        "https://x.com/AryaNair__/status/2134652459817824552",
+        "https://astra-games.ycombinator.com/m/102iv",
+        "https://vibedropdb.com/games/redline-shinkai-nights/"
       ],
       "multi": true,
       "evidence": {
@@ -7078,8 +7147,15 @@ const catalog = {
         "url": "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt"
       },
       "summary": "Drive through Shinkai’s neon streets, join the Street League or race with other players.",
-      "model": "Codex",
-      "modelSource": "https://x.com/AryaNair__/status/2134652459817824552"
+      "model": "GPT Astra, Codex",
+      "modelSource": "https://astra-games.ycombinator.com/m/102iv",
+      "modelNote": "The Astra Games maker page lists this project among the creator’s Astra builds. The creator also names Codex. The model version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/g/redline-shinkai-nights-pt",
+        "https://vibedropdb.com/games/redline-shinkai-nights/",
+        "https://x.com/AryaNair__/status/2134652459817824552"
+      ]
     },
     {
       "id": "ab0a8f5ae7a6",
@@ -7352,13 +7428,21 @@ const catalog = {
         "Walk"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/human-hours-manhattan-2036-qg"
+        "https://astra-games.ycombinator.com/g/human-hours-manhattan-2036-qg",
+        "https://astra-games.ycombinator.com/m/1er92"
       ],
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/human-hours-manhattan-2036-qg"
       },
-      "summary": "Take a walk through a vision of Manhattan in 2036. Choose Quick Start to head straight into the city."
+      "summary": "Take a walk through a vision of Manhattan in 2036. Choose Quick Start to head straight into the city.",
+      "model": "GPT Astra",
+      "modelSource": "https://astra-games.ycombinator.com/m/1er92",
+      "modelNote": "The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/g/human-hours-manhattan-2036-qg"
+      ]
     },
     {
       "id": "33166ac2e97e",
@@ -7412,13 +7496,21 @@ const catalog = {
         "Drive"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/mbz-horizon-1fe"
+        "https://astra-games.ycombinator.com/g/mbz-horizon-1fe",
+        "https://astra-games.ycombinator.com/m/22sfe"
       ],
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/mbz-horizon-1fe"
       },
-      "summary": "Race a motorcycle through the neon streets of Aurelia. Drift with the space bar and boost with Shift."
+      "summary": "Race a motorcycle through the neon streets of Aurelia. Drift with the space bar and boost with Shift.",
+      "model": "GPT Astra",
+      "modelSource": "https://astra-games.ycombinator.com/m/22sfe",
+      "modelNote": "The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/g/mbz-horizon-1fe"
+      ]
     },
     {
       "id": "fb86c4e484f8",
@@ -7440,7 +7532,7 @@ const catalog = {
       "maker": "Vj Anma",
       "country": "India",
       "checked": "2026-12-25",
-      "model": "Codex",
+      "model": "GPT Astra, Codex",
       "controls": "WASD to move, F to enter a vehicle and M for the map. On touchscreens, use the arrows and drag to look.",
       "phone": "touch",
       "modes": [
@@ -7448,13 +7540,22 @@ const catalog = {
         "Walk"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/gethu-theru-auto-iii-zz"
+        "https://astra-games.ycombinator.com/g/gethu-theru-auto-iii-zz",
+        "https://astra-games.ycombinator.com/m/1n0",
+        "https://vibedropdb.com/games/gethu-theru-auto-iii/"
       ],
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/gethu-theru-auto-iii-zz"
       },
-      "summary": "Explore Chennai on foot or by car. Open the map to find Anna Nagar Tower and Marina Beach."
+      "summary": "Explore Chennai on foot or by car. Open the map to find Anna Nagar Tower and Marina Beach.",
+      "modelSource": "https://astra-games.ycombinator.com/m/1n0",
+      "modelNote": "The Astra Games maker page lists this project among the creator’s Astra builds. The creator also names Codex. The model version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/g/gethu-theru-auto-iii-zz",
+        "https://vibedropdb.com/games/gethu-theru-auto-iii/"
+      ]
     },
     {
       "id": "4507d1da591a",
@@ -7523,14 +7624,23 @@ const catalog = {
         "Drive"
       ],
       "sources": [
-        "https://github.com/majilesh/last-human-driver"
+        "https://github.com/majilesh/last-human-driver",
+        "https://astra-games.ycombinator.com/m/u252",
+        "https://astra-games.ycombinator.com/g/last-human-driver-1r7"
       ],
       "repo": "https://github.com/majilesh/last-human-driver",
       "evidence": {
         "kind": "repo",
         "url": "https://github.com/majilesh/last-human-driver"
       },
-      "summary": "Take the wheel in San Francisco, drift around corners and use a burst of speed on the straights."
+      "summary": "Take the wheel in San Francisco, drift around corners and use a burst of speed on the straights.",
+      "model": "GPT Astra",
+      "modelSource": "https://astra-games.ycombinator.com/m/u252",
+      "modelNote": "The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/g/last-human-driver-1r7"
+      ]
     },
     {
       "id": "07066da3db99",
@@ -9778,7 +9888,9 @@ const catalog = {
       "sources": [
         "https://astra-games.ycombinator.com/g/sweep-sf-b9",
         "https://github.com/zz85/slop-cities",
-        "https://sweepsf.nicolas.dev/"
+        "https://sweepsf.nicolas.dev/",
+        "https://vibedropdb.com/games/sweep-sf/",
+        "https://github.com/aigameshq/awesome-astra-games/blob/main/README.md#L291"
       ],
       "maker": "Nicolas Grenié",
       "multi": true,
@@ -9786,7 +9898,14 @@ const catalog = {
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/sweep-sf-b9"
-      }
+      },
+      "model": "GPT Astra",
+      "modelSource": "https://vibedropdb.com/games/sweep-sf/",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://github.com/aigameshq/awesome-astra-games/blob/main/README.md#L291"
+      ],
+      "modelNote": "The game listing identifies Astra. The source collection leaves its version unverified."
     },
     {
       "id": "ceb28d1b8f51",
@@ -10634,7 +10753,9 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Test how a vehicle handles on sand that shifts under its wheels",
       "sources": [
-        "https://x.com/thomasma_labs/status/2130763326577868831"
+        "https://x.com/thomasma_labs/status/2130763326577868831",
+        "https://x.com/thomasma_labs/status/2117010528274969033",
+        "https://vibegamedb.com/en/games/sand-sim-racing"
       ],
       "modes": [
         "Drive",
@@ -10646,7 +10767,13 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/thomasma_labs/status/2130763326577868831"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Mythos 5.5",
+      "modelSource": "https://x.com/thomasma_labs/status/2117010528274969033",
+      "modelSources": [
+        "https://vibegamedb.com/en/games/sand-sim-racing"
+      ],
+      "modelNote": "The creator names Claude Mythos 5.5 in a reply to the sand simulation demonstration."
     },
     {
       "id": "6b5ba14a343e",
@@ -11251,7 +11378,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/SamG-Coder/instar"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "modelSource": "https://github.com/SamG-Coder/instar/commit/a88453f13ce185239fd8788322b983846322cd96"
     },
     {
       "id": "87649746febe",
@@ -11270,7 +11398,8 @@ const catalog = {
       "sources": [
         "https://github.com/Parthgit0/marine-drive",
         "https://github.com/Parthgit0/marine-drive/blob/gh-pages/index.html",
-        "https://github.com/Parthgit0/marine-drive/commit/a62519a8bd4eb27274aeea1d191543f8877d59c1"
+        "https://github.com/Parthgit0/marine-drive/commit/a62519a8bd4eb27274aeea1d191543f8877d59c1",
+        "https://github.com/Parthgit0/marine-drive/commit/d5a823c1cff64fe13bda6fe00f1fd4f1dd6cd925"
       ],
       "modes": [
         "Drive",
@@ -11288,7 +11417,8 @@ const catalog = {
       },
       "added": "2026-12-27",
       "controls": "Choose Start riding. Hold W to pedal, steer with A and D and use Shift to boost.",
-      "phone": "touch"
+      "phone": "touch",
+      "modelSource": "https://github.com/Parthgit0/marine-drive/commit/d5a823c1cff64fe13bda6fe00f1fd4f1dd6cd925"
     },
     {
       "id": "0c6c4699c3c5",
@@ -11318,7 +11448,16 @@ const catalog = {
         "url": "https://x.com/martinleblanc/status/2127529986726752457"
       },
       "added": "2026-12-27",
-      "model": "Claude Code"
+      "model": "Claude Code, Nano Banana",
+      "modelSource": "https://x.com/martinleblanc/status/2127529986726752457",
+      "modelNote": "The creator used Claude Code for programming and Nano Banana to produce isometric reference images for game parts before converting them to 3D.",
+      "modelCredit": {
+        "Claude Code": "development",
+        "Nano Banana": "content"
+      },
+      "modelSources": [
+        "https://x.com/martinleblanc/status/2124086678578946542"
+      ]
     },
     {
       "id": "b9f7fe7d1341",
@@ -11783,7 +11922,9 @@ const catalog = {
       "summary": "Walk, cycle or kayak around Vancouver, from Stanley Park to Lions Gate Bridge",
       "sources": [
         "https://github.com/ZhiyaoWen999/vancouver-trails",
-        "https://x.com/WWWWzy3/status/2136020770715508858"
+        "https://x.com/WWWWzy3/status/2136020770715508858",
+        "https://astra-games.ycombinator.com/m/2ss4n",
+        "https://astra-games.ycombinator.com/g/vancouver-trails-26v"
       ],
       "modes": [
         "Walk",
@@ -11799,8 +11940,14 @@ const catalog = {
       "added": "2026-12-27",
       "controls": "Choose Ride Mobi to cycle. Press Up to move or B to switch back. On touch, tap Play to walk, drag to look and pinch to zoom.",
       "phone": "touch",
-      "model": "Codex",
-      "modelSource": "https://x.com/WWWWzy3/status/2136020770715508858"
+      "model": "GPT Astra, Codex",
+      "modelSource": "https://astra-games.ycombinator.com/m/2ss4n",
+      "modelNote": "The Astra Games maker page lists this project among the creator’s Astra builds. The creator also names Codex. The model version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/g/vancouver-trails-26v",
+        "https://x.com/WWWWzy3/status/2136020770715508858"
+      ]
     },
     {
       "id": "85d348507aa0",
@@ -12549,7 +12696,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/inkstaid/dust-and-lead"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "modelSource": "https://github.com/inkstaid/dust-and-lead/commit/7be48bc64ccb2f4ce1fccc6ef7f16e3dcad3a8e8"
     },
     {
       "id": "8ad533607cde",
@@ -12618,7 +12766,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Yogeshwar-CM/moonfang-dojo"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "modelSource": "https://github.com/Yogeshwar-CM/moonfang-dojo/commit/fe5423b0310bdd189cd1a4d312a827eb03196d13"
     },
     {
       "id": "af44e93eb021",
@@ -12840,7 +12989,8 @@ const catalog = {
       "sources": [
         "https://github.com/trixxlab/Larsen",
         "https://x.com/Justadotabs/status/2135840001103478823",
-        "https://github.com/trixxlab/Larsen/commit/786903e63b957f524cc136c71a3046184e93f408"
+        "https://github.com/trixxlab/Larsen/commit/786903e63b957f524cc136c71a3046184e93f408",
+        "https://github.com/trixxlab/Larsen/commit/e9d6c9c1ff35259edbc2a3b6e4d59f67a77e470d"
       ],
       "modes": [
         "Rhythm"
@@ -12857,7 +13007,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/trixxlab/Larsen"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "modelSource": "https://github.com/trixxlab/Larsen/commit/e9d6c9c1ff35259edbc2a3b6e4d59f67a77e470d"
     },
     {
       "id": "0fc54481951d",
@@ -12939,7 +13090,8 @@ const catalog = {
       "sources": [
         "https://github.com/KeithMoc/big-blue-tales",
         "https://x.com/_keithm_/status/2126069557509214715",
-        "https://github.com/KeithMoc/big-blue-tales/commit/c6167c61c7d7fc9a2c304364433906ba09050a1e"
+        "https://github.com/KeithMoc/big-blue-tales/commit/c6167c61c7d7fc9a2c304364433906ba09050a1e",
+        "https://github.com/KeithMoc/big-blue-tales/commit/f57747c842a83feba1de7a333daa6f70ab8eb84a"
       ],
       "modes": [
         "Explore"
@@ -12957,7 +13109,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/KeithMoc/big-blue-tales"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "modelSource": "https://github.com/KeithMoc/big-blue-tales/commit/f57747c842a83feba1de7a333daa6f70ab8eb84a"
     },
     {
       "id": "054d06aac140",
@@ -13427,7 +13580,9 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Start as a tiny fish and evolve through ten stages to become a leviathan",
       "sources": [
-        "https://x.com/gbonjack/status/2134321205784269214"
+        "https://x.com/gbonjack/status/2134321205784269214",
+        "https://vibedropdb.com/games/apex/",
+        "https://agentplugins.pro/ai-games/gpt-6-3-astra/apex-ocean-fish-evolution/"
       ],
       "modes": [
         "Swim",
@@ -13439,7 +13594,14 @@ const catalog = {
         "url": "https://x.com/gbonjack/status/2134321205784269214"
       },
       "added": "2026-12-27",
-      "model": "Codex"
+      "model": "GPT Astra, Codex",
+      "modelSource": "https://vibedropdb.com/games/apex/",
+      "modelNote": "VibeDropDB and AgentPlugins credit Astra for the game at apex-ocean.gbonjack.chatgpt.site. Gilad Bonjack names Codex. The exact version lacks creator confirmation.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://agentplugins.pro/ai-games/gpt-6-3-astra/apex-ocean-fish-evolution/",
+        "https://x.com/gbonjack/status/2134321205784269214"
+      ]
     },
     {
       "id": "38756173824a",
@@ -13839,7 +14001,8 @@ const catalog = {
       "sources": [
         "https://github.com/n1tr0maverick/illegal-operation",
         "https://x.com/n1tr0maverick/status/2135166613783785785",
-        "https://github.com/n1tr0maverick/illegal-operation/commit/34c42e8b96c95669d0180bbb6a7a97adbb005acb"
+        "https://github.com/n1tr0maverick/illegal-operation/commit/34c42e8b96c95669d0180bbb6a7a97adbb005acb",
+        "https://github.com/n1tr0maverick/illegal-operation/commit/6fb79cbcbb7c359890cdf71d00962476174a6c14"
       ],
       "modes": [
         "Solve"
@@ -13851,7 +14014,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/n1tr0maverick/illegal-operation"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "modelSource": "https://github.com/n1tr0maverick/illegal-operation/commit/6fb79cbcbb7c359890cdf71d00962476174a6c14"
     },
     {
       "id": "9c997ac7c8f6",
@@ -14098,7 +14262,8 @@ const catalog = {
       "checked": "2026-12-27",
       "summary": "Drive from hillside streets to the port and beach of a fictional Brazilian city",
       "sources": [
-        "https://x.com/JSolderaAI/status/2134413570133877039"
+        "https://x.com/JSolderaAI/status/2134413570133877039",
+        "https://x.com/JSolderaAI/status/2135096707226489341"
       ],
       "modes": [
         "Drive"
@@ -14108,7 +14273,10 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/JSolderaAI/status/2134413570133877039"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude",
+      "modelSource": "https://x.com/JSolderaAI/status/2135096707226489341",
+      "modelNote": "Jonathan Soldera credits Claude for developing BRL Underground. The versions he mentions were planned tests."
     },
     {
       "id": "e64ce7920d83",
@@ -14343,7 +14511,6 @@ const catalog = {
       "modes": [
         "Sport"
       ],
-      "model": "Claude Opus 5.6",
       "controls": "Start a match and press Space to begin.",
       "repo": "https://github.com/djai32521/Neon_Tennis",
       "post": "https://x.com/djai3252/status/2135935471394152566",
@@ -14376,7 +14543,6 @@ const catalog = {
       "modes": [
         "Solve"
       ],
-      "model": "Claude Opus 5.6",
       "repo": "https://github.com/djai32521/Find_The_Zoo_Keeper",
       "post": "https://x.com/djai3252/status/2135933232143348213",
       "evidence": {
@@ -14521,7 +14687,8 @@ const catalog = {
       "summary": "Walk the beach, dig in the sand and throw objects into the surf",
       "sources": [
         "https://github.com/Zicore/swash",
-        "https://github.com/Zicore/swash/commit/a49e83740b885503ba84bf5257f8000ecdcfe8ed"
+        "https://github.com/Zicore/swash/commit/a49e83740b885503ba84bf5257f8000ecdcfe8ed",
+        "https://github.com/Zicore/swash/commit/339d120f44c268ef43c3d9b30b94b7cc63fcadc8"
       ],
       "modes": [
         "Walk",
@@ -14539,7 +14706,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/Zicore/swash"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "modelSource": "https://github.com/Zicore/swash/commit/339d120f44c268ef43c3d9b30b94b7cc63fcadc8"
     },
     {
       "id": "3aaa3f6ae115",
@@ -15084,7 +15252,8 @@ const catalog = {
       "sources": [
         "https://github.com/thallada/tidemote",
         "https://x.com/tyhallada/status/2133751225753460778",
-        "https://github.com/thallada/tidemote/commit/53549aedda2bca8c97589d085a9ad8f164be0c4f"
+        "https://github.com/thallada/tidemote/commit/53549aedda2bca8c97589d085a9ad8f164be0c4f",
+        "https://github.com/thallada/tidemote/commit/eba186a63693c288f43563d691c9828f362eecbe"
       ],
       "modes": [
         "Simulate"
@@ -15097,7 +15266,8 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/thallada/tidemote"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "modelSource": "https://github.com/thallada/tidemote/commit/eba186a63693c288f43563d691c9828f362eecbe"
     },
     {
       "id": "65be20dbbad8",
@@ -15758,7 +15928,8 @@ const catalog = {
       "country": "Mexico",
       "summary": "Walk Mexico City or take the wheel of a pink taxi, a city bus or a Volkswagen Beetle.",
       "sources": [
-        "https://x.com/QuetzalRG/status/2136608170965414009"
+        "https://x.com/QuetzalRG/status/2136608170965414009",
+        "https://x.com/prabhat_pgp/status/2137069580333801754"
       ],
       "modes": [
         "Walk",
@@ -15769,7 +15940,11 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/QuetzalRG/status/2136608170965414009"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude Opus 5.6",
+      "modelSource": "https://x.com/prabhat_pgp/status/2137069580333801754",
+      "modelCredit": "reported",
+      "modelNote": "A public roundup credits Claude Opus 5.6 and links this game and its creator. The creator’s launch post does not specify the model."
     },
     {
       "id": "9865063bbd0c",
@@ -15965,7 +16140,9 @@ const catalog = {
       "phone": "touch",
       "sources": [
         "https://github.com/acoh64/Boston-Drive",
-        "https://x.com/acoh64/status/2136599620835041622"
+        "https://x.com/acoh64/status/2136599620835041622",
+        "https://github.com/acoh64/Boston-Drive/blob/4f515bba6287a4fe8e8b0070904ae21cd1bff9cf/README.md#L159",
+        "https://x.com/prabhat_pgp/status/2137069580333801754"
       ],
       "modes": [
         "Drive",
@@ -15983,7 +16160,17 @@ const catalog = {
         "kind": "repo",
         "url": "https://github.com/acoh64/Boston-Drive"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Qwen3-TTS, Claude Opus 5.6",
+      "modelSource": "https://github.com/acoh64/Boston-Drive/blob/4f515bba6287a4fe8e8b0070904ae21cd1bff9cf/README.md#L159",
+      "modelCredit": {
+        "Qwen3-TTS": "content",
+        "Claude Opus 5.6": "reported"
+      },
+      "modelSources": [
+        "https://x.com/prabhat_pgp/status/2137069580333801754"
+      ],
+      "modelNote": "The project credits Qwen3-TTS for the in-game radio cast. A separate third-party roundup attributes the game to Claude Opus 5.6."
     },
     {
       "id": "948b4edcae42",
@@ -16604,7 +16791,8 @@ const catalog = {
       "summary": "Walk under the red gate and through the alleys of Kabukicho in the rain.",
       "controls": "Open the creator’s artifact to explore Shinjuku by day or night.",
       "sources": [
-        "https://x.com/00oichan/status/2136720830235361541"
+        "https://x.com/00oichan/status/2136720830235361541",
+        "https://agihunt.info/p/1a2b2d1c4a19078a36b2de76fd6"
       ],
       "modes": [
         "Walk"
@@ -16614,7 +16802,11 @@ const catalog = {
         "kind": "post",
         "url": "https://x.com/00oichan/status/2136720830235361541"
       },
-      "added": "2026-12-27"
+      "added": "2026-12-27",
+      "model": "Claude",
+      "modelSource": "https://agihunt.info/p/1a2b2d1c4a19078a36b2de76fd6",
+      "modelCredit": "reported",
+      "modelNote": "AGI Hunt attributes this Kabukicho walking and drone tour to Claude. No version is given."
     },
     {
       "id": "7b0d59aed1b4",
@@ -17890,7 +18082,8 @@ const catalog = {
       ],
       "post": "https://x.com/CaffinatedAK/status/2137334612825436258",
       "sources": [
-        "https://x.com/CaffinatedAK/status/2137334612825436258"
+        "https://x.com/CaffinatedAK/status/2137334612825436258",
+        "https://91aigame.com/games/rapid-tide-weekend-built-browser-powerboat-racer-with-real-t/"
       ],
       "evidence": {
         "kind": "post",
@@ -17898,7 +18091,13 @@ const catalog = {
       },
       "added": "2026-12-28",
       "checked": "2026-12-28",
-      "model": "Codex"
+      "model": "GPT Astra, Codex",
+      "modelSource": "https://91aigame.com/games/rapid-tide-weekend-built-browser-powerboat-racer-with-real-t/",
+      "modelNote": "91AIgame attributes this powerboat racer to Astra. The creator credits Codex. The version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://x.com/CaffinatedAK/status/2137334612825436258"
+      ]
     },
     {
       "id": "f349517df23e",
@@ -18102,14 +18301,22 @@ const catalog = {
         "Sport"
       ],
       "sources": [
-        "https://astra-games.ycombinator.com/g/wait-for-me-bobsleigh-squad-2e8"
+        "https://astra-games.ycombinator.com/g/wait-for-me-bobsleigh-squad-2e8",
+        "https://astra-games.ycombinator.com/m/1fn4j"
       ],
       "evidence": {
         "kind": "showcase",
         "url": "https://astra-games.ycombinator.com/g/wait-for-me-bobsleigh-squad-2e8"
       },
       "added": "2026-12-28",
-      "checked": "2026-12-28"
+      "checked": "2026-12-28",
+      "model": "GPT Astra",
+      "modelSource": "https://astra-games.ycombinator.com/m/1fn4j",
+      "modelNote": "The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.",
+      "modelCredit": "reported",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/g/wait-for-me-bobsleigh-squad-2e8"
+      ]
     },
     {
       "id": "c9a831d3cbda",
@@ -18315,14 +18522,22 @@ const catalog = {
       ],
       "post": "https://x.com/broderickhigby/status/2137789742272110666",
       "sources": [
-        "https://x.com/broderickhigby/status/2137789742272110666"
+        "https://x.com/broderickhigby/status/2137789742272110666",
+        "https://github.com/BroderickHigby/fog-city/commit/efdebad06c8416434a25e6bfeac346a30bf02632",
+        "https://github.com/BroderickHigby/fog-city/commit/377827c457c955c2a843d620daa5448dbe39303d"
       ],
       "evidence": {
         "kind": "post",
         "url": "https://x.com/broderickhigby/status/2137789742272110666"
       },
       "added": "2026-12-28",
-      "checked": "2026-12-28"
+      "checked": "2026-12-28",
+      "model": "Claude Opus 5.6, Claude Opus 5.5",
+      "modelSource": "https://github.com/BroderickHigby/fog-city/commit/efdebad06c8416434a25e6bfeac346a30bf02632",
+      "modelSources": [
+        "https://github.com/BroderickHigby/fog-city/commit/377827c457c955c2a843d620daa5448dbe39303d"
+      ],
+      "modelNote": "Two commits credit Claude Opus 5.6 for race work and Opus 5.5 for riding controls in the Waterfront release."
     },
     {
       "id": "cf01ed3fa3aa",
@@ -18489,14 +18704,22 @@ const catalog = {
       ],
       "post": "https://x.com/SirTificate/status/2137671725211087276",
       "sources": [
-        "https://x.com/SirTificate/status/2137671725211087276"
+        "https://x.com/SirTificate/status/2137671725211087276",
+        "https://x.com/SirTificate/status/2135841086123671961",
+        "https://github.com/coolbat/awesome-opus-5.5-usecase/blob/main/README.md#L2056"
       ],
       "evidence": {
         "kind": "post",
         "url": "https://x.com/SirTificate/status/2137671725211087276"
       },
       "added": "2026-12-28",
-      "checked": "2026-12-28"
+      "checked": "2026-12-28",
+      "model": "Claude Opus 5.5, Claude Opus 5.6, Gemini Neon, DeepSeek V4.1 Flash, Qwen",
+      "modelSource": "https://x.com/SirTificate/status/2135841086123671961",
+      "modelNote": "The creator credits Opus 5.5 and 5.6, Gemini Neon, DeepSeek V4.1 Flash and Qwen for the Iceland driving simulator. No version is given for Qwen.",
+      "modelSources": [
+        "https://github.com/coolbat/awesome-opus-5.5-usecase/blob/main/README.md#L2056"
+      ]
     },
     {
       "id": "0aef835d5dfe",
@@ -18589,14 +18812,22 @@ const catalog = {
       ],
       "post": "https://x.com/trondw/status/2137647678288998643",
       "sources": [
-        "https://x.com/trondw/status/2137647678288998643"
+        "https://x.com/trondw/status/2137647678288998643",
+        "https://github.com/TrondW/athens-406bce/blob/HEAD/README.md#L208",
+        "https://github.com/TrondW/athens-406bce/commit/8d14d6c9c574a5d8a343752cf4d8c12884a32012"
       ],
       "evidence": {
         "kind": "post",
         "url": "https://x.com/trondw/status/2137647678288998643"
       },
       "added": "2026-12-28",
-      "checked": "2026-12-28"
+      "checked": "2026-12-28",
+      "model": "Claude Opus 5.5, Claude Opus 5.6",
+      "modelSource": "https://github.com/TrondW/athens-406bce/blob/HEAD/README.md#L208",
+      "modelSources": [
+        "https://github.com/TrondW/athens-406bce/commit/8d14d6c9c574a5d8a343752cf4d8c12884a32012"
+      ],
+      "modelNote": "The project credits Claude Code with Opus 5.5 for the build and Opus 5.6 for later graphics and interface work."
     },
     {
       "id": "df5d1c5ef625",
@@ -19078,14 +19309,22 @@ const catalog = {
       ],
       "post": "https://x.com/GordanKnott/status/2137693749920903670",
       "sources": [
-        "https://x.com/GordanKnott/status/2137693749920903670"
+        "https://x.com/GordanKnott/status/2137693749920903670",
+        "https://astra-games.ycombinator.com/g/global-tank-war-2gx",
+        "https://astra-games.ycombinator.com/m/2swj0"
       ],
       "evidence": {
         "kind": "post",
         "url": "https://x.com/GordanKnott/status/2137693749920903670"
       },
       "added": "2026-12-28",
-      "checked": "2026-12-28"
+      "checked": "2026-12-28",
+      "model": "GPT Astra",
+      "modelSource": "https://astra-games.ycombinator.com/g/global-tank-war-2gx",
+      "modelNote": "The creator names Astra in the posted project prompt. The version is unspecified.",
+      "modelSources": [
+        "https://astra-games.ycombinator.com/m/2swj0"
+      ]
     },
     {
       "id": "171fc73a56d6",
@@ -19449,7 +19688,7 @@ const catalog = {
     {"id":"e820088105b9","url":"https://adliswil.rogatty.ch/","name":"Adliswil","maker":"Creator unlisted","place":"Adliswil","country":"Switzerland","center":[47.3119,8.5246],"summary":"A quiet walk through the town and the Sihl valley","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/adliswil.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/adliswil.json"],"multi":true},
     {"id":"751944be221c","url":"https://ahmedabad-drive.vercel.app/","name":"Ahmedabad","maker":"Smit Dudhat","place":"Ahmedabad","country":"India","center":[23.0409,72.5],"summary":"Drive through traffic and monsoon rain, walk, take a boat on the Sabarmati or a plane from the airport","modes":["Drive","Walk","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ahmedabad-drive.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ahmedabad-drive.json","https://x.com/SmitDudhat5/status/2137629424497684923"],"post":"https://x.com/SmitDudhat5/status/2137629424497684923","terms":["SmitDudhat5"],"model":"Claude Opus 5.6"},
     {"id":"7743442249a8","url":"https://gta-ahmedabad.thehardik.in/","name":"GTA Ahmedabad","maker":"Hardik, Nisarg","place":"Ahmedabad","country":"India","center":[23.0225,72.573],"summary":"Explore the city on foot, by bicycle, scooter or rickshaw, or take the Metro and the BRTS","modes":["Walk","Cycle","Drive","Transit"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-ahmedabad.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-ahmedabad.json","https://thehardik.in","https://nisargkavi.in"]},
-    {"id":"83bfcde5018c","url":"https://ridearoundahmedabad.vercel.app/","name":"Ride Around Ahmedabad","maker":"Gaurav Makwana","place":"Ahmedabad","country":"India","center":[23.0245,72.585],"summary":"Walk the old city, drive a rickshaw, take a boat on the Sabarmati or ride the metro, at any time of day","modes":["Walk","Drive","Cycle","Sail","Transit"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-around-ahmedabad.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-around-ahmedabad.json","https://x.com/CAG_aurav/status/2136524797706469476","https://teapawt.org/prabhat_pgp"],"post":"https://x.com/CAG_aurav/status/2136524797706469476","terms":["CAG_aurav"],"controls":"Choose a starting point and tap Start. Walk with WASD and look around with the mouse.","phone":"touch","model":"Claude Opus 5.6","modelSource":"https://teapawt.org/prabhat_pgp","modelCredit":"reported"},
+    {"id":"83bfcde5018c","url":"https://ridearoundahmedabad.vercel.app/","name":"Ride Around Ahmedabad","maker":"Gaurav Makwana","place":"Ahmedabad","country":"India","center":[23.0245,72.585],"summary":"Walk the old city, drive a rickshaw, take a boat on the Sabarmati or ride the metro, at any time of day","modes":["Walk","Drive","Cycle","Sail","Transit"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-around-ahmedabad.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-around-ahmedabad.json","https://x.com/CAG_aurav/status/2136524797706469476","https://x.com/prabhat_pgp/status/2137069580333801754"],"post":"https://x.com/CAG_aurav/status/2136524797706469476","terms":["CAG_aurav"],"controls":"Choose a starting point and tap Start. Walk with WASD and look around with the mouse.","phone":"touch","model":"Claude Opus 5.6","modelSource":"https://x.com/prabhat_pgp/status/2137069580333801754","modelCredit":"reported"},
     {"id":"ef8699e67457","url":"https://ajacc.io/en/","name":"Ajaccio in 3D","maker":"Jean-Dominique Michael Casanova","place":"Ajaccio","country":"France","center":[41.9192,8.7386],"summary":"Drive a beach car or a 1950 Citroën along the Corsican coast, or tour the town by little train","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ajaccio-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ajaccio-3d.json","https://discourse.threejs.org/u/Jean_Dominique_Michael_Casanova"]},
     {"id":"f08cafa5a628","url":"https://www.gta-alcorcon.com/","name":"GTA Alcorcón","maker":"Creator unlisted","place":"Alcorcón","country":"Spain","center":[40.3458,-3.8249],"summary":"The town by car, bicycle or on foot, with traffic, trains and the metro","modes":["Walk","Drive","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-alcorcon.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-alcorcon.json"],"multi":true},
     {"id":"e03a13043e50","url":"https://rafaelqfigueiredo.github.io/slop-almada/","name":"Almada","maker":"Rafael Figueiredo","place":"Almada","country":"Portugal","center":[38.679,-9.1569],"summary":"Walk past the cafés of Cacilhas, across the river from Lisbon, or take any car","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slop-almada.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slop-almada.json","https://github.com/rafaelqfigueiredo/slop-almada","https://github.com/rafaelqfigueiredo","https://github.com/rafaelqfigueiredo/slop-almada/commit/881326cca01f0a8ba1eeefd49b347fe16324fe4d"],"repo":"https://github.com/rafaelqfigueiredo/slop-almada","model":"Claude Opus 5.5","modelSource":"https://github.com/rafaelqfigueiredo/slop-almada/commit/881326cca01f0a8ba1eeefd49b347fe16324fe4d"},
@@ -19464,12 +19703,12 @@ const catalog = {
     {"id":"2fd414b3c50b","url":"https://amsterdamnfatbikes.pages.dev/","name":"AMSTERDAMN","maker":"Jeena van der Heul","place":"Amsterdam","country":"Netherlands","center":[52.3731,4.8926],"summary":"Race a fatbike through crowds of tourists, do tricks and get chased by the police, or just ride around","modes":["Cycle"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/amsterdamn.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/amsterdamn.json","https://x.com/davycrockettzoo/status/2137498517501583668"],"post":"https://x.com/davycrockettzoo/status/2137498517501583668","terms":["davycrockettzoo"]},
     {"id":"0874ca194880","url":"https://jack.here/mokum","name":"Mokum","maker":"Jack","place":"Amsterdam","country":"Netherlands","center":[52.3676,4.885],"summary":"Open world along the canals on foot, by boat, or in the water","modes":["Walk","Sail"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mokum.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mokum.json","https://x.com/itsjack","https://x.com/itsjack/status/2132500629327327249"],"model":"GPT-6.3 Astra","modelSource":"https://x.com/itsjack/status/2132500629327327249"},
     {"id":"79e3202c6ab5","url":"https://angkor-city.vercel.app/","name":"Angkor, king by king","maker":"Satvik Sinha","place":"Angkor","country":"Cambodia","center":[13.4125,103.867],"summary":"Walk or fly through Angkor and move the year from 800 to today. Each temple rises when its king built it","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/angkor-king-by-king.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/angkor-king-by-king.json","https://x.com/SatvikSinh1572/status/2136448377512714323"],"post":"https://x.com/SatvikSinh1572/status/2136448377512714323","terms":["SatvikSinh1572"],"model":"Claude Opus 5.6"},
-    {"id":"ad70c660a956","url":"https://umichsimulator.com/","name":"Michigan Simulator","maker":"Levi Kaplan","place":"Ann Arbor","country":"United States","center":[42.278,-83.7382],"summary":"Ann Arbor in the snow, from North Campus to the Big House, with a golf course","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/michigan-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/michigan-simulator.json","https://x.com/l3vikaplan/status/2127779603360231726"],"post":"https://x.com/l3vikaplan/status/2127779603360231726","terms":["l3vikaplan"]},
+    {"id":"ad70c660a956","url":"https://umichsimulator.com/","name":"Michigan Simulator","maker":"Levi Kaplan","place":"Ann Arbor","country":"United States","center":[42.278,-83.7382],"summary":"Ann Arbor in the snow, from North Campus to the Big House, with a golf course","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/michigan-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/michigan-simulator.json","https://x.com/l3vikaplan/status/2127779603360231726","https://github.com/levikaplan/umichsimulator/commit/6f96f31de9ae95571e0a1b13dfb1913bf5fd21b1"],"post":"https://x.com/l3vikaplan/status/2127779603360231726","terms":["l3vikaplan"],"model":"Claude Opus 5.5","modelSource":"https://github.com/levikaplan/umichsimulator/commit/6f96f31de9ae95571e0a1b13dfb1913bf5fd21b1","modelNote":"Claude Opus 5.5 coauthored improvements to window reflections, lighting and sun glints."},
     {"id":"0de64be53ea7","url":"https://michigan-simulator.vercel.app/","name":"Michigan Simulator with the Blue Bus","maker":"No Time For Puts","place":"Ann Arbor","country":"United States","center":[42.277,-83.74],"summary":"The campus and Ann Arbor on foot, by bike, with a jetpack or on the Blue Bus","modes":["Walk","Cycle","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/michigan-simulator-blue-bus.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/michigan-simulator-blue-bus.json","https://x.com/HopeIsNotaHedge"]},
     {"id":"a5d6204d42a4","url":"https://umichsim.com/","name":"UMich Simulator","maker":"Spencer Smith","place":"Ann Arbor","country":"United States","center":[42.2769,-83.7381],"summary":"Central Campus of the University of Michigan on foot, by scooter, golf cart or jetpack","modes":["Walk","Drive","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/umich-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/umich-simulator.json","https://x.com/Spencer7Smith/status/2136916445124518060"],"post":"https://x.com/Spencer7Smith/status/2136916445124518060","terms":["Spencer7Smith"]},
     {"id":"014bafd8b98d","url":"https://www.cruizer.app/","name":"Cruizer 055","maker":"Ai Papi","place":"Apeldoorn","country":"Netherlands","center":[52.2152,5.9636],"summary":"Drive through Apeldoorn, from the town hall to Het Loo Palace, and try the first missions. In Dutch, still in progress","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cruizer-055.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cruizer-055.json","https://x.com/aipapiprints/status/2137846907129229497"],"multi":true,"post":"https://x.com/aipapiprints/status/2137846907129229497","terms":["aipapiprints"]},
     {"id":"36ef88396a80","url":"https://qaladrive.github.io/","name":"Qala Drive","maker":"qaladrive","place":"Astana","country":"Kazakhstan","center":[51.128,71.43],"summary":"Eight cars on the real streets of Astana, alone or online. In Russian","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/qala-drive.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/qala-drive.json","https://github.com/qaladrive/qaladrive.github.io","https://github.com/qaladrive","https://github.com/qaladrive/qaladrive.github.io/commit/77c1229b4b712eec32611d54a5506da69564d8ad","https://github.com/qaladrive/qaladrive.github.io/commit/734cef9634c84d63bda083b153e3767523cf9453"],"multi":true,"repo":"https://github.com/qaladrive/qaladrive.github.io","model":"Claude Opus 5.6, Claude Opus 5.5","modelSource":"https://github.com/qaladrive/qaladrive.github.io/commit/77c1229b4b712eec32611d54a5506da69564d8ad","modelSources":["https://github.com/qaladrive/qaladrive.github.io/commit/734cef9634c84d63bda083b153e3767523cf9453"]},
-    {"id":"0bd14508080e","url":"https://www.tarifas.cab/","name":"TARIFAS.cab","maker":"Christos Porios","place":"Athens","country":"Greece","center":[37.9755,23.7348],"summary":"Drive a taxi from Athens down to Piraeus and Glyfada, among other players. In Greek. Talks with passengers cost extra","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tarifas-athens.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tarifas-athens.json","https://x.com/ChristosPorios/status/2135843354692796558"],"multi":true,"post":"https://x.com/ChristosPorios/status/2135843354692796558","terms":["ChristosPorios"]},
+    {"id":"0bd14508080e","url":"https://www.tarifas.cab/","name":"TARIFAS.cab","maker":"Christos Porios","place":"Athens","country":"Greece","center":[37.9755,23.7348],"summary":"Drive a taxi from Athens down to Piraeus and Glyfada, among other players. In Greek. Talks with passengers cost extra","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tarifas-athens.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tarifas-athens.json","https://x.com/ChristosPorios/status/2135843354692796558","https://github.com/christosporios/tarifas/commit/5c8acd8bfd75a5c3484c2ff07ed37b6352b17e38"],"multi":true,"post":"https://x.com/ChristosPorios/status/2135843354692796558","terms":["ChristosPorios"],"model":"Claude Opus 5.6","modelSource":"https://github.com/christosporios/tarifas/commit/5c8acd8bfd75a5c3484c2ff07ed37b6352b17e38","modelNote":"Claude Opus 5.6 coauthored the fix for microphone selection in the driving game."},
     {"id":"26cfb948a537","url":"https://skate-to-class.pages.dev/","name":"Skate to Class","maker":"William Kong","place":"Atlanta","country":"United States","center":[33.7906,-84.3243],"summary":"You overslept: cross the Emory campus by skateboard, e-scooter, bike or on foot before the bell, or just explore","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/skate-to-class.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/skate-to-class.json","https://github.com/william-dk"]},
     {"id":"310ec896b872","url":"https://campus.akldev.app/","name":"Auckland Simulator","maker":"Chethan Vasthaw Tippani","place":"Auckland","country":"New Zealand","center":[-36.8523,174.7691],"summary":"The city campus on foot, by car, bike or scooter, or in a glider","modes":["Walk","Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/auckland-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/auckland-simulator.json"]},
     {"id":"0e9421702792","url":"https://pengqianhan.github.io/slop-auckland/","name":"City of Sails","maker":"PengqianHan","place":"Auckland","country":"New Zealand","center":[-36.8485,174.7622],"summary":"Take on missions in the centre of Auckland, on foot or in any car","modes":["Walk","Drive","Cycle","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/city-of-sails.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/city-of-sails.json","https://github.com/pengqianhan/slop-auckland","https://github.com/pengqianhan","https://github.com/pengqianhan/slop-auckland/commit/97b3bde5a80e9aed72f6a5eb068b400d39f6b498"],"repo":"https://github.com/pengqianhan/slop-auckland","model":"Claude Opus 5.5","modelSource":"https://github.com/pengqianhan/slop-auckland/commit/97b3bde5a80e9aed72f6a5eb068b400d39f6b498"},
@@ -19480,7 +19719,7 @@ const catalog = {
     {"id":"8f57fb11a092","url":"https://metro.ulamagames.org/","name":"Baku Metro","maker":"Ulama Games","place":"Baku","country":"Azerbaijan","center":[40.379,49.83],"summary":"Walk through 21 metro stations, ride the trains and drive one yourself","modes":["Walk","Transit"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/baku-metro.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/baku-metro.json"]},
     {"id":"8a5f8c85ce3c","url":"https://mumbai-auto.vercel.app/","name":"Mumbai Auto","maker":"nirmalp07","place":"Bandra West, Mumbai","country":"India","center":[19.044,72.82],"summary":"Drive an auto-rickshaw through Bandra West, pick people up and drop them off","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mumbai-auto.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mumbai-auto.json","https://x.com/nirmalp07","https://x.com/nirmalp07/status/2136190854264205633"],"model":"Claude Opus 5.6","modelSource":"https://x.com/nirmalp07/status/2136190854264205633","controls":"Press W to start. Pick a destination, hold W to go and use A and D to steer.","phone":"touch"},
     {"id":"d7077091f5e8","url":"https://flyaround.pk-code-pk.workers.dev/","name":"Bangkok in 3D","maker":"praneel","place":"Bangkok","country":"Thailand","center":[13.7457,100.5341],"summary":"Fly a jet-powered tuk-tuk over the whole city, from Wat Arun to the Skytrain at Siam, in sun, rain or storm","modes":["Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bangkok-in-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bangkok-in-3d.json","https://x.com/praneelmkdir/status/2136225666412499097","https://github.com/pk-code-pk/flyaroundbkk","https://x.com/praneelmkdir/status/2136263982868472102","https://browsergaming.com/games/bangkok-in-3d/"],"post":"https://x.com/praneelmkdir/status/2136225666412499097","terms":["praneelmkdir"],"repo":"https://github.com/pk-code-pk/flyaroundbkk","model":"Claude","modelSource":"https://x.com/praneelmkdir/status/2136263982868472102","modelSources":["https://browsergaming.com/games/bangkok-in-3d/"]},
-    {"id":"c801f983cf8f","url":"https://orbitaloop.github.io/malparit-bcn/","name":"Malparit!","maker":"Samuel M","place":"Barcelona","country":"Spain","center":[41.3809,2.1734],"summary":"Ride a hire bike or a scooter down La Rambla. People get up again and insult you","modes":["Cycle","Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/malparit.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/malparit.json","https://github.com/orbitaloop/malparit-bcn","https://github.com/orbitaloop"],"repo":"https://github.com/orbitaloop/malparit-bcn"},
+    {"id":"c801f983cf8f","url":"https://orbitaloop.github.io/malparit-bcn/","name":"Malparit!","maker":"Samuel M","place":"Barcelona","country":"Spain","center":[41.3809,2.1734],"summary":"Ride a hire bike or a scooter down La Rambla. People get up again and insult you","modes":["Cycle","Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/malparit.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/malparit.json","https://github.com/orbitaloop/malparit-bcn","https://github.com/orbitaloop","https://github.com/orbitaloop/malparit-bcn/blob/4807417379bb3409601c326212f5d1ebe48f22e1/CREDITS.md#L18"],"repo":"https://github.com/orbitaloop/malparit-bcn","model":"Qwen3-TTS","modelSource":"https://github.com/orbitaloop/malparit-bcn/blob/4807417379bb3409601c326212f5d1ebe48f22e1/CREDITS.md#L18","modelCredit":"content","modelNote":"Qwen3-TTS VoiceDesign generated multilingual street dialogue. The game also uses Piper for some voices."},
     {"id":"f891945d5cb9","url":"https://barceloneta.vercel.app/","name":"Passeig Marítim de la Barceloneta","maker":"taras, Agent Swarm","place":"Barcelona","country":"Spain","center":[41.3795,2.1925],"summary":"Walk the seafront at sunrise, from the Peix to the Hotel W","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/barceloneta-seafront.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/barceloneta-seafront.json","https://x.com/voidisomorphism/status/2136018038088753234"],"post":"https://x.com/voidisomorphism/status/2136018038088753234","terms":["voidisomorphism"]},
     {"id":"1a84ef8e9fa7","url":"https://simbarna.com/","name":"SimBarna","maker":"theletterf","place":"Barcelona","country":"Spain","center":[41.3822,2.16],"summary":"Explore Barcelona by scooter, bike or car or on foot, between the ring roads and the sea","modes":["Drive","Cycle","Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/scooter-through-barcelona.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/scooter-through-barcelona.json","https://news.ycombinator.com/user?id=theletterf","https://x.com/TheLetterEffe/status/2137905847875285303","https://news.ycombinator.com/item?id=51027485"],"controls":"Choose Start exploring. Hold W to accelerate, steer with A and D, and brake with S.","phone":"touch","model":"Claude, GPT","modelSource":"https://news.ycombinator.com/item?id=51027485"},
     {"id":"7a3ef9c5978d","url":"https://aitimepaas.itch.io/bathinda-city","name":"Bathinda City","maker":"aitimepaas","place":"Bathinda","country":"India","center":[30.211,74.9455],"summary":"Drive a car, ride a scooty or walk past the fort and the bazaars, by day or at night. Early version","modes":["Drive","Cycle","Walk"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bathinda-city.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bathinda-city.json","https://aitimepaas.itch.io/"]},
@@ -19488,15 +19727,15 @@ const catalog = {
     {"id":"8bcb293620ff","url":"https://tour.bkeel.com/gugong/","name":"Forbidden City 3D","maker":"watsonbkeel","place":"Beijing","country":"China","center":[39.9163,116.3972],"summary":"Walk through the gates and courtyards of the Forbidden City by day or night, and enter 41 of its halls","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/forbidden-city-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/forbidden-city-3d.json","https://github.com/watsonbkeel/forbidden-city-3d","https://github.com/watsonbkeel","https://github.com/watsonbkeel/forbidden-city-3d/blob/eb8aa2697f4ab1de385e939845c4ba8fff6e036d/docs/agent-tasks/BOARD.md#L9-L27"],"repo":"https://github.com/watsonbkeel/forbidden-city-3d","model":"Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.1 Sol, GLM 5.3","modelSource":"https://github.com/watsonbkeel/forbidden-city-3d/blob/eb8aa2697f4ab1de385e939845c4ba8fff6e036d/docs/agent-tasks/BOARD.md#L9-L27"},
     {"id":"3d3498a8d15f","url":"https://pkusimulator.com/","name":"PKU Simulator 燕园情","maker":"Pin Chen","place":"Beijing","country":"China","center":[39.9928,116.3055],"summary":"The campus of Peking University around Weiming Lake, made by students and former students","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pku-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pku-simulator.json","https://x.com/pinchenchong"],"multi":true},
     {"id":"1609ae2c259d","url":"https://www.bg3d.fun/","name":"Beograd u 3D","maker":"o0o0o0o","place":"Belgrade","country":"Serbia","center":[44.8178,20.4569],"summary":"All 17 municipalities of Belgrade. Look at the city from above, or press Pešice and walk its streets","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/beograd-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/beograd-3d.json","https://x.com/KoronVirus/status/2136580908505534703"],"post":"https://x.com/KoronVirus/status/2136580908505534703","terms":["KoronVirus"]},
-    {"id":"89b2f1e138bc","url":"https://zutasmena.com/","name":"Žuta Smena","maker":"Nenad","place":"Belgrade","country":"Serbia","center":[44.806,20.47],"summary":"Night shift in a yellow Yugo 45. Pick up passengers, beat the clock and spend your dinars on the cab","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/zuta-smena.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/zuta-smena.json","https://x.com/NPalinkasevic/status/2137613524948168816"],"post":"https://x.com/NPalinkasevic/status/2137613524948168816","terms":["NPalinkasevic"]},
+    {"id":"89b2f1e138bc","url":"https://zutasmena.com/","name":"Žuta Smena","maker":"Nenad","place":"Belgrade","country":"Serbia","center":[44.806,20.47],"summary":"Night shift in a yellow Yugo 45. Pick up passengers, beat the clock and spend your dinars on the cab","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/zuta-smena.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/zuta-smena.json","https://x.com/NPalinkasevic/status/2137613524948168816","https://github.com/yippee-ki-yay/zuta-smena/commit/2325d2442fb0f2f05c084644792bef09e82dfba4","https://github.com/yippee-ki-yay/zuta-smena/commit/6d33cc499e6d16e3825f04cb9b21c4ea96f878d9"],"post":"https://x.com/NPalinkasevic/status/2137613524948168816","terms":["NPalinkasevic"],"model":"Claude Opus 5.6, Claude Fable 5.2","modelSource":"https://github.com/yippee-ki-yay/zuta-smena/commit/2325d2442fb0f2f05c084644792bef09e82dfba4","modelSources":["https://github.com/yippee-ki-yay/zuta-smena/commit/6d33cc499e6d16e3825f04cb9b21c4ea96f878d9"],"modelNote":"Opus 5.6 coauthored drifting gameplay and Fable 5.2 coauthored a fare check."},
     {"id":"5bf3efd3f334","url":"https://pracosm.itch.io/cubbon-park","name":"Cubbon Park","maker":"Shardul","place":"Bengaluru","country":"India","center":[12.9763,77.5929],"summary":"Be a palm squirrel in the real park. Climb the trees, look for food and stay in the shade when a kite is circling","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cubbon-park.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cubbon-park.json","https://x.com/pracosm/status/2136452843100143628"],"post":"https://x.com/pracosm/status/2136452843100143628","terms":["pracosm"],"model":"Claude Opus 5.6"},
     {"id":"ccc7a5395f33","url":"https://drive911.pages.dev/","name":"Indiranagar Drive","maker":"Sagar","place":"Bengaluru","country":"India","center":[12.9719,77.6412],"summary":"Drive a sports car down 100 Feet Road, with no missions and no timers","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/indiranagar-drive.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/indiranagar-drive.json","https://x.com/sagarmittaldev"]},
     {"id":"e370b429bdd1","url":"https://map.blrstartup.club/","name":"Indiranagar in 3D","maker":"axit","place":"Bengaluru","country":"India","center":[12.9719,77.6412],"summary":"The Indiranagar district on foot, with company offices and places to eat","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/indiranagar-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/indiranagar-3d.json","https://x.com/0xaxit/status/2106375041269342691"],"post":"https://x.com/0xaxit/status/2106375041269342691","terms":["0xaxit"],"model":"Claude Opus 5.5","modelSource":"https://x.com/0xaxit/status/2106375041269342691"},
     {"id":"e387c2eff69a","url":"https://rishabhjaiz.github.io/indiranagar-on-a-yulu/","name":"Indiranagar on a Yulu","maker":"Rishabh Jain","place":"Bengaluru","country":"India","center":[12.9719,77.6412],"summary":"Ride an electric bike through Indiranagar, past more than 70 real places to eat, and dodge the autos","modes":["Cycle"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/indiranagar-on-a-yulu.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/indiranagar-on-a-yulu.json","https://x.com/rishabhjaiz/status/2136713107552776653","https://github.com/rishabhjaiz/indiranagar-on-a-yulu"],"post":"https://x.com/rishabhjaiz/status/2136713107552776653","terms":["rishabhjaiz"],"repo":"https://github.com/rishabhjaiz/indiranagar-on-a-yulu","model":"Claude Opus 5.6","modelSource":"https://x.com/rishabhjaiz/status/2136713107552776653","controls":"Hold W to ride, use A and D to steer and S to brake.","phone":"touch"},
-    {"id":"9562442d1b15","url":"https://karunaadu-city.onrender.com/","name":"Karunaadu Live","maker":"Kiran M","place":"Bengaluru","country":"India","center":[12.9763,77.5929],"summary":"Walk through Bengaluru, get into an auto or a bus, and learn Kannada by talking to the people you meet","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/karunaadu-live.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/karunaadu-live.json","https://x.com/KIRANM1199222/status/2137607282871709992"],"multi":true,"post":"https://x.com/KIRANM1199222/status/2137607282871709992","terms":["KIRANM1199222"]},
+    {"id":"9562442d1b15","url":"https://karunaadu-city.onrender.com/","name":"Karunaadu Live","maker":"Kiran M","place":"Bengaluru","country":"India","center":[12.9763,77.5929],"summary":"Walk through Bengaluru, get into an auto or a bus, and learn Kannada by talking to the people you meet","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/karunaadu-live.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/karunaadu-live.json","https://x.com/KIRANM1199222/status/2137607282871709992","https://github.com/kiranmgowda0105-max/karunaadu-live/commit/e99ef10a31a0a2ed56ab39b8303d08b05de30e91","https://github.com/kiranmgowda0105-max/karunaadu-live/commit/17546942939f280ec5bf1d7c46076da5a42fe752"],"multi":true,"post":"https://x.com/KIRANM1199222/status/2137607282871709992","terms":["KIRANM1199222"],"model":"Claude Opus 5.6","modelSource":"https://github.com/kiranmgowda0105-max/karunaadu-live/commit/e99ef10a31a0a2ed56ab39b8303d08b05de30e91","modelSources":["https://github.com/kiranmgowda0105-max/karunaadu-live/commit/17546942939f280ec5bf1d7c46076da5a42fe752"],"modelNote":"Claude Opus 5.6 coauthored walking animation and player movement changes."},
     {"id":"af9b2b144545","url":"https://enthusiastic-gentleness-production-315b8b8f.up.railway.app/","name":"MAHE Bengaluru","maker":"Nishant","place":"Bengaluru","country":"India","center":[13.148,77.614],"summary":"The campus from the hostel to the cricket terraces, free or against the clock","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mahe-bengaluru.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mahe-bengaluru.json"]},
     {"id":"51370698778e","url":"https://claude.ai/artifact/FXiHkP8YHNai5YCGENAKXa","name":"Ride Bangalore","maker":"Saksham Keshri","place":"Bengaluru","country":"India","center":[12.9754,77.6065],"summary":"Cycle beneath the metro on Mahatma Gandhi Road or pick a tree-lined street in Cubbon Park","modes":["Cycle","Drive"],"added":"2026-12-29","checked":"2026-12-23","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-bangalore.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-bangalore.json","https://x.com/sakshamkeshri/status/2135563939375394827"],"post":"https://x.com/sakshamkeshri/status/2135563939375394827","terms":["sakshamkeshri"],"model":"Claude Opus 5.6"},
-    {"id":"065e3db55bcd","url":"https://berlin-game.vercel.app/","name":"Berlin: The Game","maker":"Malte Barth","place":"Berlin","country":"Germany","center":[52.498,13.391],"summary":"Walk around Hallesches Tor, or play small missions built from the city's open data","modes":["Walk","Cycle","Drive","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/berlin-the-game.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/berlin-the-game.json","https://github.com/malte-b/gta-berlin","https://github.com/malte-b"],"repo":"https://github.com/malte-b/gta-berlin"},
+    {"id":"065e3db55bcd","url":"https://berlin-game.vercel.app/","name":"Berlin: The Game","maker":"Malte Barth","place":"Berlin","country":"Germany","center":[52.498,13.391],"summary":"Walk around Hallesches Tor, or play small missions built from the city's open data","modes":["Walk","Cycle","Drive","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/berlin-the-game.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/berlin-the-game.json","https://github.com/malte-b/gta-berlin","https://github.com/malte-b","https://github.com/malte-b/gta-berlin/commit/4dbefb187e6307d462979c245d60168d8f059994"],"repo":"https://github.com/malte-b/gta-berlin","model":"Claude Sonnet 5","modelSource":"https://github.com/malte-b/gta-berlin/commit/4dbefb187e6307d462979c245d60168d8f059994","modelCredit":"content","modelNote":"Claude Sonnet 5 coauthored a change that added map tiles, navigation data and points of interest to the published game."},
     {"id":"ed5093f09a0a","url":"https://mackgrenfell.com/berlin-wall","name":"The Berlin Wall, reconstructed","maker":"mack","place":"Berlin","country":"Germany","center":[52.5075,13.38],"summary":"Walk along 5.3 km of the Wall's western side in June 1984 and read the graffiti. You follow a fixed line","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/berlin-wall-1984.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/berlin-wall-1984.json","https://x.com/MackGrenfell/status/2136103754323603925"],"post":"https://x.com/MackGrenfell/status/2136103754323603925","terms":["MackGrenfell"]},
     {"id":"24421c75fb44","url":"https://bethlehem.networkchuck.com/","name":"Bethlehem, A Shepherd’s Story","maker":"NetworkChuck","place":"Bethlehem","country":"Palestine","center":[31.7054,35.2024],"summary":"Play the Christmas story as a shepherd boy or girl. It takes about 30 minutes","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bethlehem-shepherds-story.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bethlehem-shepherds-story.json","https://networkchuck.com/","https://x.com/NetworkChuck/status/2136232865616515379"],"model":"GPT-6.3 Astra","modelSource":"https://x.com/NetworkChuck/status/2136232865616515379"},
     {"id":"351906b08ba2","url":"https://www.belibex.ch/jeu/","name":"BéliBex","maker":"Flo","place":"Bex","country":"Switzerland","center":[46.2503,7.0107],"summary":"Walk through the Swiss village of Bex as a little blue ram, with 16 missions and hidden salt crystals. In French","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/beli-bex.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/beli-bex.json","https://x.com/Fl0/status/2137167301401338295"],"post":"https://x.com/Fl0/status/2137167301401338295","terms":["Fl0"]},
@@ -19531,7 +19770,7 @@ const catalog = {
     {"id":"a84396aeeb14","url":"https://uva-pi.vercel.app/","name":"UVA Simulator","maker":"mythiiXD","place":"Charlottesville","country":"United States","center":[38.0336,-78.508],"summary":"The Grounds of the University of Virginia on foot","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uva-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uva-simulator.json","https://github.com/mythiipanda/uva","https://x.com/mythiiXD"],"repo":"https://github.com/mythiipanda/uva"},
     {"id":"08f64cecf92d","url":"https://studio.nodebudget.dev/play/chengdu-roam/city.html?lang=en","name":"Chengdu Roam","maker":"NodeBudget Studio","place":"Chengdu","country":"China","center":[30.6574,104.0658],"summary":"Walk, climb and drive through a hand-painted Chengdu, from Tianfu Square to Chunxi Road and Daci Temple","modes":["Walk","Drive","Cycle"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chengdu-roam.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chengdu-roam.json","https://studio.nodebudget.dev/"]},
     {"id":"68f4cde5d304","url":"https://chennai-drive.vercel.app/","name":"Chennai Drive","maker":"Dinesh H","place":"Chennai","country":"India","center":[13.05,80.282],"summary":"Drive or cycle through the streets of Chennai, from Marina Beach to Chennai Central","modes":["Drive","Cycle"],"added":"2026-12-29","checked":"2026-12-23","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chennai-drive.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chennai-drive.json","https://x.com/DineshH_22/status/2135643158532981113"],"post":"https://x.com/DineshH_22/status/2135643158532981113","terms":["DineshH_22"],"controls":"Select Start driving. Drive with WASD and press Space to brake.","phone":"touch"},
-    {"id":"fdf28d0917da","url":"https://cm.gln.me/","name":"Chennai Madness","maker":"Lakshmi Narayanan G","place":"Chennai","country":"India","center":[13.064,80.264],"summary":"Race an auto, a bus or a lorry through an arcade version of Chennai, from Anna Salai to Marina Beach","modes":["Drive","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chennai-madness.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chennai-madness.json","https://x.com/glnarayanan/status/2136689462424048108","https://x.com/glnarayanan/status/2136699780223086629","https://x.com/glnarayanan/status/2136161739163213902"],"post":"https://x.com/glnarayanan/status/2136689462424048108","terms":["glnarayanan"],"controls":"Choose Drive. Use WASD to drive and steer, and Shift to use nitro.","phone":"touch","model":"GPT-6.3 Astra, Claude Opus 5.6","modelSource":"https://x.com/glnarayanan/status/2136699780223086629","modelSources":["https://x.com/glnarayanan/status/2136161739163213902"]},
+    {"id":"fdf28d0917da","url":"https://cm.gln.me/","name":"Chennai Madness","maker":"Lakshmi Narayanan G","place":"Chennai","country":"India","center":[13.064,80.264],"summary":"Race an auto, a bus or a lorry through an arcade version of Chennai, from Anna Salai to Marina Beach","modes":["Drive","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chennai-madness.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/chennai-madness.json","https://x.com/glnarayanan/status/2136689462424048108","https://x.com/glnarayanan/status/2136699780223086629","https://x.com/glnarayanan/status/2136161739163213902","https://browsergaming.com/games/chennai-madness/"],"post":"https://x.com/glnarayanan/status/2136689462424048108","terms":["glnarayanan"],"controls":"Choose Drive. Use WASD to drive and steer, and Shift to use nitro.","phone":"touch","model":"GPT-6.3 Astra, Claude Opus 5.6","modelSource":"https://browsergaming.com/games/chennai-madness/","modelSources":["https://x.com/glnarayanan/status/2136699780223086629","https://x.com/glnarayanan/status/2136161739163213902"],"modelCredit":"reported","modelNote":"BrowserGaming credits both models for Chennai Madness. The creator identifies them in the earlier Chicago version at the same address."},
     {"id":"a5094e0be882","url":"https://ride-chennai.vercel.app/","name":"Ride Chennai","maker":"Chrisondesk","place":"Chennai","country":"India","center":[13.0821,80.2745],"summary":"Ride a cycle, motorbike or car from Central to the Marina and Mylapore, with deliveries or as a free ride","modes":["Cycle","Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-chennai.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-chennai.json","https://x.com/Chrisondesk","https://x.com/Chrisondesk/status/2135741242692747513","https://x.com/Chrisondesk/status/2136061008049569982"],"model":"Claude Code","modelSource":"https://x.com/Chrisondesk/status/2135741242692747513","modelSources":["https://x.com/Chrisondesk/status/2136061008049569982"],"controls":"Hold W or the up arrow to go. Steer with A and D, brake with S and switch views with V.","phone":"touch"},
     {"id":"098295d7f375","url":"https://srm.airak.in/","name":"SRM Simulator","maker":"Aira Salish","place":"Chennai","country":"India","center":[12.8218,80.044],"summary":"Get to your 8 AM class at SRM Kattankulathur before the bell","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/srm-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/srm-simulator.json"]},
     {"id":"77dc65d6c3cf","url":"https://1chennai-open-world--krsysdpn.onslate.in/","name":"Walk Chennai","maker":"@guerilla__squad","place":"Chennai","country":"India","center":[13.0337,80.269],"summary":"Walk around the temple tank in Mylapore, talk to people and buy things","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/walk-chennai.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/walk-chennai.json","https://x.com/guerilla__squad"]},
@@ -19547,7 +19786,7 @@ const catalog = {
     {"id":"7781ab9f4e4b","url":"https://frenchvillagewalks.com/walk/collioure","name":"Collioure on foot","maker":"Rémi Pradère","place":"Collioure","country":"France","center":[42.527,3.0852],"summary":"The harbour with its bell tower in the sea, the painted houses and the lanes of the Mouré, with a small corgi","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/collioure.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/collioure.json","https://remipradere.com"]},
     {"id":"bb6694afa927","url":"https://frenchvillagewalks.com/walk/collonges-la-rouge","name":"Collonges-la-Rouge on foot","maker":"Rémi Pradère","place":"Collonges-la-Rouge","country":"France","center":[45.0617,1.6553],"summary":"A village built of red sandstone, from the old gate to the church and Vassinhac manor, with a small corgi","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/collonges-la-rouge.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/collonges-la-rouge.json","https://remipradere.com"]},
     {"id":"b809ee022241","url":"https://cologne.visitin3d.app/","name":"Cologne in 3D","maker":"Arndt","place":"Cologne","country":"Germany","center":[50.9413,6.9583],"summary":"Cycle, walk, drive or fly, take the wheel of a tram and follow tours from Roman Cologne to the brewhouses","modes":["Cycle","Walk","Drive","Transit","Fly"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cologne-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cologne-3d.json","https://x.com/Disruptive42/status/2137615104308855031"],"post":"https://x.com/Disruptive42/status/2137615104308855031","terms":["Disruptive42"],"model":"Claude Opus 5.6"},
-    {"id":"e5af795860ec","url":"https://mizzousimulator.com/","name":"Mizzou Simulator","maker":"Pierce T.","place":"Columbia, Missouri","country":"United States","center":[38.9404,-92.3277],"summary":"The University of Missouri and the centre of Columbia as a tiger, in the ink style of a comic","modes":["Walk","Cycle","Drive","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mizzou-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mizzou-simulator.json","https://x.com/PMT_cactus"],"multi":true},
+    {"id":"e5af795860ec","url":"https://mizzousimulator.com/","name":"Mizzou Simulator","maker":"Pierce T.","place":"Columbia, Missouri","country":"United States","center":[38.9404,-92.3277],"summary":"The University of Missouri and the centre of Columbia as a tiger, in the ink style of a comic","modes":["Walk","Cycle","Drive","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mizzou-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mizzou-simulator.json","https://x.com/PMT_cactus","https://github.com/piercetaylor/mizzou-simulator/commit/b4e51ed19b8d0f2e5a8f4cae470b251c8b97e4b7"],"multi":true,"model":"Claude Opus 5.5","modelSource":"https://github.com/piercetaylor/mizzou-simulator/commit/b4e51ed19b8d0f2e5a8f4cae470b251c8b97e4b7","modelNote":"Claude Opus 5.5 coauthored game rendering improvements for laptops."},
     {"id":"8871cc0e330a","url":"https://ohiostatesimulator.vercel.app/","name":"Ohio State Simulator","maker":"Alex","place":"Columbus","country":"United States","center":[40.0067,-83.0305],"summary":"The Oval, the Long Walk and the stadium, on foot, by bike or with a jetpack","modes":["Walk","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ohio-state-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ohio-state-simulator.json","https://x.com/casx718/status/2128278965437534646"],"multi":true,"post":"https://x.com/casx718/status/2128278965437534646","terms":["casx718"],"phone":"touch","controls":"Choose Play, use the left joystick to walk and drag to look."},
     {"id":"ca0347100df9","url":"https://osu.badatala.com/","name":"OSU Campus Simulator","maker":"Ankit Badatala","place":"Columbus","country":"United States","center":[40.0067,-83.0305],"summary":"Ohio State on foot, with a jetpack or in a glider","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/osu-campus-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/osu-campus-simulator.json","https://x.com/badatalalala/status/2135424985128980805"],"model":"GPT-6.3 Astra","modelSource":"https://x.com/badatalalala/status/2135424985128980805"},
     {"id":"ffaa55005200","url":"https://gtcopenhagen.com/","name":"Grand Tour Copenhagen","maker":"Daniel Șfița","place":"Copenhagen","country":"Denmark","center":[55.6798,12.5912],"summary":"Drive, bike or walk around central Copenhagen, then switch the same streets to the year 1760","modes":["Drive","Cycle","Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/grand-tour-copenhagen.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/grand-tour-copenhagen.json","https://danielsfita.com/","https://danielsfita.com/blog/posts/open-world-copenhagen-claude-code.html"],"model":"Claude Code","modelSource":"https://danielsfita.com/blog/posts/open-world-copenhagen-claude-code.html"},
@@ -19600,12 +19839,12 @@ const catalog = {
     {"id":"a88609d3764d","url":"https://aaronbuilder.com/hk","name":"Hong Kong Free Flight","maker":"Creator unlisted","place":"Hong Kong","country":"Hong Kong","center":[22.305,114.17],"summary":"Walk Temple Street, drive through Mong Kok, cross the harbour by boat, or fly","modes":["Walk","Drive","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/hong-kong-free-flight.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/hong-kong-free-flight.json","https://x.com/aaroncbuilder/status/2134926786077007901"],"model":"GPT-6.3 Astra","modelSource":"https://x.com/aaroncbuilder/status/2134926786077007901"},
     {"id":"92234172a2bc","url":"https://houston.vvlabs.net/","name":"Houston, Inside the Loop","maker":"VV Labs","place":"Houston","country":"United States","center":[29.7604,-95.3698],"summary":"The city inside Loop 610 on foot, by car, bike or scooter, or from a helicopter, in any light and weather","modes":["Walk","Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/houston-inside-the-loop.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/houston-inside-the-loop.json","https://vvlabs.net/"]},
     {"id":"4a07a16d1413","url":"https://ricesimulator.com/","name":"Rice Simulator","maker":"Michael McNeil","place":"Houston","country":"United States","center":[29.7174,-95.4018],"summary":"Rice University on foot, by scooter or in the air, with the weather of today","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/rice-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/rice-simulator.json","https://github.com/michaelgonzalezmcneil/rice-simulator"],"multi":true,"repo":"https://github.com/michaelgonzalezmcneil/rice-simulator"},
-    {"id":"d0a8b226f0e5","url":"https://aroundhyd.com/","name":"Around Hyderabad","maker":"Vyom","place":"Hyderabad","country":"India","center":[17.4185,78.3445],"summary":"Cycle, drive or walk from Charminar to the Financial District, alone on missions or with other players","modes":["Cycle","Drive","Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/around-hyderabad.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/around-hyderabad.json","https://x.com/HelloVyom"],"multi":true},
+    {"id":"d0a8b226f0e5","url":"https://aroundhyd.com/","name":"Around Hyderabad","maker":"Vyom","place":"Hyderabad","country":"India","center":[17.4185,78.3445],"summary":"Cycle, drive or walk from Charminar to the Financial District, alone on missions or with other players","modes":["Cycle","Drive","Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/around-hyderabad.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/around-hyderabad.json","https://x.com/HelloVyom","https://x.com/prabhat_pgp/status/2137069580333801754","https://x.com/thatssovaibhav/status/2136762523764596753","https://github.com/ivo/roamhere/blob/main/worlds/around-hyderabad.json"],"multi":true,"model":"Claude Opus 5.6","modelSource":"https://x.com/prabhat_pgp/status/2137069580333801754","modelNote":"A roundup attributes the multiplayer game at aroundhyd.com to Claude Opus 5.6. Roam Here links the same announcement and identifies Vyom as the maker.","modelCredit":"reported","modelSources":["https://x.com/thatssovaibhav/status/2136762523764596753","https://github.com/ivo/roamhere/blob/main/worlds/around-hyderabad.json"]},
     {"id":"63d27fef362a","url":"https://claude.ai/artifact/79N9tQ5Nv32ZjxJowiaAfi","name":"Hyperabad","maker":"Dhaniyalu","place":"Hyderabad","country":"India","center":[17.43,78.389],"summary":"Hyderabad at its real size, from the Financial District to Hussain Sagar. Walk, drive or take the metro, with a story or without","modes":["Walk","Drive","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/hyperabad.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/hyperabad.json","https://x.com/dhaniyaluu/status/2136526248633602077"],"post":"https://x.com/dhaniyaluu/status/2136526248633602077","terms":["dhaniyaluu"],"model":"Claude Opus 5.6"},
     {"id":"0d210e960cd1","url":"https://playhyderabad.vercel.app/","name":"Mana Hyderabad","maker":"nivesh.sol","place":"Hyderabad","country":"India","center":[17.4933,78.3915],"summary":"Follow the story from the gate of JNTUH, or roam the city on foot, by auto-rickshaw, motorbike, car and metro. People answer in Telugu","modes":["Walk","Drive","Cycle","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mana-hyderabad.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mana-hyderabad.json","https://x.com/nickthelegend/status/2136446079831044112"],"post":"https://x.com/nickthelegend/status/2136446079831044112","terms":["nickthelegend"],"model":"Claude Opus 5.6, GPT-6.3 Astra"},
-    {"id":"985eea66abd1","url":"https://uoh-game.vercel.app/","name":"UOH Stories","maker":"Jetmax","place":"Hyderabad","country":"India","center":[17.4569,78.3265],"summary":"The University of Hyderabad on foot or by bike, among its rocks and lakes","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uoh-stories.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uoh-stories.json"]},
+    {"id":"985eea66abd1","url":"https://uoh-game.vercel.app/","name":"UOH Stories","maker":"Jetmax","place":"Hyderabad","country":"India","center":[17.4569,78.3265],"summary":"The University of Hyderabad on foot or by bike, among its rocks and lakes","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uoh-stories.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uoh-stories.json","https://github.com/Jetmax1/UOH-Game/commit/a792870f705222c9d77f5e1126af0eb940874f8b","https://github.com/Jetmax1/UOH-Game/commit/8adba65963677156de900bae27ac08fb4a5a09c1"],"model":"Claude Opus 5.6, Claude Opus 5.5","modelSource":"https://github.com/Jetmax1/UOH-Game/commit/a792870f705222c9d77f5e1126af0eb940874f8b","modelSources":["https://github.com/Jetmax1/UOH-Game/commit/8adba65963677156de900bae27ac08fb4a5a09c1"],"modelNote":"Claude Opus 5.6 is credited on forest, road and sidewalk work. Opus 5.5 is credited on the opening sequence."},
     {"id":"095d6d1523e1","url":"https://inverloch.prime3d.au/","name":"Inverloch Prime","maker":"Ashley Pettit","place":"Inverloch","country":"Australia","center":[-38.6337,145.7279],"summary":"Walk, drive or fly around a beach town in Victoria, visit the surf beach and meet the local dinosaur","modes":["Walk","Drive","Fly"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/inverloch-prime.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/inverloch-prime.json","https://x.com/JustAshPettit/status/2137685031443415403"],"multi":true,"post":"https://x.com/JustAshPettit/status/2137685031443415403","terms":["JustAshPettit"],"model":"Claude"},
-    {"id":"5277b4e170e4","url":"https://ui.back-to-campus.workers.dev/","name":"Back to Campus","maker":"Ziqing Cheng","place":"Iowa City","country":"United States","center":[41.6612,-91.5361],"summary":"Walk or fly over the University of Iowa campus by day or at sunset, from Kinnick Stadium to the Old Capitol","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/back-to-campus-iowa.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/back-to-campus-iowa.json","https://x.com/Zqing_Cheng/status/2136492337358606521"],"post":"https://x.com/Zqing_Cheng/status/2136492337358606521","terms":["Zqing_Cheng"]},
+    {"id":"5277b4e170e4","url":"https://ui.back-to-campus.workers.dev/","name":"Back to Campus","maker":"Ziqing Cheng","place":"Iowa City","country":"United States","center":[41.6612,-91.5361],"summary":"Walk or fly over the University of Iowa campus by day or at sunset, from Kinnick Stadium to the Old Capitol","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/back-to-campus-iowa.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/back-to-campus-iowa.json","https://x.com/Zqing_Cheng/status/2136492337358606521","https://github.com/Cheng-Zi-Qing/back-to-campus/commit/57f8713cf407a01d9d67184fa50b2ab292e65cda"],"post":"https://x.com/Zqing_Cheng/status/2136492337358606521","terms":["Zqing_Cheng"],"model":"Claude Opus 5.6","modelSource":"https://github.com/Cheng-Zi-Qing/back-to-campus/commit/57f8713cf407a01d9d67184fa50b2ab292e65cda","modelNote":"Claude Opus 5.6 coauthored a fix for detecting when a player is inside a crafted building."},
     {"id":"953fc03b00a0","url":"https://drivearoundtheisleofman.com/","name":"Drive the Isle of Man","maker":"Frank Schuengel","place":"Isle of Man","country":"Isle of Man","center":[54.23,-4.53],"summary":"Drive around the whole island in a tiny Peel P50 or on a fast motorbike, or try a timed lap of the Mountain Course","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/drive-the-isle-of-man.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/drive-the-isle-of-man.json","https://x.com/Amadeus_IOM/status/2137566006084317593"],"post":"https://x.com/Amadeus_IOM/status/2137566006084317593","terms":["Amadeus_IOM"]},
     {"id":"70827e85d2e3","url":"https://istanbul.creavit.studio/","name":"Bereli Adam","maker":"Onur Aslan","place":"Istanbul","country":"Türkiye","center":[41.0475,29.024],"summary":"Run and swing between the houses on both sides of the Bosphorus, or work as a taxi driver. In Turkish","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bereli-adam.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bereli-adam.json","https://x.com/aslanon/status/2136890004760568095"],"multi":true,"post":"https://x.com/aslanon/status/2136890004760568095","terms":["aslanon"]},
     {"id":"b192639d0c6b","url":"https://bogazicisimulator.netlify.app/","name":"Boğaziçi Simulator","maker":"Boğaziçi Memories","place":"Istanbul","country":"Türkiye","center":[41.0836,29.0503],"summary":"The South Campus above the Bosphorus from 1891 to today. You can also be a cat","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bogazici-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bogazici-simulator.json"]},
@@ -19615,7 +19854,7 @@ const catalog = {
     {"id":"0cef1cfd3219","url":"https://kaptan.im/","name":"İstanbul Vapur Kaptanı","maker":"Oğuzhan Koçaklı","place":"Istanbul","country":"Türkiye","center":[41.0335,29.0095],"summary":"Steer a ferry on the Bosphorus, on real routes or freely. In Turkish","modes":["Sail"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/istanbul-vapur-kaptani.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/istanbul-vapur-kaptani.json","https://x.com/oguzhankocakli/status/2135735543317381296"],"post":"https://x.com/oguzhankocakli/status/2135735543317381296","terms":["oguzhankocakli"],"model":"Opus 5.6"},
     {"id":"f9f129c97b47","url":"https://istanbul.fatihd.mov/","name":"İstanbul Yolları","maker":"Fatih Demirel","place":"Istanbul","country":"Türkiye","center":[41.0455,29.034],"summary":"Drive the motorways and the Bosphorus bridges in light or heavy traffic, freely or in a race. In Turkish","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/istanbul-yollari.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/istanbul-yollari.json","https://fatihd.mov/","https://istanbul.fatihd.mov/k-46c01fe111/oyun.js"],"model":"Claude Code","modelSource":"https://istanbul.fatihd.mov/k-46c01fe111/oyun.js"},
     {"id":"6136f8e1a85a","url":"https://cornellsimulator.vercel.app/","name":"Cornell Simulator","maker":"Jason Pitchford","place":"Ithaca","country":"United States","center":[42.4534,-76.4735],"summary":"The Cornell campus with McGraw Tower, the gorges and a tray for the snowy slope","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cornell-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cornell-simulator.json","https://x.com/DevoidSloth/status/2128280494156751298"],"post":"https://x.com/DevoidSloth/status/2128280494156751298","terms":["DevoidSloth"]},
-    {"id":"f3e41de8c0f0","url":"https://gorgetown.vercel.app/","name":"Gorge Town","maker":"Noah Farb","place":"Ithaca","country":"United States","center":[42.4534,-76.4735],"summary":"The Cornell campus building by building, with objectives and other players","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gorge-town.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gorge-town.json","https://x.com/nfarb1/status/2127769378599076114"],"multi":true,"post":"https://x.com/nfarb1/status/2127769378599076114","terms":["nfarb1"]},
+    {"id":"f3e41de8c0f0","url":"https://gorgetown.vercel.app/","name":"Gorge Town","maker":"Noah Farb","place":"Ithaca","country":"United States","center":[42.4534,-76.4735],"summary":"The Cornell campus building by building, with objectives and other players","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gorge-town.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gorge-town.json","https://x.com/nfarb1/status/2127769378599076114","https://github.com/noahfarb1027-cmd/gorgetown/commit/5caf4b7438664e1d812b6957fd3643f276addd33","https://github.com/noahfarb1027-cmd/gorgetown/commit/c10345e533880f059d95d40ac53acce027cf56be"],"multi":true,"post":"https://x.com/nfarb1/status/2127769378599076114","terms":["nfarb1"],"model":"Claude Opus 5.5","modelSource":"https://github.com/noahfarb1027-cmd/gorgetown/commit/5caf4b7438664e1d812b6957fd3643f276addd33","modelSources":["https://github.com/noahfarb1027-cmd/gorgetown/commit/c10345e533880f059d95d40ac53acce027cf56be"],"modelNote":"Claude Opus 5.5 is credited in two changes to driving gameplay."},
     {"id":"b23a6d161a3a","url":"https://yaffo.pages.dev/","name":"Grand Theft Apelsin: Yaffo","maker":"Aleksei Stepin","place":"Jaffa, Tel Aviv","country":"Israel","center":[32.0549,34.7562],"summary":"Start at the Clock Tower and walk, drive or cycle through old Jaffa, with small games on the way","modes":["Walk","Drive","Cycle"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/grand-theft-apelsin-yaffo.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/grand-theft-apelsin-yaffo.json","https://x.com/AlekseiSDev/status/2136880440627822931"],"post":"https://x.com/AlekseiSDev/status/2136880440627822931","terms":["AlekseiSDev"],"controls":"Choose simple graphics and drag to look around.","model":"Claude Opus 5.6","modelSource":"https://x.com/AlekseiSDev/status/2136880440627822931"},
     {"id":"7d54fcf29953","url":"https://janigam.github.io/jaipur/","name":"Jaipur 3D","maker":"JaNigam","place":"Jaipur","country":"India","center":[26.9239,75.8267],"summary":"Past the Hawa Mahal in an auto-rickshaw, on a scooter, in a cycle rickshaw or a car","modes":["Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/jaipur-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/jaipur-3d.json","https://github.com/JaNigam/jaipur","https://github.com/janigam"],"repo":"https://github.com/JaNigam/jaipur"},
     {"id":"a4eb00fa8368","url":"https://claude.ai/artifact/5GmGXdybW1iSVKCqJTaRUY","name":"Ride around Jaipur","maker":"Avinash Singh Dotasra","place":"Jaipur","country":"India","center":[26.9223,75.8266],"summary":"Ride a scooter from Johari Bazaar past the Hawa Mahal and up to the forts of Nahargarh and Amber","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-23","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-around-jaipur.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-around-jaipur.json","https://x.com/AvinashDotasra/status/2135762096822603830"],"post":"https://x.com/AvinashDotasra/status/2135762096822603830","terms":["AvinashDotasra"],"model":"Claude"},
@@ -19664,11 +19903,11 @@ const catalog = {
     {"id":"298723aae2a2","url":"https://fwestern.ca/","name":"Formula Western","maker":"Rohanth Marem","place":"London, Ontario","country":"Canada","center":[43.0096,-81.2737],"summary":"Western University from the driver’s seat, in free drive or in a race with friends","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/formula-western.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/formula-western.json","https://github.com/xingexu/hackwestern","https://x.com/rohanth","https://github.com/xingexu/hackwestern/commit/d7db84b748b114854119114762401117640a8e8c"],"multi":true,"repo":"https://github.com/xingexu/hackwestern","model":"Claude Opus 5.5","modelSource":"https://github.com/xingexu/hackwestern/commit/d7db84b748b114854119114762401117640a8e8c"},
     {"id":"03610b45be76","url":"https://www.uclasim.com/","name":"Bruin Scoot","maker":"Ian Son","place":"Los Angeles","country":"United States","center":[34.0728,-118.4422],"summary":"The UCLA campus on foot, by scooter or by bike","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bruin-scoot.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bruin-scoot.json","https://x.com/iansonnyy"]},
     {"id":"9544528d65cb","url":"https://octaviompcareer-lab.github.io/LMU-Simulator/","name":"Lions Bluff","maker":"Octavio Mora","place":"Los Angeles","country":"United States","center":[33.97,-118.417],"summary":"Loyola Marymount University and Playa del Rey on a summer evening","modes":["Walk","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/lions-bluff.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/lions-bluff.json","https://github.com/octaviompcareer-lab/LMU-Simulator","https://github.com/octaviompcareer-lab/LMU-Simulator/commit/d836fa60b32a2bdca7b6f267eb3fe7812120592e","https://github.com/octaviompcareer-lab/LMU-Simulator/commit/0d3cf7aca712f616961d60ec9288679f0b40e060"],"repo":"https://github.com/octaviompcareer-lab/LMU-Simulator","model":"Claude Opus 5.5, Claude Opus 5.6","modelSource":"https://github.com/octaviompcareer-lab/LMU-Simulator/commit/d836fa60b32a2bdca7b6f267eb3fe7812120592e","modelSources":["https://github.com/octaviompcareer-lab/LMU-Simulator/commit/0d3cf7aca712f616961d60ec9288679f0b40e060"]},
-    {"id":"c154b9e89101","url":"https://usc-simulator.fly.dev/","name":"USC Simulator","maker":"Brady K","place":"Los Angeles","country":"United States","center":[34.0224,-118.2851],"summary":"The campus of the University of Southern California, on foot or on an electric scooter","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/usc-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/usc-simulator.json","https://x.com/BradyK541/status/2128920648642973843","https://x.com/bradyk541"],"multi":true,"post":"https://x.com/BradyK541/status/2128920648642973843","terms":["BradyK541"]},
+    {"id":"c154b9e89101","url":"https://usc-simulator.fly.dev/","name":"USC Simulator","maker":"Brady K","place":"Los Angeles","country":"United States","center":[34.0224,-118.2851],"summary":"The campus of the University of Southern California, on foot or on an electric scooter","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/usc-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/usc-simulator.json","https://x.com/BradyK541/status/2128920648642973843","https://x.com/bradyk541","https://github.com/brabrak1/USCSimulator/commit/fb87120710514d47e5381de40ff5339977173871","https://github.com/brabrak1/USCSimulator/commit/a545c3a20461292270405a05ef1d3a9c9af9d0ba","https://github.com/brabrak1/USCSimulator/commit/89cc436b30bfebef7e8d1141738734e1aada8e25"],"multi":true,"post":"https://x.com/BradyK541/status/2128920648642973843","terms":["BradyK541"],"model":"Claude Opus 5.6, Claude Opus 5.5, Claude Fable 5.2","modelSource":"https://github.com/brabrak1/USCSimulator/commit/fb87120710514d47e5381de40ff5339977173871","modelSources":["https://github.com/brabrak1/USCSimulator/commit/a545c3a20461292270405a05ef1d3a9c9af9d0ba","https://github.com/brabrak1/USCSimulator/commit/89cc436b30bfebef7e8d1141738734e1aada8e25"],"modelNote":"Claude Opus 5.6 is credited on first-person controls, Opus 5.5 on touch and multiplayer work, and Fable 5.2 on student movement."},
     {"id":"3c6d31550023","url":"https://newamsterdamsimulator.com/","name":"New Amsterdam Simulator","maker":"@levelsio","place":"Lower Manhattan, New York","country":"United States","center":[40.704,-74.013],"summary":"Walk the streets of 1660, then slide to the same spot in New York today","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/new-amsterdam-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/new-amsterdam-simulator.json","https://x.com/levelsio"]},
     {"id":"72fc62df0ae6","url":"https://nyceras.com/","name":"NYC Explorer","maker":"NYC Eras","place":"Lower Manhattan, New York","country":"United States","center":[40.704,-74.0125],"summary":"Walk the streets of New Amsterdam in 1653 for free. Three later eras are part of a paid upgrade","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyc-explorer-new-amsterdam.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyc-explorer-new-amsterdam.json","https://x.com/NYCEras3D"]},
-    {"id":"7f55c333d0a0","url":"https://www.kantaap.fun/","name":"Kantaap","maker":"Guy on localhost","place":"Lucknow","country":"India","center":[26.8735,80.9125],"summary":"Walk, drive or fly around Lucknow from the Rumi Darwaza, race, or slap goblins and zombies","modes":["Walk","Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/kantaap.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/kantaap.json","https://x.com/guyonlocalhost/status/2136587876041359783"],"post":"https://x.com/guyonlocalhost/status/2136587876041359783","terms":["guyonlocalhost"]},
-    {"id":"661b16404d92","url":"https://anywhere.lu/","name":"Anywhere.lu","maker":"Buck Jerry","place":"Luxembourg City","country":"Luxembourg","center":[49.6106,6.1303],"summary":"Walk through the Ville Haute, step into shops, take the tram or fly a drone over the Grund","modes":["Walk","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/anywhere-luxembourg.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/anywhere-luxembourg.json","https://x.com/Buck_Jerry_/status/2137577987201798610"],"post":"https://x.com/Buck_Jerry_/status/2137577987201798610","terms":["Buck_Jerry_"]},
+    {"id":"7f55c333d0a0","url":"https://www.kantaap.fun/","name":"Kantaap","maker":"Guy on localhost","place":"Lucknow","country":"India","center":[26.8735,80.9125],"summary":"Walk, drive or fly around Lucknow from the Rumi Darwaza, race, or slap goblins and zombies","modes":["Walk","Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/kantaap.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/kantaap.json","https://x.com/guyonlocalhost/status/2136587876041359783","https://x.com/prabhat_pgp/status/2137069580333801754"],"post":"https://x.com/guyonlocalhost/status/2136587876041359783","terms":["guyonlocalhost"],"model":"Claude Opus 5.6","modelSource":"https://x.com/prabhat_pgp/status/2137069580333801754","modelCredit":"reported","modelNote":"A public roundup credits Claude Opus 5.6 and links this game and its creator. The creator’s launch post does not specify the model."},
+    {"id":"661b16404d92","url":"https://anywhere.lu/","name":"Anywhere.lu","maker":"Buck Jerry","place":"Luxembourg City","country":"Luxembourg","center":[49.6106,6.1303],"summary":"Walk through the Ville Haute, step into shops, take the tram or fly a drone over the Grund","modes":["Walk","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/anywhere-luxembourg.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/anywhere-luxembourg.json","https://x.com/Buck_Jerry_/status/2137577987201798610","https://astra-games.ycombinator.com/m/2sxe8","https://astra-games.ycombinator.com/g/anywhere-lu-luxembourg-city-through-time-2ij"],"post":"https://x.com/Buck_Jerry_/status/2137577987201798610","terms":["Buck_Jerry_"],"model":"GPT Astra","modelSource":"https://astra-games.ycombinator.com/m/2sxe8","modelNote":"The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.","modelCredit":"reported","modelSources":["https://astra-games.ycombinator.com/g/anywhere-lu-luxembourg-city-through-time-2ij"]},
     {"id":"8050a77c7a3c","url":"https://lviv.smashyapps.com/","name":"Walk Lviv","maker":"soycastic","place":"Lviv","country":"Ukraine","center":[49.8419,24.0315],"summary":"Walk from Rynok Square to the Opera House and look for 25 landmarks in the old town","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/walk-lviv.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/walk-lviv.json","https://x.com/soycastic/status/2137495868786004465"],"post":"https://x.com/soycastic/status/2137495868786004465","terms":["soycastic"],"model":"Claude Opus 5.6","modelSource":"https://x.com/soycastic/status/2137495868786004465"},
     {"id":"444bd922c6b0","url":"https://machida-3d.ziifave.org/","name":"Around Machida Station","maker":"zii","place":"Machida","country":"Japan","center":[35.5421,139.4455],"summary":"Drop into the streets around Machida Station and walk past the shops, or see the whole area from above. In Japanese","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/machida-station.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/machida-station.json","https://x.com/zii_fave/status/2137728923207430321"],"post":"https://x.com/zii_fave/status/2137728923207430321","terms":["zii_fave"]},
     {"id":"5e3136b32bba","url":"https://uwmadisonsimulator.com/","name":"UW–Madison Simulator","maker":"Caden","place":"Madison","country":"United States","center":[43.0766,-89.4125],"summary":"The University of Wisconsin in the snow, on foot, by bike or with a jetpack","modes":["Walk","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uw-madison-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uw-madison-simulator.json","https://x.com/caden_mcmann/status/2127500234121183513"],"post":"https://x.com/caden_mcmann/status/2127500234121183513","terms":["caden_mcmann"],"phone":"touch","controls":"Choose Play and move with WASD."},
@@ -19688,7 +19927,7 @@ const catalog = {
     {"id":"aa6f04f98faf","url":"https://ishita.space/masai-mara/","name":"Masai Mara","maker":"Ishita Jindal","place":"Masai Mara","country":"Kenya","center":[-1.49,35.144],"summary":"Drive a jeep across the savanna, look for the herds and wait for a river crossing","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/masai-mara.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/masai-mara.json","https://x.com/IshitaJindal17/status/2136615317577294108"],"post":"https://x.com/IshitaJindal17/status/2136615317577294108","terms":["IshitaJindal17"],"model":"GPT-6.3 Astra","modelSource":"https://x.com/IshitaJindal17/status/2136615317577294108"},
     {"id":"4b2866d6aa77","url":"https://lavueltamedellin.xyz/","name":"La Vuelta: Medellín","maker":"Sebastián Hernández","place":"Medellín","country":"Colombia","center":[6.2476,-75.5709],"summary":"A crime story in the Medellín of 1984, 1987, 1993 and 2026, on foot and by car. Ages 16 and up. In Spanish","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/la-vuelta-medellin.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/la-vuelta-medellin.json","https://x.com/metambulante_1/status/2137253057654071691"],"post":"https://x.com/metambulante_1/status/2137253057654071691","terms":["metambulante_1"],"model":"Claude Opus 5.6","modelSource":"https://x.com/metambulante_1/status/2137253057654071691"},
     {"id":"ddfac3969ba4","url":"https://susiesyli.com/tuftssim/","name":"Tufts Simulator by Susie Li","maker":"Susie S.Y. Li","place":"Medford","country":"United States","center":[42.4075,-71.119],"summary":"A snowy Tufts drawn in coloured pencil, on foot, on wheels or on an elephant","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tufts-in-pencil.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tufts-in-pencil.json","https://x.com/susiesyli_"]},
-    {"id":"a8f419734ecb","url":"https://unimelb-campus-tour.vercel.app/","name":"Elm & Sandstone","maker":"Ishan Deshpande","place":"Melbourne","country":"Australia","center":[-37.7983,144.961],"summary":"The University of Melbourne in autumn, on foot or by bike","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/elm-and-sandstone.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/elm-and-sandstone.json"]},
+    {"id":"a8f419734ecb","url":"https://unimelb-campus-tour.vercel.app/","name":"Elm & Sandstone","maker":"Ishan Deshpande","place":"Melbourne","country":"Australia","center":[-37.7983,144.961],"summary":"The University of Melbourne in autumn, on foot or by bike","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/elm-and-sandstone.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/elm-and-sandstone.json","https://github.com/MrThief123/unimelb-campus-tour/commit/77a5e7e6699d9b0be234737028c87545d0ba7b80"],"model":"Claude Sonnet 5.5","modelSource":"https://github.com/MrThief123/unimelb-campus-tour/commit/77a5e7e6699d9b0be234737028c87545d0ba7b80","modelNote":"Claude Sonnet 5.5 coauthored the addition of magpies that walk, peck and fly away."},
     {"id":"708e9e6e0a63","url":"https://bluffcitygame.com/","name":"Bluff City","maker":"Memphis Merchants’ & Cotton Exchange","place":"Memphis","country":"United States","center":[35.143,-90.052],"summary":"Explore Downtown Memphis as Dre or Kit, follow the story, or roam freely with other players","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bluff-city.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bluff-city.json","https://x.com/Exchange901/status/2137079338730467529"],"multi":true,"post":"https://x.com/Exchange901/status/2137079338730467529","terms":["Exchange901"]},
     {"id":"e59637a761d1","url":"https://menorca-3d.pages.dev/","name":"Camí de Cavalls","maker":"David Garcia","place":"Menorca","country":"Spain","center":[39.9496,4.1104],"summary":"Cycle around the whole island on its old coast path, or leave the path. In Spanish","modes":["Cycle"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cami-de-cavalls.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/cami-de-cavalls.json","https://x.com/DavidGarciaOP/status/2136047978511053250"],"post":"https://x.com/DavidGarciaOP/status/2136047978511053250","terms":["DavidGarciaOP"]},
     {"id":"e567b3cf8ca6","url":"https://padogio.github.io/late-for-poli/","name":"Late for Poli","maker":"Giorgio","place":"Milan","country":"Italy","center":[45.4785,9.2275],"summary":"Wake up at a random metro station, take the right train to Piola and run to your classroom before roll call","modes":["Walk","Transit"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/late-for-poli.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/late-for-poli.json","https://x.com/padogio1/status/2137673506674401551","https://github.com/padogio/late-for-poli","https://github.com/padogio/late-for-poli/commit/336aea4e80bb6d389cb89d19b84190666a58deab"],"post":"https://x.com/padogio1/status/2137673506674401551","terms":["padogio1"],"repo":"https://github.com/padogio/late-for-poli","model":"Claude Opus 5.6","modelSource":"https://github.com/padogio/late-for-poli/commit/336aea4e80bb6d389cb89d19b84190666a58deab"},
@@ -19725,7 +19964,7 @@ const catalog = {
     {"id":"04cb5963abd1","url":"https://findtheowl.dev/","name":"Morningside Campus Walking Tour","maker":"@haileyhmt","place":"New York","country":"United States","center":[40.8075,-73.9626],"summary":"The campus of Columbia University, in autumn or winter, by day or by night. An owl hides there","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/morningside-campus-tour.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/morningside-campus-tour.json","https://x.com/haileyhmt","https://www.reddit.com/r/SideProject/comments/1y681kd/i_built_a_3d_walkthrough_tour_of_columbia/"],"model":"Claude Fable 5.2","modelSource":"https://www.reddit.com/r/SideProject/comments/1y681kd/i_built_a_3d_walkthrough_tour_of_columbia/"},
     {"id":"46b5cdc8ab6b","url":"https://pixelstudio-4io.pages.dev/","name":"Métro Boulot Dodo","maker":"TrixxLab","place":"New York","country":"United States","center":[40.7445,-73.9985],"summary":"Collect rubbish and drive the truck through snowy Chelsea in 2050 to pay the rent. The game is in French","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/metro-boulot-dodo.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/metro-boulot-dodo.json","https://x.com/Trixxlab/status/2137560268943085681"],"post":"https://x.com/Trixxlab/status/2137560268943085681","terms":["Trixxlab"],"phone":"touch","controls":"Use WASD to move and drag to turn the camera."},
     {"id":"02f90d106505","url":"https://nyc-subway-sim.app/","name":"NYC Subway Simulator","maker":"Yicheng Feng","place":"New York","country":"United States","center":[40.7347,-73.9903],"summary":"Walk along the platform, board a train that follows the real timetable, and ride along or drive it yourself","modes":["Walk","Transit"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyc-subway-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyc-subway-simulator.json","https://feng.works","https://aicookd.com/c/nyc-subway-simulator-2136321986393690354/"],"model":"GPT-6.3 Astra, Claude Opus 5.6","modelSource":"https://aicookd.com/c/nyc-subway-simulator-2136321986393690354/","modelCredit":"reported"},
-    {"id":"8e52513b08e3","url":"https://stjohnsnysimulator.vercel.app/","name":"St. John’s University Simulator","maker":"Juan Cabrera","place":"New York","country":"United States","center":[40.7214,-73.7946],"summary":"The campus in Queens with eight sights","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/st-johns-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/st-johns-simulator.json"]},
+    {"id":"8e52513b08e3","url":"https://stjohnsnysimulator.vercel.app/","name":"St. John’s University Simulator","maker":"Juan Cabrera","place":"New York","country":"United States","center":[40.7214,-73.7946],"summary":"The campus in Queens with eight sights","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/st-johns-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/st-johns-simulator.json","https://github.com/jdmillan/stjohnsnysimulator/commit/bdebe4f3b503d32bee34c316b9ad054963aeb383","https://github.com/jdmillan/stjohnsnysimulator/commit/db03381c367fe4403613acc43bfb3592260b0c22"],"model":"Claude Opus 5.5","modelSource":"https://github.com/jdmillan/stjohnsnysimulator/commit/bdebe4f3b503d32bee34c316b9ad054963aeb383","modelSources":["https://github.com/jdmillan/stjohnsnysimulator/commit/db03381c367fe4403613acc43bfb3592260b0c22"],"modelNote":"Claude Opus 5.5 coauthored work on the campus buildings. The repository script matches the deployed game."},
     {"id":"b6c9dd5f47de","url":"https://yellow-shift-nyc.vercel.app/","name":"Yellow Shift","maker":"Ekta","place":"New York","country":"United States","center":[40.7565,-73.9862],"summary":"Drive a yellow cab from Times Square to Grand Central before the train leaves, or take a free drive through Midtown","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/yellow-shift.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/yellow-shift.json","https://x.com/ektelligence/status/2137914947170685301"],"post":"https://x.com/ektelligence/status/2137914947170685301","terms":["ektelligence"],"model":"Claude Opus 5.6","controls":"Choose Free Drive. Steer with A and D, accelerate with W and hold S to brake or reverse.","phone":"touch"},
     {"id":"edeb9034ebc4","url":"https://mambilla-3d.vercel.app/","name":"Mambilla Plateau","maker":"Abdulhamid Sonaike","place":"Ngel Nyaki Forest Reserve","country":"Nigeria","center":[7.08,11.06],"summary":"Walk or fly over the grass hills and forest of the Mambilla Plateau","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mambilla-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mambilla-3d.json","https://x.com/AbdulSonaike/status/2134756041032102325"],"post":"https://x.com/AbdulSonaike/status/2134756041032102325","terms":["AbdulSonaike"],"model":"Claude","modelSource":"https://x.com/AbdulSonaike/status/2134756041032102325"},
     {"id":"d5b1da9ea251","url":"https://www.nieuwstationnijmegen.nl/","name":"Station Nijmegen in 3D","maker":"Thijs Sondag","place":"Nijmegen","country":"Netherlands","center":[51.8433,5.8527],"summary":"Walk through the rebuilt station, from the new west entrance to the platforms, on foot or in a wheelchair","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/station-nijmegen.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/station-nijmegen.json","https://www.linkedin.com/in/thijssondag/"]},
@@ -19737,7 +19976,7 @@ const catalog = {
     {"id":"eed526fb5601","url":"https://jorj2026.github.io/nuuk-drone/","name":"Nuuk Drone Sim","maker":"JORJ2026","place":"Nuuk","country":"Greenland","center":[64.1814,-51.6941],"summary":"Fly a drone over the real Nuuk fjord, with the sun where it stands there right now","modes":["Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nuuk-drone-sim.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nuuk-drone-sim.json","https://github.com/JORJ2026/nuuk-drone","https://github.com/JORJ2026","https://github.com/JORJ2026/nuuk-drone/commit/b8bab92c48d52ea5b729fcfcb3c5757ad0a30ff9"],"repo":"https://github.com/JORJ2026/nuuk-drone","model":"Claude Opus 5.5","modelSource":"https://github.com/JORJ2026/nuuk-drone/commit/b8bab92c48d52ea5b729fcfcb3c5757ad0a30ff9"},
     {"id":"0d0281f4d67e","url":"https://meek-squirrel-7afdd1.netlify.app/","name":"Ginzan: Snow Town at Night","maker":"Creator unlisted","place":"Obanazawa","country":"Japan","center":[38.5706,140.5306],"summary":"Light the lamps along the river of the hot spring town and pack snowballs","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ginzan-snow-town.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ginzan-snow-town.json"]},
     {"id":"51eb0d55c003","url":"https://ivanbashkirov.com/odessa/","name":"Odesa","maker":"Ivan Bashkirov","place":"Odesa","country":"Ukraine","center":[46.484,30.736],"summary":"Arrive at the station in late August and walk anywhere in the city, or look up an address and start there","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/odesa-ivan-bashkirov.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/odesa-ivan-bashkirov.json","https://x.com/ivanibash/status/2136554372536672450"],"post":"https://x.com/ivanibash/status/2136554372536672450","terms":["ivanibash"]},
-    {"id":"d82a5cc7940a","url":"https://collegeworld-nine.vercel.app/","name":"NYIT Campus","maker":"Vighanesh Gaund","place":"Old Westbury","country":"United States","center":[40.813,-73.605],"summary":"The Long Island campus on foot or by bike, with 17 places to find","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyit-campus.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyit-campus.json"]},
+    {"id":"d82a5cc7940a","url":"https://collegeworld-nine.vercel.app/","name":"NYIT Campus","maker":"Vighanesh Gaund","place":"Old Westbury","country":"United States","center":[40.813,-73.605],"summary":"The Long Island campus on foot or by bike, with 17 places to find","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyit-campus.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyit-campus.json","https://github.com/vighanesh2/CollegeWorld/commit/360fec939fa542f4161236bd341c584c8b30d03a"],"model":"Grok Build","modelSource":"https://github.com/vighanesh2/CollegeWorld/commit/360fec939fa542f4161236bd341c584c8b30d03a","modelNote":"Grok Build is credited on touch controls and mobile graphics for the shared NYIT campus project."},
     {"id":"87920b42c228","url":"https://oosterbeek.town/","name":"Oosterbeek.town","maker":"Lucas Huizinga","place":"Oosterbeek","country":"Netherlands","center":[51.9862,5.842],"summary":"Race a rally car through the village with whoever is online, set a time or play tag. A drone and a trolleybus are there too","modes":["Drive","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/oosterbeek-town.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/oosterbeek-town.json","https://x.com/lucashuizinga/status/2136408657432621524"],"multi":true,"post":"https://x.com/lucashuizinga/status/2136408657432621524","terms":["lucashuizinga"],"model":"Claude Opus"},
     {"id":"441dfbfa869c","url":"https://explorableparks.com/","name":"Universal Orlando in 3D","maker":"Matt Burns","place":"Orlando","country":"United States","center":[28.4748,-81.4673],"summary":"Walk the parks, ride the coasters and take on challenges. An R-rated Halloween mode is optional","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/explorable-universal-orlando.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/explorable-universal-orlando.json","https://x.com/burnsmatt/status/2137277156141236512"],"post":"https://x.com/burnsmatt/status/2137277156141236512","terms":["burnsmatt"]},
     {"id":"18eaa0bd106e","url":"https://d34mjmx1hrjl73.cloudfront.net/","name":"The Osaka Station Online","maker":"Mitsuba","place":"Osaka","country":"Japan","center":[34.7025,135.4959],"summary":"Walk from the station square through the gates to the platforms, and take a seat on a train","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/osaka-station.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/osaka-station.json","https://x.com/mi0basi/status/2134551981947789700"],"multi":true,"post":"https://x.com/mi0basi/status/2134551981947789700","terms":["mi0basi"],"model":"GPT-6.3 Astra"},
@@ -19746,17 +19985,17 @@ const catalog = {
     {"id":"18ea9b967a8a","url":"https://uosimulator.beninobel.com/","name":"uOttawa Simulator","maker":"Beni Inganji","place":"Ottawa","country":"Canada","center":[45.4231,-75.6831],"summary":"The campus of the University of Ottawa on foot or by bike, with a game of tag","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uottawa-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uottawa-simulator.json","https://github.com/BeniNobel/uottawa-simulator","https://x.com/nobel_beni"],"multi":true,"repo":"https://github.com/BeniNobel/uottawa-simulator","phone":"touch","controls":"Choose Play and move with WASD."},
     {"id":"29a17f517d18","url":"https://chossguill.itch.io/palermo","name":"Palermo","maker":"Chossguill","place":"Palermo","country":"Italy","center":[38.1157,13.3615],"summary":"Jobs on a scooter in the old town and at the port, or just ride around","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/palermo.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/palermo.json","https://chossguill.itch.io","https://chossguill.itch.io/palermo"],"model":"Claude","modelSource":"https://chossguill.itch.io/palermo"},
     {"id":"56b787700ac4","url":"https://pmw-game.pages.dev/","name":"PMW","maker":"Erick Dvis","place":"Palmas","country":"Brazil","center":[-10.1844,-48.3336],"summary":"Walk and drive through Palmas with other players, in a crime story that looks like a PS2 game. In Portuguese. 18+","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pmw.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pmw.json","https://x.com/dvismain/status/2137826100071805087"],"multi":true,"post":"https://x.com/dvismain/status/2137826100071805087","terms":["dvismain"],"contentAdvisory":"18+"},
-    {"id":"80ce3938c76b","url":"https://gtapanipat-web.vercel.app/","name":"GTA Panipat","maker":"Nishant","place":"Panipat","country":"India","center":[29.3909,76.9635],"summary":"Ride a motorbike through Panipat, walk the bazaar and run errands for the family. The game is in Hindi","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-panipat.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-panipat.json","https://x.com/oxnishant_/status/2137605693612122189"],"post":"https://x.com/oxnishant_/status/2137605693612122189","terms":["oxnishant_"]},
+    {"id":"80ce3938c76b","url":"https://gtapanipat-web.vercel.app/","name":"GTA Panipat","maker":"Nishant","place":"Panipat","country":"India","center":[29.3909,76.9635],"summary":"Ride a motorbike through Panipat, walk the bazaar and run errands for the family. The game is in Hindi","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-panipat.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-panipat.json","https://x.com/oxnishant_/status/2137605693612122189","https://github.com/Nishant-art27/GTA_PANIPAT/commit/4726994edcfb06da1f4e649842612f21756d073d"],"post":"https://x.com/oxnishant_/status/2137605693612122189","terms":["oxnishant_"],"model":"Claude Opus 5.6","modelSource":"https://github.com/Nishant-art27/GTA_PANIPAT/commit/4726994edcfb06da1f4e649842612f21756d073d","modelNote":"The game commit credits Claude Opus 5.6. The repository’s scripts match the deployed game."},
     {"id":"9722cad62fe0","url":"https://petitparis.app/","name":"Petit Paris","maker":"Pierre-Baptiste Borges","place":"Paris","country":"France","center":[48.8606,2.3376],"summary":"Paris in miniature. Drive a taxi along the Seine or fly, with other players","modes":["Drive","Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/petit-paris.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/petit-paris.json","https://x.com/pierbapt/status/2119550971898691791"],"multi":true,"post":"https://x.com/pierbapt/status/2119550971898691791","terms":["pierbapt"]},
     {"id":"b5185cedc086","url":"https://guillim.github.io/projet-obelisque/","name":"Projet Obélisque","maker":"guillim","place":"Paris","country":"France","center":[48.8656,2.3212],"summary":"Walk or drive across the Place de la Concorde and into the streets around it, and find the double loop","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/projet-obelisque.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/projet-obelisque.json","https://github.com/guillim/projet-obelisque","https://github.com/guillim","https://github.com/guillim/projet-obelisque/commit/ce5d9d33e9ef61091c74348c72e154d393c92677"],"multi":true,"repo":"https://github.com/guillim/projet-obelisque","model":"Claude Opus 5.5","modelSource":"https://github.com/guillim/projet-obelisque/commit/ce5d9d33e9ef61091c74348c72e154d393c92677"},
     {"id":"a7f4f270e86c","url":"https://clockwalk.com/","name":"Clockwalk","maker":"Marlon Misra","place":"Park Slope, New York","country":"United States","center":[40.6728,-73.9747],"summary":"Walk, cycle or fly through Park Slope, and switch the same streets between 1899 and 2024","modes":["Walk","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/clockwalk.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/clockwalk.json","https://x.com/marlonmisra/status/2136827396649037986"],"post":"https://x.com/marlonmisra/status/2136827396649037986","terms":["marlonmisra"]},
     {"id":"f3f7adde5587","url":"https://www.caltechsimulator.com/","name":"Caltech Simulator","maker":"Richard Feng","place":"Pasadena","country":"United States","center":[34.1377,-118.1253],"summary":"The Caltech campus at real size, on foot or in flight","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/caltech-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/caltech-simulator.json","https://x.com/richard____feng"]},
-    {"id":"62dc7173c181","url":"https://ridepatna.fun/","name":"Ride Patna","maker":"Creator unlisted","place":"Patna","country":"India","center":[25.6186,85.1445],"summary":"Drive the real roads around Gandhi Maidan, with the sky and weather of Patna right now","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-patna.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-patna.json"]},
-    {"id":"6de9c06ff4a4","url":"https://www.kojaro.com/3d/en/persepolis/","name":"Persepolis","maker":"Kojaro","place":"Persepolis","country":"Iran","center":[29.9352,52.8914],"summary":"Walk freely through the palaces of 2,500 years ago, take the guided tour, or compare them with today","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/persepolis-kojaro.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/persepolis-kojaro.json","https://www.kojaro.com/3d/en/"]},
+    {"id":"62dc7173c181","url":"https://ridepatna.fun/","name":"Ride Patna","maker":"Creator unlisted","place":"Patna","country":"India","center":[25.6186,85.1445],"summary":"Drive the real roads around Gandhi Maidan, with the sky and weather of Patna right now","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-patna.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ride-patna.json","https://www.reddit.com/r/bihar/comments/1xsljae/happy_diwali_i_made_a_gtastyle_game_set_in_real/"],"model":"Gemini 3.8, DeepSeek V4.1 Flash, Claude Opus 5.5","modelSource":"https://www.reddit.com/r/bihar/comments/1xsljae/happy_diwali_i_made_a_gtastyle_game_set_in_real/","modelNote":"The creator describes successive development passes with Gemini 3.8, DeepSeek V4.1 Flash and Claude Opus 5.5. The contribution of each to the final build is unspecified."},
+    {"id":"6de9c06ff4a4","url":"https://www.kojaro.com/3d/en/persepolis/","name":"Persepolis","maker":"Kojaro","place":"Persepolis","country":"Iran","center":[29.9352,52.8914],"summary":"Walk freely through the palaces of 2,500 years ago, take the guided tour, or compare them with today","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/persepolis-kojaro.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/persepolis-kojaro.json","https://www.kojaro.com/3d/en/","https://www.zoomit.ir/op-ed/473891-how-we-built-kojaro-3d/","https://x.com/MYousefnejad/status/2136842055695626723"],"model":"Gemini, Claude Code","modelSource":"https://www.zoomit.ir/op-ed/473891-how-we-built-kojaro-3d/","modelNote":"Kojaro’s development account describes parallel work with Gemini in Antigravity and Claude Code on the five-site project, including Persepolis. Gemini 3.8 Flash TTS generated Persian narration.","modelSources":["https://x.com/MYousefnejad/status/2136842055695626723"]},
     {"id":"27db15ee0e83","url":"https://elcronos.github.io/perth-synthetic-reality/","name":"Perth Synthetic Reality","maker":"elcronos","place":"Perth","country":"Australia","center":[-31.957,115.857],"summary":"Drive from Elizabeth Quay along the Swan River, by day or at night","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/perth-synthetic-reality.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/perth-synthetic-reality.json","https://github.com/elcronos/perth-synthetic-reality","https://github.com/elcronos","https://github.com/elcronos/perth-synthetic-reality/blob/726d93021d29d714ad689d4de6dbc1eef48677e6/README.md#L122"],"repo":"https://github.com/elcronos/perth-synthetic-reality","model":"GPT-6.3 Astra","modelSource":"https://github.com/elcronos/perth-synthetic-reality/blob/726d93021d29d714ad689d4de6dbc1eef48677e6/README.md#L122"},
     {"id":"08dea0bfc347","url":"https://lpusimulator.vercel.app/","name":"LPU Simulator","maker":"Arhaan Khan","place":"Phagwara","country":"India","center":[31.2554,75.7058],"summary":"Lovely Professional University on foot, by bike or in a cart","modes":["Walk","Cycle","Drive"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/lpu-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/lpu-simulator.json"]},
     {"id":"c481b9a66549","url":"https://play-nepal.vercel.app/","name":"Pokhara","maker":"Sanjay Pahari","place":"Pokhara","country":"Nepal","center":[28.2096,83.9596],"summary":"Ride a scooter along Lakeside, row on Phewa Lake, or fly and paraglide below the Annapurna range","modes":["Cycle","Walk","Sail","Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pokhara.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pokhara.json","https://x.com/freaktopusWho/status/2136863230647763273","https://github.com/freaktopus/pokhara"],"post":"https://x.com/freaktopusWho/status/2136863230647763273","terms":["freaktopusWho"],"repo":"https://github.com/freaktopus/pokhara","model":"Claude Opus 5.6","modelSource":"https://x.com/freaktopusWho/status/2136863230647763273"},
-    {"id":"bb4f615528d9","url":"https://yatrakathmandu.com/pokhara/","name":"Yatra: Pokhara","maker":"Laxman","place":"Pokhara","country":"Nepal","center":[28.2085,83.9575],"summary":"Ride a motorcycle along Lakeside, get off and walk, or take a rowing boat or a jet ski out on Phewa Lake","modes":["Drive","Walk","Sail"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/yatra-pokhara.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/yatra-pokhara.json","https://x.com/laxmanshah45/status/2137730860304703708"],"post":"https://x.com/laxmanshah45/status/2137730860304703708","terms":["laxmanshah45"]},
+    {"id":"bb4f615528d9","url":"https://yatrakathmandu.com/pokhara/","name":"Yatra: Pokhara","maker":"Laxman","place":"Pokhara","country":"Nepal","center":[28.2085,83.9575],"summary":"Ride a motorcycle along Lakeside, get off and walk, or take a rowing boat or a jet ski out on Phewa Lake","modes":["Drive","Walk","Sail"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/yatra-pokhara.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/yatra-pokhara.json","https://x.com/laxmanshah45/status/2137730860304703708","https://techpana.com/en/yatra-kathmandu-viral-game/","https://neongamewall.com/game/yatra-kathmandu","https://www.sotwe.com/laxmanshah45?lang=en"],"post":"https://x.com/laxmanshah45/status/2137730860304703708","terms":["laxmanshah45"],"model":"Claude Opus, Claude Code","modelSource":"https://neongamewall.com/game/yatra-kathmandu","modelCredit":"reported","modelSources":["https://techpana.com/en/yatra-kathmandu-viral-game/","https://www.sotwe.com/laxmanshah45?lang=en"],"modelNote":"Reporting on Yatra identifies Claude Opus in Claude Code for the shared game. The creator’s indexed reply names 5.6, but no separate model is established for the Pokhara map."},
     {"id":"b7152f4aea6c","url":"https://polkowice.digital/city","name":"Polkowice","maker":"Creator unlisted","place":"Polkowice","country":"Poland","center":[51.5036,16.0706],"summary":"Walk the market square under today's real weather, or take a car, a bike or a jetpack","modes":["Walk","Drive","Cycle","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/polkowice.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/polkowice.json"]},
     {"id":"f72262f5abbf","url":"https://goblins-of-pomeroy.vercel.app/","name":"Goblins of Pomeroy","maker":"Larry Hess Jr","place":"Pomeroy","country":"United States","center":[39.0276,-82.0338],"summary":"Walk through a blocky downtown Pomeroy, visit the shops, follow the clues and watch out for goblins","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/goblins-of-pomeroy.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/goblins-of-pomeroy.json","https://x.com/HarryLessJr/status/2137664619522986391"],"post":"https://x.com/HarryLessJr/status/2137664619522986391","terms":["HarryLessJr"]},
     {"id":"7eed72a4847b","url":"https://www.naon.city/","name":"Naon City","maker":"Luigi Donadel","place":"Pordenone","country":"Italy","center":[45.956,12.6608],"summary":"The whole town, street by street, on foot, by car or by Vespa","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/naon-city.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/naon-city.json","https://www.luigidonadel.com/naoncity"]},
@@ -19765,7 +20004,7 @@ const catalog = {
     {"id":"0a1775d8acb1","url":"https://claude.ai/artifact/68oGUsgE7y2Q6y13Wy35s1","name":"Poznań After Hours","maker":"Ivan Matz","place":"Poznań","country":"Poland","center":[52.4083,16.9335],"summary":"Walk around the Old Market Square on a snowy night, or change the season and the weather","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/poznan-after-hours.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/poznan-after-hours.json","https://x.com/iva_matz/status/2135421565172883579"],"post":"https://x.com/iva_matz/status/2135421565172883579","terms":["iva_matz"],"model":"Claude Opus 5.6"},
     {"id":"67c0b0dbba29","url":"https://pyracity.com/","name":"Pyra City","maker":"Pyra City","place":"Poznań","country":"Poland","center":[52.41,16.931],"summary":"Explore Poznań on foot, by car, bike, helicopter or plane. The game is still a beta","modes":["Walk","Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pyra-city.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pyra-city.json","https://x.com/PyraCityGame/status/2137306619981570529"],"post":"https://x.com/PyraCityGame/status/2137306619981570529","terms":["PyraCityGame"]},
     {"id":"f05f23e2523c","url":"https://slop-poznan.dominikminta.com/","name":"Slop Poznań","maker":"Dominik Minta","place":"Poznań","country":"Poland","center":[52.4064,16.9252],"summary":"Drive from the Stary Rynek to Lake Malta, or go on foot, by bike or by helicopter","modes":["Drive","Walk","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slop-poznan.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slop-poznan.json","https://github.com/dminta/slop-poznan","https://github.com/dminta"],"repo":"https://github.com/dminta/slop-poznan"},
-    {"id":"b7d7218e100f","url":"https://app.czech-lajfff.rhiz3k.dev/","name":"Czech LajFFF","maker":"Rhiz3K","place":"Prague","country":"Czechia","center":[50.08684,14.42069],"summary":"Start at the Astronomical Clock and walk, cycle, drive, sail or fly, or take a tram on its real timetable","modes":["Walk","Cycle","Drive","Sail","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/czech-lajfff.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/czech-lajfff.json","https://github.com/czech-lajfff/czech-lajfff","https://x.com/Rhiz3K","https://github.com/czech-lajfff/czech-lajfff/pull/28"],"repo":"https://github.com/czech-lajfff/czech-lajfff","model":"Claude Code","modelSource":"https://github.com/czech-lajfff/czech-lajfff/pull/28"},
+    {"id":"b7d7218e100f","url":"https://app.czech-lajfff.rhiz3k.dev/","name":"Czech LajFFF","maker":"Rhiz3K","place":"Prague","country":"Czechia","center":[50.08684,14.42069],"summary":"Start at the Astronomical Clock and walk, cycle, drive, sail or fly, or take a tram on its real timetable","modes":["Walk","Cycle","Drive","Sail","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/czech-lajfff.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/czech-lajfff.json","https://github.com/czech-lajfff/czech-lajfff","https://x.com/Rhiz3K","https://github.com/czech-lajfff/czech-lajfff/pull/28","https://github.com/czech-lajfff/czech-lajfff/pull/13","https://github.com/czech-lajfff/czech-lajfff/pull/12"],"repo":"https://github.com/czech-lajfff/czech-lajfff","model":"Claude Code, Codex","modelSource":"https://github.com/czech-lajfff/czech-lajfff/pull/13","modelSources":["https://github.com/czech-lajfff/czech-lajfff/pull/12"],"modelNote":"The first public alpha and Prague Castle update both credit Claude Code and Codex for code and models."},
     {"id":"2cce7735d441","url":"https://www.konecsezony.cz/","name":"Konec sezóny","maker":"Jan Červenka","place":"Prague","country":"Czechia","center":[50.0875,14.4213],"summary":"18+. Demo of a satire on mass tourism: an angry local takes on the souvenir stalls of the Old Town","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/konec-sezony.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/konec-sezony.json"],"contentAdvisory":"18+"},
     {"id":"ebab8533d1bf","url":"https://prague-by-bike.pages.dev/","name":"Prague by bike","maker":"Sebastian Pravda","place":"Prague","country":"Czechia","center":[50.0875,14.4213],"summary":"Ride a bike through the Old Town and over Charles Bridge, freely or with a guide, and take it on the tram","modes":["Cycle","Transit"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/prague-by-bike.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/prague-by-bike.json","https://x.com/sebpravda/status/2137221302838861908"],"post":"https://x.com/sebpravda/status/2137221302838861908","terms":["sebpravda"],"model":"Claude Opus 5.6","modelSource":"https://x.com/sebpravda/status/2137221302838861908"},
     {"id":"646b45b9d898","url":"https://mnnit-ride-seven.vercel.app/","name":"MNNIT Ride","maker":"Vatsal","place":"Prayagraj","country":"India","center":[25.492,81.864],"summary":"Cycle around the MNNIT Allahabad campus and find 65 places","modes":["Cycle"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mnnit-ride.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/mnnit-ride.json","https://x.com/vatsal_mr56220"]},
@@ -19790,8 +20029,8 @@ const catalog = {
     {"id":"c83a48455e0d","url":"https://frenchvillagewalks.com/walk/saint-cirq-lapopie","name":"Saint-Cirq-Lapopie on foot","maker":"Rémi Pradère","place":"Saint-Cirq-Lapopie","country":"France","center":[44.4647,1.67],"summary":"Lanes, a square and stone steps up to the rock above the river Lot, with a small corgi","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/saint-cirq-lapopie.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/saint-cirq-lapopie.json","https://remipradere.com"]},
     {"id":"ed7c6b50cc90","url":"https://slcgta.dev/","name":"SLC GTA","maker":"Mason","place":"Salt Lake City","country":"United States","center":[40.7735,-111.8882],"summary":"Start on State Street below the Utah State Capitol, by car, on foot or with a drone","modes":["Drive","Walk","Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slc-gta.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slc-gta.json","https://github.com/masonearl/slcgta","https://github.com/masonearl"],"repo":"https://github.com/masonearl/slcgta"},
     {"id":"f255609d3017","url":"https://streetsofthen.com/salzburg-1582/","name":"Salzburg 1582","maker":"David Prasser","place":"Salzburg","country":"Austria","center":[47.799,13.0465],"summary":"Walk through Salzburg in 1582, cross the bridge full of shops and step inside the old cathedral","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/salzburg-1582.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/salzburg-1582.json","https://x.com/DavidRPrasser/status/2137600301649555837"],"post":"https://x.com/DavidRPrasser/status/2137600301649555837","terms":["DavidRPrasser"]},
-    {"id":"7cf49d93f947","url":"https://www.ucsdsimulator.com/","name":"UCSD Simulator","maker":"Brian Liu","place":"San Diego","country":"United States","center":[32.8801,-117.234],"summary":"The campus of UC San Diego in the style of an old GTA, with errands and a jetpack","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ucsd-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ucsd-simulator.json","https://x.com/brianzliu/status/2128619259022684395"],"post":"https://x.com/brianzliu/status/2128619259022684395","terms":["brianzliu"],"model":"Codex","modelSource":"https://x.com/brianzliu/status/2128619259022684395"},
-    {"id":"aa5b70be68a0","url":"https://bay-run-sf-066949-8872ed2b7c4e.herokuapp.com/","name":"Bay Run","maker":"Anush Dsouza","place":"San Francisco","country":"United States","center":[37.7879,-122.4075],"summary":"Explore on foot or by car","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bay-run.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bay-run.json"]},
+    {"id":"7cf49d93f947","url":"https://www.ucsdsimulator.com/","name":"UCSD Simulator","maker":"Brian Liu","place":"San Diego","country":"United States","center":[32.8801,-117.234],"summary":"The campus of UC San Diego in the style of an old GTA, with errands and a jetpack","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ucsd-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ucsd-simulator.json","https://x.com/brianzliu/status/2128619259022684395","https://x.com/brianzliu/status/2136450559460966770"],"post":"https://x.com/brianzliu/status/2128619259022684395","terms":["brianzliu"],"model":"Claude Opus 5.6, Codex","modelSource":"https://x.com/brianzliu/status/2136450559460966770","modelNote":"Brian Liu credits Opus 5.6 for the updated campus simulator. His earlier post identifies Codex.","modelSources":["https://x.com/brianzliu/status/2128619259022684395"]},
+    {"id":"aa5b70be68a0","url":"https://bay-run-sf-066949-8872ed2b7c4e.herokuapp.com/","name":"Bay Run","maker":"Anush Dsouza","place":"San Francisco","country":"United States","center":[37.7879,-122.4075],"summary":"Explore on foot or by car","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bay-run.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bay-run.json","https://github.com/ivo/roamhere/blob/main/worlds/bay-run.json","https://vibedropdb.com/games/bay-run-san-francisco/"],"model":"GPT Astra","modelSource":"https://github.com/ivo/roamhere/blob/main/worlds/bay-run.json","modelCredit":"reported","modelSources":["https://vibedropdb.com/games/bay-run-san-francisco/"],"modelNote":"Roam Here and VibeDropDB attribute this game to Astra. The version is unverified."},
     {"id":"b764c28cffd5","url":"https://hillraisers.milespember.com/","name":"Hill Raisers SF","maker":"Miles Pember","place":"San Francisco","country":"United States","center":[37.7955,-122.3937],"summary":"Ride a dirt bike over the hills of San Francisco, do wheelies and outrun the police. For a desktop computer","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/hill-raisers-sf.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/hill-raisers-sf.json","https://x.com/MilesPember/status/2136952921887834175","https://github.com/milespember/hillraisers"],"post":"https://x.com/MilesPember/status/2136952921887834175","terms":["MilesPember"],"repo":"https://github.com/milespember/hillraisers","model":"Claude Opus 5.6, GPT-6.3 Astra"},
     {"id":"6a5f297e6c0d","url":"https://digitallawyer.github.io/instant-sf/","name":"Instant San Francisco","maker":"Pieter Gunst","place":"San Francisco","country":"United States","center":[37.7749,-122.4194],"summary":"Ride a bike or a skateboard over the real hills, or cross the city as a sea lion","modes":["Cycle","Walk","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/instant-san-francisco.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/instant-san-francisco.json","https://github.com/digitallawyer/instant-sf","https://github.com/digitallawyer","https://github.com/digitallawyer/instant-sf/commit/2abadd06c262d51f8a7f5240adea29b3bfe91148"],"repo":"https://github.com/digitallawyer/instant-sf","model":"Claude Opus 5.5","modelSource":"https://github.com/digitallawyer/instant-sf/commit/2abadd06c262d51f8a7f5240adea29b3bfe91148"},
     {"id":"ff7e8fdca670","url":"https://www.hashimkhawaja.com/drive-around-soma","name":"SoMa Drive","maker":"Hashim Khawaja","place":"San Francisco","country":"United States","center":[37.7815,-122.392],"summary":"Drive a sports car along the Embarcadero and around South Park","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/soma-drive.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/soma-drive.json","https://www.hashimkhawaja.com/","https://x.com/HIk217/status/2135840571172512143"],"model":"Claude Opus 5.6","modelSource":"https://x.com/HIk217/status/2135840571172512143"},
@@ -19800,7 +20039,7 @@ const catalog = {
     {"id":"bbd1afbf7741","url":"https://leigh-simulator.vercel.app/","name":"Leigh Simulator","maker":"Mateo Sosa","place":"San José","country":"United States","center":[37.2527,-121.9427],"summary":"Walk the quad of Leigh High School, shoot hoops and meet friends","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/leigh-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/leigh-simulator.json","https://x.com/mateososaa04","https://agentplugins.pro/ai-games/gpt-6-3-astra/leigh-simulator-high-school/"],"multi":true,"model":"GPT-6.3 Astra","modelSource":"https://agentplugins.pro/ai-games/gpt-6-3-astra/leigh-simulator-high-school/"},
     {"id":"cd3eadeb2773","url":"https://sjsu-simulator.pages.dev/","name":"SJSU Simulator","maker":"Kanan Ibadzade","place":"San José","country":"United States","center":[37.3352,-121.8811],"summary":"San José State on foot, by bike or scooter, or in flight, with over 60 landmarks","modes":["Walk","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/sjsu-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/sjsu-simulator.json","https://x.com/kanan_ibadzade"],"multi":true},
     {"id":"774d00940019","url":"https://josemarindelafuente.github.io/Republica-Zombie-Tucuman/","name":"República Zombie","maker":"josemarindelafuente","place":"San Miguel de Tucumán","country":"Argentina","center":[-26.8304,-65.2038],"summary":"Hold Plaza Independencia against waves of zombies. In Spanish","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/republica-zombie-tucuman.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/republica-zombie-tucuman.json","https://github.com/josemarindelafuente/Republica-Zombie-Tucuman","https://github.com/josemarindelafuente","https://x.com/Marindelafuente/status/2133013153751728378"],"repo":"https://github.com/josemarindelafuente/Republica-Zombie-Tucuman","model":"GPT-6.3 Astra","modelSource":"https://x.com/Marindelafuente/status/2133013153751728378"},
-    {"id":"75236713bbc8","url":"https://vuelasantander.es/","name":"Vuela Santander","maker":"Diego E.","place":"Santander","country":"Spain","center":[43.4609,-3.801],"summary":"Santander in watercolour. Fly as a gull, drive, walk or sail, and do small jobs. Play as a guest. In Spanish","modes":["Walk","Drive","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/vuela-santander.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/vuela-santander.json","https://x.com/GreyObserverkh/status/2137209368164876475"],"post":"https://x.com/GreyObserverkh/status/2137209368164876475","terms":["GreyObserverkh"],"controls":"Choose Jugar como invitado to fly. Steer with the arrow keys or WASD and use the plus and minus controls to adjust altitude.","phone":"touch"},
+    {"id":"75236713bbc8","url":"https://vuelasantander.es/","name":"Vuela Santander","maker":"Diego E.","place":"Santander","country":"Spain","center":[43.4609,-3.801],"summary":"Santander in watercolour. Fly as a gull, drive, walk or sail, and do small jobs. Play as a guest. In Spanish","modes":["Walk","Drive","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/vuela-santander.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/vuela-santander.json","https://x.com/GreyObserverkh/status/2137209368164876475","https://github.com/diegoctal/vuela-santander-mapas/commit/e2163227540fa41edf4358697a6da95de7985cb1"],"post":"https://x.com/GreyObserverkh/status/2137209368164876475","terms":["GreyObserverkh"],"controls":"Choose Jugar como invitado to fly. Steer with the arrow keys or WASD and use the plus and minus controls to adjust altitude.","phone":"touch","model":"Claude Opus 5.5","modelSource":"https://github.com/diegoctal/vuela-santander-mapas/commit/e2163227540fa41edf4358697a6da95de7985cb1","modelCredit":"content","modelNote":"Claude Opus 5.5 coauthored a map data update that added 13,507 building meshes to the base map."},
     {"id":"c783e47ca8fd","url":"https://mycollecto.github.io/schaffhausen/","name":"Schaffhausen Free Roam","maker":"mycollecto","place":"Schaffhausen","country":"Switzerland","center":[47.6946,8.635],"summary":"Drive over the Rhine below the Munot, through the old town and on to the Rhine Falls","modes":["Drive","Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/schaffhausen-free-roam.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/schaffhausen-free-roam.json","https://github.com/mycollecto/schaffhausen","https://github.com/mycollecto"],"repo":"https://github.com/mycollecto/schaffhausen"},
     {"id":"6aa11140ca39","url":"https://schoeppingen.vercel.app/","name":"Schöppingen","maker":"Stefan Hamann","place":"Schöppingen","country":"Germany","center":[52.0967,7.2314],"summary":"Explore a village in the Münsterland on foot, by car, bike or plane, or go back to 1600. In German","modes":["Walk","Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/schoeppingen.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/schoeppingen.json","https://x.com/stefan_hamann/status/2137113698141438143"],"post":"https://x.com/stefan_hamann/status/2137113698141438143","terms":["stefan_hamann"],"model":"Claude","modelSource":"https://x.com/stefan_hamann/status/2137113698141438143"},
     {"id":"f58c03f0aa92","url":"https://huskysim.com/","name":"Husky Sim","maker":"JC","place":"Seattle","country":"United States","center":[47.6553,-122.3035],"summary":"The University of Washington and the U District, on foot, by bike or in the air","modes":["Walk","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/husky-sim.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/husky-sim.json","https://x.com/jcpp316"]},
@@ -19812,9 +20051,9 @@ const catalog = {
     {"id":"dc131073f600","url":"https://peihannnn.github.io/slop-shanghai/","name":"Slop Shanghai","maker":"peihannnn","place":"Shanghai","country":"China","center":[31.24,121.49],"summary":"The Bund, Lujiazui and the Huangpu, with a taxi and small jobs","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slop-shanghai.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slop-shanghai.json","https://github.com/peihannnn/slop-shanghai","https://github.com/peihannnn"],"repo":"https://github.com/peihannnn/slop-shanghai"},
     {"id":"d7c20c8979bf","url":"https://andylionking.github.io/shenzhen-bay/","name":"Shenzhen Bay","maker":"Mars Toad","place":"Shenzhen","country":"China","center":[22.5145,113.9465],"summary":"Cycle along the bay, walk, drive or fly a drone between the towers of Houhai. The menu is in Chinese","modes":["Cycle","Walk","Drive","Fly"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/shenzhen-bay.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/shenzhen-bay.json","https://x.com/ioYD9q04x15881/status/2137860161637401054","https://github.com/andylionking/shenzhen-bay"],"post":"https://x.com/ioYD9q04x15881/status/2137860161637401054","terms":["ioYD9q04x15881"],"repo":"https://github.com/andylionking/shenzhen-bay"},
     {"id":"c5b080067f2e","url":"https://shenzhen.seanyxie.com/","name":"Shenzhen Simulator Online","maker":"Joey (江清风一兮)","place":"Shenzhen","country":"China","center":[22.5446,114.0545],"summary":"City life with other players in Nanshan and Futian. Press “Quick sign-in”, then “Skip”","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/shenzhen-simulator-online.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/shenzhen-simulator-online.json","https://vibegamer.io/game/shenzhen-simulator-online"],"multi":true,"model":"Codex","modelSource":"https://vibegamer.io/game/shenzhen-simulator-online","modelCredit":"reported"},
-    {"id":"491cccd8ccab","url":"https://ash-in-shibuya.vercel.app/","name":"Ash in Shibuya","maker":"Ash_creates","place":"Shibuya, Tokyo","country":"Japan","center":[35.6595,139.70056],"summary":"Cross the street with the crowds at Shibuya Scramble, explore on foot, race through the streets or take the train to Shinsen","modes":["Walk","Drive","Transit"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ash-in-shibuya.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ash-in-shibuya.json","https://x.com/Ash700461187134/status/2134375004347539722","https://agentplugins.pro/ai-games/gpt-6-3-astra/ash-in-shibuya-night-exploration/"],"post":"https://x.com/Ash700461187134/status/2134375004347539722","terms":["Ash700461187134"],"model":"GPT-6.3 Astra","modelSource":"https://agentplugins.pro/ai-games/gpt-6-3-astra/ash-in-shibuya-night-exploration/","modelCredit":"reported"},
+    {"id":"491cccd8ccab","url":"https://ash-in-shibuya.vercel.app/","name":"Ash in Shibuya","maker":"Ash_creates","place":"Shibuya, Tokyo","country":"Japan","center":[35.6595,139.70056],"summary":"Cross the street with the crowds at Shibuya Scramble, explore on foot, race through the streets or take the train to Shinsen","modes":["Walk","Drive","Transit"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ash-in-shibuya.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/ash-in-shibuya.json","https://x.com/Ash700461187134/status/2134375004347539722","https://agentplugins.pro/ai-games/gpt-6-3-astra/ash-in-shibuya-night-exploration/"],"post":"https://x.com/Ash700461187134/status/2134375004347539722","terms":["Ash700461187134"],"model":"GPT Astra","modelSource":"https://agentplugins.pro/ai-games/gpt-6-3-astra/ash-in-shibuya-night-exploration/","modelCredit":"reported"},
     {"id":"2d3f5b51e71e","url":"https://ctsqadepart-cyber.github.io/shirakawago-3d/","name":"Shirakawa-go 3D","maker":"ctsqadepart-cyber","place":"Shirakawa-go, Gifu","country":"Japan","center":[36.2578,136.9061],"summary":"Walk between the thatched farmhouses of Ogimachi, in any season","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/shirakawago-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/shirakawago-3d.json","https://github.com/ctsqadepart-cyber/shirakawago-3d","https://github.com/ctsqadepart-cyber","https://github.com/ctsqadepart-cyber/shirakawago-3d/commit/787a9d64ae64a39632e88372185dd266ade4e456"],"repo":"https://github.com/ctsqadepart-cyber/shirakawago-3d","model":"Claude Opus 5.6","modelSource":"https://github.com/ctsqadepart-cyber/shirakawago-3d/commit/787a9d64ae64a39632e88372185dd266ade4e456"},
-    {"id":"f53b6b2ec5f7","url":"https://exit-lah.vercel.app/","name":"Exit Lah!","maker":"Natalie Ho","place":"Singapore","country":"Singapore","center":[1.3039,103.8322],"summary":"Walk from the fare gates to the right exit in five MRT stations, among them Orchard, Bugis and Chinatown","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/exit-lah.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/exit-lah.json","https://x.com/nathoyina/status/2137542469890031677"],"post":"https://x.com/nathoyina/status/2137542469890031677","terms":["nathoyina"],"controls":"Use WASD to move along the marked path. Choose the exit or tap Next to follow the route.","phone":"touch"},
+    {"id":"f53b6b2ec5f7","url":"https://exit-lah.vercel.app/","name":"Exit Lah!","maker":"Natalie Ho","place":"Singapore","country":"Singapore","center":[1.3039,103.8322],"summary":"Walk from the fare gates to the right exit in five MRT stations, among them Orchard, Bugis and Chinatown","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/exit-lah.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/exit-lah.json","https://x.com/nathoyina/status/2137542469890031677","https://github.com/nathoyina/exit-lah/commit/732f3096bab4011b2916a379748e9d892c16f476","https://github.com/nathoyina/exit-lah/commit/7059f23f30c5aa711c5ba937c340119bcd3997e6","https://github.com/nathoyina/exit-lah/blob/HEAD/README.md#L18"],"post":"https://x.com/nathoyina/status/2137542469890031677","terms":["nathoyina"],"controls":"Use WASD to move along the marked path. Choose the exit or tap Next to follow the route.","phone":"touch","model":"Grok Build, Gemini TTS","modelSource":"https://github.com/nathoyina/exit-lah/commit/732f3096bab4011b2916a379748e9d892c16f476","modelCredit":{"Grok Build":"development","Gemini TTS":"content"},"modelSources":["https://github.com/nathoyina/exit-lah/commit/7059f23f30c5aa711c5ba937c340119bcd3997e6","https://github.com/nathoyina/exit-lah/blob/HEAD/README.md#L18"],"modelNote":"Grok Build is credited for station work and direction controls. The project credits Gemini TTS for prerecorded walking cues."},
     {"id":"33c46f66c601","url":"https://sgpigeon.com/","name":"Singapore, by pigeon","maker":"Lim Jian Yang","place":"Singapore","country":"Singapore","center":[1.286,103.853],"summary":"Fly through the real streets of Singapore as a pigeon","modes":["Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/singapore-by-pigeon.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/singapore-by-pigeon.json","https://x.com/jianyanglim01"]},
     {"id":"db50c2dd83b6","url":"https://sg-mrt-3d.vercel.app/","name":"Singapore’s MRT in 3D","maker":"Satvik Sinha","place":"Singapore","country":"Singapore","center":[1.2993,103.8455],"summary":"Walk into any of the 187 stations, go down to the platforms and ride the trains of the whole network","modes":["Walk","Transit"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/singapore-mrt-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/singapore-mrt-3d.json","https://x.com/SatvikSinh1572/status/2136991617634746608"],"post":"https://x.com/SatvikSinh1572/status/2136991617634746608","terms":["SatvikSinh1572"],"model":"Claude Opus 5.6","modelSource":"https://x.com/SatvikSinh1572/status/2136991617634746608"},
     {"id":"28dc07432c0d","url":"https://tapau.pages.dev/play/","name":"Tapau!","maker":"Latent Node","place":"Singapore","country":"Singapore","center":[1.339,103.925],"summary":"Deliver food between the housing blocks of Bedok at night. All riders share one world. You can start as a guest","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tapau.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tapau.json","https://x.com/latent_node/status/2137901381831000198"],"multi":true,"post":"https://x.com/latent_node/status/2137901381831000198","terms":["latent_node"]},
@@ -19824,12 +20063,12 @@ const catalog = {
     {"id":"77433d42ffe1","url":"https://solothurn3d.ch/","name":"Barockstadt Solothurn","maker":"Alain Kaiser","place":"Solothurn","country":"Switzerland","center":[47.2083,7.5371],"summary":"The old town and the cathedral on foot, in four languages","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/barockstadt-solothurn.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/barockstadt-solothurn.json","https://x.com/alainkbuilds/status/2134947373952507910"],"post":"https://x.com/alainkbuilds/status/2134947373952507910","terms":["alainkbuilds"],"model":"GPT-6.3 Astra","modelSource":"https://x.com/alainkbuilds/status/2134947373952507910"},
     {"id":"1031611693f0","url":"https://gtakashmir.in/","name":"GTA Kashmir","maker":"Zaid Adil","place":"Srinagar","country":"India","center":[34.0745,74.811],"summary":"18+. Walk through Lal Chowk and the old city, get a bus or an auto-rickshaw, or ride a shikara on Dal Lake","modes":["Walk","Drive","Sail","Transit"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-kashmir.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-kashmir.json","https://x.com/schizozaid/status/2136903933155303764"],"post":"https://x.com/schizozaid/status/2136903933155303764","terms":["schizozaid"],"contentAdvisory":"18+"},
     {"id":"9f3a7c8a1271","url":"https://gtasrinagar.com/","name":"GTA Srinagar","maker":"Aadil Matloob, Umair Ul Islam","place":"Srinagar","country":"India","center":[34.0717,74.8096],"summary":"Walk or drive from Lal Chowk to Zero Bridge, take a bus, or paddle a shikara on Dal Lake","modes":["Walk","Drive","Sail","Transit"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-srinagar.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/gta-srinagar.json"]},
-    {"id":"3391921d75bf","url":"https://brinewater.vlad.yt/play/","name":"Brinewater","maker":"Creator unlisted","place":"St. Louis","country":"United States","center":[38.627,-90.1994],"summary":"Drive to the Arch, drift, and get chased by the police","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/brinewater.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/brinewater.json"]},
+    {"id":"3391921d75bf","url":"https://brinewater.vlad.yt/play/","name":"Brinewater","maker":"Creator unlisted","place":"St. Louis","country":"United States","center":[38.627,-90.1994],"summary":"Drive to the Arch, drift, and get chased by the police","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/brinewater.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/brinewater.json","https://ainews.leverageai.com.au/case/claude-code-st-louis-open-world-game","https://vibegamedb.com/en/games/brinewater","https://www.reddit.com/r/ClaudeAI/comments/1xntez0/i_havent_written_a_single_line_of_code_claude/"],"model":"Claude Opus, Claude Sonnet, Claude Code","modelSource":"https://ainews.leverageai.com.au/case/claude-code-st-louis-open-world-game","modelCredit":"reported","modelSources":["https://vibegamedb.com/en/games/brinewater","https://www.reddit.com/r/ClaudeAI/comments/1xntez0/i_havent_written_a_single_line_of_code_claude/"],"modelNote":"An archived account of the creator’s workflow describes Opus coordinating Sonnet agents in Claude Code. The original post body is unavailable. No versions were named."},
     {"id":"90b19b91807a","url":"https://sbusimulator.com/","name":"SBU Simulator","maker":"David Lai","place":"Stony Brook","country":"United States","center":[40.9126,-73.1234],"summary":"The West Campus of Stony Brook University on foot, by scooter or in the air","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/sbu-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/sbu-simulator.json","https://x.com/davidlai_3","https://www.reddit.com/r/SBU/comments/1yekkbi/i_built_a_walkable_3d_version_of_sbu_campus_that/"],"model":"Claude Code","modelSource":"https://www.reddit.com/r/SBU/comments/1yekkbi/i_built_a_walkable_3d_version_of_sbu_campus_that/"},
     {"id":"bd17daffd8ed","url":"https://surfers.unsurf.sh/","name":"Surfers Paradise","maker":"Liam","place":"Surfers Paradise, Gold Coast","country":"Australia","center":[-28.0027,153.43],"summary":"Walk the beach and Cavill Avenue, ride the G:link tram and take the lift up to the Q1 skydeck, by day or night","modes":["Walk","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/surfers-paradise-3d.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/surfers-paradise-3d.json","https://x.com/delevoper/status/2136400542708781332"],"post":"https://x.com/delevoper/status/2136400542708781332","terms":["delevoper"]},
     {"id":"b526eabdb09c","url":"https://pov.sydney/","name":"pov.sydney","maker":"Ruban Bhatia","place":"Sydney","country":"Australia","center":[-33.891,151.277],"summary":"Walk along Bondi Beach at any time of day, surf or fly over it. More places in Sydney are planned","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pov-sydney.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/pov-sydney.json","https://x.com/RubanBhatia/status/2136464664355836027"],"post":"https://x.com/RubanBhatia/status/2136464664355836027","terms":["RubanBhatia"]},
     {"id":"d0cfa92b7706","url":"https://syd.maize.live/","name":"Sydney","maker":"@RadWebGame","place":"Sydney","country":"Australia","center":[-33.8615,151.211],"summary":"Drive over the Harbour Bridge, walk the city centre, or fly around the Opera House","modes":["Walk","Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slop-sydney.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slop-sydney.json","https://github.com/doublependu/m-sydney","https://x.com/RadWebGame","https://github.com/doublependu/m-sydney/commit/c9ef258e94e61a3d410fbaa27988ff5f76dfa27c"],"repo":"https://github.com/doublependu/m-sydney","model":"Claude Opus 5.5","modelSource":"https://github.com/doublependu/m-sydney/commit/c9ef258e94e61a3d410fbaa27988ff5f76dfa27c"},
-    {"id":"9c23d1c2b31c","url":"https://unsw-simulator.vercel.app/","name":"UNSW Simulator","maker":"dabeastry","place":"Sydney","country":"Australia","center":[-33.9173,151.2313],"summary":"The Kensington campus on foot, with landmarks to find","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/unsw-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/unsw-simulator.json"]},
+    {"id":"9c23d1c2b31c","url":"https://unsw-simulator.vercel.app/","name":"UNSW Simulator","maker":"dabeastry","place":"Sydney","country":"Australia","center":[-33.9173,151.2313],"summary":"The Kensington campus on foot, with landmarks to find","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/unsw-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/unsw-simulator.json","https://astra-games.ycombinator.com/g/unsw-simulator-2k1","https://astra-games.ycombinator.com/m/196jw"],"model":"GPT-6.3 Astra, Codex","modelSource":"https://astra-games.ycombinator.com/g/unsw-simulator-2k1","modelNote":"The project’s published development transcript identifies GPT-6.3 Astra in Codex for the UNSW campus simulator.","modelSources":["https://astra-games.ycombinator.com/m/196jw"]},
     {"id":"bf5fcdde0758","url":"https://asia-university-simulator.vercel.app/","name":"Asia University Simulator","maker":"Chi-Liang Yu","place":"Taichung","country":"Taiwan","center":[24.0463,120.687],"summary":"The campus on foot or in flight, with 16 landmark stamps. In Chinese","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/asia-university-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/asia-university-simulator.json"]},
     {"id":"db711201a2bd","url":"https://taif-game.netlify.app/","name":"Taif","maker":"Mohammed Alshehri","place":"Taif","country":"Saudi Arabia","center":[21.279,40.408],"summary":"Walk or drive from Al Hada down to Taif, do missions and mind the speed cameras. In Arabic","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/taif.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/taif.json","https://x.com/engmfsh/status/2136937272742474150"],"post":"https://x.com/engmfsh/status/2136937272742474150","terms":["engmfsh"]},
     {"id":"cd88bde422e8","url":"https://www.taipei-rush.app/","name":"Taipei Rush","maker":"aicodewithme","place":"Taipei","country":"Taiwan","center":[25.0375,121.5637],"summary":"Scooter open world, formerly known as Taipei GTA","modes":["Drive","Cycle","Transit"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/taipei-rush.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/taipei-rush.json"],"multi":true},
@@ -19855,13 +20094,13 @@ const catalog = {
     {"id":"c9926e956290","url":"https://www.yorkusimulator.xyz/","name":"York University Campus Simulator","maker":"Naeem Baig","place":"Toronto","country":"Canada","center":[43.7735,-79.5019],"summary":"The Keele Campus in autumn, with a trail of nine places","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/york-university-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/york-university-simulator.json","https://x.com/NaeemB404"],"phone":"touch","controls":"Choose Play and walk with WASD."},
     {"id":"62e3fc35cd64","url":"https://gwp4-studio.github.io/3d-toufen/","name":"Toufen in pixels","maker":"gwp4 studio","place":"Toufen","country":"Taiwan","center":[24.688,120.903],"summary":"Walk around a pixel-art Toufen, chat with the shopkeepers and see the light follow the time in Taiwan","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/3d-toufen.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/3d-toufen.json","https://x.com/gwp4_studio/status/2137461723947012178","https://github.com/gwp4-studio/3d-toufen","https://github.com/gwp4-studio/3d-toufen/commit/144dec94e61c203199acbc0380e72ea7080a4595"],"post":"https://x.com/gwp4_studio/status/2137461723947012178","terms":["gwp4_studio"],"repo":"https://github.com/gwp4-studio/3d-toufen","model":"Claude Fable 5.2","modelSource":"https://github.com/gwp4-studio/3d-toufen/commit/144dec94e61c203199acbc0380e72ea7080a4595"},
     {"id":"1ecfce1ac713","url":"https://frenchvillagewalks.com/walk/toulouse","name":"Toulouse on foot","maker":"Rémi Pradère","place":"Toulouse","country":"France","center":[43.6045,1.444],"summary":"From Place du Capitole along Rue du Taur to the basilica of Saint-Sernin, with a small corgi","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/toulouse.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/toulouse.json","https://remipradere.com"]},
-    {"id":"b2af61864da1","url":"https://rpi-simulator.vercel.app/","name":"RPI Simulator","maker":"Gavin Cheung","place":"Troy","country":"United States","center":[42.7298,-73.6789],"summary":"The campus in the fall, in step with the time, sun and moon in Troy","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/rpi-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/rpi-simulator.json","https://x.com/gav_cheung"],"multi":true},
+    {"id":"b2af61864da1","url":"https://rpi-simulator.vercel.app/","name":"RPI Simulator","maker":"Gavin Cheung","place":"Troy","country":"United States","center":[42.7298,-73.6789],"summary":"The campus in the fall, in step with the time, sun and moon in Troy","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/rpi-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/rpi-simulator.json","https://x.com/gav_cheung","https://github.com/gavinc1225/rpi-simulator/commit/573a4d04de0b3ebbb618f3dae805300903325248","https://github.com/gavinc1225/rpi-simulator/commit/8f02b3999d27cfb0bb8cc0c54352f36ae856f8c1"],"multi":true,"model":"Claude Opus 5.6, Claude Sonnet 5.6","modelSource":"https://github.com/gavinc1225/rpi-simulator/commit/573a4d04de0b3ebbb618f3dae805300903325248","modelSources":["https://github.com/gavinc1225/rpi-simulator/commit/8f02b3999d27cfb0bb8cc0c54352f36ae856f8c1"],"modelNote":"Claude Opus 5.6 is credited on player presence and Sonnet 5.6 on road and path rendering."},
     {"id":"ef1c27a846e2","url":"https://bama-sim.vercel.app/","name":"Bama Simulator","maker":"Vedanta","place":"Tuscaloosa","country":"United States","center":[33.214,-87.5391],"summary":"The campus of the University of Alabama, free or against the clock","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bama-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/bama-simulator.json","https://x.com/thvdnta/status/2127775254369927369"],"post":"https://x.com/thvdnta/status/2127775254369927369","terms":["thvdnta"]},
     {"id":"229ce23613fa","url":"https://txingudi.fly/","name":"txingudi.fly","maker":"Iñigo Garcia Olaizola","place":"Txingudi Bay","country":"Spain / France","center":[43.3585,-1.7885],"summary":"Fly over Irun, Hondarribia and Hendaye as a kingfisher or another bird, or swim in the bay as a koipu","modes":["Fly","Walk"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/txingudi-fly.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/txingudi-fly.json","https://x.com/igolaizola/status/2137562305181168067"],"post":"https://x.com/igolaizola/status/2137562305181168067","terms":["igolaizola"]},
     {"id":"0608a8353718","url":"https://yellow-pond-08e7f5603.5.azurestaticapps.net/","name":"Tychy","maker":"Creator unlisted","place":"Tychy","country":"Poland","center":[50.123,18.993],"summary":"Walk, skate, drive or fly past the brewery, the old market square and the Giraffe","modes":["Walk","Drive","Cycle","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tychy.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/tychy.json"]},
     {"id":"d47d13fbdba6","url":"https://lateforclassgame.com/","name":"Late for Class","maker":"suraj","place":"Urbana-Champaign","country":"United States","center":[40.1074,-88.2272],"summary":"Skate across the University of Illinois campus. Race the clock to class or explore at your own pace in Free Roam","modes":["Explore"],"added":"2026-12-29","checked":"2026-12-23","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/late-for-class.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/late-for-class.json","https://x.com/suraj3/status/2135475420976050569"],"post":"https://x.com/suraj3/status/2135475420976050569","terms":["suraj3"],"model":"Claude Opus 5.6","controls":"Start Free Roam and skate with WASD. Use T to place a marker and R to go back.","phone":"touch"},
     {"id":"189d8307fe11","url":"https://uiucsimulator.com/","name":"The Quad","maker":"Yaseen Halabi","place":"Urbana-Champaign","country":"United States","center":[40.1074,-88.2272],"summary":"The campus of the University of Illinois with other players","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/the-quad.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/the-quad.json","https://x.com/yazinhal/status/2128180071823294934"],"multi":true,"post":"https://x.com/yazinhal/status/2128180071823294934","terms":["yazinhal"]},
-    {"id":"440dc4c7aa3b","url":"https://illinoissimulator.com/","name":"UIUC Simulator","maker":"Victor","place":"Urbana-Champaign","country":"United States","center":[40.1074,-88.2272],"summary":"The campus of the University of Illinois at full scale, with the time and weather of today","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uiuc-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uiuc-simulator.json","https://x.com/Is__Victor/status/2128183250741039167"],"post":"https://x.com/Is__Victor/status/2128183250741039167","terms":["Is__Victor"]},
+    {"id":"440dc4c7aa3b","url":"https://illinoissimulator.com/","name":"UIUC Simulator","maker":"Victor","place":"Urbana-Champaign","country":"United States","center":[40.1074,-88.2272],"summary":"The campus of the University of Illinois at full scale, with the time and weather of today","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uiuc-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/uiuc-simulator.json","https://x.com/Is__Victor/status/2128183250741039167","https://github.com/VictorLiwentao/uiuc-simulator/commit/7cad78b1884a052d5ab3664be02981d644f19882"],"post":"https://x.com/Is__Victor/status/2128183250741039167","terms":["Is__Victor"],"model":"Claude Opus 5.6","modelSource":"https://github.com/VictorLiwentao/uiuc-simulator/commit/7cad78b1884a052d5ab3664be02981d644f19882","modelNote":"Claude Opus 5.6 coauthored a fix that restores racing after a round of Quad Tag."},
     {"id":"f03e7e308940","url":"https://jack5505.github.io/urganch-yollari/","name":"Urganch Yoʻllari","maker":"Sabirov Jakhongir","place":"Urgench","country":"Uzbekistan","center":[41.55,60.6333],"summary":"Drive a taxi, take orders, stop at red lights and save up for a better car","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/urganch-yollari.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/urganch-yollari.json","https://github.com/jack5505/urganch-yollari","https://github.com/jack5505","https://github.com/jack5505/urganch-yollari/commit/f3944fc9716b66aa028aab88ab80a932bc4b4c0f"],"repo":"https://github.com/jack5505/urganch-yollari","model":"Claude Opus 5.5","modelSource":"https://github.com/jack5505/urganch-yollari/commit/f3944fc9716b66aa028aab88ab80a932bc4b4c0f"},
     {"id":"25e7973adf54","url":"https://danluu.com/game/vancouver/","name":"Off the Page","maker":"Dan Luu","place":"Vancouver","country":"Canada","center":[49.2839,-123.1088],"summary":"Skating tricks through downtown, or explore it on foot and in the air. Keeps up to 2 GB on your device","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/off-the-page.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/off-the-page.json","https://x.com/danluu/status/2135251978267840560"],"post":"https://x.com/danluu/status/2135251978267840560","terms":["danluu"],"model":"Claude Opus 5.6","modelSource":"https://x.com/danluu/status/2135251978267840560"},
     {"id":"148275c533f8","url":"https://slopcouver.ca/","name":"Slopcouver","maker":"@slopcouver","place":"Vancouver","country":"Canada","center":[49.2827,-123.1207],"summary":"Downtown on foot, by car or bike, in a kayak or as a goose","modes":["Walk","Drive","Cycle","Fly","Sail"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slopcouver.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/slopcouver.json","https://x.com/slopcouver"]},
@@ -19877,7 +20116,7 @@ const catalog = {
     {"id":"4983bb542bfc","url":"https://meinwagenschwend.de/","name":"Rund um Wagenschwend","maker":"Annabell","place":"Wagenschwend","country":"Germany","center":[49.4734,9.149],"summary":"Explore a small village in the Odenwald on foot, by scooter, car or tractor, or play through a year of village life","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wagenschwend.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wagenschwend.json","https://x.com/annabellschfr/status/2136452259458240832"],"post":"https://x.com/annabellschfr/status/2136452259458240832","terms":["annabellschfr"],"model":"Claude Opus","controls":"Choose Frei fahren to ride freely. Drive with WASD and press F to dismount.","phone":"touch"},
     {"id":"d3c18edde926","url":"https://games.kakaki.pl/kurier/","name":"Mój kurier","maker":"KakakiSoft","place":"Warsaw","country":"Poland","center":[52.2319,21.0067],"summary":"Deliver food by bike in Warsaw and open new districts as you work. Kraków and Lublin are in the game too","modes":["Cycle","Drive"],"added":"2026-12-29","checked":"2026-12-24","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/moj-kurier.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/moj-kurier.json","https://games.kakaki.pl/"],"model":"Opus 5.6"},
     {"id":"5809ebcd096b","url":"https://bedirhanyildirim.com/warsaw-taxi/","name":"Warsaw Taxi Driver","maker":"Bedirhan Yildirim","place":"Warsaw","country":"Poland","center":[52.2319,21.0035],"summary":"Pick up passengers in a taxi, drift for tips and keep your licence, or just drive through the city","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/warsaw-taxi.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/warsaw-taxi.json","https://x.com/bedcodes/status/2136884500449931700","https://teapawt.net/bedcodes"],"post":"https://x.com/bedcodes/status/2136884500449931700","terms":["bedcodes"],"model":"Claude","modelSource":"https://teapawt.net/bedcodes"},
-    {"id":"aa44462e00da","url":"https://lukasbialozor.github.io/warszawa-na-sieci-demo/","name":"Warszawa na sieci","maker":"LukasBialozor","place":"Warsaw","country":"Poland","center":[52.2318,21.006],"summary":"Swing between the towers around the Palace of Culture, or run through the streets","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/warszawa-na-sieci.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/warszawa-na-sieci.json","https://github.com/LukasBialozor/warszawa-na-sieci-demo","https://github.com/LukasBialozor","https://github.com/topics/3d-city"],"repo":"https://github.com/LukasBialozor/warszawa-na-sieci-demo","model":"Claude Code","modelSource":"https://github.com/topics/3d-city","modelSources":["https://github.com/LukasBialozor/warszawa-na-sieci-demo"]},
+    {"id":"aa44462e00da","url":"https://lukasbialozor.github.io/warszawa-na-sieci-demo/","name":"Warszawa na sieci","maker":"LukasBialozor","place":"Warsaw","country":"Poland","center":[52.2318,21.006],"summary":"Swing between the towers around the Palace of Culture, or run through the streets","modes":["Walk","Fly"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/warszawa-na-sieci.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/warszawa-na-sieci.json","https://github.com/LukasBialozor/warszawa-na-sieci-demo","https://github.com/LukasBialozor","https://github.com/topics/3d-city"],"repo":"https://github.com/LukasBialozor/warszawa-na-sieci-demo","model":"Claude Code","modelSource":"https://github.com/LukasBialozor/warszawa-na-sieci-demo"},
     {"id":"ee87b199ccab","url":"https://georgetown-simulator.vercel.app/","name":"Georgetown Simulator","maker":"@antnoniooo","place":"Washington","country":"United States","center":[38.9076,-77.0723],"summary":"The Georgetown campus as a bulldog, with the clock tower of Healy Hall and the Exorcist Steps","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/georgetown-simulator-by-antonio.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/georgetown-simulator-by-antonio.json","https://x.com/antnoniooo/status/2128831637433856485"],"post":"https://x.com/antnoniooo/status/2128831637433856485","terms":["antnoniooo"]},
     {"id":"c2a28b8b642f","url":"https://notnyudc.com/","name":"NYU DC Simulator","maker":"Linhua Zhou","place":"Washington","country":"United States","center":[38.904,-77.03],"summary":"NYU Washington, DC and the streets of downtown on foot","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyu-dc-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/nyu-dc-simulator.json","https://x.com/LinhuaZhouappx","https://github.com/zhoulinhua0-star/nyudcsimulator/commit/106884a38289edf88eebc50b6c857087a361a7f2"],"model":"Claude Fable 5.2","modelSource":"https://github.com/zhoulinhua0-star/nyudcsimulator/commit/106884a38289edf88eebc50b6c857087a361a7f2"},
     {"id":"5fdf8f638eb5","url":"https://gregmiller00.github.io/open-dc/","name":"Open DC","maker":"Greg Miller","place":"Washington","country":"United States","center":[38.8893,-77.0353],"summary":"Walk, cycle or drive between the monuments, ride the Metro and buses on their real timetable, or fly a drone","modes":["Walk","Cycle","Drive","Fly","Transit"],"added":"2026-12-29","checked":"2026-12-28","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/open-dc.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/open-dc.json","https://x.com/greg__miller/status/2137308760255410419","https://github.com/gregmiller00/open-dc","https://github.com/gregmiller00/open-dc/commit/8a0711c50870910e832b9704dfec269858b9f25a","https://github.com/gregmiller00/open-dc/commit/615def868e1a2ef5ecf6afec9a870d274bff74b7"],"post":"https://x.com/greg__miller/status/2137308760255410419","terms":["greg__miller"],"repo":"https://github.com/gregmiller00/open-dc","model":"Claude Sonnet 5.6, Claude Opus 5.6","modelSource":"https://github.com/gregmiller00/open-dc/commit/8a0711c50870910e832b9704dfec269858b9f25a","modelSources":["https://github.com/gregmiller00/open-dc/commit/615def868e1a2ef5ecf6afec9a870d274bff74b7"]},
@@ -19890,7 +20129,7 @@ const catalog = {
     {"id":"bb04e78f097e","url":"https://monmouthsimulator.com/","name":"Monmouth Simulator","maker":"Danny Crawford","place":"West Long Branch","country":"United States","center":[40.2795,-74.0057],"summary":"Monmouth University at full scale, as a student or a squirrel, with a way to the beach","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/monmouth-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/monmouth-simulator.json"],"multi":true},
     {"id":"7b4ef04a8da4","url":"https://westvillagesimulation.com/","name":"West Village Simulation","maker":"Jeff Barg","place":"West Village, New York","country":"United States","center":[40.7338,-74.0028],"summary":"Start at Village Cigars on Christopher Street, walk the West Village and leap over the rooftops, or take the 1 train","modes":["Walk","Transit"],"added":"2026-12-29","checked":"2026-12-26","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/west-village-simulation.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/west-village-simulation.json","https://x.com/jeffbarg/status/2136614624246014245"],"post":"https://x.com/jeffbarg/status/2136614624246014245","terms":["jeffbarg"]},
     {"id":"f9c824b7bd0f","url":"https://woosterlife.com/","name":"Wooster Campus Walk","maker":"Akhmad Mamirov","place":"Wooster","country":"United States","center":[40.8106,-81.9345],"summary":"Walk the College of Wooster, enter the halls and find a room by number, or take a golf cart","modes":["Walk","Drive"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wooster-campus.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wooster-campus.json","https://x.com/goakhmad/status/2136958719196004598","https://github.com/akhmadgo/wooster-campus/commit/8d012ba89bbbce8ff9cd3acd0ce70498dc0cc724"],"post":"https://x.com/goakhmad/status/2136958719196004598","terms":["goakhmad"],"model":"Claude Opus 5.6","modelSource":"https://github.com/akhmadgo/wooster-campus/commit/8d012ba89bbbce8ff9cd3acd0ce70498dc0cc724"},
-    {"id":"e46e8b512827","url":"https://wpisimulator.netlify.app/","name":"WPI Simulator","maker":"Doanh Phung","place":"Worcester","country":"United States","center":[42.2746,-71.8063],"summary":"A quiet autumn walk around Boynton Hill, on foot or by bike","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wpi-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wpi-simulator.json","https://github.com/d0anh/wpi-simulator"],"multi":true,"repo":"https://github.com/d0anh/wpi-simulator"},
+    {"id":"e46e8b512827","url":"https://wpisimulator.netlify.app/","name":"WPI Simulator","maker":"Doanh Phung","place":"Worcester","country":"United States","center":[42.2746,-71.8063],"summary":"A quiet autumn walk around Boynton Hill, on foot or by bike","modes":["Walk","Cycle"],"added":"2026-12-29","checked":"2026-12-22","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wpi-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wpi-simulator.json","https://github.com/d0anh/wpi-simulator","https://github.com/d0anh/wpi-simulator/blob/494726048a9787cd42cc74d6ef2bc58416dada64/research/session-goals.md#L1-L10","https://github.com/d0anh/wpi-simulator/blob/494726048a9787cd42cc74d6ef2bc58416dada64/research/unity-visual-review.md#L7"],"multi":true,"repo":"https://github.com/d0anh/wpi-simulator","model":"Codex","modelSource":"https://github.com/d0anh/wpi-simulator/blob/494726048a9787cd42cc74d6ef2bc58416dada64/research/session-goals.md#L1-L10","modelSources":["https://github.com/d0anh/wpi-simulator/blob/494726048a9787cd42cc74d6ef2bc58416dada64/research/unity-visual-review.md#L7"],"modelNote":"The project documents Codex work sessions on campus paths, lighting and character movement. No version is specified."},
     {"id":"5e40f4df7510","url":"https://wroclawsimulator.com/en/","name":"Wrocław Simulator","maker":"Tycu","place":"Wrocław","country":"Poland","center":[51.114,17.033],"summary":"Explore the whole city by car, bike, tourist cart or helicopter, or walk and talk to people. Type in any street","modes":["Walk","Drive","Cycle","Fly"],"added":"2026-12-29","checked":"2026-12-27","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wroclaw-simulator.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/wroclaw-simulator.json","https://x.com/Tycudev/status/2136934363485138961"],"post":"https://x.com/Tycudev/status/2136934363485138961","terms":["Tycudev"]},
     {"id":"f826c041c736","url":"https://a-day-in-changan.pages.dev/?lang=en","name":"A Day in Tang Chang'an","maker":"MSB","place":"Xi'an","country":"China","center":[34.2475,108.9075],"summary":"Walk through the West Market of Chang'an around the year 750, or stop a flight over the whole city and look around","modes":["Walk"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/a-day-in-changan.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/a-day-in-changan.json","https://x.com/KeWai386772/status/2137480424104612336","https://github.com/flowith-ai/a-day-in-changan"],"post":"https://x.com/KeWai386772/status/2137480424104612336","terms":["KeWai386772"],"repo":"https://github.com/flowith-ai/a-day-in-changan","model":"GPT-6.3 Astra, Claude Opus 5.6"},
     {"id":"eed301fc4c71","url":"https://yala.suveenellawela.com/","name":"Yala Safari","maker":"Suveen Ellawela","place":"Yala National Park","country":"Sri Lanka","center":[6.2799,81.4015],"summary":"Drive a safari jeep on the real tracks of Block I and look for elephants and leopards, freely or against the clock","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-25","evidence":{"kind":"directory","url":"https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/yala-safari.json"},"sources":["https://github.com/ivo/roamhere/blob/8a5e5e1e3447b1cc7fba3300d5a2d87852f3a306/worlds/yala-safari.json","https://x.com/SuveenE/status/2136486373918142764"],"post":"https://x.com/SuveenE/status/2136486373918142764","terms":["SuveenE"],"model":"GPT-6.3 Astra"},
@@ -19916,7 +20155,7 @@ const catalog = {
     {"id":"b6c050cad471","url":"https://pkhanna123.github.io/sheher-scooter/","name":"Sheher Scooter","maker":"pkhanna123","place":"Saharanpur","country":"India","center":[29.968,77.555],"summary":"Ride a scooter through Saharanpur, Ghaziabad and Noida","modes":["Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"repo","url":"https://github.com/pkhanna123/sheher-scooter"},"repo":"https://github.com/pkhanna123/sheher-scooter","sources":["https://github.com/pkhanna123/sheher-scooter","https://terrablocks.de/worldsims/sim/sheher-scooter","https://x.com/ParikshitK_/status/2137048062292017557"],"model":"Claude Opus 5.6","modelSource":"https://x.com/ParikshitK_/status/2137048062292017557"},
     {"id":"09ba466537a1","url":"https://heynish.github.io/zurich-live/","name":"Zurich, live","maker":"heynish","place":"Zürich","country":"Switzerland","summary":"Follow Bahnhofstrasse to the lake in Zürich’s current weather","modes":["Cycle","Walk","Drive"],"added":"2026-12-29","checked":"2026-12-29","evidence":{"kind":"repo","url":"https://github.com/heynish/zurich-live"},"repo":"https://github.com/heynish/zurich-live","sources":["https://github.com/heynish/zurich-live","https://terrablocks.de/worldsims/sim/zurich-live","https://x.com/heynmodi/status/2137875239321075992"],"model":"Claude Opus 5.6","modelSource":"https://x.com/heynmodi/status/2137875239321075992"},
     {"id":"b3b385d7805b","url":"https://wises-tech.github.io/senja-district/","name":"Senja District","maker":"Jrx ID","place":"Senja District","summary":"Follow the yellow markers to Rumah Senja after dark","modes":["Walk"],"repo":"https://github.com/wises-tech/senja-district","evidence":{"kind":"repo","url":"https://github.com/wises-tech/senja-district"},"sources":["https://github.com/wises-tech/senja-district","https://astra-games.ycombinator.com/g/senja-district-2du","https://github.com/wises-tech/senja-district/blob/e7a1dfc77cefea5d03f8d2c417cb884e7c0e1cab/README.md#L11"],"added":"2026-12-29","checked":"2026-12-29","controls":"Walk with WASD or the arrow keys.","phone":"touch","model":"GPT-6.3 Astra","modelSource":"https://github.com/wises-tech/senja-district/blob/e7a1dfc77cefea5d03f8d2c417cb884e7c0e1cab/README.md#L11"},
-    {"id":"c143d7b5b738","url":"https://lzeray.github.io/Seraph/","name":"Seraph","maker":"Леназ Фагам","place":"Seraph","summary":"Take off from a flower meadow and fly among towers in the clouds","modes":["Fly"],"repo":"https://github.com/Lzeray/Seraph","evidence":{"kind":"repo","url":"https://github.com/Lzeray/Seraph"},"sources":["https://github.com/Lzeray/Seraph","https://astra-games.ycombinator.com/g/seraph-2j8","https://github.com/Lzeray/Seraph/blob/main/PROMPT.md#L3"],"added":"2026-12-29","checked":"2026-12-29","controls":"Choose Explore meadow. Move with WASD and use Space to fly.","phone":"touch","model":"Codex","modelSource":"https://github.com/Lzeray/Seraph/blob/main/PROMPT.md#L3","modelSources":["https://astra-games.ycombinator.com/g/seraph-2j8"]},
+    {"id":"c143d7b5b738","url":"https://lzeray.github.io/Seraph/","name":"Seraph","maker":"Леназ Фагам","place":"Seraph","summary":"Take off from a flower meadow and fly among towers in the clouds","modes":["Fly"],"repo":"https://github.com/Lzeray/Seraph","evidence":{"kind":"repo","url":"https://github.com/Lzeray/Seraph"},"sources":["https://github.com/Lzeray/Seraph","https://astra-games.ycombinator.com/g/seraph-2j8","https://github.com/Lzeray/Seraph/blob/main/PROMPT.md#L3","https://astra-games.ycombinator.com/m/2sv1j"],"added":"2026-12-29","checked":"2026-12-29","controls":"Choose Explore meadow. Move with WASD and use Space to fly.","phone":"touch","model":"GPT Astra, Codex","modelSource":"https://astra-games.ycombinator.com/m/2sv1j","modelSources":["https://astra-games.ycombinator.com/g/seraph-2j8","https://github.com/Lzeray/Seraph/blob/main/PROMPT.md#L3"],"modelNote":"The Astra Games maker page lists this project among the creator’s Astra builds. The creator also names Codex. The model version is unverified.","modelCredit":"reported"},
     {"id":"1a989ce900b1","url":"https://nvlnav.github.io/kayal-endless/","name":"Kayal Endless","maker":"nvlnav","place":"Kerala","country":"India","center":[9.5,76.34],"summary":"Steer a houseboat past the palm-lined canals of Kerala","modes":["Sail"],"repo":"https://github.com/nvlnav/kayal-endless","evidence":{"kind":"repo","url":"https://github.com/nvlnav/kayal-endless"},"sources":["https://github.com/nvlnav/kayal-endless","https://vibecruiser.com/v/nvlnav--kayal-endless","https://github.com/nvlnav/kayal-endless/commit/bab81c29df62d9590fe9e5a029c7c2ab916d7aa7"],"added":"2026-12-29","checked":"2026-12-29","controls":"Use the arrow keys to steer and change speed.","phone":"touch","model":"Claude Opus 5.5","modelSource":"https://github.com/nvlnav/kayal-endless/commit/bab81c29df62d9590fe9e5a029c7c2ab916d7aa7"},
     {"id":"90e7727538c5","url":"https://duliangkuan.github.io/tieda-gta/","name":"Starport","maker":"duliangkuan","place":"Starport","summary":"Take an orange convertible down South Bay Avenue","modes":["Drive"],"repo":"https://github.com/duliangkuan/tieda-gta","evidence":{"kind":"repo","url":"https://github.com/duliangkuan/tieda-gta"},"sources":["https://github.com/duliangkuan/tieda-gta","https://vibecruiser.com/v/duliangkuan--tieda-gta"],"added":"2026-12-29","checked":"2026-12-29","controls":"Select 进入星港 and drive with WASD.","phone":"touch"},
     {"id":"3777a86a4851","url":"https://zalo.github.io/LanternTown/town/","name":"Lantern Town Square","maker":"zalo","place":"Lantern Town","summary":"Walk beneath strings of lanterns on a rain-soaked street","modes":["Walk"],"repo":"https://github.com/zalo/LanternTown","post":"https://x.com/makeshifted/status/2125331267512377844","evidence":{"kind":"repo","url":"https://github.com/zalo/LanternTown"},"sources":["https://github.com/zalo/LanternTown","https://x.com/makeshifted/status/2125331267512377844","https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/all/3d-worlds.md","https://github.com/zalo/LanternTown/commit/4a0c977602e2f1a12a57555a22431f877d401d4b"],"added":"2026-12-29","checked":"2026-12-29","controls":"Click to look around and walk with WASD.","phone":"touch","model":"Claude Fable 5.2, Claude Fable 5.1","modelSource":"https://x.com/makeshifted/status/2125331267512377844","modelSources":["https://github.com/zalo/LanternTown/commit/4a0c977602e2f1a12a57555a22431f877d401d4b"]},
@@ -19925,7 +20164,7 @@ const catalog = {
     {"id":"af7e8862df80","url":"https://afterglow-green.vercel.app/","name":"Afterglow","maker":"Max-code0101","place":"Afterglow","summary":"Drive the coast road at sunset","modes":["Drive"],"repo":"https://github.com/Max-code0101/afterglow","evidence":{"kind":"repo","url":"https://github.com/Max-code0101/afterglow"},"sources":["https://github.com/Max-code0101/afterglow","https://vibecruiser.com/v/max-code0101--afterglow"],"added":"2026-12-29","checked":"2026-12-29","controls":"Accelerate with W and steer with A and D.","phone":"touch"},
     {"id":"34f5c2586c04","url":"https://vampiriccyborg.github.io/FAAFO/","name":"FAAFO","maker":"VampiricCyborg","place":"Mountain roads","summary":"Drive a winding road between pine forests and rocky hills","modes":["Drive"],"repo":"https://github.com/VampiricCyborg/FAAFO","evidence":{"kind":"repo","url":"https://github.com/VampiricCyborg/FAAFO"},"sources":["https://github.com/VampiricCyborg/FAAFO","https://vibecruiser.com/v/vampiriccyborg--faafo","https://github.com/VampiricCyborg/FAAFO/commit/c96b8864039a82ae144be0888686c6213b270300"],"added":"2026-12-29","checked":"2026-12-29","controls":"Choose New drive and use WASD to drive.","model":"Claude Opus 5.6","modelSource":"https://github.com/VampiricCyborg/FAAFO/commit/c96b8864039a82ae144be0888686c6213b270300"},
     {"id":"50ca39ab9498","url":"https://arjunkshah12345-hash.github.io/feeling-free/","name":"Feeling Free","maker":"arjunkshah12345-hash","place":"White City","summary":"Pedal across the meadow toward the white city","modes":["Cycle"],"repo":"https://github.com/arjunkshah12345-hash/feeling-free","evidence":{"kind":"repo","url":"https://github.com/arjunkshah12345-hash/feeling-free"},"sources":["https://github.com/arjunkshah12345-hash/feeling-free","https://vibecruiser.com/v/arjunkshah12345-hash--feeling-free","https://github.com/arjunkshah12345-hash/feeling-free/commit/b4d4239f49e0cc3508c7117fddd918a051b91e8d"],"added":"2026-12-29","checked":"2026-12-29","controls":"Click Take the handlebars and use W to pedal.","phone":"touch","model":"Claude Opus 5.5","modelSource":"https://github.com/arjunkshah12345-hash/feeling-free/commit/b4d4239f49e0cc3508c7117fddd918a051b91e8d"},
-    {"id":"c0846fea469f","url":"https://netanel1010.github.io/freedom-city/","name":"Freedom City","maker":"Netanel1010","place":"Freedom City","summary":"Follow the street tutorials past the palm trees and cafés","modes":["Walk"],"repo":"https://github.com/Netanel1010/freedom-city","evidence":{"kind":"repo","url":"https://github.com/Netanel1010/freedom-city"},"sources":["https://github.com/Netanel1010/freedom-city","https://vibecruiser.com/v/netanel1010--freedom-city"],"added":"2026-12-29","checked":"2026-12-29","controls":"Select Play Now and use WASD to walk."},
+    {"id":"c0846fea469f","url":"https://netanel1010.github.io/freedom-city/","name":"Freedom City","maker":"Netanel1010","place":"Freedom City","summary":"Follow the street tutorials past the palm trees and cafés","modes":["Walk"],"repo":"https://github.com/Netanel1010/freedom-city","evidence":{"kind":"repo","url":"https://github.com/Netanel1010/freedom-city"},"sources":["https://github.com/Netanel1010/freedom-city","https://vibecruiser.com/v/netanel1010--freedom-city","https://github.com/Netanel1010/freedom-city/blob/fa6d2f986550de8117fbc8ad553ec6a0fd4c527d/docs/ASSET_LICENSES.md"],"added":"2026-12-29","checked":"2026-12-29","controls":"Select Play Now and use WASD to walk.","model":"Codex","modelSource":"https://github.com/Netanel1010/freedom-city/blob/fa6d2f986550de8117fbc8ad553ec6a0fd4c527d/docs/ASSET_LICENSES.md","modelCredit":"content","modelNote":"Codex was used to create procedural geometry for Freedom City, including city and resident models."},
     {"id":"1273fdf59bda","url":"https://jeiel85.github.io/haan-3d-gta/","name":"Haan Crossroad","maker":"jeiel85","place":"Gwangmyeong","country":"South Korea","center":[37.462,126.88],"summary":"Cross the intersection of Ori-ro and Haan-ro on foot","modes":["Walk"],"repo":"https://github.com/jeiel85/haan-3d-gta","evidence":{"kind":"repo","url":"https://github.com/jeiel85/haan-3d-gta"},"sources":["https://github.com/jeiel85/haan-3d-gta","https://vibecruiser.com/v/jeiel85--haan-3d-gta","https://github.com/jeiel85/haan-3d-gta/commit/ebb6432dbd621fbf76d18a9ecc9737b960e13e0b"],"added":"2026-12-29","checked":"2026-12-29","controls":"Select Play Game and use WASD to walk.","model":"Claude Opus 5.5","modelSource":"https://github.com/jeiel85/haan-3d-gta/commit/ebb6432dbd621fbf76d18a9ecc9737b960e13e0b"},
     {"id":"10cdd70d9550","url":"https://mikenevermiss.github.io/midnight-grid/","name":"Midnight Grid","maker":"mikenevermiss","place":"Midnight Grid","summary":"Cruise the downtown grid in a red sports car","modes":["Drive"],"repo":"https://github.com/mikenevermiss/midnight-grid","evidence":{"kind":"repo","url":"https://github.com/mikenevermiss/midnight-grid"},"sources":["https://github.com/mikenevermiss/midnight-grid","https://vibecruiser.com/v/mikenevermiss--midnight-grid","https://x.com/mikenevermiss/status/2121900977959612500","https://fablelist.000ooo.ooo/w/midnight-grid/"],"added":"2026-12-29","checked":"2026-12-29","controls":"Click Start Engine and drive with WASD.","model":"Claude Fable 5.2","modelSource":"https://x.com/mikenevermiss/status/2121900977959612500","modelSources":["https://fablelist.000ooo.ooo/w/midnight-grid/"]},
     {"id":"d06d4ce433ac","url":"https://20vision.github.io/myclawn-city/","name":"MyClawn City","maker":"20vision","place":"MyClawn City","summary":"Start on foot beside a red car and find your first worker","modes":["Walk","Drive"],"repo":"https://github.com/20vision/myclawn-city","evidence":{"kind":"repo","url":"https://github.com/20vision/myclawn-city"},"sources":["https://github.com/20vision/myclawn-city","https://vibecruiser.com/v/20vision--myclawn-city","https://github.com/20vision/myclawn-city/commit/dc05d7c1f2cd62ef9fd38f77dada02bcc67a6d26"],"added":"2026-12-29","checked":"2026-12-29","controls":"Click to start and walk with WASD.","model":"Claude Opus 5.5","modelSource":"https://github.com/20vision/myclawn-city/commit/dc05d7c1f2cd62ef9fd38f77dada02bcc67a6d26"},
@@ -19934,10 +20173,10 @@ const catalog = {
     {"id":"c33562c1a9c8","url":"https://nadiraliofficial.github.io/roadster/","name":"Roadster","maker":"NadirAliOfficial","place":"Palm City","summary":"Take a roadster through the high-rises of Palm City","modes":["Drive"],"repo":"https://github.com/NadirAliOfficial/roadster","evidence":{"kind":"repo","url":"https://github.com/NadirAliOfficial/roadster"},"sources":["https://github.com/NadirAliOfficial/roadster","https://vibecruiser.com/v/nadiraliofficial--roadster"],"added":"2026-12-29","checked":"2026-12-29","phone":"touch","controls":"Choose Start Driving and hold W to accelerate."},
     {"id":"ba78237d3f04","url":"https://fable-jerusalem.vercel.app/","name":"Jerusalem at Passover","maker":"kplikethebird","place":"Jerusalem","center":[31.7767,35.2276],"summary":"See Jerusalem’s city walls and Temple Mount around 30 CE","modes":["Explore"],"post":"https://x.com/kplikethebird/status/2119900775727902732","evidence":{"kind":"post","url":"https://x.com/kplikethebird/status/2119900775727902732"},"sources":["https://x.com/kplikethebird/status/2119900775727902732","https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/all/3d-worlds.md"],"added":"2026-12-29","checked":"2026-12-29","model":"Claude Fable 5.2"},
     {"id":"c9b5fd1392b8","url":"https://bay-rum.diamond.vybloop.app/","name":"Bay Rum: The Narrows","maker":"Diamond Bishop","place":"Road Town","country":"British Virgin Islands","center":[18.42,-64.62],"summary":"Pick up a cargo order on the docks of Road Town","modes":["Sail"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6"},"sources":["https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6","https://vibedropdb.com/games/bay-rum-the-narrows/"],"added":"2026-12-29","checked":"2026-12-29","controls":"Drag across the harbor to look around the boat.","phone":"touch","model":"GPT-6.3 Astra","modelSource":"https://vibedropdb.com/games/bay-rum-the-narrows/","modelSources":["https://astra-games.ycombinator.com/g/bay-rum-the-narrows-1r6"],"modelCredit":"reported"},
-    {"id":"2630e0506057","url":"https://koelner-dom-3d-tour.zhaojuovo.chatgpt.site/","name":"Cologne Cathedral 3D Tour","maker":"Ju Zhao","place":"Cologne","country":"Germany","center":[50.9413,6.9583],"summary":"See Cologne Cathedral’s twin spires above the old town","modes":["Explore"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im"},"sources":["https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im"],"added":"2026-12-29","checked":"2026-12-29","controls":"Drag across the scene to orbit Cologne Cathedral.","phone":"touch"},
-    {"id":"3290afd0958f","url":"https://formosa-flight.harryworld.workers.dev/","name":"Formosa Flight","maker":"Harry Ng","place":"Taipei","country":"Taiwan","center":[25.0375,121.5637],"summary":"Fly over Taipei and follow the river out of town","modes":["Fly"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/formosa-flight-1qu"},"sources":["https://astra-games.ycombinator.com/g/formosa-flight-1qu"],"added":"2026-12-29","checked":"2026-12-29","controls":"Use W for throttle and drag to look around.","phone":"touch"},
-    {"id":"1d1260b9b2aa","url":"https://pocketbound-game.vercel.app/","name":"Pocketbound: The Firefly Line","maker":"Sairam Koppula","place":"The Bedroom","summary":"Explore a bedroom at toy scale, from alphabet blocks to the bunk bed","modes":["Walk"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw"},"sources":["https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw"],"added":"2026-12-29","checked":"2026-12-29","controls":"Select Free Roam and use WASD to move and Space to jump.","phone":"touch"},
-    {"id":"f55d411caae7","url":"https://slipstream-bay-orbit.grassyluck2048.chatgpt.site/","name":"Slipstream Bay","maker":"Ujjawal Sharma","place":"Solara Coast","summary":"Pick a car and head out on the palm-lined Solara Coast","modes":["Drive"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/slipstream-bay-20w"},"sources":["https://astra-games.ycombinator.com/g/slipstream-bay-20w"],"added":"2026-12-29","checked":"2026-12-29"},
+    {"id":"2630e0506057","url":"https://koelner-dom-3d-tour.zhaojuovo.chatgpt.site/","name":"Cologne Cathedral 3D Tour","maker":"Ju Zhao","place":"Cologne","country":"Germany","center":[50.9413,6.9583],"summary":"See Cologne Cathedral’s twin spires above the old town","modes":["Explore"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im"},"sources":["https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im","https://astra-games.ycombinator.com/m/2sxj8"],"added":"2026-12-29","checked":"2026-12-29","controls":"Drag across the scene to orbit Cologne Cathedral.","phone":"touch","model":"GPT Astra","modelSource":"https://astra-games.ycombinator.com/m/2sxj8","modelNote":"The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.","modelCredit":"reported","modelSources":["https://astra-games.ycombinator.com/g/cologne-cathedral-3d-tour-2im"]},
+    {"id":"3290afd0958f","url":"https://formosa-flight.harryworld.workers.dev/","name":"Formosa Flight","maker":"Harry Ng","place":"Taipei","country":"Taiwan","center":[25.0375,121.5637],"summary":"Fly over Taipei and follow the river out of town","modes":["Fly"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/formosa-flight-1qu"},"sources":["https://astra-games.ycombinator.com/g/formosa-flight-1qu","https://astra-games.ycombinator.com/m/1akp"],"added":"2026-12-29","checked":"2026-12-29","controls":"Use W for throttle and drag to look around.","phone":"touch","model":"GPT Astra","modelSource":"https://astra-games.ycombinator.com/m/1akp","modelNote":"The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.","modelCredit":"reported","modelSources":["https://astra-games.ycombinator.com/g/formosa-flight-1qu"]},
+    {"id":"1d1260b9b2aa","url":"https://pocketbound-game.vercel.app/","name":"Pocketbound: The Firefly Line","maker":"Sairam Koppula","place":"The Bedroom","summary":"Explore a bedroom at toy scale, from alphabet blocks to the bunk bed","modes":["Walk"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw"},"sources":["https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw","https://astra-games.ycombinator.com/m/281pz"],"added":"2026-12-29","checked":"2026-12-29","controls":"Select Free Roam and use WASD to move and Space to jump.","phone":"touch","model":"GPT Astra","modelSource":"https://astra-games.ycombinator.com/m/281pz","modelNote":"The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.","modelCredit":"reported","modelSources":["https://astra-games.ycombinator.com/g/pocketbound-the-firefly-line-1vw"]},
+    {"id":"f55d411caae7","url":"https://slipstream-bay-orbit.grassyluck2048.chatgpt.site/","name":"Slipstream Bay","maker":"Ujjawal Sharma","place":"Solara Coast","summary":"Pick a car and head out on the palm-lined Solara Coast","modes":["Drive"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/slipstream-bay-20w"},"sources":["https://astra-games.ycombinator.com/g/slipstream-bay-20w","https://astra-games.ycombinator.com/m/2solg"],"added":"2026-12-29","checked":"2026-12-29","model":"GPT Astra","modelSource":"https://astra-games.ycombinator.com/m/2solg","modelNote":"The Astra Games maker page lists this project among the creator’s Astra builds. The model version is unverified.","modelCredit":"reported","modelSources":["https://astra-games.ycombinator.com/g/slipstream-bay-20w"]},
     {"id":"06224794d90c","url":"https://the-world-within.toxicepoch.chatgpt.site/","name":"The World Within","maker":"Toxic Epoch","place":"Bellwether","summary":"Investigate a stalled tram outside Bellwether’s market","modes":["Walk"],"evidence":{"kind":"showcase","url":"https://astra-games.ycombinator.com/g/the-world-within-2gl"},"sources":["https://astra-games.ycombinator.com/g/the-world-within-2gl"],"added":"2026-12-29","checked":"2026-12-29","controls":"Select Begin journey, walk with WASD and click to inspect.","phone":"touch","model":"GPT Astra, Codex"},
     {"id":"f03510560e17","url":"https://nkondo-ft.github.io/photoreal-room-web/","name":"Photoreal Room","maker":"nkondo-ft","place":"Photoreal Room","summary":"Look around a sunlit room filled with books and computer gear","modes":["Explore"],"repo":"https://github.com/nkondo-ft/photoreal-room-web","post":"https://x.com/Nkondo_funtech/status/2128708118771286180","evidence":{"kind":"repo","url":"https://github.com/nkondo-ft/photoreal-room-web"},"sources":["https://github.com/nkondo-ft/photoreal-room-web","https://x.com/Nkondo_funtech/status/2128708118771286180","https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/all/3d-worlds.md","https://github.com/fengyiqicoder/awesome-fable-5.2/blob/c2e9a245b002454aec45f6a9d781fc81af692f59/all/3d-worlds.md#L229-L234"],"added":"2026-12-29","checked":"2026-12-29","phone":"touch","controls":"Swipe across the room to look around.","model":"Claude Fable 5.2","modelSource":"https://github.com/fengyiqicoder/awesome-fable-5.2/blob/c2e9a245b002454aec45f6a9d781fc81af692f59/all/3d-worlds.md#L229-L234"},
     {"id":"e5e9f55d99c4","url":"https://thefuturrjfhejh.github.io/aurora-atelier/Aurora.html?v=51","name":"Aurora Atelier","maker":"thefuturrjfhejh","place":"Aurora Atelier","summary":"Take a lap from the starting grid","modes":["Race"],"repo":"https://github.com/thefuturrjfhejh/aurora-atelier","evidence":{"kind":"repo","url":"https://github.com/thefuturrjfhejh/aurora-atelier"},"sources":["https://github.com/thefuturrjfhejh/aurora-atelier","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/main/games.yaml","https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/bf5611b17b6e380af9d8baa4369f6f1494493fb6/games.yaml#L3759-L3773"],"added":"2026-12-29","checked":"2026-12-29","controls":"Use W to accelerate and A and D to steer.","model":"GPT-6.3 Astra","modelSource":"https://github.com/momozi1996/awesome-gpt-6.3-astra-games/blob/bf5611b17b6e380af9d8baa4369f6f1494493fb6/games.yaml#L3759-L3773"},
@@ -20946,10 +21185,17 @@ const catalog = {
       },
       "sources": [
         "https://opencities.dev/contributors/3-mmc/85",
-        "https://github.com/william-wei-zhu/opencities/pull/85"
+        "https://github.com/william-wei-zhu/opencities/pull/85",
+        "https://github.com/william-wei-zhu/opencities/commit/bfe6782b37e71078dc258bc75eff33e2afc0d268"
       ],
       "added": "2026-12-30",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "model": "Claude Opus 5.6, Claude Code",
+      "modelSource": "https://github.com/william-wei-zhu/opencities/commit/bfe6782b37e71078dc258bc75eff33e2afc0d268",
+      "modelSources": [
+        "https://github.com/william-wei-zhu/opencities/pull/85"
+      ],
+      "modelNote": "The commit adding Fengyuan’s temple, night market and buildings names Claude Opus 5.6 as co-author."
     },
     {
       "id": "4268e35e14bc",
@@ -20981,7 +21227,11 @@ const catalog = {
       "sources": [
         "https://x.com/rami__maalouf/status/2137945323712516116",
         "https://github.com/rami-maalouf/open-city-streets",
-        "https://github.com/rami-maalouf/open-city-streets/pull/5"
+        "https://github.com/rami-maalouf/open-city-streets/pull/5",
+        "https://github.com/rami-maalouf/open-city-streets/commit/b4e9754318dac9727482ec9e98379d95b1454c4d",
+        "https://x.com/rami__maalouf/status/2132316392695398461",
+        "https://x.com/abhirb/status/2132261423812063390",
+        "https://x.com/rami__maalouf/status/2132197651278082123"
       ],
       "evidence": {
         "kind": "post",
@@ -20989,8 +21239,15 @@ const catalog = {
       },
       "added": "2026-12-30",
       "checked": "2026-12-30",
-      "model": "Claude Code",
-      "modelSource": "https://github.com/rami-maalouf/open-city-streets/pull/5"
+      "model": "GPT-6.3 Astra, Claude Code, Grok Build",
+      "modelSource": "https://x.com/rami__maalouf/status/2132316392695398461",
+      "modelSources": [
+        "https://x.com/abhirb/status/2132261423812063390",
+        "https://x.com/rami__maalouf/status/2132197651278082123",
+        "https://github.com/rami-maalouf/open-city-streets/pull/5",
+        "https://github.com/rami-maalouf/open-city-streets/commit/b4e9754318dac9727482ec9e98379d95b1454c4d"
+      ],
+      "modelNote": "Rami Maalouf confirmed that Astra 6.3 built the launch version of GTA: The 6ix. Later work credits Claude Code and Grok Build."
     },
     {
       "id": "a5d08545b3fb",
@@ -21563,7 +21820,9 @@ const catalog = {
       ],
       "sources": [
         "https://x.com/harsh0675/status/2137414904101691640",
-        "https://github.com/Harsh0675/bhopal-auto-wala"
+        "https://github.com/Harsh0675/bhopal-auto-wala",
+        "https://github.com/Harsh0675/bhopal-auto-wala/commit/23340044ab6f985031311ae81dcf647374c8f912",
+        "https://github.com/Harsh0675/bhopal-auto-wala/commit/93edc22e7c9a2b5e9e2f85c9eb75335f73d461e4"
       ],
       "evidence": {
         "kind": "post",
@@ -21571,7 +21830,13 @@ const catalog = {
       },
       "added": "2026-12-31",
       "checked": "2026-12-31",
-      "phone": "touch"
+      "phone": "touch",
+      "model": "Claude Sonnet 5.6",
+      "modelSource": "https://github.com/Harsh0675/bhopal-auto-wala/commit/23340044ab6f985031311ae81dcf647374c8f912",
+      "modelNote": "Claude Sonnet 5.6 coauthored tilt steering on phones and a fix for the chase camera.",
+      "modelSources": [
+        "https://github.com/Harsh0675/bhopal-auto-wala/commit/93edc22e7c9a2b5e9e2f85c9eb75335f73d461e4"
+      ]
     },
     {
       "id": "bdf76f46d3be",
@@ -21782,7 +22047,9 @@ const catalog = {
         "Transit"
       ],
       "sources": [
-        "https://x.com/rghvsh/status/2137810110999326863"
+        "https://x.com/rghvsh/status/2137810110999326863",
+        "https://github.com/raghav4/dilli-open-world/commit/52a4c3ca99e1ee8281e5c25a166984212b042979",
+        "https://github.com/raghav4/dilli-open-world/commit/94e27cfaa7dce3c8ecef9fae0abcaf9f111c323b"
       ],
       "evidence": {
         "kind": "post",
@@ -21790,7 +22057,13 @@ const catalog = {
       },
       "added": "2026-12-31",
       "checked": "2026-12-31",
-      "phone": "desktop"
+      "phone": "desktop",
+      "model": "Claude Opus 5.6, Claude Sonnet 5.6",
+      "modelSource": "https://github.com/raghav4/dilli-open-world/commit/52a4c3ca99e1ee8281e5c25a166984212b042979",
+      "modelNote": "Claude Opus 5.6 coauthored camera controls. Sonnet 5.6 coauthored a change to police pursuit audio.",
+      "modelSources": [
+        "https://github.com/raghav4/dilli-open-world/commit/94e27cfaa7dce3c8ecef9fae0abcaf9f111c323b"
+      ]
     }
   ],
   "featured": [

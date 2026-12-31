@@ -87,6 +87,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/model-review-e0c4cf3": false,
       "release/direct-264-5a2d13f": false,
       "release/five-confirmed-credits-dd7b48d": false,
       "release/model-credits-0a33587": false,

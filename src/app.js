@@ -498,12 +498,13 @@ function detail(w) {
         w.phone
       ] || "Unreported",
     ],
-    [w.modelCredit === "content" ? "Content only" : w.modelCredit === "reported" ? "Reported by a third party" :
-      WorldModels.label(w) ? "Built with" : "Development notes", w.model],
+    typeof w.modelCredit === "object" && w.modelCredit
+      ? ["Models and tools", WorldModels.label(w)]
+      : [w.modelCredit === "content" ? "Content only" : w.modelCredit === "reported" ? "Reported by a third party" :
+        WorldModels.label(w) ? "Built with" : "Development notes", w.model],
     ...(w.modelNote ? [["Contribution", w.modelNote]] : []),
-    ...WorldModels.inferred(w).map(key => ["Model filter", key === "gpt"
-      ? "Codex is grouped under GPT. The model was not specified."
-      : "Claude Code is grouped under Claude. The model was not specified."]),
+    ...WorldModels.inferred(w).map(key => ["Model filter",
+      WorldModels.tool(w, key) + " is grouped under " + WorldModels.filters.find(f => f.key === key).label + ". The model was not specified."]),
   ];
   const hasCover = !!TourArt.path(w,featured);
   openPanel(`${hasCover ? `<div class="cover">${artwork(w)}</div>` : ""}<div class="body ${hasCover ? "" : "noPic"}"><h2 id="panelTitle">${esc(w.name)}</h2><p class="by">${esc(w.maker || "Creator unconfirmed")}</p>

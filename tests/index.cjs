@@ -1020,6 +1020,9 @@ for (const w of worlds) {
   assert.equal(/The model was not specified/.test(page), !!models.inferred(w).length, w.name);
   if (models.label(w)) assert(page.includes(models.source(w).replaceAll("&", "&amp;")), w.name);
   if (w.modelCredit==="content") assert(page.includes("Content only") && page.includes(w.modelNote),w.name);
+  if (w.model === "Grok Build") assert(page.includes("Grok Build is grouped under Grok"), w.name);
+  if (w.model === "ChatGPT") assert(page.includes("ChatGPT is grouped under GPT") && !page.includes("Codex is grouped"), w.name);
+  if (w.modelCredit && typeof w.modelCredit === "object") assert(page.includes(models.label(w)), w.name);
   if (w.modelCredit==="reported") assert(page.includes("Reported by a third party"),w.name);
   assert.equal(page.includes(`data-live="${w.id}"`), enabled.some((game) => game.id === w.id));
   if (w.license) assert(page.includes(w.license.url) && page.includes(w.license.spdx + " license"));
