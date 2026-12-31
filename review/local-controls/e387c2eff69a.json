@@ -1,0 +1,40 @@
+{
+  "id": "e387c2eff69a",
+  "url": "https://rishabhjaiz.github.io/indiranagar-on-a-yulu/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "8db63139aadfa3ac4a02103d8b9cbfa3d2443f21335d768943934c4fc72b1b0f",
+  "creator": "https://github.com/rishabhjaiz/indiranagar-on-a-yulu",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1860,
+    "inputMs": 25102,
+    "ms": 27086,
+    "before": "4e78dc3bd62e3ad62da2743f147527053cf7d616c477a9eccb06f62e7d455975",
+    "after": "e251dd3de72459bb1d80ec124dd437f6648668a396f91ecbb22f02a03d4f5ad1",
+    "action": "Hold W on 2nd Main Road.",
+    "result": "The scooter accelerated from 0 to 18 km/h alongside Defence Colony Park.",
+    "controls": "Hold W to ride, use A and D to steer and S to brake.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1812,
+    "inputMs": 24492,
+    "ms": 25687,
+    "before": "bdc7e5023c3e8e9c2180d7e53227de17390c3ee82388661264238697ac13a6f8",
+    "after": "b1a295a29058b852f7e8bc7da1d655f4c8ae97d4db3ceb04fc954bcb6ec6a07a",
+    "action": "Swipe left on the right side of 2nd Main Road.",
+    "result": "The view pivoted from behind the rider to the side, facing the park entrance.",
+    "controls": "Hold Ride and steer with the left control. Swipe to look around and tap Brake to stop.",
+    "directOnly": true
+  }
+}

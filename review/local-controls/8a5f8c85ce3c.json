@@ -1,0 +1,40 @@
+{
+  "id": "8a5f8c85ce3c",
+  "url": "https://mumbai-auto.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "c478bad55e120bafe0f03e704b00bff28cd594176543cbf233cc0e0f0159bd15",
+  "creator": "https://x.com/nirmalp07/status/2136190854264205633",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1986,
+    "inputMs": 15172,
+    "ms": 17146,
+    "before": "b9b3acb0b28d556ab7c5745933f636c63903d4dbe7cf5dd97a8155933cd5883b",
+    "after": "e09b2b34624f466f624acf429923ebc88fde9bb217781fba2b77e9a976f2a5bc",
+    "action": "Press W, choose Bandra Fort, then hold W on the street.",
+    "result": "The rickshaw accelerated from rest to 15 km/h and closed to 20 meters from Ayesha.",
+    "controls": "Press W to start. Pick a destination, hold W to go and use A and D to steer.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1947,
+    "inputMs": 14167,
+    "ms": 16637,
+    "before": "4620aaf236364c215f6f3e07db89d9aa448cae2810c5c51218b0f5f7dc8ecc40",
+    "after": "f61cdaa0d71bb7eb27e366cd69278d29677ee0c7f602764f91578cf8c25dab07",
+    "action": "Tap to start, choose Bandra Fort and hold Go.",
+    "result": "The rickshaw accelerated from 0 to 20 km/h and the pickup distance fell to 15 meters.",
+    "controls": "Tap to start and pick a destination. Hold Go, use the left control to steer and tap Brake to stop.",
+    "directOnly": true
+  }
+}

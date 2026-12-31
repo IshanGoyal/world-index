@@ -1,0 +1,40 @@
+{
+  "id": "2bbf1ff0e0e6",
+  "url": "https://purdueafterrain.com/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "28a84654a9aa22b849a8a735b3b751734b10decca8d49299847bb2b778342fdb",
+  "creator": "https://x.com/wnsduq67/status/2128293459966447739",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1693,
+    "inputMs": 13065,
+    "ms": 15047,
+    "before": "14cb845d782a4006f54203595908f598de11426c8aa0fba1149cba17ff851c54",
+    "after": "73f73e3d547fd1ce3fa8fcb318d910f385bded7117514d4c39641ce06aab736d",
+    "action": "Select Explore campus and hold W toward the fountain.",
+    "result": "The student crossed from Engineering Mall to Engineering Fountain and the landmark information opened.",
+    "controls": "Select Explore campus. Use WASD to walk and M to open the map.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1572,
+    "inputMs": 17392,
+    "ms": 19046,
+    "before": "9cfec73e24e72d0e8aab0dcfed32994c73957777be9e1e7c0833b77b19e4ea65",
+    "after": "a653359ea79afdbc2fdfc3155d8f0914c1d29bb00cd2ff393ea21b15b6421688",
+    "action": "Tap Explore campus and swipe left on the right side of the lawn.",
+    "result": "The fountain moved to the right edge as the red trail and trees came into view.",
+    "controls": "Choose Explore campus. Move with the left stick and swipe on the right to look around. Tap Jump to leap.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "e85349608f5d",
+  "url": "https://beit-romano-teder.pages.dev/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "5aaa667d1c89ef7176c968b3cc54ecca8f524b8a9644c1cf56ae4f1e1a4d15bd",
+  "creator": "https://github.com/joroizin/beit-romano-teder",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1901,
+    "inputMs": 43145,
+    "ms": 45121,
+    "before": "56ec9aefff24c12d023b40f60654ce56a4dbf6689669832c04f6759fa1f3f13c",
+    "after": "69be09ae66fec4cbf138e527cb5bb26b566e2938307e7cef9b6557955ec02855",
+    "action": "Click to walk in and hold W in the gate passage.",
+    "result": "The visitor passed the barrier and advanced toward the shops. The y coordinate rose from −0.3 to 3.1.",
+    "controls": "Click to enter. Move with WASD, look with the mouse, jump with Space and press Esc to free the pointer.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1688,
+    "inputMs": 15392,
+    "ms": 16658,
+    "before": "41bbaadc72fbf62e18b398f20f0f3ed78288496121fe58ec316a37fa6fe41381",
+    "after": "0b0ca5ae44e1313fbf9a577496e8d9609a9a0c95e75f2115395aed64afee9d76",
+    "action": "Tap to walk in, then swipe left on the right side of the passage.",
+    "result": "The view turned from the passage entrance toward the tiled wall and side gate.",
+    "controls": "Tap to enter. Use the left stick to walk, swipe on the right to look around and tap Jump to leap.",
+    "directOnly": true
+  }
+}

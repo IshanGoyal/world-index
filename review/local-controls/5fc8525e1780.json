@@ -1,0 +1,40 @@
+{
+  "id": "5fc8525e1780",
+  "url": "https://parkslope.stewartavery.com/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "574f0ba48ab3f1a7a15314c0099dfdf23b01fb1f730d815fbffd9172ba1bac5b",
+  "creator": "https://x.com/stewartaavery/status/2137660118305292311",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1738,
+    "inputMs": 9242,
+    "ms": 9865,
+    "before": "a8968730a53822505f76c97b45add8580571a4cd2f2b94699ee545b2def1d858",
+    "after": "b9da0f988b3afd4485d3b2b7de0b510facaa341984d84cd0de4d8a39d98b41bb",
+    "action": "Choose Explore by carriage and drag left over Berkeley Place.",
+    "result": "The camera turned from behind the horse to a side view of the carriage and row houses.",
+    "controls": "Choose Explore by carriage. Drag to orbit, use WASD to drive or choose an era at the bottom.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1722,
+    "inputMs": 8917,
+    "ms": 10091,
+    "before": "ef739ea5881a65a2047c6c3f1bb1fece70666c99d5012f277d67cc8010c76dd0",
+    "after": "d24525e9421bf7ddc23faa3bff420c892aadf4030832d294610ce42af13c5e6a",
+    "action": "Tap Explore by carriage and swipe left on the street.",
+    "result": "The carriage turned side-on in the frame and the compass arrow rotated.",
+    "controls": "Tap Explore by carriage. Drag to orbit and use the lower-left stick to drive. Tap a year to change eras.",
+    "directOnly": true
+  }
+}

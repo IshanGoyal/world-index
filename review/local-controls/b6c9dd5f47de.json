@@ -1,0 +1,40 @@
+{
+  "id": "b6c9dd5f47de",
+  "url": "https://yellow-shift-nyc.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "1808b257d62fd230c398945fb98289451cd37c1c0fe673c405e05a7d6175e3c2",
+  "creator": "https://x.com/ektelligence/status/2137914947170685301",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2060,
+    "inputMs": 12218,
+    "ms": 15899,
+    "before": "518f123feb2e7f418b8d246e7160d92258476e9bc8727776007deaf09ea45eaf",
+    "after": "540daccb4633fd2fe5a4afcd66bf33baf7e64f218983a384f3c7c25bb0d685ba",
+    "action": "Choose Free Drive, hold S, release and hold S again.",
+    "result": "The taxi reversed away from the truck as the speedometer rose from 3 to 13 mph.",
+    "controls": "Choose Free Drive. Steer with A and D, accelerate with W and hold S to brake or reverse.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 2078,
+    "inputMs": 7442,
+    "ms": 9907,
+    "before": "59836e1a98537eb62d87c9063b18ff818836222c56d7fdfe39e919215cec8a6a",
+    "after": "03b7557f7dc4bda60c8b24542c13e704a8b8940ba2c96a6f5fb20a0ed2ba7d06",
+    "action": "Tap Free Drive and hold Brake to reverse.",
+    "result": "The taxi backed away from the truck and reached 13 mph.",
+    "controls": "Choose Free Drive. Use the arrows to steer, Gas to go and hold Brake to reverse.",
+    "directOnly": true
+  }
+}

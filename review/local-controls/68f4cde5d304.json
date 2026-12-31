@@ -1,0 +1,40 @@
+{
+  "id": "68f4cde5d304",
+  "url": "https://chennai-drive.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "955ad2e6b0582534a8947c2e5837eeadffd73a535e1760b7b894ffe6109d8e38",
+  "creator": "https://x.com/DineshH_22/status/2135643158532981113",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1696,
+    "inputMs": 32806,
+    "ms": 34785,
+    "before": "5f9ac8b0d365c8052e9915bc058f8648d71a9105472be792ecca02edc9385b34",
+    "after": "fd45e154637d9306fbb9dc2fea69a13d1bf6723a7c53c077a45e2cb547e23096",
+    "action": "Select Start driving and hold W along Marina Beach Road.",
+    "result": "The car accelerated from 0 to 55 km/h and caught up with the blue bus.",
+    "controls": "Select Start driving. Drive with WASD and press Space to brake.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1693,
+    "inputMs": 11273,
+    "ms": 14179,
+    "before": "80166a775a946e163a6211ca6c0e370af3763785a7e654303cc3ffedb9deca1e",
+    "after": "e643b38f108d2abaca24bd9bc83992a95ab788432337290888b792a7188a462f",
+    "action": "Select Start driving and hold Go at the bottom right.",
+    "result": "The car moved into the lane behind the bus and the speedometer rose to 12 km/h.",
+    "controls": "Tap Start driving. Hold Go, use the left steering strip and tap Brake to slow down.",
+    "directOnly": true
+  }
+}

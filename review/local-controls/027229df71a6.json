@@ -1,0 +1,40 @@
+{
+  "id": "027229df71a6",
+  "url": "https://kanegafuchi.netlify.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "28dfaf6c1c39e9bd93bbd361ed6e6ed4d9c0b04a78b27786237feac353cf38cf",
+  "creator": "https://x.com/kanegafuchi_rep/status/2137741605838938503",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1289,
+    "inputMs": 20360,
+    "ms": 22340,
+    "before": "f5b8b60bdb0b358670bcb1cb730846198e500c037a7a9f6f0d22d2d46bae7c33",
+    "after": "19b8757b1303d1479b2cfb532eff03b870a947f956e76f6380a35fdc7d0eee61",
+    "action": "Skip the introduction, start practice and hold W toward the family by the tracks.",
+    "result": "The character reached the family beside the barrier and the yellow Talk button appeared.",
+    "controls": "Choose はじめる and enter practice. Walk with WASD toward the family at the crossing, then select 話す to talk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1382,
+    "inputMs": 20835,
+    "ms": 21914,
+    "before": "6e83fe5a94ce8904bdc7214c86f114bb2d9bfe648f5821d07204664ae79f67ac",
+    "after": "eb8a25beed420cb35aa4f249c6ae7a200f5547b9c99a1438635410031d5705dd",
+    "action": "Skip the introduction, enter practice and swipe left on the right side of the street.",
+    "result": "The view turned from the level crossing toward the side of the red truck.",
+    "controls": "Choose はじめる and enter practice. Move with the white circle and swipe to look around. Follow the yellow marker to the family.",
+    "directOnly": true
+  }
+}

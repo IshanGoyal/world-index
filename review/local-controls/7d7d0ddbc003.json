@@ -1,0 +1,40 @@
+{
+  "id": "7d7d0ddbc003",
+  "url": "https://saltspring.world/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "16893b48270b54917f9d0820be45097c36cd5e86fdb94a084befc86d0bd5f014",
+  "creator": "https://github.com/meeunier/saltspring-world",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1952,
+    "inputMs": 12499,
+    "ms": 16848,
+    "before": "ddb135441bfd4dc5d594f23000d44d07ea34e6636e4f99bfb0761dd0c8254b80",
+    "after": "287c563c0283e4ebbdcfc0fac5557cf21948e2c9fe58422155a3632dcd97fd33",
+    "action": "Choose Village and select Mouat’s Clothing on the downtown map.",
+    "result": "The aerial map descended to the striped awning and the selected location became Mouat’s Clothing.",
+    "controls": "Choose Village, then click a shop to see it at street level. Use the arrows to explore nearby places.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1903,
+    "inputMs": 11505,
+    "ms": 15843,
+    "before": "9c80b9aea007adfab5ff9fe6d8b3260fb42995ddeac0e323a68e7eac0da05dc6",
+    "after": "f6e3a902a41e5fa8719d0824ff5d7a3bf9f1fb5e1bd800954ea206a2d9c7032a",
+    "action": "Tap Village and select Mouat’s Clothing.",
+    "result": "The overhead map switched to the storefront at the Harbour Building and the place selector updated.",
+    "controls": "Tap Village and select a shop to visit it. Use the bottom arrows to explore nearby places.",
+    "directOnly": true
+  }
+}

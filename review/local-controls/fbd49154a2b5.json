@@ -1,0 +1,40 @@
+{
+  "id": "fbd49154a2b5",
+  "url": "https://bike-lisbon.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "f154b4c4f6a25ca5991c0f21651589815945064c619bcc97a591a5d3a6bf3184",
+  "creator": "https://github.com/drcollect/bike-lisbon",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1370,
+    "inputMs": 10091,
+    "ms": 12082,
+    "before": "f63f721816e2629640da58dc51cdd5853e2290e4f2881ac48c99f14d5f3b626c",
+    "after": "c2d466589eb497a35d89b1a07a08dfa21aeaba4bed3bea97b642992c347dd164",
+    "action": "Choose Ride and hold W in Praça do Comércio.",
+    "result": "The bicycle moved toward the statue and accelerated from 0 to 12 km/h.",
+    "controls": "Choose Ride. Use WASD to pedal and steer, Shift to sprint and Space to brake.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1574,
+    "inputMs": 12264,
+    "ms": 14731,
+    "before": "a2a911599580ee645a3e5d7640a7ec08f99d66b1df13a339901a023173510b01",
+    "after": "1d5cf131a916e3b34ac8138a950135e37f4d33d85fa475ab3f9d2b17568582f6",
+    "action": "Tap Ride and hold Pedal.",
+    "result": "The speedometer rose from 0 to 15 km/h and the bicycle crossed the square.",
+    "controls": "Tap Ride. Hold Pedal to accelerate, use the arrows to steer and tap Brake to stop.",
+    "directOnly": true
+  }
+}

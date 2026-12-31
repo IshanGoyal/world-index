@@ -1,0 +1,40 @@
+{
+  "id": "75236713bbc8",
+  "url": "https://vuelasantander.es/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "f7edd60269bf6f4c7c660b425fbfb7fb3664dace0c0532ee0cf45893569e6253",
+  "creator": "https://x.com/GreyObserverkh/status/2137209368164876475",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1847,
+    "inputMs": 12792,
+    "ms": 15384,
+    "before": "001c68dde7d8101f34e9c61b63181720cf2d4d95d98f23198149894648c0f1d0",
+    "after": "4c5caf5a4020a3ecfdd331e3af2b5873fda6ab84df1e9e5bdbc6ce0bf5975fc8",
+    "action": "Choose Jugar como invitado and hold W over Centro Botín.",
+    "result": "The view moved inland from the waterfront toward the buildings on the hillside.",
+    "controls": "Choose Jugar como invitado to fly. Steer with the arrow keys or WASD and use the plus and minus controls to adjust altitude.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1930,
+    "inputMs": 14029,
+    "ms": 16001,
+    "before": "70b7ca9cde2fd412d003692806c64fb013858607892922ef1f4fe7f5d01f0a62",
+    "after": "5677cd4bf25b721a66b3cb87bbc702f13c931f844f9b872cdd91467eef245939",
+    "action": "Choose Jugar como invitado and swipe left over the bay.",
+    "result": "The view pivoted from the park to the cruise ship and pier, with Centro Botín on the right.",
+    "controls": "Tap Jugar como invitado. Swipe across the bay to turn the camera and tap Posar to land.",
+    "directOnly": true
+  }
+}

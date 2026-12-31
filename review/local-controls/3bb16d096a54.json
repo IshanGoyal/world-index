@@ -1,0 +1,40 @@
+{
+  "id": "3bb16d096a54",
+  "url": "https://explore5towns.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "b3b3d7e80b84a0424a13e88bab728123e417a3e770775174fb74639610905220",
+  "creator": "https://x.com/PloniBuilds/status/2136542434821894158",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1890,
+    "inputMs": 9247,
+    "ms": 11462,
+    "before": "9d2d9c811e8ea5ade62b3b5a06580f826e9e3e5d8180cdffcd8cba839160aabd",
+    "after": "b9c5486402a20d847e78e66f67770b1bc7f034d9fd64da92df7783b4a95f88f4",
+    "action": "Hold W on Central Avenue.",
+    "result": "The car accelerated from 0 to 14 mph and passed the parked vehicles.",
+    "controls": "Drive with WASD or the arrow keys, brake with Space and drag to look around.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1888,
+    "inputMs": 13271,
+    "ms": 16724,
+    "before": "4b4d78b03f26c74adcb0ee4439e5c04a8593c2fa26f31ea9ef319d3f2d7e5f0b",
+    "after": "48b8bb41bdfa877724f76906b8bab56dcab726cb8c0fd38d0a862b109bb7c693",
+    "action": "Swipe left across the roadway.",
+    "result": "The camera turned from behind the car to its side and revealed the line of parked cars beside it.",
+    "controls": "Use the left stick to drive, drag on the road to look around and hold Brake to reverse.",
+    "directOnly": true
+  }
+}

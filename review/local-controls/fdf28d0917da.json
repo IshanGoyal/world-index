@@ -1,0 +1,40 @@
+{
+  "id": "fdf28d0917da",
+  "url": "https://cm.gln.me/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "8c606f2ae04abd339f75302a165e4f7f254ab40fd03efd330bc783addc35fde9",
+  "creator": "https://x.com/glnarayanan/status/2136689462424048108",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1747,
+    "inputMs": 28962,
+    "ms": 31082,
+    "before": "17a2c4b27eb3bccfa246092ceb1d29dfba6fb89d04d8e31b3c6b760a3e8eea37",
+    "after": "3224fd0199edb2589f9e18bd4059b772ac3173be8490e1ec9a375d35437a6ba8",
+    "action": "Select Drive and hold W.",
+    "result": "The vehicle accelerated from rest to 22 on the speedometer and reached the manhole in the road.",
+    "controls": "Choose Drive. Use WASD to drive and steer, and Shift to use nitro.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1706,
+    "inputMs": 24871,
+    "ms": 27337,
+    "before": "ba43eccdaac61a4f276ab5e58d3a4c3a4278432b143309c6192ef35149b0b188",
+    "after": "872730ecc383555f7a9fd82961bc69dddc82cb7b53e580bb9acb9d00c6e6c133",
+    "action": "Tap Drive and hold Gas.",
+    "result": "The speedometer climbed from 0 to 29 as the auto approached the yellow checkpoint.",
+    "controls": "Tap Drive. Hold Gas to go, steer with the arrows and use Brake to slow down or reverse.",
+    "directOnly": true
+  }
+}

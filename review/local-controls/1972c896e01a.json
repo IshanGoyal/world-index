@@ -1,0 +1,40 @@
+{
+  "id": "1972c896e01a",
+  "url": "https://gtasf-lol.vercel.app/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "58dec638d1a607f35e3cd022cfdfb582003d1651148e52fda3f5626b6b521d90",
+  "creator": "https://github.com/SimonSaysGiveMeSmile/gtasf.lol",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1014,
+    "inputMs": 14197,
+    "ms": 19432,
+    "before": "49378c0d166b5559ae1d530d330e649b7030e4e28f51403d1624701d0f483880",
+    "after": "a052b8f849fdb2e2330fc582b7e8ccb719795f0a78d435fbab0ff961043ec660",
+    "action": "Choose Free roam and drag left across the street.",
+    "result": "The camera turned from the long straight road to the windows of the office block across the intersection.",
+    "controls": "Choose Free roam. Walk with WASD, run with Shift and jump with Space. Drag to look around.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1279,
+    "inputMs": 14195,
+    "ms": 15460,
+    "before": "65f5b3ede09df5e110e7af32cbcf1f7339927b410c3c6f34eb3e542f5b0730b8",
+    "after": "b06b280dd0fe50721eda8269e393c46340305eb9657588f5bb89c88f65ca340a",
+    "action": "Tap Free roam and swipe left on the right side.",
+    "result": "The avatar turned away from the centerline toward the corner building.",
+    "controls": "Tap Free roam. Use the left stick to walk, swipe on the right to look around and tap Jump to leap.",
+    "directOnly": true
+  }
+}

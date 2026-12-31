@@ -1,0 +1,40 @@
+{
+  "id": "86f7bc25fd5c",
+  "url": "https://rivka.me/mitsimulator/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "ec6e244deeaaff1af5357d2e0b64a24d317476919060a5c682ecab7603e7311c",
+  "creator": "https://x.com/rivkalipko/status/2127878870502129772",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1088,
+    "inputMs": 13815,
+    "ms": 15844,
+    "before": "90800c7041556681c87cfe7366709e52e7812172b92ab404d798476b8f5154ba",
+    "after": "021c917a3344b468e6d69db7ff680c0e889fcaabdd3dcc7ac8992ecb7be04edb",
+    "action": "Click Play and hold W in Killian Court.",
+    "result": "The student walked toward the columns and the campus tour opened at stop one.",
+    "controls": "Choose Play and use WASD to walk. Click the view to look around and press M for the map.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1455,
+    "inputMs": 15163,
+    "ms": 16236,
+    "before": "003b19fed2c6d86d41bbfa09d50c7b207a4da7b300b284efc3ca0189be1cf982",
+    "after": "18f4660791e0b77a27c38d063a475cae46b25bf49f3b12924315259a6026f8fe",
+    "action": "Tap Play and drag left across the right side of the lawn.",
+    "result": "The dome moved out of view as the camera turned. The look-around task received a green check.",
+    "controls": "Tap Play. Swipe on the right to look around, move with the left stick and tap Jump to leap.",
+    "directOnly": true
+  }
+}

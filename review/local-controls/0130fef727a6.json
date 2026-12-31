@@ -1,0 +1,40 @@
+{
+  "id": "0130fef727a6",
+  "url": "https://janisch.me/grand-theft-aromat/",
+  "baseline": "b075ecdbdcd4dc6752bd150d8e88464cad93e5d3",
+  "subject": "a7acf150158e03bda6803e7cfbd560497ac40cc337f13820716b20afdccf6dbc",
+  "creator": "https://x.com/MaximilianJani/status/2136856729216541172",
+  "checked": "2026-12-30",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1607,
+    "inputMs": 18505,
+    "ms": 19415,
+    "before": "4c380a6e3af9d6c007e541bf9f9bb55822c2dec99ff6d744330ab47cd41d487d",
+    "after": "8077b04468d227b4a35792b436b0cafdfa1d7c11a6ebb757983faa094e7fb14d",
+    "action": "Choose Play in Zurich and drag left over the lakeside path.",
+    "result": "The camera turned from the seaplane marker across the lake to the pedestrians and trees inland.",
+    "controls": "Select Play. Use WASD to walk, drag to look around and press E to go to the seaplane.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-30",
+    "http": 200,
+    "canvas": true,
+    "colors": 1594,
+    "inputMs": 17386,
+    "ms": 19032,
+    "before": "51d2eeaafd42fec48e85f64ad9cbd9fbeeda30a3141b402893fb83e3086258cc",
+    "after": "ed3c85fe7ab6135c9f515ce0294f6152e707804bd5f1c6cf1360d826eb5f772a",
+    "action": "Tap Play and swipe left on the right side of the lakeside path.",
+    "result": "The camera turned from the water toward the trees and the yellow look-around prompt cleared.",
+    "controls": "Tap Play. Use the left stick to walk, swipe on the right to look around and tap Jump to leap.",
+    "directOnly": true
+  }
+}
