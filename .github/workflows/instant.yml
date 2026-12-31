@@ -12,7 +12,8 @@ concurrency:
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    # The full desktop and touch laps precede the timed switches. Each switch still has a 2 s limit.
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
         with:
