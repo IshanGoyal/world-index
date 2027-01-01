@@ -1,0 +1,40 @@
+{
+  "id": "7f91fc2258a0",
+  "url": "https://kinotus.github.io/slop-helsinki/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "05b6f390355716196c65bf81fb7bff0f3b02868ca9f89df1ffbe8396a2dcb2fa",
+  "creator": "https://github.com/kinotus/slop-helsinki",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1830,
+    "inputMs": 15982,
+    "ms": 18898,
+    "before": "23aaada9133fbe7b30ecb39edd5aba20a8dfc229c812f71c08da05caec1f5311",
+    "after": "a8e932e7351edbe7a10a99aae12d081a03f0d380a3bd8fe2bc45b0ee1624cb55",
+    "action": "Hold W to drive the taxi.",
+    "result": "The taxi advanced beside the brick wall and reached 33 km/h.",
+    "controls": "Hold W to drive the taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1718,
+    "inputMs": 21269,
+    "ms": 24182,
+    "before": "bfa9cb6cc12e78e4fb10f1e9a91029c1a22c24bbd0352f7b5798f31b37243cbf",
+    "after": "e4438717d934b45a645c98750b039070e7186573360e2fdb5f5f371fdd56ab46",
+    "action": "Push the left stick up and hold it to drive.",
+    "result": "The taxi advanced past the windows on the right and drew closer to the lamp post on the left.",
+    "controls": "Push the left stick up and hold it to drive.",
+    "directOnly": true
+  }
+}

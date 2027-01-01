@@ -1,0 +1,40 @@
+{
+  "id": "912ed45ae605",
+  "url": "https://meltthemanual.github.io/karachi-3d/karachi.html",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "c165303069772aac29534757da7497b70beecc8ed6b8b2d3f8c99699070d0a73",
+  "creator": "https://github.com/MeltTheManual/karachi-3d",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1837,
+    "inputMs": 15897,
+    "ms": 16846,
+    "before": "6f1e3b1bd5c48e8460de8779366fadba8b5f8aa463de932c62e5024018865f84",
+    "after": "9674270840530d2e7792e6eaa3e51847ca195efb410607b20803cf987411e104",
+    "action": "Drag to orbit Karachi.",
+    "result": "The camera swung away from the city grid toward the sunlit coastline on the left.",
+    "controls": "Drag to orbit Karachi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1815,
+    "inputMs": 12330,
+    "ms": 13742,
+    "before": "be3eb86962f14483c26263f8f41d36fcdf671a209aaa05602369ea65e25a8aea",
+    "after": "f460eb9505e1a9f9056c778e0d5433cba52afb9f3cb4aba948de2cabe6bd5c44",
+    "action": "Swipe across Karachi to orbit the city.",
+    "result": "The view rotated toward the coast with the reflection of the sun over the water.",
+    "controls": "Swipe across Karachi to orbit the city.",
+    "directOnly": true
+  }
+}

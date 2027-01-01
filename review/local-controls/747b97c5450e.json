@@ -1,0 +1,40 @@
+{
+  "id": "747b97c5450e",
+  "url": "https://mrdoob.github.io/slop-newyork/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "2ed1ef467d3138fcf6579ad590bf4ea3a4af12e8eced1cdb990af2ba9e64ddd1",
+  "creator": "https://github.com/mrdoob/slop-newyork",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1994,
+    "inputMs": 29579,
+    "ms": 33608,
+    "before": "84a46cece9125bb0541e8f5b4d7aaeb8d018bc7ab759fabff4d2547d2ab1e1f8",
+    "after": "09c9f75f3469082677214f31ce9ebb5b37bf44cde1b194e8f58a7dc79406fe6d",
+    "action": "Hold W to drive down Fifth Avenue.",
+    "result": "The yellow taxi accelerated from rest to about 25 mph and drew alongside the dark car on the right.",
+    "controls": "Hold W to drive down Fifth Avenue.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1939,
+    "inputMs": 32085,
+    "ms": 33233,
+    "before": "42df8e5b7f358594128864b0068f732aabd2d8f204f91f087b4d6c08c6c2f4a4",
+    "after": "1cbd48c68e93f49888193768be5c61ec3b77ba56b21051421932990083f0698b",
+    "action": "Swipe left over the road to look around.",
+    "result": "The view rotated from behind the taxi to the storefronts at Fifth Avenue and East 37th Street.",
+    "controls": "Swipe left over the road to look around.",
+    "directOnly": true
+  }
+}

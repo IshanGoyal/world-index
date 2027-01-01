@@ -1,0 +1,40 @@
+{
+  "id": "c7f704f99b03",
+  "url": "https://zz85.github.io/slop-singapore/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "7a5c17051cdd65410577f69290aa2808670d1287b5c8e0f7dbd540998c9a6eb0",
+  "creator": "https://github.com/zz85/slop-singapore",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1607,
+    "inputMs": 14242,
+    "ms": 16990,
+    "before": "40fd46764d0721ee709dd8347d33417d5cc3cbbbf17c9f4d71ec00407faa74b4",
+    "after": "450e45c1a7e6e63e54a797a92a6047911eb78c08552da988da6e81bf2642c9c6",
+    "action": "Hold W to drive the taxi.",
+    "result": "The blue taxi accelerated from 0 to 35 km/h as it drove toward the junction.",
+    "controls": "Hold W to drive the taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1560,
+    "inputMs": 14576,
+    "ms": 16008,
+    "before": "064984f7941023db60d8409e5ba46d21859b9746f40729ad050e4508071e2a80",
+    "after": "89cac67439cb7c2e4c518959e5cbb5c7e7bdfd8dbedf1b5aabc778eccfae06cf",
+    "action": "Swipe left to turn the view around the taxi.",
+    "result": "The stopped taxi moved to the left edge of the view and the junction came into view beside it.",
+    "controls": "Swipe left to turn the view around the taxi.",
+    "directOnly": true
+  }
+}

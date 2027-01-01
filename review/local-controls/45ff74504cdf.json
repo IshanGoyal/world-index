@@ -1,0 +1,40 @@
+{
+  "id": "45ff74504cdf",
+  "url": "https://jeantimex.github.io/tokyo/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "cc0d004048c6e119ed1627f8924a4a2fbdf064e1454a0a31379fc835ee47fe6a",
+  "creator": "https://github.com/jeantimex/tokyo",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1900,
+    "inputMs": 10369,
+    "ms": 11251,
+    "before": "a11acc07b1e176988e6d44788ed68f5257796eae5ab4e75c1e19f3ecc6037009",
+    "after": "45e1b877af1b82bd2f4a990be08ee463dab27a7c1abab26e45e4e7c8ae15a4a8",
+    "action": "Drag left across the scene to turn the camera.",
+    "result": "The camera moved the nearest rooftop to the left and brought a dark tower on the far side of the tracks into view.",
+    "controls": "Drag left across the scene to turn the camera.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1849,
+    "inputMs": 10778,
+    "ms": 11947,
+    "before": "45b933a6fff3133b7c5509f9d21fbe31c40bb392fc1455afad656dfe09af0ada",
+    "after": "27775908fe157d1be0e282a29b38a465dda8ba1e0a11160f078d30280d33ff2a",
+    "action": "Swipe left across the scene to turn the camera.",
+    "result": "The view swung past the rooftop and centered the tall tower beside the tracks.",
+    "controls": "Swipe left across the scene to turn the camera.",
+    "directOnly": true
+  }
+}

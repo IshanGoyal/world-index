@@ -1,0 +1,40 @@
+{
+  "id": "2d3f5b51e71e",
+  "url": "https://ctsqadepart-cyber.github.io/shirakawago-3d/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "a1f65a38f2786cc6125b04b9a471d2e473c707e324a02dc536e32c2ba5118963",
+  "creator": "https://github.com/ctsqadepart-cyber/shirakawago-3d",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1349,
+    "inputMs": 6165,
+    "ms": 6836,
+    "before": "4ec05f1a3276ec1ab94376b1b0f21ac46980c541d01db5d27e5ab60152ba6a67",
+    "after": "1e2ab933739a54bed3631606a3ae25798518b10ca3c73edf7563613b637d392f",
+    "action": "Drag left across the scene to turn the camera.",
+    "result": "The camera left the temple courtyard and turned toward a snow-covered wooden house behind bare branches.",
+    "controls": "Drag left across the scene to turn the camera.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1400,
+    "inputMs": 5712,
+    "ms": 7500,
+    "before": "18bf0ef004bf4c02d15ecfca47761035025eb1834b45353eea50de05c23913ec",
+    "after": "ebf94d7a8b0fcb93cdf6091db7b09dac2f73002e6bb87e09e706554717ed8caf",
+    "action": "Swipe left across the scene to turn the camera.",
+    "result": "The temple and bell tower left the frame and a steep thatched roof filled the foreground.",
+    "controls": "Swipe left across the scene to turn the camera.",
+    "directOnly": true
+  }
+}

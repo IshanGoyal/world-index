@@ -1,0 +1,40 @@
+{
+  "id": "ff759acc25cf",
+  "url": "https://sfroadzipper.com/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "c5e8df36a21275a54cfbeb4f01455813735f04fd13f2706879586d88cc8e6667",
+  "creator": "https://github.com/snowmaker/road-zipper",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1458,
+    "inputMs": 9654,
+    "ms": 11416,
+    "before": "924b977ba7cc5f9dc9180e322f36eff9b65377d7ff363e7d90d0bb87146ccdc0",
+    "after": "c32c2c3f286e0d625fc5bc0c6e28aee226cef411b651eef9303387a29828b154",
+    "action": "Choose Zen drive, open Chase and select Ride a block.",
+    "result": "The camera moved from behind the yellow machine to a low view along the center barrier.",
+    "controls": "Choose Zen drive, open Chase and select Ride a block.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1758,
+    "inputMs": 3765,
+    "ms": 5306,
+    "before": "ef2662b55160fa162342e21fb0018b80478021775d32db58eeea9ebdc11dfc16",
+    "after": "a97ed4ef6266214837aae08cd06459cdd18db91f30deda3f7cd39385adc14ce2",
+    "action": "Choose Zen drive and tap Tour to change the view.",
+    "result": "The Chase label changed to Ride a block and the viewpoint dropped to the height of the lane divider.",
+    "controls": "Choose Zen drive and tap Tour to change the view.",
+    "directOnly": true
+  }
+}

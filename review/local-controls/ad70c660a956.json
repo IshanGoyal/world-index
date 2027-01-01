@@ -1,0 +1,40 @@
+{
+  "id": "ad70c660a956",
+  "url": "https://umichsimulator.com/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "f7cf1fa553f49392e270b6f84142eb08967995c5546866632a17a43ec6b75dbf",
+  "creator": "https://x.com/l3vikaplan/status/2127779603360231726",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1405,
+    "inputMs": 47026,
+    "ms": 49234,
+    "before": "b8d6b2453acd420bbba24aae5f9736a5d0e1ab3b74ce7d3b242fb859fee614d1",
+    "after": "c54a6a52d632e5250561581042080712218b79511ac989856221dacd43fd39a6",
+    "action": "Select Play and hold W to walk.",
+    "result": "The student crossed the snowy Diag and reached the circular brick plaza.",
+    "controls": "Select Play and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1220,
+    "inputMs": 40515,
+    "ms": 41464,
+    "before": "f9950ccc340828cc61ba50b5913a93055e03ea955394c45622ec707eb94458af",
+    "after": "ed900d670748c7ab18362f848aea73eea6708de5e8e2d80cdd6fb75269956d7a",
+    "action": "Select Play and swipe left to look around.",
+    "result": "The camera turned from the brick plaza to a snow-covered tree, with the student visible from the side.",
+    "controls": "Select Play and swipe left to look around.",
+    "directOnly": true
+  }
+}

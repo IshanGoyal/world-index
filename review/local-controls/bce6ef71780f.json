@@ -1,0 +1,40 @@
+{
+  "id": "bce6ef71780f",
+  "url": "https://porto-ride.vercel.app/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "5b5246d764b13a765385a12d4ee5439ca023c22fe5434adf5f483ed9e1c94917",
+  "creator": "https://github.com/talktorobson/porto-ride",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1925,
+    "inputMs": 14296,
+    "ms": 17735,
+    "before": "5354baca06cccf146e4750a4bcf7bc6231b212159d1df006c3013bb9d4edd5c0",
+    "after": "2de8f4e64851e7868b7d64f71ea96aad20f31552f012fd5b34be3a2b4d2c2725",
+    "action": "Choose Start riding and hold W to pedal.",
+    "result": "The bicycle accelerated past the riverside tables and the location changed from Praça da Ribeira to Rua do Cais da Ribeira.",
+    "controls": "Choose Start riding and hold W to pedal.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1939,
+    "inputMs": 11406,
+    "ms": 14462,
+    "before": "8b89e5d9ecae5d25cc0ca0a13dec938b96081e9c9650f23be6f32610df6f42fd",
+    "after": "aa2081ebdc64d5e3f1b109b7404ef6dfe6974792ae7c6dc2956c7507c664dd51",
+    "action": "Choose Start riding and press and hold the road to pedal.",
+    "result": "The bicycle left the square and passed the café tables as the speed climbed from 0 to 19.",
+    "controls": "Choose Start riding and press and hold the road to pedal.",
+    "directOnly": true
+  }
+}

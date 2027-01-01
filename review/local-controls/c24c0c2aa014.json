@@ -1,0 +1,40 @@
+{
+  "id": "c24c0c2aa014",
+  "url": "https://cameronhauverreeves.github.io/rocky-top-walkabout-play/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "34ac163c4271f67d9febe2559af816f295c1ff4539155b30655023d3609da282",
+  "creator": "https://github.com/cameronhauverreeves/rocky-top-walkabout-play",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1729,
+    "inputMs": 10161,
+    "ms": 11993,
+    "before": "bd1f832b3d58ac78d516c7b75e6421e67aaf407b2d8564b6b7e0dd29e679a4b0",
+    "after": "b7ca859964adbffa18917f2d29f732d5e72217483c0e5ffbb5827f4071f0f6a4",
+    "action": "Choose Free roam and hold W to walk.",
+    "result": "The player climbed the steps toward Ayres Hall until a scooter pickup prompt appeared.",
+    "controls": "Choose Free roam and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1712,
+    "inputMs": 8369,
+    "ms": 8523,
+    "before": "f99b8b4e90e41a525a85425485443c6f22df4f587a872ba15c8e857613aca9a1",
+    "after": "e78fe2758372d5fd71b9008c4727f7ad2e90a9668e1635ffaed1d76e4f432bdd",
+    "action": "Choose Free roam and tap Jump.",
+    "result": "The player jumped above the steps as the Jump button lit up.",
+    "controls": "Choose Free roam and tap Jump.",
+    "directOnly": true
+  }
+}

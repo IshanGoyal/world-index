@@ -1,0 +1,40 @@
+{
+  "id": "ef0cb26f7dcc",
+  "url": "https://cadde2027.com/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "c4e847f6220f9442d1d0e0355e4e7e310036aa5a903bec4724f1607862909c7f",
+  "creator": "https://x.com/MelihKarakelle/status/2135816504331399218",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 2002,
+    "inputMs": 19704,
+    "ms": 21881,
+    "before": "d1abffa5a783716a87e75e127f705702bb0ef7a26c7ecb27894a0c85f390d3ac",
+    "after": "e9457c5fffda31f1049489210208f25b6cafcb72a7e4c63518ee1e9d62e21601",
+    "action": "Start on Bağdat Caddesi and hold W to walk.",
+    "result": "The player moved past pedestrians toward the traffic light and the nearby vehicle prompt changed from scooter to motorbike.",
+    "controls": "Start on Bağdat Caddesi and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1937,
+    "inputMs": 17933,
+    "ms": 19102,
+    "before": "c5be1f375fae177ce100061eda5005624612e9e881650fe329ce1f2e53659913",
+    "after": "ecc279d9824e99a531c05d72f46ed3c44029ffc02e101e4abe0cca3b9a75ae56",
+    "action": "Start on Bağdat Caddesi and swipe left to look around.",
+    "result": "The camera turned across the zebra crossing and brought the bicycle and traffic light into the foreground.",
+    "controls": "Start on Bağdat Caddesi and swipe left to look around.",
+    "directOnly": true
+  }
+}

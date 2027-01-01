@@ -1,0 +1,40 @@
+{
+  "id": "52d4ba3b77e4",
+  "url": "https://biko8.github.io/slop-barcelona/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "fe7db187a442d18b8a2293fafee28f4e37ca5c80ad85f1f9ab29e09741ec7640",
+  "creator": "https://github.com/biko8/slop-barcelona",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1824,
+    "inputMs": 19092,
+    "ms": 21978,
+    "before": "0a21d38f5a09981efa73d591919fe03c0f9232def8692bc815864119d23265d5",
+    "after": "735d6a31dd5488a67cd03741019a365bc355ad3599ec920d6c95852eb15aa7a4",
+    "action": "Hold W to drive the taxi.",
+    "result": "The taxi accelerated from 0 to 34 km/h and reached the crossing on Passeig de Gràcia.",
+    "controls": "Hold W to drive the taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1720,
+    "inputMs": 18451,
+    "ms": 21857,
+    "before": "c2902d2cf000ebf17a2b3bfc097a3f7062316c76288c9bd9718353094377a7e5",
+    "after": "c659290f8bee5dc3ee5cf29f7a14f685125ea970b109298a47cb7feb036e23fc",
+    "action": "Swipe left across the street to look around.",
+    "result": "The camera turned to show the yellow door of the taxi beside the crossing and the far corner of the junction.",
+    "controls": "Swipe left across the street to look around.",
+    "directOnly": true
+  }
+}

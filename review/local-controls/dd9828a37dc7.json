@@ -1,0 +1,40 @@
+{
+  "id": "dd9828a37dc7",
+  "url": "https://wingsuit.thrivedigital.studio",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "47a5ede44d6e06522bec8f313d27139c1cb5041236ed9290c7fbc26e3d0f7677",
+  "creator": "https://x.com/thriveweb/status/2136947739225391347",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1912,
+    "inputMs": 6360,
+    "ms": 8065,
+    "before": "7f07d3acb97ba0086a3ca263139e0f973e695bab006cbf901136bafeefbac0f3",
+    "after": "156e6ef2c95d6a6479815d17ab4a15baaccb0184c9d0b5df040c6996c8097405",
+    "action": "Choose Free flight and hold A to bank left.",
+    "result": "The wingsuit banked left, tilting the rock face and bringing the green valley to the right of the flyer.",
+    "controls": "Choose Free flight and hold A to bank left.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1906,
+    "inputMs": 5524,
+    "ms": 6794,
+    "before": "7e1c031a8d6e0c1e87e307ac15eed6a610aae14af1ea4edcea655e96f7b19ddb",
+    "after": "14f73680b7845393611ec9acc5eaea3587abb444509fbd0bebe2655fefc42332",
+    "action": "Choose Free flight and swipe left to bank.",
+    "result": "The flyer rolled onto the left wing and the mountainside rotated until the cliff was nearly vertical on screen.",
+    "controls": "Choose Free flight and swipe left to bank.",
+    "directOnly": true
+  }
+}

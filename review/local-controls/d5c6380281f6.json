@@ -1,0 +1,40 @@
+{
+  "id": "d5c6380281f6",
+  "url": "https://mitsimulator.vercel.app/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "e5c457dcc8aab327486d3d0f740ce8d4ff6dad291ed90361b59715f9c3a2041c",
+  "creator": "https://x.com/AydenSoderblom/status/2127856396805021737",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 942,
+    "inputMs": 25082,
+    "ms": 27255,
+    "before": "fb450f489f1c5b9c3a8fa1070938372625351ea9a618bb7fd21c47d7c8958093",
+    "after": "f792d3144a4d32cbd1d74e88b4baf1bc4f1f6db0da6e85901716cc30fdee2be1",
+    "action": "Enter the campus and hold W to walk.",
+    "result": "The player moved across Killian Court toward the lit windows while the heading stayed at 336 degrees.",
+    "controls": "Enter the campus and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 965,
+    "inputMs": 17819,
+    "ms": 18775,
+    "before": "5c16554fa6efd3382b35488a70232d89899e3dbdab82965559c5cca3761dcd21",
+    "after": "82d58fa9ce053dea8e9aff2a1863df5bc9b802f3343492f7c8f8c74771e10b82",
+    "action": "Enter the campus and swipe left to look around.",
+    "result": "The camera turned from north-northwest to west as the compass changed from 336 to 275 degrees.",
+    "controls": "Enter the campus and swipe left to look around.",
+    "directOnly": true
+  }
+}

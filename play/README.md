@@ -833,3 +833,26 @@ SOFTWARE.
 - [LPU Simulator by Arjun](https://lpu-simulator.embarko.app/) by @Arjun8401043496. Captured during the desktop control check.
 - [Indore Gully Diaries II](https://indore-gully-diaries-ii.beigelapis1024.chatgpt.site/) by @Ganeshp40964304. Captured during the desktop control check.
 - [Dilli Open World](https://raghav4.github.io/dilli-open-world/) by @rghvsh. Captured during the desktop control check.
+
+## December 31 additional control checks
+
+- [MIT Simulator](https://mitsimulator.vercel.app/) by Ayden Soderblom. Captured during the local control check.
+- [Grand Theft Ally](https://almere.midego.net/) by Michiel. Captured during the local control check.
+- [Michigan Simulator](https://umichsimulator.com/) by Levi Kaplan. Captured during the local control check.
+- [Forever to Thee](https://11thandragde.github.io/forever-to-thee/) by Sam Evans. Captured during the local control check.
+- [Ginzan Onsen 3D](https://ctsqadepart-cyber.github.io/ginzan-3d/) by ctsqadepart-cyber. Captured during the local control check.
+- [Gubat](https://gelogabz.github.io/gubat-interactive-map-proj/) by Angelo Gabriel. Captured during the local control check.
+- [Jaipur 3D](https://janigam.github.io/jaipur/) by JaNigam. Captured during the local control check.
+- [Lismore 1:1](https://lolitemaultes.github.io/lismore-map/) by Leslie Moulatt. Captured during the local control check.
+- [Roam Bahrain](https://sediyev.github.io/roam-bahrain/) by Emin Sadiyev. Captured during the local control check.
+- [Fudan World](https://realhansguo-ai.github.io/fudan-world/) by Hans Guo 郭浩伯. Captured during the local control check.
+- [Slop Shanghai](https://peihannnn.github.io/slop-shanghai/) by peihannnn. Captured during the local control check.
+- [Shirakawa-go 3D](https://ctsqadepart-cyber.github.io/shirakawago-3d/) by ctsqadepart-cyber. Captured during the local control check.
+- [VIT Vellore Simulator](https://thanmayroobanathans.github.io/vit-sim/) by S Thanmay Rooba Nathan. Captured during the local control check.
+- [Slop Barcelona](https://biko8.github.io/slop-barcelona/) by biko8. Captured during the local control check.
+- [Karachi in 3D](https://meltthemanual.github.io/karachi-3d/karachi.html) by MeltTheManual. Captured during the local control check.
+- [Procedural Tokyo](https://jeantimex.github.io/tokyo/) by jeantimex. Captured during the local control check.
+- [Zurich, live](https://heynish.github.io/zurich-live/) by heynish. Captured during the local control check.
+- [The Crack](https://wingsuit.thrivedigital.studio) by thriveweb. Captured during the local control check.
+- [Maldives by Boat](https://asmaashraf.com/maldives/) by Asma Ashraf. Captured during the local control check.
+- [London 1666](https://greatfireoflondon.co.uk) by Oren Levin. Captured during the local control check.

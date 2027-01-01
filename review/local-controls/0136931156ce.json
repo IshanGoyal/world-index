@@ -1,0 +1,40 @@
+{
+  "id": "0136931156ce",
+  "url": "https://montreux-drift.pages.dev/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "a06aa7698543f3546678eed584c0aafdce9543e0067bd223429d98249c395309",
+  "creator": "https://x.com/bchapuis/status/2120571275743784990",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1507,
+    "inputMs": 18522,
+    "ms": 20705,
+    "before": "37c9bcaf685850ee61f8ebadeb86b50dcdb8ab9980e4f2f3e5ae534015e714ca",
+    "after": "e8b289e05bfd3e7177ac18a55eaa776f8028e06e57fbf252e67e1ebdb81c1f82",
+    "action": "Choose Car and hold W to accelerate.",
+    "result": "The red car passed the waterfront lamp post and reached 43 km/h.",
+    "controls": "Choose Car and hold W to accelerate.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 2047,
+    "inputMs": 30402,
+    "ms": 33606,
+    "before": "d451bafb5f6f4c379d51513088ac08c4cae129e1252b1bb0cf22074db96006ec",
+    "after": "89a9d45d7c442fc299fa3459db9b0d2d77399f5c9a03df97591c82ee502dc7f2",
+    "action": "Choose Look around and swipe to pan. The phone view is for exploring the map only.",
+    "result": "The map panned from the lakeside park toward the red-roofed buildings above it.",
+    "controls": "Choose Look around and swipe to pan. The phone view is for exploring the map only.",
+    "directOnly": true
+  }
+}

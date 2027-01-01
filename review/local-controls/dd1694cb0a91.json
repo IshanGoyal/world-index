@@ -1,0 +1,40 @@
+{
+  "id": "dd1694cb0a91",
+  "url": "https://ctsqadepart-cyber.github.io/ginzan-3d/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "9bf470907d8c52f5e969907bcf58b7456524eb49f4bcd117d255067e60bdd68a",
+  "creator": "https://github.com/ctsqadepart-cyber/ginzan-3d",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1432,
+    "inputMs": 6257,
+    "ms": 6868,
+    "before": "fb35d1c9872820668831c22aae1f5dd37fa89a8597aaea49169454ed34cce013",
+    "after": "48b0451f2041bea0ec6d7304a2c14bbe84246a6d9a30b77e7cc8cf22b8b48424",
+    "action": "Drag left across the scene to turn the camera.",
+    "result": "The view swung from the red footbridge to the snow-covered rooftops on the hillside.",
+    "controls": "Drag left across the scene to turn the camera.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 2064,
+    "inputMs": 5681,
+    "ms": 7353,
+    "before": "49cfe6d1124e4e542c28476daf8af07c6ea4bd57c509baa4f6c5875329ffe629",
+    "after": "705a8ce3ae0cab074c35f44f3f0346a94f7ad175b2bf407321937fd5bea4d919",
+    "action": "Swipe left across the scene to turn the camera.",
+    "result": "The camera moved away from the bridge and looked down through the trees toward the lit inns.",
+    "controls": "Swipe left across the scene to turn the camera.",
+    "directOnly": true
+  }
+}

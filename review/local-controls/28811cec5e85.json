@@ -1,0 +1,40 @@
+{
+  "id": "28811cec5e85",
+  "url": "https://realhansguo-ai.github.io/fudan-world/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "cfc5390bd6e5daedbf358d1fee30e5a328c3a3053218b4f2ed79220029397f6d",
+  "creator": "https://github.com/realhansguo-ai/fudan-world",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1778,
+    "inputMs": 11549,
+    "ms": 13699,
+    "before": "329f5babeeab7f19a2a3b392ccacc7102d24ba32a8ccca6fdba5234dcf3757ff",
+    "after": "3a59b935e27731b2e21ff85ecbaf18e1d058158aac6364188d159984d0b606b8",
+    "action": "Enter the campus and hold W to walk.",
+    "result": "The player advanced along the road toward the red and white Fudan gate and drew closer to a character on the right.",
+    "controls": "Enter the campus and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1751,
+    "inputMs": 10938,
+    "ms": 12727,
+    "before": "69c6e46cdc047512c5ad6595d9bde61386bba26fd7646307345daaaa7a2a229b",
+    "after": "1cfb3882d27a7a0d04bfa092337232ba023e91e16389c720bdb3f6e2dcf233ac",
+    "action": "Enter the campus and swipe left to turn.",
+    "result": "The view turned from the main gate toward a tree and a two-storey building beside the road.",
+    "controls": "Enter the campus and swipe left to turn.",
+    "directOnly": true
+  }
+}

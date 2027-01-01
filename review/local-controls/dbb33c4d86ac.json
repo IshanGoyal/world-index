@@ -1,0 +1,40 @@
+{
+  "id": "dbb33c4d86ac",
+  "url": "https://asmaashraf.com/maldives/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "94cde4412e926b3460efc79939007b993e50318200c896444f018858b10688ac",
+  "creator": "https://x.com/AsmaAshraf24/status/2137471162083135551",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1484,
+    "inputMs": 4708,
+    "ms": 6689,
+    "before": "6c4a6f52e14c94e76e15e70d92d756d7776cdc805d4454b72c4a6a23cdb4d145",
+    "after": "3680008aadf1451579ebb55b74e60019d285779ff0cd6542cc0502d42ce4f21d",
+    "action": "Choose Free sail and hold W.",
+    "result": "The boat accelerated from rest to 18 knots along the waterfront by the Sinamalé Bridge.",
+    "controls": "Choose Free sail and hold W.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1453,
+    "inputMs": 5460,
+    "ms": 8202,
+    "before": "e200b3986d0a6ca19e4daed5bc4df0d1956fdaf96b61c697657942eb0db6dd34",
+    "after": "6bc377780f283f68b8900b120bd666c6d0af1ec94e86561c68ed3d39a7770a45",
+    "action": "Choose Free sail and slide the left stick up.",
+    "result": "The boat advanced toward the bridge and the speed changed from 0 to 18 knots.",
+    "controls": "Choose Free sail and slide the left stick up.",
+    "directOnly": true
+  }
+}

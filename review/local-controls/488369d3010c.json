@@ -1,0 +1,40 @@
+{
+  "id": "488369d3010c",
+  "url": "https://im-raphou.github.io/GT-Rivas-City/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "6f5fb295f812515fc546e95dd10f843bec9b72f312c2b141bc3fa0c819e51ee8",
+  "creator": "https://github.com/im-raphou/GT-Rivas-City",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1315,
+    "inputMs": 12142,
+    "ms": 16727,
+    "before": "822a49b681d413a205c45d9e39b74b55431eecdb9e8662a3d79a8aaed040a7d3",
+    "after": "aab3d5f41b3f32cc54d5ca682e352e2c672cd94a7c6fa184ce7e6f802741ccd5",
+    "action": "Choose Conducir and hold W to accelerate.",
+    "result": "The car drove toward Rivas Centro and its speed increased from 0 to 13 km/h.",
+    "controls": "Choose Conducir and hold W to accelerate.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1236,
+    "inputMs": 11879,
+    "ms": 16391,
+    "before": "52285cec5e14272361e7928bafc7a95a0d2d09121c6954fe3b725415a0e34e27",
+    "after": "a68adeb2df3f1d6a73fdd3762824c3abcf315007c5845b817a10e652be3c684a",
+    "action": "Choose Conducir and hold Gas.",
+    "result": "The car moved toward the red frontage and reached 12 km/h as the surface label changed to Parking Rivas Centro.",
+    "controls": "Choose Conducir and hold Gas.",
+    "directOnly": true
+  }
+}

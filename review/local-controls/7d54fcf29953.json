@@ -1,0 +1,40 @@
+{
+  "id": "7d54fcf29953",
+  "url": "https://janigam.github.io/jaipur/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "54533cf87b5157751acda8ab9322e52c41992c27b32a0fa020b05249cad996ce",
+  "creator": "https://github.com/JaNigam/jaipur",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1548,
+    "inputMs": 3536,
+    "ms": 5565,
+    "before": "d60953e3693ff20ff62eecfd48301c62a3e1e974909b50ed4b92d5a586f1554b",
+    "after": "83e808453b854201fdc54fb70a5783b636b101b23c4f94ed10dec023e731ba0f",
+    "action": "Choose the auto-rickshaw and hold W to accelerate.",
+    "result": "The rickshaw drove along the railing and the speedometer climbed from 0 to 22 km/h.",
+    "controls": "Choose the auto-rickshaw and hold W to accelerate.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1605,
+    "inputMs": 3362,
+    "ms": 6091,
+    "before": "b85a2da8c0bdf934b3d738b599f4de565fdf60be2bef7fbd48d369104986831c",
+    "after": "b8445653b826657f69ba28ac991fa32c58dfe3b03a98e2a17e7184622960b11d",
+    "action": "Choose the auto-rickshaw and hold the up arrow.",
+    "result": "The rickshaw passed the lamp post and reached 27 km/h on the way toward Hawa Mahal.",
+    "controls": "Choose the auto-rickshaw and hold the up arrow.",
+    "directOnly": true
+  }
+}

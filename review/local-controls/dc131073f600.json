@@ -1,0 +1,40 @@
+{
+  "id": "dc131073f600",
+  "url": "https://peihannnn.github.io/slop-shanghai/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "af7437844e3f442438e66d83cd74334335375fb3184429d5a35b83d94ca0ea69",
+  "creator": "https://github.com/peihannnn/slop-shanghai",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1160,
+    "inputMs": 5192,
+    "ms": 7452,
+    "before": "37e7d251ca5b06c7d4d7f7c369cdbbea082d210051eaaf6a24343bb088e03b85",
+    "after": "2d16264503b7f2dcdff54714ebcc0b45ddc7882dea8ff7c2b1475d8737d41fb4",
+    "action": "Enter the city and hold W to drive the taxi.",
+    "result": "The taxi went down Zhongshan Road and accelerated from 0 to 60 km/h.",
+    "controls": "Enter the city and hold W to drive the taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1327,
+    "inputMs": 6396,
+    "ms": 7284,
+    "before": "cf37a48dc0eb481ef86bbbf702ddafc907eaf74adf9761ffc71ee6dbcd09ccca",
+    "after": "ac4be7e7628137c60d8ae6deda9420e6d62360c061d24cfb2b78bac1ebe06a4b",
+    "action": "Enter the city and swipe left to look around the taxi.",
+    "result": "The view rotated from behind the stopped taxi to its side, facing the waterfront.",
+    "controls": "Enter the city and swipe left to look around the taxi.",
+    "directOnly": true
+  }
+}

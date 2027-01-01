@@ -1,0 +1,40 @@
+{
+  "id": "b609652b270b",
+  "url": "https://lolitemaultes.github.io/lismore-map/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "e654995cfc5378be6e8dd32d908fa7f44c6c66a35b7ccf1a4c8edef55224bb82",
+  "creator": "https://github.com/lolitemaultes/lismore-map",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1928,
+    "inputMs": 29492,
+    "ms": 31755,
+    "before": "70ccc48e8f01faa9473f9dd8b717c15fdb0fd00c8db694bcb8927de5702995b2",
+    "after": "06cccfa1dbb0d0968b89e23d5cdad01dc01ebdb94a2c80ffbed94e34070258ec",
+    "action": "Start walking and hold W to advance.",
+    "result": "The view moved along the red brick path past the bench and toward the tree planter on Magellan Street.",
+    "controls": "Start walking and hold W to advance.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1697,
+    "inputMs": 29070,
+    "ms": 29965,
+    "before": "7b498d707a0f93550b212dd721ee3bf5e56dc079bff417d434415b3c7c42b686",
+    "after": "e6415ae95c9e0cb0b62f202e1b921adc09fff01623e6401ee37b6c826980786a",
+    "action": "Start walking and swipe left to look across the street.",
+    "result": "The camera turned from the brick path toward the shops and tree on the far side of the road.",
+    "controls": "Start walking and swipe left to look across the street.",
+    "directOnly": true
+  }
+}
