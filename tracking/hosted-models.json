@@ -80,5 +80,15 @@
     "source": "https://github.com/isaaccapitanachi/queretaro-en-3d/commit/03206ad85f376e731740298d20f981451762df46",
     "modelCredit": "content",
     "modelNote": "The creator credits ChatGPT for the skyline artwork on the loading screen."
+  },
+  "2610da100fe0": {
+    "url": "https://drivearoundsf.com/",
+    "source": "https://x.com/kashgupta_/status/2132294514069180849",
+    "model": "GPT-6.3 Astra",
+    "modelNote": "Kashish Gupta credits Astra 6.3 for the original North Beach build. His follow-up links that build to Drive Around SF.",
+    "modelSources": [
+      "https://x.com/kashgupta_/status/2136885953864065475",
+      "https://x.com/kashgupta_/status/2136923931600920919"
+    ]
   }
 }

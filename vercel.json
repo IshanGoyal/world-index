@@ -88,6 +88,7 @@
   "git": {
     "deploymentEnabled": {
       "release/adaptive-switching-09f25ad": false,
+      "release/strict-credits-09f25ad": false,
       "release/model-review-e0c4cf3": false,
       "release/direct-264-5a2d13f": false,
       "release/five-confirmed-credits-dd7b48d": false,
