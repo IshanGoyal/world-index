@@ -210,7 +210,13 @@ const HostedPlayer = (() => {
       // enforce sandbox flags, the frame policy and a stripped referrer.
       child.setAttribute("credentialless", "");
       child.addEventListener("error",()=>job.failed());
-      child.addEventListener("load",()=>job.loaded(),{once:true});
+      child.addEventListener("load",()=>{
+        if(!job.complete)return job.loaded();
+        // A second navigation invalidates the reviewed document for reuse.
+        job.navigated=true;
+        if(standby===job || previous===job)job.failed();
+      });
+      job.doc=doc;
       job.child=child;
       // Cross-origin keystrokes cannot bubble into this document. When
       // focus leaves the game at either edge, continue in that direction.
@@ -247,10 +253,12 @@ const HostedPlayer = (() => {
       return id===reservedId && has(id) && !mirrored(id) && capable() &&
         $("directory").hidden && $("copy").hidden;
     }
-    function mayRun(id){
+    function backgroundAllowed(id){
       const w=worlds.get(id);
-      return supportsPreload && preference?.checked && w && !w.multi && !w.interstitial &&
-        !w.contentAdvisory && hooks.preloadEligible?.(id);
+      return supportsPreload && preference?.checked && w && !w.multi && !w.interstitial && !w.contentAdvisory;
+    }
+    function mayRun(id){
+      return backgroundAllowed(id) && hooks.preloadEligible?.(id);
     }
     function intact(job){
       const {box,doc}=job;
@@ -258,6 +266,60 @@ const HostedPlayer = (() => {
         doc.URL==="about:srcdoc" && doc.body && (job.child ?
           doc.body.childNodes.length===3 && doc.body.childNodes[1]===job.child &&
           job.child.src===new URL(games.get(job.id).hostedUrl).href : !doc.body.childNodes.length);
+    }
+    // A single, short-lived return to the immediately preceding creator.
+    // Leave the original browsing context in place. Reparenting reloads it.
+    let foreground, previous, launchTimer, lastMove=-Infinity, coldUntil=0;
+    function canReturn(job){
+      return job.complete && !job.navigated && has(job.id) && !mirrored(job.id) && capable() &&
+        backgroundAllowed(job.id) && hooks.returnEligible?.(job.id) && intact(job) &&
+        modal.open && $("directory").hidden && $("copy").hidden && performance.now()>=coolUntil;
+    }
+    function releasePrevious(id){
+      const job=previous;
+      if(!job)return;
+      previous=null;
+      clearTimeout(job.retire);
+      window.cancelAnimationFrame(job.monitor);
+      job.browsing?.disconnect();
+      if(job.id===id && performance.now()<job.until && canReturn(job)){
+        job.box.removeAttribute("data-previous");
+        return job;
+      }
+      job.box.remove();
+    }
+    function remember(job){
+      if(!job || !frameLoaded || !canReturn(job))return;
+      previous=job;
+      const saved=()=>previous===job && job.failed===discard;
+      const discard=()=>{if(saved())releasePrevious();};
+      job.failed=discard;
+      job.box.hidden=job.box.inert=job.child.inert=true;
+      job.box.tabIndex=-1;
+      job.box.setAttribute("data-previous","");
+      const ttl=Math.min(12000,expiresAt(games.get(job.id))-Date.now());
+      job.until=performance.now()+ttl;
+      job.retire=setTimeout(discard,ttl);
+      if(typeof MutationObserver!=="undefined"){
+        job.browsing=new MutationObserver(()=>{
+          // A toolbar tap also writes hidden=true to the closed share sheet.
+          if(!$("directory").hidden || !$("copy").hidden)discard();
+        });
+        for(const node of [$("directory"),$("copy")])job.browsing.observe(node,{attributeFilter:["hidden"]});
+      }
+      // Drop the hidden game first if frame pacing suffers during the handoff.
+      let start,count=0;
+      function monitor(time){
+        if(!saved())return;
+        if(start==null)start=time;
+        else if(time-start>=450){
+          if((time-start)/(count+1)>40)return discard();
+          start=time;
+          count=0;
+        }else count++;
+        job.monitor=window.requestAnimationFrame(monitor);
+      }
+      job.monitor=window.requestAnimationFrame(monitor);
     }
     function releaseStage(claim){
       const job=standby;
@@ -271,9 +333,20 @@ const HostedPlayer = (() => {
       if(claim===job.id && canStage(claim) && intact(job) && (!job.child || mayRun(claim)))return job;
       job.box?.remove();
     }
-    function warmStage(id){
-      const ready=()=>canStage(id) && (modal.open ? frameLoaded : $("loading").hidden);
-      if(!ready())return releaseStage();
+    // Only a real tour arrival can request an early start. A pointer hint
+    // by itself never navigates a child. The foreground request goes first.
+    function anticipate(id){
+      if(!foreground || !capable() || !has(id) || mirrored(id) || !mayRun(id))return;
+      if(!foreground.child){
+        foreground.next=id;
+        return;
+      }
+      prepare(id);
+      warmStage(id,true);
+    }
+    function warmStage(id,early=false){
+      const ready=()=>canStage(id) && (modal.open ? frameLoaded || (early && !!foreground?.child) : $("loading").hidden);
+      if(!ready() || previous?.id===id)return releaseStage();
       if(standby?.id===id)return;
       releaseStage();
       const job=standby={id};
@@ -305,6 +378,9 @@ const HostedPlayer = (() => {
         } catch {}
       }
       function sample(first){
+        // Try the short window once. A stutter, a delayed idle callback or
+        // a slow display falls back to the longer observation period.
+        let quick=!job.child && first==null;
         let previous,windowStart,count=0,worst=0,smooth=0,slow=0;
         function frame(time){
           if(standby!==job)return;
@@ -317,12 +393,14 @@ const HostedPlayer = (() => {
           }
           previous=time;
           const span=time-windowStart;
-          if(span>=450){
+          if(quick && span>=120 && (span/count>22 || worst>50)){
+            quick=false;
+            smooth=0;
+          }
+          if(span>=(quick?120:450)){
             if(!ready())return discard();
             const mean=span/count;
             if(!job.child){
-              // Require two smooth windows before spending bandwidth. A
-              // busy stop can recover, or keep just the empty wrapper.
               smooth=mean<=28 && worst<=100 ? smooth+1 : 0;
               if(time-first>=4500)return decision("busy",mean,worst);
               if(smooth>=2){
@@ -372,7 +450,7 @@ const HostedPlayer = (() => {
         const box=job.box=externalBox(games.get(id));
         box.hidden=box.inert=true;
         box.tabIndex=-1;
-        box.addEventListener("error",discard,{once:true});
+        box.addEventListener("error",()=>job.failed?job.failed():discard(),{once:true});
         box.addEventListener("load",()=>{
           if(standby!==job)return;
           if(!ready())return discard();
@@ -386,6 +464,7 @@ const HostedPlayer = (() => {
     }
     function recheck(){
       if(option)option.hidden=!supportsPreload || !capable();
+      if(previous && !canReturn(previous))releasePrevious();
       if(standby && (!canStage(standby.id) || (standby.child && !mayRun(standby.id))))releaseStage();
     }
     if(preference && supportsPreload){
@@ -434,7 +513,7 @@ const HostedPlayer = (() => {
       staged={id,controller,promise};
     }
     // Reserving a connection alone never loads a game. Only warmStage
-    // can start the background request after foreground navigation settles.
+    // can start the background request after foreground navigation begins.
     function prepare(id) {
       if(staged && (id!==staged.id || !has(id)))cancelWarm();
       reservedId=allowHint() && has(id) && id!==active?.id && !mirrored(id) ? id : undefined;
@@ -480,6 +559,9 @@ const HostedPlayer = (() => {
     }
     function clear(keep) {
       releaseStage();
+      if(!keep)releasePrevious();
+      clearTimeout(launchTimer);
+      foreground=null;
       fetching?.abort();
       fetching=mirrorKey=null;
       frameLoaded=false;
@@ -488,12 +570,14 @@ const HostedPlayer = (() => {
       loading(false);
       const outgoing=wrapper;
       wrapper = null;
-      if(keep)outgoing?.remove();
-      else screen.replaceChildren();
+      if(!keep)screen.replaceChildren();
+      else if(outgoing!==previous?.box)outgoing?.remove();
     }
     function leave() {
       if (!active) return;
       active = null;
+      lastMove=-Infinity;
+      coldUntil=0;
       clear();
       if (document.pointerLockElement) document.exitPointerLock?.();
       if (modal.open) modal.close();
@@ -509,18 +593,33 @@ const HostedPlayer = (() => {
       }
       expiry = setTimeout(guard, Math.min(day, expiresAt(active) - Date.now()));
     }
-    function load(original=false) {
+    function load(original=false,action) {
       if (!active || !modal.open) return;
-      const primed=releaseStage(active.id);
+      const back=releasePrevious(action==="previous" ? active.id : undefined);
+      const primed=back || releaseStage(active.id);
       if(reservedId && reservedId!==active.id)prepare(null);
-      clear(primed?.box);
+      if(action==="next" && !mirrored(active.id))remember(foreground);
+      clear(primed?.box || previous?.box);
       guard();
       if (!has(active.id)) return;
       $("liveNext").focus({preventScroll:true});
+      const moving=action==="next" || action==="previous";
+      const at=performance.now();
+      // A live frame always wins. Coalesce very fast taps, then bound
+      // retries against a pending request. This deadline belongs to the
+      // last actual launch, so another selection cannot push it back.
+      const gap=at-lastMove;
+      if(primed?.child)coldUntil=0;
+      let defer=0;
+      if(moving && !primed?.child && window.requestAnimationFrame){
+        if(gap<80)defer=80;
+        else if(gap<240)defer=Math.max(0,coldUntil-at);
+      }
+      lastMove=moving ? at : -Infinity;
       const local=!original && mirrored(active.id);
       // External games paint over the journey. Bound the input-blocking
       // cover even when an unrelated resource delays the load event.
-      loading(true,local ? 250 : 80);
+      loading(true,local ? 250 : defer+80);
       const started = performance.now();
       if(local){
         const id=active.id;
@@ -571,7 +670,7 @@ const HostedPlayer = (() => {
         return;
       }
       const box=wrapper=primed?.box || externalBox(active);
-      const path=primed?.child ? (primed.complete?"preloaded":"preloading") : primed?"shell":"external";
+      const path=back ? "back" : primed?.child ? (primed.complete?"preloaded":"preloading") : primed?"shell":"external";
       const failed = () => {
         if (wrapper !== box) return;
         clear();
@@ -580,13 +679,13 @@ const HostedPlayer = (() => {
         hooks.status?.(active.id,"error");
         showFailure("Couldn’t load this world.");
       };
-      box.addEventListener("error", failed);
       function loaded(){
         if (wrapper !== box) return;
         if (!has(active.id)) return guard();
         // Cross-origin load events also fire for blocked content.
         // This only releases speculative work waiting on the foreground request.
-        frameLoaded=true;
+        coldUntil=0;
+        frameLoaded=job.complete=true;
         clearTimeout(timer);
         // A fast cross-origin navigation can report load before the
         // browser routes pointer input into the new frame. Allow a paint
@@ -605,11 +704,20 @@ const HostedPlayer = (() => {
         } catch {}
         hooks.frame?.(active.id,elapsed,path);
       }
-      const job=primed || {id:active.id,box};
+      const job=foreground=primed || {id:active.id,box};
       job.loaded=loaded;
       job.failed=failed;
+      if(!primed)box.addEventListener("error",()=>job.failed());
+      function attach(){
+        if(foreground!==job || !has(job.id))return;
+        coldUntil=performance.now()+320;
+        mountExternal(job);
+        if(job.next)anticipate(job.next);
+      }
       function mount(){
-        if(wrapper===box && has(job.id))mountExternal(job);
+        if(foreground!==job)return;
+        if(defer)launchTimer=setTimeout(attach,Math.max(0,started+defer-performance.now()));
+        else attach();
       }
       timer = setTimeout(() => {
         if (wrapper !== box || frameLoaded) return;
@@ -635,10 +743,11 @@ const HostedPlayer = (() => {
         Promise.resolve().then(loaded);
       }else{
         box.addEventListener("load",mount,{once:true});
-        screen.replaceChildren(box);
+        if(previous)screen.append(box);
+        else screen.replaceChildren(box);
       }
     }
-    function start(id) {
+    function start(id,action) {
       // Replace the isolated frame in place. Closing and reopening the
       // dialog forces a second focus and layout pass on every creator jump.
       if (!has(id)) {
@@ -658,7 +767,7 @@ const HostedPlayer = (() => {
         modal.inert=false;
         modal.show();
       }
-      load();
+      load(false,action);
       return true;
     }
     $("hostedRetry").onclick = () => {
@@ -680,7 +789,7 @@ const HostedPlayer = (() => {
       else recheck();
       guard();
     });
-    return {start, renew, close:leave, prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
+    return {start, renew, close:leave, prepare, warm, anticipate, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},
       get frameLoaded(){return frameLoaded && modal.open && has(active?.id);},
       get framePending(){return !!wrapper && !frameLoaded && modal.open && has(active?.id);},
       get open(){return modal.open;}};

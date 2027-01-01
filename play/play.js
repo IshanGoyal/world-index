@@ -61,7 +61,8 @@
   const hosted = hasHosted
     ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
         step, repeatNext, menu:()=>setMenu(true),
-        preloadEligible:id=>canDraw(byId.get(id)) && trip.peek()===id,
+        preloadEligible:id=>canDraw(byId.get(id)) && reservation()===id,
+        returnEligible:id=>canDraw(byId.get(id)),
         touch:()=>coarse.matches, touchVerified:id=>Travel.qualified(id,true),
         status:(id,status)=>{
           // Retrying an embed is a new foreground request. Discard a pin
@@ -751,8 +752,11 @@
       });
       syncBrowsing();
       trip.arrive(w.id,action);
-      // Pick once now. A later Tab uses this same reservation unless approval changes.
-      reserve();
+      // After Back, spend the same single preload slot in that direction.
+      // Reading history here never consumes a stop or changes the Tab draw.
+      retracing=hosted.open && action==="previous" ? trip.peekBack() : undefined;
+      const next=reserve();
+      if(hosted.open)hosted.anticipate?.(next);
       $("player").dataset.world=w.id;
       $("credits").hidden=hosted.open;
       const shared = [...ids,...hosted.ids(),...(active ? [active.id] : [])];
@@ -789,10 +793,15 @@
     reserve();
     prepareNext();
   });
+  let retracing;
+  function reservation(){
+    if(retracing && hosted.open && hosted.has(retracing) && canDraw(byId.get(retracing)))return retracing;
+    return trip.peek();
+  }
   function reserve(){
-    const id=trip.peek();
-    // Keep the selected origin's head start until its frame loads. The
-    // frame callback prepares the same reserved draw once the shell settles.
+    const id=reservation();
+    // Keep the selected origin's hint until its own request starts.
+    // Eligible external games can then anticipate the next stop.
     if(!hosted.open || hosted.frameLoaded)hosted.prepare(id);
     return id;
   }
@@ -835,7 +844,7 @@
       return true;
     }
     player.park();
-    if(!hosted.start(id))return false;
+    if(!hosted.start(id,action))return false;
     changed(w,action,false,inputAt);
     $("liveTitle").textContent=w.name;
     $("original").href=w.url;

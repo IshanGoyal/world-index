@@ -48,7 +48,7 @@ test("creator approvals are separate from the pinned player and match the catalo
     assert.equal(worlds.get(a.id).repo||null,a.repo);
   }
   assert.match(read("index.html"),/src="src\/hosted\.js"[\s\S]+src="play\/play\.js"/);
-  assert.match(read("play/play.js"),/hosted\.start\(id\)/);
+  assert.match(read("play/play.js"),/hosted\.start\(id,action\)/);
   assert.match(read("play/play.js"),/live:here, touch:/);
   assert(!/postMessage|allow-popups|allow-top-navigation|allow-forms/.test(read("src/hosted.js")));
 });
@@ -338,12 +338,120 @@ test("only an idle, empty, reserved creator shell can be promoted in place", t=>
   assert(!expiring.isConnected);
 });
 
+test("a slow foreground asset does not consume a one-second head start",async t=>{
+  const {ui,frames,requests,idle,flush,paint,a,b}=stageFixture(t,{preloadEligible:()=>true});
+  assert(ui.start(a.id));
+  ui.anticipate(b.id);
+  assert.equal(idle.size,0,"fetch the active document first");
+  const [current]=frames;
+  current.events.load();
+  assert.deepEqual(requests,[a.hostedUrl]);
+  const next=flush();
+  next.events.load();
+  paint(10);
+  assert.equal(idle.size,0,"one short window is insufficient");
+  paint(8);
+  flush();
+  assert.deepEqual(requests,[a.hostedUrl,b.hostedUrl]);
+  assert(!ui.frameLoaded,"a reservation is not a foreground load");
+  next.contentDocument.body.childNodes[1].events.load();
+  paint(44);
+  assert(ui.start(b.id,"next"));
+  await Promise.resolve();
+  assert(ui.frameLoaded && !next.inert && !current.isConnected);
+  assert.equal(requests.length,2);
+});
+
+test("150 ms skips cancel superseded navigations and keep a single foreground launch",t=>{
+  const {ui,frames,timers,requests,paint,a,b,c}=stageFixture(t);
+  function move(game,action){
+    assert(ui.start(game.id,action));
+    const [box]=frames;
+    box.events.load();
+    return box;
+  }
+  const first=move(a,"next");
+  assert.deepEqual(requests,[a.hostedUrl]);
+  paint(10,15);
+  const skipped=move(b,"next");
+  const stale=timers.get(170);
+  assert(stale && !first.isConnected);
+  paint(10,15);
+  const last=move(c,"next");
+  assert(!skipped.isConnected && last.isConnected);
+  stale();
+  assert.deepEqual(requests,[a.hostedUrl]);
+  // This press inherits the original deadline, with just 20 ms left.
+  timers.get(20)();
+  assert.deepEqual(requests,[a.hostedUrl,c.hostedUrl]);
+  paint(2,15);
+  move(b,"previous");
+  const canceled=timers.get(80);
+  ui.close();
+  canceled();
+  assert.equal(requests.length,2,"closing must cancel the last delayed navigation");
+});
+
+test("Back reuses just one intact, eligible game and evicts it on policy changes",async t=>{
+  const log=[];
+  let eligible=true;
+  const {ui,frames,timers,requests,paint,a,b,c,nav,get}=stageFixture(t,{
+    returnEligible:()=>eligible,frame:(id,ms,path)=>log.push([id,path])
+  });
+  function launch(game,action){
+    paint(20);
+    assert(ui.start(game.id,action));
+    const box=[...frames].find(f=>!f.inert);
+    box.events.load();
+    box.contentDocument.body.childNodes[1].events.load();
+    return box;
+  }
+  const first=launch(a);
+  const child=first.contentDocument.body.childNodes[1];
+  const second=launch(b,"next");
+  assert(first.hidden && first.inert && child.inert && second.isConnected);
+  const oldTimer=timers.get(12000);
+  assert(ui.start(a.id,"previous"));
+  await Promise.resolve();
+  assert(!first.hidden && !first.inert && !child.inert && !second.isConnected);
+  assert.equal(first.contentDocument.body.childNodes[1],child);
+  assert.deepEqual(log.at(-1),[a.id,"back"]);
+  assert.deepEqual(requests,[a.hostedUrl,b.hostedUrl]);
+  launch(b,"next");
+  oldTimer();
+  assert(first.isConnected,"an old timer must not evict a newly saved session");
+  const third=launch(c,"next");
+  assert(!first.isConnected && third.isConnected && frames.size===2);
+  timers.get(12000)();
+  assert.equal(frames.size,1);
+  for(const cancel of [
+    ()=>{nav.connection.saveData=true;nav.connection.events.change();nav.connection.saveData=false;},
+    ()=>{get("preloadNext").checked=false;get("preloadNext").events.change();get("preloadNext").checked=true;},
+    ()=>{document.hidden=true;document.events.visibilitychange();document.hidden=false;},
+    ()=>{eligible=false;ui.prepare(c.id);eligible=true;},
+    ()=>paint(12,50),
+    box=>box.contentDocument.body.childNodes[1].events.error(),
+    box=>box.contentDocument.body.childNodes[1].events.load(),
+    box=>{box.contentDocument.URL="about:blank";ui.prepare(c.id);}
+  ]){
+    const old=launch(a);
+    launch(b,"next");
+    assert.equal(frames.size,2);
+    cancel(old);
+    assert(!old.isConnected && frames.size===1);
+  }
+  eligible=false;
+  const ineligible=launch(a);
+  launch(b,"next");
+  assert(!ineligible.isConnected);
+});
+
 test("delayed idle retries resample within a bounded window",t=>{
   const {ui,paint,animation,idle,flush,requests,timers,a,b}=stageFixture(t,{preloadEligible:()=>true});
   function delay(game){
     ui.prepare(game.id);ui.warm(game.id);
     flush().events.load();
-    paint(60);
+    paint(18);
     const [late]=idle;
     idle.clear();
     late({timeRemaining:()=>0});
@@ -359,7 +467,7 @@ test("delayed idle retries resample within a bounded window",t=>{
   flush();
   assert.deepEqual(requests,[a.hostedUrl]);
   delay(b);
-  paint(240);
+  paint(282);
   flush();
   assert.equal(animation.size,0);
   assert.deepEqual(requests,[a.hostedUrl],"do not extend the sampling budget");
@@ -396,7 +504,7 @@ test("a busy game keeps its shell, recovers on smooth frames and drops a costly 
   assert.equal(animation.size,0,"avoid immediately starting another game");
   paint(960);
   reserve(b);
-  paint(60);
+  paint(18);
   assert(!cool.isConnected && idle.size===1);
   paint(12);
   flush();
@@ -446,7 +554,7 @@ test("creator preload defaults on for capable devices and stays idle, revocable 
   assert.deepEqual(requests,[]);
   const preload=()=>{
     const box=stage();
-    paint(60);
+    paint(18);
     flush();
     const [before,child,after]=box.contentDocument.body.childNodes;
     assert(box.inert && child.inert && !box.hidden && !box.focused);
@@ -484,7 +592,7 @@ test("creator preload defaults on for capable devices and stays idle, revocable 
   timers.get(150)();
   const box=flush();
   box.events.load();
-  paint(60);
+  paint(18);
   flush();
   const count=requests.length;
   box.contentDocument.body.childNodes[1].events.load();
