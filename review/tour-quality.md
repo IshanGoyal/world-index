@@ -2,14 +2,50 @@
 
 ## December 31 in-page review
 
-The index contains 1,147 worlds. 264 support in-page play on at least one device, 881 open on the creator’s site and two are temporarily unavailable.
+The index contains 1,147 worlds. 300 support in-page play on at least one device, 845 open on the creator’s site and two are temporarily unavailable.
 
-The December 31 review cleared 250 desktop games and 221 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
+The December 31 review cleared 286 desktop games and 257 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
 
 Each local receipt identifies the creator and exact launch, the reviewed device, the action, the visible result and the hashes of the two captures. The player checks the review date, identity, launch and device before admission. Timings include deliberate waits and capture overhead. A direct-only control pass leaves the game out of automatic rotation on that device. Previous CI evidence remains attached to the device it tested.
 
 | World | In-page | Shuffle |
 | --- | --- | --- |
+| [Cadde2027](local-controls/ef0cb26f7dcc.json) | Both | — |
+| [MIT Simulator](local-controls/d5c6380281f6.json) | Both | — |
+| [Grand Theft Ally](local-controls/bb877a4c3ee2.json) | Both | — |
+| [Ride Around Cambridge](local-controls/8724d18e9b56.json) | Both | — |
+| [Montreux Drift](local-controls/0136931156ce.json) | Both | — |
+| [Michigan Simulator](local-controls/ad70c660a956.json) | Both | — |
+| [DriveBoston](local-controls/5b78854f7917.json) | Both | — |
+| [Bay Pilot](local-controls/965f971ca369.json) | Both | — |
+| [Forever to Thee](local-controls/8937f5d24ac7.json) | Both | — |
+| [GT: Rivas City](local-controls/488369d3010c.json) | Both | — |
+| [Block Shanghai](local-controls/af91987f18bc.json) | Both | — |
+| [Ginzan Onsen 3D](local-controls/dd1694cb0a91.json) | Both | — |
+| [Gubat](local-controls/97a099b77dba.json) | Both | — |
+| [Jaipur 3D](local-controls/7d54fcf29953.json) | Both | — |
+| [Lismore 1:1](local-controls/b609652b270b.json) | Both | — |
+| [Roam Bahrain](local-controls/8090e478d1f0.json) | Both | — |
+| [Fudan World](local-controls/28811cec5e85.json) | Both | — |
+| [Slop Shanghai](local-controls/dc131073f600.json) | Both | — |
+| [Shirakawa-go 3D](local-controls/2d3f5b51e71e.json) | Both | — |
+| [VIT Vellore Simulator](local-controls/ff065df8b1c4.json) | Both | — |
+| [Slop New York](local-controls/747b97c5450e.json) | Both | — |
+| [Slop Nairobi](local-controls/ae258cae30af.json) | Both | — |
+| [Slop Singapore](local-controls/c7f704f99b03.json) | Both | — |
+| [Slop Barcelona](local-controls/52d4ba3b77e4.json) | Both | — |
+| [Slop Helsinki](local-controls/7f91fc2258a0.json) | Both | — |
+| [Slop San Francisco](local-controls/bf17b66f68ad.json) | Both | — |
+| [Slop Seattle](local-controls/8d519dad6689.json) | Both | — |
+| [Karachi in 3D](local-controls/912ed45ae605.json) | Both | — |
+| [Procedural Tokyo](local-controls/45ff74504cdf.json) | Both | — |
+| [Zurich, live](local-controls/09ba466537a1.json) | Both | — |
+| [Road Zipper: Golden Gate Bridge](local-controls/ff759acc25cf.json) | Both | — |
+| [Porto Ride](local-controls/bce6ef71780f.json) | Both | — |
+| [The Crack](local-controls/dd9828a37dc7.json) | Both | — |
+| [Maldives by Boat](local-controls/dbb33c4d86ac.json) | Both | — |
+| [London 1666](local-controls/9b7ff359d8b0.json) | Both | — |
+| [Rocky Top Walkabout](local-controls/c24c0c2aa014.json) | Both | — |
 | [Nagoya Sky View](local-controls/2589f502a79d.json) | Both | — |
 | [Nederlive](local-controls/2d40b9666a4a.json) | Both | — |
 | [Curva Ciega](local-controls/cb05ecd8b423.json) | Both | — |

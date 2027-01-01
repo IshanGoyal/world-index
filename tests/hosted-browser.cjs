@@ -127,7 +127,18 @@ async function smoke(browser,mobile) {
       if(listed){
         assert(await playable.count()>0);
         if(mobile)await act(tile);
-        else await query.press("Enter");
+        // Enter selects the first playable exact title. Use the keyboard to
+        // reach the requested creator when multiple listings share a title.
+        else if(active.some(b=>b.id!==a.id && b.name===a.name && pool.includes(b.id))){
+          const same=active.filter(b=>b.name===a.name && pool.includes(b.id)).map(b=>b.id);
+          const order=await page.locator("#results [data-world]").evaluateAll(nodes=>nodes.map(n=>n.dataset.world));
+          const first=order.findIndex(id=>same.includes(id)), target=order.indexOf(a.id);
+          assert(first>=0 && target>=first);
+          assert.equal(await query.getAttribute("aria-activedescendant"),"result-"+first);
+          for(let row=first;row<target;row++)await query.press("ArrowDown");
+          assert.equal(await query.getAttribute("aria-activedescendant"),await tile.getAttribute("id"));
+          await query.press("Enter");
+        }else await query.press("Enter");
       }else{
         // A game lacking touch evidence can still open via a shared link.
         assert(mobile && !touchIds.includes(a.id));

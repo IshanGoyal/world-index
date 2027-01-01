@@ -1,0 +1,40 @@
+{
+  "id": "9b7ff359d8b0",
+  "url": "https://greatfireoflondon.co.uk",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "d7adb1ea7a1da47d2543409417dd0620147ea33089984cc270c8bd1bbe8c7ae9",
+  "creator": "https://x.com/OrenLevin_me/status/2134737151560700330",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 2000,
+    "inputMs": 13137,
+    "ms": 15113,
+    "before": "34956175cb04628211a5f9b568f81bd584e83cf8e4dbdb4df34995d44b0f0718",
+    "after": "4c6d8b6399774f95525bc906831ea83113410acb91dd5646ea318403bdb6e76e",
+    "action": "Start the walk and hold W to move down Pudding Lane.",
+    "result": "The player walked past the bakery stall into the lane where the interaction changed from Pick up bucket to Lend a hand.",
+    "controls": "Start the walk and hold W to move down Pudding Lane.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1893,
+    "inputMs": 10434,
+    "ms": 11485,
+    "before": "6b86d4a3165f67c58647d0f32ddae53478804248ffb5f974524f65488276ff59",
+    "after": "3ccd8a43666c6354c5038c86716628a06fd6f44b76eeb92dedb84780047dd21c",
+    "action": "Start the walk and swipe left to turn.",
+    "result": "The camera turned away from the street toward the stall holding rows of bread.",
+    "controls": "Start the walk and swipe left to turn.",
+    "directOnly": true
+  }
+}

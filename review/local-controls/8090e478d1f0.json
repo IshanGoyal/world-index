@@ -1,0 +1,40 @@
+{
+  "id": "8090e478d1f0",
+  "url": "https://sediyev.github.io/roam-bahrain/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "fda6b7f826ad8994c1270ad09d9be393b7739d5a2eac4009bb962e6705c43bc2",
+  "creator": "https://github.com/sediyev/roam-bahrain",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1714,
+    "inputMs": 10403,
+    "ms": 13014,
+    "before": "95d8ff66648ce3ab82a7453cdc929dd33b220353ebfeb2460b20c3e4d1152879",
+    "after": "302a76b906c50571c5a443cc5404c657b852ddf61b2b8a18e16f3d2c6e336dff",
+    "action": "Hold W to drive the taxi.",
+    "result": "The taxi approached the intersection and accelerated from 0 to 32 km/h.",
+    "controls": "Hold W to drive the taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1535,
+    "inputMs": 17824,
+    "ms": 19251,
+    "before": "68218be3b864ea4e951c0cb19fe359d4c776999c180af3ea1405f4d2a209c2ec",
+    "after": "41e925c374ffa8c3e45543db53779e0dfe82bb06730d04da6a200953c205c423",
+    "action": "Swipe left across the street to turn the camera.",
+    "result": "The camera rotated from behind the stopped taxi to a side view facing the storefronts.",
+    "controls": "Swipe left across the street to turn the camera.",
+    "directOnly": true
+  }
+}

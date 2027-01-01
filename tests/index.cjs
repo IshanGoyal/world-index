@@ -406,7 +406,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 349,
+  phone: 374,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -427,7 +427,7 @@ assert.equal(E.find(sample, { ...basic, measured: true }, new Set()).rows.length
 
 const bridge = run({ q: "Golden Gate Bridge" }).rows;
 assert.equal(bridge.find((w) => w.url === "https://sfroadzipper.com/").phone, "touch");
-assert.equal(bridge.find((w) => w.url === "https://cargoshipcaptain.com/").phone, "limited");
+assert.equal(bridge.find((w) => w.url === "https://cargoshipcaptain.com/").phone, "touch");
 let sorts = 0;
 const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
 for (const key of Object.keys(E.sortTypes).filter((k) => k !== "relevance"))
@@ -1402,6 +1402,42 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     assert(!passes[profile][ravine.id]);
   }
   for (const [id, profiles, creatorPosts, verified=profiles] of [
+    ["ef0cb26f7dcc",[],undefined,["desktop","touch"]],
+    ["d5c6380281f6",[],undefined,["desktop","touch"]],
+    ["bb877a4c3ee2",[],undefined,["desktop","touch"]],
+    ["8724d18e9b56",[],undefined,["desktop","touch"]],
+    ["0136931156ce",[],undefined,["desktop","touch"]],
+    ["ad70c660a956",[],undefined,["desktop","touch"]],
+    ["5b78854f7917",[],undefined,["desktop","touch"]],
+    ["965f971ca369",[],["https://x.com/snowmaker/status/2135866766647754858"],["desktop","touch"]],
+    ["8937f5d24ac7",[],undefined,["desktop","touch"]],
+    ["488369d3010c",[],undefined,["desktop","touch"]],
+    ["af91987f18bc",[],undefined,["desktop","touch"]],
+    ["dd1694cb0a91",[],undefined,["desktop","touch"]],
+    ["97a099b77dba",[],undefined,["desktop","touch"]],
+    ["7d54fcf29953",[],undefined,["desktop","touch"]],
+    ["b609652b270b",[],undefined,["desktop","touch"]],
+    ["8090e478d1f0",[],undefined,["desktop","touch"]],
+    ["28811cec5e85",[],undefined,["desktop","touch"]],
+    ["dc131073f600",[],undefined,["desktop","touch"]],
+    ["2d3f5b51e71e",[],undefined,["desktop","touch"]],
+    ["ff065df8b1c4",[],undefined,["desktop","touch"]],
+    ["747b97c5450e",[],undefined,["desktop","touch"]],
+    ["ae258cae30af",[],undefined,["desktop","touch"]],
+    ["c7f704f99b03",[],["https://x.com/BlurSpline/status/2114222434425745531"],["desktop","touch"]],
+    ["52d4ba3b77e4",[],["https://x.com/biko8/status/2114815921403695196","https://x.com/biko8/status/2122778315404836981"],["desktop","touch"]],
+    ["7f91fc2258a0",[],undefined,["desktop","touch"]],
+    ["bf17b66f68ad",[],["https://x.com/unable0_/status/2113784642406842438"],["desktop","touch"]],
+    ["8d519dad6689",[],undefined,["desktop","touch"]],
+    ["912ed45ae605",[],undefined,["desktop","touch"]],
+    ["45ff74504cdf",[],["https://x.com/jeantimex/status/2106535398990377126"],["desktop","touch"]],
+    ["09ba466537a1",[],["https://x.com/heynmodi/status/2137875239321075992"],["desktop","touch"]],
+    ["ff759acc25cf",[],["https://x.com/snowmaker/status/2135866764143816881"],["desktop","touch"]],
+    ["bce6ef71780f",[],["https://x.com/benevenuto/status/2136786496879292868"],["desktop","touch"]],
+    ["dd9828a37dc7",[],undefined,["desktop","touch"]],
+    ["dbb33c4d86ac",[],undefined,["desktop","touch"]],
+    ["9b7ff359d8b0",[],undefined,["desktop","touch"]],
+    ["c24c0c2aa014",[],undefined,["desktop","touch"]],
     ["b8b98973193b",[],["https://x.com/marcus_s_deng/status/2125124884946919550"],["desktop","touch"]],
     ["8ad533607cde",[],undefined,["desktop","touch"]],
     ["f8408d2cb612",[],["https://x.com/TamJohn20765624/status/2131986449931338227"],["desktop","touch"]],

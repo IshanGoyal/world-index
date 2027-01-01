@@ -1,0 +1,40 @@
+{
+  "id": "8724d18e9b56",
+  "url": "https://ridecambridge.com/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "7fa0db7f4ec3d0c926e18e2efc9c6711a5bb258125b49268c4c3f6aed840d4da",
+  "creator": "https://x.com/abdumajid_3001/status/2136543442633105584",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1851,
+    "inputMs": 42807,
+    "ms": 44995,
+    "before": "50a97e518e2db9dfd59598529937de988516eeeb5a8fb80afa938ad8f5aa6022",
+    "after": "46dddf3853c98a9737c063651f0ac115dc85f4069c2302fbd699be4c82569f6c",
+    "action": "Choose Start riding and hold W to pedal.",
+    "result": "The bicycle moved past the stone wall on King’s Parade and accelerated from 0 to 8 mph.",
+    "controls": "Choose Start riding and hold W to pedal.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1877,
+    "inputMs": 24501,
+    "ms": 26835,
+    "before": "2c62d47ae0bc26e36a2e19780a0e841c69779d6752ada42d988a71c5341be16f",
+    "after": "a4b1eb52874457319ef9975c401bbeca8e4d63513fca5b5fdce1e110b262401a",
+    "action": "Choose Start riding and hold Pedal.",
+    "result": "The bicycle advanced along King’s Parade and the speed rose from 0 to 8 mph.",
+    "controls": "Choose Start riding and hold Pedal.",
+    "directOnly": true
+  }
+}

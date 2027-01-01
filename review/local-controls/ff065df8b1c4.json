@@ -1,0 +1,40 @@
+{
+  "id": "ff065df8b1c4",
+  "url": "https://thanmayroobanathans.github.io/vit-sim/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "bc5cae5c4049bcfeef782bdfe3331021d485d11bbf2f01710faf11066ab6c888",
+  "creator": "https://github.com/thanmayroobanathans/vit-sim",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1067,
+    "inputMs": 10415,
+    "ms": 12560,
+    "before": "0bf9e944e435f59b465f0ba9e685c2c70a6507b2db7320cbebc7e68ae52c9f4e",
+    "after": "7ff3fb04540f07b2b132d0b4c0fb5c3efca1fdf92ec0d582563e6aedcb6c5dda",
+    "action": "Hold W to walk forward.",
+    "result": "The student turned away from the camera and advanced across the lawn toward the campus buildings.",
+    "controls": "Hold W to walk forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1306,
+    "inputMs": 9081,
+    "ms": 10855,
+    "before": "f3ffcc8580d8c05d4ceb2447a8843696adfa14008f1ffe69fa0e50ae36bb44aa",
+    "after": "49d224f5a6245466071ae97d4ef7a81b561b25e42c341803c29852cc5bb3b80f",
+    "action": "Swipe left across the scene to turn the camera.",
+    "result": "The view turned away from the long block toward the low building, showing the student from the front.",
+    "controls": "Swipe left across the scene to turn the camera.",
+    "directOnly": true
+  }
+}

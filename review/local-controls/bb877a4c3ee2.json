@@ -1,0 +1,40 @@
+{
+  "id": "bb877a4c3ee2",
+  "url": "https://almere.midego.net/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "72c1024a2a28be242136220f96c18491e436a229d25f128fa00e425eb75d2718",
+  "creator": "https://x.com/midego1/status/2137020627639009449",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1718,
+    "inputMs": 17737,
+    "ms": 19715,
+    "before": "0fb59d89193624b07c24c6d6f3a677f56c56c75ef8dac1d9370817002246a8b6",
+    "after": "3ea1dae4bdde77218bd73c26da530da391bfa51527ceb458854625d633d6ff56",
+    "action": "Choose Vrij rondlopen and hold W to walk.",
+    "result": "The character walked toward the glass storefront until a conversation prompt appeared.",
+    "controls": "Choose Vrij rondlopen and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1518,
+    "inputMs": 15894,
+    "ms": 17160,
+    "before": "e273cb234d9cc6380d0af050db3fda072d37ec354ee60e6c8d824f176a2839c5",
+    "after": "e458c81c49ea2b41f1a35e079ef777774ad32200eab68910cbb061938373c161",
+    "action": "Choose Vrij rondlopen and swipe left to look around.",
+    "result": "The camera turned from the shop windows toward the road and the building across the street.",
+    "controls": "Choose Vrij rondlopen and swipe left to look around.",
+    "directOnly": true
+  }
+}

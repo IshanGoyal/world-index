@@ -1,0 +1,40 @@
+{
+  "id": "bf17b66f68ad",
+  "url": "https://unable12.github.io/slop-sanfrancisco/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "67f2580484329f964d3b8f1d376c570d2610a73674469ebc1b43a795acf42459",
+  "creator": "https://github.com/unable12/slop-sanfrancisco",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1548,
+    "inputMs": 27724,
+    "ms": 30128,
+    "before": "7a1b34c4c70d94fa18d903c838451bb5b5a61c148e546eda53f5df954367534f",
+    "after": "c5cb60d0873c59cc74965fdf9a49a24e52ad6b1205f59066a60f391f93fbe446",
+    "action": "Hold W to drive along Market Street.",
+    "result": "The robotaxi crossed the intersection at Montgomery Street and its speed rose from 0 to 46 mph.",
+    "controls": "Hold W to drive along Market Street.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1607,
+    "inputMs": 26288,
+    "ms": 27412,
+    "before": "8ecab9175db0ff135ada1c7c844e995aaddd19d5fe1ca44f845d8665fab4ec29",
+    "after": "cea6ca246aea189f60e67e121a2b9b701dbf934c53166777e2b044d50bd2115e",
+    "action": "Swipe left to look across the intersection.",
+    "result": "The view turned from behind the car toward the cross street with a pedestrian alongside the car.",
+    "controls": "Swipe left to look across the intersection.",
+    "directOnly": true
+  }
+}

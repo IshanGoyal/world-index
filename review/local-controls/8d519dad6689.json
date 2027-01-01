@@ -1,0 +1,40 @@
+{
+  "id": "8d519dad6689",
+  "url": "https://treycausey.github.io/slop-seattle/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "511af6913956da74ff940ba5954d8a779ffdb92525d4937b52cbdfa3b6fe3ac5",
+  "creator": "https://github.com/treycausey/slop-seattle",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1683,
+    "inputMs": 10610,
+    "ms": 12866,
+    "before": "20f40d4f7b9864aa9e756db9fb561c93eac8919e7a2410d042db0ff43493d3bb",
+    "after": "406cfadf5c21f9247844fda79fb209e7fa5f0ffc9935495d52e9d86f5b30540a",
+    "action": "In Fly mode, hold W to move the helicopter forward.",
+    "result": "The helicopter moved toward the Space Needle. The location changed from Broad Street to Space Needle and the speed rose to 115 mph.",
+    "controls": "In Fly mode, hold W to move the helicopter forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1430,
+    "inputMs": 14510,
+    "ms": 17558,
+    "before": "fc9c8d77ae93a2b20fae4662019e7e42715ed9f42d6caa3821808d2a90e6d058",
+    "after": "030e27c8aee04066b2b29097dbcc316ade1ab89fa87e0b457ee4060e32bcbe7f",
+    "action": "In Fly mode, hold the up arrow to climb.",
+    "result": "The helicopter rose above the observation deck of the Space Needle while its forward speed stayed at zero.",
+    "controls": "In Fly mode, hold the up arrow to climb.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "97a099b77dba",
+  "url": "https://gelogabz.github.io/gubat-interactive-map-proj/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "5e97fe97bcdd12081c786caa35a51ab6ac25c5d806b5e8bfb78c9737e9847fd3",
+  "creator": "https://github.com/gelogabz/gubat-interactive-map-proj",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1849,
+    "inputMs": 10409,
+    "ms": 12967,
+    "before": "c979a3774a61aefc03e0ac086502f0d707628d40e36cf950e2a9886cb2c487de",
+    "after": "bbfd2b1405dd778da900dacfab9c94d898679e7cdf6ca5e4b91723ed0674ac36",
+    "action": "Hold W to drive the yellow taxi.",
+    "result": "The taxi passed the roadside trees and accelerated from 0 to 33 km/h.",
+    "controls": "Hold W to drive the yellow taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1713,
+    "inputMs": 21188,
+    "ms": 24105,
+    "before": "006f35e0d72fb0dfb2bc9aa396c81941871609fc593240a52de41cc0692089e3",
+    "after": "05edd9289b7cf503b7c2b45ee1a5bcc3ed579e9c552c8948a4e24336accb5bb2",
+    "action": "Push the left stick up and hold it to drive.",
+    "result": "The taxi advanced along the center lines toward the crosswalk, passing the streetlight and trees on the right.",
+    "controls": "Push the left stick up and hold it to drive.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ae258cae30af",
+  "url": "https://briankariuki.github.io/slop-nairobi/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "ced373c7c88c4e54e9784d38a5c10bde032db6e71439babf6c5bf68e6e3c1948",
+  "creator": "https://github.com/briankariuki/slop-nairobi",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1754,
+    "inputMs": 21390,
+    "ms": 23931,
+    "before": "c69cd772706c9ac5c74211f7c2f865eeee9095879df4e5b62712b2a0ed30a1c7",
+    "after": "ff654309bb9cc9839d75ce1d45fff03a050e0b6cb2eec659cc27f4ce503b3a02",
+    "action": "Hold W to drive along Kenyatta Avenue.",
+    "result": "The green car advanced along the avenue, accelerating from 0 to 38 km/h.",
+    "controls": "Hold W to drive along Kenyatta Avenue.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1639,
+    "inputMs": 21145,
+    "ms": 24065,
+    "before": "85669791aed8ea50505b0d322669bdb9dc4639de40a1fd6367d15f45444170c3",
+    "after": "41c502830ffe1e1ee71f722a1a734147b4292fc1c09b0ddc23e0b43eea315d15",
+    "action": "Push the left stick up and hold it to drive.",
+    "result": "The car moved past the pedestrian on the left and closer to the junction ahead.",
+    "controls": "Push the left stick up and hold it to drive.",
+    "directOnly": true
+  }
+}

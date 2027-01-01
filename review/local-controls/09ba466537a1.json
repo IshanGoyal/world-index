@@ -1,0 +1,40 @@
+{
+  "id": "09ba466537a1",
+  "url": "https://heynish.github.io/zurich-live/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "ec2891badc5302b215f2178701e7923cb0fe57a4b98cbeb80159b4d40e1253bc",
+  "creator": "https://github.com/heynish/zurich-live",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1900,
+    "inputMs": 13259,
+    "ms": 15587,
+    "before": "10f7a07c2cf097aec3f18e8202652d1193bd434a54077a3925a5bfa73b86ffd1",
+    "after": "e8956fb63596668f648725e152343a256fa2d9e99991c6bdc4d792208e058ad6",
+    "action": "Choose Ride it yourself and hold W to pedal.",
+    "result": "The bicycle passed the blue box and approached the green bench as the speed rose from 2 to 18 km/h.",
+    "controls": "Choose Ride it yourself and hold W to pedal.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1734,
+    "inputMs": 14283,
+    "ms": 15334,
+    "before": "da52c7789eac4e0c47b7db5827392ff9b805a80f58473c434da1fee7787f14ed",
+    "after": "86feb620649da39d49eeb6e0c76fbe338e3a0204f055de447c69ea9cf48e9ff3",
+    "action": "Choose Ride it yourself and swipe across the street to look around.",
+    "result": "The camera turned toward the shop windows and the look-around tutorial showed a check mark.",
+    "controls": "Choose Ride it yourself and swipe across the street to look around.",
+    "directOnly": true
+  }
+}

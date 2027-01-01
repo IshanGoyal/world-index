@@ -1,0 +1,40 @@
+{
+  "id": "5b78854f7917",
+  "url": "https://markleary.github.io/drive-boston/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "2d32eed201c901ec9c43e35f7a5ee4d7d754c46f1fefa0a4b735963e517c73c5",
+  "creator": "https://github.com/markleary/drive-boston",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1673,
+    "inputMs": 31337,
+    "ms": 34212,
+    "before": "79d9adb6722f716c21a9d8f3acf6b53c7f2f91a7c5f79a8b88a6ac71fe270a72",
+    "after": "2b2782a80040da3c5af91716f8c977a03ff419964faefd2d1b9d8ac59ddd5338",
+    "action": "Select Start driving, then hold W to accelerate.",
+    "result": "The car drove toward Dartmouth Street on Boylston Street, reaching 33 mph.",
+    "controls": "Select Start driving, then hold W to accelerate.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 1622,
+    "inputMs": 22436,
+    "ms": 24929,
+    "before": "5a50cd22a8ff8b46d7e74ae0b9b9bc2262fd8e20b62db9ff1a6ab42cc56e1678",
+    "after": "9a59d4627b7dd93ee2cbdb1f0923c7108bee558016aa8c6560c83b99046c3f93",
+    "action": "Select Start driving, then press and hold Gas.",
+    "result": "The car moved down Boylston Street and the speed rose from 0 to 31 mph.",
+    "controls": "Select Start driving, then press and hold Gas.",
+    "directOnly": true
+  }
+}

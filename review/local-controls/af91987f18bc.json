@@ -1,0 +1,40 @@
+{
+  "id": "af91987f18bc",
+  "url": "https://shanghai.renyijiu.com/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "3f574539405d92c0fb8df504e82dbc2fd92b82153b49da20221d1aa0ee49836f",
+  "creator": "https://github.com/renyijiu/block-shanghai",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 653,
+    "inputMs": 10238,
+    "ms": 10702,
+    "before": "a670aad3737d4355434eca564843d84628f8f40bb6d68807ab0635011ccbbba9",
+    "after": "c23250b189d7e3915a085b569803b0bc715ceb929ebe4d9c65f8db481a10882c",
+    "action": "Drag left across the scene to turn the camera.",
+    "result": "The view rotated from behind the character to a side view with the steps on the left of the plaza.",
+    "controls": "Drag left across the scene to turn the camera.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 888,
+    "inputMs": 9968,
+    "ms": 10842,
+    "before": "536abc562e00ec313ad77f4b116f0f3e7839bb7155f8f2128a2772d3f4e4d411",
+    "after": "13df798b707bd8df8164fff9d556b0c6d3bba5c4f72d485256a52b5c496fdecc",
+    "action": "Swipe left across the scene to turn the camera.",
+    "result": "The character turned in profile against the plaza, the steps moved into view and the compass rotated.",
+    "controls": "Swipe left across the scene to turn the camera.",
+    "directOnly": true
+  }
+}

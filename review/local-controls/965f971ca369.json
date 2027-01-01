@@ -1,0 +1,40 @@
+{
+  "id": "965f971ca369",
+  "url": "https://cargoshipcaptain.com/",
+  "baseline": "e0c4cf344b31e63d5f462c18b44d5adee0e9f69f",
+  "subject": "2367cbdb60a609186e85e3d2f6a29d410a9235fba87ccb35f733607e5228d556",
+  "creator": "https://github.com/snowmaker/bay-pilot",
+  "checked": "2026-12-31",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 2045,
+    "inputMs": 24987,
+    "ms": 27745,
+    "before": "0a3ba6ca58e7eb55e6fa25bf5a35f466875baf2722ed4f5f90f5ba28a81c2c13",
+    "after": "8242154d2c463205b4849a8d9ddac064adee25c2cf6b23742c8f19b741aae830",
+    "action": "Take the wheel, skip boarding with Enter and hold the left arrow to steer.",
+    "result": "The wheel turned and the tutorial confirmed the turn by asking the pilot to return the helm to midships.",
+    "controls": "Take the wheel, skip boarding with Enter and hold the left arrow to steer.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2026-12-31",
+    "http": 200,
+    "canvas": true,
+    "colors": 2049,
+    "inputMs": 4948,
+    "ms": 6307,
+    "before": "513f27ec8920457d46d3727a155c6151cfcbe1078a126d946cdc8edf379592b1",
+    "after": "2701c77ddedd7905098777faa60f60a61236a1ec89063dbb364e2f6715f7ca62",
+    "action": "At Bonita Reach, drag the wheel left to the gold mark.",
+    "result": "A check appeared on the wheel and the pilot prompted the player to release it.",
+    "controls": "At Bonita Reach, drag the wheel left to the gold mark.",
+    "directOnly": true
+  }
+}
