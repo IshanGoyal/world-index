@@ -174,7 +174,7 @@ const HostedPlayer = (() => {
       else if(e.data.action==="exit")hooks.menu?.();
       else if(e.data.action==="next" || e.data.action==="previous")hooks.step?.(e.data.action);
     });
-    // Hold only verified local bytes. No speculative execution. An in-flight
+    // For mirrors, hold verified bytes without running them. An in-flight
     // transfer can be claimed once by the matching foreground launch.
     let staged;
     function cancelWarm(){
@@ -193,70 +193,232 @@ const HostedPlayer = (() => {
         game.hostedUrl + '"><style>body,iframe{display:block;width:100vw;height:100vh;border:0;margin:0}</style><body>';
       return box;
     }
-    // Keep one empty document in its final slot. Moving a connected iframe,
+    // Both foreground and waiting frames use the same approved address,
+    // permissions and travel boundaries. At handoff we replace only the
+    // callbacks, including when the navigation is still in flight.
+    function mountExternal(job,background=false){
+      const {box}=job, game=games.get(job.id), doc=box.contentDocument;
+      if(!doc?.body)return job.failed();
+      const child = doc.createElement("iframe");
+      child.setAttribute("aria-label",game.name+" by "+game.maker);
+      child.inert=background;
+      child.referrerPolicy = "no-referrer";
+      child.setAttribute("fetchpriority",background?"low":"high");
+      child.setAttribute("sandbox","allow-scripts allow-same-origin allow-pointer-lock");
+      child.setAttribute("allow","autoplay 'none'; fullscreen 'none'; camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; usb 'none'");
+      // Supporting browsers use ephemeral storage. Other browsers still
+      // enforce sandbox flags, the frame policy and a stripped referrer.
+      child.setAttribute("credentialless", "");
+      child.addEventListener("error",()=>job.failed());
+      child.addEventListener("load",()=>job.loaded(),{once:true});
+      job.child=child;
+      // Cross-origin keystrokes cannot bubble into this document. When
+      // focus leaves the game at either edge, continue in that direction.
+      // Never inspect the child document or accept messages from it.
+      function boundary(action) {
+        const edge = doc.createElement("button");
+        edge.type = "button";
+        edge.textContent = action === "next" ? "Next world" : "Previous world";
+        edge.setAttribute("style", "position:fixed;left:-100px;top:0;width:1px;height:1px;overflow:hidden");
+        edge.addEventListener("focus", () => {
+          if (wrapper !== box || !modal.open || document.hidden) return;
+          hooks.step?.(action);
+          // At the first stop, Back leaves this frame in place. Don't strand
+          // focus on the offscreen boundary and swallow the following Tab.
+          if (wrapper === box && doc.activeElement === edge) $("liveNext").focus({preventScroll:true});
+        });
+        return edge;
+      }
+      child.src = game.hostedUrl;
+      doc.body.append(boundary("previous"), child, boundary("next"));
+    }
+    // Keep one reservation in its final slot. Moving a connected iframe,
     // even within the same parent, would navigate it a second time.
     const stageDevice=window.matchMedia?.("(pointer: fine) and (min-width: 960px), (pointer: coarse)");
-    let reservedId, blank;
+    let reservedId, standby, coolUntil=0;
+    const option=$("preloadOption"), preference=$("preloadNext");
+    const supportsPreload=!!(window.HTMLIFrameElement && "credentialless" in window.HTMLIFrameElement.prototype &&
+      window.requestAnimationFrame && window.cancelAnimationFrame);
+    function capable(){
+      return allowHint() && stageDevice?.matches && window.navigator.deviceMemory>=8 &&
+        window.navigator.hardwareConcurrency>=8 && window.requestIdleCallback && window.cancelIdleCallback;
+    }
     function canStage(id){
-      return id===reservedId && has(id) && !mirrored(id) && allowHint() && stageDevice?.matches &&
-        window.navigator.deviceMemory>=8 && window.navigator.hardwareConcurrency>=8 &&
-        window.requestIdleCallback && window.cancelIdleCallback &&
+      return id===reservedId && has(id) && !mirrored(id) && capable() &&
         $("directory").hidden && $("copy").hidden;
     }
-    function releaseBlank(claim){
-      const job=blank;
-      if(!job)return;
-      blank=null;
-      if(job.idle!=null)window.cancelIdleCallback(job.idle);
-      clearTimeout(job.timer);
-      job.observer?.disconnect();
-      const {box,doc}=job;
-      if(!box)return;
-      // Reject a detached, unfinished or navigated document. A cold launch
-      // still uses exactly the same constructor, CSP and sandbox.
-      if(claim===job.id && canStage(claim) && box.parentNode===screen && box.isConnected &&
-          doc && doc===box.contentDocument && doc.URL==="about:srcdoc" &&
-          doc.body && !doc.body.childNodes.length)return box;
-      box.remove();
+    function mayRun(id){
+      const w=worlds.get(id);
+      return supportsPreload && preference?.checked && w && !w.multi && !w.interstitial &&
+        !w.contentAdvisory && hooks.preloadEligible?.(id);
     }
-    function warmBlank(id){
+    function intact(job){
+      const {box,doc}=job;
+      return box?.isConnected && box.parentNode===screen && doc && doc===box.contentDocument &&
+        doc.URL==="about:srcdoc" && doc.body && (job.child ?
+          doc.body.childNodes.length===3 && doc.body.childNodes[1]===job.child &&
+          job.child.src===new URL(games.get(job.id).hostedUrl).href : !doc.body.childNodes.length);
+    }
+    function releaseStage(claim){
+      const job=standby;
+      if(!job)return;
+      standby=null;
+      if(job.idle!=null)window.cancelIdleCallback(job.idle);
+      if(job.raf!=null)window.cancelAnimationFrame(job.raf);
+      clearTimeout(job.timer);
+      clearTimeout(job.delay);
+      job.observer?.disconnect();
+      if(claim===job.id && canStage(claim) && intact(job) && (!job.child || mayRun(claim)))return job;
+      job.box?.remove();
+    }
+    function warmStage(id){
       const ready=()=>canStage(id) && (modal.open ? frameLoaded : $("loading").hidden);
-      if(!ready())return releaseBlank();
-      if(blank?.id===id)return;
-      releaseBlank();
-      const job=blank={id};
-      const discard=()=>{if(blank===job)releaseBlank();};
-      job.timer=setTimeout(discard,Math.min(30000,expiresAt(games.get(id))-Date.now()));
+      if(!ready())return releaseStage();
+      if(standby?.id===id)return;
+      releaseStage();
+      const job=standby={id};
+      const discard=()=>{if(standby===job)releaseStage();};
+      job.timer=setTimeout(discard,Math.min(mayRun(id)?120000:30000,expiresAt(games.get(id))-Date.now()));
       if(typeof MutationObserver!=="undefined"){
         job.observer=new MutationObserver(()=>{if(!ready())discard();});
         for(const node of [$("directory"),$("copy")])job.observer.observe(node,{attributeFilter:["hidden"]});
       }
-      job.idle=window.requestIdleCallback(deadline=>{
-        if(blank!==job)return;
-        job.idle=null;
-        if(!ready() || deadline.timeRemaining()<6)return discard();
+      // The first idle callback often arrives with no budget left.
+      // Retry briefly without forcing work onto a busy foreground game.
+      function whenIdle(work,retries=8){
+        if(standby!==job)return;
+        job.idle=window.requestIdleCallback(deadline=>{
+          if(standby!==job)return;
+          job.idle=null;
+          if(!ready())return discard();
+          if(deadline.timeRemaining()>=6)return work();
+          if(!retries)return discard();
+          job.delay=setTimeout(()=>whenIdle(work,retries-1),150);
+        });
+      }
+      // The parent can observe its own animation cadence, even when the
+      // game is cross-origin. Keep one local diagnostic for the next switch.
+      function decision(action,mean=0,worst=0){
+        try {
+          performance.clearMarks("creator-preload");
+          performance.mark("creator-preload",{detail:{id,action,mean:Math.round(mean),worst:Math.round(worst)}});
+        } catch {}
+      }
+      function sample(first){
+        let previous,windowStart,count=0,worst=0,smooth=0,slow=0;
+        function frame(time){
+          if(standby!==job)return;
+          job.raf=null;
+          first??=time;
+          windowStart??=time;
+          if(previous!=null){
+            worst=Math.max(worst,time-previous);
+            count++;
+          }
+          previous=time;
+          const span=time-windowStart;
+          if(span>=450){
+            if(!ready())return discard();
+            const mean=span/count;
+            if(!job.child){
+              // Require two smooth windows before spending bandwidth. A
+              // busy stop can recover, or keep just the empty wrapper.
+              smooth=mean<=28 && worst<=100 ? smooth+1 : 0;
+              if(time-first>=4500)return decision("busy",mean,worst);
+              if(smooth>=2){
+                return whenIdle(()=>{
+                  // Retrying an idle callback can outlive a good sample.
+                  // Require fresh evidence within the original 4.5 s budget.
+                  const now=performance.now();
+                  if(now-time>150){
+                    decision("stale",mean,worst);
+                    if(now-first<3600 && mayRun(id))sample(first);
+                    return;
+                  }
+                  decision("start",mean,worst);
+                  preload();
+                });
+              }
+            }else{
+              // Ignore a brief compilation spike. If animation stays slow,
+              // release the speculative game and let the current one recover.
+              slow=mean>40 || worst>200 ? slow+1 : 0;
+              if(slow>=2){
+                coolUntil=performance.now()+15000;
+                decision("released",mean,worst);
+                return discard();
+              }
+            }
+            windowStart=time;
+            worst=count=0;
+          }
+          job.raf=window.requestAnimationFrame(frame);
+        }
+        job.raf=window.requestAnimationFrame(frame);
+      }
+      function preload(){
+        if(!mayRun(id) || !intact(job))return discard();
+        // A closed dialog has layout during a local game. Keep the whole
+        // dialog out of keyboard navigation until it actually opens.
+        if(!modal.open)modal.inert=true;
+        job.box.setAttribute("data-standby","");
+        job.box.hidden=false;
+        job.failed=discard;
+        job.loaded=()=>{job.complete=true;};
+        mountExternal(job,true);
+        if(standby===job)sample();
+      }
+      whenIdle(()=>{
         const box=job.box=externalBox(games.get(id));
         box.hidden=box.inert=true;
         box.tabIndex=-1;
         box.addEventListener("error",discard,{once:true});
         box.addEventListener("load",()=>{
-          if(blank!==job)return;
+          if(standby!==job)return;
           if(!ready())return discard();
           job.doc=box.contentDocument;
+          if(!mayRun(id))return;
+          if(performance.now()<coolUntil)return decision("cooldown");
+          sample();
         },{once:true});
         screen.append(box);
       });
     }
-    const recheck=()=>{if(blank && !canStage(blank.id))releaseBlank();};
+    function recheck(){
+      if(option)option.hidden=!supportsPreload || !capable();
+      if(standby && (!canStage(standby.id) || (standby.child && !mayRun(standby.id))))releaseStage();
+    }
+    if(preference && supportsPreload){
+      const key="tab-tourist.preload-next";
+      // Only store the opt-out. Eligibility is evaluated afresh for each
+      // reservation, including after a network or device change.
+      preference.checked=true;
+      try {preference.checked=window.localStorage.getItem(key)!=="off";} catch {}
+      preference.addEventListener("change",()=>{
+        recheck();
+        try {
+          if(preference.checked)window.localStorage.removeItem(key);
+          else window.localStorage.setItem(key,"off");
+        } catch {} // The checkbox still works for this page.
+      });
+      window.addEventListener("storage",event=>{
+        if(event.key!==key && event.key!==null)return;
+        if(event.storageArea!==window.localStorage)return;
+        preference.checked=event.newValue!=="off";
+        recheck();
+      });
+    }
+    recheck();
+    window.addEventListener("online",recheck);
     stageDevice?.addEventListener?.("change",recheck);
     window.navigator?.connection?.addEventListener?.("change",recheck);
     window.addEventListener("offline",()=>prepare(null));
     function warm(id){
       if(!mirrored(id)){
         cancelWarm();
-        return warmBlank(id);
+        return warmStage(id);
       }
-      releaseBlank();
+      releaseStage();
       const nav=window.navigator;
       if(!nav || !has(id) || id===active?.id || document.hidden ||
         nav.onLine===false || nav.globalPrivacyControl || nav.doNotTrack==="1" || window.doNotTrack==="1" ||
@@ -271,8 +433,8 @@ const HostedPlayer = (() => {
       });
       staged={id,controller,promise};
     }
-    // Reserve one connection, never an executing hidden creator game.
-    // No asset request, referrer, form submission or credentials.
+    // Reserving a connection alone never loads a game. Only warmStage
+    // can start the background request after foreground navigation settles.
     function prepare(id) {
       if(staged && (id!==staged.id || !has(id)))cancelWarm();
       reservedId=allowHint() && has(id) && id!==active?.id && !mirrored(id) ? id : undefined;
@@ -295,7 +457,7 @@ const HostedPlayer = (() => {
       loader.hidden=true;
       wrapper?.focus({preventScroll:true});
     };
-    function loading(busy) {
+    function loading(busy,coverMs) {
       clearTimeout(revealTimer);
       // Cross-origin load waits for unrelated assets long after some
       // games begin taking input. Cover only the initial blank flash.
@@ -304,7 +466,7 @@ const HostedPlayer = (() => {
       if(busy)revealTimer=setTimeout(()=>{
         loader.hidden=true;
         if(frameLoaded)loading(false);
-      },250);
+      },coverMs);
       loader.setAttribute("data-slow","false");
       screen.setAttribute("aria-busy", String(busy));
       recovery.hidden=true;
@@ -317,7 +479,7 @@ const HostedPlayer = (() => {
       recovery.hidden=false;
     }
     function clear(keep) {
-      releaseBlank();
+      releaseStage();
       fetching?.abort();
       fetching=mirrorKey=null;
       frameLoaded=false;
@@ -349,15 +511,18 @@ const HostedPlayer = (() => {
     }
     function load(original=false) {
       if (!active || !modal.open) return;
-      const primed=releaseBlank(active.id);
+      const primed=releaseStage(active.id);
       if(reservedId && reservedId!==active.id)prepare(null);
-      clear(primed);
+      clear(primed?.box);
       guard();
       if (!has(active.id)) return;
       $("liveNext").focus({preventScroll:true});
-      loading(true);
+      const local=!original && mirrored(active.id);
+      // External games paint over the journey. Bound the input-blocking
+      // cover even when an unrelated resource delays the load event.
+      loading(true,local ? 250 : 80);
       const started = performance.now();
-      if(!original && mirrored(active.id)){
+      if(local){
         const id=active.id;
         const reserved=staged?.id===id ? staged : null;
         staged=null;
@@ -405,7 +570,8 @@ const HostedPlayer = (() => {
         }).catch(failed);
         return;
       }
-      const box=wrapper=primed || externalBox(active);
+      const box=wrapper=primed?.box || externalBox(active);
+      const path=primed?.child ? (primed.complete?"preloaded":"preloading") : primed?"shell":"external";
       const failed = () => {
         if (wrapper !== box) return;
         clear();
@@ -415,59 +581,35 @@ const HostedPlayer = (() => {
         showFailure("Couldn’t load this world.");
       };
       box.addEventListener("error", failed);
+      function loaded(){
+        if (wrapper !== box) return;
+        if (!has(active.id)) return guard();
+        // Cross-origin load events also fire for blocked content.
+        // This only releases speculative work waiting on the foreground request.
+        frameLoaded=true;
+        clearTimeout(timer);
+        // A fast cross-origin navigation can report load before the
+        // browser routes pointer input into the new frame. Allow a paint
+        // before uncovering it, without extending the 80 ms cover or
+        // covering a world that was already revealed.
+        if(loader.hidden || document.hidden || !window.requestAnimationFrame)loading(false);
+        else window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
+          if(wrapper===box && frameLoaded)loading(false);
+        }));
+        const elapsed = performance.now() - started;
+        try {
+          performance.clearMeasures("creator-frame-load");
+          performance.measure("creator-frame-load", {start:started, detail:{
+            id:active.id, elapsed, underBudget:elapsed < 2000, primed:!!primed, path
+          }});
+        } catch {}
+        hooks.frame?.(active.id,elapsed,path);
+      }
+      const job=primed || {id:active.id,box};
+      job.loaded=loaded;
+      job.failed=failed;
       function mount(){
-        if (wrapper !== box || !has(active.id)) return;
-        const doc = box.contentDocument;
-        if (!doc?.body) return failed();
-        const child = doc.createElement("iframe");
-        child.setAttribute("aria-label",active.name+" by "+active.maker);
-        child.referrerPolicy = "no-referrer";
-        child.setAttribute("fetchpriority","high");
-        child.setAttribute("sandbox","allow-scripts allow-same-origin allow-pointer-lock");
-        child.setAttribute("allow","autoplay 'none'; fullscreen 'none'; camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; usb 'none'");
-        // Supporting browsers use ephemeral storage. Other browsers still
-        // enforce sandbox flags, the frame policy and a stripped referrer.
-        child.setAttribute("credentialless", "");
-        child.addEventListener("error", failed);
-        child.addEventListener("load", () => {
-          if (wrapper !== box) return;
-          if (!has(active.id)) return guard();
-          // Cross-origin load events also fire for blocked content.
-          // This only releases speculative work waiting on the foreground request.
-          frameLoaded=true;
-          clearTimeout(timer);
-          // A fast cross-origin navigation can report load before the
-          // browser routes pointer input into the new frame. Allow a paint
-          // before uncovering it, without extending the 250ms cover or
-          // covering a world that was already revealed.
-          if(loader.hidden || document.hidden || !window.requestAnimationFrame)loading(false);
-          else window.requestAnimationFrame(()=>window.requestAnimationFrame(()=>{
-            if(wrapper===box && frameLoaded)loading(false);
-          }));
-          const elapsed = performance.now() - started;
-          try {
-            performance.clearMeasures("creator-frame-load");
-            performance.measure("creator-frame-load", {start:started, detail:{
-              id:active.id, elapsed, underBudget:elapsed < 2000, primed:!!primed
-            }});
-          } catch {}
-          hooks.frame?.(active.id,elapsed,primed?"shell":"external");
-        }, {once:true});
-        // Cross-origin keystrokes cannot bubble into this document. When
-        // focus leaves the game at either edge, continue in that direction.
-        // Never inspect the child document or accept messages from it.
-        function boundary(action) {
-          const edge = doc.createElement("button");
-          edge.type = "button";
-          edge.textContent = action === "next" ? "Next world" : "Previous world";
-          edge.setAttribute("style", "position:fixed;left:-100px;top:0;width:1px;height:1px;overflow:hidden");
-          edge.addEventListener("focus", () => {
-            if (wrapper === box && modal.open && !document.hidden) hooks.step?.(action);
-          });
-          return edge;
-        }
-        child.src = active.hostedUrl;
-        doc.body.append(boundary("previous"), child, boundary("next"));
+        if(wrapper===box && has(job.id))mountExternal(job);
       }
       timer = setTimeout(() => {
         if (wrapper !== box || frameLoaded) return;
@@ -483,7 +625,14 @@ const HostedPlayer = (() => {
       if(primed){
         box.hidden=box.inert=false;
         box.removeAttribute("tabindex");
-        mount();
+        if(!job.child)return mount();
+        box.removeAttribute("data-standby");
+        job.child.inert=false;
+        if(!job.complete)return; // Existing listeners now belong to this launch.
+        // Do not cover or navigate a loaded child. Report only after the
+        // shell has recorded this selection, and never infer gameplay.
+        loading(false);
+        Promise.resolve().then(loaded);
       }else{
         box.addEventListener("load",mount,{once:true});
         screen.replaceChildren(box);
@@ -493,7 +642,7 @@ const HostedPlayer = (() => {
       // Replace the isolated frame in place. Closing and reopening the
       // dialog forces a second focus and layout pass on every creator jump.
       if (!has(id)) {
-        if(blank?.id===id)releaseBlank();
+        if(standby?.id===id)releaseStage();
         return false;
       }
       if (modal.open && active?.id === id) return false;
@@ -505,7 +654,10 @@ const HostedPlayer = (() => {
       $("touchGames").hidden = !active.desktop;
       $("hostedOriginal").href = active.url;
       $("hostedRetry").disabled = false;
-      if (!modal.open) modal.show();
+      if (!modal.open) {
+        modal.inert=false;
+        modal.show();
+      }
       load();
       return true;
     }
@@ -525,6 +677,7 @@ const HostedPlayer = (() => {
     });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) prepare(null);
+      else recheck();
       guard();
     });
     return {start, renew, close:leave, prepare, warm, has, ids:()=>[...games.keys()].filter(has), get count(){return [...games.keys()].filter(has).length;},

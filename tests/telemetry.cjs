@@ -383,10 +383,16 @@ test("creator frame timing distinguishes shell reuse and homepage time without i
   stats.frame("demo",210,"external");
   stats.stop("elsewhere","creator","next","shuffle");
   stats.frame("elsewhere",79,"shell");
+  stats.stop("demo","creator","next","shuffle");
+  stats.frame("demo",1,"preloaded");
+  stats.stop("elsewhere","creator","next","shuffle");
+  stats.frame("elsewhere",145,"preloading");
   assert.deepEqual(events("creator_frame_load").map(d=>[d.path,d.source,d.frameTime,d.homeFrame]),[
     ["external","home","100-200ms","200-500ms"],
     ["external","retry","200-500ms",undefined],
-    ["shell","shuffle","under_100ms",undefined]
+    ["shell","shuffle","under_100ms",undefined],
+    ["preloaded","shuffle","under_100ms",undefined],
+    ["preloading","shuffle","100-200ms",undefined]
   ]);
   assert.equal(events("world_result").length,0);
 });

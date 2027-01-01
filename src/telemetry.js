@@ -210,7 +210,7 @@
     frame(world, ms, path) {
       if (!titles.has(world) || !Number.isFinite(ms) || ms < 0) return;
       const metrics = {world,elapsed:ms<2000?"under_2s":"2s+",frameTime:bucket(ms)};
-      if (["external","shell","mirror","cached"].includes(path)) metrics.path=path;
+      if (["external","shell","mirror","cached","preloading","preloaded"].includes(path)) metrics.path=path;
       if (stop?.kind === "creator" && stop.world === world) {
         metrics.source=stop.source;
         updateClock();

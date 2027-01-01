@@ -215,7 +215,7 @@ test("at most one anonymous origin hint survives eligibility and data preference
   assert.equal(hints.size,0);
 });
 
-test("only an idle, empty, reserved creator shell can be promoted in place", t=>{
+function stageFixture(t,hooks={}){
   const [a,b,c]=approvals;
   let now=Math.max(...[a,b,c].map(g=>validity(g).checked));
   t.mock.method(Date,"now",()=>now);
@@ -229,8 +229,19 @@ test("only an idle, empty, reserved creator shell can be promoted in place", t=>
     const body={childNodes:[],append(...args){this.childNodes.push(...args);requests.push(args[1].src);}};
     return {...element(),contentDocument:{URL:"about:srcdoc",body,createElement:element},
       remove(){frames.delete(this);this.isConnected=false;},
-      removeAttribute(k){if(k==="tabindex")delete this.tabIndex;}};
+      removeAttribute(k){delete this[k==="tabindex"?"tabIndex":k];}};
   }
+  const animation=new Set();
+  let time=0;
+  t.mock.method(performance,"now",()=>time);
+  const paint=(frames,interval=16)=>{
+    for(let i=0;i<frames;i++){
+      time+=interval;
+      const pending=[...animation];
+      animation.clear();
+      for(const cb of pending)cb(time);
+    }
+  };
   const deadline={timeRemaining:()=>20};
   const flush=()=>{
     assert.equal(idle.size,1);
@@ -239,18 +250,26 @@ test("only an idle, empty, reserved creator shell can be promoted in place", t=>
     run(deadline);
     return [...frames].at(-1);
   };
-  let expire;
-  t.mock.method(global,"setTimeout",(fn,ms)=>{if(ms===30000)expire=fn;});
+  const timers=new Map();
+  t.mock.method(global,"setTimeout",(fn,ms)=>{timers.set(ms,fn);return fn;});
+  t.mock.method(global,"clearTimeout",fn=>{for(const [ms,f] of timers)if(f===fn)timers.delete(ms);});
   Object.assign(global,{location:{hostname:own},
-    window:{...element(),navigator:nav,matchMedia:query=>{
+    window:{...element(),HTMLIFrameElement:class {get credentialless(){return true;}},navigator:nav,matchMedia:query=>{
       if(query.includes('min-width'))assert(query.includes('(pointer: coarse)'));
       return desktop;
     },
+      requestAnimationFrame:fn=>{animation.add(fn);return fn;},cancelAnimationFrame:fn=>animation.delete(fn),
       requestIdleCallback:fn=>{idle.add(fn);return fn;},cancelIdleCallback:fn=>idle.delete(fn)},
     document:{...element(),getElementById:get,head:element(),
       createElement:tag=>tag==="iframe"?newBox():{remove(){}}}});
-  const ui=create(worlds,pins);
+  const ui=create(worlds,pins,hooks);
   t.after(()=>{ui.close();delete global.location;delete global.window;delete global.document;});
+
+  return {ui,get,nav,desktop,frames,idle,flush,animation,paint,deadline,requests,timers,a,b,c,setTime:value=>now=value};
+}
+
+test("only an idle, empty, reserved creator shell can be promoted in place", t=>{
+  const {ui,get,nav,desktop,frames,idle,flush,deadline,requests,timers,a,b,c,setTime}=stageFixture(t);
   ui.warm(b.id);
   assert.equal(idle.size,0,"unreserved warmup");
   ui.prepare(b.id);
@@ -293,7 +312,7 @@ test("only an idle, empty, reserved creator shell can be promoted in place", t=>
   assert.equal(child.referrerPolicy,"no-referrer");
   assert.deepEqual(requests,[a.hostedUrl,b.hostedUrl]);
   child.events.load();
-  for(const cancel of [()=>ui.prepare(null),()=>ui.prepare(a.id),()=>expire(),
+  for(const cancel of [()=>ui.prepare(null),()=>ui.prepare(a.id),()=>timers.get(30000)(),
     ()=>{document.hidden=true;document.events.visibilitychange();document.hidden=false;},
     ()=>{desktop.matches=false;desktop.events.change();desktop.matches=true;},
     ()=>{nav.connection.saveData=true;nav.connection.events.change();nav.connection.saveData=false;}]){
@@ -314,9 +333,169 @@ test("only an idle, empty, reserved creator shell can be promoted in place", t=>
   ui.prepare(a.id);ui.warm(a.id);
   const expiring=flush();
   expiring.events.load();
-  now=validity(a).expires;
+  setTime(validity(a).expires);
   assert(!ui.start(a.id));
   assert(!expiring.isConnected);
+});
+
+test("delayed idle retries resample within a bounded window",t=>{
+  const {ui,paint,animation,idle,flush,requests,timers,a,b}=stageFixture(t,{preloadEligible:()=>true});
+  function delay(game){
+    ui.prepare(game.id);ui.warm(game.id);
+    flush().events.load();
+    paint(60);
+    const [late]=idle;
+    idle.clear();
+    late({timeRemaining:()=>0});
+    paint(10);
+    timers.get(150)();
+  }
+  delay(a);
+  flush();
+  assert.equal(requests.length,0);
+  paint(30);
+  assert.equal(idle.size,0,"do not spend a stale or partial sample");
+  paint(30);
+  flush();
+  assert.deepEqual(requests,[a.hostedUrl]);
+  delay(b);
+  paint(240);
+  flush();
+  assert.equal(animation.size,0);
+  assert.deepEqual(requests,[a.hostedUrl],"do not extend the sampling budget");
+});
+
+test("a busy game keeps its shell, recovers on smooth frames and drops a costly preload",t=>{
+  const {ui,frames,animation,paint,requests,idle,flush,a,b,c}=stageFixture(t,{preloadEligible:()=>true});
+  function reserve(game){
+    ui.prepare(game.id);
+    ui.warm(game.id);
+    const box=flush();
+    box.events.load();
+    return box;
+  }
+  const busy=reserve(a);
+  paint(95,50);
+  assert.equal(animation.size,0);
+  assert.equal(idle.size,0);
+  assert.equal(requests.length,0);
+  assert(busy.hidden && busy.isConnected);
+  const warm=reserve(b);
+  paint(20,50);
+  paint(30);
+  assert.equal(idle.size,0,"a single smooth window is insufficient");
+  paint(30);
+  flush();
+  assert.deepEqual(requests,[b.hostedUrl]);
+  paint(10,50);
+  assert(warm.isConnected,"one slow window is tolerated");
+  paint(30);
+  paint(20,50);
+  assert(!warm.isConnected && !frames.size && !animation.size);
+  const cool=reserve(c);
+  assert.equal(animation.size,0,"avoid immediately starting another game");
+  paint(960);
+  reserve(b);
+  paint(60);
+  assert(!cool.isConnected && idle.size===1);
+  paint(12);
+  flush();
+  assert.deepEqual(requests,[b.hostedUrl],"expired idle sample must stay on the shell path");
+  assert(ui.start(b.id));
+  assert.deepEqual(requests,[b.hostedUrl,b.hostedUrl],"a canceled preload can still launch normally");
+});
+
+test("creator preload defaults on for capable devices and stays idle, revocable and silent until promotion",async t=>{
+  const events=[];
+  let eligible=true;
+  const {ui,get,nav,frames,idle,flush,animation,paint,requests,timers,a,b,c}=stageFixture(t,{
+    preloadEligible:()=>eligible,step:()=>events.push("step"),
+    status:()=>events.push("status"),frame:(id,ms,path)=>events.push([id,path])
+  });
+  const option=get("preloadNext");
+  assert(!get("preloadOption").hidden && option.checked);
+  const saved=new Map();
+  window.localStorage={setItem:(key,value)=>saved.set(key,value),removeItem:key=>saved.delete(key)};
+  option.checked=false;
+  option.events.change();
+  assert.equal(saved.get("tab-tourist.preload-next"),"off");
+  window.events.storage({storageArea:{},key:null,newValue:null});
+  assert(!option.checked,"clearing unrelated session storage must leave the opt-out in place");
+  const stage=()=>{
+    ui.prepare(b.id);ui.warm(b.id);
+    const box=flush();
+    box.events.load();
+    return box;
+  };
+  stage();
+  assert.equal(animation.size,0);
+  ui.prepare(null);
+  option.checked=true;
+  option.events.change();
+  assert.equal(saved.size,0);
+  eligible=false;
+  stage();
+  assert.equal(animation.size,0);
+  ui.prepare(null);
+  eligible=true;
+  stage();
+  const [late]=animation;
+  ui.prepare(c.id);
+  late();
+  assert.equal(idle.size,0);
+  assert.deepEqual(requests,[]);
+  const preload=()=>{
+    const box=stage();
+    paint(60);
+    flush();
+    const [before,child,after]=box.contentDocument.body.childNodes;
+    assert(box.inert && child.inert && !box.hidden && !box.focused);
+    assert.equal(child.fetchpriority,"low");
+    assert.equal(child.credentialless,"");
+    assert.equal(child.sandbox,"allow-scripts allow-same-origin allow-pointer-lock");
+    assert.equal(child.referrerPolicy,"no-referrer");
+    before.events.focus();after.events.focus();
+    return {box,child};
+  };
+  for(const cancel of [
+    ()=>ui.prepare(a.id),()=>timers.get(120000)(),
+    ()=>{option.checked=false;option.events.change();option.checked=true;},
+    ()=>{document.hidden=true;document.events.visibilitychange();document.hidden=false;},
+    ()=>{nav.connection.saveData=true;nav.connection.events.change();nav.connection.saveData=false;},
+    ()=>{
+      window.events.storage({storageArea:window.localStorage,key:"tab-tourist.preload-next",newValue:"off"});
+      assert(!option.checked);
+      window.events.storage({storageArea:window.localStorage,key:"tab-tourist.preload-next",newValue:null});
+      assert(option.checked);
+    },
+    child=>child.events.error()
+  ]){
+    const {box,child}=preload();
+    cancel(child);
+    child.events.load();
+    assert(!box.isConnected && !frames.size);
+    assert.deepEqual(events,[]);
+  }
+  ui.prepare(b.id);ui.warm(b.id);
+  const [busy]=idle;
+  idle.clear();
+  busy({timeRemaining:()=>0});
+  assert.equal(frames.size,0);
+  timers.get(150)();
+  const box=flush();
+  box.events.load();
+  paint(60);
+  flush();
+  const count=requests.length;
+  box.contentDocument.body.childNodes[1].events.load();
+  assert.deepEqual(events,[]);
+  assert(!ui.frameLoaded);
+  assert(ui.start(b.id));
+  await Promise.resolve();
+  assert(ui.frameLoaded && get("hostedLoader").hidden);
+  assert.equal(animation.size,0,"promotion must stop background monitoring");
+  assert.equal(requests.length,count);
+  assert.deepEqual(events,[[b.id,"preloaded"]]);
 });
 
 test("dismissing the initial cover never confirms readiness or cancels a slow launch", t=>{
@@ -336,14 +515,14 @@ test("dismissing the initial cover never confirms readiness or cancels a slow la
   t.after(()=>{ui.close();delete global.location;delete global.window;delete global.document;});
   const screen=get("hostedScreen"),loader=get("hostedLoader");
   ui.start(a.id);
-  const [first]=timers(250);
+  const [first]=timers(80);
   assert(first && !loader.hidden);
   ui.start(b.id);
   assert(!pending.has(first),"old reveal must not hide a different world");
   const box=screen.child;
   box.events.load();
-  assert.equal(timers(250).length,1);
-  timers(250)[0].fn();
+  assert.equal(timers(80).length,1);
+  timers(80)[0].fn();
   assert(loader.hidden && !ui.frameLoaded);
   assert.equal(screen["aria-busy"],"true");
   assert.deepEqual(events,[]);
@@ -367,10 +546,10 @@ test("dismissing the initial cover never confirms readiness or cancels a slow la
   assert(!loader.hidden);
   screen.child.events.load();
   screen.child.contentDocument.body.child.events.load();
-  assert(loader.hidden && !timers(250).length);
+  assert(loader.hidden && !timers(80).length);
   ui.start(b.id);
   ui.close();
-  assert(loader.hidden && !timers(250).length);
+  assert(loader.hidden && !timers(80).length);
 });
 
 test("a quick creator gets a paint before reveal, bounded by the original cover timer",t=>{
@@ -381,7 +560,7 @@ test("a quick creator gets a paint before reveal, bounded by the original cover 
   Object.assign(global,{location:{hostname:own},window:{...element(),requestAnimationFrame:fn=>frames.push(fn)},
     document:{...doc(),getElementById:get,createElement:()=>({...element(),contentDocument:doc()})}});
   let reveal;
-  t.mock.method(global,"setTimeout",(fn,ms)=>{if(ms===250)reveal=fn;});
+  t.mock.method(global,"setTimeout",(fn,ms)=>{if(ms===80)reveal=fn;});
   const ui=create(worlds,pins), screen=get("hostedScreen"), loader=get("hostedLoader");
   t.after(()=>{ui.close();delete global.location;delete global.window;delete global.document;});
   function arrive(id){
@@ -490,7 +669,11 @@ test("only a fresh reviewed target can open, retry or remain mounted", t=>{
     box.events.load();
     const child=box.contentDocument.body.child;
     const [before,,after]=box.contentDocument.body.nodes;
-    before.events.focus();after.events.focus();
+    get("liveNext").focused=false;
+    box.contentDocument.activeElement=before;
+    before.events.focus();
+    assert(get("liveNext").focused,"Back at the first stop must leave Tab in the player");
+    after.events.focus();
     assert.deepEqual(steps,["previous","next"]);
     assert.equal(child.src,a.hostedUrl);
     assert.equal(child.referrerPolicy,"no-referrer");

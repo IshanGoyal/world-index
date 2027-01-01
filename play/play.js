@@ -61,6 +61,7 @@
   const hosted = hasHosted
     ? HostedPlayer.create(byId, LiveTour.lineup.map(g=>g.id),{
         step, repeatNext, menu:()=>setMenu(true),
+        preloadEligible:id=>canDraw(byId.get(id)) && trip.peek()===id,
         touch:()=>coarse.matches, touchVerified:id=>Travel.qualified(id,true),
         status:(id,status)=>{
           // Retrying an embed is a new foreground request. Discard a pin

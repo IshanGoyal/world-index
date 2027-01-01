@@ -134,7 +134,7 @@ function dashboard({initial="",responses={},fields={},sim={},blocked=false,butto
   const events=[];
   let detached=false;
   const body={innerText:initial,dataset:{mode:"play"}};
-  const document={body,querySelector:s=>fields[s],querySelectorAll:s=>s==="button"?buttons:[]};
+  const document={body,hasFocus:()=>true,querySelector:s=>fields[s],querySelectorAll:s=>s==="button"?buttons:[]};
   const signal=key=>{
     events.push(key);
     const next=responses[key];
@@ -167,11 +167,55 @@ function dashboard({initial="",responses={},fields={},sim={},blocked=false,butto
     getByText:()=>control,getByRole:()=>control,locator:()=>control,
     evaluate:async(fn,arg)=>evaluate(fn,arg),
     waitForFunction:async(fn,arg)=>{
-      assert(evaluate(fn,arg));return {dispose:async()=>{}};
+      const result=evaluate(fn,arg);
+      assert(result);
+      return {jsonValue:async()=>result,dispose:async()=>{}};
     }
   };
   return {frame,events,detached:()=>detached};
 }
+
+test("Wakebreak requires a speed decrease and recovery after starting in motion",async()=>{
+  for(const mobile of [false,true])for(const mode of ["responds","coasting","only brakes","hidden"]){
+    const speed={innerText:"58",offsetWidth:mode==="hidden"?0:24};
+    const brake=()=>{speed.innerText=mode==="coasting"?"63":"40";};
+    const accelerate=()=>{speed.innerText=mode==="only brakes"?"42":"75";};
+    let n=0;
+    const f=dashboard({fields:{"#speed":speed},responses:{
+      s:brake,w:accelerate,touchStart:()=>n++?accelerate():brake()
+    }});
+    f.frame.frameElement=async()=>{throw Error("refocusing pauses the boat");};
+    assert.equal(await probe(f.frame,{id:"9223373b6de0"},mobile),mode==="responds"?"confirmed":"unconfirmed");
+    if(mode==="responds")assert.deepEqual(f.events,mobile?
+      ["tap","touchStart","touchEnd","touchStart","touchEnd"]:
+      ["click","s","release s","w","release w"]);
+  }
+});
+
+test("Vancouver requires the bike toggle and the unlock notification, including on an icon-only phone",async()=>{
+  for(const mobile of [true,false])for(const state of ["both","toggle","notice"]){
+    let pressed=false;
+    const bike={getAttribute:()=>String(pressed)};
+    const f=dashboard({fields:{"button#bike":bike},responses:{[mobile?"tap":"click"]:body=>{
+      pressed=state!=="notice";
+      if(state!=="toggle")body.innerText="Mobi unlocked · 3.3× speed";
+    }}});
+    const control=f.frame.locator("#bike");
+    let targeted=false;
+    f.frame.getByText=re=>{
+      if(re.test("Mobi unlocked"))return {first:()=>({isVisible:async()=>false})};
+      targeted=!mobile && re.test("Ride Mobi");
+      return control;
+    };
+    f.frame.getByRole=(role,{name})=>{
+      targeted=mobile && role==="button" && name.test("Ride Mobi · B");
+      return control;
+    };
+    const result=await probe(f.frame,{id:"6c67e2ca5074"},mobile);
+    assert(targeted);
+    assert.equal(result,state==="both"?"confirmed":"unconfirmed");
+  }
+});
 
 test("cycling requires movement from rest, and always releases the device control",async()=>{
   for(const mobile of [true,false])for(const [initial,next,pass] of [
