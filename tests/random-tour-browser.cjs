@@ -86,6 +86,9 @@ function creatorFixture(id, measurePaint) {
 }
 
 async function isolate(context, mirror, fullRoster=true) {
+  await context.addInitScript(()=>{
+    if(window.speechSynthesis)Object.defineProperty(window.speechSynthesis,"speak",{value:()=>{}});
+  });
   const {files, manifest} = fixturePins();
   const approved = new Set(pins.flatMap(p => p.files.map(f => "/_worlds/" + f[1] + ".bin")));
   await context.routeWebSocket("**/*", socket => socket.close());
@@ -573,6 +576,326 @@ async function checkPassage(browser,mobile) {
   }
 }
 
+// Hold creator assets across direction changes and multiple shuffle laps.
+async function checkNavigation(page,mobile,pool,hold,release){
+  const first=pool[0], active="#hostedScreen > iframe:not([inert])";
+  const current=()=>page.evaluate(()=>document.querySelector("#player").dataset.world);
+  const next=page.locator("#liveNext"), prev=page.locator("#livePrev");
+  async function move(back=false){
+    if(mobile){
+      const r=await (back?prev:next).boundingBox();
+      await page.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);
+    }else await page.keyboard.press(back?"Shift+Tab":"Tab");
+    return current();
+  }
+  async function play(id,pending=false){
+    await page.locator("#hostedLoader:not([inert])").waitFor({state:"hidden"});
+    const control=page.frameLocator(active).frameLocator("iframe").locator('button[data-fixture="'+id+'"]');
+    await control.waitFor();
+    assert.equal(await control.textContent(),"Play","reopening a world starts a fresh session");
+    if(mobile)await control.tap();
+    else await control.click();
+    await control.filter({hasText:"Played"}).waitFor();
+    assert.equal(await page.locator("#hostedScreen").getAttribute("aria-busy"),String(pending));
+  }
+  await page.goto(origin+"/#world="+first,{waitUntil:"domcontentloaded"});
+  assert(await page.locator("#preloadNext").isChecked());
+  async function staged(){
+    const box=await page.waitForSelector("#hostedScreen > iframe[data-standby]");
+    const shell=await box.contentFrame();
+    await shell.frameLocator("iframe").locator("button[data-fixture]").waitFor();
+    return box;
+  }
+  await play(first);
+  const ready=await staged();
+  await (await ready.contentFrame()).childFrames()[0].waitForLoadState("load");
+  const second=await move();
+  assert(pool.includes(second) && second!==first);
+  assert(await ready.evaluate(e=>e.isConnected && !e.inert));
+  hold(first);
+  await play(second);
+  const canceled=await staged();
+  assert.equal(await move(true),first);
+  assert(await canceled.evaluate(e=>!e.isConnected));
+  assert(await ready.evaluate(e=>!e.isConnected));
+  await play(first);
+  assert.equal(await move(true),first);
+  assert.equal(await page.locator("#notice").textContent(),"First stop of this trip");
+
+  // Promote the next selection mid-load, skip ahead without waiting for
+  // navigation, then retrace every selection before any asset can finish.
+  const pending=await staged();
+  hold();
+  const stops=[first];
+  const start=performance.now();
+  for(let i=0;i<12;i++){
+    const id=await move();
+    assert(pool.includes(id) && id!==stops.at(-1),"each input must advance once");
+    if(!i){
+      assert.notEqual(id,second,"Back leaves the next fresh draw available");
+      assert(await pending.evaluate(e=>e.isConnected && !e.inert));
+      assert.equal(await page.locator("#hostedScreen").getAttribute("aria-busy"),"true");
+    }
+    stops.push(id);
+  }
+  const forwardMs=Math.round(performance.now()-start);
+  await play(stops.at(-1),true);
+  for(const id of stops.slice(0,-1).reverse())assert.equal(await move(true),id);
+  assert(await pending.evaluate(e=>!e.isConnected));
+  assert.equal(await page.locator(active).count(),1);
+  assert.equal(await page.locator("#hostedScreen").getAttribute("aria-busy"),"true");
+  release();
+  await play(first);
+  assert.equal(await current(),first);
+  assert.equal(await page.locator(active).count(),1);
+  assert(await page.locator("#hostedScreen > iframe[inert]").count()<=1);
+  if(!mobile){
+    await next.focus();
+    await page.keyboard.down("Tab");
+    const id=await current();
+    assert.notEqual(id,first);
+    await page.keyboard.down("Tab");
+    assert.equal(await current(),id,"immediate OS repeat must be ignored");
+    await page.waitForTimeout(220);
+    await page.keyboard.down("Tab");
+    await page.keyboard.up("Tab");
+    const last=await current();
+    assert.notEqual(last,id);
+    await page.waitForTimeout(300);
+    assert.equal(await current(),last,"release stops the tour");
+    await play(last);
+  }
+  console.log(JSON.stringify({device:mobile?"touch":"desktop",forward:stops.length-1,forwardMs,back:stops.length-1}));
+}
+
+// Start with the default setting. Promote a loaded creator, then one with a
+// pending asset. Both must keep their original document and respond to input.
+async function checkPreload(browser,mobile,navigation=false) {
+  const picks=require("../src/tour-picks.js"), passes=require("../src/device-passes.js");
+  const sample=hosted.filter(a=>["desktop","touch"].every(d=>
+    picks[d].includes(a.id) && passes[d][a.id]==="creator") &&
+    !catalog.find(w=>w.id===a.id)?.multi).slice(0,4);
+  const pool=sample.map(a=>a.id);
+  assert(pool.length>=3);
+  const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",
+    acceptDownloads:false,viewport:mobile?{width:390,height:844}:{width:1280,height:800}});
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  try {
+    await isolate(context,false,false);
+    const page=await context.newPage(), requests=[], errors=[];
+    page.on("pageerror",e=>errors.push(e.message));
+    page.setDefaultTimeout(10000);
+    await page.addInitScript(now=>{
+      if(self!==top)return;
+      Date.now=()=>now;
+      Math.random=()=>0;
+      Object.defineProperties(navigator,{
+        hardwareConcurrency:{value:8},deviceMemory:{value:8},webdriver:{value:false},
+        connection:{value:{saveData:false,effectiveType:"4g"}}
+      });
+    },snapshot);
+    await page.route(origin+"/src/tour-picks.js",route=>route.fulfill({contentType:"text/javascript",
+      body:"const TourPicks="+JSON.stringify({desktop:pool,touch:pool,arcade:[]})+";"}));
+    await page.route("**/pending.gif",async route=>{await gate;await route.abort().catch(()=>{});});
+    let delay=()=>!navigation && requests.length===3;
+    for(const a of sample)await page.route(new URL(a.hostedUrl).href,route=>{
+      requests.push(a.id);
+      return route.fulfill({contentType:"text/html",
+        body:creatorFixture(a.id,false)+(delay(a.id)?'<img src="/pending.gif">':'')});
+    });
+    if(navigation){
+      await checkNavigation(page,mobile,pool,except=>{delay=id=>id!==except;},release);
+      assert.deepEqual(errors,[]);
+      return;
+    }
+    await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
+    const preference=page.locator("#preloadNext");
+    await preference.waitFor();
+    assert(await preference.isChecked());
+    assert.deepEqual(requests,[]);
+    await page.locator("#tourView").click();
+    const current=()=>page.locator("#player").getAttribute("data-world");
+    const path=()=>page.evaluate(()=>performance.getEntriesByName("creator-frame-load").at(-1)?.detail.path);
+    const next=page.locator("#liveNext");
+    const control=frame=>frame.locator("button[data-fixture]");
+    async function waitingCreator(box){
+      const shell=await box.contentFrame();
+      const child=await shell.waitForSelector("iframe");
+      const frame=await child.contentFrame();
+      await control(frame).waitFor();
+      return frame;
+    }
+    async function play(frame){
+      const b=await control(frame).boundingBox();
+      const x=b.x+b.width/2,y=b.y+b.height/2;
+      // The promoted iframe is connected before the compositor updates
+      // its input target. As in the live test, include a paint in the time
+      // and send exactly one trusted click or tap.
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+      assert(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)===
+        document.querySelector("#hostedScreen > iframe:not([inert])"),{x,y}));
+      if(mobile)await page.touchscreen.tap(x,y);
+      else await page.mouse.click(x,y);
+      await control(frame).filter({hasText:"Played"}).waitFor();
+    }
+    for(const [i,expected] of ["preloaded","preloading"].entries()){
+      const box=await page.waitForSelector("#hostedScreen iframe[data-standby]");
+      const frame=await waitingCreator(box);
+      if(!i)await frame.waitForLoadState("load");
+      assert(await box.evaluate(el=>el.inert && getComputedStyle(el).opacity==="0"));
+      assert.equal(await current(),requests[i]);
+      assert.equal(requests.length,i+2);
+      if(!i)await play(page.frames().find(f=>targets.get(f.url())===requests[0]));
+      const point=await next.boundingBox();
+      if(!mobile)assert(await page.evaluate(()=>document.activeElement.tagName==="IFRAME"));
+      const start=performance.now();
+      if(mobile)await page.touchscreen.tap(point.x+point.width/2,point.y+point.height/2);
+      else await keyboardInput(page,"press","Tab",requests[i]);
+      assert.equal(await current(),requests[i+1]);
+      assert(await box.evaluate(el=>el.isConnected && !el.inert && !el.hasAttribute("data-standby")));
+      assert(!frame.isDetached());
+      if(i){
+        assert.equal(await page.locator("#hostedScreen").getAttribute("aria-busy"),"true");
+        release();
+      }else assert(await page.locator("#hostedLoader").isHidden());
+      await page.locator("#hostedLoader").waitFor({state:"hidden"});
+      await play(frame);
+      assert.equal(await path(),expected);
+      assert.equal(new Set(requests).size,i+2);
+      assert.equal(requests.length,i+2);
+      console.log(mobile?"touch":"desktop",expected,"trusted response (fixture ms)",Math.round(performance.now()-start));
+    }
+
+    // A saved opt-out must survive a fresh page and leave only an empty shell.
+    await page.goto("about:blank");
+    await page.goto(origin+"/#directory",{waitUntil:"domcontentloaded"});
+    await preference.uncheck();
+    await page.reload({waitUntil:"domcontentloaded"});
+    await preference.waitFor();
+    assert(!await preference.isChecked());
+    requests.length=0;
+    await page.locator("#tourView").click();
+    await page.locator("#hostedScreen iframe[inert]").waitFor({state:"attached"});
+    await page.waitForTimeout(1300);
+    assert.equal(requests.length,1);
+    assert.equal(await page.locator("iframe[data-standby]").count(),0);
+
+    // A local game keeps the creator dialog closed. The background frame
+    // must still have its final viewport and disappear when browsing.
+    await page.goto("about:blank");
+    requests.length=0;
+    await page.goto(origin+"/#world="+pins[0].id,{waitUntil:"domcontentloaded"});
+    await page.locator("#screen iframe").waitFor();
+    await page.locator("#loading").waitFor({state:"hidden"});
+    const browse=async()=>{
+      await page.locator("#leave").click();
+      await page.locator("#listView").click();
+      await preference.waitFor();
+    };
+    await browse();
+    assert(!await preference.isChecked());
+    assert.deepEqual(requests,[]);
+    await preference.check();
+    await page.locator("#tourView").click();
+    const staged=page.locator("#hostedScreen iframe[data-standby]");
+    await staged.waitFor();
+    const waiting=await staged.elementHandle();
+    const frame=await waitingCreator(waiting);
+    assert(await waiting.evaluate(el=>el.closest("dialog").inert && el.clientWidth>300 && el.clientHeight>300));
+    assert.equal(await current(),pins[0].id);
+    await browse();
+    assert(frame.isDetached());
+    assert.equal(await staged.count(),0);
+    await page.locator("#tourView").click();
+    await staged.waitFor();
+    const again=await staged.elementHandle();
+    const resumed=await waitingCreator(again);
+    await next.click();
+    assert(await again.evaluate(el=>el.isConnected && !el.inert && el.closest("dialog").open));
+    assert.equal(await current(),requests[1]);
+    await page.locator("#hostedLoader").waitFor({state:"hidden"});
+    await play(resumed);
+    assert.equal(requests.length,2,"one canceled preload and one reused preload");
+    // Back across the local/creator boundary must close the foreground
+    // creator and restore the local game's ready handshake.
+    if(mobile)await page.locator("#livePrev").tap();
+    else await keyboardInput(page,"press","Shift+Tab",requests[1]);
+    await page.waitForFunction(id=>document.querySelector("#player").dataset.world===id &&
+      document.querySelector("#loading").hidden && performance.getEntriesByName("world-ready").at(-1)?.detail.id===id,pins[0].id);
+    assert.equal(await page.locator("#hosted[open]").count(),0);
+    await page.locator("#screen iframe").waitFor();
+    assert(resumed.isDetached());
+    assert.deepEqual(errors,[]);
+  } finally {release();await context.close();}
+}
+
+// Exercise real Tab and Next inputs while the new frame waits on an image.
+// Measure through the visible result of one trusted input in that frame.
+async function checkSwitches(browser,mobile) {
+  const device=mobile?"touch":"desktop", picks=require("../src/tour-picks.js");
+  const passes=require("../src/device-passes.js");
+  const sample=hosted.filter(a=>["desktop","touch"].every(d=>
+    picks[d].includes(a.id) && passes[d][a.id]==="creator")).slice(0,5);
+  assert(sample.length>=2);
+  const pool=sample.map(a=>a.id);
+  const context=await browser.newContext({isMobile:mobile,hasTouch:mobile,serviceWorkers:"block",
+    acceptDownloads:false,viewport:mobile?{width:390,height:844}:{width:1280,height:800}});
+  let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  try {
+    await isolate(context,false,false);
+    const page=await context.newPage(), requests=[], times=[], errors=[];
+    page.on("pageerror",e=>errors.push(e.message));
+    page.setDefaultTimeout(4000);
+    await page.addInitScript(now=>{if(self===top){Date.now=()=>now;Math.random=()=>0;}},snapshot);
+    await page.route(origin+"/src/tour-picks.js",route=>route.fulfill({contentType:"text/javascript",
+      body:"const TourPicks="+JSON.stringify({desktop:pool,touch:pool,arcade:[]})+";"}));
+    await page.route("**/delayed-fixture.gif",async route=>{await gate;await route.abort().catch(()=>{});});
+    for(const a of sample)await page.route(new URL(a.hostedUrl).href,route=>{
+      requests.push(a.id);
+      return route.fulfill({contentType:"text/html",
+        body:creatorFixture(a.id,false)+'<img src="/delayed-fixture.gif">'});
+    });
+    await page.goto(origin+"/#world="+pool[0],{waitUntil:"domcontentloaded"});
+    const next=page.locator("#liveNext"), screen=page.locator("#hostedScreen");
+    const current=()=>page.locator("#player").getAttribute("data-world");
+    const point=await next.boundingBox();
+    const seen=[await current()];
+    await page.frameLocator("#hostedScreen iframe").frameLocator("iframe")
+      .locator('button[data-fixture="'+pool[0]+'"]').waitFor();
+    for(let i=0;i<pool.length;i++){
+      const previous=seen.at(-1);
+      if(!mobile)await next.focus();
+      const start=performance.now();
+      if(mobile)await page.touchscreen.tap(point.x+point.width/2,point.y+point.height/2);
+      else await page.keyboard.press("Tab");
+      await page.waitForFunction(id=>document.getElementById("player").dataset.world!==id,previous);
+      const id=await current();
+      seen.push(id);
+      const matches=f=>targets.get(f.url())===id && f.parentFrame()?.parentFrame()===page.mainFrame();
+      const frame=page.frames().find(matches) || await page.waitForEvent("framenavigated",{predicate:matches});
+      await frame.waitForFunction(()=>performance.getEntriesByName("first-contentful-paint","paint").length);
+      const play=frame.locator('button[data-fixture="'+id+'"]');
+      const box=await play.boundingBox();
+      assert(box && box.width>0 && box.height>0,"missing destination control");
+      const x=box.x+box.width/2, y=box.y+box.height/2;
+      await page.waitForFunction(({x,y})=>document.querySelector("#hostedScreen iframe")===
+        document.elementFromPoint(x,y),{x,y});
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      if(mobile)await page.touchscreen.tap(x,y);
+      else await page.mouse.click(x,y);
+      await play.filter({hasText:"Played"}).waitFor({state:"visible"});
+      times.push(Math.round(performance.now()-start));
+      assert.equal(await screen.getAttribute("aria-busy"),"true","early input must not report frame load");
+      assert.deepEqual(requests,seen,"unexpected creator navigation");
+    }
+    assert.deepEqual(new Set(seen.slice(0,pool.length)),new Set(pool));
+    assert.deepEqual(errors,[]);
+    console.log(device,"trusted response with image pending (fixture ms)",times);
+  } finally {release();await context.close();}
+}
+
 // Hold back one subresource in an isolated creator fixture. The game can
 // already accept input while load is pending. It must get the device first.
 async function checkForeground(browser) {
@@ -688,18 +1011,25 @@ async function main() {
     console.log("Gate logic and fixture hashes passed for", ids.length, "worlds. Browser not run.");
     return;
   }
-  assert(!mode || mode === "--mirror", "expected --self-test, --mirror or no arguments");
+  assert(!mode || mode === "--mirror" || mode === "--switches" || mode === "--preload" || mode === "--navigation", "expected --self-test, --mirror, --switches, --preload, --navigation or no arguments");
   const {chromium} = require(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? "playwright-core" : "playwright");
   const options={executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,headless:true};
+  const quiet=["--mute-audio","--disable-speech-synthesis","--disable-background-networking"];
   // These laps use the 2D atlas and HTML fixtures. Keep their canvas work
   // out of the shared SwiftShader process used for timed switches and WebGL.
   if(!mode)for(const mobile of [false,true]){
-    const browser=await chromium.launch({...options,args:["--disable-accelerated-2d-canvas"]});
+    const browser=await chromium.launch({...options,args:[...quiet,"--disable-accelerated-2d-canvas"]});
     try{await checkPassage(browser,mobile);await checkRelease(browser,mobile);}
     finally{await browser.close();}
   }
-  const browser = await chromium.launch({...options,args:["--use-angle=swiftshader"]});
+  const browser = await chromium.launch({...options,args:["--switches","--preload","--navigation"].includes(mode)?quiet:[...quiet,"--use-angle=swiftshader"]});
   try {
+    if(mode==="--preload" || mode==="--navigation"){
+      for(const mobile of [false,true])await checkPreload(browser,mobile,mode==="--navigation");
+      return;
+    }
+    for(const mobile of [false,true])await checkSwitches(browser,mobile);
+    if(mode==="--switches")return;
     await checkForeground(browser);
     for (const mobile of [false, true]) {
       await run(browser, mobile, mode === "--mirror");

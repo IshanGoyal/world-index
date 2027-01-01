@@ -437,6 +437,13 @@ footer {justify-content:flex-end}
   :where(:not(#intro)), *::before, *::after { animation:none !important; }
 }
 
+#preloadOption {
+  display:flex; align-items:center; gap:9px; min-height:44px; padding:6px 2px;
+  color:var(--ice); font-size:13px; font-weight:550; cursor:pointer;
+}
+#preloadNext { flex:none; width:16px; height:16px; margin:0; accent-color:var(--accent); }
+#preloadOption small { display:inline-block; font-size:12px; color:var(--muted); font-weight:400; }
+
 /* The world fills the player. Loading and error states never resize it. */
 #hosted {
   position:absolute; inset:0; margin:0; padding:0; max-width:none; max-height:none;
@@ -449,6 +456,13 @@ footer {justify-content:flex-end}
 /* Match the scriptless wrapper's initial light document. A dark/light
    mismatch forces an opaque white canvas on top of the landscape. */
 #hostedScreen[aria-busy="true"] iframe:not([data-mirror]) { color-scheme:light; background:transparent; }
+/* Keep a waiting creator in its final slot, including during a pinned
+   game when the hosted dialog would otherwise have zero dimensions. */
+#hosted:not([open]):has(iframe[data-standby]) {
+  display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr);
+  opacity:0; pointer-events:none;
+}
+#hostedScreen iframe[data-standby] { opacity:0; pointer-events:none; }
 #hostedScreen { grid-area:1/1; position:relative; min-height:0; min-width:0; }
 #hostedScreen iframe { position:absolute; inset:0; width:100%; height:100%; display:block; border:0; }
 /* Cover the initial blank document without changing the frame's size.

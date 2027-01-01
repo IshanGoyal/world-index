@@ -2,6 +2,35 @@
 
 Run `node --test tests/random-tour.cjs tests/matrix.test.cjs` without network access. The deterministic replay exercises the real shell with fixture bytes and simulated frames. It runs 1,000 transitions by default across desktop and touch, including low-memory, 3G and data-saver profiles. Set `MATRIX_REPLAYS=10000` to stress the same profiles. Timing, WebGL, frame memory and actual network throughput require browser or device measurements.
 
+## Preloading the next creator site
+
+Run `node tests/random-tour-browser.cjs --preload` with Playwright and Chromium. Offline fixtures simulate a capable desktop and touch device. The test uses the default setting, sends Tab from a focused creator game or taps Next, and checks that the original destination frame responds to a trusted input without reloading. It covers a finished page, a pending image, a saved opt-out across reloads, canceling from List and switching from a local game. Timings include input dispatch, one paint after promotion and browser automation. The test checks the hit target before sending a single click or tap. The desktop driver includes a 35 ms keypress.
+
+Run `node tests/random-tour-browser.cjs --navigation` to check Back and rapid skips on both profiles. It cancels a pending preload, returns to the first stop and tries Back again. It then promotes a loading game, advances 12 stops and retraces all 12 with image requests still pending. The test checks that the final game in each direction responds to input and that holding and releasing Tab works on desktop. The burst duration measures selection only. The local fixtures do not measure creator startup times.
+
+### Manual comparison against live creator sites
+
+Only run this network check when requested. It serves the current player from disk and opens Regolith followed by four reviewed external worlds. Each profile runs the same route with preloading on and off. To investigate one destination, append its sample ID to the command. Use `on` or `off` in place of `both` for a single lap.
+
+```sh
+node tests/preload-live.cjs --live desktop both
+node tests/preload-live.cjs --live touch both
+```
+
+Chrome runs silently with real approval dates, device capabilities and network conditions. The local page uses a fixed random draw, a restricted subset of the device shuffle and the same eligibility checks as a regular browser. The automation exemption applies only to the local player. The test blocks writes, WebSockets, service workers and media requests. It waits five seconds after checking the previous world and then sends Tab from the Next button or taps Next on emulated touch.
+
+Each WORLD line has one observation. Exclude the opener. Negative `requestMs` means the creator request began before the switch. `uncoveredMs` includes driver time to find the destination document, check the cover and wait two animation callbacks. Only `responseMs` records a successful title-specific control response, with a separate nonblank screen check. Report misses alongside timings. The scripted actions differ between games, so compare the same game on the same device.
+
+The adaptive player samples host animation timestamps in windows of at least 450 ms. It requires two consecutive windows averaging at most 28 ms per frame with no gap over 100 ms. It stops trying after about 4.5 seconds of poor timing. An idle callback arriving more than 150 ms after the sample requires two fresh windows within the original budget. Two consecutive windows averaging more than 40 ms or containing a gap over 200 ms release a running background game. The player keeps the same destination and suppresses new background game starts for 15 seconds. The empty wrapper and preconnect can still be used during that time.
+
+In the live report, `priorCadence` summarizes host frame intervals in the two seconds before switching. `preloadDecision` records the latest local decision for that destination. A release followed by a normal launch has both a negative `discardedRequestMs` and a new `requestMs`. These are host observations. GPU load and the game’s own frame rate remain unknown. `inputs` contains times for trusted pointer, click and key events in the destination. It omits key values and target text. Compare these times to the cover and response times before attributing a slowdown to navigation.
+
+Vancouver Trails must show its Mobi unlock notification and activate the bike toggle. Its compact layout labels the bike button for assistive technology. Wakebreak starts in motion. Its speed must fall by at least 6 km/h during braking and then rise by at least 12 km/h during acceleration. A moving boat alone cannot pass.
+
+## Switching while a creator frame is still loading
+
+Run `node tests/random-tour-browser.cjs --switches` with Playwright. The offline test holds an image request open across each switch. It measures from a desktop Tab or emulated touch on Next through a visible response to a single trusted input in the destination. The fixture must respond while the player still reports a pending navigation. The recorded times include browser automation and paint waits. They measure player overhead with local fixtures and cannot establish real game startup times.
+
 ## Live destination audit
 
 Use a fresh local release built with `WORLD_MIRROR=1 node scripts/build.cjs`. Serve `dist` at `http://127.0.0.1:8023/` and install the same Playwright and Chromium versions as the tour workflow. The live audit requests approved creator pages and their allowed assets over the network. It blocks write methods, WebSockets and service workers. A blocked dependency may prevent a game from working in this environment.

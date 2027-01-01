@@ -53,11 +53,14 @@ async function prepareProbe(frame,game,mobile) {
   opened.add(frame);
 }
 async function press(frame,key,until) {
-  const kb=frame.page().keyboard;
   // Focus the actual frame without clicking links or arbitrary coordinates.
   const host=await frame.frameElement();
   try {await host.focus();} finally {await host.dispose();}
-  if(!until)return kb.press(key,{delay:80});
+  if(!until)return frame.page().keyboard.press(key,{delay:80});
+  return holdFocused(frame,key,until);
+}
+async function holdFocused(frame,key,until) {
+  const kb=frame.page().keyboard;
   await kb.down(key);
   try {return await until();} finally {await kb.up(key);}
 }
@@ -619,9 +622,12 @@ async function check(frame,game,mobile) {
       return gesture("a",sky,()=>observed(x=>window.__ln.app.game.x<x-.4,right),[-100,-25]);
     }
     case "6c67e2ca5074":{
+      // On phones the label is only in the accessible name of the icon.
+      const bike=mobile?target(frame,/^Ride Mobi\b/i):text(/^Ride Mobi$/i);
       if(await text(/Mobi unlocked/i).isVisible())return false;
-      await act(text(/^Ride Mobi$/i),mobile);
-      return observed(()=>/Mobi unlocked.*3\.3/i.test(document.body.innerText));
+      await act(bike,mobile);
+      return observed(()=>document.querySelector("button#bike")?.getAttribute("aria-pressed")==="true" &&
+        /Mobi unlocked.*3\.3/i.test(document.body.innerText));
     }
     case "a947f6997c9d":
       if(mobile)await act(text(/^omw$/i),true);else await press(frame,"Enter");
@@ -633,14 +639,29 @@ async function check(frame,game,mobile) {
       if(mobile)await act(text(/Talk.*Mira/i),true);else await press(frame,"e");
       return observed(()=>/After the shift|\+\s*4 coins/i.test(document.body.innerText));
     }
-    case "9223373b6de0":
+    case "9223373b6de0":{
       if(!opened.has(frame))return false;
-      if(!mobile)await press(frame,"Space");
-      if(mobile){
-        await observed(()=>document.querySelector("#speed")?.innerText.trim()==="0");
-        return touchHold(frame,frame.locator('button[data-key="ArrowUp"]'),()=>observed(()=>Number(document.querySelector("#speed")?.innerText)>0));
-      }
-      return accelerate("w",frame.locator('[data-key="ArrowUp"]'));
+      // The boat moves immediately on Start. Confirm both braking and
+      // acceleration against the same visible gauge, never automatic motion.
+      const speed=async (atLeast,limit)=>{
+        const value=await frame.waitForFunction(([up,n])=>{
+          const el=document.querySelector("#speed");
+          if(!el?.offsetWidth || !el.innerText.trim())return false;
+          const v=Number(el.innerText);
+          return Number.isFinite(v) && (up?v>=n:v<=n) && {speed:v};
+        },[atLeast,limit],{timeout:5000});
+        try {return (await value.jsonValue()).speed;} finally {await value.dispose();}
+      };
+      const initial=await speed(true,50);
+      const brake=frame.locator('button[data-key="ArrowDown"]'),go=frame.locator('button[data-key="ArrowUp"]');
+      // Start already focuses the game. Refocusing its iframe triggers
+      // blur and pauses the boat before the first key reaches it.
+      if(!mobile && !await frame.evaluate(()=>document.hasFocus()))return false;
+      const drive=(key,pad,until)=>mobile?touchHold(frame,pad,until):holdFocused(frame,key,until);
+      const low=await drive("s",brake,()=>speed(false,initial-6));
+      await drive("w",go,()=>speed(true,low+12));
+      return true;
+    }
     case "ea7dbffeecda":
       if(await text(/^begin descent$/i).isVisible())await act(text(/^begin descent$/i),mobile);
       await frame.locator("#cardGo").waitFor({state:"visible",timeout:18000});
