@@ -87,6 +87,7 @@
   ],
   "git": {
     "deploymentEnabled": {
+      "release/instant-back-94e7d4e": false,
       "release/direct-300-e9830a9": false,
       "release/adaptive-switching-09f25ad": false,
       "release/strict-credits-09f25ad": false,

@@ -78,7 +78,7 @@ function creatorFixture(id, measurePaint) {
   // the boundary of the nested browsing context. A load event is insufficient.
   return '<!doctype html><meta name="viewport" content="width=device-width">' +
     '<button hidden style="margin:60px;padding:16px">Play</button><script>' +
-    'const b = document.querySelector("button"); b.onclick = e => {if(e.isTrusted)b.textContent="Played"};' +
+    'const b = document.querySelector("button"); b.onclick = e => {if(e.isTrusted){b.dataset.plays=String(Number(b.dataset.plays||0)+1);b.textContent="Played"}};' +
     'const ready=()=>{b.dataset.fixture="' + id + '";b.hidden=false};' +
     // Timed laps measure the first paint. Release laps require a trusted
     // input and visible response instead of relying on a child RAF signal.
@@ -577,7 +577,7 @@ async function checkPassage(browser,mobile) {
 }
 
 // Hold creator assets across direction changes and multiple shuffle laps.
-async function checkNavigation(page,mobile,pool,hold,release){
+async function checkNavigation(page,mobile,pool,hold,release,requests){
   const first=pool[0], active="#hostedScreen > iframe:not([inert])";
   const current=()=>page.evaluate(()=>document.querySelector("#player").dataset.world);
   const next=page.locator("#liveNext"), prev=page.locator("#livePrev");
@@ -588,14 +588,15 @@ async function checkNavigation(page,mobile,pool,hold,release){
     }else await page.keyboard.press(back?"Shift+Tab":"Tab");
     return current();
   }
-  async function play(id,pending=false){
+  async function play(id,pending=false,returning=false){
     await page.locator("#hostedLoader:not([inert])").waitFor({state:"hidden"});
     const control=page.frameLocator(active).frameLocator("iframe").locator('button[data-fixture="'+id+'"]');
     await control.waitFor();
-    assert.equal(await control.textContent(),"Play","reopening a world starts a fresh session");
+    assert.equal(await control.textContent(),returning?"Played":"Play");
     if(mobile)await control.tap();
     else await control.click();
     await control.filter({hasText:"Played"}).waitFor();
+    assert.equal(await control.getAttribute("data-plays"),returning?"2":"1");
     assert.equal(await page.locator("#hostedScreen").getAttribute("aria-busy"),String(pending));
   }
   await page.goto(origin+"/#world="+first,{waitUntil:"domcontentloaded"});
@@ -607,6 +608,7 @@ async function checkNavigation(page,mobile,pool,hold,release){
     return box;
   }
   await play(first);
+  const original=await page.locator(active).elementHandle();
   const ready=await staged();
   await (await ready.contentFrame()).childFrames()[0].waitForLoadState("load");
   const second=await move();
@@ -615,10 +617,16 @@ async function checkNavigation(page,mobile,pool,hold,release){
   hold(first);
   await play(second);
   const canceled=await staged();
+  assert(await original.evaluate(e=>e.isConnected && e.hidden && e.inert && e.hasAttribute("data-previous")));
+  const backStart=performance.now();
   assert.equal(await move(true),first);
   assert(await canceled.evaluate(e=>!e.isConnected));
   assert(await ready.evaluate(e=>!e.isConnected));
-  await play(first);
+  assert(await original.evaluate(e=>e.isConnected && !e.hidden && !e.inert));
+  await play(first,false,true);
+  const backMs=Math.round(performance.now()-backStart);
+  assert.equal(requests.filter(id=>id===first).length,1,"Back made another request");
+  assert.equal(await page.evaluate(()=>performance.getEntriesByName("creator-frame-load").at(-1)?.detail.path),"back");
   assert.equal(await move(true),first);
   assert.equal(await page.locator("#notice").textContent(),"First stop of this trip");
 
@@ -627,9 +635,13 @@ async function checkNavigation(page,mobile,pool,hold,release){
   const pending=await staged();
   hold();
   const stops=[first];
+  const beforeBurst=requests.length;
   const start=performance.now();
+  let longest=0;
   for(let i=0;i<12;i++){
+    const at=performance.now();
     const id=await move();
+    longest=Math.max(longest,performance.now()-at);
     assert(pool.includes(id) && id!==stops.at(-1),"each input must advance once");
     if(!i){
       assert.notEqual(id,second,"Back leaves the next fresh draw available");
@@ -639,7 +651,13 @@ async function checkNavigation(page,mobile,pool,hold,release){
     stops.push(id);
   }
   const forwardMs=Math.round(performance.now()-start);
+  assert(!await original.evaluate(e=>e.isConnected),"a second skip must release the older game");
+  const launches=requests.length-beforeBurst;
+  if(longest<35)assert.equal(launches,0,"skips should not mount intermediate games");
   await play(stops.at(-1),true);
+  // The next preload can already have started by the time the final game
+  // responds. Check the first navigation after the burst independently.
+  if(longest<35)assert.equal(requests[beforeBurst],stops.at(-1));
   for(const id of stops.slice(0,-1).reverse())assert.equal(await move(true),id);
   assert(await pending.evaluate(e=>!e.isConnected));
   assert.equal(await page.locator(active).count(),1);
@@ -649,6 +667,26 @@ async function checkNavigation(page,mobile,pool,hold,release){
   assert.equal(await current(),first);
   assert.equal(await page.locator(active).count(),1);
   assert(await page.locator("#hostedScreen > iframe[inert]").count()<=1);
+
+  // After one return, use the single standby for the next step back.
+  // Only the immediately previous game can still have its original state.
+  async function readyStop(){
+    const box=await staged();
+    await (await box.contentFrame()).childFrames()[0].waitForLoadState("load");
+    if(!mobile)await next.focus();
+    return box;
+  }
+  await readyStop();
+  const middle=await move();
+  await play(middle);
+  if(!mobile)await next.focus();
+  await move();
+  assert.equal(await move(true),middle);
+  await play(middle,false,true);
+  const earlier=await readyStop();
+  assert.equal(await move(true),first);
+  assert(await earlier.evaluate(e=>e.isConnected && !e.inert));
+  await play(first);
   if(!mobile){
     await next.focus();
     await page.keyboard.down("Tab");
@@ -665,7 +703,7 @@ async function checkNavigation(page,mobile,pool,hold,release){
     assert.equal(await current(),last,"release stops the tour");
     await play(last);
   }
-  console.log(JSON.stringify({device:mobile?"touch":"desktop",forward:stops.length-1,forwardMs,back:stops.length-1}));
+  console.log(JSON.stringify({device:mobile?"touch":"desktop",backMs,forward:stops.length-1,forwardMs,launches,back:stops.length-1}));
 }
 
 // Start with the default setting. Promote a loaded creator, then one with a
@@ -705,7 +743,7 @@ async function checkPreload(browser,mobile,navigation=false) {
         body:creatorFixture(a.id,false)+(delay(a.id)?'<img src="/pending.gif">':'')});
     });
     if(navigation){
-      await checkNavigation(page,mobile,pool,except=>{delay=id=>id!==except;},release);
+      await checkNavigation(page,mobile,pool,except=>{delay=id=>id!==except;},release,requests);
       assert.deepEqual(errors,[]);
       return;
     }
@@ -762,8 +800,10 @@ async function checkPreload(browser,mobile,navigation=false) {
       await page.locator("#hostedLoader").waitFor({state:"hidden"});
       await play(frame);
       assert.equal(await path(),expected);
-      assert.equal(new Set(requests).size,i+2);
-      assert.equal(requests.length,i+2);
+      // While a slow browser dispatches the click, the single next
+      // reservation can already have started. No game may load twice.
+      assert.equal(new Set(requests).size,requests.length);
+      assert(requests.length===i+2 || requests.length===i+3);
       console.log(mobile?"touch":"desktop",expected,"trusted response (fixture ms)",Math.round(performance.now()-start));
     }
 
@@ -811,12 +851,14 @@ async function checkPreload(browser,mobile,navigation=false) {
     await staged.waitFor();
     const again=await staged.elementHandle();
     const resumed=await waitingCreator(again);
+    assert.equal(requests.length,2,"one canceled preload and one replacement");
     await next.click();
     assert(await again.evaluate(el=>el.isConnected && !el.inert && el.closest("dialog").open));
     assert.equal(await current(),requests[1]);
     await page.locator("#hostedLoader").waitFor({state:"hidden"});
     await play(resumed);
-    assert.equal(requests.length,2,"one canceled preload and one reused preload");
+    assert(requests.length<=3,"at most one new reservation");
+    assert(!requests.slice(2).includes(requests[1]),"promotion must reuse the replacement");
     // Back across the local/creator boundary must close the foreground
     // creator and restore the local game's ready handshake.
     if(mobile)await page.locator("#livePrev").tap();
