@@ -1,0 +1,40 @@
+{
+  "id": "a885dce02baf",
+  "url": "https://us-road-trip.xaplore.dev/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "42ec2b91a9be9823cdefd841117c927a5015697f385567ddeee1614c7b9ad13a",
+  "creator": "https://xaplore.itch.io/us-road-trip",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1398,
+    "inputMs": 17778,
+    "ms": 20842,
+    "before": "1ce8fb5b11189aa011e5124481afec5231ff2b7cb78e45588deb8a12965b21d2",
+    "after": "6a86bccb752bfeef38980771d66e6a22de2bfa582f0855f06c8f5638aa3e5309",
+    "action": "Choose Hit the Road and hold W once the countdown ends.",
+    "result": "The cab accelerated from rest to 26 mph and closed on the yellow van. The remaining distance fell from 2.4 to 2.3 km.",
+    "controls": "Choose Hit the Road, then use WASD or the arrows to drive. Press R to reset.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1472,
+    "inputMs": 23146,
+    "ms": 24573,
+    "before": "90a3250ef3ba2fc55807bbfce6558de07c3afef11d20d93a989f68a9e22aec3c",
+    "after": "a94c53c5414f83c53a7574209a1eb21f88fdae6da1d219d4fb1270e0e165a330",
+    "action": "Tap Hit the Road and hold Brake once the taxi accelerates.",
+    "result": "The taxi slowed from 24 mph in second gear to 1 mph in first gear.",
+    "controls": "Tap Hit the Road. The cab accelerates automatically. Use the arrows to steer and hold Brake to slow down.",
+    "directOnly": true
+  }
+}

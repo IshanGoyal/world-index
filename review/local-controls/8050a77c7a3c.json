@@ -1,0 +1,40 @@
+{
+  "id": "8050a77c7a3c",
+  "url": "https://lviv.smashyapps.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "526a20b225e8cb79bf42a49d5d8f5f92f9f9e974a9997ecbc76036664a77cfa7",
+  "creator": "https://x.com/soycastic/status/2137495868786004465",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1832,
+    "inputMs": 14009,
+    "ms": 18566,
+    "before": "cf91ab8e5819212790b62ec42627ec872e16ba7c3ce1103f6434531c826bc5ed",
+    "after": "5ada63ec95d9510ac1a4ba5b6c47d0df9ad5888833d4cb1e31223f7f04755245",
+    "action": "Select Start walking and hold W to move forward.",
+    "result": "The view moved toward the arches across Rynok Square and the landmark card changed from Venetian House to Town Hall.",
+    "controls": "Select Start walking and hold W to move forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1382,
+    "inputMs": 12769,
+    "ms": 16513,
+    "before": "5f8a1f0ee792c7d193c39ad3314e49f82f6acb8b55fdbf6ca7938144c7ce5819",
+    "after": "a1c9037e2e62eef0f83ccd3347a0447b269f48f6f60e6d200df97706bd5fa141",
+    "action": "Select Start walking and slide up on the left to walk.",
+    "result": "The player crossed the square to the Town Hall arch and the option to climb the tower appeared.",
+    "controls": "Select Start walking and slide up on the left to walk.",
+    "directOnly": true
+  }
+}

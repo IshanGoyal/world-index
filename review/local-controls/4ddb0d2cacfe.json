@@ -1,0 +1,40 @@
+{
+  "id": "4ddb0d2cacfe",
+  "url": "https://ginocingolani.github.io/slop-donostia/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "f4d20800e2f1d9007ebadfaf28361a597ca9dc98a3263cdc9b3d497ce3a61dc5",
+  "creator": "https://github.com/ginocingolani/slop-donostia",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1246,
+    "inputMs": 49024,
+    "ms": 51494,
+    "before": "22763df3e8e870d599b19c28a43d80b8103bf36183971674f4d87b86292a51de",
+    "after": "739eb80e521d96a1c9ef378c0c16917ac4faabf489a24a6c6194f60d36166f1d",
+    "action": "Hold W to fly forward.",
+    "result": "The camera advanced toward the waterfront building as the speed increased from 0 to 55 km/h.",
+    "controls": "Hold W to fly forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1129,
+    "inputMs": 48570,
+    "ms": 51634,
+    "before": "e730bfec83cc3451656711441f7c97f9a23a9256aee7dae0da9edfe7f5f2ee85",
+    "after": "38cf971bb3beb5dc863c62bb247a6657780a36af884900762e2394fb5a20e4fb",
+    "action": "Push the left stick up to move forward.",
+    "result": "The view advanced from the water to the facade and balcony, and the district changed from Erdialdea to Gros as the last details loaded.",
+    "controls": "Push the left stick up to move forward.",
+    "directOnly": true
+  }
+}

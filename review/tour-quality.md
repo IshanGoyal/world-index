@@ -1,15 +1,75 @@
 # Tab Tourist quality review
 
-## December 31 in-page review
+## January 2 in-page review
 
-The index contains 1,147 worlds. 300 support in-page play on at least one device, 845 open on the creator’s site and two are temporarily unavailable.
+The index contains 1,157 worlds. 360 support in-page play on at least one device, 795 open on the creator’s site and two are temporarily unavailable.
 
-The December 31 review cleared 286 desktop games and 257 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
+The January 2 review cleared 346 desktop games and 317 games on emulated touch for in-page play. Shuffle includes 168 desktop games and 145 touch games, 185 distinct destinations in all. List shows all verified games for the current device, including those that take longer to start. Random, Next and Tab use the smaller Shuffle pool.
 
 Each local receipt identifies the creator and exact launch, the reviewed device, the action, the visible result and the hashes of the two captures. The player checks the review date, identity, launch and device before admission. Timings include deliberate waits and capture overhead. A direct-only control pass leaves the game out of automatic rotation on that device. Previous CI evidence remains attached to the device it tested.
 
 | World | In-page | Shuffle |
 | --- | --- | --- |
+| [Luxembourg City in 3D](local-controls/4c720bde1589.json) | Both | — |
+| [Turbo Habibi](local-controls/b00637256788.json) | Both | — |
+| [d’Olle Grieze](local-controls/181e28ddcdab.json) | Both | — |
+| [Ochanomizu Station at Dusk](local-controls/31c6bf91cda6.json) | Both | — |
+| [Saigon by Scooter](local-controls/879b2c0155f9.json) | Both | — |
+| [Barcelona Open City](local-controls/ee06f1d768b8.json) | Both | — |
+| [Poznań 3D](local-controls/0141ca29acd7.json) | Both | — |
+| [Kedarnath](local-controls/c1df30c5d899.json) | Both | — |
+| [UT Austin in 3D](local-controls/5da81328a78a.json) | Both | — |
+| [US Road Trip](local-controls/a885dce02baf.json) | Both | — |
+| [Banarasi Guru](local-controls/691b916e613f.json) | Both | — |
+| [Goblins of Pomeroy](local-controls/f72262f5abbf.json) | Both | — |
+| [Slop Donostia](local-controls/4ddb0d2cacfe.json) | Both | — |
+| [XMAS GLITCH](local-controls/07066da3db99.json) | Both | — |
+| [OSU Campus Simulator](local-controls/ca0347100df9.json) | Both | — |
+| [People of Chennai](local-controls/6e89c2c8b83a.json) | Both | — |
+| [NYU DC Simulator](local-controls/c2a28b8b642f.json) | Both | — |
+| [Mpls Drive](local-controls/3568b4caba24.json) | Both | — |
+| [Procedural San Juan](local-controls/a043cc9692f4.json) | Both | — |
+| [Chapel Hill](local-controls/f456a3aa619b.json) | Both | — |
+| [Nuuk Drone Sim](local-controls/eed526fb5601.json) | Both | — |
+| [Projet Obélisque](local-controls/b5185cedc086.json) | Both | — |
+| [Terra Africana](local-controls/7d22b5252f1c.json) | Both | — |
+| [Slop Taipei](local-controls/585205411d2a.json) | Both | — |
+| [Slop Taipei](local-controls/ba5c3ff1aec0.json) | Both | — |
+| [Slop Xining](local-controls/1b0c9ed4a7ee.json) | Both | — |
+| [Berlin Driving Simulator](local-controls/0bb31bfc7cbe.json) | Both | — |
+| [Slop Geneva](local-controls/8b5f346be712.json) | Both | — |
+| [Slop València](local-controls/d4370735a085.json) | Both | — |
+| [Slop Zürich](local-controls/89fd306719c3.json) | Both | — |
+| [Almada](local-controls/e03a13043e50.json) | Both | — |
+| [City of Sails](local-controls/0e9421702792.json) | Both | — |
+| [Slop Kuala Lumpur](local-controls/213a3ab00792.json) | Both | — |
+| [Slop Poznań](local-controls/f05f23e2523c.json) | Both | — |
+| [Bike Around Yangon](local-controls/a52eb576c5a6.json) | Both | — |
+| [Pedal Ottawa 3D](local-controls/d6f4f07a7f00.json) | Both | — |
+| [Open Brookline](local-controls/46c49cbf5e29.json) | Both | — |
+| [Sail Through Venice](local-controls/900e2bbf3d11.json) | Both | — |
+| [Drone Lisbon](local-controls/019be3908e13.json) | Both | — |
+| [Moncton by Bike](local-controls/1a3dce7d4e6b.json) | Both | — |
+| [Viertel](local-controls/690c0019ca0d.json) | Both | — |
+| [Shenzhen Bay](local-controls/d7c20c8979bf.json) | Both | — |
+| [The White City, 1893](local-controls/2c97f431262d.json) | Both | — |
+| [Pripyat, 25 April 1986](local-controls/47a04973eed3.json) | Both | — |
+| [Up the Hill](local-controls/07d8dcdd5597.json) | Both | — |
+| [Raipur Rush](local-controls/9fa5655446b9.json) | Both | — |
+| [Chios over the years in 3D](local-controls/4e5c47f00860.json) | Both | — |
+| [The Berlin Wall, reconstructed](local-controls/ed5093f09a0a.json) | Both | — |
+| [Explore Siem Reap](local-controls/42bf3007f5c6.json) | Both | — |
+| [Berkeley Simulator](local-controls/57ba90a091bd.json) | Both | — |
+| [Imperial Simulator](local-controls/8d77a1766df4.json) | Both | — |
+| [Bike Addis Ababa](local-controls/a3ea7d30007e.json) | Both | — |
+| [Rome, AD 80](local-controls/180c23845367.json) | Both | — |
+| [Experience Amaravati](local-controls/32d32f46ab24.json) | Both | — |
+| [Khaali Taxi](local-controls/573960fb81d5.json) | Both | — |
+| [Walk Lviv](local-controls/8050a77c7a3c.json) | Both | — |
+| [UT Dallas Simulator](local-controls/64508cc949ba.json) | Both | — |
+| [Santa Barbara Walk](local-controls/37992d4a3300.json) | Both | — |
+| [The Wandiligong valley, live](local-controls/4e1b54bd1ed4.json) | Both | — |
+| [Hampi in 3D](local-controls/731ce3ee2e1d.json) | Both | — |
 | [Cadde2027](local-controls/ef0cb26f7dcc.json) | Both | — |
 | [MIT Simulator](local-controls/d5c6380281f6.json) | Both | — |
 | [Grand Theft Ally](local-controls/bb877a4c3ee2.json) | Both | — |

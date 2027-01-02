@@ -1,0 +1,40 @@
+{
+  "id": "0141ca29acd7",
+  "url": "https://tanzanite69.github.io/poznan-jetpack/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "1e5fc8f5b95ae02e628b39364bcd47a2b16b5e1657dd3159e6da2b4e3ecbd35f",
+  "creator": "https://x.com/iva_matz/status/2138316718548328610",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1586,
+    "inputMs": 27925,
+    "ms": 34499,
+    "before": "c4aa65f39cc836502b039b8c912349078c8f9d199980a96a6a2a0d0fad30dbde",
+    "after": "c55a78f1de1e9e34ccd58f6aef5f76304f0b499f721ec0a538520b6468cc5e67",
+    "action": "Choose Ride and hold W after the approach to the square.",
+    "result": "The cyclist rode across Stary Rynek toward the arcades and accelerated from rest past 25 km/h.",
+    "controls": "Choose Ride, wait for the flyover to finish and hold W to pedal.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1730,
+    "inputMs": 31950,
+    "ms": 35512,
+    "before": "bd3f494b8d88eee5bf88850a85f46f781eb3df4562f99dd32b554f3865f5f818",
+    "after": "fff524044861351ea3471aab7ad9938ee6c99b94c20d968759025650d6cf8144",
+    "action": "Tap Ride and hold the right side of the screen after the flyover.",
+    "result": "The bicycle passed a streetlamp and reached 29 km/h from rest.",
+    "controls": "Tap Ride. After the flyover, hold the right side to pedal and slide to steer.",
+    "directOnly": true
+  }
+}

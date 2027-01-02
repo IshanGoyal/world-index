@@ -1,0 +1,40 @@
+{
+  "id": "d4370735a085",
+  "url": "https://yurtarmehmet.github.io/slop-valencia/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "1b11fb2426a7152e17f026c371eac39b30fcd633c3d311c2b3e622a916e7e3d2",
+  "creator": "https://github.com/yurtarmehmet/slop-valencia",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1848,
+    "inputMs": 37788,
+    "ms": 40933,
+    "before": "a26ffca9395db48dad6494512d1da464189405f4108df16175c9648a216390c9",
+    "after": "d397babff2363ea8db865ee50ff8458e0d4cf3467dda6ba778fa36b5ba6a86f0",
+    "action": "Hold W to drive the taxi.",
+    "result": "The white taxi moved over the zebra crossing and accelerated from 0 to 37 km/h.",
+    "controls": "Hold W to drive the taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1846,
+    "inputMs": 19955,
+    "ms": 23612,
+    "before": "728cddd9bedbf8208982ee5450ba0fe8e9711a0a2698936190765d80283089c6",
+    "after": "baa52f0438c2ba796789d7ff22f6dd4873c76b9be5a193ba446ab8aeccc0523a",
+    "action": "Push the left stick up and hold it to drive.",
+    "result": "The taxi crossed the zebra stripes, passing the bins and pedestrians beside the right curb.",
+    "controls": "Push the left stick up and hold it to drive.",
+    "directOnly": true
+  }
+}

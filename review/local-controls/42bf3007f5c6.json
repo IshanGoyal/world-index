@@ -1,0 +1,40 @@
+{
+  "id": "42bf3007f5c6",
+  "url": "https://explore-cambodia.pages.dev/siem-reap/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "364a683b5c64363552db624e1f2f156635dda67c6ec764876c8c42c6f12f2245",
+  "creator": "https://x.com/PonitaTy/status/2137681862512324833",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1769,
+    "inputMs": 12695,
+    "ms": 15181,
+    "before": "9be620a82d2737784495a901ee97dade91d191f033069b50ee693e72916a1e53",
+    "after": "b736b8d560b7ffc16911a6d2272555be1954deb8f6a39518785e5464a52472b8",
+    "action": "Select Enter and hold W to walk along the causeway.",
+    "result": "The view advanced along the balustrade toward Angkor Wat, drawing close to the pedestrian on the left.",
+    "controls": "Select Enter and hold W to walk along the causeway.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1728,
+    "inputMs": 16668,
+    "ms": 21416,
+    "before": "4379d5dff9c6c05ac8ffd00312a24d6157bac39e75afb3ef63a71675ef5e2b8d",
+    "after": "13e4918a8041d8d11e67ae0c235c275abe6476629591ffc0012f09ab95955fc8",
+    "action": "Select Enter and push the left stick up to walk.",
+    "result": "The player advanced along the causeway, reaching the stone sculptures on both sides of the path.",
+    "controls": "Select Enter and push the left stick up to walk.",
+    "directOnly": true
+  }
+}

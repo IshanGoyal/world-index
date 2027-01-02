@@ -1,0 +1,40 @@
+{
+  "id": "e03a13043e50",
+  "url": "https://rafaelqfigueiredo.github.io/slop-almada/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "acac7061b90db68fd0b162a8c1c716574a1f095e43a15782567937d684174cc5",
+  "creator": "https://github.com/rafaelqfigueiredo/slop-almada",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1621,
+    "inputMs": 19181,
+    "ms": 22855,
+    "before": "054619c39770f8a119da0a2605a837ed340da644e62a77fc6ee6b2f3427515b5",
+    "after": "ec055a753ab168d694354194a6348979d1ecbe2a5cfc2526c293ed9cd63c7127",
+    "action": "Hold W to walk forward.",
+    "result": "The character walked toward the white corner building, leaving the green shopfront behind on the right.",
+    "controls": "Hold W to walk forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1742,
+    "inputMs": 19773,
+    "ms": 23481,
+    "before": "cf06a31d15de66b1132ddc352b35be85a6242b2314abcb12b999f67040591aa6",
+    "after": "e6bbd17b4425c0ea519bc7383d63aab86cbf4964e5768f4d1342485236b80d33",
+    "action": "Push the left stick up to walk.",
+    "result": "The character approached the corner and the red bench on the left grew closer.",
+    "controls": "Push the left stick up to walk.",
+    "directOnly": true
+  }
+}

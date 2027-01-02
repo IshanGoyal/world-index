@@ -1,0 +1,40 @@
+{
+  "id": "a3ea7d30007e",
+  "url": "https://bike-addis-ababa.pages.dev/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "41f95c9306484d06696a6190437eb8f6052b2fecdc30536d854be214d49fe710",
+  "creator": "https://x.com/melanshifa/status/2135669070150463803",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1675,
+    "inputMs": 34067,
+    "ms": 36533,
+    "before": "b469cba9c5c92f995cd50b8f09f8a058832095e459399f63122d6fef52673de5",
+    "after": "0cd1d06f659b59b066420535203e58850f764cb7c1ce2b2083896015b9495890",
+    "action": "After the ride starts, hold W to accelerate from Meskel Square.",
+    "result": "The bike advanced toward the junction in the direction of Olympia and the speed reached 27 km/h.",
+    "controls": "After the ride starts, hold W to accelerate from Meskel Square.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1718,
+    "inputMs": 22963,
+    "ms": 25924,
+    "before": "d907c4c2c66b2fd9939bc32ad5ef043e6f454c7d4af5a5c768e7724156937af3",
+    "after": "7b9266ef1c404ebf76c4f1a874d6d5c9394a6eab5330783c630583ce9904549a",
+    "action": "After the ride starts, hold Gas to ride forward.",
+    "result": "The bike drew alongside the green bus at the junction and the speed rose from rest to 30 km/h.",
+    "controls": "After the ride starts, hold Gas to ride forward.",
+    "directOnly": true
+  }
+}

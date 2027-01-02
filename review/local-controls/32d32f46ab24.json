@@ -1,0 +1,40 @@
+{
+  "id": "32d32f46ab24",
+  "url": "https://experienceamaravati.app/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "de7d6643b130c3246dc6ef85b0e5cdaed1e1b3a97bb0403e055289e473e7d3b7",
+  "creator": "https://x.com/vinay4B7/status/2136376561406484677",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1605,
+    "inputMs": 27778,
+    "ms": 28304,
+    "before": "492899df545910b8d86207aac08eb396af68db482e1d5ccb003fc70e9e7d7628",
+    "after": "46b5863fe15d3999a49f45b571b93ca6a1a43ba20434efbe6dbfe7151437cbfa",
+    "action": "Drag left across the planning model to rotate it.",
+    "result": "The river rotated from the lower left to the right edge, carrying the district labels around the map.",
+    "controls": "Drag left across the planning model to rotate it.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1621,
+    "inputMs": 9509,
+    "ms": 10620,
+    "before": "1bbf2e185d4357f1ed20d0b0555afd4c49b08f1fb431e337ebcb761bc266247c",
+    "after": "60eeb4ea50100cc327c551c8bb8d3d975e78de931c3763e2829cd780014efa1d",
+    "action": "Swipe left across the planning model to rotate it.",
+    "result": "The river moved to the right edge and the sports and media districts swung toward the top of the model.",
+    "controls": "Swipe left across the planning model to rotate it.",
+    "directOnly": true
+  }
+}

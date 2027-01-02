@@ -51,6 +51,16 @@ const pics = Object.fromEntries(
 const { worlds: orig } = data;
 // Exact device and rotation permissions for the December 30 and 31 launches.
 const deviceReviews = {
+  "4c720bde1589": [["desktop","touch"],[]],
+  "b00637256788": [["desktop","touch"],[]],
+  "181e28ddcdab": [["desktop","touch"],[]],
+  "31c6bf91cda6": [["desktop","touch"],[]],
+  "879b2c0155f9": [["desktop","touch"],[]],
+  "ee06f1d768b8": [["desktop","touch"],[]],
+  "0141ca29acd7": [["desktop","touch"],[]],
+  "c1df30c5d899": [["desktop","touch"],[]],
+  "5da81328a78a": [["desktop","touch"],[]],
+  "a885dce02baf": [["desktop","touch"],[]],
   "2589f502a79d": [["desktop","touch"],[]],
   "2d40b9666a4a": [["desktop","touch"],[]],
   "cb05ecd8b423": [["desktop","touch"],[]],
@@ -102,8 +112,8 @@ const deviceReviews = {
 
 const { audit, evidence } = require("../scripts/credits.cjs");
 const summary = audit(orig);
-assert.deepEqual(summary.byEvidence, { repo: 254, post: 362, showcase: 47, directory: 465 });
-assert.equal(summary.total, 1128);
+assert.deepEqual(summary.byEvidence, { repo: 254, post: 370, showcase: 49, directory: 465 });
+assert.equal(summary.total, 1138);
 assert.equal(summary.openSource, 127);
 // A directory submission never grants a device pass. Check the original
 // public launch and primary creator record together, independently of views.
@@ -150,6 +160,16 @@ assert.equal(summary.openSource, 127);
 }
 
 for (const [id, launch, post] of [
+  ["4c720bde1589","https://luxembourgin3d.lu/","https://www.reddit.com/r/playmygame/comments/1yxbuqv/luxembourg_city_in_3d_free_browser_drive_and_race/"],
+  ["b00637256788","https://turbo-habibi.pages.dev/","https://x.com/wjptak/status/2138545360788423049"],
+  ["181e28ddcdab","https://www.dollegrieze.nl/en/","https://x.com/Levioo9/status/2139115419671683333"],
+  ["31c6bf91cda6","https://ochanomizu-c004.vercel.app/","https://x.com/chaolabs_AI/status/2138253335388172335"],
+  ["879b2c0155f9","https://saigonbyscooter.com/","https://x.com/LeTyson131994/status/2139178426099503239"],
+  ["ee06f1d768b8","https://barcelonaopencity.com/","https://x.com/HGongra/status/2137656193359237396"],
+  ["0141ca29acd7","https://tanzanite69.github.io/poznan-jetpack/","https://x.com/iva_matz/status/2138316718548328610"],
+  ["c1df30c5d899","https://kedarnath-walk.vercel.app/","https://x.com/AparnaSoneja/status/2137878861341970575"],
+  ["5da81328a78a","https://synk.today/UT",null],
+  ["a885dce02baf","https://us-road-trip.xaplore.dev/",null],
   ["2589f502a79d","https://nagoya-sky-view.pages.dev/","https://x.com/tatsu_studio/status/2138506345787871439"],
   ["2d40b9666a4a","https://nederlive.nl/","https://x.com/guidsen/status/2137587285465989378"],
   ["cb05ecd8b423","https://curvaciega.heyanabelle.com/","https://x.com/heyanabelle/status/2138486379655115063"],
@@ -406,7 +426,7 @@ for (const [sort, count] of Object.entries({
   load: 20,
   weight: 18,
   rating: 11,
-  phone: 374,
+  phone: 430,
 }))
   assert.equal(run({ sort }).ranked, count, sort);
 assert.equal(run({ saved: true }, new Set(data.featured)).rows.length, 3);
@@ -1108,12 +1128,12 @@ console.log("Search correction, active sort, multiplayer search and device order
 const Places = require("../src/places.js");
 const MapView = require("../src/map.js");
 const geo = Places.groups(worlds);
-assert.equal(geo.places.length, 509);
+assert.equal(geo.places.length, 510);
 assert.equal(geo.unmapped.length, 256);
 assert.equal(new Set(geo.places.map((p) => p.id)).size, geo.places.length);
 assert.deepEqual(
   geo.places.slice(0, 4).map((p) => [p.id, p.worlds.length]),
-  [["new-york-city",25],["san-francisco",22],["london",12],["tokyo",12]],
+  [["new-york-city",26],["san-francisco",22],["tokyo",13],["london",12]],
 );
 assert(geo.unmapped.some((w) => w.name === "CamWalk"));
 assert.equal(new Set([...geo.unmapped, ...geo.places.flatMap((p) => p.worlds)]).size, N);
@@ -1138,7 +1158,7 @@ assert.equal(mapRebuilds, 0, "opening the map must preserve the catalog DOM");
 Object.defineProperty(elements.results, "innerHTML", {value: resultsBeforeMap, writable: true});
 assert.equal(ctx.location.hash, "#map");
 assert(elements.featured.hidden && !elements.worldMap.hidden);
-assert.equal(elements.mapTotals.textContent, "872 of 1128 worlds mapped across 509 places");
+assert.equal(elements.mapTotals.textContent, "882 of 1138 worlds mapped across 510 places");
 assert.equal(elements.mapToggle.attrs["aria-pressed"], "true");
 assert.equal(elements.unplaced.textContent, "256 unmapped");
 const choosePlace = (place) =>
@@ -1159,7 +1179,7 @@ assert.match(elements.mapItems.innerHTML, /target="_blank" rel="noopener norefer
 ctx.location.hash = "#map=new-york-city";
 ctx.window.hashchange();
 assert.match(elements.mapFocus.innerHTML, /New York City/);
-assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 25);
+assert.equal((elements.mapItems.innerHTML.match(/class="mapWorld"/g) || []).length, 26);
 choosePlace("");
 elements.unplaced.onclick({ detail: 1 });
 assert.match(elements.mapItems.innerHTML, /CamWalk/);
@@ -1240,8 +1260,8 @@ console.log("Search debounce, early launch, cancelled search and outbound link a
 
 // A creator page or third-party forum thread must stay bound to the reviewed
 // game. The same domain cannot establish a new project's attribution.
-const bound = orig.filter(w => /^(?:https:\/\/(?:wasd\.fly|www\.authorjameseldridge\.com|www\.reddit\.com)\/)/.test(w.evidence.url));
-assert.equal(bound.length, 6);
+const bound = orig.filter(w => /^(?:https:\/\/(?:synk\.today|xaplore\.itch\.io|wasd\.fly|www\.authorjameseldridge\.com|www\.reddit\.com)\/)/.test(w.evidence.url));
+assert.equal(bound.length, 9);
 for (const w of bound) {
   assert.equal(evidence(w), w.evidence.kind);
   for (const change of [{ id: "000000000000" }, { maker: "Other" }, { name: "Another game" },
@@ -1256,7 +1276,7 @@ for (const [id, country] of [["cambridge", "United States"], ["cambridge-uk", "U
   assert.equal(Places.groups(place.worlds).places[0].id, id);
 }
 const latest = orig.filter(w => w.added === data.latest);
-assert.equal(latest.length, 12);
+assert.equal(latest.length, 5);
 assert.equal(orig.find(w => w.name === "Sunwind").id, "a7597db7f759");
 assert.equal(orig.find(w => w.name === "IRON MAW").url, "https://iron-maw.vercel.app/?track=frost");
 assert(latest.every(w => w.summary && w.maker && w.evidence && w.checked));
@@ -1402,6 +1422,52 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     assert(!passes[profile][ravine.id]);
   }
   for (const [id, profiles, creatorPosts, verified=profiles] of [
+    ["691b916e613f",[],undefined,["desktop","touch"]],
+    ["f72262f5abbf",[],undefined,["desktop","touch"]],
+    ["4ddb0d2cacfe",[],undefined,["desktop","touch"]],
+    ["07066da3db99",[],["https://x.com/vladasanadev/status/2135707728354185355"],["desktop","touch"]],
+    ["ca0347100df9",[],["https://x.com/badatalalala/status/2135424985128980805"],["desktop","touch"]],
+    ["6e89c2c8b83a",[],["https://x.com/Bharathi19145/status/2136165456126017670"],["desktop","touch"]],
+    ["c2a28b8b642f",[],["https://x.com/LinhuaZhouappx/status/2135257077077426354"],["desktop","touch"]],
+    ["3568b4caba24",[],["https://x.com/sometimesfunc/status/2115479118888444187"],["desktop","touch"]],
+    ["a043cc9692f4",[],undefined,["desktop","touch"]],
+    ["f456a3aa619b",[],undefined,["desktop","touch"]],
+    ["eed526fb5601",[],undefined,["desktop","touch"]],
+    ["b5185cedc086",[],undefined,["desktop","touch"]],
+    ["7d22b5252f1c",[],undefined,["desktop","touch"]],
+    ["585205411d2a",[],undefined,["desktop","touch"]],
+    ["ba5c3ff1aec0",[],undefined,["desktop","touch"]],
+    ["1b0c9ed4a7ee",[],undefined,["desktop","touch"]],
+    ["0bb31bfc7cbe",[],undefined,["desktop","touch"]],
+    ["8b5f346be712",[],undefined,["desktop","touch"]],
+    ["d4370735a085",[],undefined,["desktop","touch"]],
+    ["89fd306719c3",[],undefined,["desktop","touch"]],
+    ["e03a13043e50",[],undefined,["desktop","touch"]],
+    ["0e9421702792",[],undefined,["desktop","touch"]],
+    ["213a3ab00792",[],undefined,["desktop","touch"]],
+    ["f05f23e2523c",[],undefined,["desktop","touch"]],
+    ["a52eb576c5a6",[],["https://x.com/gnotnuk/status/2135833765180264732"],["desktop","touch"]],
+    ["d6f4f07a7f00",[],undefined,["desktop","touch"]],
+    ["46c49cbf5e29",[],undefined,["desktop","touch"]],
+    ["900e2bbf3d11",[],undefined,["desktop","touch"]],
+    ["019be3908e13",[],["https://x.com/drcollect/status/2136120322961056133"],["desktop","touch"]],
+    ["1a3dce7d4e6b",[],undefined,["desktop","touch"]],
+    ["690c0019ca0d",[],undefined,["desktop","touch"]],
+    ["d7c20c8979bf",[],undefined,["desktop","touch"]],
+    ["2c97f431262d",[],undefined,["desktop","touch"]],
+    ["47a04973eed3",[],["https://x.com/0xnickonchain/status/2135631146042237223"],["desktop","touch"]],
+    ["07d8dcdd5597",[],undefined,["desktop","touch"]],
+    ["9fa5655446b9",[],undefined,["desktop","touch"]],
+    ["ed5093f09a0a",[],undefined,["desktop","touch"]],
+    ["57ba90a091bd",[],undefined,["desktop","touch"]],
+    ["8d77a1766df4",[],undefined,["desktop","touch"]],
+    ["a3ea7d30007e",[],undefined,["desktop","touch"]],
+    ["180c23845367",[],["https://x.com/evanbuilds68/status/2136089128882352142"],["desktop","touch"]],
+    ["32d32f46ab24",[],undefined,["desktop","touch"]],
+    ["573960fb81d5",[],undefined,["desktop","touch"]],
+    ["8050a77c7a3c",[],undefined,["desktop","touch"]],
+    ["64508cc949ba",[],undefined,["desktop","touch"]],
+    ["731ce3ee2e1d",[],undefined,["desktop","touch"]],
     ["ef0cb26f7dcc",[],undefined,["desktop","touch"]],
     ["d5c6380281f6",[],undefined,["desktop","touch"]],
     ["bb877a4c3ee2",[],undefined,["desktop","touch"]],
@@ -1520,11 +1586,11 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     ["cf01ed3fa3aa",[]],
     ["e08cdbddf565",[]],
     ["65c1afaa7db5",[]],
-    ["42bf3007f5c6",[]],
+    ["42bf3007f5c6",[],undefined,["desktop","touch"]],
     ["de677b9a5ff0",[]],
     ["99f5db9723a4",[]],
     ["0aef835d5dfe",[]],
-    ["4e5c47f00860",[]],
+    ["4e5c47f00860",[],undefined,["desktop","touch"]],
     ["318ffb9b617a",[]],
     ["df5d1c5ef625",[]],
     ["c7618a2b773d",[]],
@@ -1533,10 +1599,10 @@ for (const [q, id] of [["Shinjuku", "9ddbbce140a7"], ["ぴた氷", "a392047e1363
     ["e312de5f508b",[]],
     ["559f809683e0",[]],
     ["c80d062dc32f",["desktop"]],
-    ["37992d4a3300",[]],
+    ["37992d4a3300",[],undefined,["desktop","touch"]],
     ["3b21388ef2ba",[]],
     ["348b6df1bb99",[]],
-    ["4e1b54bd1ed4",[]],
+    ["4e1b54bd1ed4",[],undefined,["desktop","touch"]],
     ["27e76e581a25",[]],
     ["d44f81fda3a4",[]],
     ["b6fd8c497a58",[]],

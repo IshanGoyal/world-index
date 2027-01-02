@@ -1,0 +1,40 @@
+{
+  "id": "ee06f1d768b8",
+  "url": "https://barcelonaopencity.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "796b6fad4f29d56d051039b372c83b9b3ff666884d1681deb1b3952c4051926d",
+  "creator": "https://x.com/HGongra/status/2137656193359237396",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1737,
+    "inputMs": 28217,
+    "ms": 31092,
+    "before": "f0d147ca4e32f4aa5b41f6cab48faa8ca61a5dcab70f87542c38d10c425291e6",
+    "after": "c6541518d35c727685c3c85d2058ec2b42b068a3b694a64dd4531905df537f23",
+    "action": "Select Single Player, Open City mode and Plaça de Catalunya. Hold W after the camera settles.",
+    "result": "The player ran past a streetlamp toward the crosswalk. The position changed from z 36 to 47.",
+    "controls": "Choose Single Player, Open City mode and a starting point. Walk with WASD, hold Shift to run and press V to fly.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1667,
+    "inputMs": 24101,
+    "ms": 27454,
+    "before": "f893c1a59ba2bb389e92e897af406e0efa38b6c57cef4b57e3f4049a27fad85d",
+    "after": "d94e7e6ed8ae2aea6f06f6caadf0f219715930db309403a03d1e57746562994d",
+    "action": "Choose Single Player, Open City mode and Plaça de Catalunya. Push the left stick up after the flyover.",
+    "result": "The character advanced from the pavement onto the road at the crossing.",
+    "controls": "Tap Single Player, Open City mode and a starting point. Wait for the camera to settle, then use the left stick to walk.",
+    "directOnly": true
+  }
+}

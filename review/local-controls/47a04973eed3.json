@@ -1,0 +1,40 @@
+{
+  "id": "47a04973eed3",
+  "url": "https://pripyat.ohscene.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "64aac6d74e4715a83e4dd4a62b1685cf2faddcd0654af844379c73cef5b63642",
+  "creator": "https://x.com/0xnickonchain/status/2135631146042237223",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2056,
+    "inputMs": 30420,
+    "ms": 33040,
+    "before": "7c819f35d4a02fe92962ece53c6357832316f2c02653155eadf6d4a202e290ff",
+    "after": "68574ef56ef9b141584e0b954598bd7edf7e748960fc03843770043e23684710",
+    "action": "Hold W to walk toward the square.",
+    "result": "The viewpoint moved across the flowerbed toward the lamp and the red banners on the building across Central Square.",
+    "controls": "Hold W to walk toward the square.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2068,
+    "inputMs": 8992,
+    "ms": 10644,
+    "before": "ac0d218fd76328aad45c08f7d7776590bf0246128e3f6363215f6c0b7873eed2",
+    "after": "e49c6b42e133071456822369c8220a14b93527b06e5ddb7f949f2255963c0cb5",
+    "action": "Swipe left across the scene to turn the camera.",
+    "result": "The storefronts shifted left as the view turned to the road and the white building on the right.",
+    "controls": "Swipe left across the scene to turn the camera.",
+    "directOnly": true
+  }
+}

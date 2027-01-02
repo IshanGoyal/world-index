@@ -1,0 +1,40 @@
+{
+  "id": "07066da3db99",
+  "url": "https://vladasanadev.github.io/xmasglitch/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "2a651d6637915206141c150deb3dd23a4dd986e77a663e1f9ef582e5a65c03fd",
+  "creator": "https://github.com/vladasanadev/xmasglitch",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2054,
+    "inputMs": 31392,
+    "ms": 33860,
+    "before": "11bf675660fe2343e4c5f19a008d5b276300ce3501e3167cc306e6f84dadd601",
+    "after": "a656c768f4f9f0652620135d4c31556fcfdd75b700484a3fa50964f4a5bc622e",
+    "action": "Choose Begin Story and hold W to walk toward the red telephone.",
+    "result": "The character reached the red phone on the right and the option to answer it appeared.",
+    "controls": "Choose Begin Story and hold W to walk toward the red telephone.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2045,
+    "inputMs": 27162,
+    "ms": 29860,
+    "before": "43db9454b5a7e19ed772ddd54d2e3d15a16b0f99e6f6804cbb09ecc3e994b16f",
+    "after": "ffbcd90ba23dd5bc02af4e165967c25d6bc215af8b44f44d4d7c3bbb384967bb",
+    "action": "Choose Begin Story and push the left stick up to walk.",
+    "result": "The player moved through the crowd toward the phone and the Answer the telephone prompt appeared.",
+    "controls": "Choose Begin Story and push the left stick up to walk.",
+    "directOnly": true
+  }
+}

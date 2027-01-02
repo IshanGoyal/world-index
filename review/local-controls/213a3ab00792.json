@@ -1,0 +1,40 @@
+{
+  "id": "213a3ab00792",
+  "url": "https://muhdzulhilmiabdullah.github.io/slop-kuala-lumpur/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "fc087ca457105deb8637f93a8f56684e2085771d0ebc4fe9222739b77a5289ac",
+  "creator": "https://github.com/muhdzulhilmiabdullah/slop-kuala-lumpur",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1657,
+    "inputMs": 26059,
+    "ms": 29640,
+    "before": "a8106eba8c0c5ccc43399cb6e88b6118bbf1420cde06084ad706e32bbeff7607",
+    "after": "fed143db34ca891e0be3e6fe226af3706a06f62501a04c975e2587eedd05b2b8",
+    "action": "Hold W to drive the taxi.",
+    "result": "The red taxi reached the zebra crossing on Jalan Ampang and the speed rose from 0 to 37 km/h.",
+    "controls": "Hold W to drive the taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1426,
+    "inputMs": 25205,
+    "ms": 30917,
+    "before": "b3b55a160eff2a8fb0e251ed3cccf412f807ec56f742be9e6e34f637e3bd9153",
+    "after": "699dcc8871155f7b3665c531ea4283d60fa3a2a07dfccd018f69557a0cbf70f6",
+    "action": "Push the left stick up and hold it to drive.",
+    "result": "The taxi drove across the first crossing toward the junction as the curb curved out to the left.",
+    "controls": "Push the left stick up and hold it to drive.",
+    "directOnly": true
+  }
+}

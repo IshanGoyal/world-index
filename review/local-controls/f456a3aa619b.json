@@ -1,0 +1,40 @@
+{
+  "id": "f456a3aa619b",
+  "url": "https://yusufkusibati.com/uncsimulator/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "e24b3ebebbd171018b8c151b492695a630dd5af5e8775c63ef2c2972f7c08c58",
+  "creator": "https://github.com/YYK2007/unc-simulator",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1963,
+    "inputMs": 17370,
+    "ms": 19832,
+    "before": "7816a9d6021454e200880395b8e9ca9b18c3642d47e2f4dd31500a308b6963ec",
+    "after": "2a37ccd54f91b581a43c2e1ff88fcb618b7c02290167e8db565360591d7bd49b",
+    "action": "Choose Play solo and hold W to approach the Old Well.",
+    "result": "The player moved along the brick path toward the white columns and the Sip prompt appeared.",
+    "controls": "Choose Play solo and hold W to approach the Old Well.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1814,
+    "inputMs": 11460,
+    "ms": 14734,
+    "before": "94a95ba07c2bf42c01c3f1f142b634653cbfa8f55980f71a7ce6c347f60ab246",
+    "after": "c0252793d3f56d750b42fd2b9defeecabee770b9243d30ce5854e26d33649830",
+    "action": "Choose Play solo and push the left stick up to walk.",
+    "result": "The player crossed the lawn and reached the fountain between the columns at the Old Well.",
+    "controls": "Choose Play solo and push the left stick up to walk.",
+    "directOnly": true
+  }
+}

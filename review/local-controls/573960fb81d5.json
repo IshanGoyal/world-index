@@ -1,0 +1,40 @@
+{
+  "id": "573960fb81d5",
+  "url": "https://ashishkkumar.github.io/khaali-taxi/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "ecc82f75408f802b57f8864cc94668bf17018a27067190d50b50d26dbcab4573",
+  "creator": "https://x.com/bheeminsane/status/2136708962745811389",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1686,
+    "inputMs": 15471,
+    "ms": 19166,
+    "before": "826b3a97e44d7cfee682a1f4eb972065c292da57fbe4978ec75451ab7ab175a5",
+    "after": "a71e3d3b6163f6bd2a8152c0ac5f2fad555cf4577121aeb133d84a60e218bb74",
+    "action": "Start the drive, skip the opening and hold W to accelerate.",
+    "result": "The taxi passed the tree on Marine Drive and the speed rose from rest to over 30 km/h.",
+    "controls": "Start the drive, skip the opening and hold W to accelerate.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1798,
+    "inputMs": 13524,
+    "ms": 16190,
+    "before": "4a01979f78a8b1765211c3d5679d1f715c0b7700e4cb5c62c82e681b4917c41a",
+    "after": "9515f30e07c536d5f3be7dd202c8d555b8953e4c678996a5d11a40994b0c72f5",
+    "action": "Tap to start, skip the opening and hold Go to drive.",
+    "result": "The taxi moved along Marine Drive at 31 km/h and the tutorial switched from acceleration to steering.",
+    "controls": "Tap to start, skip the opening and hold Go to drive.",
+    "directOnly": true
+  }
+}

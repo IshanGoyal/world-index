@@ -1,0 +1,40 @@
+{
+  "id": "a52eb576c5a6",
+  "url": "https://bikearoundyangon.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "45bf294406825f41d8ab6db0afc0ad8c85cd4e6a0947a7beb5e2b40c3bc89f3d",
+  "creator": "https://x.com/gnotnuk/status/2135833765180264732",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1331,
+    "inputMs": 14356,
+    "ms": 16836,
+    "before": "eff111ef3a0585c0dc0840c389e292c020c48b8251ca07d8f51ba3aff9e71fa4",
+    "after": "5f8cc886db96438ab7a3e5b4aa004855e3c813bbb6643667b43b8b9f6ea63c30",
+    "action": "Hold W to take over from the city tour and pedal.",
+    "result": "The bicycle switched to manual control, reaching 27 km/h as the street label changed to Bogyoke Aung San Road.",
+    "controls": "Hold W to take over from the city tour and pedal.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1305,
+    "inputMs": 15243,
+    "ms": 16357,
+    "before": "cae69b649509e0576d11db3311119e0c9bb7c82416eeb3e17b9f4ddc856f77e6",
+    "after": "78066cbbf165a54f0cc92b1c89ee32bc591a3db545ffe070b5f04a330ba81081",
+    "action": "Drag left across the street to take the handlebars and steer.",
+    "result": "The tour handed over the controls, the bike leaned into a turn and the Ride button replaced Stop.",
+    "controls": "Drag left across the street to take the handlebars and steer.",
+    "directOnly": true
+  }
+}

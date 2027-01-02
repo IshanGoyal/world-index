@@ -1,0 +1,40 @@
+{
+  "id": "ba5c3ff1aec0",
+  "url": "https://sc0vu.github.io/slop-taipei/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "337ebd95e96b8ee0b7ae55c5e75e70d55dda6f30607ccfe5a636e99c6656f134",
+  "creator": "https://github.com/sc0Vu/slop-taipei",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 966,
+    "inputMs": 36044,
+    "ms": 36869,
+    "before": "57ab709a3414f2a709188306f6e2a1f52bf5679aeee6e43f6a15723d985dbd8e",
+    "after": "faf5c7fbb5f13001e12c16f3de66e694fb25b0f8aab8847612bf4b14a9c63ce3",
+    "action": "In Orbit mode, drag left to rotate the city.",
+    "result": "The hills shifted from the foreground to the far side of Taipei 101 and the street grid turned.",
+    "controls": "In Orbit mode, drag left to rotate the city.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1234,
+    "inputMs": 12721,
+    "ms": 13600,
+    "before": "09648e049b5fdba6deb895f17129eceeea971ef9832a251f8f379bc00172c3b9",
+    "after": "4259e3636744634ab80766556aa2e4688ca7b6a7a56628c559ae300cabedaffc",
+    "action": "In Orbit mode, swipe left to rotate the city.",
+    "result": "The skyline turned and the track and stadium came into the foreground.",
+    "controls": "In Orbit mode, swipe left to rotate the city.",
+    "directOnly": true
+  }
+}

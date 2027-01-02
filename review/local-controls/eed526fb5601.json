@@ -1,0 +1,40 @@
+{
+  "id": "eed526fb5601",
+  "url": "https://jorj2026.github.io/nuuk-drone/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "e8c7e9b732781611ac1176c15174439068ea89a4d4ab0c765228ead77ce2f9ff",
+  "creator": "https://github.com/JORJ2026/nuuk-drone",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 740,
+    "inputMs": 23090,
+    "ms": 25550,
+    "before": "bbbe755d756ce1bc7bb966c073a69bec6ccc546d86201844a3de1ba12e9cfc25",
+    "after": "7d2678a70b7f1d068a99b00d37e31624a60c8838fd6c716bfa099314dc19b911",
+    "action": "Launch from Nuuk Airport, press Space to take off and hold A to turn.",
+    "result": "The view turned from the centerline toward the striped runway markings beside the drone.",
+    "controls": "Launch from Nuuk Airport, press Space to take off and hold A to turn.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1153,
+    "inputMs": 22750,
+    "ms": 27424,
+    "before": "644a77826a8ee9f5ffa20175b823da89c056ac883e38af18d34e05958752c7f2",
+    "after": "e74db00379633d0151004b876b1d2be1e8f5cc54238bf4a35c5bf7ec7d0fcc87",
+    "action": "Launch from Nuuk Airport and push the left stick up to take off.",
+    "result": "The drone lifted from the ground to 16 m, revealing the runway and surrounding snowy slopes.",
+    "controls": "Launch from Nuuk Airport and push the left stick up to take off.",
+    "directOnly": true
+  }
+}

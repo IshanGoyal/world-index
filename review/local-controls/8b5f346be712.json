@@ -1,0 +1,40 @@
+{
+  "id": "8b5f346be712",
+  "url": "https://emmanpi.github.io/slop-geneva/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "f0fe63d8c36cc05f44a9c8b44278dbb7a99f4c2f1bf9a1595272c5b99a6d5d33",
+  "creator": "https://github.com/emmanpi/slop-geneva",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1835,
+    "inputMs": 30119,
+    "ms": 34395,
+    "before": "06c292efeeaf986311527a44c1c85725574d35550db5314168547e3b840ecef8",
+    "after": "fc6791543395824d9501e486704198507fe2512a5604cf6e99d03166a111c182",
+    "action": "Hold W to pedal over the bridge.",
+    "result": "The rider moved past the traffic light and accelerated along the row of flags.",
+    "controls": "Hold W to pedal over the bridge.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1906,
+    "inputMs": 35269,
+    "ms": 39174,
+    "before": "802e2d04c530bef591aa328762c5caee96f86de147b476e4760b6464c84d07e8",
+    "after": "f7ac889ac63616e26c100b623b708c3bc06aee5c88dca5e5fdefd42cfc55d294",
+    "action": "Push the left stick up to pedal.",
+    "result": "The rider advanced toward the cyclists on the bridge, passing the traffic lights and drawing alongside a dark car.",
+    "controls": "Push the left stick up to pedal.",
+    "directOnly": true
+  }
+}

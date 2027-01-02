@@ -1,0 +1,40 @@
+{
+  "id": "731ce3ee2e1d",
+  "url": "https://heritagesite.in/hampi/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "e5c1fad9c84c318877fc83da56e315ae9680479c374fddbe1580b540a508581f",
+  "creator": "https://x.com/SammedChougule/status/2137481178148159515",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1530,
+    "inputMs": 16669,
+    "ms": 19130,
+    "before": "ee7d962b53b1d4b4676a47d4223b6c137f344fd54bcb70af3e40574c07b292ce",
+    "after": "ed9d4569daef59193aa1cefb6f8fa1ac9739be2c13cfe863ab769670c59ef834",
+    "action": "Choose Virupaksha temple and hold W to walk forward.",
+    "result": "The camera moved closer to the gateway from Bazaar street and the entry tower filled more of the view.",
+    "controls": "Choose Virupaksha temple and hold W to walk forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1514,
+    "inputMs": 16669,
+    "ms": 19978,
+    "before": "a50368755ec41e51588c5a9be8f2cbca9270e8738847b7e9fcc210d225e247ec",
+    "after": "126dde628295cd4b07e26e58c7705d29a07d16c36e224a604f6fd685006b4394",
+    "action": "Choose Virupaksha temple and push the round stick on the right up to walk.",
+    "result": "The player approached the temple gateway, with the tower growing larger and the side columns receding.",
+    "controls": "Choose Virupaksha temple and push the round stick on the right up to walk.",
+    "directOnly": true
+  }
+}

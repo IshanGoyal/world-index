@@ -1,0 +1,40 @@
+{
+  "id": "691b916e613f",
+  "url": "https://banarasi-guru.vercel.app/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "9caa5ffcf960faba9894116b6d9c22db3bc99ff2c75747ed0c3114c42920f0b8",
+  "creator": "https://x.com/Sudhanshu04dev/status/2137421496528371904",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1149,
+    "inputMs": 10723,
+    "ms": 13192,
+    "before": "13a6c61a1b2390298a3e0617f0b85807b87e1ba40a912fb0ab28363254eeb060",
+    "after": "679e707f7383521d8969e5a0f2312a2f9dd844008d84899b3e2826a56da0d3c6",
+    "action": "Select खेल शुरू and hold W to walk down the steps at Assi Ghat.",
+    "result": "The player reached the glowing marker on the steps and the remaining distance went to zero.",
+    "controls": "Select खेल शुरू and hold W to walk down the steps at Assi Ghat.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1612,
+    "inputMs": 15480,
+    "ms": 18895,
+    "before": "055dbf82d393e728ec4f557eab8a04d8a4739a75de20442743c5e0ee24c591f5",
+    "after": "88831d13ee56d1bb22ea6f0ae1cfd2f768ee7a434633e84119406036fc8b3bd1",
+    "action": "Select खेल शुरू and push the left stick up to walk.",
+    "result": "The player descended the steps toward the river, drawing close to a red parasol and a stall.",
+    "controls": "Select खेल शुरू and push the left stick up to walk.",
+    "directOnly": true
+  }
+}

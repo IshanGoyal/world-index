@@ -1,0 +1,40 @@
+{
+  "id": "46c49cbf5e29",
+  "url": "https://citizenlee.github.io/openbrookline/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "33a13e289d09e2c7ad47a4e2b6258014a1cfbe6185c460658e9d7af448b93ac6",
+  "creator": "https://github.com/citizenlee/openbrookline",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1783,
+    "inputMs": 19455,
+    "ms": 23440,
+    "before": "196018c97268bc02b197e8cb2a2f17cd96154879533a72d997db90b8e8790bd9",
+    "after": "ec8a01848d34132872590b8f30ff85df0d8c6687d245c7db750116cb67b3b713",
+    "action": "Select Walk and hold W to walk forward.",
+    "result": "The view advanced down the sidewalk past the blue awnings to the arched shop windows.",
+    "controls": "Select Walk and hold W to walk forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1408,
+    "inputMs": 23076,
+    "ms": 27087,
+    "before": "9b31997bc74a21bae0e60b352f8d94fb2674d8848ec8dd93271de036791111b5",
+    "after": "9c51c9af95debf19a272bc2d7074a1e6c8cde8aecbb6ef7ff387a2c5894a170c",
+    "action": "Select Walk and push the left stick up to move.",
+    "result": "The view moved past the blue awnings to the brick facade and windows beside the pavement.",
+    "controls": "Select Walk and push the left stick up to move.",
+    "directOnly": true
+  }
+}

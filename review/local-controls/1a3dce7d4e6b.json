@@ -1,0 +1,40 @@
+{
+  "id": "1a3dce7d4e6b",
+  "url": "https://ryanwinchester.github.io/bikemoncton/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "6526426baec50ed052bae88a13d49bb25b6967aee4e3373ecd7513f623176633",
+  "creator": "https://github.com/ryanwinchester/bikemoncton",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1765,
+    "inputMs": 18782,
+    "ms": 21248,
+    "before": "8c16cbe89407f99349f3d18ea4ec0de8b5f289ad231506c793f45de5f5db4648",
+    "after": "0729dd1b641662ee9867d50d7ddeb49c5b18d344872ed419f0594cf28f4c3332",
+    "action": "Choose Main Street and hold W to pedal.",
+    "result": "The cyclist rode along Main Street past a tree and accelerated from rest to 12 km/h.",
+    "controls": "Choose Main Street and hold W to pedal.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1681,
+    "inputMs": 17908,
+    "ms": 21148,
+    "before": "99db188458863f05c1eecbbb5c43aea6c24369a3184d7230b1f7c9bb2c8dae24",
+    "after": "5534c5fc4a3e2b5f230bc7e2afe6028f974cc8216e9e77f1b089edfc8cb6868e",
+    "action": "Choose Main Street and hold Pedal to ride.",
+    "result": "The rider moved up Main Street toward the lamppost and the speed rose from 0 to 15 km/h.",
+    "controls": "Choose Main Street and hold Pedal to ride.",
+    "directOnly": true
+  }
+}

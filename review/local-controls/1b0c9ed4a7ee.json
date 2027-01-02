@@ -1,0 +1,40 @@
+{
+  "id": "1b0c9ed4a7ee",
+  "url": "https://liuzr-523.github.io/slop-xining/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "2ce835a1799d3d27fd201420778d7a247ee054feed0deddc0f902971689d20b3",
+  "creator": "https://github.com/Liuzr-523/slop-xining",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1710,
+    "inputMs": 19556,
+    "ms": 22604,
+    "before": "dca353656a799faca0947a9576bcf24136fcd1fbb7c2b61df1de78ce3a1af759",
+    "after": "39ab5863f423893e90cb42982b7bb940072af704e5a357a89fecc0b1bf4e160f",
+    "action": "Hold W to drive the yellow taxi.",
+    "result": "The taxi passed the white car on the right, accelerating from rest to 85 km/h.",
+    "controls": "Hold W to drive the yellow taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1726,
+    "inputMs": 13221,
+    "ms": 16567,
+    "before": "b13eec19ea02c0a9821aeb78812cc9417de051f3e92f1813db0bbb45a10f02bd",
+    "after": "3b6ac4536fe1a45719b48da1ff38dd0e014f42bdd5d2e09ea5ed97ff48931e95",
+    "action": "Collapse the taxi panel with the down arrow and push the left stick up to drive.",
+    "result": "The taxi advanced down the road, passing the pedestrians and the trees beside the right sidewalk.",
+    "controls": "Collapse the taxi panel with the down arrow and push the left stick up to drive.",
+    "directOnly": true
+  }
+}

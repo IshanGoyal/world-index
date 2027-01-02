@@ -1,0 +1,40 @@
+{
+  "id": "37992d4a3300",
+  "url": "https://santa-barbara-walk.netlify.app/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "a6ad1075aa72aa47e21957befdc53708e76a08904fe461718664e766f16ab5e8",
+  "creator": "https://x.com/JoeSabado/status/2137680613742379403",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1820,
+    "inputMs": 19113,
+    "ms": 22827,
+    "before": "365a16442d36c736b2d3cf44c3ee034307bcacfc98480936beebad245c563e2b",
+    "after": "1b51a1866b27f35d7acfd2e8314fd81f068ec2c2adeec5b6ad12e001d3cfa341",
+    "action": "Select State Street and hold W to walk along it.",
+    "result": "The camera crossed the intersection, bringing the shop windows and trees on the left into the foreground.",
+    "controls": "Select State Street and hold W to walk along it.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1963,
+    "inputMs": 18797,
+    "ms": 22191,
+    "before": "ccc2477bddc475508b0970db6c009ef93c51e89cdbc9abc108e31e4581e42426",
+    "after": "244f368b63aa64f63691158af7427bcb8ad8ef7a9bc07547d8d26c87962aca12",
+    "action": "Select State Street and slide up on the left side to walk.",
+    "result": "The player left the intersection for the sidewalk and the location changed from Canon Perdido to toward Carrillo Street.",
+    "controls": "Select State Street and slide up on the left side to walk.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "07d8dcdd5597",
+  "url": "https://colgate.anthonybolivar.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "7bdb2528d6380a00f7f973f89c036dfa1582d04139259b6926757828807b1b88",
+  "creator": "https://x.com/DeathCow_01/status/2128456808662806781",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2052,
+    "inputMs": 38484,
+    "ms": 40944,
+    "before": "321d0ccb6d85e6170c0e6d197daa661c0d261be298b2d2df7a137b8199809dce",
+    "after": "b184e2ac24f6ebbb7b4a9bc2635f5e0d92810eb978aeb1c2aa8efdea9a442808",
+    "action": "Select Play and hold W to walk across the quad.",
+    "result": "The student crossed the paved path toward the columned building and drew closer to the first tree.",
+    "controls": "Select Play and hold W to walk across the quad.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2052,
+    "inputMs": 23626,
+    "ms": 27024,
+    "before": "b35a86093e8dccc93d1d20681e04ea5c06ff6703d79913a992ce9ac6af695d5e",
+    "after": "68417fe779c20a7d1cbd2e61a7e68c1c6be32c1310d6679b8e90c57e7760d301",
+    "action": "Select Play and slide up with your left thumb to walk.",
+    "result": "The student crossed the first paved path and approached the steps of the columned building.",
+    "controls": "Select Play and slide up with your left thumb to walk.",
+    "directOnly": true
+  }
+}

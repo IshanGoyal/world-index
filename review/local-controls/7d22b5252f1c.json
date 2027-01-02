@@ -1,0 +1,40 @@
+{
+  "id": "7d22b5252f1c",
+  "url": "https://ta.bomajosiah.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "df7b7f694d50bc15f88a8b2b68721a6c72eea70dbe375676b9606182d8abb2af",
+  "creator": "https://x.com/heyboma/status/2112581867962802217",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1035,
+    "inputMs": 16995,
+    "ms": 17465,
+    "before": "d02b00b137db26464db93bb8727224def0a2c4dc6d6e45ff69a381a38f230918",
+    "after": "6090335e5e14abf35a7ccdbec19becf24aa19318a014aa66a46eca153dd36a6e",
+    "action": "Drag left to orbit the model.",
+    "result": "The Great Zimbabwe enclosure rotated, moving the wall labels around the model and bringing a different section into the foreground.",
+    "controls": "Drag left to orbit the model.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1079,
+    "inputMs": 13666,
+    "ms": 15971,
+    "before": "009dd9056aa7a2c3a02e8e6c80e2260363e9f2ad405726fe9875c9a2a5574a2f",
+    "after": "1a7458bf639b7aaf3344ffd6476600ca35ba0973f90408afc79f1eeeaa890faf",
+    "action": "Swipe left to orbit the model.",
+    "result": "The Outer Wall marker moved from the right side of the enclosure to the left as the model turned.",
+    "controls": "Swipe left to orbit the model.",
+    "directOnly": true
+  }
+}
