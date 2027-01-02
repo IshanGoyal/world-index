@@ -1,0 +1,40 @@
+{
+  "id": "c1df30c5d899",
+  "url": "https://kedarnath-walk.vercel.app/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "c201dfddec6f9061e9f45f18ba33f57b010a4a761407e909a0e4872f6580aa33",
+  "creator": "https://x.com/AparnaSoneja/status/2137878861341970575",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1951,
+    "inputMs": 18200,
+    "ms": 21121,
+    "before": "8056261657261fcfdbecfaabd967036ff9b2e90700c37f39f6d678f437521fdf",
+    "after": "e0354d1c2e9d541fdbb1dbe6b243af6a66438019245347d801a2051b38554784",
+    "action": "Start the walk and hold W on the stone trail.",
+    "result": "The walker moved uphill toward the pilgrims and climbed from 3,482 to 3,483 metres.",
+    "controls": "Start the walk, use WASD to move and drag to look around. Press T for activities.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1931,
+    "inputMs": 18116,
+    "ms": 21275,
+    "before": "f69fb56c2b6ae40d6a4115f0c6f2698640ee80f71ecef7fd4c2153b2a4043ad1",
+    "after": "8becc0787b640510f6d8bcb91008dff9905615f7efdc27fcc36a99793ea6a2e4",
+    "action": "Start walking and push the left stick up.",
+    "result": "The walker closed the gap to the group ahead and climbed from 3,482 to 3,484 metres.",
+    "controls": "Start the walk and push the left stick up to climb. Tap Activities to see what you can do with the dogs.",
+    "directOnly": true
+  }
+}

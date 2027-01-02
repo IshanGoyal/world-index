@@ -1,0 +1,40 @@
+{
+  "id": "d7c20c8979bf",
+  "url": "https://andylionking.github.io/shenzhen-bay/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "6af36298d64539207202421ef53453d9ced02f400ea7113a196339a04b77bd7a",
+  "creator": "https://github.com/andylionking/shenzhen-bay",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2067,
+    "inputMs": 30880,
+    "ms": 33342,
+    "before": "f59756c15658888894d6042b05b1c4f3ed81e92fbeb16b04256aebdc56882d85",
+    "after": "e0a675c04c9a8fe8901abc10d383f1ecae68f8df65f91c44e50939d4c8ad789a",
+    "action": "Choose 步行 to walk and hold W to cross the bridge.",
+    "result": "The walker advanced along the bridge past the first post and the distance reached 3.5 m.",
+    "controls": "Choose 步行 to walk and hold W to cross the bridge.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2092,
+    "inputMs": 16246,
+    "ms": 20334,
+    "before": "0caead0e2011b8085c8023b6ee53d0b6dbdace93f8fc7f7ee2f1b4b6a9a4be4a",
+    "after": "233bddcdc7a505c2c48b69f3a463862924bf4cda517d30b73cb2c3f8c2a4061d",
+    "action": "Choose 步行 and push the right stick up to walk.",
+    "result": "The walker advanced past a post on the bridge and the distance changed from 0.0 to 5.9 m.",
+    "controls": "Choose 步行 and push the right stick up to walk.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "5da81328a78a",
+  "url": "https://synk.today/UT",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "42ed7f576842b772b2bb32c3655585a452da9149a535585c0cf628bf5a06205e",
+  "creator": "https://synk.today/",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1617,
+    "inputMs": 11676,
+    "ms": 14594,
+    "before": "e18a234181d08ab2fcee45fb6be9019d76e485880c5f66c246fa38efd1f2a372",
+    "after": "7e64d8036d66f6528a94cf30c94feacd2d52406d5c4bacf0f28f383a4024e35a",
+    "action": "Hold W from the South Mall lawn.",
+    "result": "The character crossed the lawn toward the tower, passing from the sunlight into shade.",
+    "controls": "Hold W to walk forward. Use M for the map or F to fly.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1831,
+    "inputMs": 11626,
+    "ms": 15312,
+    "before": "ca3152bf23ed78d3dc9a9a070925f16488a91289cb08539550f5fa5b337efcdd",
+    "after": "76ef2532c9581b0f8933b0091a35568e60d2274286c4ab26f9bc12124ba98f06",
+    "action": "Push the stick up from the starting point at South Mall.",
+    "result": "The character approached the tower and the steps came into view across the lawn.",
+    "controls": "Walk with the left stick and drag to look around. Tap Map to find a building.",
+    "directOnly": true
+  }
+}

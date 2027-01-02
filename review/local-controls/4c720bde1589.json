@@ -1,0 +1,40 @@
+{
+  "id": "4c720bde1589",
+  "url": "https://luxembourgin3d.lu/",
+  "baseline": "903837456bc820aaaf228cc2e7bb91b36a362b3c",
+  "subject": "6314d3b2e62dbe0741117fda77bbe7bc9ce6885477982dbb24a69595147ad88b",
+  "creator": "https://www.reddit.com/r/playmygame/comments/1yxbuqv/luxembourg_city_in_3d_free_browser_drive_and_race/",
+  "checked": "2027-01-02",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-02",
+    "http": 200,
+    "canvas": true,
+    "colors": 1793,
+    "inputMs": 31281,
+    "ms": 34417,
+    "before": "571f681fe990b9c13ef7114e22b52e75b086d9f2204cace3c0a815c04951ab4e",
+    "after": "3ce095f0a29b94ada6a23ec4a55f7dfae96c3013302d2b63fd4a3ea4e2de0ec2",
+    "action": "Select Walk and wait until the Avenue Monterey controls appear. Hold W.",
+    "result": "The player passed a planter and approached a tree beside the café tables on Avenue Monterey.",
+    "controls": "Choose Walk and use WASD. Press C to get into a car or M for the map.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-02",
+    "http": 200,
+    "canvas": true,
+    "colors": 1637,
+    "inputMs": 30932,
+    "ms": 33601,
+    "before": "95dd190e7e5c29535288df2589900f629222dcaf497550909e0df22a2966933c",
+    "after": "378ddc1ef9e5095c896b0bd819683318256e9598aae0a668a6aa4415132322d9",
+    "action": "Tap Drive, wait for the car to appear and hold Go.",
+    "result": "The car crossed the white stripes on Boulevard Franklin D. Roosevelt and accelerated from rest to 82 km/h.",
+    "controls": "Tap Drive. Hold Go on the right and steer with your left thumb. Tap Get out to walk.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "0e9421702792",
+  "url": "https://pengqianhan.github.io/slop-auckland/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "c1a4a5c9575eb8827941368779aef8dc808b48587d9bf49bd4a52b45176db3b6",
+  "creator": "https://github.com/pengqianhan/slop-auckland",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1615,
+    "inputMs": 30051,
+    "ms": 32531,
+    "before": "57b0a2fa33e0d29aa587a1865451e5c187943847f22e4ebcfacca47f54d6208e",
+    "after": "f1ae0d8e405dbe41624229d6e1afd1e52c06dd86587fc5998fa85edeac9791df",
+    "action": "Select New Game and hold W to walk along Queen Street.",
+    "result": "The character passed the red shop sign, leaving the taxi and its entry prompt behind.",
+    "controls": "Select New Game and hold W to walk along Queen Street.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1723,
+    "inputMs": 24466,
+    "ms": 27911,
+    "before": "62be17b30de0a941d068ab82119e841be90b1f4621b58eb35791b33304b97091",
+    "after": "1c675bb199f296948d2d1494ccb8e7ced01ec3335585bea867e46e8afe4c4d4e",
+    "action": "Select New Game and push the left stick up to walk.",
+    "result": "The player followed the pavement away from the taxi until the Ride E-Scooter prompt appeared.",
+    "controls": "Select New Game and push the left stick up to walk.",
+    "directOnly": true
+  }
+}

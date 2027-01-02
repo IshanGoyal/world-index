@@ -1,0 +1,40 @@
+{
+  "id": "019be3908e13",
+  "url": "https://drcollect.github.io/drone-lisbon/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "2d867ce657d2395efe6b2b4742ea1a235c5d287e182e9bc61297087cdda06e9b",
+  "creator": "https://github.com/drcollect/drone-lisbon",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1415,
+    "inputMs": 20576,
+    "ms": 23232,
+    "before": "9633018e0f635c1b329593f63487fd333b7db9518eebbc04cdbd0b722ca33b5f",
+    "after": "b92cb47978baa2529c9113006d4f26dd78420e71e0285e711aa416c04158b97d",
+    "action": "Select Fly and hold W to move the drone forward.",
+    "result": "The drone flew toward the arch in Praça do Comércio, with the statue on the right, and accelerated from rest to more than 40 km/h.",
+    "controls": "Select Fly and hold W to move the drone forward.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1350,
+    "inputMs": 19941,
+    "ms": 23581,
+    "before": "427bf0453e1215eb71f818167eb86a4609291ead51e847638f976b00d822fcbe",
+    "after": "625476bbcee77f594143f2f96e044f396e1d61314407c283e471d3a840d6c59f",
+    "action": "Select Fly and push the left stick up to fly forward.",
+    "result": "The drone advanced toward the arch, the statue label left the screen and speed rose from rest to more than 35 km/h.",
+    "controls": "Select Fly and push the left stick up to fly forward.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "f05f23e2523c",
+  "url": "https://slop-poznan.dominikminta.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "e71feb675cd465f72ac297e3e3679282f97d99f82d37a4b4c10228578b726cd4",
+  "creator": "https://github.com/dminta/slop-poznan",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1733,
+    "inputMs": 51839,
+    "ms": 55962,
+    "before": "17f2a2707e1f0f11733a996c20ad62a77621e5d0876c872b8454ef9b72fc9bc4",
+    "after": "91344588cee80ae66b47681503cd182b8c2cf60bc4cfc1314a5b3a69c2d6fea7",
+    "action": "Hold W to drive toward the junction.",
+    "result": "The car advanced along the curb toward the lamp post, reaching 6 km/h.",
+    "controls": "Hold W to drive toward the junction.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1591,
+    "inputMs": 31311,
+    "ms": 34543,
+    "before": "bbc237fdd55560598a4575313dc26a33d0f58a540130a87d5856cf6a8051584a",
+    "after": "6ed26eda53f122db50e2bdc6230ec9ab70758d01a320df7965a874aa857aa249",
+    "action": "Push the left stick up and hold it to drive.",
+    "result": "The car moved past the shelter on the left and approached the crossing and traffic light.",
+    "controls": "Push the left stick up and hold it to drive.",
+    "directOnly": true
+  }
+}

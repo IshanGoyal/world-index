@@ -1,0 +1,40 @@
+{
+  "id": "8d77a1766df4",
+  "url": "https://imperial-simulator.pages.dev/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "caf90bf1a245f9d7e21efcf0b9873415f6b79a3a732341906d59789b1fb3d982",
+  "creator": "https://x.com/Realkai7/status/2127552750544142577",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1774,
+    "inputMs": 39542,
+    "ms": 42368,
+    "before": "80d2973146e2fdefe2c890000da54b239b5163adfbbfbb94cb0dcb55fc5210a5",
+    "after": "98a7a727cd52c7ca613bc7d5d0a992e99d5f009ec90f364adea035edc954821b",
+    "action": "Select Start walking and hold W to walk.",
+    "result": "The character passed the lamp and moved from the paved path onto the grass facing the arched windows.",
+    "controls": "Select Start walking and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1913,
+    "inputMs": 19340,
+    "ms": 22956,
+    "before": "c889a37e2646bb31e00668f91efd39d34fae40c4e39def3e381a5c04e9ad5279",
+    "after": "58c91aebb6aa6a795e2229852107e2d6b5fe3538472f63f1013b01a12a30f0ce",
+    "action": "Select Start walking and push the left stick up to walk.",
+    "result": "The player moved past the lamp onto the lawn and closer to the row of arched windows.",
+    "controls": "Select Start walking and push the left stick up to walk.",
+    "directOnly": true
+  }
+}

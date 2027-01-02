@@ -1,0 +1,40 @@
+{
+  "id": "57ba90a091bd",
+  "url": "https://berkeley-simulator.pages.dev/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "53fe041fcdc4110a9c64d1889884dc5a35e7dbf77af6f532925f851281e293f4",
+  "creator": "https://x.com/rikh1l/status/2127312116453687791",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2006,
+    "inputMs": 55473,
+    "ms": 57987,
+    "before": "7305553dc5a3f8137b2ef75a3fdc29e27b3db91849a11eff902da70a2677c2f0",
+    "after": "ee3e5d848e2c4f17b975c160debcd6393ae848dce472bdd77a8411c1b440e1f8",
+    "action": "Choose Explore campus and hold W to walk.",
+    "result": "The walker crossed into the brick plaza past the steps on the left and toward the arch.",
+    "controls": "Choose Explore campus and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1750,
+    "inputMs": 24700,
+    "ms": 28570,
+    "before": "78a2c1d49f5cca24f0a6642a39fa214f670f9c992b26fe52ffbde781b6c5235e",
+    "after": "b30e3b0c33d466dceb9ffa3da94d2325c0ceb239f503bdc92713f5a5c83ed0bf",
+    "action": "Choose Explore campus and push the left stick up to walk.",
+    "result": "The avatar passed the handrail on the left and advanced across the paved plaza toward the arch.",
+    "controls": "Choose Explore campus and push the left stick up to walk.",
+    "directOnly": true
+  }
+}

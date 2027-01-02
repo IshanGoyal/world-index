@@ -1,0 +1,40 @@
+{
+  "id": "89fd306719c3",
+  "url": "https://zurich.pocketswitzerland.ch",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "3de24a2882ab0c5dea5c9f338a6866d72306e55417cef218020177f9f21c6b30",
+  "creator": "https://github.com/colorfield/slop-zurich",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1775,
+    "inputMs": 22967,
+    "ms": 27359,
+    "before": "55d884fcd63563badc956cee8e7264f8da0cf01e70286699e1c109c3e7b9b853",
+    "after": "bdc092c5421cb87aa6d664d57ec5740038e9f939810a01956fb8ec0f802ad68f",
+    "action": "Hold W to pedal along the waterfront.",
+    "result": "The cyclist reached the bridge rail and the speed climbed from 0 to over 50 km/h.",
+    "controls": "Hold W to pedal along the waterfront.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1726,
+    "inputMs": 23888,
+    "ms": 29161,
+    "before": "17eda4f59f3e7df2cc120ab38f7691f00a948b92c1a6e80c0f235e65d28db549",
+    "after": "412699d3b535cb749f0c81ba7a011f61e45a9e0c5dd02f29d7b36c95d175b788",
+    "action": "Push the left stick up to pedal.",
+    "result": "The rider left the intersection and moved along the bridge with the water on the right.",
+    "controls": "Push the left stick up to pedal.",
+    "directOnly": true
+  }
+}

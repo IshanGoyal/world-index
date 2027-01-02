@@ -1,0 +1,40 @@
+{
+  "id": "181e28ddcdab",
+  "url": "https://www.dollegrieze.nl/en/",
+  "baseline": "903837456bc820aaaf228cc2e7bb91b36a362b3c",
+  "subject": "19bbb708bfcc405ebc3b0246a197d1178e2449dfdff9bb4ddc316066f8593573",
+  "creator": "https://x.com/Levioo9/status/2139115419671683333",
+  "checked": "2027-01-02",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-02",
+    "http": 200,
+    "canvas": true,
+    "colors": 1476,
+    "inputMs": 37246,
+    "ms": 41010,
+    "before": "0fde8139ed7d8ba30f6fd35cc8f9c9f2128a492d0c0f1be892d704c53bf68f0e",
+    "after": "9a144456ecc7980be5b346bd9a7d1de9c0f031a3cf65d23fc73907f384cf7980",
+    "action": "Choose Walk around, wait for the square to open and hold W.",
+    "result": "The view moved toward the illuminated Martini Tower. The Grote Markt distance fell from 74 to 70 m.",
+    "controls": "Choose Walk around. Move with WASD or the arrow keys and drag to look around.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-02",
+    "http": 200,
+    "canvas": true,
+    "colors": 1391,
+    "inputMs": 16552,
+    "ms": 20648,
+    "before": "471deb4b5fefcd40f8cb93b580017a957fcd086b44b593ffb630cf44c460988d",
+    "after": "4df4de9f7d7decda3b80d4389b3b76819f810dbbc790f1ca302f50afde631f39",
+    "action": "Tap Walk around and push the round control up after the square opens.",
+    "result": "The view moved across the square and the distance changed from 74 to 72 m.",
+    "controls": "Tap Walk around. Use the round control on the left to move and drag to look around.",
+    "directOnly": true
+  }
+}

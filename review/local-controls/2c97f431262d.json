@@ -1,0 +1,40 @@
+{
+  "id": "2c97f431262d",
+  "url": "https://whitecity.hoytlindley.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "b40e3c2972a7f487439e4c46f1e09501f1d03c83932b624b5cf37632a84e085d",
+  "creator": "https://x.com/HoytLindley/status/2137313186000904449",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1445,
+    "inputMs": 18725,
+    "ms": 21190,
+    "before": "d4b41f43fc6c12bd92db916a8bdbc155f0e0a7fc15e0681b40a75b82f24e475f",
+    "after": "559d931de0fcbbec5eb9ba7692e47cbaa16c60877308c575311be6d8f4cba4a0",
+    "action": "Skip the intro, wait for the Court of Honor and hold W to walk.",
+    "result": "The player moved across the paving toward the steps and the gold statue shifted toward the edge of the screen.",
+    "controls": "Skip the intro, wait for the Court of Honor and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1748,
+    "inputMs": 18704,
+    "ms": 22468,
+    "before": "9bfdd53816d19e9ecc07b2dfce80fabfc8d4673bbe1226db58d49edbecac0e08",
+    "after": "08472145beb7ffae47485fd513a8bf9fbbef22cc33112066a23c90b9d894f584",
+    "action": "Skip the intro, then push the left stick up to walk.",
+    "result": "The player advanced into the court and drew alongside the green kiosk on the left.",
+    "controls": "Skip the intro, then push the left stick up to walk.",
+    "directOnly": true
+  }
+}

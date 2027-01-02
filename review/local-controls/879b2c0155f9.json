@@ -1,0 +1,40 @@
+{
+  "id": "879b2c0155f9",
+  "url": "https://saigonbyscooter.com/",
+  "baseline": "903837456bc820aaaf228cc2e7bb91b36a362b3c",
+  "subject": "2c88947c7d8457e8649f7483073ab2f594e19dc206ca486c2d339b74f93b74b2",
+  "creator": "https://x.com/LeTyson131994/status/2139178426099503239",
+  "checked": "2027-01-02",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-02",
+    "http": 200,
+    "canvas": true,
+    "colors": 1529,
+    "inputMs": 51926,
+    "ms": 55183,
+    "before": "9d94b4b0f6daa96ca8611d552d281a19abccc3bef20d140f85b5e2d5baaf1def",
+    "after": "19597ff3754cff19bc41a5ee8d072d2d0d3d9239ed754f061b1b45e7f8385c3a",
+    "action": "Select Explore, click Start riding and hold W on Pasteur.",
+    "result": "The scooter left the rider in green behind and approached the red storefront to the right.",
+    "controls": "Select Explore and Start riding. Use WASD or the arrows to ride and Shift for speed. Press F to get off and walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-02",
+    "http": 200,
+    "canvas": true,
+    "colors": 1576,
+    "inputMs": 31833,
+    "ms": 34656,
+    "before": "b4e3ef15f22563d4d561d597ebd5719a0a8526db22da58c06613446d9cda32ca",
+    "after": "1bd0c6fd910ab626acfba9065d70ae5ab92c39b82f5b2c2275a21cbc5fe2163f",
+    "action": "Choose Explore and tap Start riding. Tap the motion notice to dismiss it, hold Go and slide the steering pad left.",
+    "result": "The scooter left the bánh mì stand, leaned left and turned toward the curb.",
+    "controls": "Tap Explore and Start riding. If a yellow notice says motion access was turned down, tap it to dismiss it. Hold Go on the right and slide your left thumb to steer without tilt.",
+    "directOnly": true
+  }
+}

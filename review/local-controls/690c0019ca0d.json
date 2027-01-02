@@ -1,0 +1,40 @@
+{
+  "id": "690c0019ca0d",
+  "url": "https://schwarzfischer1776.github.io/viertel/play/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "c4ba6f0d6207a64b5e01ded79ec3a3a1e1515d00b690a49e93c71bd2531d8e39",
+  "creator": "https://github.com/schwarzfischer1776/viertel",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2022,
+    "inputMs": 18777,
+    "ms": 21238,
+    "before": "3d733082181e980339b8b28b114e1f2a047dda99bd2c67de4b1426029229eaa3",
+    "after": "b61e7b8c985ceb29c4b0bbeac87d7ae3171b5b2c49fbeb08e8f11495537cf0d5",
+    "action": "Select Play and hold W to walk.",
+    "result": "The walker advanced over the cobblestones toward the palace, passing the bench on the right.",
+    "controls": "Select Play and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1997,
+    "inputMs": 17386,
+    "ms": 18529,
+    "before": "7cdddcbd7ec96cdb185b7fc3fcecde2173d88c4d46f4406a5ec7425b0839eb9c",
+    "after": "44b3cd1d65f2dcd531065aa212053a09d395dd88244d3caee65f06198610dc23",
+    "action": "Select Play and swipe left to turn the camera.",
+    "result": "The view turned from the palace entrance to the trees along the forecourt, with the player in profile.",
+    "controls": "Select Play and swipe left to turn the camera.",
+    "directOnly": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "d6f4f07a7f00",
+  "url": "https://etienne-lefebvre.github.io/pedal-ottawa-3d/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "e53228e8d61a1347f4c686fcc842df990a48acea89ba9ed9b8611b71e4ead4d3",
+  "creator": "https://github.com/Etienne-Lefebvre/pedal-ottawa-3d",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1644,
+    "inputMs": 33203,
+    "ms": 36722,
+    "before": "dc02abd90c4493a751006fcff6b12c33df0aee8e9e7c69003d0b012abf16fd4b",
+    "after": "85d5cfcfbb66451e778eb0d511860e9005ada91b043cc9a45ef16eb6f5ef8647",
+    "action": "After the opening view settles, hold W to pedal.",
+    "result": "The bike moved into the intersection on Laurier Avenue West, going from rest to 12 km/h.",
+    "controls": "After the opening view settles, hold W to pedal.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1736,
+    "inputMs": 28321,
+    "ms": 33005,
+    "before": "d503b822dca61fb0c77a070f2330519382e0cbc79cf04fd5833c0d026ef1a1e4",
+    "after": "27a8a587fad51accdf712ee43db23e20e5afe137f40c1ccb3b5253ae3918c059",
+    "action": "After the opening view settles, hold the road to pedal.",
+    "result": "The bike accelerated from rest to over 25 km/h on Laurier Avenue West and drew up to the pedestrians at the crossing.",
+    "controls": "After the opening view settles, hold the road to pedal.",
+    "directOnly": true
+  }
+}

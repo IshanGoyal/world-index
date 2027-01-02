@@ -1,0 +1,40 @@
+{
+  "id": "ca0347100df9",
+  "url": "https://osu.badatala.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "a7ea6c63c7a6b87ab14867b749c72eb67d679c88467ffb23a8f06d9c3307d12c",
+  "creator": "https://x.com/badatalalala/status/2135424985128980805",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 843,
+    "inputMs": 18722,
+    "ms": 21183,
+    "before": "6507c2cf2e91bfac7d6de3d9891b2a4776e23f9c8332e94f0aa8c56125faecb4",
+    "after": "d18414a2f20704ee08e50d96f7ffed5cb42c99b9ebb8760541b9eea5ae6c0053",
+    "action": "Choose Play and hold W to walk.",
+    "result": "The walker advanced across the Oval toward Thompson Library, leaving the lamppost behind.",
+    "controls": "Choose Play and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 976,
+    "inputMs": 11403,
+    "ms": 15485,
+    "before": "798e2dfc60220a90c16c55f3bf3d5aa7f93aea58ae01ffe46315e201cc3493ba",
+    "after": "3d64b6630650dcb1e9f58ba418a85359d6fd66e526eed285dfa8e84a695cbf3a",
+    "action": "Choose Play and slide up on the left to walk.",
+    "result": "The player moved past the lamp on the right and the Thompson Library marker grew closer across the green.",
+    "controls": "Choose Play and slide up on the left to walk.",
+    "directOnly": true
+  }
+}

@@ -860,3 +860,60 @@ SOFTWARE.
 - [The Crack](https://wingsuit.thrivedigital.studio) by thriveweb. Captured during the local control check.
 - [Maldives by Boat](https://asmaashraf.com/maldives/) by Asma Ashraf. Captured during the local control check.
 - [London 1666](https://greatfireoflondon.co.uk) by Oren Levin. Captured during the local control check.
+
+## January 1 additional control checks
+
+- [Banarasi Guru](https://banarasi-guru.vercel.app/) by Sudhanshu Singh. Captured during the local control check.
+- [Goblins of Pomeroy](https://goblins-of-pomeroy.vercel.app/) by Larry Hess Jr. Captured during the local control check.
+- [Slop Donostia](https://ginocingolani.github.io/slop-donostia/) by ginocingolani. Captured during the local control check.
+- [OSU Campus Simulator](https://osu.badatala.com/) by Ankit Badatala. Captured during the local control check.
+- [People of Chennai](https://people-of-chennai.vercel.app/) by Bharathi Senthil. Captured during the local control check.
+- [NYU DC Simulator](https://notnyudc.com/) by Linhua Zhou. Captured during the local control check.
+- [Procedural San Juan](https://webgpu-demos.github.io/procedural-sanjuan/) by webgpu-demos. Captured during the local control check.
+- [Chapel Hill](https://yusufkusibati.com/uncsimulator/) by Yusuf Kusibati. Captured during the local control check.
+- [Nuuk Drone Sim](https://jorj2026.github.io/nuuk-drone/) by JORJ2026. Captured during the local control check.
+- [Projet Obélisque](https://guillim.github.io/projet-obelisque/) by guillim. Captured during the local control check.
+- [Slop Taipei](https://shwang1979.github.io/slop-taipei/) by shwang1979. Captured during the local control check.
+- [Slop Xining](https://liuzr-523.github.io/slop-xining/) by Liuzr-523. Captured during the local control check.
+- [Almada](https://rafaelqfigueiredo.github.io/slop-almada/) by Rafael Figueiredo. Captured during the local control check.
+- [City of Sails](https://pengqianhan.github.io/slop-auckland/) by PengqianHan. Captured during the local control check.
+- [Slop Kuala Lumpur](https://muhdzulhilmiabdullah.github.io/slop-kuala-lumpur/) by Muhd. Zulhilmi Abdullah. Captured during the local control check.
+- [Slop Poznań](https://slop-poznan.dominikminta.com/) by Dominik Minta. Captured during the local control check.
+- [Bike Around Yangon](https://bikearoundyangon.com/) by gnotnuk. Captured during the local control check.
+- [Pedal Ottawa 3D](https://etienne-lefebvre.github.io/pedal-ottawa-3d/) by Etienne-Lefebvre. Captured during the local control check.
+- [Open Brookline](https://citizenlee.github.io/openbrookline/) by Henry Lee. Captured during the local control check.
+- [Sail Through Venice](https://pankajkumardev.github.io/sail-through-venice/) by Pankaj Kumar. Captured during the local control check.
+- [Drone Lisbon](https://drcollect.github.io/drone-lisbon/) by Dr Collect. Captured during the local control check.
+- [Moncton by Bike](https://ryanwinchester.github.io/bikemoncton/) by Ryan Winchester. Captured during the local control check.
+- [Viertel](https://schwarzfischer1776.github.io/viertel/play/) by schwarzfischer1776. Captured during the local control check.
+- [Shenzhen Bay](https://andylionking.github.io/shenzhen-bay/) by Mars Toad. Captured during the local control check.
+- [The White City, 1893](https://whitecity.hoytlindley.com/) by Hoyt Lindley. Captured during the local control check.
+- [Pripyat, 25 April 1986](https://pripyat.ohscene.com/) by @0xnickonchain. Captured during the local control check.
+- [Up the Hill](https://colgate.anthonybolivar.com/) by Anthony Bolivar. Captured during the local control check.
+- [Raipur Rush](https://raipur-bike-3d.vercel.app/) by Ayush, Aditya Vishwakarma. Captured during the local control check.
+- [The Berlin Wall, reconstructed](https://mackgrenfell.com/berlin-wall) by mack. Captured during the local control check.
+- [Berkeley Simulator](https://berkeley-simulator.pages.dev/) by @rikh1l. Captured during the local control check.
+- [Imperial Simulator](https://imperial-simulator.pages.dev/) by Kailun Li. Captured during the local control check.
+- [Bike Addis Ababa](https://bike-addis-ababa.pages.dev/) by Melan Shifa. Captured during the local control check.
+- [Rome, AD 80](https://evanbuilds68.github.io/rome/) by Evan. Captured during the local control check.
+- [Experience Amaravati](https://experienceamaravati.app/) by Vinay Pinnaka. Captured during the local control check.
+- [Khaali Taxi](https://ashishkkumar.github.io/khaali-taxi/) by Ashish Kumar. Captured during the local control check.
+- [Walk Lviv](https://lviv.smashyapps.com/) by soycastic. Captured during the local control check.
+- [UT Dallas Simulator](https://utdsimulator.vercel.app/) by @abd4laTX. Captured during the local control check.
+- [Hampi in 3D](https://heritagesite.in/hampi/) by Samm. Captured during the local control check.
+
+## January 1 new submissions
+
+- [Barcelona Open City](https://barcelonaopencity.com/) by @HGongra. Captured during the desktop control check.
+- [Poznań 3D](https://tanzanite69.github.io/poznan-jetpack/) by @iva_matz. Captured during the desktop control check.
+- [Kedarnath](https://kedarnath-walk.vercel.app/) by @AparnaSoneja. Captured during the desktop control check.
+- [UT Austin in 3D](https://synk.today/UT) by Synk. Captured during the desktop control check.
+- [US Road Trip](https://us-road-trip.xaplore.dev/) by Xaplore. Captured during the desktop control check.
+
+## January 2 new submissions
+
+- [Luxembourg City in 3D](https://luxembourgin3d.lu/) by u/Background-Adagio143. Captured during the desktop control check.
+- [Turbo Habibi](https://turbo-habibi.pages.dev/) by @wjptak. Captured during the desktop control check.
+- [d’Olle Grieze](https://www.dollegrieze.nl/en/) by @Levioo9. Captured during the desktop control check.
+- [Ochanomizu Station at Dusk](https://ochanomizu-c004.vercel.app/) by @chaolabs_AI. Captured during the desktop control check.
+- [Saigon by Scooter](https://saigonbyscooter.com/) by @LeTyson131994. Captured during the desktop control check.

@@ -1,0 +1,40 @@
+{
+  "id": "4e5c47f00860",
+  "url": "https://chios.fragkakis.org/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "3543230c38f83b109481964b3af30eb84a42d7e301f9b82d053dc707622e6ae7",
+  "creator": "https://x.com/markosfragkakis/status/2137684271816999135",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1987,
+    "inputMs": 44700,
+    "ms": 46865,
+    "before": "0a95255851c58a7a12dcc4879e94d896f95abcc2fe295439ec8a33db8db504c1",
+    "after": "ba9ca7189a505d2a69c9fff3f8cb691f782d4d4dc70ce333f636da274a519490",
+    "action": "In Fly mode, drag left across the harbour to turn.",
+    "result": "The harbour moved to the left and the camera turned toward the rooftops inside the walls.",
+    "controls": "In Fly mode, drag left across the harbour to turn.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1866,
+    "inputMs": 27317,
+    "ms": 28521,
+    "before": "daa63cbab856257c86e6994ea69d3d9ac675d4e43e74c8297d22bde7224121c6",
+    "after": "eb0b423124fb0976b105d607bba511ac2dcbcd65705310fb75575877362be6d6",
+    "action": "In Fly mode, swipe left across the harbour to turn.",
+    "result": "The harbour label moved from center to left and the seafront walls came into view on the right.",
+    "controls": "In Fly mode, swipe left across the harbour to turn.",
+    "directOnly": true
+  }
+}

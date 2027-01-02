@@ -1,0 +1,40 @@
+{
+  "id": "b00637256788",
+  "url": "https://turbo-habibi.pages.dev/",
+  "baseline": "903837456bc820aaaf228cc2e7bb91b36a362b3c",
+  "subject": "be6c6391f692196fcba947afc57b09365794581cf2375b0f4c6ebf92434c7718",
+  "creator": "https://x.com/wjptak/status/2138545360788423049",
+  "checked": "2027-01-02",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-02",
+    "http": 200,
+    "canvas": true,
+    "colors": 1672,
+    "inputMs": 50871,
+    "ms": 51838,
+    "before": "0c1ef75fc93e906ba26b9f712702f004661580411673dde0a411524e53551583",
+    "after": "8c4ff58e832a989e15eec69c46fecbb937401cf1e9fa4ce1ec3b1bed6fb2d780",
+    "action": "Choose the default car, press Start race and Yalla!, then hold the right arrow.",
+    "result": "The car turned right from the side of the road into the next lane on the Museum to Burj course.",
+    "controls": "Choose a car, start the race and select Yalla! Steer with A and D or the arrow keys. Hold Space to drift.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-02",
+    "http": 200,
+    "canvas": true,
+    "colors": 1724,
+    "inputMs": 17073,
+    "ms": 18511,
+    "before": "32f407471c12a32eba4de4d4514fab8bc7e579dcf14863faa23ceed3802464ba",
+    "after": "8da1ebd962d5f4daca310adb6be742a2aa2f107565a7a5a36e77ab4b50db7d11",
+    "action": "Choose a car, start the race and tap Yalla! Slide the steering pad to the right.",
+    "result": "The steering indicator moved to the right and the car swung across the lane toward the palm trees.",
+    "controls": "Choose a car, tap Start race and then Yalla! Slide your left thumb sideways to steer. Hold Drift to brake.",
+    "directOnly": true
+  }
+}

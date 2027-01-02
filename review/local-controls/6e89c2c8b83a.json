@@ -1,0 +1,40 @@
+{
+  "id": "6e89c2c8b83a",
+  "url": "https://people-of-chennai.vercel.app/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "a98688d3279532108ce9256f8b8949be4475bd39840db94b0c43542828221117",
+  "creator": "https://x.com/Bharathi19145/status/2136165456126017670",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1568,
+    "inputMs": 21397,
+    "ms": 23863,
+    "before": "ca05901f35dc0b60fd461ed7836c6efd858e088552c1aa61a5fe884d28dc41f7",
+    "after": "3808fe4e8618f2137a7b4c26f7805a93a0b713b3b5a033358ffceab897bf7081",
+    "action": "Select Enter the city, close Controls and hold W to walk.",
+    "result": "The player walked past the auto rickshaw toward the temple entrance on Sannadhi Street.",
+    "controls": "Select Enter the city, close Controls and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1619,
+    "inputMs": 17771,
+    "ms": 20837,
+    "before": "d73d4b643c79f0cd7a1dffe5ed0b52ddd2f026ddb8264e916751a1e2174d2737",
+    "after": "3c4d87d67d8812ad9dd67c9e560172b25a48a19489cc606ed210752ca0518986",
+    "action": "Select Enter the city, close Controls and push the left stick up to walk.",
+    "result": "The walker moved past the scooter toward the temple gate, leaving the Ride your Activa prompt behind.",
+    "controls": "Select Enter the city, close Controls and push the left stick up to walk.",
+    "directOnly": true
+  }
+}

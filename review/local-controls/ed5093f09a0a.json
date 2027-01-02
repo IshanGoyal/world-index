@@ -1,0 +1,40 @@
+{
+  "id": "ed5093f09a0a",
+  "url": "https://mackgrenfell.com/berlin-wall",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "392a5dbdaf7068ac500dfd68625efeef2aed630b68b245328af7389c2db642cb",
+  "creator": "https://x.com/MackGrenfell/status/2136103754323603925",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 592,
+    "inputMs": 8815,
+    "ms": 9269,
+    "before": "8a41688bd613c80a083452b8dfadcc042d06a76e76acbc4bf2826ca8d055a1f8",
+    "after": "4f8c82d812295f0c826e3c84e558cc6a173f8a0e51476c8c9585e5f07e750956",
+    "action": "Drag left along the wall to move down the street.",
+    "result": "The opening panel disappeared and the view moved to the next graffiti on Stresemannstraße.",
+    "controls": "Drag left along the wall to move down the street.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 553,
+    "inputMs": 8568,
+    "ms": 9448,
+    "before": "f148217f4146bbe9015bbd5fdaee553a1a59f8c636ac4434e651a426bebec66d",
+    "after": "23f9effd0a610923c2ef5ce72863041ec395853224ec759e92fd2f60b6dc4a76",
+    "action": "Swipe left along the wall to move down the street.",
+    "result": "The view advanced along the wall, bringing the large outlined lettering to the middle of the screen.",
+    "controls": "Swipe left along the wall to move down the street.",
+    "directOnly": true
+  }
+}

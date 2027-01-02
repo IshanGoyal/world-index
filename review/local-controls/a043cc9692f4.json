@@ -1,0 +1,40 @@
+{
+  "id": "a043cc9692f4",
+  "url": "https://webgpu-demos.github.io/procedural-sanjuan/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "ff2f46b1eb5b4dbcb7207c7bb9e82d7d1c3d4b9519c2bc22f18fc4728aca17c5",
+  "creator": "https://github.com/webgpu-demos/procedural-sanjuan",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1623,
+    "inputMs": 44843,
+    "ms": 47323,
+    "before": "7da65f84aeb416ed6d7faf3e8e4346c264fb97ab182cff4e941cee85c2d3427b",
+    "after": "01ae7f2ee47e82de557ac919be5205ec673aaae020e6f54e0cb4573a4ccda56b",
+    "action": "Select Explorar libremente and hold W to drive.",
+    "result": "The red car reached the intersection at 37 km/h, approaching a dark car on the cross street.",
+    "controls": "Select Explorar libremente and hold W to drive.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1381,
+    "inputMs": 21258,
+    "ms": 22398,
+    "before": "ab8227def98c4f839929645be49126431b419ede631cda5daada130c4debe8fd",
+    "after": "3a9bd1e0a519f1ae7eb57e9e1ca7d1144625c4e6fdc14042744af442683aba17",
+    "action": "Select Explorar libremente and swipe left to turn the camera.",
+    "result": "The camera rotated from behind the red car to show its side, with the intersection on the right.",
+    "controls": "Select Explorar libremente and swipe left to turn the camera.",
+    "directOnly": true
+  }
+}

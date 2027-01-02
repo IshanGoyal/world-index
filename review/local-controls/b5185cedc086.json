@@ -1,0 +1,40 @@
+{
+  "id": "b5185cedc086",
+  "url": "https://guillim.github.io/projet-obelisque/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "91da2ee165af708f136e6916b9896cc3ab845b426c44504780dca5b2f7ad52c6",
+  "creator": "https://github.com/guillim/projet-obelisque",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1871,
+    "inputMs": 35701,
+    "ms": 38196,
+    "before": "7fec4269301583a313ebd2c93e1922f749eff652be25afa9c23401b528930229",
+    "after": "17f05215d01f626ba9c0e049f959fef20a39b215e2da5d1920ccaa3d77870633",
+    "action": "Choose Play solo and hold W to run across the square.",
+    "result": "The character ran out toward the obelisk, passing the motorcycle on the left while the surrounding area continued loading.",
+    "controls": "Choose Play solo and hold W to run across the square.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1554,
+    "inputMs": 16461,
+    "ms": 20235,
+    "before": "066d6753af695ab8b8db77c8198f83331ecd9c45324274e4f9d60614b7fdb14d",
+    "after": "74955b120be4cffd0b42c1bd777e6577dfbdfb13f973c736003a7f9528ce2610",
+    "action": "Choose Play solo and slide up on the left side to run.",
+    "result": "The player ran from the paving onto the road beside the obelisk while the area continued loading.",
+    "controls": "Choose Play solo and slide up on the left side to run.",
+    "directOnly": true
+  }
+}

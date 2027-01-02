@@ -1,0 +1,40 @@
+{
+  "id": "c2a28b8b642f",
+  "url": "https://notnyudc.com/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "ee46d13b0af6841d16d09d39fb9ba936f6b5e955dffb4d824fb5f096ffe58ea4",
+  "creator": "https://x.com/LinhuaZhouappx/status/2135257077077426354",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 651,
+    "inputMs": 20210,
+    "ms": 22669,
+    "before": "1dbc90cc57c64526ede7a479d78d264836ef1476b76bebcbb997fb5487bc639f",
+    "after": "3472d97fa52b94f81c57090e488b9858349af6783d74129bf736f6f69c17eb3f",
+    "action": "Select Play and hold W to walk.",
+    "result": "The player crossed the pavement past the scooter and reached the windows beside the campus entrance.",
+    "controls": "Select Play and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1140,
+    "inputMs": 14736,
+    "ms": 17328,
+    "before": "cec4d1b6008b304770934532a78774b6fc66e75b71773ffd8f7f3b0bae9930f9",
+    "after": "1714d3c0aaae7018f020f3c29d9ebdff308f52d282efe7e3bb0fcb692d7e0f14",
+    "action": "Select Play and slide up on the left side to walk.",
+    "result": "The player crossed the sidewalk to the glass entrance below the NYU sign.",
+    "controls": "Select Play and slide up on the left side to walk.",
+    "directOnly": true
+  }
+}

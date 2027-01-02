@@ -1,0 +1,40 @@
+{
+  "id": "585205411d2a",
+  "url": "https://shwang1979.github.io/slop-taipei/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "06692548f45508234b61ab991fdca56ca19d0086312e915d91a9d815df395d1b",
+  "creator": "https://github.com/shwang1979/slop-taipei",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1841,
+    "inputMs": 19007,
+    "ms": 21917,
+    "before": "7acd3087478231202028ea6b418370718740b7b0cc2934911ed27e2f47df4438",
+    "after": "4ae6a3b56606c4b0c048801534377afc94e25a0b0fc5d2d3a34c8ddb3037bf89",
+    "action": "Hold W to drive the taxi.",
+    "result": "The yellow taxi accelerated from 0 to 84 km/h and passed the parked scooters.",
+    "controls": "Hold W to drive the taxi.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1893,
+    "inputMs": 20098,
+    "ms": 23211,
+    "before": "f2f956fd53e860a9b22cbbcb4dadfdf1682d9cc01f288bbb0e93e9573425702d",
+    "after": "098493ef107688c2bfe8d4366862083b2691bc111fb32d8c85276689b5355a31",
+    "action": "Push the left stick up and hold it to drive.",
+    "result": "The taxi moved down the red lane, drawing alongside the scooters and a cyclist.",
+    "controls": "Push the left stick up and hold it to drive.",
+    "directOnly": true
+  }
+}

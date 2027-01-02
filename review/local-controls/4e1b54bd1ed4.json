@@ -1,0 +1,40 @@
+{
+  "id": "4e1b54bd1ed4",
+  "url": "https://wandiweather.com/valley",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "ae84d32935035b36b1a128093466feac495cca8d734a395847047acc585e7fa6",
+  "creator": "https://x.com/lox/status/2137748611438162164",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2059,
+    "inputMs": 20168,
+    "ms": 20857,
+    "before": "56e3b1750d7ebd2c2d5db0b06722c49fe413dabe5831e4963142c5d23dcd6861",
+    "after": "e81d62431be752fb84539b695e790e34b0575262b1a8fe0c584e1bc7b1112c72",
+    "action": "In Walk mode, drag left to turn the view.",
+    "result": "The near tree trunk slid left and the forested hillside came into view above the trail.",
+    "controls": "In Walk mode, drag left to turn the view.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2091,
+    "inputMs": 19382,
+    "ms": 20339,
+    "before": "3bab988ea6eeea3204e52e324d0e4c49408f45d4fe769fae1162ce2ba541f759",
+    "after": "972c8e71f1e4be89779f2d294b75eec9dae1c90b424a7dc3abd812cdc6ae70e8",
+    "action": "In Walk mode, swipe left across the forest to look around.",
+    "result": "The compass changed from south-southeast to south-southwest as the trail swung into view on the right.",
+    "controls": "In Walk mode, swipe left across the forest to look around.",
+    "directOnly": true
+  }
+}

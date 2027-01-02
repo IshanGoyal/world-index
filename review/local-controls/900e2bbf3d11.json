@@ -1,0 +1,40 @@
+{
+  "id": "900e2bbf3d11",
+  "url": "https://pankajkumardev.github.io/sail-through-venice/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "ec0e9423f4d62b813e8302eaee60b1e9525428f3cb7c3c0fe48211b5424cbf73",
+  "creator": "https://github.com/PankajKumardev/sail-through-venice",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2028,
+    "inputMs": 15535,
+    "ms": 16448,
+    "before": "d238ac143e92df7e191dbb656d3f39d30707768c5a12e7a8d94e6fd55b86ba88",
+    "after": "233f4791463acdfe9e6f9c1b96450be1d61f027358d4357e2fdccc3e2d045b1d",
+    "action": "Select Take the oar and drag left on the canal to look around.",
+    "result": "The camera rotated from behind the gondola to a broadside view against the brick palace.",
+    "controls": "Select Take the oar and drag left on the canal to look around.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 2067,
+    "inputMs": 13096,
+    "ms": 14197,
+    "before": "c5d9cb111383d64e52a1cc2a09c7c9b8dfa0895388b03288bdf6517aa8fdcef8",
+    "after": "2ab1fc8d51f1a7440a75e73a20ea43a0a3306fc720011361471879b576c09372",
+    "action": "Select Take the oar and swipe left over the canal to look around.",
+    "result": "The view turned to show the side of the gondola and the arched windows along the canal.",
+    "controls": "Select Take the oar and swipe left over the canal to look around.",
+    "directOnly": true
+  }
+}

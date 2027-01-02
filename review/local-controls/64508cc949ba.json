@@ -1,0 +1,40 @@
+{
+  "id": "64508cc949ba",
+  "url": "https://utdsimulator.vercel.app/",
+  "baseline": "94e7d4ef92d5ceba7efadeeb75f9b0f0a7dec20d",
+  "subject": "a98aa39289df8a5c8c4a281eafb68dbbe840ed70e0f1a77f86e97d10d0645fd3",
+  "creator": "https://x.com/abd4laTX/status/2127362514740764715",
+  "checked": "2027-01-01",
+  "desktop": {
+    "local": true,
+    "profile": "desktop",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1808,
+    "inputMs": 9354,
+    "ms": 11832,
+    "before": "4931f57c43c4c5aa8befeaa3e317dc45e70ab2df619e8d5837cf441822c3e49b",
+    "after": "0cc2a2f5723e51e830ee65ea67b4ccf60b86cfd11b617157c5ccbabcf61e79ec",
+    "action": "Select Explore campus and hold W to walk.",
+    "result": "The avatar walked toward the crossroads, moving past the nearest tree on the left.",
+    "controls": "Select Explore campus and hold W to walk.",
+    "directOnly": true
+  },
+  "touch": {
+    "local": true,
+    "profile": "touch",
+    "checked": "2027-01-01",
+    "http": 200,
+    "canvas": true,
+    "colors": 1487,
+    "inputMs": 14459,
+    "ms": 18217,
+    "before": "dce77c223d38abcf0e0250186c3d2ae27e5e44ec7f93a248f637b77ec7bf6801",
+    "after": "a9c0ffcb3d9f50b89226bee47dff17dc7a6ef9863c2fd0885f645add557e7b93",
+    "action": "Select Explore campus and push the left stick up to walk.",
+    "result": "The avatar left the edge of the junction and moved toward the gap between two trees.",
+    "controls": "Select Explore campus and push the left stick up to walk.",
+    "directOnly": true
+  }
+}
